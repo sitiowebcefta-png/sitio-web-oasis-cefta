@@ -1,0 +1,857 @@
+<style>
+  .oasis-live-full {
+    --oasis-burgundy: #7a0e19;
+    --oasis-burgundy-dark: #5c0912;
+    --oasis-green: #0d6355;
+    --oasis-green-dark: #073b33;
+    --oasis-text: #1c1e21;
+    --oasis-muted: #5a6069;
+    --oasis-border: #e5e7eb;
+    --oasis-bg: #ffffff;
+    --oasis-soft: #f7f7f8;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    color: var(--oasis-text);
+    background: var(--oasis-bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+
+  .oasis-live-full * { box-sizing: border-box; }
+  .oasis-live-full h1, .oasis-live-full h2, .oasis-live-full h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* HERO BORDÓ */
+  .oasis-live-hero {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 68px 24px 60px 24px;
+    margin: 0;
+  }
+
+  .oasis-live-hero-inner { max-width: 840px; margin: 0 auto; position: relative; z-index: 2; }
+
+  .oasis-live-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #ffffff; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 18px;
+  }
+
+  .oasis-live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #ff4d4f;
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.7); animation: oasis-pulse 1.6s infinite;
+  }
+
+  @keyframes oasis-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(255, 77, 79, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0); }
+  }
+
+  .oasis-live-hero h1 {
+    font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; line-height: 1.15;
+    margin: 0 0 14px 0; color: #ffffff; letter-spacing: -0.02em;
+  }
+
+  .oasis-live-hero p {
+    font-size: 1.05rem; line-height: 1.55; color: rgba(255, 255, 255, 0.92);
+    max-width: 680px; margin: 0 auto 28px auto;
+  }
+
+  .oasis-live-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+  .oasis-pill-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px;
+    border-radius: 999px; font-size: 0.9rem; font-weight: 700; text-decoration: none;
+    cursor: pointer; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; border: none;
+  }
+  .oasis-pill-btn.solid { background: #ffffff; color: var(--oasis-burgundy); }
+  .oasis-pill-btn.solid:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22); }
+  .oasis-pill-btn.outline {
+    background: rgba(255, 255, 255, 0.12); color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .oasis-pill-btn.outline:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+
+  .oasis-wave-divider { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
+  .oasis-wave-divider svg { display: block; width: 100%; height: 80px; }
+
+  .oasis-live-content { max-width: 1220px; margin: 0 auto; padding: 36px 24px 72px 24px; background: #ffffff; }
+
+  /* TABLERO EN VIVO */
+  .oasis-screen-card {
+    background: #0f1115; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 18px 42px rgba(17, 19, 24, 0.14); border: 1px solid #262930;
+    margin-bottom: 52px;
+  }
+  .oasis-screen-topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 18px; background: #171a21; border-bottom: 1px solid #262930; color: #ffffff;
+  }
+  .oasis-screen-status { display: inline-flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600; }
+  .oasis-screen-tag {
+    background: var(--oasis-burgundy); color: #ffffff; font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 999px;
+  }
+  .oasis-screen-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .oasis-tool-btn {
+    background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .oasis-tool-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+  .oasis-iframe-wrap { position: relative; width: 100%; height: 76vh; min-height: 540px; max-height: 840px; background: #111318; }
+  .oasis-iframe-wrap iframe { width: 100%; height: 100%; border: 0; display: block; background: #ffffff; }
+
+  /* SECCIONES */
+  .oasis-sec-head { text-align: left; margin-bottom: 20px; }
+  .oasis-sec-eyebrow {
+    display: inline-block; font-size: 0.76rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--oasis-green); margin-bottom: 6px;
+  }
+  .oasis-sec-title {
+    font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 800; margin: 0 0 6px 0;
+    padding-left: 12px; border-left: 4px solid var(--oasis-burgundy); color: var(--oasis-text);
+  }
+  .oasis-sec-sub { margin: 0; color: var(--oasis-muted); font-size: 0.96rem; }
+
+  /* COMPOSICIÓN DEL HEMICICLO POR CARRERA */
+  .oasis-hemi-section { margin-bottom: 56px; }
+  .oasis-hemi-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .oasis-hemi-card {
+    background: #ffffff;
+    border: 1px solid var(--oasis-border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    text-align: left;
+  }
+  .oasis-hemi-svg-wrap {
+    width: 100%;
+    background: radial-gradient(circle at 50% 78%, rgba(13,99,85,0.08), transparent 62%), #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 12px 10px 6px;
+    position: relative;
+  }
+  .oasis-hemi-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .hemi-seat {
+    cursor: pointer;
+    transition: opacity 0.16s ease, filter 0.16s ease;
+  }
+  .hemi-seat:hover {
+    filter: brightness(1.15) drop-shadow(0 0 5px rgba(0, 0, 0, 0.25));
+  }
+  .hemi-seat.dimmed { opacity: 0.2; }
+  .hemi-tip {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    background: #111827;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid #d8b25a;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    display: none;
+  }
+  .oasis-hemi-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .oasis-kpi-box {
+    background: var(--oasis-soft);
+    border: 1px solid var(--oasis-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .oasis-kpi-num {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--oasis-burgundy);
+    line-height: 1.1;
+  }
+  .oasis-kpi-lbl {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--oasis-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Leyenda / Lista de bloques */
+  .oasis-bloc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .oasis-bloc-item {
+    border: 1px solid var(--oasis-border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .oasis-bloc-item:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  .oasis-bloc-item.active {
+    background: #fdf8f8;
+    border-color: var(--oasis-burgundy);
+    box-shadow: 0 0 0 2px rgba(122, 14, 25, 0.12);
+  }
+  .oasis-bloc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .oasis-bloc-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--oasis-text);
+  }
+  .oasis-bloc-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .oasis-bloc-count {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--oasis-text);
+    white-space: nowrap;
+  }
+  .oasis-bloc-bar {
+    width: 100%;
+    height: 7px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .oasis-bloc-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .oasis-bloc-meta {
+    margin-top: 5px;
+    font-size: 0.76rem;
+    color: var(--oasis-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .oasis-bloc-detail {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--oasis-green);
+    font-size: 0.84rem;
+    color: var(--oasis-text);
+  }
+  .oasis-bloc-detail strong { color: var(--oasis-burgundy); }
+  .oasis-bloc-reset {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .oasis-bloc-reset:hover { background: #e2e8f0; }
+
+  /* TABS */
+  .oasis-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .oasis-tab {
+    padding: 9px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
+    background: #ffffff; color: var(--oasis-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer;
+  }
+  .oasis-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
+  .oasis-tab.green.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
+
+  /* GUÍA + SIMULADOR */
+  .oasis-guide-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; margin-bottom: 52px; text-align: left; }
+  .oasis-panel {
+    background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 18px;
+    padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+  }
+  .oasis-panel h3 { margin: 0 0 10px 0; font-size: 1.2rem; font-weight: 800; color: var(--oasis-burgundy); }
+  .oasis-panel p { margin: 0 0 12px 0; font-size: 0.92rem; color: var(--oasis-muted); line-height: 1.6; }
+  .oasis-steps { margin: 0; padding-left: 18px; color: var(--oasis-text); font-size: 0.9rem; line-height: 1.65; }
+  .oasis-steps li { margin-bottom: 6px; }
+
+  .oasis-sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .oasis-sim-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--oasis-text); margin-bottom: 4px; }
+  .oasis-sim-field input, .oasis-sim-field select {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.9rem;
+  }
+  .oasis-sim-result {
+    background: #fdf2f3; border: 1px solid #f4d0d4; border-left: 4px solid var(--oasis-burgundy);
+    border-radius: 12px; padding: 14px; font-size: 0.9rem; color: var(--oasis-text);
+  }
+  .oasis-sim-result.ok { background: #eaf4f2; border-color: #bfe3dc; border-left-color: var(--oasis-green); }
+
+  /* ASAMBLEAS / PRÓXIMAMENTE */
+  .oasis-soon-banner {
+    background: linear-gradient(135deg, #eaf4f2 0%, #ffffff 100%);
+    border: 1px solid #bfe3dc; border-left: 5px solid var(--oasis-green);
+    border-radius: 16px; padding: 20px 24px; margin-bottom: 18px; text-align: left;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .oasis-soon-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--oasis-green);
+    color: #ffffff; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 4px 12px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .oasis-agenda-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
+  .oasis-agenda-card {
+    background: var(--oasis-soft); border: 1px dashed #cbd5e1; border-radius: 16px; padding: 20px;
+  }
+  .oasis-agenda-card h3 { margin: 6px 0 8px 0; font-size: 1.08rem; font-weight: 800; color: var(--oasis-text); }
+  .oasis-agenda-card p { margin: 0; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.55; }
+  .oasis-tag-soon {
+    display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: #334155;
+  }
+
+  @media (max-width: 960px) {
+    .oasis-guide-grid, .oasis-agenda-grid, .oasis-hemi-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .oasis-iframe-wrap { height: 64vh; min-height: 440px; }
+    .oasis-sim-row, .oasis-hemi-kpis { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="oasis-live-full">
+  <section class="oasis-live-hero">
+    <div class="oasis-live-hero-inner">
+      <span class="oasis-live-badge">
+        <span class="oasis-live-dot"></span>
+        OASIS • Asamblea general en vivo
+      </span>
+      <h1>Tablero de votaciones</h1>
+      <p>
+        Seguí en vivo el recuento de votos, conocé cómo se reparten las bancas por carrera y consultá el registro de órdenes del día y resoluciones.
+      </p>
+      <div class="oasis-live-actions">
+        <a class="oasis-pill-btn solid" href="#pantalla-vivo">Ver tablero en vivo</a>
+        <a class="oasis-pill-btn outline" href="#composicion-carreras">Bancas por carrera</a>
+        <a class="oasis-pill-btn outline" href="#asambleas-registro">Órdenes del día</a>
+        <a class="oasis-pill-btn outline" href="https://asamblea-cefta.vercel.app/" target="_blank" rel="noopener">Abrir aparte ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="oasis-wave-divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <section class="oasis-live-content">
+    <div class="oasis-screen-card" id="pantalla-vivo">
+      <div class="oasis-screen-topbar">
+        <div class="oasis-screen-status">
+          <span class="oasis-screen-tag">En vivo</span>
+          <span>Asamblea general de estudiantes — Tablero oficial</span>
+        </div>
+        <div class="oasis-screen-tools">
+          <button type="button" class="oasis-tool-btn" id="oasis-btn-reload">↻ Recargar tablero</button>
+          <button type="button" class="oasis-tool-btn" id="oasis-btn-fullscreen">Pantalla completa</button>
+          <a class="oasis-tool-btn" href="https://asamblea-cefta.vercel.app/" target="_blank" rel="noopener">Abrir aparte ↗</a>
+        </div>
+      </div>
+      <div class="oasis-iframe-wrap">
+        <iframe id="oasis-live-iframe" src="https://asamblea-cefta.vercel.app/" title="Tablero de votaciones en vivo — Asamblea general de estudiantes" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="oasis-hemi-section" id="composicion-carreras">
+      <div class="oasis-sec-head">
+        <span class="oasis-sec-eyebrow">Representación por carrera</span>
+        <h2 class="oasis-sec-title">Composición del Recinto: Bancas por Carrera</h2>
+        <p class="oasis-sec-sub">Distribución oficial de las 33 bancas de delegados titulares y Presidencia CD. Hacé clic en cualquier carrera para resaltar sus representantes en el hemiciclo.</p>
+      </div>
+
+      <div class="oasis-hemi-grid">
+        <div class="oasis-hemi-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span style="font-size:0.86rem; font-weight:800; color:var(--oasis-text);">Hemiciclo de la Asamblea General (33 + Presidencia)</span>
+            <button type="button" class="oasis-bloc-reset" id="hemi-reset-btn">Ver todas las carreras</button>
+          </div>
+
+          <div class="oasis-hemi-svg-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" id="oasis-carreras-svg" viewBox="0 0 760 405"></svg>
+          </div>
+
+          <div class="oasis-hemi-kpis">
+            <div class="oasis-kpi-box">
+              <span class="oasis-kpi-num">33</span>
+              <span class="oasis-kpi-lbl">Bancas Titulares</span>
+            </div>
+            <div class="oasis-kpi-box">
+              <span class="oasis-kpi-num" style="color:var(--oasis-green);">17</span>
+              <span class="oasis-kpi-lbl">Quórum / Mayoría</span>
+            </div>
+            <div class="oasis-kpi-box">
+              <span class="oasis-kpi-num" style="color:#b45309;">1</span>
+              <span class="oasis-kpi-lbl">Presidencia (Voz y Voto)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="oasis-hemi-card">
+          <h3 style="margin:0 0 4px 0; font-size:1.08rem; font-weight:800; color:var(--oasis-burgundy);">Bloques por Carrera</h3>
+          <p style="margin:0; font-size:0.82rem; color:var(--oasis-muted);">Ordenados de mayor a menor representación sobre el total de 33 bancas.</p>
+
+          <div class="oasis-bloc-list" id="oasis-bloc-list"></div>
+
+          <div class="oasis-bloc-detail" id="oasis-bloc-detail">
+            Seleccioná una carrera de la lista o una banca del hemiciclo para ver sus comisiones y peso electoral.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="oasis-sec-head">
+      <span class="oasis-sec-eyebrow">Reglamento y participación</span>
+      <h2 class="oasis-sec-title">¿Cómo funcionan las votaciones en Asamblea General?</h2>
+      <p class="oasis-sec-sub">Explorá las reglas básicas y probá el calculador de mayorías para entender cuándo se aprueba una moción.</p>
+    </div>
+
+    <div class="oasis-guide-grid">
+      <div class="oasis-panel">
+        <div class="oasis-tabs" id="oasis-guide-tabs">
+          <button type="button" class="oasis-tab active" data-tab="como">Cómo se vota</button>
+          <button type="button" class="oasis-tab" data-tab="quorum">Quórum y mayorías</button>
+          <button type="button" class="oasis-tab" data-tab="mociones">Mociones y réplicas</button>
+          <button type="button" class="oasis-tab" data-tab="actas">Registro en Actas</button>
+        </div>
+        <div id="oasis-guide-content">
+          <h3>Dinámica de votación</h3>
+          <p>Cada moción se presenta con un enunciado claro antes de abrir el recuento en el tablero.</p>
+          <ol class="oasis-steps">
+            <li><strong>Lectura del temario:</strong> se expone el punto del orden del día y el fundamento de la propuesta.</li>
+            <li><strong>Ronda de intervenciones:</strong> se anotan oradores con tiempos acotados para garantizar pluralidad.</li>
+            <li><strong>Cierre y votación:</strong> se habilita el conteo (afirmativo, negativo, abstención) en pantalla.</li>
+            <li><strong>Proclamación:</strong> la mesa informa el resultado y queda asentado en el Acta.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="oasis-panel">
+        <h3>Simulador interactivo de aprobación</h3>
+        <p>Calculá cuántos votos afirmativos se requieren según el tipo de mayoría.</p>
+        <div class="oasis-sim-row">
+          <div class="oasis-sim-field">
+            <label for="sim-total">Votos emitidos (presentes)</label>
+            <input type="number" id="sim-total" value="33" min="1" max="2000">
+          </div>
+          <div class="oasis-sim-field">
+            <label for="sim-af">Votos afirmativos</label>
+            <input type="number" id="sim-af" value="17" min="0" max="2000">
+          </div>
+        </div>
+        <div class="oasis-sim-field" style="margin-bottom:12px;">
+          <label for="sim-rule">Tipo de mayoría requerida</label>
+          <select id="sim-rule">
+            <option value="simple">Mayoría simple (más afirmativos que negativos)</option>
+            <option value="absoluta">Mayoría absoluta (más de la mitad de presentes)</option>
+            <option value="dos-tercios">Dos tercios (2/3 de los presentes)</option>
+          </select>
+        </div>
+        <div class="oasis-sim-result" id="sim-out">Calculando...</div>
+      </div>
+    </div>
+
+    <div id="asambleas-registro">
+      <div class="oasis-sec-head">
+        <span class="oasis-sec-eyebrow">Historial y agenda</span>
+        <h2 class="oasis-sec-title">Asambleas: aprobaciones, órdenes del día y temas a tratar</h2>
+        <p class="oasis-sec-sub">Archivo oficial de decisiones asamblearias y convocatorias de la Gestión OASIS.</p>
+      </div>
+
+      <div class="oasis-soon-banner">
+        <div>
+          <span class="oasis-soon-pill">Próximamente</span>
+          <h3 style="margin:0 0 4px 0; font-size:1.12rem; font-weight:800; color:var(--oasis-text);">Aún no se realizaron Asambleas Generales en esta gestión</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--oasis-muted);">
+            Cuando se convoque la primera Asamblea General, aquí se publicarán su orden del día, los temas a tratar y lo aprobado.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a class="oasis-pill-btn solid" style="border:1.5px solid var(--oasis-green); color:var(--oasis-green);" href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener">Libro de Actas</a>
+          <a class="oasis-pill-btn solid" style="border:1.5px solid var(--oasis-burgundy); color:var(--oasis-burgundy);" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener">Proponer tema (Buzón)</a>
+        </div>
+      </div>
+
+      <div class="oasis-tabs" id="oasis-agenda-tabs">
+        <button type="button" class="oasis-tab green active" data-agenda="aprobado">Aprobado por Asamblea</button>
+        <button type="button" class="oasis-tab green" data-agenda="orden">Órdenes del día</button>
+        <button type="button" class="oasis-tab green" data-agenda="temas">Temas a tratar</button>
+      </div>
+
+      <div class="oasis-agenda-grid" id="oasis-agenda-grid"></div>
+    </div>
+  </section>
+</div>
+
+<div class="hemi-tip" id="hemi-tip"></div>
+
+<script>
+  (function () {
+    const iframe = document.getElementById("oasis-live-iframe");
+    const reloadBtn = document.getElementById("oasis-btn-reload");
+    const fsBtn = document.getElementById("oasis-btn-fullscreen");
+    const box = document.getElementById("pantalla-vivo");
+
+    if (reloadBtn && iframe) {
+      reloadBtn.addEventListener("click", () => { iframe.src = iframe.src; });
+    }
+    if (fsBtn && box) {
+      fsBtn.addEventListener("click", () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (box.requestFullscreen) box.requestFullscreen();
+        else window.open("https://asamblea-cefta.vercel.app/", "_blank", "noopener");
+      });
+    }
+
+    const CAREERS = [
+      { key: "TUGVyT", name: "Gestión de Viajes y Turismo", color: "#2563eb", range: "Bancas 07–13", seats: ["B.07 (1°C1)","B.08 (1°C2)","B.09 (1°C3)","B.10 (2°C1)","B.11 (2°C2)","B.12 (3°C1)","B.13 (3°C2)"] },
+      { key: "TUGT",   name: "Guía de Turismo",             color: "#0d6355", range: "Bancas 01–06", seats: ["B.01 (1°C1)","B.02 (1°C2)","B.03 (2°C1)","B.04 (2°C2)","B.05 (3°C1)","B.06 (3°C2)"] },
+      { key: "TUGA",   name: "Gastronomía",                 color: "#ea580c", range: "Bancas 14–19", seats: ["B.14 (1°C1)","B.15 (1°C2)","B.16 (2°C1)","B.17 (2°C2)","B.18 (3°C1)","B.19 (3°C2)"] },
+      { key: "TUH",    name: "Hotelería",                   color: "#7a0e19", range: "Bancas 25–30", seats: ["B.25 (1°C1)","B.26 (1°C2)","B.27 (2°C1)","B.28 (2°C2)","B.29 (3°C1)","B.30 (3°C2)"] },
+      { key: "TUGP",   name: "Guardaparque",                color: "#16a34a", range: "Bancas 20–24", seats: ["B.20 (1°C1)","B.21 (1°C2)","B.22 (2°C1)","B.23 (2°C2)","B.24 (3°)"] },
+      { key: "CCC",    name: "Licenciatura en Turismo",     color: "#7c3aed", range: "Bancas 31–33", seats: ["B.31 (1°C)","B.32 (2°C)","B.33 (3°C)"] }
+    ];
+
+    const TOTAL_SEATS = 33;
+    let activeCareer = null;
+
+    const seatList = [];
+    CAREERS.forEach(c => {
+      c.seats.forEach(label => {
+        seatList.push({ career: c.key, name: c.name, color: c.color, label });
+      });
+    });
+
+    const rings = [
+      { r: 245, count: 14 },
+      { r: 192, count: 11 },
+      { r: 140, count: 8 }
+    ];
+    const coords = [];
+    const cx = 380, cy = 330;
+    rings.forEach(({ r, count }) => {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.PI - ((i + 0.5) / count) * Math.PI;
+        coords.push({
+          angle,
+          x: cx + r * Math.cos(angle),
+          y: cy - r * Math.sin(angle)
+        });
+      }
+    });
+    coords.sort((a, b) => b.angle - a.angle);
+
+    const svg = document.getElementById("oasis-carreras-svg");
+    const tip = document.getElementById("hemi-tip");
+    const blocList = document.getElementById("oasis-bloc-list");
+    const blocDetail = document.getElementById("oasis-bloc-detail");
+    const resetBtn = document.getElementById("hemi-reset-btn");
+
+    function svgNode(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      return el;
+    }
+
+    function selectCareer(key) {
+      activeCareer = (activeCareer === key) ? null : key;
+      updateHighlight();
+    }
+
+    function updateHighlight() {
+      svg.querySelectorAll(".hemi-seat[data-career]").forEach(el => {
+        const cKey = el.getAttribute("data-career");
+        el.classList.toggle("dimmed", Boolean(activeCareer && cKey !== activeCareer));
+      });
+      blocList.querySelectorAll(".oasis-bloc-item").forEach(el => {
+        el.classList.toggle("active", activeCareer === el.getAttribute("data-career"));
+      });
+      if (!activeCareer) {
+        blocDetail.innerHTML = "Seleccioná una carrera de la lista o una banca del hemiciclo para ver sus comisiones y peso electoral.";
+        return;
+      }
+      const c = CAREERS.find(x => x.key === activeCareer);
+      if (!c) return;
+      const pct = ((c.seats.length / TOTAL_SEATS) * 100).toFixed(1);
+      const missingForMajority = Math.max(0, 17 - c.seats.length);
+      blocDetail.innerHTML = `
+        <strong>${c.key} — ${c.name}</strong><br/>
+        • Bancas: <strong>${c.seats.length} de 33</strong> (${pct}% del recinto) · ${c.range}<br/>
+        • Para mayoría propia (17 votos) necesita sumar <strong>${missingForMajority}</strong> banca(s) de otras carreras.<br/>
+        • Comisiones: ${c.seats.join(", ")}.
+      `;
+    }
+
+    function renderHemicycle() {
+      svg.innerHTML = "";
+      [140, 192, 245].forEach(r => {
+        svg.appendChild(svgNode("path", {
+          d: `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`,
+          fill: "none",
+          stroke: "#cbd5e1",
+          "stroke-width": "1.2",
+          "stroke-dasharray": "4 4"
+        }));
+      });
+
+      seatList.forEach((seat, idx) => {
+        const pos = coords[idx];
+        const g = svgNode("g", { class: "hemi-seat", "data-career": seat.career });
+        g.appendChild(svgNode("circle", {
+          cx: pos.x,
+          cy: pos.y,
+          r: 17,
+          fill: seat.color,
+          stroke: "#ffffff",
+          "stroke-width": "2"
+        }));
+        const txt = svgNode("text", {
+          x: pos.x,
+          y: pos.y + 3.5,
+          "text-anchor": "middle",
+          fill: "#ffffff",
+          "font-size": "8.2",
+          "font-weight": "800",
+          "font-family": "Inter, sans-serif"
+        });
+        txt.textContent = seat.label.split(" ")[0];
+        g.appendChild(txt);
+
+        g.addEventListener("mouseenter", e => {
+          tip.textContent = `${seat.career} (${seat.name}) · ${seat.label}`;
+          tip.style.display = "block";
+          tip.style.left = `${e.clientX + 12}px`;
+          tip.style.top = `${e.clientY - 30}px`;
+        });
+        g.addEventListener("mousemove", e => {
+          tip.style.left = `${e.clientX + 12}px`;
+          tip.style.top = `${e.clientY - 30}px`;
+        });
+        g.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+        g.addEventListener("click", () => selectCareer(seat.career));
+        svg.appendChild(g);
+      });
+
+      const pg = svgNode("g", { class: "hemi-seat" });
+      pg.appendChild(svgNode("circle", {
+        cx, cy: cy - 26, r: 34,
+        fill: "#1f2937",
+        stroke: "#d8b25a",
+        "stroke-width": "3.5"
+      }));
+      const pt1 = svgNode("text", { x: cx, y: cy - 28, "text-anchor": "middle", fill: "#ffffff", "font-size": "8.5", "font-weight": "800", "font-family": "Inter, sans-serif" });
+      pt1.textContent = "PRESIDENCIA";
+      const pt2 = svgNode("text", { x: cx, y: cy - 16, "text-anchor": "middle", fill: "#fbbf24", "font-size": "7", "font-weight": "700", "font-family": "Inter, sans-serif" });
+      pt2.textContent = "VOZ Y VOTO";
+      pg.appendChild(pt1);
+      pg.appendChild(pt2);
+      pg.addEventListener("mouseenter", e => {
+        tip.textContent = "Presidencia CD (Luciano Villarreal) · Voz y voto (desempata)";
+        tip.style.display = "block";
+        tip.style.left = `${e.clientX + 12}px`;
+        tip.style.top = `${e.clientY - 30}px`;
+      });
+      pg.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+      svg.appendChild(pg);
+
+      const foot = svgNode("text", { x: cx, y: 382, "text-anchor": "middle", fill: "#64748b", "font-size": "11", "font-weight": "700", "font-family": "Inter, sans-serif" });
+      foot.textContent = "Comisión Directiva: 7 secretarías con voz (sin voto en Asamblea)";
+      svg.appendChild(foot);
+    }
+
+    function renderBlocList() {
+      blocList.innerHTML = CAREERS.map(c => {
+        const pct = ((c.seats.length / TOTAL_SEATS) * 100).toFixed(1);
+        return `
+          <div class="oasis-bloc-item" data-career="${c.key}">
+            <div class="oasis-bloc-top">
+              <div class="oasis-bloc-name">
+                <span class="oasis-bloc-dot" style="background:${c.color};"></span>
+                <span>${c.key} · ${c.name}</span>
+              </div>
+              <span class="oasis-bloc-count">${c.seats.length} bancas (${pct}%)</span>
+            </div>
+            <div class="oasis-bloc-bar">
+              <div class="oasis-bloc-fill" style="width:${pct}%; background:${c.color};"></div>
+            </div>
+            <div class="oasis-bloc-meta">
+              <span>${c.range}</span>
+              <span>Faltan ${Math.max(0, 17 - c.seats.length)} para mayoría</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      blocList.querySelectorAll(".oasis-bloc-item").forEach(el => {
+        el.addEventListener("click", () => selectCareer(el.getAttribute("data-career")));
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        activeCareer = null;
+        updateHighlight();
+      });
+    }
+
+    renderHemicycle();
+    renderBlocList();
+
+    const GUIDES = {
+      como: {
+        title: "Dinámica de votación",
+        desc: "Cada moción se presenta con un enunciado claro antes de abrir el recuento en el tablero.",
+        items: [
+          "<strong>Lectura del temario:</strong> se expone el punto del orden del día y el fundamento de la propuesta.",
+          "<strong>Ronda de intervenciones:</strong> se anotan oradores con tiempos acotados para garantizar pluralidad.",
+          "<strong>Cierre y votación:</strong> se habilita el conteo (afirmativo, negativo, abstención) en pantalla.",
+          "<strong>Proclamación:</strong> la mesa informa el resultado y queda asentado en el Acta."
+        ]
+      },
+      quorum: {
+        title: "Quórum y mayorías",
+        desc: "La validez de la Asamblea y de sus resoluciones depende del tipo de moción.",
+        items: [
+          "<strong>Mayoría simple:</strong> más votos afirmativos que negativos entre quienes votan.",
+          "<strong>Mayoría absoluta:</strong> más de la mitad del total de presentes habilitados.",
+          "<strong>Mayorías especiales:</strong> dos tercios (2/3) para reformas o habilitación de tratamiento sobre tablas."
+        ]
+      },
+      mociones: {
+        title: "Mociones y réplicas",
+        desc: "Herramientas reglamentarias para ordenar el debate sin bloquear la participación.",
+        items: [
+          "<strong>Moción de orden:</strong> pedido de cuarto intermedio, cierre de lista o verificación de quórum.",
+          "<strong>Moción de preferencia / aplazamiento:</strong> pasar un tema a la próxima Asamblea.",
+          "<strong>Pedido de rectificación:</strong> aclaración breve cuando se tergiversa lo expresado."
+        ]
+      },
+      actas: {
+        title: "Registro en Actas",
+        desc: "Todo lo votado en el tablero se vincula con la documentación institucional.",
+        items: [
+          "Se consigna fecha, hora, temario y resultado numérico de cada votación.",
+          "Las resoluciones aprobadas pasan a seguimiento de la Comisión Directiva.",
+          "Podés consultar el historial en el <a href='https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing' target='_blank' rel='noopener'>Libro de Actas digital</a>."
+        ]
+      }
+    };
+
+    const gBox = document.getElementById("oasis-guide-content");
+    document.querySelectorAll("#oasis-guide-tabs .oasis-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#oasis-guide-tabs .oasis-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const g = GUIDES[btn.dataset.tab];
+        gBox.innerHTML = `<h3>${g.title}</h3><p>${g.desc}</p><ol class="oasis-steps">${g.items.map(i => `<li>${i}</li>`).join("")}</ol>`;
+      });
+    });
+
+    const simTotal = document.getElementById("sim-total");
+    const simAf = document.getElementById("sim-af");
+    const simRule = document.getElementById("sim-rule");
+    const simOut = document.getElementById("sim-out");
+
+    function calcSim() {
+      const total = Math.max(1, parseInt(simTotal.value, 10) || 1);
+      const af = Math.max(0, Math.min(total, parseInt(simAf.value, 10) || 0));
+      const rule = simRule.value;
+      let needed = Math.floor(total / 2) + 1;
+      let label = "Mayoría absoluta";
+      if (rule === "simple") { needed = 1; label = "Mayoría simple (referencial)"; }
+      if (rule === "dos-tercios") { needed = Math.ceil((total * 2) / 3); label = "Dos tercios"; }
+      const passed = af >= needed;
+      simOut.className = "oasis-sim-result" + (passed ? " ok" : "");
+      simOut.innerHTML = `<strong>${passed ? "✓ APROBARÍA" : "✕ NO ALCANZA"}</strong> (${label}): se requieren al menos <strong>${needed}</strong> votos afirmativos sobre ${total} presentes. Actuales: <strong>${af}</strong>.`;
+    }
+    [simTotal, simAf, simRule].forEach(el => el && el.addEventListener("input", calcSim));
+    calcSim();
+
+    const AGENDA = {
+      aprobado: [
+        { title: "Resoluciones aprobadas", text: "Próximamente se publicarán aquí las mociones y acuerdos ratificados por Asamblea General." },
+        { title: "Mandatos y comisiones", text: "Sin registros aún. Cada comisión creada en Asamblea figurará con su alcance y responsables." },
+        { title: "Actas vinculadas", text: "Próximamente se enlazarán las actas definitivas de cada sesión asamblearia." }
+      ],
+      orden: [
+        { title: "1.ª Asamblea General Ordinaria", text: "Próximamente: convocatoria, horario, sede y temario oficial." },
+        { title: "Asambleas Extraordinarias", text: "Próximamente: se habilitarán cuando surjan urgencias gremiales o académicas." },
+        { title: "Archivo de convocatorias", text: "Sin convocatorias previas en la Gestión OASIS 2026–2027." }
+      ],
+      temas: [
+        { title: "Plan de trabajo estudiantil", text: "Próximamente: ejes propuestos por el estudiantado y las secretarías." },
+        { title: "Iniciativas de cursada y bienestar", text: "Próximamente: propuestas enviadas a través del Buzón FTA." },
+        { title: "Revisión de reglamentos", text: "Próximamente: puntos de debate abiertos a consulta previa." }
+      ]
+    };
+
+    const aGrid = document.getElementById("oasis-agenda-grid");
+    function renderAgenda(key) {
+      aGrid.innerHTML = AGENDA[key].map(item => `
+        <article class="oasis-agenda-card">
+          <span class="oasis-tag-soon">Próximamente</span>
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+        </article>
+      `).join("");
+    }
+    document.querySelectorAll("#oasis-agenda-tabs .oasis-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#oasis-agenda-tabs .oasis-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAgenda(btn.dataset.agenda);
+      });
+    });
+    renderAgenda("aprobado");
+  })();
+</script>
