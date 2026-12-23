@@ -1,4 +1,7 @@
 (function () {
+  // ===== CONFIGURACIÓN DEL PORTAL CD (REEMPLAZÁ CON TU URL DE VERCEL) =====
+  const PORTAL_API_URL = "https://TU-PROYECTO.vercel.app/api/portal";
+
   // 1. Inyectar fuentes de Google si no existen
   if (!document.getElementById("oasis-google-fonts")) {
     const fontLink = document.createElement("link");
@@ -9,7 +12,7 @@
     document.head.appendChild(fontLink);
   }
 
-  // 2. Inyectar estilos unificados (Header + Footer)
+  // 2. Inyectar estilos unificados (Header + Footer + Modal Login CD)
   const style = document.createElement("style");
   style.id = "oasis-layout-styles";
   style.textContent = `
@@ -45,7 +48,8 @@
 
     .oasis-header-wrap a:focus-visible,
     .oasis-header-wrap button:focus-visible,
-    .oasis-header-wrap input:focus-visible {
+    .oasis-header-wrap input:focus-visible,
+    .oasis-header-wrap select:focus-visible {
       outline: 3px solid #f59e0b;
       outline-offset: 2px;
     }
@@ -265,6 +269,37 @@
       border-color: var(--oh-burgundy);
       color: #fff;
     }
+
+    /* BOTÓN ACCESO CD EN EL HEADER */
+    .oasis-cd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--oh-burgundy);
+      background: #fff;
+      color: var(--oh-burgundy);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .oasis-cd-btn:hover {
+      background: #fdf2f3;
+      transform: translateY(-1px);
+    }
+    .oasis-cd-btn.is-logged {
+      background: var(--oh-burgundy);
+      color: #fff;
+      border-color: var(--oh-burgundy);
+    }
+    .oasis-cd-btn.is-logged:hover {
+      background: var(--oh-burgundy-dark);
+    }
+
     .oasis-cta-buzon {
       display: inline-flex;
       align-items: center;
@@ -373,6 +408,146 @@
     .oasis-a11y-btn:hover { border-color: var(--oh-burgundy); color: var(--oh-burgundy); }
     .oasis-a11y-btn.active { background: var(--oh-burgundy); color: #fff; border-color: var(--oh-burgundy); }
 
+    /* ===== MODAL LOGIN COMISIÓN DIRECTIVA ===== */
+    .oasis-cd-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 21, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .oasis-cd-backdrop.open { display: flex; }
+    .oasis-cd-modal {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      color: #1c1e21;
+      border-radius: 18px;
+      border-top: 5px solid #7a0e19;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      animation: oh-slide 0.2s ease;
+    }
+    .oasis-cd-modal * { box-sizing: border-box; }
+    .oasis-cd-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #e5e7eb;
+      background: #f8f9fa;
+      color: #525860;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .oasis-cd-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+    .oasis-cd-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0d6355;
+      background: #eaf4f2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .oasis-cd-modal h3 {
+      margin: 0 0 6px;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.3rem;
+      color: #1c1e21;
+    }
+    .oasis-cd-modal p {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: #525860;
+      line-height: 1.45;
+    }
+    .oasis-cd-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1c1e21;
+      margin-bottom: 6px;
+    }
+    .oasis-cd-field {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #d1d5db;
+      background: #f9fafb;
+      color: #1c1e21;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+    .oasis-cd-field:focus {
+      outline: none;
+      border-color: #7a0e19;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(122, 14, 25, 0.12);
+    }
+    .oasis-cd-submit {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 0;
+      background: #7a0e19;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .oasis-cd-submit:hover { background: #5c0912; }
+    .oasis-cd-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .oasis-cd-logout {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1.5px solid #d1d5db;
+      background: #fff;
+      color: #1c1e21;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .oasis-cd-logout:hover { border-color: #7a0e19; color: #7a0e19; background: #fdf2f3; }
+    .oasis-cd-error {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #b91c1c;
+      min-height: 18px;
+    }
+    .oasis-cd-profile-box {
+      background: #f8f9fa;
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid #0d6355;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+    .oasis-cd-profile-box strong { display: block; font-size: 1rem; color: #1c1e21; margin-bottom: 2px; }
+    .oasis-cd-profile-box span { color: #525860; font-size: 0.82rem; }
+
     .oasis-menu-toggle {
       display: none;
       width: 40px;
@@ -440,6 +615,9 @@
       .oasis-nav-item.open > .oasis-dropdown { display: grid; }
     }
 
+    @media (max-width: 600px) {
+      .oasis-cd-btn .cd-txt { display: none; }
+    }
     @media (max-width: 520px) {
       .oasis-cta-buzon .cta-txt { display: none; }
       .oasis-cta-buzon::after { content: "Buzón"; }
@@ -755,6 +933,7 @@
       .oasis-dropdown,
       .oasis-dropdown a,
       .oasis-icon-btn,
+      .oasis-cd-btn,
       .oasis-cta-buzon,
       .oasis-f-links a,
       .oasis-f-links a .of-link-txt,
@@ -763,12 +942,13 @@
       .oasis-f-top-btn,
       .oasis-f-toast { transition: none; }
       .oasis-utility-bar.open,
-      .oasis-nav.open { animation: none; }
+      .oasis-nav.open,
+      .oasis-cd-modal { animation: none; }
     }
   `;
   document.head.appendChild(style);
 
-  // 3. HTML del Header
+  // 3. HTML del Header (con botón Acceso CD)
   const headerHTML = `
     <header class="oasis-header-wrap" id="oasis-header">
       <div class="oasis-header-inner">
@@ -865,6 +1045,10 @@
           <button type="button" class="oasis-icon-btn" id="oh-btn-a11y" aria-label="Opciones de accesibilidad y tamaño de texto" aria-expanded="false" aria-controls="oh-panel-a11y" title="Accesibilidad">
             <span aria-hidden="true">Aa</span>
           </button>
+          <button type="button" class="oasis-cd-btn" id="oh-btn-cd" title="Acceso Comisión Directiva">
+            <span aria-hidden="true">🔐</span>
+            <span class="cd-txt" id="oh-cd-btn-txt">Acceso CD</span>
+          </button>
           <a href="buzon-fta.html" class="oasis-cta-buzon">
             <span aria-hidden="true">📩</span>
             <span class="cta-txt">Buzón FTA</span>
@@ -897,6 +1081,48 @@
         </div>
       </div>
     </header>
+
+    <!-- MODAL LOGIN COMISIÓN DIRECTIVA (DENTRO DE TU WEB) -->
+    <div class="oasis-cd-backdrop" id="oasis-cd-backdrop" role="dialog" aria-modal="true" aria-labelledby="oasis-cd-title">
+      <div class="oasis-cd-modal">
+        <button type="button" class="oasis-cd-close" id="oasis-cd-close" aria-label="Cerrar ventana">×</button>
+
+        <div id="oasis-cd-login-view">
+          <span class="oasis-cd-eyebrow">Comisión Directiva</span>
+          <h3 id="oasis-cd-title">Ingreso de perfil</h3>
+          <p>Seleccioná tu cargo e ingresá tu PIN individual para habilitar la edición en la web.</p>
+
+          <label class="oasis-cd-label" for="oasis-cd-select">Cargo / Secretaría</label>
+          <select id="oasis-cd-select" class="oasis-cd-field">
+            <option value="101">Presidencia — Luciano Villarreal</option>
+            <option value="102">Secretaría General — Florencia Salguero</option>
+            <option value="103">Asuntos Estudiantiles — Vacante</option>
+            <option value="104">Recreación y Cultura — Guillermo Sosa</option>
+            <option value="105">Ambiente — Giselle Echegaray</option>
+            <option value="106">Finanzas — Braian Boissonnet</option>
+            <option value="107">Prensa y Difusión — Abigail Gómez</option>
+            <option value="108">Actas — Melisa Robledo</option>
+          </select>
+
+          <label class="oasis-cd-label" for="oasis-cd-pin">PIN individual</label>
+          <input id="oasis-cd-pin" type="password" inputmode="numeric" class="oasis-cd-field" placeholder="Ingresá tu PIN">
+
+          <button type="button" class="oasis-cd-submit" id="oasis-cd-submit">Ingresar</button>
+          <div class="oasis-cd-error" id="oasis-cd-error"></div>
+        </div>
+
+        <div id="oasis-cd-session-view" style="display:none;">
+          <span class="oasis-cd-eyebrow">Sesión activa</span>
+          <h3>Perfil conectado</h3>
+          <p>Ya estás logueado dentro del portal web de O.A.S.I.S.</p>
+          <div class="oasis-cd-profile-box">
+            <strong id="oasis-cd-prof-name">—</strong>
+            <span id="oasis-cd-prof-area">—</span>
+          </div>
+          <button type="button" class="oasis-cd-logout" id="oasis-cd-logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
   `;
 
   // 4. HTML del Footer
@@ -1141,9 +1367,129 @@
       if (!header.contains(e.target)) closeAllDropdowns(null);
     });
 
+    // ===== LÓGICA DEL LOGIN CD DENTRO DE LA WEB =====
+    const cdBtn = document.getElementById("oh-btn-cd");
+    const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
+    const cdBackdrop = document.getElementById("oasis-cd-backdrop");
+    const cdClose = document.getElementById("oasis-cd-close");
+    const cdLoginView = document.getElementById("oasis-cd-login-view");
+    const cdSessionView = document.getElementById("oasis-cd-session-view");
+    const cdSelect = document.getElementById("oasis-cd-select");
+    const cdPin = document.getElementById("oasis-cd-pin");
+    const cdSubmit = document.getElementById("oasis-cd-submit");
+    const cdLogout = document.getElementById("oasis-cd-logout");
+    const cdError = document.getElementById("oasis-cd-error");
+    const cdProfName = document.getElementById("oasis-cd-prof-name");
+    const cdProfArea = document.getElementById("oasis-cd-prof-area");
+
+    function getSession() {
+      try {
+        const raw = localStorage.getItem("oasis_cd_session");
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
+    function updateCdUI() {
+      const session = getSession();
+      if (session && session.member) {
+        const firstName = session.member.name.split(" ")[0];
+        cdBtn.classList.add("is-logged");
+        cdBtnTxt.textContent = firstName;
+        cdLoginView.style.display = "none";
+        cdSessionView.style.display = "block";
+        cdProfName.textContent = session.member.name;
+        cdProfArea.textContent = `${session.member.area} • Rol: ${session.member.role}`;
+      } else {
+        cdBtn.classList.remove("is-logged");
+        cdBtnTxt.textContent = "Acceso CD";
+        cdLoginView.style.display = "block";
+        cdSessionView.style.display = "none";
+      }
+      // Avisa a cualquier página (ej: finanzas.html) si cambió la sesión
+      window.dispatchEvent(new CustomEvent("oasis:session-change", { detail: session }));
+    }
+
+    function openCdModal() {
+      cdError.textContent = "";
+      updateCdUI();
+      cdBackdrop.classList.add("open");
+      if (!getSession() && cdPin) cdPin.focus();
+    }
+
+    function closeCdModal() {
+      cdBackdrop.classList.remove("open");
+    }
+
+    if (cdBtn) cdBtn.addEventListener("click", openCdModal);
+    if (cdClose) cdClose.addEventListener("click", closeCdModal);
+    if (cdBackdrop) {
+      cdBackdrop.addEventListener("click", (e) => {
+        if (e.target === cdBackdrop) closeCdModal();
+      });
+    }
+
+    if (cdSubmit) {
+      cdSubmit.addEventListener("click", async () => {
+        cdError.textContent = "";
+        const pin = cdPin.value.trim();
+        if (!pin) {
+          cdError.textContent = "Ingresá tu PIN individual.";
+          return;
+        }
+        cdSubmit.disabled = true;
+        cdSubmit.textContent = "Verificando...";
+        try {
+          const res = await fetch(PORTAL_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "login",
+              memberId: Number(cdSelect.value),
+              pin: pin
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            cdError.textContent = data.error || "PIN o perfil incorrecto.";
+            return;
+          }
+          localStorage.setItem("oasis_cd_session", JSON.stringify({
+            member: data.member,
+            pin: pin
+          }));
+          cdPin.value = "";
+          updateCdUI();
+          showToast(`¡Bienvenido/a, ${data.member.name.split(" ")[0]}!`);
+        } catch {
+          cdError.textContent = "No se pudo conectar con el servidor.";
+        } finally {
+          cdSubmit.disabled = false;
+          cdSubmit.textContent = "Ingresar";
+        }
+      });
+    }
+
+    if (cdPin) {
+      cdPin.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && cdSubmit) cdSubmit.click();
+      });
+    }
+
+    if (cdLogout) {
+      cdLogout.addEventListener("click", () => {
+        localStorage.removeItem("oasis_cd_session");
+        updateCdUI();
+        closeCdModal();
+        showToast("Sesión cerrada.");
+      });
+    }
+
+    updateCdUI();
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeAllDropdowns(null);
+        closeCdModal();
         if (panelSearch) panelSearch.classList.remove("open");
         if (btnSearch) btnSearch.setAttribute("aria-expanded", "false");
         if (panelA11y) panelA11y.classList.remove("open");
