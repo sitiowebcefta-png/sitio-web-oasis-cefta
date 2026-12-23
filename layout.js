@@ -587,7 +587,7 @@
       }
 
       @media (max-width: 1120px) {
-        .oasis-menu-toggle { display: inline-flex; }
+        .oasis-menu-toggle { display: inline-flex; flex-shrink: 0; }
         .oasis-h-brand span { display: none; }
         .oasis-nav {
           display: none;
@@ -595,29 +595,49 @@
           top: 100%;
           left: 0;
           right: 0;
+          width: 100%;
+          max-width: 100%;
           background: #ffffff;
           border-top: 1px solid var(--oh-border);
           border-bottom: 2px solid var(--oh-burgundy);
           box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
-          padding: 14px 20px 22px;
+          padding: 12px 16px 22px;
           max-height: calc(100vh - 68px);
           overflow-y: auto;
+          overflow-x: hidden;
           justify-content: flex-start;
         }
         .oasis-nav.open { display: block; animation: oh-slide 0.2s ease; }
-        .oasis-nav-list { flex-direction: column; align-items: stretch; gap: 4px; }
-        .oasis-nav-link { width: 100%; justify-content: space-between; padding: 11px 12px; font-size: 0.95rem; }
+        .oasis-nav-list {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 4px;
+          width: 100%;
+        }
+        .oasis-nav-item {
+          width: 100%;
+          min-width: 0;
+        }
+        .oasis-nav-link {
+          width: 100%;
+          justify-content: space-between;
+          padding: 11px 10px;
+          font-size: 0.95rem;
+          white-space: normal;
+        }
         .oasis-dropdown,
         .oasis-dropdown.cols-2 {
           position: static;
-          min-width: 100%;
+          width: auto;
+          min-width: 0;
+          max-width: 100%;
           display: none;
           grid-template-columns: 1fr;
           box-shadow: none;
           border: 0;
           border-left: 3px solid var(--oh-burgundy);
           border-radius: 0;
-          margin: 4px 0 8px 12px;
+          margin: 4px 0 8px 10px;
           padding: 4px 0 4px 10px;
           opacity: 1;
           visibility: visible;
@@ -628,7 +648,15 @@
       }
 
       @media (max-width: 600px) {
+        .oasis-header-inner { padding: 8px 10px; gap: 6px; }
+        .oasis-h-logo img { height: 32px; }
+        .oasis-h-brand strong { font-size: 0.84rem; }
+        .oasis-h-actions { gap: 4px; }
+        .oasis-icon-btn { width: 31px; height: 31px; font-size: 0.8rem; }
+        .oasis-cd-btn { padding: 6px 8px; }
         .oasis-cd-btn .cd-txt { display: none; }
+        .oasis-cta-buzon { padding: 6px 8px; font-size: 0.74rem; }
+        .oasis-menu-toggle { width: 34px; height: 34px; }
       }
 
       /* ===== FOOTER / PIE DE PÁGINA ===== */
