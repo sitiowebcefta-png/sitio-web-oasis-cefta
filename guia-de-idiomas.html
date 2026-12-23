@@ -1,0 +1,1089 @@
+<style>
+  .oasis-idiomas-full {
+    --oasis-burgundy: #7a0e19;
+    --oasis-burgundy-dark: #5c0912;
+    --oasis-green: #0d6355;
+    --oasis-green-dark: #073b33;
+    --oasis-text: #1c1e21;
+    --oasis-muted: #5a6069;
+    --oasis-border: #e5e7eb;
+    --oasis-bg: #ffffff;
+    --oasis-soft: #f8f9fa;
+    --oasis-dark: #1a1a1a;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--oasis-text);
+    background: var(--oasis-bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+
+  .oasis-idiomas-full * { box-sizing: border-box; }
+  .oasis-idiomas-full h1, .oasis-idiomas-full h2, .oasis-idiomas-full h3, .oasis-idiomas-full h4 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .oidi-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .oidi-sec { padding: 64px 0; }
+  .oidi-sec-white { background: #ffffff; }
+  .oidi-sec-soft { background: var(--oasis-soft); }
+
+  /* HERO */
+  .oidi-hero {
+    width: 100%;
+    background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
+    color: #ffffff;
+    padding: 72px 24px 64px 24px;
+    text-align: left !important;
+  }
+  .oidi-hero-grid {
+    display: grid; grid-template-columns: 1.35fr 0.78fr; gap: 40px; align-items: center;
+  }
+  .oidi-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .oidi-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .oidi-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
+  .oidi-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
+  .oidi-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 650px; }
+  .oidi-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .oidi-hero-card {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 18px; padding: 26px 22px; color: #fff; text-align: left;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+  }
+  .oidi-hero-card-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; background: var(--oasis-green); color: #fff;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .oidi-hero-card h3 { margin: 0 0 8px 0; font-size: 1.28rem; font-weight: 800; color: #fff; }
+  .oidi-hero-card p { margin: 0 0 14px 0; font-size: 0.9rem; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+  .oidi-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
+  .oidi-wave svg { display: block; width: 100%; height: 72px; }
+
+  /* BOTONES */
+  .oidi-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 10px; font-weight: 700; text-decoration: none;
+    padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
+    border: 1.5px solid transparent; cursor: pointer;
+  }
+  .oidi-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .oidi-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
+  .oidi-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
+  .oidi-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
+  .oidi-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .oidi-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
+
+  /* AUDIO BUTTONS */
+  .oidi-audio-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+    background: #fff; border: 1px solid var(--oasis-border); border-radius: 14px;
+    padding: 12px 18px; max-width: 720px; margin: 0 auto 20px auto; font-size: 0.88rem; color: var(--oasis-muted);
+  }
+  .oidi-speak-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #eaf4f2; color: var(--oasis-green-dark); border: 1px solid #b7dfd8;
+    border-radius: 8px; padding: 2px 8px; font-size: 0.75rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease; margin-left: 5px; vertical-align: middle;
+  }
+  .oidi-speak-btn:hover { background: var(--oasis-green); color: #fff; border-color: var(--oasis-green); }
+  .oidi-speak-btn.speaking { background: var(--oasis-burgundy); color: #fff; border-color: var(--oasis-burgundy); }
+  .oidi-speed-btn {
+    background: #f3f4f6; border: 1px solid #d1d5db; color: var(--oasis-text);
+    border-radius: 8px; padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .oidi-speed-btn.active { background: var(--oasis-burgundy); color: #fff; border-color: var(--oasis-burgundy); }
+
+  /* ENCABEZADOS */
+  .oidi-head { text-align: center; max-width: 780px; margin: 0 auto 30px auto; }
+  .oidi-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
+  .oidi-eyebrow.green { color: var(--oasis-green); }
+  .oidi-title { font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
+  .oidi-sub { font-size: 0.98rem; color: var(--oasis-muted); margin: 0; line-height: 1.55; }
+
+  /* GRILLAS */
+  .oidi-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .oidi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  /* TARJETAS */
+  .oidi-card {
+    background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
+    border-radius: 16px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035); text-align: left;
+  }
+  .oidi-card.green { border-top-color: var(--oasis-green); }
+  .oidi-card h3 { margin: 0 0 10px 0; font-size: 1.15rem; font-weight: 800; color: var(--oasis-text); }
+  .oidi-card h4 { margin: 12px 0 6px 0; font-size: 0.96rem; font-weight: 700; color: var(--oasis-burgundy); }
+  .oidi-card.green h4 { color: var(--oasis-green); }
+  .oidi-card p, .oidi-card li { margin: 0 0 7px 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
+  .oidi-card ul, .oidi-card ol { margin: 6px 0 0 0; padding-left: 18px; }
+
+  .oidi-note {
+    background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green);
+    border-radius: 12px; padding: 14px 18px; font-size: 0.9rem; color: var(--oasis-muted);
+    margin: 0 auto 28px auto; max-width: 980px; line-height: 1.55;
+  }
+
+  /* TABLAS */
+  .oidi-table-wrap {
+    width: 100%; overflow-x: auto; background: #fff; border: 1px solid var(--oasis-border);
+    border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.03); margin-bottom: 22px;
+  }
+  .oidi-table {
+    width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; min-width: 620px;
+  }
+  .oidi-table thead th {
+    background: var(--oasis-burgundy); color: #fff; font-weight: 700;
+    padding: 13px 16px; font-family: "Outfit", sans-serif; letter-spacing: 0.02em;
+  }
+  .oidi-table.green thead th { background: var(--oasis-green); }
+  .oidi-table tbody td {
+    padding: 12px 16px; border-bottom: 1px solid var(--oasis-border); color: var(--oasis-text); vertical-align: top; line-height: 1.5;
+  }
+  .oidi-table tbody tr:last-child td { border-bottom: 0; }
+  .oidi-table tbody tr:nth-child(even) { background: #fafafa; }
+  .oidi-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem; background: #f3f4f6; padding: 2px 6px; border-radius: 5px; color: #1f2937;
+  }
+
+  /* PESTAÑAS IDIOMAS */
+  .oidi-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
+  .oidi-tab {
+    padding: 11px 22px; border-radius: 999px; border: 1.5px solid var(--oasis-border);
+    background: #fff; color: var(--oasis-muted); font-size: 0.94rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .oidi-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+  .oidi-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .oidi-panel { display: none; }
+  .oidi-panel.active { display: block; animation: oidi-fade 0.25s ease; }
+  @keyframes oidi-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* BUSCADOR */
+  .oidi-search-wrap { position: relative; max-width: 720px; margin: 0 auto 18px auto; }
+  .oidi-search-input {
+    width: 100%; padding: 12px 18px 12px 44px; border-radius: 999px;
+    border: 1px solid #d1d5db; font-size: 0.95rem; outline: none; background: #fff;
+  }
+  .oidi-search-input:focus { border-color: var(--oasis-green); box-shadow: 0 0 0 3px rgba(13,99,85,0.12); }
+  .oidi-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--oasis-muted); pointer-events: none; }
+
+  .oidi-sub-title {
+    font-size: 1.28rem; font-weight: 800; color: var(--oasis-text); margin: 32px 0 12px 0;
+    padding-left: 12px; border-left: 4px solid var(--oasis-burgundy);
+  }
+  .oidi-sub-title.green { border-left-color: var(--oasis-green); }
+  .oidi-block-search.hidden { display: none; }
+
+  /* LABORATORIO DE TRADUCCIÓN */
+  .oidi-tr-box {
+    background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 18px;
+    padding: 24px; max-width: 980px; margin: 0 auto;
+  }
+  .oidi-tr-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .oidi-select {
+    padding: 9px 14px; border-radius: 10px; border: 1px solid #d1d5db; background: #fff;
+    font-size: 0.9rem; font-weight: 600; color: var(--oasis-text);
+  }
+  .oidi-textarea {
+    width: 100%; min-height: 110px; padding: 14px; border-radius: 12px;
+    border: 1px solid #d1d5db; font-size: 0.95rem; font-family: inherit; resize: vertical; background: #fff;
+  }
+  .oidi-tr-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .oidi-preset-btn {
+    background: #fff; border: 1px solid var(--oasis-border); color: var(--oasis-muted);
+    padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .oidi-preset-btn:hover { border-color: var(--oasis-green); color: var(--oasis-green); }
+  .oidi-tr-result {
+    margin-top: 14px; background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
+    border-radius: 12px; padding: 14px 18px; font-size: 0.94rem; color: var(--oasis-text);
+  }
+
+  /* RUTINA SEMANAL */
+  .oidi-day-pill {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+    background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 8px;
+  }
+  .oidi-card.green .oidi-day-pill { background: #eaf4f2; color: var(--oasis-green); }
+
+  @media (max-width: 960px) {
+    .oidi-hero { text-align: center !important; }
+    .oidi-hero-grid { grid-template-columns: 1fr; }
+    .oidi-badges, .oidi-hero-btns { justify-content: center !important; }
+    .oidi-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .oidi-grid-3, .oidi-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="oasis-idiomas-full">
+  <!-- HERO -->
+  <section class="oidi-hero">
+    <div class="oidi-container">
+      <div class="oidi-hero-grid">
+        <div>
+          <div class="oidi-badges">
+            <span class="oidi-badge">Recursos Académicos • CEFTA</span>
+            <span class="oidi-badge">Audio TTS + Secciones Ampliadas</span>
+          </div>
+          <h1>Manual de Idiomas para Turismo</h1>
+          <p class="oidi-hero-sub">Fonética con audio, tiempos verbales, saludos, números ampliados, preguntas, vocabulario y verbos separados</p>
+          <p class="oidi-hero-lead">
+            Escuchá la pronunciación en voz alta en inglés, portugués y francés, regulá la velocidad de práctica y consultá cada bloque por separado (regulares, irregulares, cardinales, ordinales, horas, tarifas y más).
+          </p>
+          <div class="oidi-hero-btns">
+            <a href="#manual-idiomas" class="oidi-btn oidi-btn-green">Practicar fonética con audio</a>
+            <a href="#laboratorio-traduccion" class="oidi-btn oidi-btn-white-out">Abrir traductor y frases</a>
+          </div>
+        </div>
+        <div class="oidi-hero-card">
+          <span class="oidi-hero-card-tag">Práctica auditiva</span>
+          <h3>Voz nativa del navegador</h3>
+          <p>Cada ejemplo, número, pregunta y verbo tiene botón <strong>🔊 Escuchar</strong>. Usá <strong>0.7x</strong> para entrenar el oído y <strong>1.0x</strong> para ritmo real.</p>
+          <a href="#comparativa-idiomas" class="oidi-btn oidi-btn-white-out" style="width:100%;">Ver tabla comparativa →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="oidi-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#5c0912" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <!-- TABLA COMPARATIVA -->
+  <section class="oidi-sec oidi-sec-white" id="comparativa-idiomas">
+    <div class="oidi-container">
+      <div class="oidi-head">
+        <span class="oidi-eyebrow">Visión panorámica</span>
+        <h2 class="oidi-title">Tabla comparativa rápida de uso en turismo</h2>
+        <p class="oidi-sub">Qué priorizar en la atención diaria y qué formas reservar para registros formales o escritos.</p>
+      </div>
+
+      <div class="oidi-note">
+        <strong>Nota de alcance:</strong> En los tres idiomas se listan tanto los tiempos activos de uso cotidiano/profesional como los literarios, formales o arcaicos (por ejemplo, pretérito anterior o futuro del subjuntivo en portugués, <em>passé simple</em> o <em>imparfait du subjonctif</em> en francés, y formas <em>perfect progressive / subjunctive</em> en inglés).
+      </div>
+
+      <div class="oidi-table-wrap">
+        <table class="oidi-table">
+          <thead>
+            <tr>
+              <th>Idioma</th>
+              <th>Base operativa (A2–B1)</th>
+              <th>Tiempos de mayor peso en servicio</th>
+              <th>Tiempos pasivos / formales / literarios</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>🇬🇧 Inglés</strong></td>
+              <td>Present Simple, Present Continuous, Past Simple, modales</td>
+              <td>Present Continuous (reservas/agenda), Past Simple (historia), Present Perfect (experiencias), Future (going to / will)</td>
+              <td>Past Perfect Continuous, Future Perfect Continuous, Subjunctive formal</td>
+            </tr>
+            <tr>
+              <td><strong>🇧🇷 Portugués</strong></td>
+              <td>Presente, Pretérito Perfeito, Imperfeito, Futuro (ir + inf.)</td>
+              <td>Pretérito Perfeito (cierres), Imperfeito (descripción/cortesía), Futuro do Pretérito (<em>gostaria</em>)</td>
+              <td>Mais-que-perfeito simples, Futuro do Subjuntivo (muy vivo en Brasil), Pretérito Imperfeito do Subjuntivo</td>
+            </tr>
+            <tr>
+              <td><strong>🇫🇷 Francés</strong></td>
+              <td>Présent, Passé Composé, Imparfait, Futur Proche</td>
+              <td>Présent, Conditionnel présent (<em>je voudrais</em>), Impératif (<em>vous</em>), Passé Composé / Imparfait</td>
+              <td>Passé Simple, Subjonctif imparfait, Passé antérieur, Conditionnel passé 2e forme</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANUAL INTERACTIVO POR IDIOMA -->
+  <section class="oidi-sec oidi-sec-soft" id="manual-idiomas">
+    <div class="oidi-container">
+      <div class="oidi-head">
+        <span class="oidi-eyebrow green">Mapa completo + Audio</span>
+        <h2 class="oidi-title">Elegí un idioma para consultar y escuchar</h2>
+        <p class="oidi-sub">Hacé clic en <strong>🔊 Escuchar</strong> en cualquier palabra, número, pregunta, verbo o ejemplo.</p>
+      </div>
+
+      <div class="oidi-tabs" id="oidi-tabs">
+        <button type="button" class="oidi-tab active" data-lang="en">🇬🇧 1. Inglés</button>
+        <button type="button" class="oidi-tab" data-lang="pt">🇧🇷 2. Portugués</button>
+        <button type="button" class="oidi-tab" data-lang="fr">🇫🇷 3. Francés</button>
+      </div>
+
+      <div class="oidi-audio-bar">
+        <span>🎚️ <strong>Velocidad de audio:</strong></span>
+        <button type="button" class="oidi-speed-btn" data-rate="0.72">Lenta (0.7x)</button>
+        <button type="button" class="oidi-speed-btn active" data-rate="1">Normal (1.0x)</button>
+        <button type="button" class="oidi-speed-btn" id="oidi-stop-audio" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b;">⏹ Detener</button>
+      </div>
+
+      <div class="oidi-search-wrap">
+        <span class="oidi-search-icon">🔍</span>
+        <input type="text" id="oidi-search" class="oidi-search-input" placeholder="Buscar dentro de este idioma (ej: ordinales, regular, irregular, saludos, voucher)...">
+      </div>
+
+      <!-- ================= PANEL 1: INGLÉS ================= -->
+      <div class="oidi-panel active" id="panel-en">
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Fonética ampliada (con audio)</h3>
+          <div class="oidi-grid-3">
+            <div class="oidi-card">
+              <h4>Consonantes críticas</h4>
+              <ul>
+                <li><strong>/θ/:</strong> <em>think, thermal, bath</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="think, thermal, bath">🔊 Escuchar</button></li>
+                <li><strong>/ð/:</strong> <em>this, weather, itinerary</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="this, weather, itinerary">🔊 Escuchar</button></li>
+                <li><strong>/v/ vs /b/:</strong> <em>voucher, boat, arrival, able</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="voucher, boat, arrival, able">🔊 Escuchar</button></li>
+                <li><strong>/r/:</strong> <em>reservation, tour, currency</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="reservation, tour, currency">🔊 Escuchar</button></li>
+                <li><strong>/ŋ/:</strong> <em>booking, check-in, dining</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="booking, check-in, dining">🔊 Escuchar</button></li>
+              </ul>
+            </div>
+            <div class="oidi-card green">
+              <h4>Vocales y diptongos</h4>
+              <ul>
+                <li><strong>/iː/ vs /ɪ/:</strong> <em>seat, beach</em> vs <em>sit, bit</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="seat, beach, sit, bit">🔊 Escuchar</button></li>
+                <li><strong>/æ/ vs /ɛ/:</strong> <em>map, bag</em> vs <em>men, bed</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="map, bag, men, bed">🔊 Escuchar</button></li>
+                <li><strong>/ɒ/ o /ɑː/:</strong> <em>stop, card</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="stop, card">🔊 Escuchar</button></li>
+              </ul>
+            </div>
+            <div class="oidi-card">
+              <h4>Prosodia y enlace</h4>
+              <ul>
+                <li><strong>Linking:</strong> <em>check in, turn off, an hour</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="check in, turn off, an hour">🔊 Escuchar</button></li>
+                <li><strong>Flapping (US):</strong> <em>water, city, hotel</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="water, city, hotel">🔊 Escuchar</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Todos los tiempos verbales y fórmulas (Indicativo)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table green">
+              <thead>
+                <tr><th>Aspecto / Tiempo</th><th>Fórmula (Af / Neg / Int)</th><th>Uso turístico y ejemplo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Present Simple</strong></td><td><span class="oidi-code">S + V(s/es) / do/does</span></td><td><em>"The shuttle leaves at 6:00 AM."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="The shuttle leaves at 6:00 AM.">🔊</button></td></tr>
+                <tr><td><strong>Past Simple</strong></td><td><span class="oidi-code">S + V2/ed / did</span></td><td><em>"The museum opened in 1924."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="The museum opened in 1924.">🔊</button></td></tr>
+                <tr><td><strong>Future Simple</strong></td><td><span class="oidi-code">S + will + V</span></td><td><em>"I will call housekeeping."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="I will call housekeeping.">🔊</button></td></tr>
+                <tr><td><strong>Present Continuous</strong></td><td><span class="oidi-code">S + am/is/are + V-ing</span></td><td><em>"We are boarding in ten minutes."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="We are boarding in ten minutes.">🔊</button></td></tr>
+                <tr><td><strong>Past Continuous</strong></td><td><span class="oidi-code">S + was/were + V-ing</span></td><td><em>"It was raining when we arrived."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="It was raining when we arrived.">🔊</button></td></tr>
+                <tr><td><strong>Future Continuous</strong></td><td><span class="oidi-code">S + will be + V-ing</span></td><td><em>"At noon, we will be crossing the bridge."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="At noon, we will be crossing the bridge.">🔊</button></td></tr>
+                <tr><td><strong>Present Perfect</strong></td><td><span class="oidi-code">S + have/has + V3</span></td><td><em>"Have you visited the old quarter?"</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Have you visited the old quarter?">🔊</button></td></tr>
+                <tr><td><strong>Past Perfect</strong></td><td><span class="oidi-code">S + had + V3</span></td><td><em>"The train had left before we reached the station."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="The train had left before we reached the station.">🔊</button></td></tr>
+                <tr><td><strong>Future Perfect</strong></td><td><span class="oidi-code">S + will have + V3</span></td><td><em>"By 5 PM, they will have cleaned the suite."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="By 5 PM, they will have cleaned the suite.">🔊</button></td></tr>
+                <tr><td><strong>Present Perfect Cont.</strong></td><td><span class="oidi-code">S + have/has been + V-ing</span></td><td><em>"We have been waiting for forty minutes."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="We have been waiting for forty minutes.">🔊</button></td></tr>
+                <tr><td><strong>Past Perfect Cont.</strong></td><td><span class="oidi-code">S + had been + V-ing</span></td><td><em>"She had been walking all morning."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="She had been walking all morning.">🔊</button></td></tr>
+                <tr><td><strong>Future Perfect Cont.</strong></td><td><span class="oidi-code">S + will have been + V-ing</span></td><td><em>"By July, I will have been guiding for three years."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="By July, I will have been guiding for three years.">🔊</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Futuro idiomático, Modales, Condicionales, Subjuntivo y Fórmulas</h3>
+          <div class="oidi-grid-2">
+            <div class="oidi-card">
+              <h4>Estructuras clave</h4>
+              <ul>
+                <li><strong>Be going to:</strong> <em>"It's going to rain; take an umbrella."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="It's going to rain; take an umbrella.">🔊</button></li>
+                <li><strong>Cortesía:</strong> <em>"Could I see your passport?"</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Could I see your passport?">🔊</button></li>
+                <li><strong>Norma:</strong> <em>"Guests must vacate by 11."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Guests must vacate by 11.">🔊</button></li>
+                <li><strong>Would:</strong> <em>"I would recommend the tasting menu."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="I would recommend the tasting menu.">🔊</button></li>
+                <li><strong>Pasiva:</strong> <em>"Breakfast is served from 7 to 10."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Breakfast is served from 7 to 10.">🔊</button></li>
+                <li><strong>Subjuntivo formal:</strong> <em>"The concierge recommended that the guest arrive early."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="The concierge recommended that the guest arrive early.">🔊</button></li>
+              </ul>
+            </div>
+            <div class="oidi-card green">
+              <h4>Fórmulas y Ejercicios</h4>
+              <ul>
+                <li><strong>Recepción:</strong> <em>Good morning. Welcome to our hotel. How may I assist you?</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Good morning. Welcome to our hotel. How may I assist you?">🔊</button></li>
+                <li><strong>Incidencias:</strong> <em>I sincerely apologize for the inconvenience.</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="I sincerely apologize for the inconvenience.">🔊</button></li>
+                <li><strong>Guiado:</strong> <em>On your left, you'll notice the historic square.</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="On your left, you'll notice the historic square.">🔊</button></li>
+              </ul>
+              <ol>
+                <li><strong>Matriz de tiempos:</strong> 12 oraciones con <em>book</em> en presente, pasado y futuro.</li>
+                <li><strong>Pasiva de políticas:</strong> 6 reglas hoteleras en voz pasiva.</li>
+                <li><strong>Roleplay de contingencia:</strong> <em>overbooking</em> con Past Continuous, Present Perfect y <em>would</em>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEPARADO: SALUDOS -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Saludos y cortesía (Inglés)</h3>
+          <div class="oidi-card green">
+            <ul>
+              <li><em>Good morning / Good afternoon / Good evening / Good night</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Good morning, good afternoon, good evening, good night">🔊</button></li>
+              <li><em>Hello / Hi / How are you doing? / Pleased to meet you</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Hello, hi, how are you doing? Pleased to meet you">🔊</button></li>
+              <li><em>Thank you so much / You're welcome / Excuse me / I'm sorry</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Thank you so much, you're welcome, excuse me, I'm sorry">🔊</button></li>
+              <li><em>Have a safe trip / Enjoy your stay / See you later</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Have a safe trip, enjoy your stay, see you later">🔊</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SEPARADO: NÚMEROS AMPLIADOS -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Números ampliados, ordinales, horas y tarifas (Inglés)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table">
+              <thead><tr><th>Categoría</th><th>Expresiones</th><th>Audio</th></tr></thead>
+              <tbody>
+                <tr><td><strong>0–10</strong></td><td>zero, one, two, three, four, five, six, seven, eight, nine, ten</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="zero, one, two, three, four, five, six, seven, eight, nine, ten">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>11–20</strong></td><td>eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Decenas</strong></td><td>thirty, forty, fifty, sixty, seventy, eighty, ninety</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="thirty, forty, fifty, sixty, seventy, eighty, ninety">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Centenas / Miles</strong></td><td>one hundred, two hundred, five hundred, one thousand, ten thousand, one million</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="one hundred, two hundred, five hundred, one thousand, ten thousand, one million">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Ordinales</strong></td><td>first (1st), second (2nd), third (3rd), fourth (4th), fifth (5th), tenth (10th), twentieth (20th)</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="first, second, third, fourth, fifth, tenth, twentieth">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Horas y tarifas</strong></td><td>half past three (3:30), quarter to five (4:45), twenty-five dollars, one fifty</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="half past three, quarter to five, twenty-five dollars, one fifty">🔊 Escuchar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SEPARADO: PREGUNTAS COTIDIANAS -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Preguntas cotidianas en turismo (Inglés)</h3>
+          <div class="oidi-card green">
+            <ul>
+              <li><em>Where is the restroom / train station / bus stop?</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Where is the restroom? Where is the train station? Where is the bus stop?">🔊</button></li>
+              <li><em>How much is the ticket / room per night?</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="How much is the ticket? How much is the room per night?">🔊</button></li>
+              <li><em>What time does the museum open / close?</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="What time does the museum open? What time does the museum close?">🔊</button></li>
+              <li><em>Do you accept credit cards / cash? / Is breakfast included?</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Do you accept credit cards or cash? Is breakfast included?">🔊</button></li>
+              <li><em>Can I have a vegetarian / gluten-free option? / What's the Wi-Fi password?</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="Can I have a vegetarian or gluten-free option? What's the Wi-Fi password?">🔊</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SEPARADO: VOCABULARIO -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Vocabulario turístico por rubro (Inglés)</h3>
+          <div class="oidi-grid-2">
+            <div class="oidi-card">
+              <h4>Hotelería y Guiado</h4>
+              <ul>
+                <li><em>check-in, check-out, suite, deposit, luggage, wake-up call</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="check-in, check-out, suite, deposit, luggage, wake-up call">🔊</button></li>
+                <li><em>landmark, viewpoint, audio guide, departure, itinerary</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="landmark, viewpoint, audio guide, departure, itinerary">🔊</button></li>
+              </ul>
+            </div>
+            <div class="oidi-card green">
+              <h4>Gastronomía y Transporte</h4>
+              <ul>
+                <li><em>starter, main course, dessert, bill, tip, allergy</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="starter, main course, dessert, bill, tip, allergy">🔊</button></li>
+                <li><em>platform, gate, boarding pass, shuttle, pharmacy</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="platform, gate, boarding pass, shuttle, pharmacy">🔊</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEPARADO: VERBOS REGULARES -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Verbos cotidianos REGULARES más usados (Inglés)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table green">
+              <thead><tr><th>Infinitivo</th><th>Pasado (-ed)</th><th>Significado</th><th>Audio</th></tr></thead>
+              <tbody>
+                <tr><td>book</td><td>booked</td><td>reservar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="book, booked">🔊</button></td></tr>
+                <tr><td>confirm</td><td>confirmed</td><td>confirmar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="confirm, confirmed">🔊</button></td></tr>
+                <tr><td>cancel</td><td>canceled / cancelled</td><td>cancelar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="cancel, canceled">🔊</button></td></tr>
+                <tr><td>visit</td><td>visited</td><td>visitar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="visit, visited">🔊</button></td></tr>
+                <tr><td>walk</td><td>walked</td><td>caminar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="walk, walked">🔊</button></td></tr>
+                <tr><td>wait</td><td>waited</td><td>esperar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="wait, waited">🔊</button></td></tr>
+                <tr><td>help</td><td>helped</td><td>ayudar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="help, helped">🔊</button></td></tr>
+                <tr><td>need</td><td>needed</td><td>necesitar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="need, needed">🔊</button></td></tr>
+                <tr><td>ask</td><td>asked</td><td>preguntar / pedir</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="ask, asked">🔊</button></td></tr>
+                <tr><td>arrive</td><td>arrived</td><td>llegar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="arrive, arrived">🔊</button></td></tr>
+                <tr><td>check</td><td>checked</td><td>revisar / verificar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="check, checked">🔊</button></td></tr>
+                <tr><td>enjoy</td><td>enjoyed</td><td>disfrutar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="enjoy, enjoyed">🔊</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SEPARADO: VERBOS IRREGULARES -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Verbos cotidianos IRREGULARES más usados (Inglés)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table">
+              <thead><tr><th>Base</th><th>Pasado (V2)</th><th>Participio (V3)</th><th>Significado</th><th>Audio</th></tr></thead>
+              <tbody>
+                <tr><td>be</td><td>was / were</td><td>been</td><td>ser / estar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="be, was, been">🔊</button></td></tr>
+                <tr><td>have</td><td>had</td><td>had</td><td>tener / haber</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="have, had, had">🔊</button></td></tr>
+                <tr><td>do</td><td>did</td><td>done</td><td>hacer</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="do, did, done">🔊</button></td></tr>
+                <tr><td>go</td><td>went</td><td>gone</td><td>ir</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="go, went, gone">🔊</button></td></tr>
+                <tr><td>get</td><td>got</td><td>got / gotten</td><td>conseguir / llegar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="get, got, gotten">🔊</button></td></tr>
+                <tr><td>take</td><td>took</td><td>taken</td><td>tomar / llevar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="take, took, taken">🔊</button></td></tr>
+                <tr><td>come</td><td>came</td><td>come</td><td>venir</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="come, came, come">🔊</button></td></tr>
+                <tr><td>see</td><td>saw</td><td>seen</td><td>ver</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="see, saw, seen">🔊</button></td></tr>
+                <tr><td>pay</td><td>paid</td><td>paid</td><td>pagar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="pay, paid, paid">🔊</button></td></tr>
+                <tr><td>speak</td><td>spoke</td><td>spoken</td><td>hablar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="speak, spoke, spoken">🔊</button></td></tr>
+                <tr><td>leave</td><td>left</td><td>left</td><td>salir / dejar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="leave, left, left">🔊</button></td></tr>
+                <tr><td>find</td><td>found</td><td>found</td><td>encontrar</td><td><button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="find, found, found">🔊</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PANEL 2: PORTUGUÉS ================= -->
+      <div class="oidi-panel" id="panel-pt">
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Fonética ampliada (con audio)</h3>
+          <div class="oidi-grid-3">
+            <div class="oidi-card"><h4>Nasales</h4><ul><li><em>informação, conexões, mãe</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="informação, conexões, mãe">🔊 Escuchar</button></li></ul></div>
+            <div class="oidi-card green"><h4>Consonantes clave</h4><ul><li><em>hotel, terminal, dia, noite</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="hotel, terminal, dia, noite">🔊 Escuchar</button></li></ul></div>
+            <div class="oidi-card"><h4>Vocales abiertas vs. cerradas</h4><ul><li><em>avó</em> vs. <em>avô</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="avó, avô">🔊 Escuchar</button></li></ul></div>
+          </div>
+        </div>
+
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Todos los tiempos verbales y fórmulas (Indicativo)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table green">
+              <thead><tr><th>Tiempo</th><th>Fórmula / Base</th><th>Uso turístico y ejemplo</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Presente</strong></td><td><span class="oidi-code">Raíz + -o/-a/-e</span></td><td><em>"O café da manhã começa às sete."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="O café da manhã começa às sete.">🔊</button></td></tr>
+                <tr><td><strong>Pretérito Perfeito</strong></td><td>Acción concluida</td><td><em>"Eu já enviei o voucher."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Eu já enviei o voucher.">🔊</button></td></tr>
+                <tr><td><strong>Pretérito Imperfeito</strong></td><td><span class="oidi-code">-ava / -ia</span></td><td><em>"Queria uma mesa na varanda."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Queria uma mesa na varanda.">🔊</button></td></tr>
+                <tr><td><strong>Mais-que-perfeito</strong></td><td><span class="oidi-code">-ara / -era / -ira</span></td><td><em>"O guia já chegara antes do grupo."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="O guia já chegara antes do grupo.">🔊</button></td></tr>
+                <tr><td><strong>Futuro do Presente</strong></td><td><span class="oidi-code">Inf. + -ei/-á/-ão</span></td><td><em>"O museu abrirá em breve."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="O museu abrirá em breve.">🔊</button></td></tr>
+                <tr><td><strong>Futuro do Pretérito</strong></td><td><span class="oidi-code">Inf. + -ia/-íamos</span></td><td><em>"Eu gostaria de confirmar o traslado."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Eu gostaria de confirmar o traslado.">🔊</button></td></tr>
+                <tr><td><strong>Perfeito Composto</strong></td><td><span class="oidi-code">ter (pres.) + part.</span></td><td><em>"Tenho trabalhado muito esta semana."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Tenho trabalhado muito esta semana.">🔊</button></td></tr>
+                <tr><td><strong>Mais-que-perf. Comp.</strong></td><td><span class="oidi-code">ter/haver (imp.) + part.</span></td><td><em>"Já tínhamos reservado o passeio."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Já tínhamos reservado o passeio.">🔊</button></td></tr>
+                <tr><td><strong>Futuro Composto</strong></td><td><span class="oidi-code">ter/haver (fut.) + part.</span></td><td><em>"Até às 18h, já terão feito o check-in."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Até às 18h, já terão feito o check-in.">🔊</button></td></tr>
+                <tr><td><strong>Futuro Pret. Comp.</strong></td><td><span class="oidi-code">ter/haver (cond.) + part.</span></td><td><em>"Teríamos trocado o quarto se houvesse vaga."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Teríamos trocado o quarto se houvesse vaga.">🔊</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Subjuntivo, Fórmulas y Ejercicios</h3>
+          <div class="oidi-grid-2">
+            <div class="oidi-card">
+              <h4>Subjuntivo y Perífrasis</h4>
+              <ul>
+                <li><strong>Presente Subj.:</strong> <em>"Espero que vocês aproveitem o passeio."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Espero que vocês aproveitem o passeio.">🔊</button></li>
+                <li><strong>Imperfeito Subj.:</strong> <em>"Se chovesse, cancelaríamos a trilha."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Se chovesse, cancelaríamos a trilha.">🔊</button></li>
+                <li><strong>Futuro Subj.:</strong> <em>"Quando chegarem ao hotel, procurem a recepção."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Quando chegarem ao hotel, procurem a recepção.">🔊</button></li>
+                <li><strong>Progresiva (BR):</strong> <em>"Estou verificando a reserva."</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Estou verificando a reserva.">🔊</button></li>
+              </ul>
+            </div>
+            <div class="oidi-card green">
+              <h4>Servicio y Ejercicios</h4>
+              <ul>
+                <li><strong>Recepción:</strong> <em>Bom dia. Sejam bem-vindos. Em que posso ajudar?</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Bom dia. Sejam bem-vindos. Em que posso ajudar?">🔊</button></li>
+                <li><strong>Incidencia:</strong> <em>Peço desculpas pelo transtorno; vou verificar imediatamente.</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Peço desculpas pelo transtorno; vou verificar imediatamente.">🔊</button></li>
+              </ul>
+              <ol>
+                <li><strong>Trampa del perfeito composto:</strong> contraste con pasado puntual.</li>
+                <li><strong>Futuro do subjuntivo:</strong> 5 instrucciones con <em>quando</em> y <em>se</em>.</li>
+                <li><strong>Falsos cognados:</strong> reescribir menú sin <em>exquisito, escritório, propina</em>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEPARADO: SALUDOS PT -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Saludos y cortesía (Portugués)</h3>
+          <div class="oidi-card green">
+            <ul>
+              <li><em>Bom dia / Boa tarde / Boa noite / Oi / Olá</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Bom dia, boa tarde, boa noite, oi, olá">🔊</button></li>
+              <li><em>Tudo bem? / Como vai? / Muito prazer</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Tudo bem? Como vai? Muito prazer">🔊</button></li>
+              <li><em>Muito obrigado(a) / De nada / Com licença / Desculpe</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Muito obrigado, de nada, com licença, desculpe">🔊</button></li>
+              <li><em>Boa viagem / Bom retorno / Até logo</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Boa viagem, bom retorno, até logo">🔊</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SEPARADO: NÚMEROS PT -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Números ampliados, ordinales, horas y tarifas (Portugués)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table">
+              <thead><tr><th>Categoría</th><th>Expresiones</th><th>Audio</th></tr></thead>
+              <tbody>
+                <tr><td><strong>0–10</strong></td><td>zero, um/uma, dois/duas, três, quatro, cinco, seis, sete, oito, nove, dez</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="zero, um, dois, três, quatro, cinco, seis, sete, oito, nove, dez">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>11–20</strong></td><td>onze, doze, treze, quatorze, quinze, dezesseis, dezessete, dezoito, dezenove, vinte</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="onze, doze, treze, quatorze, quinze, dezesseis, dezessete, dezoito, dezenove, vinte">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Decenas</strong></td><td>trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Centenas / Miles</strong></td><td>cem, cento e vinte, duzentos, quinhentos, mil, dez mil, um milhão</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="cem, cento e vinte, duzentos, quinhentos, mil, dez mil, um milhão">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Ordinales</strong></td><td>primeiro, segundo, terceiro, quarto, quinto, décimo, vigésimo</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="primeiro, segundo, terceiro, quarto, quinto, décimo, vigésimo">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Horas y tarifas</strong></td><td>três e meia (3:30), quinze para as cinco (4:45), duzentos reais</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="três e meia, quinze para as cinco, duzentos reais">🔊 Escuchar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SEPARADO: PREGUNTAS PT -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Preguntas cotidianas en turismo (Portugués)</h3>
+          <div class="oidi-card green">
+            <ul>
+              <li><em>Onde fica o banheiro / a rodoviária / o ponto de ônibus?</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Onde fica o banheiro? Onde fica a rodoviária?">🔊</button></li>
+              <li><em>Quanto custa o ingresso / a diária?</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Quanto custa o ingresso? Quanto custa a diária?">🔊</button></li>
+              <li><em>Que horas abre / fecha o museu?</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Que horas abre o museu? Que horas fecha?">🔊</button></li>
+              <li><em>Aceita cartão / dinheiro? / Café da manhã está incluído?</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Aceita cartão ou dinheiro? O café da manhã está incluído?">🔊</button></li>
+              <li><em>Tem opção vegetariana / sem glúten? / Qual é a senha do Wi-Fi?</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="Tem opção vegetariana ou sem glúten? Qual é a senha do Wi-Fi?">🔊</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SEPARADO: VOCABULARIO PT -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Vocabulario turístico por rubro (Portugués)</h3>
+          <div class="oidi-grid-2">
+            <div class="oidi-card">
+              <h4>Hotelería y Guiado</h4>
+              <ul>
+                <li><em>diária, quarto, chave, bagagem, café da manhã, recepção</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="diária, quarto, chave, bagagem, café da manhã, recepção">🔊</button></li>
+                <li><em>mirante, trilha, roteiro, embarque, patrimônio</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="mirante, trilha, roteiro, embarque, patrimônio">🔊</button></li>
+              </ul>
+            </div>
+            <div class="oidi-card green">
+              <h4>Gastronomía y Transporte</h4>
+              <ul>
+                <li><em>entrada, prato principal, sobremesa, conta, gorjeta</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="entrada, prato principal, sobremesa, conta, gorjeta">🔊</button></li>
+                <li><em>plataforma, portão, traslado, farmácia, balsa</em> <button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="plataforma, portão, traslado, farmácia, balsa">🔊</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEPARADO: VERBOS REGULARES PT -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Verbos cotidianos REGULARES más usados (Portugués)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table green">
+              <thead><tr><th>Infinitivo</th><th>Conjugación / Uso</th><th>Significado</th><th>Audio</th></tr></thead>
+              <tbody>
+                <tr><td>reservar</td><td>eu reservo / reservei</td><td>reservar</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="reservar, reservei">🔊</button></td></tr>
+                <tr><td>confirmar</td><td>eu confirmo / confirmei</td><td>confirmar</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="confirmar, confirmei">🔊</button></td></tr>
+                <tr><td>cancelar</td><td>eu cancelo / cancelei</td><td>cancelar</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="cancelar, cancelei">🔊</button></td></tr>
+                <tr><td>visitar</td><td>eu visito / visitei</td><td>visitar</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="visitar, visitei">🔊</button></td></tr>
+                <tr><td>caminhar</td><td>eu caminho / caminhei</td><td>caminar</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="caminhar, caminhei">🔊</button></td></tr>
+                <tr><td>ajudar</td><td>eu ajudo / ajudei</td><td>ayudar</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="ajudar, ajudei">🔊</button></td></tr>
+                <tr><td>precisar</td><td>eu preciso / precisei</td><td>necesitar</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="precisar, precisei">🔊</button></td></tr>
+                <tr><td>perguntar</td><td>eu pergunto / perguntei</td><td>preguntar</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="perguntar, perguntei">🔊</button></td></tr>
+                <tr><td>comer</td><td>eu como / comi</td><td>comer</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="comer, comi">🔊</button></td></tr>
+                <tr><td>partir</td><td>eu parto / parti</td><td>partir / salir</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="partir, parti">🔊</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SEPARADO: VERBOS IRREGULARES PT -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Verbos cotidianos IRREGULARES más usados (Portugués)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table">
+              <thead><tr><th>Infinitivo</th><th>Presente (eu)</th><th>Pretérito Perfeito (eu)</th><th>Significado</th><th>Audio</th></tr></thead>
+              <tbody>
+                <tr><td>ser</td><td>sou</td><td>fui</td><td>ser (esencia)</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="ser, sou, fui">🔊</button></td></tr>
+                <tr><td>estar</td><td>estou</td><td>estive</td><td>estar / ubicarse</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="estar, estou, estive">🔊</button></td></tr>
+                <tr><td>ter</td><td>tenho</td><td>tive</td><td>tener / haber</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="ter, tenho, tive">🔊</button></td></tr>
+                <tr><td>ir</td><td>vou</td><td>fui</td><td>ir</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="ir, vou, fui">🔊</button></td></tr>
+                <tr><td>vir</td><td>venho</td><td>vim</td><td>venir</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="vir, venho, vim">🔊</button></td></tr>
+                <tr><td>fazer</td><td>faço</td><td>fiz</td><td>hacer</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="fazer, faço, fiz">🔊</button></td></tr>
+                <tr><td>dizer</td><td>digo</td><td>disse</td><td>decir</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="dizer, digo, disse">🔊</button></td></tr>
+                <tr><td>poder</td><td>posso</td><td>pude</td><td>poder</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="poder, posso, pude">🔊</button></td></tr>
+                <tr><td>ver</td><td>vejo</td><td>vi</td><td>ver</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="ver, vejo, vi">🔊</button></td></tr>
+                <tr><td>trazer</td><td>trago</td><td>trouxe</td><td>traer</td><td><button type="button" class="oidi-speak-btn" data-lang="pt-BR" data-text="trazer, trago, trouxe">🔊</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PANEL 3: FRANCÉS ================= -->
+      <div class="oidi-panel" id="panel-fr">
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Fonética ampliada (con audio)</h3>
+          <div class="oidi-grid-2">
+            <div class="oidi-card"><h4>Vocales y nasales</h4><ul><li><em>ici, été, père, table, menu</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="ici, été, père, table, menu">🔊 Escuchar</button></li><li><em>chambre, vin, bonjour</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="chambre, vin, bonjour">🔊 Escuchar</button></li></ul></div>
+            <div class="oidi-card green"><h4>Liaison y encadenamiento</h4><ul><li><em>les hôtels, vous avez, en avion</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="les hôtels, vous avez, en avion">🔊 Escuchar</button></li><li><em>une belle excursion</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="une belle excursion">🔊 Escuchar</button></li></ul></div>
+          </div>
+        </div>
+
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Todos los tiempos verbales y fórmulas (Indicativo)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table green">
+              <thead><tr><th>Tiempo</th><th>Fórmula / Base</th><th>Uso turístico y ejemplo</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Présent</strong></td><td><span class="oidi-code">-e, -es, -e, -ons, -ez, -ent</span></td><td><em>"Le petit déjeuner est servi à 7 h."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Le petit déjeuner est servi à 7 heures.">🔊</button></td></tr>
+                <tr><td><strong>Imparfait</strong></td><td><span class="oidi-code">nous -ons + -ais/-ions</span></td><td><em>"Je voulais réserver une chambre."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Je voulais réserver une chambre.">🔊</button></td></tr>
+                <tr><td><strong>Passé Composé</strong></td><td><span class="oidi-code">être/avoir + p.p.</span></td><td><em>"Nous avons visité le château."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Nous avons visité le château.">🔊</button></td></tr>
+                <tr><td><strong>Passé Simple</strong></td><td><span class="oidi-code">-ai, -is, -us, -ins</span></td><td><em>"Le roi fit construire ce palais."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Le roi fit construire ce palais.">🔊</button></td></tr>
+                <tr><td><strong>Futur Simple</strong></td><td><span class="oidi-code">Inf. + -ai/-ons/-ont</span></td><td><em>"Le guide vous attendra à l'entrée."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Le guide vous attendra à l'entrée.">🔊</button></td></tr>
+                <tr><td><strong>Conditionnel Présent</strong></td><td><span class="oidi-code">Fut. + imp.</span></td><td><em>"Je voudrais deux billets."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Je voudrais deux billets.">🔊</button></td></tr>
+                <tr><td><strong>Plus-que-parfait</strong></td><td><span class="oidi-code">être/avoir (imp.) + p.p.</span></td><td><em>"Ils avaient déjà annulé la visite."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Ils avaient déjà annulé la visite.">🔊</button></td></tr>
+                <tr><td><strong>Passé Antérieur</strong></td><td><span class="oidi-code">être/avoir (p.s.) + p.p.</span></td><td><em>"Lorsqu'il fut arrivé..."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Lorsqu'il fut arrivé.">🔊</button></td></tr>
+                <tr><td><strong>Futur Antérieur</strong></td><td><span class="oidi-code">être/avoir (fut.) + p.p.</span></td><td><em>"Quand vous aurez réglé la facture..."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Quand vous aurez réglé la facture.">🔊</button></td></tr>
+                <tr><td><strong>Conditionnel Passé</strong></td><td><span class="oidi-code">être/avoir (cond.) + p.p.</span></td><td><em>"Nous aurions préféré une vue sur mer."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Nous aurions préféré une vue sur mer.">🔊</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Subjuntivo, Fórmulas y Ejercicios</h3>
+          <div class="oidi-grid-2">
+            <div class="oidi-card">
+              <h4>Subjuntivo y Perífrasis</h4>
+              <ul>
+                <li><strong>Subjonctif Présent:</strong> <em>"Il faut que vous présentiez votre passeport."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Il faut que vous présentiez votre passeport.">🔊</button></li>
+                <li><strong>Subjonctif Passé:</strong> <em>"Je regrette que le train ait eu du retard."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Je regrette que le train ait eu du retard.">🔊</button></li>
+                <li><strong>Futur Proche:</strong> <em>"Nous allons commencer la visite."</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Nous allons commencer la visite.">🔊</button></li>
+              </ul>
+            </div>
+            <div class="oidi-card green">
+              <h4>Servicio y Ejercicios</h4>
+              <ul>
+                <li><strong>Recepción:</strong> <em>Bonjour. Bienvenue à l'hôtel. Puis-je vous renseigner ?</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Bonjour. Bienvenue à l'hôtel. Puis-je vous renseigner ?">🔊</button></li>
+                <li><strong>Pedidos:</strong> <em>Je voudrais de l'eau plate et des croissants.</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Je voudrais de l'eau plate et des croissants.">🔊</button></li>
+              </ul>
+              <ol>
+                <li><strong>Imparfait vs. Passé Composé:</strong> 5 líneas sobre un monumento.</li>
+                <li><strong>Escala de cortesía:</strong> reemplazar peticiones directas.</li>
+                <li><strong>Liaison y partitivos:</strong> completar <em>du / de la / de l' / des</em>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEPARADO: SALUDOS FR -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Saludos y cortesía (Francés)</h3>
+          <div class="oidi-card green">
+            <ul>
+              <li><em>Bonjour / Bonsoir / Salut / Bonne nuit</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Bonjour, bonsoir, salut, bonne nuit">🔊</button></li>
+              <li><em>Comment allez-vous ? / Ça va ? / Enchanté(e)</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Comment allez-vous ? Ça va ? Enchanté">🔊</button></li>
+              <li><em>Merci beaucoup / Je vous en prie / Excusez-moi</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Merci beaucoup, je vous en prie, excusez-moi">🔊</button></li>
+              <li><em>Bon voyage / Bon séjour / À bientôt</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Bon voyage, bon séjour, à bientôt">🔊</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SEPARADO: NÚMEROS FR -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Números ampliados, ordinales, horas y tarifas (Francés)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table">
+              <thead><tr><th>Categoría</th><th>Expresiones</th><th>Audio</th></tr></thead>
+              <tbody>
+                <tr><td><strong>0–10</strong></td><td>zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>11–20</strong></td><td>onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Decenas</strong></td><td>trente, quarante, cinquante, soixante, soixante-dix, quatre-vingts, quatre-vingt-dix</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="trente, quarante, cinquante, soixante, soixante-dix, quatre-vingts, quatre-vingt-dix">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Centenas / Miles</strong></td><td>cent, cent cinquante, deux cents, cinq cents, mille, dix mille, un million</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="cent, cent cinquante, deux cents, cinq cents, mille, dix mille, un million">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Ordinales</strong></td><td>premier/première, deuxième, troisième, quatrième, cinquième, dixième, vingtième</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="premier, deuxième, troisième, quatrième, cinquième, dixième, vingtième">🔊 Escuchar</button></td></tr>
+                <tr><td><strong>Horas y tarifas</strong></td><td>quinze heures trente (15:30), cinq heures moins le quart (4:45), quatre-vingts euros</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="quinze heures trente, cinq heures moins le quart, quatre-vingts euros">🔊 Escuchar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SEPARADO: PREGUNTAS FR -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Preguntas cotidianas en turismo (Francés)</h3>
+          <div class="oidi-card green">
+            <ul>
+              <li><em>Où sont les toilettes / la gare / l'arrêt de bus ?</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Où sont les toilettes ? Où est la gare ?">🔊</button></li>
+              <li><em>Combien coûte le billet / la nuitée ?</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Combien coûte le billet ? Combien coûte la nuitée ?">🔊</button></li>
+              <li><em>À quelle heure ouvre / ferme le musée ?</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="À quelle heure ouvre le musée ?">🔊</button></li>
+              <li><em>Acceptez-vous la carte / les espèces ? / Le petit déjeuner est inclus ?</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Acceptez-vous la carte ou les espèces ?">🔊</button></li>
+              <li><em>Avez-vous une option végétarienne / sans gluten ? / Quel est le mot de passe Wi-Fi ?</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="Avez-vous une option végétarienne ou sans gluten ?">🔊</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SEPARADO: VOCABULARIO FR -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Vocabulario turístico por rubro (Francés)</h3>
+          <div class="oidi-grid-2">
+            <div class="oidi-card">
+              <h4>Hotelería y Guiado</h4>
+              <ul>
+                <li><em>chambre, clé, bagages, petit déjeuner, réception, caution</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="chambre, clé, bagages, petit déjeuner, réception, caution">🔊</button></li>
+                <li><em>monument, itinéraire, départ, quartier, belvédère</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="monument, itinéraire, départ, quartier, belvédère">🔊</button></li>
+              </ul>
+            </div>
+            <div class="oidi-card green">
+              <h4>Gastronomía y Transporte</h4>
+              <ul>
+                <li><em>entrée, plat principal, dessert, addition, pourboire</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="entrée, plat principal, dessert, addition, pourboire">🔊</button></li>
+                <li><em>quai, porte, navette, pharmacie, correspondance</em> <button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="quai, porte, navette, pharmacie, correspondance">🔊</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEPARADO: VERBOS REGULARES FR -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title green">Verbos cotidianos REGULARES más usados (Francés)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table green">
+              <thead><tr><th>Infinitivo</th><th>Participio</th><th>Significado</th><th>Audio</th></tr></thead>
+              <tbody>
+                <tr><td>réserver</td><td>réservé</td><td>reservar</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="réserver, réservé">🔊</button></td></tr>
+                <tr><td>confirmer</td><td>confirmé</td><td>confirmar</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="confirmer, confirmé">🔊</button></td></tr>
+                <tr><td>annuler</td><td>annulé</td><td>cancelar</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="annuler, annulé">🔊</button></td></tr>
+                <tr><td>visiter</td><td>visité</td><td>visitar</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="visiter, visité">🔊</button></td></tr>
+                <tr><td>marcher</td><td>marché</td><td>caminar</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="marcher, marché">🔊</button></td></tr>
+                <tr><td>aider</td><td>aidé</td><td>ayudar</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="aider, aidé">🔊</button></td></tr>
+                <tr><td>demander</td><td>demandé</td><td>preguntar / pedir</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="demander, demandé">🔊</button></td></tr>
+                <tr><td>finir</td><td>fini</td><td>terminar</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="finir, fini">🔊</button></td></tr>
+                <tr><td>choisir</td><td>choisi</td><td>elegir</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="choisir, choisi">🔊</button></td></tr>
+                <tr><td>payer</td><td>payé</td><td>pagar</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="payer, payé">🔊</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SEPARADO: VERBOS IRREGULARES FR -->
+        <div class="oidi-block-search">
+          <h3 class="oidi-sub-title">Verbos cotidianos IRREGULARES más usados (Francés)</h3>
+          <div class="oidi-table-wrap">
+            <table class="oidi-table">
+              <thead><tr><th>Infinitivo</th><th>Présent (je)</th><th>Participio</th><th>Significado</th><th>Audio</th></tr></thead>
+              <tbody>
+                <tr><td>être</td><td>suis</td><td>été</td><td>ser / estar</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="être, suis, été">🔊</button></td></tr>
+                <tr><td>avoir</td><td>ai</td><td>eu</td><td>tener / haber</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="avoir, ai, eu">🔊</button></td></tr>
+                <tr><td>aller</td><td>vais</td><td>allé</td><td>ir</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="aller, vais, allé">🔊</button></td></tr>
+                <tr><td>faire</td><td>fais</td><td>fait</td><td>hacer</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="faire, fais, fait">🔊</button></td></tr>
+                <tr><td>venir</td><td>viens</td><td>venu</td><td>venir</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="venir, viens, venu">🔊</button></td></tr>
+                <tr><td>prendre</td><td>prends</td><td>pris</td><td>tomar / coger</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="prendre, prends, pris">🔊</button></td></tr>
+                <tr><td>vouloir</td><td>veux</td><td>voulu</td><td>querer</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="vouloir, veux, voulu">🔊</button></td></tr>
+                <tr><td>pouvoir</td><td>peux</td><td>pu</td><td>poder</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="pouvoir, peux, pu">🔊</button></td></tr>
+                <tr><td>voir</td><td>vois</td><td>vu</td><td>ver</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="voir, vois, vu">🔊</button></td></tr>
+                <tr><td>dire</td><td>dis</td><td>dit</td><td>decir</td><td><button type="button" class="oidi-speak-btn" data-lang="fr-FR" data-text="dire, dis, dit">🔊</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LABORATORIO DE TRADUCCIÓN Y AUDIO -->
+  <section class="oidi-sec oidi-sec-white" id="laboratorio-traduccion">
+    <div class="oidi-container">
+      <div class="oidi-head">
+        <span class="oidi-eyebrow">Herramienta interactiva</span>
+        <h2 class="oidi-title">Traductor rápido y lector en voz alta</h2>
+        <p class="oidi-sub">Elegí una frase base de turismo o escribí la tuya, escuchala en el idioma destino y abrila en Google Translate o DeepL.</p>
+      </div>
+
+      <div class="oidi-tr-box">
+        <div class="oidi-tr-controls">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <label for="oidi-tr-lang" style="font-size:0.88rem;font-weight:700;">Destino:</label>
+            <select id="oidi-tr-lang" class="oidi-select">
+              <option value="en-US|en">🇬🇧 Inglés</option>
+              <option value="pt-BR|pt">🇧🇷 Portugués</option>
+              <option value="fr-FR|fr">🇫🇷 Francés</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="oidi-btn oidi-btn-green" id="oidi-tr-speak">🔊 Escuchar texto</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="oidi-btn oidi-btn-burgundy" id="oidi-tr-gtranslate">Abrir en Google Translate →</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="oidi-btn" style="background:#1f2937;color:#fff;" id="oidi-tr-deepl">Abrir en DeepL →</a>
+          </div>
+        </div>
+
+        <textarea id="oidi-tr-input" class="oidi-textarea" placeholder="Escribí una consulta o frase turística para practicar...">Good morning, welcome to our hotel. Your reservation is confirmed.</textarea>
+
+        <div class="oidi-tr-presets">
+          <button type="button" class="oidi-preset-btn" data-en="Good morning, welcome to our hotel. How may I help you?" data-pt="Bom dia, sejam bem-vindos ao nosso hotel. Em que posso ajudar?" data-fr="Bonjour, bienvenue à notre hôtel. Puis-je vous renseigner ?">Recepción</button>
+          <button type="button" class="oidi-preset-btn" data-en="The tour bus departs in ten minutes from the main entrance." data-pt="O ônibus do passeio sai em dez minutos da entrada principal." data-fr="Le bus de l'excursion part dans dix minutes de l'entrée principale.">Salida de tour</button>
+          <button type="button" class="oidi-preset-btn" data-en="I sincerely apologize for the delay. Let me check your booking." data-pt="Peço desculpas pelo atraso. Vou verificar sua reserva agora." data-fr="Je vous prie de nous excuser pour le retard. Je vérifie votre réservation.">Incidencia</button>
+        </div>
+
+        <div class="oidi-tr-result" id="oidi-tr-preview">
+          <strong>Texto (en-US):</strong> <span>Good morning, welcome to our hotel. Your reservation is confirmed.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUTINA SEMANAL -->
+  <section class="oidi-sec oidi-sec-soft" id="rutina-semanal">
+    <div class="oidi-container">
+      <div class="oidi-head">
+        <span class="oidi-eyebrow green">Plan de estudio</span>
+        <h2 class="oidi-title">Rutina semanal sugerida</h2>
+      </div>
+      <div class="oidi-grid-3">
+        <div class="oidi-card">
+          <span class="oidi-day-pill">Lunes a Miércoles</span>
+          <h3>30 min por día</h3>
+          <p>Fonética con audio + 1 fórmula de servicio en voz alta.</p>
+        </div>
+        <div class="oidi-card green">
+          <span class="oidi-day-pill">Jueves</span>
+          <h3>20 min</h3>
+          <p>Conjugación contrastiva (presente, pasado, futuro y condicional).</p>
+        </div>
+        <div class="oidi-card">
+          <span class="oidi-day-pill">Viernes</span>
+          <h3>25 min</h3>
+          <p>Simulación de incidencia sin mirar notas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    let speechRate = 1;
+    let activeBtn = null;
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (activeBtn) { activeBtn.classList.remove("speaking"); activeBtn = null; }
+    }
+
+    function speakText(text, lang, btn) {
+      if (!("speechSynthesis" in window)) {
+        alert("Tu navegador no soporta síntesis de voz.");
+        return;
+      }
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = speechRate;
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang.toLowerCase().startsWith(lang.split("-")[0].toLowerCase()));
+      if (match) utter.voice = match;
+      if (btn) { activeBtn = btn; btn.classList.add("speaking"); }
+      utter.onend = () => { if (btn) btn.classList.remove("speaking"); activeBtn = null; };
+      utter.onerror = () => { if (btn) btn.classList.remove("speaking"); activeBtn = null; };
+      window.speechSynthesis.speak(utter);
+    }
+
+    document.querySelectorAll(".oidi-speak-btn").forEach(btn => {
+      btn.addEventListener("click", () => speakText(btn.dataset.text, btn.dataset.lang, btn));
+    });
+
+    document.querySelectorAll(".oidi-speed-btn[data-rate]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".oidi-speed-btn[data-rate]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        speechRate = parseFloat(btn.dataset.rate) || 1;
+      });
+    });
+
+    const stopBtn = document.getElementById("oidi-stop-audio");
+    if (stopBtn) stopBtn.addEventListener("click", stopSpeech);
+
+    const tabs = document.querySelectorAll("#oidi-tabs .oidi-tab");
+    const panels = document.querySelectorAll(".oidi-panel");
+    const searchInput = document.getElementById("oidi-search");
+
+    function applyFilter() {
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const activePanel = document.querySelector(".oidi-panel.active");
+      if (!activePanel) return;
+      activePanel.querySelectorAll(".oidi-block-search").forEach(block => {
+        const rows = block.querySelectorAll("tbody tr");
+        if (rows.length > 0 && q) {
+          let anyVisible = false;
+          rows.forEach(tr => {
+            const match = tr.textContent.toLowerCase().includes(q);
+            tr.style.display = match ? "" : "none";
+            if (match) anyVisible = true;
+          });
+          const hMatch = block.querySelector("h3") && block.querySelector("h3").textContent.toLowerCase().includes(q);
+          block.classList.toggle("hidden", !anyVisible && !hMatch);
+        } else {
+          rows.forEach(tr => { tr.style.display = ""; });
+          block.classList.toggle("hidden", !(!q || block.textContent.toLowerCase().includes(q)));
+        }
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        stopSpeech();
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        panels.forEach(p => p.classList.remove("active"));
+        const target = document.getElementById("panel-" + tab.dataset.lang);
+        if (target) target.classList.add("active");
+        applyFilter();
+      });
+    });
+
+    if (searchInput) searchInput.addEventListener("input", applyFilter);
+
+    const trInput = document.getElementById("oidi-tr-input");
+    const trLang = document.getElementById("oidi-tr-lang");
+    const trSpeak = document.getElementById("oidi-tr-speak");
+    const trGoogle = document.getElementById("oidi-tr-gtranslate");
+    const trDeepL = document.getElementById("oidi-tr-deepl");
+    const trPreview = document.getElementById("oidi-tr-preview");
+
+    function updateTranslatorLinks() {
+      if (!trInput || !trLang) return;
+      const text = trInput.value.trim();
+      const [voiceLang, code] = trLang.value.split("|");
+      const enc = encodeURIComponent(text);
+      if (trGoogle) trGoogle.href = `https://translate.google.com/?sl=auto&tl=${code}&text=${enc}&op=translate`;
+      if (trDeepL) trDeepL.href = `https://www.deepl.com/translator#auto/${code}/${enc}`;
+      if (trPreview) trPreview.innerHTML = `<strong>Texto (${voiceLang}):</strong> <span>${text || "—"}</span>`;
+    }
+
+    if (trInput) trInput.addEventListener("input", updateTranslatorLinks);
+    if (trLang) trLang.addEventListener("change", () => {
+      updateTranslatorLinks();
+      const [, code] = trLang.value.split("|");
+      const activePreset = document.querySelector(".oidi-preset-btn.active-preset");
+      if (activePreset && activePreset.dataset[code]) {
+        trInput.value = activePreset.dataset[code];
+        updateTranslatorLinks();
+      }
+    });
+
+    if (trSpeak) {
+      trSpeak.addEventListener("click", () => {
+        const [voiceLang] = trLang.value.split("|");
+        speakText(trInput.value, voiceLang, trSpeak);
+      });
+    }
+
+    document.querySelectorAll(".oidi-preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".oidi-preset-btn").forEach(b => b.classList.remove("active-preset"));
+        btn.classList.add("active-preset");
+        const [, code] = trLang.value.split("|");
+        trInput.value = btn.dataset[code] || btn.dataset.en;
+        updateTranslatorLinks();
+      });
+    });
+
+    updateTranslatorLinks();
+  })();
+</script>
