@@ -1,0 +1,815 @@
+<style>
+  .oasis-qs-full {
+    --oasis-burgundy: #7a0e19;
+    --oasis-burgundy-dark: #5c0912;
+    --oasis-green: #0d6355;
+    --oasis-green-dark: #094a40;
+    --oasis-text: #1c1e21;
+    --oasis-muted: #5a6069;
+    --oasis-border: #e5e7eb;
+    --oasis-bg: #ffffff;
+    --oasis-soft: #f7f7f8;
+    --oasis-dark: #1a1a1a;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--oasis-text);
+    background: var(--oasis-bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+
+  .oasis-qs-full * { box-sizing: border-box; }
+  .oasis-qs-full h1, .oasis-qs-full h2, .oasis-qs-full h3, .oasis-qs-full h4 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .oqs-container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+  .oqs-sec { padding: 72px 0; }
+  .oqs-sec-white { background: #ffffff; }
+  .oqs-sec-soft { background: #f8f9fa; }
+  .oqs-sec-dark { background: var(--oasis-dark); color: #ffffff; }
+
+  /* ANIMACIÓN AL HACER SCROLL */
+  .oqs-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .oqs-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* HERO */
+  .oqs-hero {
+    width: 100%; background: var(--oasis-burgundy); color: #ffffff;
+    text-align: center; padding: 76px 24px 68px 24px;
+  }
+  .oqs-hero-inner { max-width: 880px; margin: 0 auto; }
+  .oqs-badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
+  .oqs-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #ffffff; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 15px; border-radius: 999px;
+  }
+  .oqs-live-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 0.78rem; font-weight: 700; color: #ffffff;
+    background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 14px; border-radius: 999px; text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .oqs-live-pill:hover { background: rgba(0,0,0,0.36); color: #ffffff; transform: translateY(-1px); }
+  .oqs-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+  .oqs-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: oqs-pulse 2s infinite; }
+
+  @keyframes oqs-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+    70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+  }
+
+  .oqs-hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
+  .oqs-hero-sub { font-size: 1.14rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
+  .oqs-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); max-width: 720px; margin: 0 auto 26px auto; }
+  .oqs-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+  .oqs-wave { width: 100%; line-height: 0; background: #f8f9fa; margin-top: -1px; overflow: hidden; }
+  .oqs-wave svg { display: block; width: 100%; height: 72px; }
+
+  /* BOTONES */
+  .oqs-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 10px; font-weight: 700; text-decoration: none;
+    padding: 10px 18px; font-size: 0.9rem; transition: all 0.18s ease;
+    border: 1.5px solid transparent; cursor: pointer;
+  }
+  .oqs-btn:active { transform: scale(0.97); }
+  .oqs-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .oqs-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
+  .oqs-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .oqs-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
+  .oqs-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
+  .oqs-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
+  .oqs-btn-white-soft { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); color: #fff; }
+  .oqs-btn-white-soft:hover { background: rgba(255,255,255,0.24); color: #fff; transform: translateY(-2px); }
+  .oqs-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 8px 14px; font-size: 0.84rem; }
+  .oqs-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
+  .oqs-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 8px 14px; font-size: 0.84rem; }
+  .oqs-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
+
+  /* ENCABEZADOS */
+  .oqs-head-center { text-align: center; max-width: 750px; margin: 0 auto 36px auto; }
+  .oqs-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
+  .oqs-eyebrow.green { color: var(--oasis-green); }
+  .oqs-title { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
+  .oqs-subtitle { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
+
+  /* GRILLAS */
+  .oqs-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .oqs-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  /* TARJETAS TIPO SECRETARÍAS (FOTO FULL + DEGRADADO + HOVER) */
+  .oqs-formula-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .oqs-photo-card {
+    display: block;
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #242733;
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 8px 22px rgba(17, 19, 24, 0.08);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  .oqs-photo-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--oasis-burgundy);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.32s ease;
+    z-index: 3;
+  }
+
+  .oqs-photo-card.green::after { background: var(--oasis-green); }
+
+  .oqs-photo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(122, 14, 25, 0.22);
+  }
+  .oqs-photo-card.green:hover { box-shadow: 0 18px 38px rgba(13, 99, 85, 0.22); }
+  .oqs-photo-card:hover::after { transform: scaleX(1); }
+
+  .oqs-card-img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top; display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  }
+
+  .oqs-photo-card:hover .oqs-card-img { transform: scale(1.06); filter: brightness(0.92); }
+
+  .oqs-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(17, 19, 24, 0.94) 0%,
+      rgba(17, 19, 24, 0.52) 45%,
+      rgba(17, 19, 24, 0.08) 100%
+    );
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px 24px; color: #ffffff; z-index: 2; text-align: left;
+  }
+
+  .oqs-card-badge-top {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--oasis-burgundy); color: #ffffff;
+    font-size: 0.72rem; font-weight: 700; padding: 6px 12px;
+    border-radius: 999px; letter-spacing: 0.03em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); z-index: 3;
+  }
+  .oqs-photo-card.green .oqs-card-badge-top { background: var(--oasis-green); }
+
+  .oqs-card-role {
+    font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #ff9ea6; margin-bottom: 6px;
+  }
+  .oqs-photo-card.green .oqs-card-role { color: #7ee3d2; }
+
+  .oqs-card-name {
+    font-size: 1.5rem; font-weight: 700; margin: 0 0 6px 0;
+    line-height: 1.2; color: #ffffff;
+  }
+
+  .oqs-card-desc {
+    font-size: 0.9rem; line-height: 1.45; color: rgba(255, 255, 255, 0.88);
+    margin: 0 0 14px 0; max-height: 0; opacity: 0; overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.3s ease;
+  }
+
+  .oqs-photo-card:hover .oqs-card-desc,
+  .oqs-photo-card:focus-visible .oqs-card-desc { max-height: 90px; opacity: 1; }
+
+  .oqs-card-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.86rem; font-weight: 600; color: #ffffff;
+    padding: 9px 16px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    align-self: flex-start; transition: background 0.25s ease, border-color 0.25s ease;
+  }
+  .oqs-photo-card:hover .oqs-card-cta { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); }
+  .oqs-photo-card.green:hover .oqs-card-cta { background: var(--oasis-green); border-color: var(--oasis-green); }
+
+  .oqs-arrow { display: inline-block; transition: transform 0.22s ease; }
+  .oqs-photo-card:hover .oqs-arrow { transform: translateX(4px); }
+
+  /* COMPROMISOS INTERACTIVOS */
+  .oqs-commit-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px;
+  }
+  .oqs-commit-item {
+    background: #fff; border: 1px solid var(--oasis-border); border-radius: 16px;
+    padding: 22px; text-align: left;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .oqs-commit-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    border-color: var(--oasis-burgundy);
+  }
+  .oqs-commit-item.green:hover { border-color: var(--oasis-green); }
+
+  /* PESTAÑAS */
+  .oqs-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+  .oqs-tab {
+    padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
+    background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+  }
+  .oqs-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+  .oqs-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+
+  .oqs-panel { display: none; text-align: left; animation: oqs-fade 0.25s ease; }
+  .oqs-panel.active { display: block; }
+
+  @keyframes oqs-fade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* BUSCADOR Y FILTROS DE RESOLUCIONES */
+  .oqs-res-toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 18px; background: #f8f9fa; padding: 14px 16px;
+    border-radius: 14px; border: 1px solid var(--oasis-border);
+  }
+  .oqs-search-wrap { position: relative; flex: 1 1 260px; }
+  .oqs-search-input {
+    width: 100%; padding: 9px 14px 9px 36px; border-radius: 999px;
+    border: 1px solid #d1d5db; font-size: 0.88rem; outline: none; background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .oqs-search-input:focus {
+    border-color: var(--oasis-burgundy);
+    box-shadow: 0 0 0 3px rgba(122, 14, 25, 0.12);
+  }
+  .oqs-search-icon {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    font-size: 0.88rem; color: var(--oasis-muted); pointer-events: none;
+  }
+  .oqs-filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .oqs-chip {
+    padding: 6px 13px; border-radius: 999px; border: 1px solid #d1d5db;
+    background: #fff; color: var(--oasis-muted); font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .oqs-chip:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+  .oqs-chip.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+
+  /* TARJETAS */
+  .oqs-pill { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 6px; }
+  .oqs-pill.green { background: #eaf4f2; color: var(--oasis-green); }
+
+  .oqs-card {
+    background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
+    border-radius: 16px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-align: left;
+  }
+  .oqs-card.green { border-top-color: var(--oasis-green); }
+  .oqs-card h3 { margin: 0 0 6px 0; font-size: 1.05rem; font-weight: 800; color: var(--oasis-text); }
+  .oqs-card p { margin: 0; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.5; }
+
+  /* RESOLUCIONES (ALINEACIÓN FIJA A LA IZQUIERDA) */
+  .oqs-res-item {
+    background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
+    border-radius: 14px; padding: 18px 20px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 12px;
+    text-align: left !important; transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .oqs-res-item:hover { transform: translateX(4px); box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  .oqs-res-item > div { text-align: left !important; flex: 1 1 280px; }
+  .oqs-res-item.green { border-left-color: var(--oasis-green); }
+  .oqs-res-item.hidden { display: none; }
+
+  .oqs-empty-msg {
+    display: none; text-align: center; padding: 28px; color: var(--oasis-muted);
+    background: #f8f9fa; border-radius: 14px; border: 1px dashed #d1d5db; font-size: 0.9rem;
+  }
+
+  /* CONTACTO */
+  .oqs-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
+  .oqs-copy-link {
+    background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem;
+    font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px;
+  }
+
+  /* MODAL GENERAL (FUNCIONES Y RESOLUCIONES) */
+  .oqs-modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+    z-index: 9999; align-items: center; justify-content: center; padding: 20px;
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  }
+  .oqs-modal-backdrop.show { display: flex; }
+  .oqs-modal {
+    background: #fff; border-radius: 20px; width: 100%; max-width: 720px; max-height: 88vh;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    animation: oqs-modal-in 0.22s ease;
+  }
+  @keyframes oqs-modal-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .oqs-modal-head {
+    display: flex; align-items: center; justify-content: space-between; padding: 16px 20px;
+    border-bottom: 1px solid var(--oasis-border); background: #fdf2f3;
+  }
+  .oqs-modal-head h3 { margin: 0; font-size: 1.04rem; color: var(--oasis-burgundy); }
+  .oqs-modal-close { border: 0; background: transparent; font-size: 1.5rem; font-weight: 800; color: var(--oasis-text); cursor: pointer; line-height: 1; }
+  .oqs-modal-body { flex: 1; overflow-y: auto; padding: 22px; text-align: left; font-size: 0.92rem; line-height: 1.55; color: var(--oasis-text); }
+  .oqs-modal-body h4 { margin: 14px 0 6px 0; font-size: 0.96rem; color: var(--oasis-burgundy); }
+  .oqs-modal-body ul { margin: 0; padding-left: 18px; }
+  .oqs-modal-body li { margin-bottom: 8px; }
+  .oqs-modal-foot {
+    padding: 12px 20px; border-top: 1px solid var(--oasis-border);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+
+  /* TOAST DE NOTIFICACIÓN */
+  .oqs-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 10000;
+  }
+  .oqs-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 960px) {
+    .oqs-commit-grid, .oqs-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .oqs-dark-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .oqs-formula-grid, .oqs-commit-grid, .oqs-grid-2, .oqs-grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="oasis-qs-full">
+  <!-- HERO -->
+  <section class="oqs-hero">
+    <div class="oqs-hero-inner">
+      <div class="oqs-badges-row">
+        <span class="oqs-badge">Gestión OASIS • CEFTA (UPC)</span>
+        <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="oqs-live-pill">
+          <span class="oqs-dot" id="oqs-office-dot"></span>
+          <span id="oqs-office-text">Ver horarios de oficina</span>
+        </a>
+      </div>
+      <h1>Conducción institucional • Fórmula Ejecutiva</h1>
+      <p class="oqs-hero-sub">Representación gremial, compromiso, transparencia y comunidad activa</p>
+      <p class="oqs-hero-lead">
+        Conocé a las autoridades responsables de la representación general, la defensa de los derechos estudiantiles y la articulación operativa del gabinete del CEFTA para la gestión 2026-2027.
+      </p>
+      <div class="oqs-hero-btns">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-green">Buzón FTA</a>
+        <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-white-out">Escribir por WhatsApp</a>
+        <a href="#actividad-formula" class="oqs-btn oqs-btn-white-soft">Ver resoluciones firmadas</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="oqs-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <!-- FÓRMULA EJECUTIVA (ESTILO PÓSTER COMO SECRETARÍAS) -->
+  <section class="oqs-sec oqs-sec-soft">
+    <div class="oqs-container">
+      <div class="oqs-head-center oqs-reveal">
+        <span class="oqs-eyebrow">Autoridades CEFTA • Gestión 2026-2027</span>
+        <h2 class="oqs-title">Fórmula Ejecutiva</h2>
+        <p class="oqs-subtitle">Tocá cada tarjeta para ver el detalle completo de sus funciones y atribuciones estatutarias.</p>
+      </div>
+
+      <div class="oqs-formula-grid oqs-reveal">
+        <!-- PRESIDENCIA -->
+        <button type="button" class="oqs-photo-card" data-modal-id="presidencia">
+          <span class="oqs-card-badge-top">Gestión 2026–2027</span>
+          <img class="oqs-card-img" src="https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp" alt="Presidencia - Luciano Villarreal" loading="lazy">
+          <div class="oqs-card-overlay">
+            <span class="oqs-card-role">Presidencia del CEFTA</span>
+            <h3 class="oqs-card-name">Luciano Villarreal</h3>
+            <p class="oqs-card-desc">Defensa gremial estudiantil y toma de decisiones estratégicas de la conducción institucional.</p>
+            <span class="oqs-card-cta">Ver funciones completas <span class="oqs-arrow">→</span></span>
+          </div>
+        </button>
+
+        <!-- SECRETARÍA GENERAL -->
+        <button type="button" class="oqs-photo-card green" data-modal-id="secgral">
+          <span class="oqs-card-badge-top">Gestión 2026–2027</span>
+          <img class="oqs-card-img" src="https://oasiscefta.odoo.com/web/image/484-9d3f81be/foto%20flor%20camisa%20blanca.webp" alt="Secretaría General - Florencia Salguero" loading="lazy">
+          <div class="oqs-card-overlay">
+            <span class="oqs-card-role">Secretaría General del CEFTA</span>
+            <h3 class="oqs-card-name">Florencia Salguero</h3>
+            <p class="oqs-card-desc">Coordinación interna de secretarías temáticas y cumplimiento del plan de gestión.</p>
+            <span class="oqs-card-cta">Ver funciones completas <span class="oqs-arrow">→</span></span>
+          </div>
+        </button>
+      </div>
+
+      <!-- COMPROMISOS INTERACTIVOS -->
+      <div class="oqs-commit-grid oqs-reveal">
+        <div class="oqs-commit-item">
+          <h3 style="font-size:1rem; margin:0 0 6px 0; color:var(--oasis-burgundy);">🤝 Unidad de conducción</h3>
+          <p style="font-size:0.86rem; color:var(--oasis-muted); margin:0;">Las secretarías temáticas trabajan en coordinación directa con Presidencia y Secretaría General.</p>
+        </div>
+        <div class="oqs-commit-item green">
+          <h3 style="font-size:1rem; margin:0 0 6px 0; color:var(--oasis-green);">📊 Evaluación y control</h3>
+          <p style="font-size:0.86rem; color:var(--oasis-muted); margin:0;">Reuniones de gabinete y seguimiento periódico de proyectos para fiscalizar el avance real.</p>
+        </div>
+        <div class="oqs-commit-item">
+          <h3 style="font-size:1rem; margin:0 0 6px 0; color:var(--oasis-burgundy);">📩 Atención cercana</h3>
+          <p style="font-size:0.86rem; color:var(--oasis-muted); margin:0;">Guardia presencial en oficina gremial, WhatsApp directo y recepción continua en el Buzón FTA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVIDAD, PROYECTOS Y RESOLUCIONES -->
+  <section class="oqs-sec oqs-sec-white" id="actividad-formula">
+    <div class="oqs-container">
+      <div class="oqs-head-center oqs-reveal">
+        <span class="oqs-eyebrow green">Acción y gestión gremial</span>
+        <h2 class="oqs-title">Actividad de la fórmula ejecutiva</h2>
+        <p class="oqs-subtitle">Consultá las resoluciones firmadas, filtrá por palabra clave o revisá las secciones de proyectos y novedades.</p>
+      </div>
+
+      <div class="oqs-tabs oqs-reveal" id="oqs-tabs">
+        <button type="button" class="oqs-tab active" data-tab="resoluciones">Resoluciones (3)</button>
+        <button type="button" class="oqs-tab" data-tab="proyectos">Proyectos</button>
+        <button type="button" class="oqs-tab" data-tab="novedades">Novedades</button>
+      </div>
+
+      <!-- PANEL RESOLUCIONES -->
+      <div class="oqs-panel active oqs-reveal" id="panel-resoluciones">
+        <div class="oqs-res-toolbar">
+          <div class="oqs-search-wrap">
+            <span class="oqs-search-icon">🔍</span>
+            <input type="text" id="oqs-res-search" class="oqs-search-input" placeholder="Buscar resolución (ej: 01/2026, recreación, asuntos)...">
+          </div>
+          <div class="oqs-filter-chips" id="oqs-res-filters">
+            <button type="button" class="oqs-chip active" data-filter="all">Todas</button>
+            <button type="button" class="oqs-chip" data-filter="conjunta">Conjuntas</button>
+            <button type="button" class="oqs-chip" data-filter="cd">Comisión Directiva</button>
+          </div>
+        </div>
+
+        <div id="oqs-res-list">
+          <article class="oqs-res-item" data-type="conjunta" data-search="01/2026 lineamientos directivos compromisos gestion secretarias cefta presidencia secretaria general compras finanzas">
+            <div>
+              <span class="oqs-pill">25 nov 2026 • Vigente</span>
+              <h3 style="margin:0 0 4px 0; font-size:1.05rem;">Resolución Conjunta N.º 01/2026</h3>
+              <p style="margin:0; font-size:0.88rem; color:var(--oasis-muted);">Lineamientos Directivos y Compromisos de Gestión para las Secretarías del CEFTA.</p>
+            </div>
+            <button type="button" class="oqs-btn oqs-btn-out-b" data-modal-id="res01">Leer resolución</button>
+          </article>
+
+          <article class="oqs-res-item green" data-type="cd" data-search="02/2026 interna comision directiva asuntos estudiantiles transitoria presidencia secretaria general">
+            <div>
+              <span class="oqs-pill green">09 dic 2026 • Vigente</span>
+              <h3 style="margin:0 0 4px 0; font-size:1.05rem;">Resolución Interna de Comisión Directiva N.º 02/2026</h3>
+              <p style="margin:0; font-size:0.88rem; color:var(--oasis-muted);">Conducción transitoria de la Secretaría de Asuntos Estudiantiles a cargo de Presidencia y Secretaría General.</p>
+            </div>
+            <button type="button" class="oqs-btn oqs-btn-out-g" data-modal-id="res02">Leer resolución</button>
+          </article>
+
+          <article class="oqs-res-item" data-type="conjunta" data-search="03/2026 conjunta subcomision recreacion cultura coordinadora chiara di forte reusa">
+            <div>
+              <span class="oqs-pill">09 dic 2026 • Vigente</span>
+              <h3 style="margin:0 0 4px 0; font-size:1.05rem;">Resolución Conjunta N.º 03/2026</h3>
+              <p style="margin:0; font-size:0.88rem; color:var(--oasis-muted);">Creación de la Subcomisión de Recreación y Cultura y designación de Coordinadora (Chiara Di Forte Reusa).</p>
+            </div>
+            <button type="button" class="oqs-btn oqs-btn-out-b" data-modal-id="res03">Leer resolución</button>
+          </article>
+        </div>
+
+        <div class="oqs-empty-msg" id="oqs-res-empty">No se encontraron resoluciones que coincidan con tu búsqueda.</div>
+      </div>
+
+      <!-- PANEL PROYECTOS -->
+      <div class="oqs-panel" id="panel-proyectos">
+        <div class="oqs-card" style="text-align:center; padding:48px 24px;">
+          <span class="oqs-pill" style="margin:0 auto 12px auto;">En preparación</span>
+          <h3>Próximamente</h3>
+          <p style="max-width:520px; margin:0 auto;">Estamos terminando de definir y planificar los proyectos de la Gestión OASIS 2026-2027. En cuanto estén listos, los publicaremos acá.</p>
+        </div>
+      </div>
+
+      <!-- PANEL NOVEDADES -->
+      <div class="oqs-panel" id="panel-novedades">
+        <div class="oqs-card green" style="text-align:center; padding:48px 24px;">
+          <span class="oqs-pill green" style="margin:0 auto 12px auto;">Próximamente</span>
+          <h3>Próximamente</h3>
+          <p style="max-width:520px; margin:0 auto;">Todavía no hay novedades publicadas en esta sección. Seguinos en Instagram o unite al Canal de WhatsApp para enterarte apenas haya anuncios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO Y CANALES -->
+  <section class="oqs-sec oqs-sec-dark">
+    <div class="oqs-container">
+      <div class="oqs-dark-grid oqs-reveal">
+        <div>
+          <span class="oqs-pill" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.2);">Atención y Sedes</span>
+          <h2 class="oqs-title" style="color:#fff;">Contacto directo y sedes de atención</h2>
+          <p class="oqs-subtitle" style="color:rgba(255,255,255,0.85); margin-bottom:16px;">
+            Acercate a la oficina del CEFTA o comunicate con la Fórmula Ejecutiva por cualquiera de nuestros canales institucionales.
+          </p>
+          <p style="margin:0 0 6px 0; font-size:0.9rem; color:#fff;">
+            📍 <strong>Facultad de Turismo y Ambiente:</strong> Av. Cárcano 3590, Bº Chateau Carreras, Córdoba (debajo de las escaleras).
+            <button type="button" class="oqs-copy-link" id="oqs-copy-addr">Copiar dirección</button>
+          </p>
+          <p style="margin:0; font-size:0.9rem; color:#fff;">✉️ <strong>Mesa de entrada:</strong> En la oficina del Centro y recepción continua en el Buzón FTA.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-burgundy" style="padding:14px 20px; font-size:1rem;">Buzón FTA</a>
+          <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-green" style="padding:12px 20px;">Escribirnos por WhatsApp</a>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-white-soft" style="flex:1;">Canal de WhatsApp</a>
+            <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL (FUNCIONES Y RESOLUCIONES) -->
+  <div class="oqs-modal-backdrop" id="oqs-modal" role="dialog" aria-modal="true" aria-labelledby="oqs-modal-title">
+    <div class="oqs-modal">
+      <div class="oqs-modal-head">
+        <h3 id="oqs-modal-title">Detalle</h3>
+        <button type="button" class="oqs-modal-close" id="oqs-modal-close" aria-label="Cerrar">×</button>
+      </div>
+      <div class="oqs-modal-body" id="oqs-modal-body"></div>
+      <div class="oqs-modal-foot">
+        <button type="button" class="oqs-btn oqs-btn-out-g" id="oqs-modal-copy">Copiar resumen</button>
+        <button type="button" class="oqs-btn oqs-btn-out-b" id="oqs-modal-close-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="oqs-toast" id="oqs-toast">¡Copiado al portapapeles!</div>
+</div>
+
+<script>
+  (function () {
+    const toast = document.getElementById("oqs-toast");
+    let toastTimer;
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => showToast("No se pudo copiar"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast(successMsg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+
+    // 1. Estado de oficina en vivo (Lunes a Viernes: 09:00-12:00 y 14:00-17:00)
+    const now = new Date();
+    const day = now.getDay();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
+    const dot = document.getElementById("oqs-office-dot");
+    const txt = document.getElementById("oqs-office-text");
+    if (dot && txt) {
+      if (isOpen) {
+        dot.classList.add("open");
+        txt.textContent = "Oficina abierta ahora • Ver horarios";
+      } else {
+        txt.textContent = "Oficina cerrada ahora • Ver horarios";
+      }
+    }
+
+    // 2. Animación Scroll Reveal
+    const reveals = document.querySelectorAll(".oqs-reveal");
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => obs.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add("visible"));
+    }
+
+    // 3. Pestañas
+    const tabs = document.querySelectorAll("#oqs-tabs .oqs-tab");
+    const panels = {
+      resoluciones: document.getElementById("panel-resoluciones"),
+      proyectos: document.getElementById("panel-proyectos"),
+      novedades: document.getElementById("panel-novedades")
+    };
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        Object.values(panels).forEach(p => p && p.classList.remove("active"));
+        const target = panels[tab.dataset.tab];
+        if (target) target.classList.add("active");
+      });
+    });
+
+    // 4. Buscador y filtros de Resoluciones
+    const searchInput = document.getElementById("oqs-res-search");
+    const filterChips = document.querySelectorAll("#oqs-res-filters .oqs-chip");
+    const resItems = document.querySelectorAll("#oqs-res-list .oqs-res-item");
+    const emptyMsg = document.getElementById("oqs-res-empty");
+    let activeFilter = "all";
+
+    function applyResFilters() {
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      let visibleCount = 0;
+      resItems.forEach(item => {
+        const typeMatch = activeFilter === "all" || item.dataset.type === activeFilter;
+        const textMatch = !q || (item.dataset.search || "").includes(q) || item.textContent.toLowerCase().includes(q);
+        if (typeMatch && textMatch) {
+          item.classList.remove("hidden");
+          visibleCount++;
+        } else {
+          item.classList.add("hidden");
+        }
+      });
+      if (emptyMsg) emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    if (searchInput) searchInput.addEventListener("input", applyResFilters);
+    filterChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        filterChips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        applyResFilters();
+      });
+    });
+
+    // 5. Copiar dirección
+    const copyAddrBtn = document.getElementById("oqs-copy-addr");
+    if (copyAddrBtn) {
+      copyAddrBtn.addEventListener("click", () => {
+        copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!");
+      });
+    }
+
+    // 6. Modal unificado (Presidencia, Secretaría General y Resoluciones)
+    const modalData = {
+      presidencia: {
+        title: "Luciano Villarreal — Presidencia del CEFTA",
+        copy: "Luciano Villarreal - Presidencia del CEFTA (Gestión OASIS 2026-2027). Defensa gremial estudiantil, representación ante la FTA/UPC/FUA, dirección de Comisión Directiva y Asambleas, y control de fondos junto a Finanzas.",
+        html: `
+          <p><strong>Rol principal:</strong> Defensa gremial estudiantil y toma de decisiones estratégicas de la conducción institucional.</p>
+          <h4>Funciones y atribuciones</h4>
+          <ul>
+            <li><strong>Conducción e intervención institucional:</strong> Representación legal, política e institucional ante autoridades de la FTA, Rectorado, Consejo Superior de la UPC, facultades hermanas (FAD, FES, FEF), la FUA y organismos públicos.</li>
+            <li><strong>Dirección de cuerpos soberanos:</strong> Preside las sesiones ordinarias y extraordinarias de la Comisión Directiva y las Asambleas Generales.</li>
+            <li><strong>Gestión de reclamos estructurales:</strong> Canaliza formalmente los expedientes y problemáticas del Buzón FTA junto a la Secretaría General.</li>
+            <li><strong>Control de fondos y administración:</strong> Firma y autoriza conjuntamente con Secretaría de Finanzas las erogaciones del patrimonio gremial.</li>
+          </ul>
+        `
+      },
+      secgral: {
+        title: "Florencia Salguero — Secretaría General del CEFTA",
+        copy: "Florencia Salguero - Secretaría General del CEFTA (Gestión OASIS 2026-2027). Coordinación general de secretarías de área, seguimiento operativo de planes de trabajo, cofirma de resoluciones y supervisión de proyectos.",
+        html: `
+          <p><strong>Rol principal:</strong> Coordinación interna de secretarías temáticas y cumplimiento del plan de gestión.</p>
+          <h4>Funciones y atribuciones</h4>
+          <ul>
+            <li><strong>Coordinación general del gabinete:</strong> Articulación cotidiana entre las secretarías de área (Asuntos Estudiantiles, Ambiente, Prensa y Difusión, Finanzas, Actas y Recreación y Cultura).</li>
+            <li><strong>Seguimiento operativo:</strong> Supervisión de la agenda institucional, planes anuales de trabajo e informes periódicos de avance de cada secretaría.</li>
+            <li><strong>Emisión de normativa ejecutiva:</strong> Cofirma y promulga junto a la Presidencia las resoluciones del gabinete.</li>
+            <li><strong>Supervisión de insumos y proyectos:</strong> Revisa y aprueba junto a la Presidencia las solicitudes de compra o presupuesto de cada área.</li>
+          </ul>
+        `
+      },
+      res01: {
+        title: "Resolución Conjunta N.º 01/2026 — 25 de noviembre de 2026",
+        copy: "Resolución Conjunta N.º 01/2026 (25/11/2026) - Lineamientos Directivos y Compromisos de Gestión para las Secretarías del CEFTA. Establece planes de trabajo, informes periódicos, asistencia a gabinete, archivo en 48 hs y control financiero con comprobantes.",
+        html: `
+          <p><strong>Asunto:</strong> Lineamientos Directivos y Compromisos de Gestión para las Secretarías del CEFTA.</p>
+          <p><strong>Firmantes:</strong> Luciano José Villarreal (Presidente CEFTA) y Florencia Abigail Salguero (Secretaria General CEFTA).</p>
+          <h4>Puntos principales</h4>
+          <ul>
+            <li><strong>Art. 1º y 2º:</strong> Aprueba los lineamientos de cumplimiento obligatorio para todas las Secretarías de Área bajo coordinación de Presidencia y Secretaría General.</li>
+            <li><strong>Art. 3º:</strong> Plan Anual de Trabajo dentro de los primeros 25 días de asumida la función e Informe de Avance mensual o trimestral.</li>
+            <li><strong>Art. 4º:</strong> Obligatoriedad de asistencia y participación puntual en reuniones ordinarias y extraordinarias de gabinete.</li>
+            <li><strong>Art. 5º:</strong> Resguardo documental y remisión a la Secretaría de Actas dentro de las 48 hs para foliado e inserción en archivo oficial.</li>
+            <li><strong>Art. 6º:</strong> Toda compra o gasto requiere aval escrito de Presidencia o Secretaría General más autorización de Finanzas y comprobante fiscal respaldatorio.</li>
+            <li><strong>Art. 7º y 8º:</strong> Cuentas digitales, carpetas y bienes son patrimonio inalienable del CEFTA; uso estrictamente gremial.</li>
+            <li><strong>Art. 9º y 10º:</strong> Seguimiento periódico de metas y suscripción de conformidad por cada titular de Secretaría.</li>
+          </ul>
+        `
+      },
+      res02: {
+        title: "Resolución Interna de Comisión Directiva N.º 02/2026 — 09 de diciembre de 2026",
+        copy: "Resolución Interna de Comisión Directiva N.º 02/2026 (09/12/2026) - Encomienda de manera transitoria la conducción y despacho de la Secretaría de Asuntos Estudiantiles a la Presidencia y Secretaría General del CEFTA.",
+        html: `
+          <p><strong>Asunto:</strong> Continuidad operativa de la Secretaría de Asuntos Estudiantiles ante ausencia en el cargo de su titular.</p>
+          <p><strong>Firmantes:</strong> Luciano José Villarreal (Presidente CEFTA) y Florencia Abigail Salguero (Secretaria General CEFTA).</p>
+          <h4>Parte resolutiva</h4>
+          <ul>
+            <li><strong>Art. 1º:</strong> Encomendar de manera transitoria la conducción, gestión y despacho de los asuntos correspondientes a la Secretaría de Asuntos Estudiantiles a la Presidencia y a la Secretaría General del CEFTA.</li>
+            <li><strong>Art. 2º:</strong> Registrar la medida en el Libro de Actas de la Comisión Directiva y comunicar a la comunidad estudiantil por vías oficiales.</li>
+            <li><strong>Art. 3º:</strong> Comuníquese, publíquese y archívese.</li>
+          </ul>
+        `
+      },
+      res03: {
+        title: "Resolución Conjunta N.º 03/2026 — 09 de diciembre de 2026",
+        copy: "Resolución Conjunta N.º 03/2026 (09/12/2026) - Crea la Subcomisión de Recreación y Cultura y designa a Chiara Di Forte Reusa como Coordinadora.",
+        html: `
+          <p><strong>Asunto:</strong> Creación de la Subcomisión de Recreación y Cultura y designación de Coordinadora.</p>
+          <p><strong>Firmantes:</strong> Luciano José Villarreal (Presidente CEFTA) y Florencia Abigail Salguero (Secretaria General CEFTA).</p>
+          <h4>Parte resolutiva</h4>
+          <ul>
+            <li><strong>Art. 1º y 2º:</strong> Crea la Subcomisión de Recreación y Cultura (Art. 21º inc. f del Estatuto), dependiente directamente de la titular de la Secretaría de Recreación y Cultura.</li>
+            <li><strong>Art. 3º:</strong> Designa a la estudiante matriculada Chiara Di Forte Reusa (DNI N.º 49.687.346) como Coordinadora de la Subcomisión, sin que ello implique integración formal como miembro electo de la Comisión Directiva.</li>
+            <li><strong>Art. 4º:</strong> Vigencia hasta la finalización del mandato actual o hasta que la Comisión Directiva disponga su modificación o cese.</li>
+            <li><strong>Art. 5º:</strong> Protocolícese en el Libro de Actas, comuníquese a autoridades de la FTA y a Bienestar Estudiantil de la UPC.</li>
+          </ul>
+        `
+      }
+    };
+
+    const modal = document.getElementById("oqs-modal");
+    const mTitle = document.getElementById("oqs-modal-title");
+    const mBody = document.getElementById("oqs-modal-body");
+    const mCopy = document.getElementById("oqs-modal-copy");
+    let currentCopyText = "";
+
+    function closeModal() { if (modal) modal.classList.remove("show"); }
+
+    document.querySelectorAll("[data-modal-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = modalData[btn.dataset.modalId];
+        if (!item || !modal) return;
+        mTitle.textContent = item.title;
+        mBody.innerHTML = item.html;
+        currentCopyText = item.copy || item.title;
+        modal.classList.add("show");
+      });
+    });
+
+    if (mCopy) {
+      mCopy.addEventListener("click", () => {
+        if (currentCopyText) copyText(currentCopyText, "¡Resumen copiado!");
+      });
+    }
+
+    const c1 = document.getElementById("oqs-modal-close");
+    const c2 = document.getElementById("oqs-modal-close-btn");
+    if (c1) c1.addEventListener("click", closeModal);
+    if (c2) c2.addEventListener("click", closeModal);
+    if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+  })();
+</script>
