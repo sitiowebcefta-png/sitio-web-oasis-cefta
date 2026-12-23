@@ -1,0 +1,320 @@
+<style>
+  .oasis-feria-wrap {
+    --burgundy: #7a0e19;
+    --burgundy-dark: #5c0912;
+    --emerald: #0d6355;
+    --emerald-dark: #094a3f;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --border: #e3e5e9;
+    --text: #1c1e21;
+    --muted: #5a6069;
+
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+  .oasis-feria-wrap * { box-sizing: border-box; }
+  .oasis-feria-wrap h1, .oasis-feria-wrap h2, .oasis-feria-wrap h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* HERO */
+  .oasis-feria-hero {
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 64px 24px 52px;
+  }
+  .oasis-feria-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .oasis-feria-hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; margin: 0 0 12px; color: #fff; }
+  .oasis-feria-hero p.lead {
+    font-size: 1.02rem; color: rgba(255,255,255,0.92);
+    max-width: 780px; margin: 0 auto 24px; line-height: 1.55;
+  }
+  .oasis-feria-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .oasis-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+  .oasis-btn.emerald { background: var(--emerald); color: #fff; }
+  .oasis-btn.emerald:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
+  .oasis-btn.white { background: #fff; color: var(--burgundy); }
+  .oasis-btn.white:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
+  .oasis-btn.ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .oasis-btn.ghost:hover { background: rgba(255,255,255,0.24); transform: translateY(-2px); }
+
+  .oasis-feria-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
+  .oasis-feria-wave svg { display: block; width: 100%; height: 66px; }
+
+  .oasis-feria-main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+
+  /* INDICADORES */
+  .oasis-kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin-bottom: 30px;
+  }
+  .oasis-kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+  .oasis-kpi .ico { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+  .oasis-kpi strong { display: block; font-size: 0.96rem; margin-bottom: 3px; }
+  .oasis-kpi span { font-size: 0.82rem; color: var(--muted); }
+
+  /* CATÁLOGO PRÓXIMAMENTE */
+  .oasis-soon-box {
+    background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--amber);
+    border-radius: 20px; padding: 30px; margin-bottom: 34px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+  }
+  .oasis-soon-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 12px;
+  }
+  .oasis-soon-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--amber-bg); color: #92400e; border: 1px solid #fcd34d;
+    font-size: 0.76rem; font-weight: 800; padding: 6px 14px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .oasis-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+  .oasis-tab {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: #f9fafb; color: var(--muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .oasis-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .oasis-tab-panel {
+    background: #f8f9fa; border: 1px dashed #cbd5e1; border-radius: 14px;
+    padding: 18px 20px; font-size: 0.92rem; color: var(--muted); line-height: 1.55;
+  }
+
+  /* INSCRIPCIÓN + CHECKLIST */
+  .oasis-enroll-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; margin-bottom: 34px;
+  }
+  .oasis-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+  }
+  .oasis-sec-kicker {
+    display: block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--burgundy); margin-bottom: 4px;
+  }
+  .oasis-sec-title { font-size: clamp(1.45rem, 2.5vw, 1.85rem); font-weight: 800; margin: 0 0 10px; }
+
+  .oasis-check-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+  .oasis-check-item {
+    display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: var(--text);
+    background: #f8f9fa; border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
+    cursor: pointer;
+  }
+  .oasis-check-item input { margin-top: 3px; accent-color: var(--emerald); cursor: pointer; }
+  .oasis-check-status { font-size: 0.84rem; font-weight: 700; color: var(--emerald); }
+
+  /* GUÍA SUSTENTABLE */
+  .oasis-grid-3 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px; margin-bottom: 34px;
+  }
+  .oasis-pillar {
+    background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--emerald);
+    border-radius: 16px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+  .oasis-pillar.burgundy { border-top-color: var(--burgundy); }
+  .oasis-pillar h3 { font-size: 1.06rem; font-weight: 800; margin: 6px 0 8px; }
+  .oasis-pillar p { font-size: 0.88rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  /* CIERRE */
+  .oasis-cta-banner {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d0d12 100%);
+    color: #fff; border-radius: 20px; padding: 32px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .oasis-cta-banner h2 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 800; color: #fff; }
+  .oasis-cta-banner p { margin: 0; color: rgba(255,255,255,0.85); max-width: 600px; font-size: 0.94rem; line-height: 1.5; }
+  .oasis-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 230px; }
+
+  @media (max-width: 860px) {
+    .oasis-enroll-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="oasis-feria-wrap">
+  <section class="oasis-feria-hero">
+    <span class="oasis-feria-badge">🛍️ Economía Estudiantil • CEFTA OASIS 2026-2027</span>
+    <h1>Feria Emprendedora</h1>
+    <p class="lead">
+      Espacio institucional para impulsar los proyectos de estudiantes trabajadores de la Facultad de Turismo y Ambiente (UPC), con stands gratuitos en campus y consumo responsable.
+    </p>
+    <div class="oasis-feria-cta">
+      <a href="#inscripcion-feria" class="oasis-btn emerald">Preinscribirme / consultar stand</a>
+      <a href="#catalogo-feria" class="oasis-btn white">Estado del catálogo</a>
+      <a href="#guia-sustentable" class="oasis-btn ghost">Criterios sustentables</a>
+    </div>
+  </section>
+
+  <div class="oasis-feria-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <div class="oasis-feria-main">
+    <div class="oasis-kpis">
+      <div class="oasis-kpi">
+        <span class="ico">🆓</span>
+        <strong>Stands gratuitos</strong>
+        <span>Sin canon para estudiantes de la FTA</span>
+      </div>
+      <div class="oasis-kpi">
+        <span class="ico">🌿</span>
+        <strong>Bajo impacto ambiental</strong>
+        <span>Enfoque sustentable y comercio justo</span>
+      </div>
+      <div class="oasis-kpi">
+        <span class="ico">📍</span>
+        <strong>Campus Norte</strong>
+        <span>Patios y pasillos de la facultad</span>
+      </div>
+      <div class="oasis-kpi">
+        <span class="ico">⏳</span>
+        <strong>Edición en armado</strong>
+        <span>Directorio de stands próximamente</span>
+      </div>
+    </div>
+
+    <!-- CATÁLOGO PRÓXIMAMENTE (SIN FICTICIOS) -->
+    <section id="catalogo-feria" class="oasis-soon-box">
+      <div class="oasis-soon-top">
+        <div>
+          <span class="oasis-sec-kicker">Directorio de feriantes</span>
+          <h2 class="oasis-sec-title" style="margin:0;">Catálogo digital: próximamente</h2>
+        </div>
+        <span class="oasis-soon-pill">⏳ Convocatoria en preparación</span>
+      </div>
+      <p style="font-size:0.94rem;color:var(--muted);margin:0;line-height:1.55;">
+        Todavía no publicamos un listado definitivo de stands para no mostrar datos ficticios. A medida que se inscriban y confirmen los proyectos de la próxima feria, vamos a cargar acá el directorio real.
+      </p>
+
+      <div class="oasis-tabs" id="feria-tabs">
+        <button type="button" class="oasis-tab active" data-info="gastro">Gastronomía (previsto)</button>
+        <button type="button" class="oasis-tab" data-info="diseno">Artesanías y diseño (previsto)</button>
+        <button type="button" class="oasis-tab" data-info="servicios">Servicios y turismo (previsto)</button>
+      </div>
+      <div class="oasis-tab-panel" id="feria-tab-panel">
+        Rubro previsto para la convocatoria: elaboraciones estudiantiles sujetas a pautas de higiene y sin descartables plásticos. Sin stands confirmados aún.
+      </div>
+    </section>
+
+    <!-- INSCRIPCIÓN + CHECKLIST -->
+    <section id="inscripcion-feria" class="oasis-enroll-grid">
+      <div class="oasis-card">
+        <span class="oasis-sec-kicker">Participación libre</span>
+        <h2 class="oasis-sec-title">¿Querés pedir un stand en la próxima feria?</h2>
+        <p style="font-size:0.92rem;color:var(--muted);line-height:1.55;margin:0 0 14px;">
+          Si sos estudiante regular de la FTA y tenés un emprendimiento propio, podés enviarnos tu consulta o preinscripción por el Buzón FTA mientras cerramos el cronograma de la próxima edición.
+        </p>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.55;margin:0 0 20px;">
+          La asignación de espacios se coordina de manera equitativa y sin costo de participación.
+        </p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn emerald">
+          Enviar consulta / preinscripción ↗
+        </a>
+      </div>
+
+      <div class="oasis-card">
+        <span class="oasis-sec-kicker">Autochequeo rápido</span>
+        <h2 class="oasis-sec-title">Requisitos orientativos</h2>
+        <ul class="oasis-check-list" id="feria-checklist">
+          <li class="oasis-check-item"><input type="checkbox"> <span>Soy estudiante regular de alguna carrera de la FTA.</span></li>
+          <li class="oasis-check-item"><input type="checkbox"> <span>Mi proyecto es de elaboración propia o comercialización responsable.</span></li>
+          <li class="oasis-check-item"><input type="checkbox"> <span>Puedo evitar plásticos descartables de un solo uso.</span></li>
+          <li class="oasis-check-item"><input type="checkbox"> <span>Acepto coordinar turno y ubicación previa con el Centro.</span></li>
+        </ul>
+        <div class="oasis-check-status" id="feria-check-status">0 de 4 puntos marcados</div>
+      </div>
+    </section>
+
+    <!-- GUÍA SUSTENTABLE -->
+    <div id="guia-sustentable" class="oasis-sec-head" style="margin-bottom:16px;">
+      <span class="oasis-sec-kicker">Identidad de la facultad</span>
+      <h2 class="oasis-sec-title">Criterios de consumo responsable</h2>
+    </div>
+
+    <div class="oasis-grid-3">
+      <article class="oasis-pillar">
+        <div style="font-size:1.5rem;">♻️</div>
+        <h3>Menos descartables</h3>
+        <p>Priorizamos envases reutilizables, opciones biodegradables y reducción de residuos en cada jornada.</p>
+      </article>
+      <article class="oasis-pillar burgundy">
+        <div style="font-size:1.5rem;">🌱</div>
+        <h3>Origen local</h3>
+        <p>Fomentamos insumos regionales y de estación, respetando las economías cercanas y el entorno.</p>
+      </article>
+      <article class="oasis-pillar">
+        <div style="font-size:1.5rem;">🤝</div>
+        <h3>Comercio justo</h3>
+        <p>Impulsamos precios accesibles entre estudiantes que reconozcan el trabajo detrás de cada proyecto.</p>
+      </article>
+    </div>
+
+    <!-- CIERRE -->
+    <section class="oasis-cta-banner">
+      <div>
+        <h2>¿Consultas sobre fechas o fiscalización?</h2>
+        <p>Escribinos por el Buzón FTA o pasá por la oficina del Centro en Av. Cárcano 3590 (Córdoba).</p>
+      </div>
+      <div class="oasis-cta-actions">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn white">Abrir Buzón FTA ↗</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/bienestar-y-actividades" class="oasis-btn emerald" style="flex:1;padding:9px 14px;font-size:0.82rem;">Bienestar</a>
+          <a href="/secretar%C3%ADas" class="oasis-btn ghost" style="flex:1;padding:9px 14px;font-size:0.82rem;">Secretarías</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const msgs = {
+      gastro: "Rubro previsto para la convocatoria: elaboraciones estudiantiles sujetas a pautas de higiene y sin descartables plásticos. Sin stands confirmados aún.",
+      diseno: "Rubro previsto para la convocatoria: piezas artesanales y accesorios de bajo impacto. Sin stands confirmados aún.",
+      servicios: "Rubro previsto para la convocatoria: propuestas vinculadas a la comunidad y turismo responsable. Sin stands confirmados aún."
+    };
+    const tabs = [...document.querySelectorAll("#feria-tabs .oasis-tab")];
+    const panel = document.getElementById("feria-tab-panel");
+    tabs.forEach(t => t.addEventListener("click", () => {
+      tabs.forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      panel.textContent = msgs[t.dataset.info] || "";
+    }));
+
+    const boxes = [...document.querySelectorAll("#feria-checklist input[type='checkbox']")];
+    const status = document.getElementById("feria-check-status");
+    function updateCheck() {
+      const n = boxes.filter(b => b.checked).length;
+      status.textContent = n === boxes.length
+        ? "¡Listo! Cumplís los 4 criterios orientativos."
+        : `${n} de ${boxes.length} puntos marcados`;
+    }
+    boxes.forEach(b => b.addEventListener("change", updateCheck));
+  })();
+</script>
