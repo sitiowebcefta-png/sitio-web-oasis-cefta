@@ -1,6 +1,6 @@
 (function () {
-  // ===== CONFIGURACIÓN DEL PORTAL CD (REEMPLAZÁ CON TU URL DE VERCEL) =====
-  const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/";
+  // ===== CONFIGURACIÓN DEL PORTAL CD =====
+  const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
 
   // 1. Inyectar fuentes de Google si no existen
   if (!document.getElementById("oasis-google-fonts")) {
@@ -27,7 +27,7 @@
         --oh-muted: #525860;
         --oh-border: #e5e7eb;
         --oh-soft: #f8f9fa;
-        --oh-surface: rgba(255, 255, 255, 0.94);
+        --oh-surface: rgba(255, 255, 255, 0.96);
 
         position: sticky;
         top: 0;
@@ -56,20 +56,20 @@
       }
 
       .oasis-header-inner {
-        max-width: 1340px;
+        max-width: 1360px;
         margin: 0 auto;
-        padding: 9px 16px;
+        padding: 8px 14px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 8px;
         min-width: 0;
       }
 
       .oasis-h-logo {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
         text-decoration: none;
         flex-shrink: 0;
         border-radius: 10px;
@@ -78,7 +78,7 @@
       }
       .oasis-h-logo:hover { transform: scale(1.02); }
       .oasis-h-logo img {
-        height: 38px;
+        height: 36px;
         width: auto;
         display: block;
         border-radius: 8px;
@@ -86,21 +86,23 @@
       .oasis-h-brand {
         display: flex;
         flex-direction: column;
-        line-height: 1.1;
+        line-height: 1.08;
       }
       .oasis-h-brand strong {
         font-family: "Outfit", "Inter", sans-serif;
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         font-weight: 800;
         color: var(--oh-burgundy);
         letter-spacing: -0.01em;
+        white-space: nowrap;
       }
       .oasis-h-brand span {
-        font-size: 0.66rem;
+        font-size: 0.64rem;
         font-weight: 700;
         color: var(--oh-green);
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
       }
 
       .oasis-nav {
@@ -113,7 +115,7 @@
       .oasis-nav-list {
         display: flex;
         align-items: center;
-        gap: 1px;
+        gap: 0;
         list-style: none;
         margin: 0;
         padding: 0;
@@ -123,14 +125,14 @@
       .oasis-nav-link {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        padding: 7px 8px;
-        border-radius: 9px;
+        gap: 3px;
+        padding: 6px 7px;
+        border-radius: 8px;
         border: 0;
         background: transparent;
         color: var(--oh-text);
         font-family: inherit;
-        font-size: 0.82rem;
+        font-size: 0.79rem;
         font-weight: 700;
         text-decoration: none;
         cursor: pointer;
@@ -149,7 +151,7 @@
       }
       .oasis-caret {
         display: inline-block;
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         transition: transform 0.2s ease;
       }
       .oasis-nav-item.open > .oasis-nav-link .oasis-caret {
@@ -244,20 +246,20 @@
       .oasis-h-actions {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         flex-shrink: 0;
       }
       .oasis-icon-btn {
-        width: 35px;
-        height: 35px;
-        border-radius: 9px;
+        width: 33px;
+        height: 33px;
+        border-radius: 8px;
         border: 1px solid var(--oh-border);
         background: #fff;
         color: var(--oh-text);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.88rem;
+        font-size: 0.84rem;
         font-weight: 700;
         cursor: pointer;
         transition: all 0.16s ease;
@@ -277,14 +279,14 @@
       .oasis-cd-btn {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 7px 10px;
-        border-radius: 9px;
+        gap: 4px;
+        padding: 6px 9px;
+        border-radius: 8px;
         border: 1.5px solid var(--oh-burgundy);
         background: #fff;
         color: var(--oh-burgundy);
         font-family: inherit;
-        font-size: 0.8rem;
+        font-size: 0.77rem;
         font-weight: 800;
         cursor: pointer;
         white-space: nowrap;
@@ -306,12 +308,12 @@
       .oasis-cta-buzon {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 8px 11px;
-        border-radius: 9px;
+        gap: 4px;
+        padding: 7px 10px;
+        border-radius: 8px;
         background: var(--oh-green);
         color: #fff;
-        font-size: 0.8rem;
+        font-size: 0.77rem;
         font-weight: 700;
         text-decoration: none;
         white-space: nowrap;
@@ -322,6 +324,13 @@
         background: var(--oh-green-dark);
         color: #fff;
         transform: translateY(-1px);
+      }
+
+      @media (max-width: 1380px) {
+        .oasis-h-brand span { display: none; }
+        .oasis-nav-link { padding: 6px 5px; font-size: 0.76rem; }
+        .oasis-cta-buzon .cta-txt { display: none; }
+        .oasis-cta-buzon::after { content: "Buzón"; }
       }
 
       .oasis-utility-bar {
@@ -553,13 +562,13 @@
 
       .oasis-menu-toggle {
         display: none;
-        width: 38px;
-        height: 38px;
-        border-radius: 9px;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
         border: 1px solid var(--oh-border);
         background: #fff;
         color: var(--oh-burgundy);
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         font-weight: 800;
         cursor: pointer;
         align-items: center;
@@ -577,7 +586,7 @@
         border: 0;
       }
 
-      @media (max-width: 1420px) {
+      @media (max-width: 1120px) {
         .oasis-menu-toggle { display: inline-flex; }
         .oasis-h-brand span { display: none; }
         .oasis-nav {
@@ -620,10 +629,6 @@
 
       @media (max-width: 600px) {
         .oasis-cd-btn .cd-txt { display: none; }
-      }
-      @media (max-width: 520px) {
-        .oasis-cta-buzon .cta-txt { display: none; }
-        .oasis-cta-buzon::after { content: "Buzón"; }
       }
 
       /* ===== FOOTER / PIE DE PÁGINA ===== */
@@ -1439,10 +1444,6 @@
           cdError.textContent = "Ingresá tu PIN individual.";
           return;
         }
-        if (!/^https?:\/\//i.test(PORTAL_API_URL) || PORTAL_API_URL.includes("TU-PROYECTO")) {
-          cdError.textContent = "Configurá la URL real de Vercel en PORTAL_API_URL.";
-          return;
-        }
         cdSubmit.disabled = true;
         cdSubmit.textContent = "Verificando...";
         try {
@@ -1468,7 +1469,7 @@
           updateCdUI();
           showToast(`¡Bienvenido/a, ${String(data.member.name || "").split(" ")[0]}!`);
         } catch {
-          cdError.textContent = "Error de red o CORS. Revisá la URL y vercel.json en Vercel.";
+          cdError.textContent = "Error de red o CORS. Revisá /api/portal en Vercel.";
         } finally {
           cdSubmit.disabled = false;
           cdSubmit.textContent = "Ingresar";
