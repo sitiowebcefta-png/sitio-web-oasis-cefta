@@ -926,7 +926,7 @@
                 <button type="button" class="oasis-f-copy-btn" id="of-copy-addr">Copiar dirección</button>
               </p>
               <p class="oasis-f-sede-row">
-                <span aria-hidden="true">🕒 </span><strong>Oficina:</strong> <a href="https://oasiscefta.odoo.com/calendario-de-oficina">Ver calendario de oficina <span aria-hidden="true">→</span></a>
+                <span aria-hidden="true">🕒 </span><strong>Oficina:</strong> <a href="calendario-de-oficina.html">Ver calendario de oficina <span aria-hidden="true">→</span></a>
               </p>
             </div>
 
