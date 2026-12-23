@@ -1,0 +1,464 @@
+<style>
+  .oasis-ing27 {
+    --oasis-burgundy: #7a0e19;
+    --oasis-burgundy-dark: #5c0912;
+    --oasis-green: #0d6355;
+    --oasis-green-dark: #094a40;
+    --oasis-text: #1c1e21;
+    --oasis-muted: #5a6069;
+    --oasis-border: #e5e7eb;
+    --oasis-bg: #ffffff;
+    --oasis-soft: #f7f7f8;
+    --oasis-dark: #1a1a1a;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--oasis-text);
+    background: var(--oasis-bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+  .oasis-ing27 * { box-sizing: border-box; }
+  .oasis-ing27 h1, .oasis-ing27 h2, .oasis-ing27 h3, .oasis-ing27 h4 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .oi-container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+  .oi-sec { padding: 64px 0; }
+  .oi-sec-soft { background: var(--oasis-soft); }
+
+  .oi-hero {
+    background: linear-gradient(135deg, var(--oasis-burgundy) 0%, #4d0911 100%);
+    color: #fff;
+    padding: 68px 24px 60px;
+    text-align: center;
+  }
+  .oi-hero-inner { max-width: 860px; margin: 0 auto; }
+  .oi-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .oi-hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; margin: 0 0 10px; line-height: 1.12; }
+  .oi-hero p { color: rgba(255,255,255,0.92); max-width: 700px; margin: 0 auto 24px; font-size: 1.02rem; line-height: 1.55; }
+
+  .oi-career-bar {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    background: rgba(0,0,0,0.24); padding: 10px; border-radius: 16px;
+  }
+  .oi-career-btn {
+    border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #fff;
+    padding: 9px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .oi-career-btn:hover { background: rgba(255,255,255,0.14); }
+  .oi-career-btn.active { background: var(--oasis-green); border-color: var(--oasis-green); }
+
+  .oi-wave { width: 100%; line-height: 0; background: #fff; margin-top: -1px; }
+  .oi-wave svg { display: block; width: 100%; height: 68px; }
+
+  .oi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .oi-milestone {
+    background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
+    border-radius: 16px; padding: 20px; cursor: pointer; transition: all 0.18s ease;
+  }
+  .oi-milestone.green { border-top-color: var(--oasis-green); }
+  .oi-milestone.active { box-shadow: 0 12px 28px rgba(0,0,0,0.09); transform: translateY(-3px); }
+  .oi-date { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--oasis-green); margin-bottom: 6px; }
+  .oi-milestone h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .oi-milestone p { margin: 0; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.45; }
+
+  .oi-detail-panel {
+    margin-top: 20px; background: #fff; border: 1px solid var(--oasis-border);
+    border-radius: 18px; padding: 24px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px;
+  }
+
+  .oi-grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
+  .oi-card {
+    background: #fff; border: 1px solid var(--oasis-border); border-radius: 18px;
+    padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+  }
+  .oi-progress-wrap { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin: 12px 0 18px; }
+  .oi-progress-bar { height: 100%; width: 0%; background: var(--oasis-green); transition: width 0.25s ease; }
+
+  .oi-check-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+    border: 1px solid var(--oasis-border); border-radius: 12px; margin-bottom: 10px;
+    cursor: pointer; font-size: 0.9rem; line-height: 1.45; user-select: none;
+  }
+  .oi-check-item input[type="checkbox"] {
+    flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px;
+    accent-color: var(--oasis-green); cursor: pointer;
+  }
+  .oi-check-item.is-done { background: #f0fdf4; border-color: #bbf7d0; }
+  .oi-check-item.is-done span { text-decoration: line-through; color: var(--oasis-muted); }
+
+  .oi-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .oi-input {
+    width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 0.9rem;
+  }
+  .oi-subject-box {
+    background: #f8f9fa; border: 1px dashed #9ca3af; border-radius: 12px;
+    padding: 12px; font-family: monospace; font-size: 0.84rem; margin: 12px 0; word-break: break-word;
+  }
+  .oi-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 16px; border-radius: 10px; border: 1.5px solid transparent;
+    font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer;
+  }
+  .oi-btn-green { background: var(--oasis-green); color: #fff; }
+  .oi-btn-burgundy { background: var(--oasis-burgundy); color: #fff; }
+  .oi-btn-out { background: #fff; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+  .oi-btn-reset { background: transparent; border: none; color: var(--oasis-muted); font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 4px 6px; }
+  .oi-btn-reset:hover { color: var(--oasis-burgundy); }
+
+  .oi-profile-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+  .oi-ptab {
+    padding: 7px 12px; border-radius: 999px; border: 1px solid var(--oasis-border);
+    background: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .oi-ptab.active { background: var(--oasis-burgundy); color: #fff; border-color: var(--oasis-burgundy); }
+
+  .oi-meta-box {
+    background: #fdf2f3; border-left: 4px solid var(--oasis-burgundy);
+    padding: 14px 16px; border-radius: 12px; font-size: 0.88rem; line-height: 1.55;
+  }
+
+  @media (max-width: 960px) {
+    .oi-grid-4, .oi-grid-2, .oi-detail-panel { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .oi-form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="oasis-ing27" id="ingreso-2027">
+  <section class="oi-hero">
+    <div class="oi-hero-inner">
+      <div class="oi-pill">FTA • UPC • Ciclo Lectivo 2027 (Febrero – Marzo)</div>
+      <h1>Ingreso 2027</h1>
+      <p>
+        Cronograma desde <strong>febrero de 2027</strong> (CIEU, matriculación, inscripción a materias e inicio de clases). Elegí tu tecnicatura para ver correos, requisitos y armar tu entrega.
+      </p>
+      <div class="oi-career-bar" id="oi-career-bar">
+        <button type="button" class="oi-career-btn active" data-career="gastronomia">Gastronomía</button>
+        <button type="button" class="oi-career-btn" data-career="viajes">Gestión de Viajes</button>
+        <button type="button" class="oi-career-btn" data-career="guardaparque">Guardaparque</button>
+        <button type="button" class="oi-career-btn" data-career="guia">Guía de Turismo</button>
+        <button type="button" class="oi-career-btn" data-career="hoteleria">Hotelería</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="oi-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <section class="oi-sec">
+    <div class="oi-container">
+      <h2 style="margin:0 0 6px;">Línea de tiempo (Febrero – Marzo 2027)</h2>
+      <p style="margin:0 0 22px; color:var(--oasis-muted);">Hacé clic en cada hito para ver modalidad, sede y enlaces oficiales.</p>
+
+      <div class="oi-grid-4" id="oi-milestones">
+        <article class="oi-milestone active" data-step="0">
+          <div class="oi-date">22 de febrero de 2027</div>
+          <h3>Acceso Campus Virtual</h3>
+          <p>Llega al correo declarado el acceso para encuentros virtuales del CIEU.</p>
+        </article>
+        <article class="oi-milestone green" data-step="1">
+          <div class="oi-date">Desde el 23 de febrero</div>
+          <h3>Cursado CIEU (3 semanas)</h3>
+          <p>Modalidad mixta: Campus Virtual FTA y Sede FTA (Av. Cárcano 3590).</p>
+        </article>
+        <article class="oi-milestone" data-step="2">
+          <div class="oi-date">10, 11 y 12 de marzo</div>
+          <h3>Matriculación y materias</h3>
+          <p>Entrega en papel + correo único e inscripción asistida a unidades curriculares.</p>
+        </article>
+        <article class="oi-milestone green" data-step="3">
+          <div class="oi-date">17 de marzo de 2027</div>
+          <h3>Inicio de clases</h3>
+          <p>Comienzo formal del cursado del Ciclo Lectivo 2027.</p>
+        </article>
+      </div>
+
+      <div class="oi-detail-panel" id="oi-detail-panel">
+        <div>
+          <span class="oi-date" id="oi-panel-date">22 de febrero de 2027</span>
+          <h3 id="oi-panel-title" style="margin:4px 0 8px;">Acceso al Campus Virtual FTA</h3>
+          <p id="oi-panel-desc" style="margin:0; color:var(--oasis-muted); line-height:1.55;"></p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; justify-content:center;">
+          <a href="https://ingreso.upc.edu.ar/material-cieu-2027/" target="_blank" rel="noopener noreferrer" class="oi-btn oi-btn-green">Material CIEU 2027 →</a>
+          <div class="oi-meta-box" id="oi-career-meta"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oi-sec oi-sec-soft">
+    <div class="oi-container">
+      <div class="oi-grid-2">
+        <div class="oi-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <h3 style="margin:0;">Checklist de matriculación</h3>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span id="oi-progress-label" style="font-weight:800; color:var(--oasis-green); font-size:0.9rem;">0 / 6</span>
+              <button type="button" class="oi-btn-reset" id="oi-reset-chk">Limpiar</button>
+            </div>
+          </div>
+          <div class="oi-progress-wrap"><div class="oi-progress-bar" id="oi-progress-bar"></div></div>
+
+          <label class="oi-check-item" for="oi-chk-dni">
+            <input type="checkbox" id="oi-chk-dni" data-chk="dni">
+            <span>DNI original actualizado + fotocopia frente y dorso.</span>
+          </label>
+          <label class="oi-check-item" for="oi-chk-partida">
+            <input type="checkbox" id="oi-chk-partida" data-chk="partida">
+            <span>Partida de nacimiento legalizada y actualizada (CiDi).</span>
+          </label>
+          <label class="oi-check-item" for="oi-chk-titulo">
+            <input type="checkbox" id="oi-chk-titulo" data-chk="titulo">
+            <span>Documentación de nivel secundario (o vía +25 / convalidación extranjera).</span>
+          </label>
+          <label class="oi-check-item" for="oi-chk-cue">
+            <input type="checkbox" id="oi-chk-cue" data-chk="cue">
+            <span>Constancia CUE (si no figura en el título/certificado).</span>
+          </label>
+          <label class="oi-check-item" for="oi-chk-cuil">
+            <input type="checkbox" id="oi-chk-cuil" data-chk="cuil">
+            <span>Constancia de CUIL emitida por ANSES.</span>
+          </label>
+          <label class="oi-check-item" for="oi-chk-ficha">
+            <input type="checkbox" id="oi-chk-ficha" data-chk="ficha">
+            <span id="oi-ficha-label">Ficha médica con fecha 2027 (y certificado si hay patología/medicación crónica).</span>
+          </label>
+
+          <div class="oi-profile-tabs" id="oi-profile-tabs">
+            <button type="button" class="oi-ptab active" data-profile="egresado">Egresado/a AR</button>
+            <button type="button" class="oi-ptab" data-profile="mayores25">Mayores de 25 sin título</button>
+            <button type="button" class="oi-ptab" data-profile="extranjero">Título extranjero</button>
+          </div>
+          <p id="oi-profile-note" style="margin:0; font-size:0.86rem; color:var(--oasis-muted); line-height:1.5;"></p>
+        </div>
+
+        <div class="oi-card">
+          <h3 style="margin:0 0 6px;">Armador de Asunto para el correo único</h3>
+          <p style="margin:0 0 12px; font-size:0.86rem; color:var(--oasis-muted);">
+            Enviá un único correo con PDFs adjuntos (sin ZIP/RAR ni enlaces en el cuerpo).
+          </p>
+          <div class="oi-form-grid">
+            <input type="text" id="oi-apellido" class="oi-input" placeholder="Apellido">
+            <input type="text" id="oi-nombre" class="oi-input" placeholder="Nombre/s">
+          </div>
+          <input type="text" id="oi-dni" class="oi-input" style="margin-top:10px;" placeholder="DNI (sin puntos)">
+
+          <div class="oi-subject-box" id="oi-subject-preview"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="oi-btn oi-btn-burgundy" id="oi-copy-subject">Copiar asunto</button>
+            <a id="oi-ficha-link" href="https://ingreso.upc.edu.ar/wp-content/uploads/2026/11/Ficha_Medica_SIMPLE_2027.pdf" target="_blank" rel="noopener noreferrer" class="oi-btn oi-btn-out">Descargar Ficha Médica 2027</a>
+          </div>
+          <span id="oi-copy-msg" style="display:block; margin-top:8px; font-size:0.82rem; color:var(--oasis-green); font-weight:700;"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const root = document.getElementById("ingreso-2027");
+    if (!root) return;
+
+    const FICHA_SIMPLE = "https://ingreso.upc.edu.ar/wp-content/uploads/2026/11/Ficha_Medica_SIMPLE_2027.pdf";
+    const FICHA_TUG = "https://ingreso.upc.edu.ar/wp-content/uploads/2026/11/ficha-medica-TUG-FTA-2027.pdf";
+
+    const CAREERS = {
+      gastronomia: {
+        label: "GASTRONOMÍA",
+        email: "ctug@upc.edu.ar",
+        office: "Oficina de Asistencia de carrera Tec. Univ. en Gastronomía",
+        quotaNote: "Carrera con cupo máximo de ingreso, ordenado por puntaje obtenido en examen CIEU.",
+        fichaUrl: FICHA_SIMPLE,
+        fichaText: "Ficha médica con firma de institución pública o privada (fecha 2027); si hay patología/medicación crónica, adjuntar certificado."
+      },
+      viajes: {
+        label: "GESTIÓN DE VIAJES Y TURISMO",
+        email: "asist.tugvt@upc.edu.ar",
+        office: "Oficina de Asistencia de carrera Tec. Univ. en Gestión de Viajes y Turismo",
+        quotaNote: "Carrera con cupo máximo de ingreso, ordenado por puntaje obtenido en examen CIEU.",
+        fichaUrl: FICHA_SIMPLE,
+        fichaText: "Ficha médica con firma de institución pública o privada (fecha 2027); si hay patología/medicación crónica, adjuntar certificado."
+      },
+      guardaparque: {
+        label: "GUARDAPARQUE",
+        email: "asist.guardaparque@upc.edu.ar",
+        office: "Oficina de Asistencia de carrera Tec. Univ. en Guardaparque",
+        quotaNote: "Carrera con cupo máximo de ingreso, ordenado por puntaje obtenido en examen CIEU.",
+        fichaUrl: FICHA_TUG,
+        fichaText: "Ficha médica 2027 con apto definitivo o transitorio. Se sugiere realizarla en el CARD (Estadio Kempes) para hacer estudios en un día."
+      },
+      guia: {
+        label: "GUÍA DE TURISMO",
+        email: "asist.tugt@upc.edu.ar",
+        office: "Oficina de Asistencia de carrera Tec. Univ. en Guía de Turismo",
+        quotaNote: "Carrera con cupo máximo de ingreso, ordenado por puntaje obtenido en examen CIEU.",
+        fichaUrl: FICHA_SIMPLE,
+        fichaText: "Ficha médica con firma de institución pública o privada (fecha 2027); si hay patología/medicación crónica, adjuntar certificado."
+      },
+      hoteleria: {
+        label: "HOTELERÍA",
+        email: "infotuh.fta@upc.edu.ar",
+        office: "Oficina de Asistencia de carrera Tec. Univ. en Hotelería",
+        quotaNote: "Carrera con cupo máximo de ingreso, ordenado por puntaje obtenido en examen CIEU.",
+        fichaUrl: FICHA_SIMPLE,
+        fichaText: "Ficha médica con firma de institución pública o privada (fecha 2027); si hay patología/medicación crónica, adjuntar certificado."
+      }
+    };
+
+    const STEPS = [
+      { date: "22 de febrero de 2027", title: "Acceso al Campus Virtual FTA", desc: "Durante el 22/02/27 te llega al correo declarado el acceso a los encuentros virtuales del CIEU. Revisá spam o correo no deseado." },
+      { date: "Desde el 23 de febrero de 2027", title: "Curso Introductorio (CIEU — 3 semanas)", desc: "Modalidad mixta: encuentros virtuales en Campus Virtual FTA y presenciales en Sede FTA (Av. Cárcano 3590). El cupo se ordena por puntaje del examen CIEU." },
+      { date: "10, 11 y 12 de marzo de 2027", title: "Matriculación inicial e inscripción a materias", desc: "Enviá el correo único en PDF y presentá la documentación en papel en la oficina de la carrera. En esos mismos días se realiza la inscripción asistida a unidades curriculares." },
+      { date: "17 de marzo de 2027", title: "Inicio de clases del Ciclo Lectivo 2027", desc: "Arrancan las cursadas según las unidades curriculares inscriptas durante la matriculación." }
+    ];
+
+    const PROFILES = {
+      egresado: "Egresados/as del nivel secundario en Argentina: analítico definitivo, constancia en trámite o constancia con materias adeudadas (original y fotocopia o copia legalizada).",
+      mayores25: "Mayores de 25 años sin secundario: primario finalizado, CV, certificados y constancia de aprobación del Examen de Idoneidad (Res. Rectoral 501/2025).",
+      extranjero: "Título secundario extranjero: apostilla de La Haya, traducción al español y convalidación/reconocimiento según convenio vigente."
+    };
+
+    let currentCareer = "gastronomia";
+    let currentStep = 0;
+
+    const panelDate = root.querySelector("#oi-panel-date");
+    const panelTitle = root.querySelector("#oi-panel-title");
+    const panelDesc = root.querySelector("#oi-panel-desc");
+    const careerMeta = root.querySelector("#oi-career-meta");
+    const fichaLabel = root.querySelector("#oi-ficha-label");
+    const fichaLink = root.querySelector("#oi-ficha-link");
+    const subjectPreview = root.querySelector("#oi-subject-preview");
+
+    function updateSubject() {
+      const ape = (root.querySelector("#oi-apellido").value || "TU APELLIDO").trim();
+      const nom = (root.querySelector("#oi-nombre").value || "TU NOMBRE").trim();
+      const dni = (root.querySelector("#oi-dni").value || "TU DNI").trim();
+      const c = CAREERS[currentCareer];
+      subjectPreview.textContent = `Para: ${c.email} | Asunto: "MATRICULACIÓN - ${ape}, ${nom} - ${dni} - ${c.label}"`;
+    }
+
+    function renderCareer() {
+      const c = CAREERS[currentCareer];
+      careerMeta.innerHTML = `<strong>${c.office}</strong><br/>Correo: <code>${c.email}</code><br/>${c.quotaNote}`;
+      fichaLabel.textContent = c.fichaText;
+      fichaLink.href = c.fichaUrl;
+      updateSubject();
+    }
+
+    function renderStep() {
+      const s = STEPS[currentStep];
+      panelDate.textContent = s.date;
+      panelTitle.textContent = s.title;
+      panelDesc.textContent = s.desc;
+      root.querySelectorAll("#oi-milestones .oi-milestone").forEach((el, i) => {
+        el.classList.toggle("active", i === currentStep);
+      });
+    }
+
+    root.querySelectorAll("#oi-career-bar .oi-career-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        root.querySelectorAll("#oi-career-bar .oi-career-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCareer = btn.dataset.career;
+        renderCareer();
+      });
+    });
+
+    root.querySelectorAll("#oi-milestones .oi-milestone").forEach(el => {
+      el.addEventListener("click", () => {
+        currentStep = Number(el.dataset.step);
+        renderStep();
+      });
+    });
+
+    root.querySelectorAll("#oi-profile-tabs .oi-ptab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        root.querySelectorAll("#oi-profile-tabs .oi-ptab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        root.querySelector("#oi-profile-note").textContent = PROFILES[btn.dataset.profile];
+      });
+    });
+
+    const chks = Array.from(root.querySelectorAll(".oi-check-item input[type='checkbox']"));
+    const STORAGE_KEY = "oasis_ing27_chk_v2";
+
+    function loadStorage() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch (_) { return {}; }
+    }
+
+    function saveStorage(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (_) {}
+    }
+
+    function syncChecklistUI() {
+      const done = chks.filter(c => c.checked).length;
+      root.querySelector("#oi-progress-label").textContent = `${done} / ${chks.length}`;
+      root.querySelector("#oi-progress-bar").style.width = `${(done / chks.length) * 100}%`;
+      const state = {};
+      chks.forEach(c => {
+        state[c.dataset.chk] = c.checked;
+        const label = c.closest(".oi-check-item");
+        if (label) label.classList.toggle("is-done", c.checked);
+      });
+      saveStorage(state);
+    }
+
+    const saved = loadStorage();
+    chks.forEach(c => {
+      if (Object.prototype.hasOwnProperty.call(saved, c.dataset.chk)) {
+        c.checked = Boolean(saved[c.dataset.chk]);
+      }
+      c.addEventListener("change", syncChecklistUI);
+    });
+
+    root.querySelector("#oi-reset-chk").addEventListener("click", () => {
+      chks.forEach(c => { c.checked = false; });
+      syncChecklistUI();
+    });
+
+    ["oi-apellido", "oi-nombre", "oi-dni"].forEach(id => {
+      root.querySelector("#" + id).addEventListener("input", updateSubject);
+    });
+
+    root.querySelector("#oi-copy-subject").addEventListener("click", () => {
+      const ape = (root.querySelector("#oi-apellido").value || "TU APELLIDO").trim();
+      const nom = (root.querySelector("#oi-nombre").value || "TU NOMBRE").trim();
+      const dni = (root.querySelector("#oi-dni").value || "TU DNI").trim();
+      const text = `MATRICULACIÓN - ${ape}, ${nom} - ${dni} - ${CAREERS[currentCareer].label}`;
+      const msg = root.querySelector("#oi-copy-msg");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          msg.textContent = "Asunto copiado al portapapeles.";
+        }).catch(() => {
+          msg.textContent = "Seleccioná y copiá el asunto desde el recuadro.";
+        });
+      } else {
+        msg.textContent = "Seleccioná y copiá el asunto desde el recuadro.";
+      }
+    });
+
+    root.querySelector("#oi-profile-note").textContent = PROFILES.egresado;
+    renderCareer();
+    renderStep();
+    syncChecklistUI();
+  })();
+</script>
