@@ -1,0 +1,427 @@
+<style>
+  .oasis-asis-wrap {
+    --burgundy: #7a0e19;
+    --burgundy-dark: #5c0912;
+    --emerald: #0d6355;
+    --emerald-dark: #094a3f;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --border: #e3e5e9;
+    --text: #1c1e21;
+    --muted: #5a6069;
+
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+  .oasis-asis-wrap * { box-sizing: border-box; }
+  .oasis-asis-wrap h1, .oasis-asis-wrap h2, .oasis-asis-wrap h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* HERO */
+  .oasis-asis-hero {
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 64px 24px 52px;
+  }
+  .oasis-asis-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .oasis-asis-hero h1 { font-size: clamp(2rem, 4.3vw, 2.9rem); font-weight: 800; margin: 0 0 12px; color: #fff; }
+  .oasis-asis-hero p { font-size: 1rem; color: rgba(255,255,255,0.92); max-width: 720px; margin: 0 auto; line-height: 1.55; }
+
+  .oasis-asis-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
+  .oasis-asis-wave svg { display: block; width: 100%; height: 66px; }
+
+  .oasis-asis-main { max-width: 1160px; margin: 0 auto; padding: 26px 24px 72px; text-align: left; }
+
+  .oasis-asis-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
+
+  .oasis-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  }
+  .oasis-panel h2 {
+    font-size: 1.12rem; font-weight: 800; margin: 0 0 16px;
+    padding-left: 12px; border-left: 4px solid var(--burgundy);
+  }
+
+  .oasis-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .oasis-field label {
+    font-size: 0.76rem; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .oasis-field input, .oasis-field select {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid #d1d5db; background: #fff; font-size: 0.94rem; color: var(--text); outline: none;
+  }
+  .oasis-field input:focus, .oasis-field select:focus { border-color: var(--burgundy); }
+
+  .oasis-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .oasis-counter {
+    display: flex; align-items: center; gap: 10px;
+    background: #f7f7f8; border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px 12px; margin-bottom: 14px;
+  }
+  .oasis-counter-label { flex: 1; font-size: 0.9rem; font-weight: 700; }
+  .oasis-counter-btn {
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid #d1d5db;
+    background: #fff; color: var(--text); font-size: 1.2rem; font-weight: 800; cursor: pointer;
+  }
+  .oasis-counter-btn.plus { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .oasis-counter-val { min-width: 38px; text-align: center; font-size: 1.15rem; font-weight: 800; }
+
+  .oasis-btn {
+    width: 100%; padding: 11px 16px; border-radius: 12px; border: none;
+    background: var(--burgundy); color: #fff; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .oasis-btn:hover { background: var(--burgundy-dark); transform: translateY(-1px); }
+  .oasis-btn.emerald { background: var(--emerald); margin-top: 8px; }
+  .oasis-btn.emerald:hover { background: var(--emerald-dark); }
+
+  /* RESULTADO */
+  .oasis-pct-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .oasis-pct-big { font-size: 2.85rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .oasis-pill {
+    padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .status-promo { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+  .status-reg { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .status-libre { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+  .oasis-bar-wrap {
+    position: relative; height: 16px; background: #e5e7eb;
+    border-radius: 999px; margin: 18px 0 30px;
+  }
+  .oasis-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease, background 0.25s ease; }
+  .oasis-marker { position: absolute; top: -6px; bottom: -6px; width: 2px; background: #1c1e21; }
+  .oasis-marker span {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    font-size: 0.7rem; font-weight: 800; color: var(--muted); white-space: nowrap;
+  }
+
+  .oasis-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .oasis-stat-box { background: #f7f7f8; border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; }
+  .oasis-stat-box .lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+  .oasis-stat-box .val { font-size: 1.18rem; font-weight: 800; }
+  .oasis-stat-box .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  .oasis-note {
+    font-size: 0.82rem; color: var(--muted); background: #f7f7f8;
+    border-left: 3px solid var(--emerald); border-radius: 10px; padding: 11px 13px; line-height: 1.48;
+  }
+  .oasis-note a { color: var(--emerald); font-weight: 700; text-decoration: none; }
+  .oasis-note a:hover { text-decoration: underline; }
+
+  /* GUARDADAS */
+  .oasis-saved-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 34px 0 12px;
+  }
+  .oasis-saved-head h2 {
+    font-size: 1.15rem; font-weight: 800; padding-left: 12px;
+    border-left: 4px solid var(--burgundy); margin: 0;
+  }
+  .oasis-saved-actions-top { display: flex; gap: 8px; flex-wrap: wrap; }
+  .oasis-mini-btn {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid #d1d5db;
+    background: #fff; font-size: 0.8rem; font-weight: 700; cursor: pointer; color: var(--text);
+  }
+  .oasis-mini-btn:hover { background: #f3f4f6; }
+  .oasis-mini-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+
+  .oasis-saved-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 14px; }
+  .oasis-saved-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 15px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .oasis-saved-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .oasis-saved-name { font-weight: 800; font-size: 0.96rem; }
+  .oasis-saved-actions { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  .oasis-saved-actions .danger { margin-left: auto; }
+
+  @media (max-width: 840px) {
+    .oasis-asis-grid { grid-template-columns: 1fr; }
+    .oasis-row-2, .oasis-stats-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="oasis-asis-wrap">
+  <section class="oasis-asis-hero">
+    <span class="oasis-asis-badge">OASIS • Herramienta académica</span>
+    <h1>Calculadora de asistencia</h1>
+    <p>
+      Controlá tus faltas al instante según los criterios habituales de la FTA: <strong>65% de asistencia</strong> para regularizar y <strong>75% de asistencia</strong> para promocionar.
+    </p>
+  </section>
+
+  <div class="oasis-asis-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <section class="oasis-asis-main">
+    <div class="oasis-asis-grid">
+      <div class="oasis-panel">
+        <h2>Datos de la materia</h2>
+
+        <div class="oasis-field">
+          <label for="oa-name">Nombre de la materia (opcional)</label>
+          <input type="text" id="oa-name" placeholder="Ej.: Introducción al Turismo">
+        </div>
+
+        <div class="oasis-row-2">
+          <div class="oasis-field">
+            <label for="oa-type">Duración</label>
+            <select id="oa-type">
+              <option value="cuatri">Cuatrimestral (~16 sem.)</option>
+              <option value="anual">Anual (~32 sem.)</option>
+              <option value="custom">Personalizado</option>
+            </select>
+          </div>
+          <div class="oasis-field" id="oa-freq-wrap">
+            <label for="oa-freq">Clases por semana</label>
+            <select id="oa-freq">
+              <option value="1">1 vez por semana</option>
+              <option value="2" selected="">2 veces por semana</option>
+              <option value="3">3 veces por semana</option>
+              <option value="4">4 veces por semana</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oasis-row-2">
+          <div class="oasis-field">
+            <label for="oa-total">Total de clases</label>
+            <input type="number" id="oa-total" min="1" max="300" value="32">
+          </div>
+          <div class="oasis-field">
+            <label for="oa-dictadas">Dictadas hasta hoy (opcional)</label>
+            <input type="number" id="oa-dictadas" min="0" max="300" placeholder="Ej.: 20">
+          </div>
+        </div>
+
+        <div class="oasis-counter">
+          <span class="oasis-counter-label">Inasistencias acumuladas</span>
+          <button type="button" class="oasis-counter-btn" id="oa-minus">−</button>
+          <span class="oasis-counter-val" id="oa-abs-val">0</span>
+          <button type="button" class="oasis-counter-btn plus" id="oa-plus">+</button>
+        </div>
+
+        <button type="button" class="oasis-btn" id="oa-save-btn">Guardar materia en este dispositivo</button>
+        <button type="button" class="oasis-btn emerald" id="oa-copy-btn">Copiar resumen de la materia</button>
+      </div>
+
+      <div class="oasis-panel">
+        <h2>Tu estado actual</h2>
+
+        <div class="oasis-pct-row">
+          <div class="oasis-pct-big" id="oa-pct-display">100%</div>
+          <span class="oasis-pill status-promo" id="oa-status-pill">En promoción</span>
+        </div>
+
+        <div class="oasis-bar-wrap">
+          <div class="oasis-bar-fill" id="oa-bar-fill" style="width:100%;background:#15803d;"></div>
+          <div class="oasis-marker" style="left:65%;"><span>65% Reg.</span></div>
+          <div class="oasis-marker" style="left:75%;"><span>75% Promo.</span></div>
+        </div>
+
+        <div class="oasis-stats-grid">
+          <div class="oasis-stat-box">
+            <div class="lbl">Para promoción (75%)</div>
+            <div class="val" id="oa-promo-left">—</div>
+            <div class="sub" id="oa-promo-max">—</div>
+          </div>
+          <div class="oasis-stat-box">
+            <div class="lbl">Para regularidad (65%)</div>
+            <div class="val" id="oa-reg-left">—</div>
+            <div class="sub" id="oa-reg-max">—</div>
+          </div>
+        </div>
+
+        <div class="oasis-note">
+          <strong>Nota de transparencia:</strong> El cálculo es orientativo; verificá siempre tu condición oficial con cada cátedra. Aún no contamos con el inventario completo de apuntes de la biblioteca del Centro —podés consultar novedades en el <a href="/académico">Portal académico</a> o escribirnos por el <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener">Buzón FTA</a>.
+        </div>
+      </div>
+    </div>
+
+    <div class="oasis-saved-head">
+      <h2>Mis materias guardadas</h2>
+      <div class="oasis-saved-actions-top">
+        <button type="button" class="oasis-mini-btn" id="oa-copy-all">Copiar todas</button>
+        <button type="button" class="oasis-mini-btn danger" id="oa-clear-all">Borrar todo</button>
+      </div>
+    </div>
+    <div class="oasis-saved-list" id="oa-saved-list"></div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const STORAGE_KEY = "oasis_asistencia_v2";
+    const nameEl = document.getElementById("oa-name");
+    const typeEl = document.getElementById("oa-type");
+    const freqEl = document.getElementById("oa-freq");
+    const freqWrap = document.getElementById("oa-freq-wrap");
+    const totalEl = document.getElementById("oa-total");
+    const dictadasEl = document.getElementById("oa-dictadas");
+    const absValEl = document.getElementById("oa-abs-val");
+    const pctEl = document.getElementById("oa-pct-display");
+    const pillEl = document.getElementById("oa-status-pill");
+    const barEl = document.getElementById("oa-bar-fill");
+    const promoLeftEl = document.getElementById("oa-promo-left");
+    const promoMaxEl = document.getElementById("oa-promo-max");
+    const regLeftEl = document.getElementById("oa-reg-left");
+    const regMaxEl = document.getElementById("oa-reg-max");
+    const savedListEl = document.getElementById("oa-saved-list");
+
+    let absences = 0;
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { saved = []; }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function compute(total, abs, dictadas) {
+      const safeTotal = Math.max(1, parseInt(total, 10) || 1);
+      const safeAbs = Math.max(0, Math.min(safeTotal, parseInt(abs, 10) || 0));
+      const base = dictadas && parseInt(dictadas, 10) > 0
+        ? Math.min(safeTotal, Math.max(safeAbs, parseInt(dictadas, 10)))
+        : safeTotal;
+      const pct = ((base - safeAbs) / base) * 100;
+
+      const maxAbsPromo = safeTotal - Math.ceil(safeTotal * 0.75);
+      const leftPromo = maxAbsPromo - safeAbs;
+      const maxAbsReg = safeTotal - Math.ceil(safeTotal * 0.65);
+      const leftReg = maxAbsReg - safeAbs;
+
+      let status = "promo", label = "En promoción", color = "#15803d";
+      if (pct < 65) { status = "libre"; label = "Condición libre"; color = "#b91c1c"; }
+      else if (pct < 75) { status = "reg"; label = "Regular (sin promo.)"; color = "#b45309"; }
+
+      return { safeTotal, base, safeAbs, pct, maxAbsPromo, leftPromo, maxAbsReg, leftReg, status, label, color };
+    }
+
+    function updateTotalFromMode() {
+      const mode = typeEl.value;
+      if (mode === "custom") {
+        freqWrap.style.opacity = "0.45"; freqEl.disabled = true;
+      } else {
+        freqWrap.style.opacity = "1"; freqEl.disabled = false;
+        totalEl.value = (mode === "cuatri" ? 16 : 32) * (parseInt(freqEl.value, 10) || 2);
+      }
+      renderCurrent();
+    }
+
+    function renderCurrent() {
+      const r = compute(totalEl.value, absences, dictadasEl.value);
+      absences = r.safeAbs;
+      absValEl.textContent = r.safeAbs;
+      pctEl.textContent = (Math.round(r.pct * 10) / 10) + "%";
+      pillEl.textContent = r.label;
+      pillEl.className = "oasis-pill status-" + r.status;
+      barEl.style.width = Math.max(0, Math.min(100, r.pct)) + "%";
+      barEl.style.background = r.color;
+
+      promoLeftEl.textContent = r.leftPromo >= 0 ? `Quedan ${r.leftPromo}` : `Superado (+${Math.abs(r.leftPromo)})`;
+      promoMaxEl.textContent = `Máx. total: ${r.maxAbsPromo} de ${r.safeTotal}`;
+      regLeftEl.textContent = r.leftReg >= 0 ? `Quedan ${r.leftReg}` : `Superado (+${Math.abs(r.leftReg)})`;
+      regMaxEl.textContent = `Máx. total: ${r.maxAbsReg} de ${r.safeTotal}`;
+    }
+
+    function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {} }
+
+    function summaryLine(item) {
+      const r = compute(item.total, item.abs, item.dictadas);
+      return `${item.name}: ${Math.round(r.pct)}% (${r.safeAbs}/${item.total} faltas) — ${r.label}`;
+    }
+
+    function renderSaved() {
+      if (!saved.length) {
+        savedListEl.innerHTML = `<div style="font-size:0.86rem;color:#5a6069;background:#fff;border:1px dashed #d1d5db;border-radius:12px;padding:16px;grid-column:1/-1;">Todavía no guardaste materias. Cargá una arriba y tocá <strong>Guardar materia</strong>.</div>`;
+        return;
+      }
+      savedListEl.innerHTML = saved.map((item, idx) => {
+        const r = compute(item.total, item.abs, item.dictadas);
+        return `
+          <div class="oasis-saved-card">
+            <div class="oasis-saved-top">
+              <span class="oasis-saved-name">${esc(item.name)}</span>
+              <span class="oasis-pill status-${r.status}" style="font-size:0.68rem;padding:3px 9px;">${Math.round(r.pct)}%</span>
+            </div>
+            <div style="font-size:0.82rem;color:#5a6069;">Faltas: <strong>${r.safeAbs}</strong> de ${r.safeTotal} clases • ${r.label}</div>
+            <div class="oasis-saved-actions">
+              <button type="button" class="oasis-mini-btn" data-act="minus" data-idx="${idx}">− Falta</button>
+              <button type="button" class="oasis-mini-btn" data-act="plus" data-idx="${idx}">+ Falta</button>
+              <button type="button" class="oasis-mini-btn danger" data-act="del" data-idx="${idx}">Eliminar</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      savedListEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.idx, 10);
+          const act = btn.dataset.act;
+          if (act === "plus") saved[idx].abs = Math.min(saved[idx].total, saved[idx].abs + 1);
+          if (act === "minus") saved[idx].abs = Math.max(0, saved[idx].abs - 1);
+          if (act === "del") saved.splice(idx, 1);
+          persist();
+          renderSaved();
+        });
+      });
+    }
+
+    typeEl.addEventListener("change", updateTotalFromMode);
+    freqEl.addEventListener("change", updateTotalFromMode);
+    totalEl.addEventListener("input", () => { typeEl.value = "custom"; freqWrap.style.opacity = "0.45"; freqEl.disabled = true; renderCurrent(); });
+    dictadasEl.addEventListener("input", renderCurrent);
+
+    document.getElementById("oa-minus").addEventListener("click", () => { absences = Math.max(0, absences - 1); renderCurrent(); });
+    document.getElementById("oa-plus").addEventListener("click", () => { absences = Math.min(Math.max(1, parseInt(totalEl.value, 10) || 1), absences + 1); renderCurrent(); });
+
+    document.getElementById("oa-save-btn").addEventListener("click", () => {
+      const name = nameEl.value.trim() || `Materia ${saved.length + 1}`;
+      const total = Math.max(1, parseInt(totalEl.value, 10) || 32);
+      const dictadas = parseInt(dictadasEl.value, 10) || 0;
+      saved.push({ name, total, abs: absences, dictadas });
+      persist(); renderSaved(); nameEl.value = "";
+    });
+
+    const copyBtn = document.getElementById("oa-copy-btn");
+    copyBtn.addEventListener("click", () => {
+      const txt = summaryLine({ name: nameEl.value.trim() || "Materia", total: totalEl.value, abs: absences, dictadas: dictadasEl.value });
+      navigator.clipboard?.writeText(txt).then(() => { copyBtn.textContent = "¡Copiado!"; setTimeout(() => { copyBtn.textContent = "Copiar resumen de la materia"; }, 1600); });
+    });
+
+    document.getElementById("oa-copy-all").addEventListener("click", () => {
+      if (!saved.length) return;
+      navigator.clipboard?.writeText(saved.map(summaryLine).join("\n"));
+    });
+
+    document.getElementById("oa-clear-all").addEventListener("click", () => {
+      saved = []; persist(); renderSaved();
+    });
+
+    renderCurrent();
+    renderSaved();
+  })();
+</script>
