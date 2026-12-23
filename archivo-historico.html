@@ -1,0 +1,147 @@
+<style>
+  .oasis-archivo-wrap {
+    --burgundy: #7a0e19;
+    --burgundy-dark: #5c0912;
+    --emerald: #0d6355;
+    --emerald-dark: #094a3f;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --border: #e3e5e9;
+    --text: #1c1e21;
+    --muted: #5a6069;
+
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+  .oasis-archivo-wrap * { box-sizing: border-box; }
+  .oasis-archivo-wrap h1, .oasis-archivo-wrap h2, .oasis-archivo-wrap h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .oasis-archivo-hero {
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 64px 24px 52px;
+  }
+  .oasis-archivo-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .oasis-archivo-hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; margin: 0 0 12px; color: #fff; }
+  .oasis-archivo-hero p.lead {
+    font-size: 1.02rem; color: rgba(255,255,255,0.92);
+    max-width: 780px; margin: 0 auto 20px; line-height: 1.55;
+  }
+
+  .oasis-archivo-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
+  .oasis-archivo-wave svg { display: block; width: 100%; height: 66px; }
+
+  .oasis-archivo-main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+
+  .oasis-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .oasis-filter-btn {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .oasis-filter-btn.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+
+  .oasis-timeline { position: relative; display: grid; gap: 14px; }
+  .oasis-hito {
+    background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--burgundy);
+    border-radius: 16px; padding: 20px 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+  .oasis-hito[data-stage="upc"] { border-left-color: var(--emerald); }
+  .oasis-hito-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .oasis-year {
+    background: #fdf2f3; color: var(--burgundy); border: 1px solid #f3c6cc;
+    font-weight: 800; font-size: 0.82rem; padding: 3px 10px; border-radius: 999px;
+  }
+  .oasis-hito[data-stage="upc"] .oasis-year {
+    background: #ecfdf5; color: var(--emerald); border-color: #a7f3d0;
+  }
+  .oasis-hito h3 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+  .oasis-hito p { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+</style>
+
+<div class="oasis-archivo-wrap">
+  <section class="oasis-archivo-hero">
+    <span class="oasis-archivo-badge">🏛️ Memoria Institucional • CEFTA OASIS</span>
+    <h1>Archivo Histórico de la FTA</h1>
+    <p class="lead">
+      Línea de tiempo de la Facultad de Turismo y Ambiente "Marcelo Montes Pacheco" (UPC).
+    </p>
+  </section>
+
+  <div class="oasis-archivo-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <div class="oasis-archivo-main">
+    <div class="oasis-filters" id="archivo-filters">
+      <button type="button" class="oasis-filter-btn active" data-filter="all">Todos los hitos</button>
+      <button type="button" class="oasis-filter-btn" data-filter="origenes">Orígenes y evolución</button>
+      <button type="button" class="oasis-filter-btn" data-filter="upc">Universidad y normalización</button>
+    </div>
+
+    <div class="oasis-timeline" id="archivo-timeline">
+      <article class="oasis-hito" data-stage="origenes">
+        <div class="oasis-hito-top"><span class="oasis-year">1959</span><h3>Fundación de la Escuela de Turismo</h3></div>
+        <p>El 9 de junio de 1959, Marcelo Montes Pacheco impulsa en Córdoba la primera escuela de turismo del país y de la región, con primeros pasos en la Terminal de Ómnibus.</p>
+      </article>
+      <article class="oasis-hito" data-stage="origenes">
+        <div class="oasis-hito-top"><span class="oasis-year">1967–1968</span><h3>Especialización y transferencia educativa</h3></div>
+        <p>Se amplía la formación hacia turismo y hotelería (1967) y la escuela pasa a la órbita del Ministerio de Educación mediante el Decreto 5618 (1968).</p>
+      </article>
+      <article class="oasis-hito" data-stage="origenes">
+        <div class="oasis-hito-top"><span class="oasis-year">1976–2007</span><h3>Consolidación de tecnicaturas superiores</h3></div>
+        <p>Etapas sucesivas de planes de estudio y ampliación de la oferta en turismo, hotelería, viajes y producción gastronómica.</p>
+      </article>
+      <article class="oasis-hito" data-stage="upc">
+        <div class="oasis-hito-top"><span class="oasis-year">2007</span><h3>Creación de la UPC</h3></div>
+        <p>La Ley Provincial N.º 9.375 crea la Universidad Provincial de Córdoba a partir de la fusión de instituciones históricas, incluida la Escuela Superior de Turismo y Hotelería "Marcelo Montes Pacheco".</p>
+      </article>
+      <article class="oasis-hito" data-stage="upc">
+        <div class="oasis-hito-top"><span class="oasis-year">2013–2020</span><h3>Facultad, Guardaparque y grado universitario</h3></div>
+        <p>Se lanza el Ciclo de Complementación Curricular de Licenciatura en Turismo (2013), se crea Guardaparque (2015) y las tecnicaturas pasan a ser carreras universitarias (2020).</p>
+      </article>
+      <article class="oasis-hito" data-stage="upc">
+        <div class="oasis-hito-top"><span class="oasis-year">2014–2015</span><h3>Acreditación y validez nacional</h3></div>
+        <p>Tras el dictamen favorable de CONEAU (2014), el Decreto N.º 1.891/15 otorga el reconocimiento oficial a la UPC para emitir títulos con validez nacional.</p>
+      </article>
+      <article class="oasis-hito" data-stage="upc">
+        <div class="oasis-hito-top"><span class="oasis-year">2024–2026</span><h3>Crecimiento y normalización institucional</h3></div>
+        <p>Ampliación de espacios como el Rincón del Fuego, Laboratorio y Banco de Semillas y Recuperación del Bosque Nativo; en agosto de 2026 culmina la normalización con las primeras elecciones de autoridades decanales, rectorales y claustros.</p>
+      </article>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const btns = [...document.querySelectorAll("#archivo-filters .oasis-filter-btn")];
+    const items = [...document.querySelectorAll("#archivo-timeline .oasis-hito")];
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        btns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        items.forEach(it => {
+          it.style.display = (f === "all" || it.dataset.stage === f) ? "" : "none";
+        });
+      });
+    });
+  })();
+</script>
