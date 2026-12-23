@@ -1,0 +1,348 @@
+<style>
+  .oasis-bus-wrap {
+    --burgundy: #7a0e19;
+    --burgundy-dark: #5c0912;
+    --emerald: #0d6355;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --border: #e3e5e9;
+    --text: #1c1e21;
+    --muted: #5a6069;
+
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+  .oasis-bus-wrap * { box-sizing: border-box; }
+  .oasis-bus-wrap h1, .oasis-bus-wrap h2, .oasis-bus-wrap h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* HERO */
+  .oasis-bus-hero {
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 24px 50px;
+  }
+  .oasis-bus-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .oasis-bus-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #22c55e;
+    box-shadow: 0 0 0 0 rgba(34,197,94,0.7);
+    animation: oasis-pulse 1.8s infinite;
+  }
+  @keyframes oasis-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+  }
+  .oasis-bus-hero h1 { font-size: clamp(2rem, 4.2vw, 2.85rem); font-weight: 800; margin: 0 0 12px; color: #fff; }
+  .oasis-bus-hero p { font-size: 1rem; color: rgba(255,255,255,0.92); max-width: 720px; margin: 0 auto 24px; line-height: 1.55; }
+  .oasis-bus-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .oasis-pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
+    font-size: 0.9rem; font-weight: 700; text-decoration: none; cursor: pointer; border: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .oasis-pill.solid { background: #fff; color: var(--burgundy); }
+  .oasis-pill.solid:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
+  .oasis-pill.outline { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .oasis-pill.outline:hover { background: rgba(255,255,255,0.24); transform: translateY(-2px); }
+
+  .oasis-bus-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
+  .oasis-bus-wave svg { display: block; width: 100%; height: 68px; }
+
+  .oasis-bus-main { max-width: 1220px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+
+  /* BARRA DE FILTROS */
+  .oasis-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .oasis-sec-heading {
+    font-size: 1.2rem; font-weight: 800; padding-left: 12px;
+    border-left: 4px solid var(--burgundy); margin: 0;
+  }
+  .oasis-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .oasis-filter-btn {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .oasis-filter-btn.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+
+  /* TARJETAS DE LÍNEAS */
+  .oasis-lines-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px; margin-bottom: 20px;
+  }
+  .oasis-line-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .oasis-line-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+  .oasis-line-card.selected { border-color: var(--emerald); box-shadow: 0 12px 26px rgba(13,99,85,0.14); }
+  .oasis-line-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .oasis-line-num {
+    background: var(--burgundy); color: #fff; font-size: 1.1rem; font-weight: 800;
+    padding: 6px 14px; border-radius: 10px;
+  }
+  .oasis-tag {
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .tag-direct { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+  .tag-montecito { background: #fff8e1; color: #9a5b00; border: 1px solid #ffe082; }
+  .tag-check { background: #fdf2f3; color: var(--burgundy); border: 1px solid #f4d0d4; }
+
+  .oasis-line-card h3 { margin: 10px 0 6px; font-size: 1.02rem; font-weight: 700; }
+  .oasis-line-card p { margin: 0; font-size: 0.89rem; color: var(--muted); line-height: 1.5; }
+  .oasis-line-tip {
+    font-size: 0.83rem; background: #f4f6f5; border-left: 3px solid var(--emerald);
+    border-radius: 10px; padding: 10px 12px; color: var(--text); line-height: 1.42;
+  }
+
+  /* RESUMEN INTERACTIVO */
+  .oasis-helper-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 20px; margin-bottom: 28px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .oasis-helper-box strong { display: block; font-size: 0.96rem; color: var(--emerald); margin-bottom: 2px; }
+  .oasis-helper-box span { font-size: 0.88rem; color: var(--muted); }
+
+  /* BANNER TU BONDI */
+  .oasis-tb-banner {
+    background: linear-gradient(135deg, var(--burgundy) 0%, #48060d 100%);
+    color: #fff; border-radius: 18px; padding: 26px 28px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    margin-bottom: 32px; box-shadow: 0 12px 28px rgba(122,14,25,0.18);
+  }
+  .oasis-tb-banner h3 { margin: 0 0 6px; font-size: 1.28rem; font-weight: 800; color: #fff; }
+  .oasis-tb-banner p { margin: 0; font-size: 0.93rem; color: rgba(255,255,255,0.9); max-width: 650px; line-height: 1.5; }
+  .oasis-tb-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* MAPA */
+  .oasis-screen-card {
+    background: #0f1115; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 18px 42px rgba(17,19,24,0.14); border: 1px solid #262930;
+  }
+  .oasis-screen-topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 18px; background: #171a21; border-bottom: 1px solid #262930; color: #fff;
+  }
+  .oasis-map-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .oasis-tool-btn {
+    background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.16);
+    padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: background 0.15s ease;
+  }
+  .oasis-tool-btn.active, .oasis-tool-btn:hover { background: var(--burgundy); border-color: var(--burgundy); }
+  .oasis-iframe-wrap { width: 100%; height: 440px; background: #111318; }
+  .oasis-iframe-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  @media (max-width: 720px) {
+    .oasis-lines-grid { grid-template-columns: 1fr; }
+    .oasis-iframe-wrap { height: 350px; }
+  }
+</style>
+
+<div class="oasis-bus-wrap">
+  <section class="oasis-bus-hero">
+    <div class="oasis-bus-badge">
+      <span class="oasis-bus-dot"></span>
+      OASIS • Transporte urbano FTA
+    </div>
+    <h1>Colectivos hacia la FTA</h1>
+    <p>
+      Consultá qué líneas te dejan en el <strong>Montecito</strong> y cuál llega también a la <strong>entrada de la facultad</strong> (Av. Cárcano 3590), con seguimiento en vivo de Tu Bondi.
+    </p>
+    <div class="oasis-bus-actions">
+      <a class="oasis-pill solid" href="https://micronauta4.dnsalias.net/web/urbano/?conf=cbaciudad" target="_blank" rel="noopener">Abrir Tu Bondi en vivo ↗</a>
+      <a class="oasis-pill outline" href="#ubicacion-fta">Ver mapa de paradas</a>
+    </div>
+  </section>
+
+  <div class="oasis-bus-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <section class="oasis-bus-main">
+    <div class="oasis-toolbar">
+      <h2 class="oasis-sec-heading">Líneas y puntos de bajada</h2>
+      <div class="oasis-filters" id="oasis-bus-filters">
+        <button type="button" class="oasis-filter-btn active" data-filter="all">Todas (3)</button>
+        <button type="button" class="oasis-filter-btn" data-filter="direct">Entrada facultad</button>
+        <button type="button" class="oasis-filter-btn" data-filter="montecito">Solo Montecito</button>
+        <button type="button" class="oasis-filter-btn" data-filter="check">Verificar ramal</button>
+      </div>
+    </div>
+
+    <div class="oasis-lines-grid" id="oasis-bus-grid">
+      <article class="oasis-line-card" data-kind="montecito" data-summary="Línea 71: te deja en el Montecito (no en la entrada de la facultad). Calculá unos minutos extra a pie o combiná.">
+        <div>
+          <div class="oasis-line-top">
+            <span class="oasis-line-num">Línea 71</span>
+            <span class="oasis-tag tag-montecito">Montecito</span>
+          </div>
+          <h3>Corredor 7 • Centro / Colón / Chateau</h3>
+          <p>Te deja en el <strong>Montecito</strong>, no en la entrada de la facultad.</p>
+        </div>
+        <div class="oasis-line-tip">
+          <strong>Parada real:</strong> Bajada en el Montecito. No ingresa hasta la puerta del Campus Norte.
+        </div>
+      </article>
+
+      <article class="oasis-line-card selected" data-kind="direct montecito" data-summary="Línea 72: te deja tanto en el Montecito como en la entrada de la facultad.">
+        <div>
+          <div class="oasis-line-top">
+            <span class="oasis-line-num">Línea 72</span>
+            <span class="oasis-tag tag-direct">Montecito + Entrada</span>
+          </div>
+          <h3>Corredor 7 • Centro / Duarte Quirós / Chateau</h3>
+          <p>Te deja tanto en el <strong>Montecito</strong> como en la <strong>entrada de la facultad</strong>.</p>
+        </div>
+        <div class="oasis-line-tip">
+          <strong>Parada real:</strong> Opción más directa si buscás bajar en el ingreso de FTA / Campus Norte.
+        </div>
+      </article>
+
+      <article class="oasis-line-card" data-kind="check montecito" data-summary="Línea 80 (IPEF): te deja en el Montecito. Confirmá siempre el cartel IPEF antes de subir.">
+        <div>
+          <div class="oasis-line-top">
+            <span class="oasis-line-num">Línea 80 (IPEF)</span>
+            <span class="oasis-tag tag-check">Montecito · Ramal</span>
+          </div>
+          <h3>Corredor 8 • Ramal IPEF</h3>
+          <p>Te deja en el <strong>Montecito</strong>. Chequeá siempre el cartel del ramal antes de abordar.</p>
+        </div>
+        <div class="oasis-line-tip">
+          <strong>Importante:</strong> Verificá que indique <em>IPEF</em> y tené en cuenta la bajada en el Montecito.
+        </div>
+      </article>
+    </div>
+
+    <div class="oasis-helper-box">
+      <div>
+        <strong id="oasis-bus-helper-title">Detalle de línea seleccionada</strong>
+        <span id="oasis-bus-helper-text">Línea 72: te deja tanto en el Montecito como en la entrada de la facultad.</span>
+      </div>
+      <div class="oasis-tb-btns">
+        <button type="button" class="oasis-pill outline" style="color:var(--text);border-color:var(--border);" id="oasis-copy-addr">Copiar dirección FTA</button>
+      </div>
+    </div>
+
+    <div class="oasis-tb-banner">
+      <div>
+        <h3>Seguimiento en tiempo real (Tu Bondi)</h3>
+        <p>
+          Por restricciones de seguridad de la plataforma municipal, el radar en vivo no se puede incrustar dentro de otros sitios. Abrilo en una pestaña nueva para ver frecuencias y demoras.
+        </p>
+      </div>
+      <div class="oasis-tb-btns">
+        <a class="oasis-pill solid" href="https://micronauta4.dnsalias.net/web/urbano/?conf=cbaciudad" target="_blank" rel="noopener">Abrir mapa en vivo ↗</a>
+        <a class="oasis-pill outline" href="https://tubondi.com/" target="_blank" rel="noopener">Web Tu Bondi ↗</a>
+      </div>
+    </div>
+
+    <h2 class="oasis-sec-heading" id="ubicacion-fta" style="margin-bottom:16px;">Ubicación de la facultad y referencias</h2>
+    <div class="oasis-screen-card">
+      <div class="oasis-screen-topbar">
+        <span id="oasis-map-caption" style="font-size:0.86rem;font-weight:600;">
+          Campus Norte (UPC) — Av. Ramón J. Cárcano 3590, Córdoba Capital
+        </span>
+        <div class="oasis-map-tabs">
+          <button type="button" class="oasis-tool-btn active" data-map="fta">Entrada FTA</button>
+          <button type="button" class="oasis-tool-btn" data-map="montecito">Ref. Montecito</button>
+          <a class="oasis-tool-btn" id="oasis-gmaps-link" href="https://maps.google.com/?q=Facultad+de+Turismo+y+Ambiente+UPC+Ramon+Carcano+3590+Cordoba+Capital" target="_blank" rel="noopener">Google Maps ↗</a>
+        </div>
+      </div>
+      <div class="oasis-iframe-wrap">
+        <iframe id="oasis-map-frame" src="https://maps.google.com/maps?q=Facultad%20de%20Turismo%20y%20Ambiente%20UPC%20Ramon%20Carcano%203590%20Cordoba%20Capital%20Argentina&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa de paradas y ubicación de la FTA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const cards = [...document.querySelectorAll("#oasis-bus-grid .oasis-line-card")];
+    const helperText = document.getElementById("oasis-bus-helper-text");
+    const filterBtns = [...document.querySelectorAll("#oasis-bus-filters .oasis-filter-btn")];
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        cards.forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        helperText.textContent = card.dataset.summary;
+      });
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        cards.forEach(card => {
+          const kinds = (card.dataset.kind || "").split(" ");
+          card.style.display = (f === "all" || kinds.includes(f)) ? "flex" : "none";
+        });
+      });
+    });
+
+    const copyBtn = document.getElementById("oasis-copy-addr");
+    copyBtn.addEventListener("click", () => {
+      const addr = "Av. Ramón J. Cárcano 3590, B° Chateau Carreras, Córdoba";
+      navigator.clipboard?.writeText(addr).then(() => {
+        copyBtn.textContent = "¡Copiada!";
+        setTimeout(() => { copyBtn.textContent = "Copiar dirección FTA"; }, 1800);
+      });
+    });
+
+    const mapFrame = document.getElementById("oasis-map-frame");
+    const mapCaption = document.getElementById("oasis-map-caption");
+    const gmapsLink = document.getElementById("oasis-gmaps-link");
+    const mapTabs = [...document.querySelectorAll(".oasis-map-tabs .oasis-tool-btn[data-map]")];
+
+    const MAPS = {
+      fta: {
+        caption: "Campus Norte (UPC) — Av. Ramón J. Cárcano 3590, Córdoba Capital",
+        src: "https://maps.google.com/maps?q=Facultad%20de%20Turismo%20y%20Ambiente%20UPC%20Ramon%20Carcano%203590%20Cordoba%20Capital%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed",
+        url: "https://maps.google.com/?q=Facultad+de+Turismo+y+Ambiente+UPC+Ramon+Carcano+3590+Cordoba+Capital"
+      },
+      montecito: {
+        caption: "Referencia Montecito — Av. Ramón J. Cárcano, Córdoba Capital",
+        src: "https://maps.google.com/maps?q=El%20Montecito%20Ramon%20Carcano%20Cordoba%20Argentina&t=&z=15&ie=UTF8&iwloc=&output=embed",
+        url: "https://maps.google.com/?q=El+Montecito+Ramon+Carcano+Cordoba+Argentina"
+      }
+    };
+
+    mapTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        mapTabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const cfg = MAPS[tab.dataset.map];
+        if (!cfg) return;
+        mapFrame.src = cfg.src;
+        mapCaption.textContent = cfg.caption;
+        gmapsLink.href = cfg.url;
+      });
+    });
+  })();
+</script>
