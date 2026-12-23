@@ -1,0 +1,622 @@
+<style>
+  .oasis-sim-wrap {
+    --burgundy: #7a0e19;
+    --burgundy-dark: #5c0912;
+    --green: #0d6355;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --border: #e2e4e8;
+    --text: #1c1e21;
+    --muted: #5a6069;
+    --ok-bg: #e8f5e9;
+    --ok-bd: #2e7d32;
+    --ok-tx: #1b5e20;
+    --reg-bg: #fff8e1;
+    --reg-bd: #f57f17;
+    --reg-tx: #b45309;
+    --un-bg: #eef4ff;
+    --un-bd: #1e88e5;
+    --un-tx: #0d47a1;
+    --lk-bg: #f3f4f6;
+    --lk-bd: #cfd4dc;
+    --lk-tx: #6b7280;
+
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+  .oasis-sim-wrap * { box-sizing: border-box; }
+  .oasis-sim-wrap h1, .oasis-sim-wrap h2, .oasis-sim-wrap h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* HERO */
+  .oasis-sim-hero {
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 58px 24px 48px;
+  }
+  .oasis-sim-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .oasis-sim-hero h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 800; margin: 0 0 10px; color: #fff; }
+  .oasis-sim-hero p { font-size: 0.98rem; color: rgba(255,255,255,0.92); max-width: 760px; margin: 0 auto; line-height: 1.5; }
+  .oasis-sim-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
+  .oasis-sim-wave svg { display: block; width: 100%; height: 60px; }
+
+  .oasis-sim-main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 64px; text-align: left; }
+
+  /* PANELES */
+  .oasis-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+  }
+  .oasis-career-banner {
+    border-top: 4px solid var(--burgundy);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .oasis-career-banner h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; }
+  .oasis-career-banner p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+  .oasis-career-extra { margin-top: 6px; font-size: 0.8rem; color: var(--green); font-weight: 600; }
+
+  .oasis-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
+  .oasis-field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 220px; }
+  .oasis-field label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+  .oasis-field select, .oasis-field input {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    font-size: 0.92rem; background: #fff; color: var(--text); outline: none;
+  }
+  .oasis-field select:focus, .oasis-field input:focus { border-color: var(--burgundy); }
+
+  .oasis-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .oasis-btn {
+    padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: #fff; color: var(--text); font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  }
+  .oasis-btn:hover { background: #f3f4f6; }
+  .oasis-btn.primary { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .oasis-btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+
+  /* KPIs + BARRA */
+  .oasis-kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; margin-bottom: 14px;
+  }
+  .oasis-kpi {
+    background: #fafafa; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; text-align: center;
+  }
+  .oasis-kpi strong { display: block; font-size: 1.35rem; font-weight: 800; }
+  .oasis-kpi span { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+  .oasis-kpi.ok strong { color: var(--ok-tx); }
+  .oasis-kpi.reg strong { color: var(--reg-tx); }
+  .oasis-kpi.un strong { color: var(--un-tx); }
+
+  .oasis-prog-head { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; }
+  .oasis-prog-track { height: 11px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+  .oasis-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), #16a34a); transition: width 0.25s ease; }
+
+  /* CHIPS DE ESTADO */
+  .oasis-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+  .oasis-chip {
+    padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
+    background: #fff; color: var(--muted); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .oasis-chip.active { background: #1c1e21; border-color: #1c1e21; color: #fff; }
+
+  /* AÑOS Y MATERIAS */
+  .oasis-year { margin-bottom: 22px; }
+  .oasis-year-title {
+    font-size: 1.05rem; font-weight: 800; padding-left: 12px; border-left: 4px solid var(--burgundy);
+    margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .oasis-year-title span.meta { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+
+  .oasis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
+  .oasis-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 14px 15px; cursor: pointer; user-select: none;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .oasis-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+  .oasis-card.st-approved { background: var(--ok-bg); border-color: var(--ok-bd); }
+  .oasis-card.st-regular { background: var(--reg-bg); border-color: var(--reg-bd); }
+  .oasis-card.st-unlocked { background: var(--un-bg); border-color: var(--un-bd); }
+  .oasis-card.st-locked { background: var(--lk-bg); border-color: var(--lk-bd); color: var(--lk-tx); }
+
+  .oasis-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .oasis-code { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+  .oasis-badge { font-size: 0.69rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+  .bd-approved { background: #c8e6c9; color: var(--ok-tx); }
+  .bd-regular { background: #ffecb3; color: var(--reg-tx); }
+  .bd-unlocked { background: #bbdefb; color: var(--un-tx); }
+  .bd-locked { background: #e0e3e8; color: #4b5563; }
+
+  .oasis-name { font-size: 0.94rem; font-weight: 700; line-height: 1.32; margin-top: 6px; }
+  .oasis-req { font-size: 0.76rem; color: var(--muted); border-top: 1px dashed rgba(0,0,0,0.12); padding-top: 8px; }
+
+  /* INSPECTOR */
+  .oasis-inspector {
+    position: sticky; bottom: 14px; z-index: 40;
+    background: #1c1e21; color: #fff; border-radius: 16px; padding: 14px 18px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.25); display: none;
+    justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    margin-top: 18px;
+  }
+  .oasis-inspector.open { display: flex; }
+  .oasis-inspector strong { font-size: 0.95rem; display: block; }
+  .oasis-inspector small { color: #cbd5e1; font-size: 0.8rem; }
+
+  .oasis-note { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 20px; line-height: 1.5; }
+
+  @media print {
+    .oasis-sim-wrap { width: auto; position: static; margin: 0; background: #fff; }
+    .oasis-sim-hero, .oasis-sim-wave, .oasis-controls, .oasis-chips, .oasis-inspector, .oasis-note { display: none; }
+    .oasis-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+
+<div class="oasis-sim-wrap">
+  <section class="oasis-sim-hero">
+    <span class="oasis-sim-badge">OASIS • Herramienta Académica FTA</span>
+    <h1>Simulador de avance y correlatividades</h1>
+    <p>
+      Simulá tu cursado en las 6 carreras de la FTA (UPC): marcá materias regulares o aprobadas, filtrá por estado y consultá qué cátedras habilitás.
+    </p>
+  </section>
+
+  <div class="oasis-sim-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <div class="oasis-sim-main">
+    <div class="oasis-panel oasis-career-banner">
+      <div>
+        <h2 id="sim-career-title"></h2>
+        <p id="sim-career-meta"></p>
+        <div class="oasis-career-extra" id="sim-career-extra"></div>
+      </div>
+      <div class="oasis-btns">
+        <a href="/carreras" class="oasis-btn" style="text-decoration:none;">Ver planes y Drive</a>
+      </div>
+    </div>
+
+    <div class="oasis-panel oasis-controls">
+      <div class="oasis-field">
+        <label for="sim-career-select">Carrera</label>
+        <select id="sim-career-select"></select>
+      </div>
+      <div class="oasis-field">
+        <label for="sim-search">Buscar materia o código</label>
+        <input type="text" id="sim-search" placeholder="Ej.: práctica, lengua, derecho, GP101...">
+      </div>
+      <div class="oasis-btns">
+        <button type="button" class="oasis-btn green" id="sim-approve-all">Marcar todo</button>
+        <button type="button" class="oasis-btn" id="sim-export">Exportar JSON</button>
+        <button type="button" class="oasis-btn" id="sim-reset">Reiniciar</button>
+        <button type="button" class="oasis-btn primary" id="sim-print">Imprimir / PDF</button>
+      </div>
+    </div>
+
+    <div class="oasis-panel">
+      <div class="oasis-kpis">
+        <div class="oasis-kpi ok"><strong id="kpi-approved">0</strong><span>Aprobadas</span></div>
+        <div class="oasis-kpi reg"><strong id="kpi-regular">0</strong><span>Regulares</span></div>
+        <div class="oasis-kpi un"><strong id="kpi-unlocked">0</strong><span>Habilitadas</span></div>
+        <div class="oasis-kpi"><strong id="kpi-pct">0%</strong><span>Avance total</span></div>
+      </div>
+      <div class="oasis-prog-head">
+        <span>Progreso de carrera</span>
+        <span id="sim-prog-text">0 / 0 aprobadas</span>
+      </div>
+      <div class="oasis-prog-track">
+        <div class="oasis-prog-fill" id="sim-prog-fill"></div>
+      </div>
+    </div>
+
+    <div class="oasis-chips" id="sim-chips">
+      <button type="button" class="oasis-chip active" data-filter="all">Todas</button>
+      <button type="button" class="oasis-chip" data-filter="unlocked">Habilitadas</button>
+      <button type="button" class="oasis-chip" data-filter="regular">Regulares</button>
+      <button type="button" class="oasis-chip" data-filter="approved">Aprobadas</button>
+      <button type="button" class="oasis-chip" data-filter="locked">Bloqueadas</button>
+    </div>
+
+    <main id="sim-container"></main>
+
+    <div class="oasis-inspector" id="sim-inspector">
+      <div>
+        <strong id="ins-title"></strong>
+        <small id="ins-detail"></small>
+      </div>
+      <div class="oasis-btns">
+        <button type="button" class="oasis-btn" id="ins-cycle">Cambiar estado</button>
+        <button type="button" class="oasis-btn" id="ins-close">Cerrar</button>
+      </div>
+    </div>
+
+    <p class="oasis-note">
+      Un clic cambia el estado (sin cursar → regular → aprobada → sin cursar). Se guarda automáticamente en tu navegador.
+      Las correlatividades son orientativas según el plan vigente de la FTA (UPC).
+    </p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const CAREERS = {
+      guia: {
+        name: "Tecnicatura Universitaria en Guía de Turismo",
+        resolution: "Res. Rectoral N° 250/2019 · Res. Ministerial N° 490/2020 · 3 años · 1.984 hs reloj · Presencial",
+        extra: "Turnos: Mañana 8:00–13:00 | Tarde 14:00–18:00 · ctugt@upc.edu.ar",
+        subjects: [
+          { code: "G101", name: "Lengua extranjera con fines específicos 1", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "G102", name: "Lengua extranjera con fines específicos 2", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "G103", name: "Práctica profesionalizante 1", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "G104", name: "Introducción al turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G105", name: "Entornos contemporáneos del turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G106", name: "Espacio turístico cordobés", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G107", name: "Seminario electivo institucional", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G108", name: "Lectura y escritura académicas", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G109", name: "Historia de los movimientos artísticos y culturales 1", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G110", name: "Información turística", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G201", name: "Lengua extranjera con fines específicos 3", year: 2, term: "Anual", reqCursar: ["G101"], reqAprob: [] },
+          { code: "G202", name: "Lengua extranjera con fines específicos 4", year: 2, term: "Anual", reqCursar: ["G102"], reqAprob: [] },
+          { code: "G203", name: "Práctica profesionalizante 2", year: 2, term: "Anual", reqCursar: ["G103"], reqAprob: [] },
+          { code: "G204", name: "Organización y gestión de empresas de servicios turísticos", year: 2, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G205", name: "Técnicas de guiado", year: 2, term: "1° cuat.", reqCursar: ["G110"], reqAprob: [] },
+          { code: "G206", name: "Espacio turístico argentino y americano", year: 2, term: "1° cuat.", reqCursar: ["G106"], reqAprob: [] },
+          { code: "G207", name: "Ambiente y turismo", year: 2, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G208", name: "Historia de los movimientos artísticos y culturales 2", year: 2, term: "2° cuat.", reqCursar: ["G109"], reqAprob: [] },
+          { code: "G209", name: "Informática y nuevas tecnologías", year: 2, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G301", name: "Lengua extranjera con fines específicos 5", year: 3, term: "Anual", reqCursar: ["G201"], reqAprob: ["G101"] },
+          { code: "G302", name: "Lengua extranjera con fines específicos 6", year: 3, term: "Anual", reqCursar: ["G202"], reqAprob: ["G102"] },
+          { code: "G303", name: "Práctica profesionalizante 3", year: 3, term: "Anual", reqCursar: ["G203"], reqAprob: ["G103"] },
+          { code: "G304", name: "Roles de emergencia en turismo", year: 3, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G305", name: "Espacio turístico universal", year: 3, term: "1° cuat.", reqCursar: ["G206"], reqAprob: ["G106"] },
+          { code: "G306", name: "Animación turística", year: 3, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G307", name: "Comercialización de servicios de guiado", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G308", name: "Planeamiento turístico", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "G309", name: "Diseño de circuitos", year: 3, term: "2° cuat.", reqCursar: ["G205", "G206"], reqAprob: [] }
+        ]
+      },
+      gestion: {
+        name: "Tecnicatura Universitaria en Gestión de Viajes y Turismo",
+        resolution: "Res. Rectoral N° 256/2019 · Res. Ministerial N° 851/2020 · 3 años · 1.984 hs reloj · Presencial",
+        extra: "Turnos: Mañana 8:00–13:00 | Tarde 12:00–17:00 | Noche 18:00–22:00 · ctugvt@upc.edu.ar",
+        subjects: [
+          { code: "V101", name: "Lengua extranjera con fines específicos 1", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "V102", name: "Lengua extranjera con fines específicos 2", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "V103", name: "Práctica profesionalizante 1", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "V104", name: "Introducción al turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V105", name: "Entornos contemporáneos del turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V106", name: "Espacio turístico cordobés", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V107", name: "Seminario electivo institucional", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V108", name: "Lectura y escritura académicas", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V109", name: "Informática y nuevas tecnologías", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V110", name: "Relaciones laborales", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V201", name: "Lengua extranjera con fines específicos 3", year: 2, term: "Anual", reqCursar: ["V101"], reqAprob: [] },
+          { code: "V202", name: "Lengua extranjera con fines específicos 4", year: 2, term: "Anual", reqCursar: ["V102"], reqAprob: [] },
+          { code: "V203", name: "Práctica profesionalizante 2", year: 2, term: "Anual", reqCursar: ["V103"], reqAprob: [] },
+          { code: "V204", name: "Organización y gestión de empresas de servicios turísticos", year: 2, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V205", name: "Producción y venta de servicios turísticos 1", year: 2, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V206", name: "Espacio turístico argentino y americano", year: 2, term: "1° cuat.", reqCursar: ["V106"], reqAprob: [] },
+          { code: "V207", name: "Organización de empresas de viajes y transporte", year: 2, term: "2° cuat.", reqCursar: ["V204"], reqAprob: [] },
+          { code: "V208", name: "Sistemas de distribución global", year: 2, term: "2° cuat.", reqCursar: ["V109", "V205"], reqAprob: [] },
+          { code: "V209", name: "Gestión económica administrativa en empresas de viajes y transporte", year: 2, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V301", name: "Lengua extranjera con fines específicos 5", year: 3, term: "Anual", reqCursar: ["V201"], reqAprob: ["V101"] },
+          { code: "V302", name: "Lengua extranjera con fines específicos 6", year: 3, term: "Anual", reqCursar: ["V202"], reqAprob: ["V102"] },
+          { code: "V303", name: "Práctica profesionalizante 3", year: 3, term: "Anual", reqCursar: ["V203"], reqAprob: ["V103"] },
+          { code: "V304", name: "Comercialización de servicios turísticos", year: 3, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V305", name: "Espacio turístico universal", year: 3, term: "1° cuat.", reqCursar: ["V206"], reqAprob: ["V106"] },
+          { code: "V306", name: "Producción y venta de servicios turísticos 2", year: 3, term: "1° cuat.", reqCursar: ["V205"], reqAprob: [] },
+          { code: "V307", name: "Comercialización en empresas de viajes y transporte", year: 3, term: "2° cuat.", reqCursar: ["V304"], reqAprob: [] },
+          { code: "V308", name: "Planeamiento turístico", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "V309", name: "Servicios y productos turísticos innovadores", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] }
+        ]
+      },
+      hoteleria: {
+        name: "Tecnicatura Universitaria en Hotelería",
+        resolution: "Res. Rectoral N° 253/2019 · Res. Ministerial N° 510/2020 · 3 años · 1.984 hs reloj · Presencial",
+        extra: "Turnos: Mañana 8:00–12:00 | Tarde/Noche 17:00–21:00 · ctuh@upc.edu.ar",
+        subjects: [
+          { code: "H101", name: "Lengua extranjera con fines específicos 1", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "H102", name: "Lengua extranjera con fines específicos 2", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "H103", name: "Práctica profesionalizante 1", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "H104", name: "Introducción al turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H105", name: "Entornos contemporáneos del turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H106", name: "Departamento recepción", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H107", name: "Seminario electivo institucional", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H108", name: "Lectura y escritura académicas", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H109", name: "Informática y nuevas tecnologías", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H110", name: "Departamento pisos y mantenimiento", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H201", name: "Lengua extranjera con fines específicos 3", year: 2, term: "Anual", reqCursar: ["H101"], reqAprob: [] },
+          { code: "H202", name: "Lengua extranjera con fines específicos 4", year: 2, term: "Anual", reqCursar: ["H102"], reqAprob: [] },
+          { code: "H203", name: "Práctica profesionalizante 2", year: 2, term: "Anual", reqCursar: ["H103"], reqAprob: [] },
+          { code: "H204", name: "Organización y gestión de empresas de servicios turísticos", year: 2, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H205", name: "Contabilidad de costos y compras en hotelería", year: 2, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H206", name: "Alimentos y bebidas 1: gestión", year: 2, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H207", name: "Cosmovisión histórica y patrimonio turístico", year: 2, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H208", name: "Recursos humanos en la hotelería", year: 2, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H209", name: "Alimentos y bebidas 2: servicios", year: 2, term: "2° cuat.", reqCursar: ["H206"], reqAprob: [] },
+          { code: "H301", name: "Lengua extranjera con fines específicos 5", year: 3, term: "Anual", reqCursar: ["H201"], reqAprob: ["H101"] },
+          { code: "H302", name: "Lengua extranjera con fines específicos 6", year: 3, term: "Anual", reqCursar: ["H202"], reqAprob: ["H102"] },
+          { code: "H303", name: "Práctica profesionalizante 3", year: 3, term: "Anual", reqCursar: ["H203"], reqAprob: ["H103"] },
+          { code: "H304", name: "Comercialización de servicios turísticos", year: 3, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H305", name: "Supervisión en alojamiento", year: 3, term: "1° cuat.", reqCursar: ["H106", "H110"], reqAprob: [] },
+          { code: "H306", name: "Gestión integral de eventos", year: 3, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H307", name: "Comercialización en empresas de alojamiento", year: 3, term: "2° cuat.", reqCursar: ["H304"], reqAprob: [] },
+          { code: "H308", name: "Planeamiento turístico", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "H309", name: "Emprendimientos sustentables", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] }
+        ]
+      },
+      gastronomia: {
+        name: "Tecnicatura Universitaria en Gastronomía",
+        resolution: "Res. Rectoral N° 259/2019 · Res. Ministerial N° 361/2020 · 3 años · 1.920 hs reloj · Presencial",
+        extra: "Turnos: Mañana 8:30–13:00 | Tarde 17:00–21:00 · ctug@upc.edu.ar",
+        subjects: [
+          { code: "C101", name: "Lengua extranjera con fines específicos 1", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "C102", name: "Lengua extranjera con fines específicos 2", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "C103", name: "Práctica profesionalizante 1", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "C104", name: "Introducción al turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C105", name: "Seguridad e inocuidad alimentaria", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C106", name: "Panadería", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C107", name: "Seminario electivo institucional", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C108", name: "Lectura y escritura académicas", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C109", name: "Composición y propiedades de los alimentos 1", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C110", name: "Pastelería 1", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C201", name: "Lengua extranjera con fines específicos 3", year: 2, term: "Anual", reqCursar: ["C101"], reqAprob: [] },
+          { code: "C202", name: "Lengua extranjera con fines específicos 4", year: 2, term: "Anual", reqCursar: ["C102"], reqAprob: [] },
+          { code: "C203", name: "Práctica profesionalizante 2", year: 2, term: "Anual", reqCursar: ["C103"], reqAprob: [] },
+          { code: "C204", name: "Organización y gestión de empresas de servicios turísticos", year: 2, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C205", name: "Composición y propiedades de los alimentos 2", year: 2, term: "1° cuat.", reqCursar: ["C109"], reqAprob: [] },
+          { code: "C206", name: "Pastelería 2", year: 2, term: "1° cuat.", reqCursar: ["C110"], reqAprob: [] },
+          { code: "C207", name: "Historia socio-cultural de la gastronomía", year: 2, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C208", name: "Cocina regional argentina", year: 2, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C209", name: "Nutrición y alimentación saludable", year: 2, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C301", name: "Práctica profesionalizante 3", year: 3, term: "Anual", reqCursar: ["C203"], reqAprob: ["C103"] },
+          { code: "C302", name: "Cocina internacional", year: 3, term: "Anual", reqCursar: ["C208"], reqAprob: [] },
+          { code: "C303", name: "Servicios y atención al cliente", year: 3, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C304", name: "Eventos gastronómicos y catering", year: 3, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C305", name: "Gastronomía científica y creativa", year: 3, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C306", name: "Menú", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C307", name: "Bebidas", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "C308", name: "Emprendimientos sustentables", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] }
+        ]
+      },
+      guardaparque: {
+        name: "Tecnicatura Universitaria en Guardaparque",
+        resolution: "Res. Rectoral N° 176/2016 · Res. Ministerial N° 2586/2017 · 3 años · 1.760 hs reloj · Presencial",
+        extra: "Turnos: Tarde 14:00–18:00 | Noche 18:00–22:00 · guardaparque.fta@upc.edu.ar",
+        subjects: [
+          { code: "GP101", name: "Administración y planificación de áreas protegidas I", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "GP102", name: "Práctica profesionalizante I", year: 1, term: "Anual", reqCursar: [], reqAprob: [] },
+          { code: "GP103", name: "Biodiversidad I", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP104", name: "Introducción al turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP105", name: "Lectura y escritura académicas", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP106", name: "Educación ambiental", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP107", name: "Primeros auxilios", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP108", name: "Ecología", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP201", name: "Administración y planificación de áreas protegidas II", year: 2, term: "Anual", reqCursar: ["GP101"], reqAprob: [] },
+          { code: "GP202", name: "Práctica profesionalizante II", year: 2, term: "Anual", reqCursar: ["GP102"], reqAprob: [] },
+          { code: "GP203", name: "Lengua extranjera con fines específicos I", year: 2, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP204", name: "Derecho ambiental", year: 2, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP205", name: "Biodiversidad II", year: 2, term: "1° cuat.", reqCursar: ["GP103"], reqAprob: [] },
+          { code: "GP206", name: "Lengua extranjera con fines específicos II", year: 2, term: "2° cuat.", reqCursar: ["GP203"], reqAprob: [] },
+          { code: "GP207", name: "Contexto social y trabajo comunitario en áreas protegidas", year: 2, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP208", name: "Técnicas de estudio de campo", year: 2, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP301", name: "Manejo del fuego", year: 3, term: "Anual", reqCursar: ["GP107"], reqAprob: [] },
+          { code: "GP302", name: "Práctica profesionalizante 3", year: 3, term: "Anual", reqCursar: ["GP202"], reqAprob: ["GP102"] },
+          { code: "GP303", name: "Conservación del patrimonio", year: 3, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP304", name: "Técnicas de estudio de campo 2", year: 3, term: "1° cuat.", reqCursar: ["GP208"], reqAprob: [] },
+          { code: "GP305", name: "Problemas ambientales en áreas protegidas", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "GP306", name: "Sistemas de información geográfica", year: 3, term: "2° cuat.", reqCursar: [], reqAprob: [] }
+        ]
+      },
+      licenciatura: {
+        name: "Licenciatura en Turismo (CCC)",
+        resolution: "Res. Rectoral N° 195/2016 · Res. Ministerial N° 1430/2018 (rectif. 267/2025) · 1½ años + TFL · Semipresencial",
+        extra: "direccionlicenciatura.fta@upc.edu.ar / licenciatura.fta@upc.edu.ar",
+        subjects: [
+          { code: "L101", name: "Sociología del turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "L102", name: "Estadística aplicada al turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "L103", name: "Derecho del turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "L104", name: "Lengua extranjera con fines específicos I", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "L105", name: "Metodología de la investigación aplicada al turismo", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "L201", name: "Políticas turísticas", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "L202", name: "Gestión de la calidad en turismo", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "L203", name: "Lengua extranjera con fines específicos II", year: 1, term: "2° cuat.", reqCursar: ["L104"], reqAprob: [] },
+          { code: "L204", name: "Ética profesional", year: 1, term: "2° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "L205", name: "Taller de elaboración del trabajo final I", year: 1, term: "2° cuat.", reqCursar: ["L105"], reqAprob: [] },
+          { code: "L301", name: "Diseño y evaluación de proyectos turísticos", year: 2, term: "3° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "L302", name: "Gestión del patrimonio turístico", year: 2, term: "3° cuat.", reqCursar: [], reqAprob: [] },
+          { code: "L303", name: "Lengua extranjera con fines específicos III", year: 2, term: "3° cuat.", reqCursar: ["L203"], reqAprob: ["L104"] },
+          { code: "L304", name: "Taller de elaboración del trabajo final II", year: 2, term: "3° cuat.", reqCursar: ["L205"], reqAprob: [] },
+          { code: "L305", name: "Trabajo final de licenciatura", year: 2, term: "Final", reqCursar: ["L304"], reqAprob: ["L101","L102","L103","L104","L105","L201","L202","L203","L204","L205","L301","L302","L303","L304"] }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "oasis_fta_simulador_v3";
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch {}
+
+    let currentCareer = "guia";
+    let activeFilter = "all";
+    let selectedCode = null;
+
+    const selectEl = document.getElementById("sim-career-select");
+    const searchEl = document.getElementById("sim-search");
+    const containerEl = document.getElementById("sim-container");
+    const inspectorEl = document.getElementById("sim-inspector");
+
+    function getStatus(code) { return (state[currentCareer] && state[currentCareer][code]) || "none"; }
+    function setStatus(code, st) {
+      if (!state[currentCareer]) state[currentCareer] = {};
+      state[currentCareer][code] = st;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    function isUnlocked(sub) {
+      const regOk = sub.reqCursar.every(r => ["regular", "approved"].includes(getStatus(r)));
+      const aprOk = sub.reqAprob.every(r => getStatus(r) === "approved");
+      return regOk && aprOk;
+    }
+    function getVisualState(sub) {
+      const st = getStatus(sub.code);
+      if (st === "approved") return "approved";
+      if (st === "regular") return "regular";
+      return isUnlocked(sub) ? "unlocked" : "locked";
+    }
+    function cycleCode(code) {
+      const cur = getStatus(code);
+      const next = cur === "none" ? "regular" : cur === "regular" ? "approved" : "none";
+      setStatus(code, next);
+      render();
+      if (selectedCode === code) updateInspector();
+    }
+
+    function updateInspector() {
+      const career = CAREERS[currentCareer];
+      const sub = career.subjects.find(s => s.code === selectedCode);
+      if (!sub) { inspectorEl.classList.remove("open"); return; }
+      const unlocks = career.subjects
+        .filter(x => x.reqCursar.includes(sub.code) || x.reqAprob.includes(sub.code))
+        .map(x => x.code);
+      document.getElementById("ins-title").textContent = `${sub.code} · ${sub.name}`;
+      document.getElementById("ins-detail").textContent =
+        `Estado: ${getVisualState(sub)} · Correlativas: ${[...sub.reqCursar, ...sub.reqAprob].join(", ") || "Ninguna"} · Habilita: ${unlocks.join(", ") || "—"}`;
+      inspectorEl.classList.add("open");
+    }
+
+    function render() {
+      const career = CAREERS[currentCareer];
+      const q = searchEl.value.trim().toLowerCase();
+
+      document.getElementById("sim-career-title").textContent = career.name;
+      document.getElementById("sim-career-meta").textContent = career.resolution;
+      document.getElementById("sim-career-extra").textContent = career.extra;
+
+      const total = career.subjects.length;
+      const approved = career.subjects.filter(s => getStatus(s.code) === "approved").length;
+      const regular = career.subjects.filter(s => getStatus(s.code) === "regular").length;
+      const unlocked = career.subjects.filter(s => getVisualState(s) === "unlocked").length;
+      const pct = total ? Math.round((approved / total) * 100) : 0;
+
+      document.getElementById("kpi-approved").textContent = approved;
+      document.getElementById("kpi-regular").textContent = regular;
+      document.getElementById("kpi-unlocked").textContent = unlocked;
+      document.getElementById("kpi-pct").textContent = `${pct}%`;
+      document.getElementById("sim-prog-text").textContent = `${approved} / ${total} aprobadas`;
+      document.getElementById("sim-prog-fill").style.width = `${pct}%`;
+
+      const years = [...new Set(career.subjects.map(s => s.year))].sort((a, b) => a - b);
+      containerEl.innerHTML = "";
+
+      years.forEach(yr => {
+        const subs = career.subjects.filter(s => {
+          if (s.year !== yr) return false;
+          const matchQ = !q || s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q);
+          const matchF = activeFilter === "all" || getVisualState(s) === activeFilter;
+          return matchQ && matchF;
+        });
+        if (!subs.length) return;
+
+        const yrApp = subs.filter(s => getStatus(s.code) === "approved").length;
+        const sec = document.createElement("section");
+        sec.className = "oasis-year";
+        sec.innerHTML = `
+          <div class="oasis-year-title">
+            <span>${yr}° año / trayecto</span>
+            <span class="meta">${yrApp}/${subs.length} aprobadas</span>
+          </div>
+          <div class="oasis-grid"></div>
+        `;
+        const grid = sec.querySelector(".oasis-grid");
+
+        subs.forEach(sub => {
+          const vis = getVisualState(sub);
+          const labelMap = { approved: "Aprobada", regular: "Regular", unlocked: "Habilitada", locked: "Bloqueada" };
+          const reqParts = [];
+          if (sub.reqCursar.length) reqParts.push(`Reg.: ${sub.reqCursar.join(", ")}`);
+          if (sub.reqAprob.length) reqParts.push(`Aprob.: ${sub.reqAprob.join(", ")}`);
+
+          const card = document.createElement("div");
+          card.className = `oasis-card st-${vis}`;
+          card.innerHTML = `
+            <div>
+              <div class="oasis-card-top">
+                <span class="oasis-code">${sub.code} · ${sub.term}</span>
+                <span class="oasis-badge bd-${vis}">${labelMap[vis]}</span>
+              </div>
+              <div class="oasis-name">${sub.name}</div>
+            </div>
+            <div class="oasis-req">${reqParts.join(" · ") || "Sin correlativas previas"}</div>
+          `;
+          card.addEventListener("click", () => {
+            selectedCode = sub.code;
+            cycleCode(sub.code);
+          });
+          grid.appendChild(card);
+        });
+        containerEl.appendChild(sec);
+      });
+    }
+
+    Object.entries(CAREERS).forEach(([k, c]) => {
+      const opt = document.createElement("option");
+      opt.value = k; opt.textContent = c.name;
+      selectEl.appendChild(opt);
+    });
+    selectEl.value = currentCareer;
+    selectEl.addEventListener("change", e => { currentCareer = e.target.value; selectedCode = null; inspectorEl.classList.remove("open"); render(); });
+    searchEl.addEventListener("input", render);
+
+    document.querySelectorAll(".oasis-chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll(".oasis-chip").forEach(x => x.classList.remove("active"));
+        ch.classList.add("active");
+        activeFilter = ch.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById("sim-approve-all").addEventListener("click", () => {
+      CAREERS[currentCareer].subjects.forEach(s => setStatus(currentCareer, s.code, "approved"));
+      render();
+    });
+    document.getElementById("sim-reset").addEventListener("click", () => {
+      if (confirm("¿Reiniciar el progreso de esta carrera?")) {
+        delete state[currentCareer];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        selectedCode = null; inspectorEl.classList.remove("open");
+        render();
+      }
+    });
+    document.getElementById("sim-export").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ career: currentCareer, progress: state[currentCareer] || {} }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `avance-fta-${currentCareer}.json`;
+      a.click();
+    });
+    document.getElementById("sim-print").addEventListener("click", () => window.print());
+    document.getElementById("ins-cycle").addEventListener("click", () => { if (selectedCode) cycleCode(selectedCode); });
+    document.getElementById("ins-close").addEventListener("click", () => { selectedCode = null; inspectorEl.classList.remove("open"); });
+
+    render();
+  })();
+</script>
