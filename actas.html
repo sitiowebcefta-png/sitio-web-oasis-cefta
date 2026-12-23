@@ -1,934 +1,944 @@
-<div id="oasis-header-slot"></div>
-<style>
-  .oasis-actas-full {
-    --oasis-burgundy: #7a0e19;
-    --oasis-burgundy-dark: #5c0912;
-    --oasis-green: #0d6355;
-    --oasis-green-dark: #073b33;
-    --oasis-text: #1c1e21;
-    --oasis-muted: #5a6069;
-    --oasis-border: #e5e7eb;
-    --oasis-bg: #ffffff;
-    --oasis-soft: #f8f9fa;
-    --oasis-dark: #1a1a1a;
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    color: var(--oasis-text);
-    background: var(--oasis-bg);
-    width: 100vw;
-    position: relative;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    overflow-x: hidden;
-  }
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secretaría de Actas — CEFTA • OASIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #ffffff;
+    }
 
-  .oasis-actas-full * { box-sizing: border-box; }
-  .oasis-actas-full h1, .oasis-actas-full h2, .oasis-actas-full h3, .oasis-actas-full h4 {
-    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
-  }
+    .oasis-actas-full {
+      --oasis-burgundy: #7a0e19;
+      --oasis-burgundy-dark: #5c0912;
+      --oasis-green: #0d6355;
+      --oasis-green-dark: #073b33;
+      --oasis-text: #1c1e21;
+      --oasis-muted: #5a6069;
+      --oasis-border: #e5e7eb;
+      --oasis-bg: #ffffff;
+      --oasis-soft: #f8f9fa;
+      --oasis-dark: #1a1a1a;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--oasis-text);
+      background: var(--oasis-bg);
+      width: 100%;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-  .oact-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  .oact-sec { padding: 68px 0; }
-  .oact-sec-white { background: #ffffff; }
-  .oact-sec-soft { background: var(--oasis-soft); }
-  .oact-sec-dark { background: var(--oasis-dark); color: #ffffff; }
+    .oasis-actas-full * { box-sizing: border-box; }
+    .oasis-actas-full h1, .oasis-actas-full h2, .oasis-actas-full h3, .oasis-actas-full h4 {
+      font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+    }
 
-  /* SCROLL REVEAL */
-  .oact-reveal {
-    opacity: 0; transform: translateY(22px);
-    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .oact-reveal.visible { opacity: 1; transform: translateY(0); }
+    .oact-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .oact-sec { padding: 68px 0; }
+    .oact-sec-white { background: #ffffff; }
+    .oact-sec-soft { background: var(--oasis-soft); }
+    .oact-sec-dark { background: var(--oasis-dark); color: #ffffff; }
 
-  /* HERO */
-  .oact-hero {
-    width: 100%;
-    background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
-    color: #ffffff;
-    padding: 72px 24px 64px 24px;
-    text-align: left !important;
-  }
-  .oact-hero-grid {
-    display: grid; grid-template-columns: 1.35fr 0.78fr; gap: 40px; align-items: center;
-  }
-  .oact-hero-grid > div:first-child { text-align: left !important; }
-  .oact-badges {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
-    justify-content: flex-start !important;
-  }
-  .oact-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-    padding: 6px 14px; border-radius: 999px;
-  }
-  .oact-live-pill {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 0.76rem; font-weight: 700; color: #fff;
-    background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
-    padding: 6px 14px; border-radius: 999px; text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease;
-  }
-  .oact-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
-  .oact-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
-  .oact-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: oact-pulse 2s infinite; }
-  @keyframes oact-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
-    70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
-    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-  }
+    /* SCROLL REVEAL */
+    .oact-reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .oact-reveal.visible { opacity: 1; transform: translateY(0); }
 
-  .oact-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
-  .oact-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
-  .oact-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
+    /* HERO */
+    .oact-hero {
+      width: 100%;
+      background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
+      color: #ffffff;
+      padding: 72px 24px 64px 24px;
+      text-align: left !important;
+    }
+    .oact-hero-grid {
+      display: grid; grid-template-columns: 1.35fr 0.78fr; gap: 40px; align-items: center;
+    }
+    .oact-hero-grid > div:first-child { text-align: left !important; }
+    .oact-badges {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+      justify-content: flex-start !important;
+    }
+    .oact-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 14px; border-radius: 999px;
+    }
+    .oact-live-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.76rem; font-weight: 700; color: #fff;
+      background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 14px; border-radius: 999px; text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .oact-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
+    .oact-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+    .oact-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: oact-pulse 2s infinite; }
+    @keyframes oact-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+      70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
 
-  /* BARRA WHATSAPP EN HERO */
-  .oact-wa-strip {
-    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
-    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-    padding: 8px 14px; border-radius: 12px; margin-bottom: 22px; font-size: 0.9rem; color: #fff;
-    justify-content: flex-start !important;
-  }
-  .oact-wa-copy {
-    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
-    color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
-    border-radius: 8px; cursor: pointer; transition: background 0.2s ease;
-  }
-  .oact-wa-copy:hover { background: rgba(255,255,255,0.3); }
+    .oact-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
+    .oact-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
+    .oact-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
 
-  .oact-hero-btns {
-    display: flex; flex-wrap: wrap; gap: 12px;
-    justify-content: flex-start !important;
-  }
+    /* BARRA WHATSAPP EN HERO */
+    .oact-wa-strip {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 14px; border-radius: 12px; margin-bottom: 22px; font-size: 0.9rem; color: #fff;
+      justify-content: flex-start !important;
+    }
+    .oact-wa-copy {
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
+      border-radius: 8px; cursor: pointer; transition: background 0.2s ease;
+    }
+    .oact-wa-copy:hover { background: rgba(255,255,255,0.3); }
 
-  /* PÓSTER VERTICAL MELISA */
-  .oact-poster {
-    display: block; position: relative; border-radius: 18px; overflow: hidden;
-    background: #241114; aspect-ratio: 4 / 5; width: 100%; max-width: 350px; margin: 0 auto;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-    text-align: left;
-  }
-  .oact-poster::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-    background: var(--oasis-green); transform: scaleX(0); transform-origin: left;
-    transition: transform 0.32s ease; z-index: 3;
-  }
-  .oact-poster:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.44); }
-  .oact-poster:hover::after { transform: scaleX(1); }
-  .oact-poster img {
-    width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
-  }
-  .oact-poster:hover img { transform: scale(1.06); filter: brightness(0.92); }
-  .oact-poster-badge {
-    position: absolute; top: 16px; left: 16px; background: rgba(92,9,18,0.9);
-    color: #fff; font-size: 0.72rem; font-weight: 700; padding: 6px 12px;
-    border-radius: 999px; letter-spacing: 0.03em; z-index: 3;
-    border: 1px solid rgba(255,255,255,0.25);
-  }
-  .oact-poster-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(20, 8, 10, 0.94) 0%,
-      rgba(20, 8, 10, 0.48) 45%,
-      rgba(20, 8, 10, 0.04) 100%
-    );
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 24px 20px; color: #ffffff; z-index: 2;
-  }
-  .oact-poster-role {
-    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.08em; color: #ff9ea6; margin-bottom: 4px;
-  }
-  .oact-poster-name { font-size: 1.38rem; font-weight: 700; margin: 0 0 6px 0; line-height: 1.25; color: #fff; }
-  .oact-poster-meta { font-size: 0.82rem; color: rgba(255,255,255,0.88); margin: 0; line-height: 1.45; }
+    .oact-hero-btns {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: flex-start !important;
+    }
 
-  .oact-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
-  .oact-wave svg { display: block; width: 100%; height: 72px; }
+    /* PÓSTER VERTICAL MELISA */
+    .oact-poster {
+      display: block; position: relative; border-radius: 18px; overflow: hidden;
+      background: #241114; aspect-ratio: 4 / 5; width: 100%; max-width: 350px; margin: 0 auto;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      text-align: left;
+    }
+    .oact-poster::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+      background: var(--oasis-green); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.32s ease; z-index: 3;
+    }
+    .oact-poster:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.44); }
+    .oact-poster:hover::after { transform: scaleX(1); }
+    .oact-poster img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+    .oact-poster:hover img { transform: scale(1.06); filter: brightness(0.92); }
+    .oact-poster-badge {
+      position: absolute; top: 16px; left: 16px; background: rgba(92,9,18,0.9);
+      color: #fff; font-size: 0.72rem; font-weight: 700; padding: 6px 12px;
+      border-radius: 999px; letter-spacing: 0.03em; z-index: 3;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .oact-poster-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(20, 8, 10, 0.94) 0%,
+        rgba(20, 8, 10, 0.48) 45%,
+        rgba(20, 8, 10, 0.04) 100%
+      );
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 24px 20px; color: #ffffff; z-index: 2;
+    }
+    .oact-poster-role {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: #ff9ea6; margin-bottom: 4px;
+    }
+    .oact-poster-name { font-size: 1.38rem; font-weight: 700; margin: 0 0 6px 0; line-height: 1.25; color: #fff; }
+    .oact-poster-meta { font-size: 0.82rem; color: rgba(255,255,255,0.88); margin: 0; line-height: 1.45; }
 
-  /* BOTONES */
-  .oact-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border-radius: 10px; font-weight: 700; text-decoration: none;
-    padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
-    border: 1.5px solid transparent; cursor: pointer;
-  }
-  .oact-btn:active { transform: scale(0.97); }
-  .oact-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
-  .oact-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
-  .oact-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-  .oact-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
-  .oact-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
-  .oact-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
-  .oact-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 16px; font-size: 0.86rem; }
-  .oact-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
-  .oact-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 16px; font-size: 0.86rem; }
-  .oact-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
+    .oact-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
+    .oact-wave svg { display: block; width: 100%; height: 72px; }
 
-  /* ENCABEZADOS */
-  .oact-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
-  .oact-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
-  .oact-eyebrow.green { color: var(--oasis-green); }
-  .oact-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
-  .oact-sub { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
+    /* BOTONES */
+    .oact-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 10px; font-weight: 700; text-decoration: none;
+      padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
+      border: 1.5px solid transparent; cursor: pointer;
+    }
+    .oact-btn:active { transform: scale(0.97); }
+    .oact-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+    .oact-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
+    .oact-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+    .oact-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
+    .oact-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
+    .oact-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
+    .oact-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 16px; font-size: 0.86rem; }
+    .oact-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
+    .oact-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 16px; font-size: 0.86rem; }
+    .oact-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
 
-  /* KPIS */
-  .oact-kpi-card {
-    background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 18px;
-    padding: 28px 20px; text-align: center; transition: transform 0.22s ease, box-shadow 0.22s ease;
-  }
-  .oact-kpi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
-  .oact-kpi-icon {
-    width: 50px; height: 50px; border-radius: 50%; display: inline-flex; align-items: center;
-    justify-content: center; font-size: 1.35rem; color: #fff; background: var(--oasis-burgundy); margin-bottom: 12px;
-  }
-  .oact-kpi-icon.green { background: var(--oasis-green); }
-  .oact-kpi-val { font-family: "Outfit", sans-serif; font-size: 2rem; font-weight: 800; color: var(--oasis-text); line-height: 1.1; margin-bottom: 4px; }
-  .oact-kpi-lbl { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--oasis-muted); }
+    /* ENCABEZADOS */
+    .oact-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
+    .oact-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
+    .oact-eyebrow.green { color: var(--oasis-green); }
+    .oact-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
+    .oact-sub { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
 
-  /* GRILLAS */
-  .oact-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .oact-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    /* KPIS */
+    .oact-kpi-card {
+      background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 18px;
+      padding: 28px 20px; text-align: center; transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .oact-kpi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
+    .oact-kpi-icon {
+      width: 50px; height: 50px; border-radius: 50%; display: inline-flex; align-items: center;
+      justify-content: center; font-size: 1.35rem; color: #fff; background: var(--oasis-burgundy); margin-bottom: 12px;
+    }
+    .oact-kpi-icon.green { background: var(--oasis-green); }
+    .oact-kpi-val { font-family: "Outfit", sans-serif; font-size: 2rem; font-weight: 800; color: var(--oasis-text); line-height: 1.1; margin-bottom: 4px; }
+    .oact-kpi-lbl { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--oasis-muted); }
 
-  /* TARJETAS */
-  .oact-card {
-    background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
-    border-radius: 18px; padding: 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-    text-align: left; transition: transform 0.22s ease, box-shadow 0.22s ease;
-  }
-  .oact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
-  .oact-card.green { border-top-color: var(--oasis-green); }
-  .oact-card.left-b { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy); }
-  .oact-card.left-g { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green); }
-  .oact-card h3 { margin: 0 0 8px 0; font-size: 1.12rem; font-weight: 800; color: var(--oasis-text); }
-  .oact-card p { margin: 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
-  .oact-list { margin: 8px 0 0 0; padding-left: 18px; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.55; }
-  .oact-list li { margin-bottom: 5px; }
+    /* GRILLAS */
+    .oact-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .oact-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 
-  .oact-icon-circle {
-    width: 48px; height: 48px; border-radius: 50%; display: inline-flex;
-    align-items: center; justify-content: center; font-size: 1.3rem;
-    background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 10px;
-  }
-  .oact-card.green .oact-icon-circle { background: #eaf4f2; color: var(--oasis-green); }
+    /* TARJETAS */
+    .oact-card {
+      background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
+      border-radius: 18px; padding: 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      text-align: left; transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .oact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
+    .oact-card.green { border-top-color: var(--oasis-green); }
+    .oact-card.left-b { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy); }
+    .oact-card.left-g { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green); }
+    .oact-card h3 { margin: 0 0 8px 0; font-size: 1.12rem; font-weight: 800; color: var(--oasis-text); }
+    .oact-card p { margin: 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
+    .oact-list { margin: 8px 0 0 0; padding-left: 18px; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.55; }
+    .oact-list li { margin-bottom: 5px; }
 
-  .oact-pill {
-    display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 11px;
-    border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 8px;
-  }
-  .oact-pill.green { background: #eaf4f2; color: var(--oasis-green); }
+    .oact-icon-circle {
+      width: 48px; height: 48px; border-radius: 50%; display: inline-flex;
+      align-items: center; justify-content: center; font-size: 1.3rem;
+      background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 10px;
+    }
+    .oact-card.green .oact-icon-circle { background: #eaf4f2; color: var(--oasis-green); }
 
-  /* PESTAÑAS INTERACTIVAS */
-  .oact-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
-  .oact-tab {
-    padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
-    background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700;
-    cursor: pointer; transition: all 0.16s ease;
-  }
-  .oact-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
-  .oact-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-  .oact-panel { display: none; animation: oact-fade 0.25s ease; }
-  .oact-panel.active { display: block; }
-  @keyframes oact-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .oact-pill {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 11px;
+      border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 8px;
+    }
+    .oact-pill.green { background: #eaf4f2; color: var(--oasis-green); }
 
-  /* ARCHIVO INTERACTIVO DE ACTAS (2024-2026) */
-  .oact-reader-controls {
-    display: flex; flex-direction: column; gap: 14px; max-width: 960px; margin: 0 auto 24px auto;
-  }
-  .oact-search-wrap { position: relative; }
-  .oact-search-input {
-    width: 100%; padding: 12px 18px 12px 44px; border-radius: 999px;
-    border: 1px solid #d1d5db; font-size: 0.95rem; outline: none; background: #fff;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .oact-search-input:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
-  .oact-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--oasis-muted); pointer-events: none; }
+    /* PESTAÑAS INTERACTIVAS */
+    .oact-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
+    .oact-tab {
+      padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
+      background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .oact-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+    .oact-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+    .oact-panel { display: none; animation: oact-fade 0.25s ease; }
+    .oact-panel.active { display: block; }
+    @keyframes oact-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-  .oact-filter-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .oact-pill-btn {
-    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--oasis-border);
-    background: #fff; color: var(--oasis-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
-    transition: all 0.16s ease;
-  }
-  .oact-pill-btn:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
-  .oact-pill-btn.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+    /* ARCHIVO INTERACTIVO DE ACTAS (2024-2026) */
+    .oact-reader-controls {
+      display: flex; flex-direction: column; gap: 14px; max-width: 960px; margin: 0 auto 24px auto;
+    }
+    .oact-search-wrap { position: relative; }
+    .oact-search-input {
+      width: 100%; padding: 12px 18px 12px 44px; border-radius: 999px;
+      border: 1px solid #d1d5db; font-size: 0.95rem; outline: none; background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .oact-search-input:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
+    .oact-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--oasis-muted); pointer-events: none; }
 
-  .oact-articles-list { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-  .oact-art-item {
-    background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green);
-    border-radius: 14px; overflow: hidden;
-  }
-  .oact-art-item.acta-burgundy { border-left-color: var(--oasis-burgundy); }
-  .oact-art-item.acta-transicion { border-left-color: #b45309; }
-  .oact-art-header {
-    width: 100%; background: transparent; border: 0; padding: 16px 20px; text-align: left;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
-  }
-  .oact-art-meta { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--oasis-burgundy); display: block; margin-bottom: 2px; }
-  .oact-art-title { font-family: "Outfit", sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--oasis-text); }
-  .oact-art-icon { font-size: 1.25rem; color: var(--oasis-green); font-weight: 800; transition: transform 0.2s ease; flex-shrink: 0; }
-  .oact-art-item.open .oact-art-icon { transform: rotate(45deg); }
-  .oact-art-body {
-    max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
-    padding: 0 20px; font-size: 0.92rem; color: var(--oasis-muted); line-height: 1.65; white-space: pre-line;
-  }
-  .oact-art-item.open .oact-art-body { max-height: 2200px; padding: 0 20px 18px 20px; }
-  .oact-empty-msg {
-    text-align: center; padding: 24px; color: var(--oasis-muted); font-size: 0.92rem;
-    background: #fff; border-radius: 14px; border: 1px dashed var(--oasis-border);
-  }
+    .oact-filter-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .oact-pill-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--oasis-border);
+      background: #fff; color: var(--oasis-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .oact-pill-btn:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+    .oact-pill-btn.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
 
-  /* BUSCADOR + FAQ */
-  .oact-faq-search { max-width: 820px; margin: 0 auto 18px auto; position: relative; }
-  .oact-faq-input {
-    width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px;
-    border: 1px solid #d1d5db; font-size: 0.92rem; outline: none; background: #fff;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .oact-faq-input:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
-  .oact-faq-search-icon {
-    position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-    font-size: 0.9rem; color: var(--oasis-muted); pointer-events: none;
-  }
-  .oact-faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-  .oact-faq-item {
-    background: #fff; border: 1px solid var(--oasis-border); border-radius: 14px; overflow: hidden;
-    transition: border-color 0.2s ease;
-  }
-  .oact-faq-item.hidden { display: none; }
-  .oact-faq-item.open { border-color: var(--oasis-burgundy); }
-  .oact-faq-q {
-    width: 100%; background: transparent; border: 0; padding: 18px 20px;
-    text-align: left; font-size: 0.98rem; font-weight: 700; color: var(--oasis-text);
-    display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px;
-  }
-  .oact-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-burgundy); transition: transform 0.2s ease; }
-  .oact-faq-item.open .oact-faq-q span.icon { transform: rotate(45deg); }
-  .oact-faq-a {
-    max-height: 0; overflow: hidden; transition: max-height 0.28s ease;
-    padding: 0 20px; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55;
-  }
-  .oact-faq-item.open .oact-faq-a { max-height: 220px; padding: 0 20px 18px 20px; }
+    .oact-articles-list { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .oact-art-item {
+      background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green);
+      border-radius: 14px; overflow: hidden;
+    }
+    .oact-art-item.acta-burgundy { border-left-color: var(--oasis-burgundy); }
+    .oact-art-item.acta-transicion { border-left-color: #b45309; }
+    .oact-art-header {
+      width: 100%; background: transparent; border: 0; padding: 16px 20px; text-align: left;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
+    }
+    .oact-art-meta { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--oasis-burgundy); display: block; margin-bottom: 2px; }
+    .oact-art-title { font-family: "Outfit", sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--oasis-text); }
+    .oact-art-icon { font-size: 1.25rem; color: var(--oasis-green); font-weight: 800; transition: transform 0.2s ease; flex-shrink: 0; }
+    .oact-art-item.open .oact-art-icon { transform: rotate(45deg); }
+    .oact-art-body {
+      max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+      padding: 0 20px; font-size: 0.92rem; color: var(--oasis-muted); line-height: 1.65; white-space: pre-line;
+    }
+    .oact-art-item.open .oact-art-body { max-height: 2200px; padding: 0 20px 18px 20px; }
+    .oact-empty-msg {
+      text-align: center; padding: 24px; color: var(--oasis-muted); font-size: 0.92rem;
+      background: #fff; border-radius: 14px; border: 1px dashed var(--oasis-border);
+    }
 
-  /* CONTACTO */
-  .oact-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
-  .oact-copy-link {
-    background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem;
-    font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px;
-  }
+    /* BUSCADOR + FAQ */
+    .oact-faq-search { max-width: 820px; margin: 0 auto 18px auto; position: relative; }
+    .oact-faq-input {
+      width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px;
+      border: 1px solid #d1d5db; font-size: 0.92rem; outline: none; background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .oact-faq-input:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
+    .oact-faq-search-icon {
+      position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+      font-size: 0.9rem; color: var(--oasis-muted); pointer-events: none;
+    }
+    .oact-faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .oact-faq-item {
+      background: #fff; border: 1px solid var(--oasis-border); border-radius: 14px; overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .oact-faq-item.hidden { display: none; }
+    .oact-faq-item.open { border-color: var(--oasis-burgundy); }
+    .oact-faq-q {
+      width: 100%; background: transparent; border: 0; padding: 18px 20px;
+      text-align: left; font-size: 0.98rem; font-weight: 700; color: var(--oasis-text);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px;
+    }
+    .oact-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-burgundy); transition: transform 0.2s ease; }
+    .oact-faq-item.open .oact-faq-q span.icon { transform: rotate(45deg); }
+    .oact-faq-a {
+      max-height: 0; overflow: hidden; transition: max-height 0.28s ease;
+      padding: 0 20px; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55;
+    }
+    .oact-faq-item.open .oact-faq-a { max-height: 220px; padding: 0 20px 18px 20px; }
 
-  /* TOAST */
-  .oact-toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
-    background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
-    font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
-    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
-  }
-  .oact-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* CONTACTO */
+    .oact-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
+    .oact-copy-link {
+      background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem;
+      font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px;
+    }
 
-  @media (max-width: 960px) {
-    .oact-hero,
-    .oact-hero-grid > div:first-child,
-    .oact-dark-grid { text-align: center !important; }
-    .oact-hero-grid, .oact-dark-grid { grid-template-columns: 1fr; }
-    .oact-badges, .oact-hero-btns, .oact-wa-strip { justify-content: center !important; }
-    .oact-grid-3 { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 640px) {
-    .oact-grid-3, .oact-grid-2 { grid-template-columns: 1fr; }
-  }
-</style>
+    /* TOAST */
+    .oact-toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
+    }
+    .oact-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-<div class="oasis-actas-full">
-  <!-- HERO -->
-  <section class="oact-hero">
-    <div class="oact-container">
-      <div class="oact-hero-grid">
-        <div>
-          <div class="oact-badges">
-            <span class="oact-badge">Secretaría de Área • CEFTA</span>
-            <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="oact-live-pill">
-              <span class="oact-dot" id="oact-dot"></span>
-              <span id="oact-dot-txt">Ver horarios de oficina</span>
-            </a>
+    @media (max-width: 960px) {
+      .oact-hero,
+      .oact-hero-grid > div:first-child,
+      .oact-dark-grid { text-align: center !important; }
+      .oact-hero-grid, .oact-dark-grid { grid-template-columns: 1fr; }
+      .oact-badges, .oact-hero-btns, .oact-wa-strip { justify-content: center !important; }
+      .oact-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .oact-grid-3, .oact-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="oasis-header-slot"></div>
+
+  <div class="oasis-actas-full">
+    <!-- HERO -->
+    <section class="oact-hero">
+      <div class="oact-container">
+        <div class="oact-hero-grid">
+          <div>
+            <div class="oact-badges">
+              <span class="oact-badge">Secretaría de Área • CEFTA</span>
+              <a href="calendario-de-oficina.html" class="oact-live-pill">
+                <span class="oact-dot" id="oact-dot"></span>
+                <span id="oact-dot-txt">Ver horarios de oficina</span>
+              </a>
+            </div>
+            <h1>Secretaría de Actas</h1>
+            <p class="oact-hero-sub">Custodia de la memoria institucional, registro de acuerdos, moderación de debates y fe pública documental</p>
+            <p class="oact-hero-lead">
+              Dependencia formal de la Comisión Directiva encargada de labrar, certificar y custodiar las actas oficiales de las sesiones orgánicas, llevar el orden de la palabra, fiscalizar asistencias y resguardar la memoria histórica de los acuerdos estudiantiles de la Facultad de Turismo y Ambiente (UPC).
+            </p>
+
+            <div class="oact-wa-strip">
+              <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
+              <button type="button" class="oact-wa-copy" id="oact-copy-wa-top">Copiar número</button>
+            </div>
+
+            <div class="oact-hero-btns">
+              <a href="#archivo-actas-digital" class="oact-btn oact-btn-green">Explorar las 22 actas</a>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-white-out">Solicitar copia de un acta</a>
+            </div>
           </div>
-          <h1>Secretaría de Actas</h1>
-          <p class="oact-hero-sub">Custodia de la memoria institucional, registro de acuerdos, moderación de debates y fe pública documental</p>
-          <p class="oact-hero-lead">
-            Dependencia formal de la Comisión Directiva encargada de labrar, certificar y custodiar las actas oficiales de las sesiones orgánicas, llevar el orden de la palabra, fiscalizar asistencias y resguardar la memoria histórica de los acuerdos estudiantiles de la Facultad de Turismo y Ambiente (UPC).
-          </p>
 
-          <div class="oact-wa-strip">
-            <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
-            <button type="button" class="oact-wa-copy" id="oact-copy-wa-top">Copiar número</button>
-          </div>
-
-          <div class="oact-hero-btns">
-            <a href="#archivo-actas-digital" class="oact-btn oact-btn-green">Explorar las 22 actas</a>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-white-out">Solicitar copia de un acta</a>
-          </div>
-        </div>
-
-        <!-- PÓSTER VERTICAL MELISA ROBLEDO -->
-        <div>
-          <div class="oact-poster">
-            <span class="oact-poster-badge">Estatuto: Art. 20º inc. h / Art. 31º</span>
-            <img src="/web/image/480-93bdc23a/foto%20meli.webp" alt="Melisa Robledo - Secretaria de Actas" loading="lazy">
-            <div class="oact-poster-overlay">
-              <span class="oact-poster-role">Secretaría de Área</span>
-              <h3 class="oact-poster-name">Melisa Robledo</h3>
-              <p class="oact-poster-meta">Secretaria de Actas • Fe pública y Libro de Actas</p>
+          <!-- PÓSTER VERTICAL MELISA ROBLEDO -->
+          <div>
+            <div class="oact-poster">
+              <span class="oact-poster-badge">Estatuto: Art. 20º inc. h / Art. 31º</span>
+              <img src="https://drive.google.com/thumbnail?id=1u0zd0wVmK319zihr7TLdGCL0mVb9aHIs&sz=w1000" alt="Melisa Robledo - Secretaria de Actas" loading="lazy" referrerpolicy="no-referrer">
+              <div class="oact-poster-overlay">
+                <span class="oact-poster-role">Secretaría de Área</span>
+                <h3 class="oact-poster-name">Melisa Robledo</h3>
+                <p class="oact-poster-meta">Secretaria de Actas • Fe pública y Libro de Actas</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
+
+    <div class="oact-wave" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="#5c0912" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+      </svg>
     </div>
-  </section>
 
-  <div class="oact-wave" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
-      <path fill="#5c0912" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
-    </svg>
-  </div>
-
-  <!-- DASHBOARD KPIS -->
-  <section class="oact-sec oact-sec-white">
-    <div class="oact-container">
-      <div class="oact-grid-3 oact-reveal">
-        <div class="oact-kpi-card">
-          <div class="oact-kpi-icon">📕</div>
-          <div class="oact-kpi-val">Libro Foliado</div>
-          <div class="oact-kpi-lbl">Registro oficial rubricado</div>
-        </div>
-        <div class="oact-kpi-card">
-          <div class="oact-kpi-icon green">✍️</div>
-          <div class="oact-kpi-val">Firma Tripartita</div>
-          <div class="oact-kpi-lbl">Presidencia, Sec. General y Actas</div>
-        </div>
-        <div class="oact-kpi-card">
-          <div class="oact-kpi-icon">⏱️</div>
-          <div class="oact-kpi-val">48 Horas</div>
-          <div class="oact-kpi-lbl">Plazo máximo de asentamiento</div>
+    <!-- DASHBOARD KPIS -->
+    <section class="oact-sec oact-sec-white">
+      <div class="oact-container">
+        <div class="oact-grid-3 oact-reveal">
+          <div class="oact-kpi-card">
+            <div class="oact-kpi-icon">📕</div>
+            <div class="oact-kpi-val">Libro Foliado</div>
+            <div class="oact-kpi-lbl">Registro oficial rubricado</div>
+          </div>
+          <div class="oact-kpi-card">
+            <div class="oact-kpi-icon green">✍️</div>
+            <div class="oact-kpi-val">Firma Tripartita</div>
+            <div class="oact-kpi-lbl">Presidencia, Sec. General y Actas</div>
+          </div>
+          <div class="oact-kpi-card">
+            <div class="oact-kpi-icon">⏱️</div>
+            <div class="oact-kpi-val">48 Horas</div>
+            <div class="oact-kpi-lbl">Plazo máximo de asentamiento</div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- MARCO ESTATUTARIO Y LINEAMIENTOS CON PESTAÑAS -->
-  <section class="oact-sec oact-sec-soft">
-    <div class="oact-container">
-      <div class="oact-head oact-reveal">
-        <span class="oact-eyebrow green">Mandato institucional y fe pública</span>
-        <h2 class="oact-title">Marco estatutario y lineamientos</h2>
-        <p class="oact-sub">Alterná entre las competencias fijadas por el Estatuto del CEFTA y los criterios organizativos de la Secretaría.</p>
+    <!-- MARCO ESTATUTARIO Y LINEAMIENTOS CON PESTAÑAS -->
+    <section class="oact-sec oact-sec-soft">
+      <div class="oact-container">
+        <div class="oact-head oact-reveal">
+          <span class="oact-eyebrow green">Mandato institucional y fe pública</span>
+          <h2 class="oact-title">Marco estatutario y lineamientos</h2>
+          <p class="oact-sub">Alterná entre las competencias fijadas por el Estatuto del CEFTA y los criterios organizativos de la Secretaría.</p>
+        </div>
+
+        <div class="oact-tabs oact-reveal" id="oact-tabs">
+          <button type="button" class="oact-tab active" data-tab="estatuto">Marco estatutario (Art. 20º y 31º)</button>
+          <button type="button" class="oact-tab" data-tab="lineamientos">Lineamientos de gabinete (Res. 01/2026)</button>
+        </div>
+
+        <div class="oact-panel active oact-reveal" id="panel-estatuto">
+          <div class="oact-grid-3">
+            <div class="oact-card">
+              <div>
+                <div class="oact-icon-circle">🏛️</div>
+                <h3>Integración orgánica (Art. 20º, inc. h)</h3>
+                <p>Forma parte formal de las secretarías de área elegidas democráticamente para integrar la Comisión Directiva del CEFTA.</p>
+              </div>
+            </div>
+
+            <div class="oact-card green">
+              <div>
+                <div class="oact-icon-circle">📜</div>
+                <h3>Confección y firmas (Art. 31º, inc. a y b)</h3>
+                <ul class="oact-list">
+                  <li><strong>a)</strong> Labrar un acta con las resoluciones tomadas por la Comisión Directiva.</li>
+                  <li><strong>b)</strong> Firmar conjuntamente con Presidencia y Secretaría General todas las actas confeccionadas.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="oact-card">
+              <div>
+                <div class="oact-icon-circle">🗳️</div>
+                <h3>Orden del debate y votos (Art. 31º, inc. c)</h3>
+                <p>Llevar el orden de la palabra en las sesiones de los cuerpos orgánicos, computando votos afirmativos, negativos, abstenciones y faltas.</p>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center; margin-top:24px;">
+            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-out-b">Leer Estatuto completo del CEFTA →</a>
+          </div>
+        </div>
+
+        <div class="oact-panel" id="panel-lineamientos">
+          <div class="oact-grid-2">
+            <div class="oact-card left-b">
+              <h3>📝 Registro fiel de debates</h3>
+              <p>Labra formalmente las actas de sesiones ordinarias y extraordinarias, asentando deliberaciones, mociones aprobadas, votaciones y asistencias.</p>
+            </div>
+            <div class="oact-card left-g">
+              <h3>⏱️ Foliado en plazo fijo (48 hs)</h3>
+              <p>Custodia el archivo oficial e incorpora toda documentación, proyecto o acta sectorial dentro de las 48 horas de generada para su foliado correlativo.</p>
+            </div>
+            <div class="oact-card left-g">
+              <h3>📋 Control de asistencia y quórum</h3>
+              <p>Registra el presentismo en reuniones de gabinete para garantizar el quórum válido y el cumplimiento de responsabilidades de cada área.</p>
+            </div>
+            <div class="oact-card left-b">
+              <h3>🗂️ Resoluciones y legajo de área</h3>
+              <p>Asienta en el Libro Oficial las resoluciones ejecutivas, elabora su <strong>Plan Anual</strong>, rinde <strong>Informes Mensuales</strong> y custodia su <strong>Legajo de Área</strong>.</p>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="oact-tabs oact-reveal" id="oact-tabs">
-        <button type="button" class="oact-tab active" data-tab="estatuto">Marco estatutario (Art. 20º y 31º)</button>
-        <button type="button" class="oact-tab" data-tab="lineamientos">Lineamientos de gabinete (Res. 01/2026)</button>
-      </div>
+    <!-- MÓDULOS OPERATIVOS -->
+    <section class="oact-sec oact-sec-white" id="repositorio-actas">
+      <div class="oact-container">
+        <div class="oact-head oact-reveal">
+          <span class="oact-eyebrow">Acceso público a la documentación</span>
+          <h2 class="oact-title">Módulos operativos y transparencia documental</h2>
+          <p class="oact-sub">Herramientas de consulta pública, seguimiento de votaciones y solicitud de copias certificadas.</p>
+        </div>
 
-      <div class="oact-panel active oact-reveal" id="panel-estatuto">
-        <div class="oact-grid-3">
+        <div class="oact-grid-3 oact-reveal">
           <div class="oact-card">
             <div>
-              <div class="oact-icon-circle">🏛️</div>
-              <h3>Integración orgánica (Art. 20º, inc. h)</h3>
-              <p>Forma parte formal de las secretarías de área elegidas democráticamente para integrar la Comisión Directiva del CEFTA.</p>
+              <span class="oact-pill">Módulo A • Archivo oficial</span>
+              <h3>Libro de Actas y resoluciones</h3>
+              <p>Visualización pública de las actas confeccionadas y firmadas conjuntamente por Presidencia, Secretaría General y Secretaría de Actas, junto a las resoluciones vigentes.</p>
+            </div>
+            <div>
+              <a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-burgundy" style="width:100%;">Ver Libro de Actas digital →</a>
             </div>
           </div>
 
           <div class="oact-card green">
             <div>
-              <div class="oact-icon-circle">📜</div>
-              <h3>Confección y firmas (Art. 31º, inc. a y b)</h3>
-              <ul class="oact-list">
-                <li><strong>a)</strong> Labrar un acta con las resoluciones tomadas por la Comisión Directiva.</li>
-                <li><strong>b)</strong> Firmar conjuntamente con Presidencia y Secretaría General todas las actas confeccionadas.</li>
-              </ul>
+              <span class="oact-pill green">Módulo B • Democracia directa</span>
+              <h3>Moderación, quórum y votaciones</h3>
+              <p>Control del orden del día, uso de la palabra y cómputo transparente de mayorías, abstenciones y quórum en sesiones y asambleas.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <a href="votaciones-asambleas-generales.html" class="oact-btn oact-btn-green">Votaciones Asambleas →</a>
+              <a href="votaciones-comision-directiva.html" class="oact-btn oact-btn-out-g">Votaciones Comisión →</a>
             </div>
           </div>
 
           <div class="oact-card">
             <div>
-              <div class="oact-icon-circle">🗳️</div>
-              <h3>Orden del debate y votos (Art. 31º, inc. c)</h3>
-              <p>Llevar el orden de la palabra en las sesiones de los cuerpos orgánicos, computando votos afirmativos, negativos, abstenciones y faltas.</p>
+              <span class="oact-pill">Módulo C • Memoria y copias</span>
+              <h3>Archivo histórico y copias certificadas</h3>
+              <p>Resguardo de legajos normativos y antecedentes electorales, garantizando el traspaso mediante el <strong>Acta de Transición Obligatoria</strong> al cierre de cada mandato.</p>
             </div>
-          </div>
-        </div>
-        <div style="text-align:center; margin-top:24px;">
-          <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-out-b">Leer Estatuto completo del CEFTA →</a>
-        </div>
-      </div>
-
-      <div class="oact-panel" id="panel-lineamientos">
-        <div class="oact-grid-2">
-          <div class="oact-card left-b">
-            <h3>📝 Registro fiel de debates</h3>
-            <p>Labra formalmente las actas de sesiones ordinarias y extraordinarias, asentando deliberaciones, mociones aprobadas, votaciones y asistencias.</p>
-          </div>
-          <div class="oact-card left-g">
-            <h3>⏱️ Foliado en plazo fijo (48 hs)</h3>
-            <p>Custodia el archivo oficial e incorpora toda documentación, proyecto o acta sectorial dentro de las 48 horas de generada para su foliado correlativo.</p>
-          </div>
-          <div class="oact-card left-g">
-            <h3>📋 Control de asistencia y quórum</h3>
-            <p>Registra el presentismo en reuniones de gabinete para garantizar el quórum válido y el cumplimiento de responsabilidades de cada área.</p>
-          </div>
-          <div class="oact-card left-b">
-            <h3>🗂️ Resoluciones y legajo de área</h3>
-            <p>Asienta en el Libro Oficial las resoluciones ejecutivas, elabora su <strong>Plan Anual</strong>, rinde <strong>Informes Mensuales</strong> y custodia su <strong>Legajo de Área</strong>.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MÓDULOS OPERATIVOS (3 TARJETAS EQUILIBRADAS) -->
-  <section class="oact-sec oact-sec-white" id="repositorio-actas">
-    <div class="oact-container">
-      <div class="oact-head oact-reveal">
-        <span class="oact-eyebrow">Acceso público a la documentación</span>
-        <h2 class="oact-title">Módulos operativos y transparencia documental</h2>
-        <p class="oact-sub">Herramientas de consulta pública, seguimiento de votaciones y solicitud de copias certificadas.</p>
-      </div>
-
-      <div class="oact-grid-3 oact-reveal">
-        <!-- Módulo A -->
-        <div class="oact-card">
-          <div>
-            <span class="oact-pill">Módulo A • Archivo oficial</span>
-            <h3>Libro de Actas y resoluciones</h3>
-            <p>Visualización pública de las actas confeccionadas y firmadas conjuntamente por Presidencia, Secretaría General y Secretaría de Actas, junto a las resoluciones vigentes.</p>
-          </div>
-          <div>
-            <a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-burgundy" style="width:100%;">Ver Libro de Actas digital →</a>
-          </div>
-        </div>
-
-        <!-- Módulo B -->
-        <div class="oact-card green">
-          <div>
-            <span class="oact-pill green">Módulo B • Democracia directa</span>
-            <h3>Moderación, quórum y votaciones</h3>
-            <p>Control del orden del día, uso de la palabra y cómputo transparente de mayorías, abstenciones y quórum en sesiones y asambleas.</p>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <a href="/votaciones-asambleas-generales" class="oact-btn oact-btn-green">Votaciones Asambleas →</a>
-            <a href="/votaciones-sesiones-de-la-comisión-directiva" class="oact-btn oact-btn-out-g">Votaciones Comisión →</a>
-          </div>
-        </div>
-
-        <!-- Módulo C -->
-        <div class="oact-card">
-          <div>
-            <span class="oact-pill">Módulo C • Memoria y copias</span>
-            <h3>Archivo histórico y copias certificadas</h3>
-            <p>Resguardo de legajos normativos y antecedentes electorales, garantizando el traspaso mediante el <strong>Acta de Transición Obligatoria</strong> al cierre de cada mandato.</p>
-          </div>
-          <div>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-out-b" style="width:100%;">Solicitar copia de acta →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ARCHIVO INTERACTIVO DE ACTAS Y RESOLUCIONES (2024–2026) -->
-  <section class="oact-sec oact-sec-soft" id="archivo-actas-digital">
-    <div class="oact-container">
-      <div class="oact-head oact-reveal">
-        <span class="oact-eyebrow green">Legajo consolidado 2024–2026</span>
-        <h2 class="oact-title">Archivo completo de Actas y Resoluciones</h2>
-        <p class="oact-sub">Consultá los 22 registros cronológicos abiertos al estudiantado: gestión saliente Sacha Huasca, transición electoral y resoluciones OASIS.</p>
-      </div>
-
-      <div class="oact-reader-controls oact-reveal">
-        <div class="oact-search-wrap">
-          <span class="oact-search-icon">🔍</span>
-          <input type="text" id="oact-actas-search" class="oact-search-input" placeholder="Buscar acta por fecha, folio, resolución o tema (ej: pavas, renuncia, escrutinio)...">
-        </div>
-        <div class="oact-filter-pills" id="oact-actas-filters">
-          <button type="button" class="oact-pill-btn active" data-gestion="all">Todas (22)</button>
-          <button type="button" class="oact-pill-btn" data-gestion="OASIS">Gestión OASIS (2026)</button>
-          <button type="button" class="oact-pill-btn" data-gestion="Transición">Transición Electoral</button>
-          <button type="button" class="oact-pill-btn" data-gestion="Sacha Huasca">Gestión Sacha Huasca (2024–2026)</button>
-        </div>
-      </div>
-
-      <div class="oact-articles-list oact-reveal" id="oact-actas-list">
-        <!-- Inyectado por JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
-  <section class="oact-sec oact-sec-white">
-    <div class="oact-container">
-      <div class="oact-head oact-reveal">
-        <span class="oact-eyebrow green">Dudas rápidas</span>
-        <h2 class="oact-title">Preguntas frecuentes</h2>
-        <p class="oact-sub">Buscá o desplegá respuestas sobre actas oficiales, votaciones y copias certificadas.</p>
-      </div>
-
-      <div class="oact-faq-search oact-reveal">
-        <span class="oact-faq-search-icon">🔍</span>
-        <input type="text" id="oact-faq-input" class="oact-faq-input" placeholder="Buscar pregunta (ej: copia, votaciones, firma)...">
-      </div>
-
-      <div class="oact-faq-list oact-reveal" id="oact-faq-list">
-        <div class="oact-faq-item">
-          <button type="button" class="oact-faq-q">¿Cómo pido copia de un acta o resolución? <span class="icon">+</span></button>
-          <div class="oact-faq-a">Podés solicitar vista o copia certificada completando el formulario de <strong>Solicitud de actas</strong> en esta página, o acercándote personalmente a la oficina gremial en los horarios de atención.</div>
-        </div>
-        <div class="oact-faq-item">
-          <button type="button" class="oact-faq-q">¿Dónde puedo ver el resultado de las votaciones en vivo? <span class="icon">+</span></button>
-          <div class="oact-faq-a">En los botones del Módulo B o desde el menú superior en <strong>Sesiones y Asambleas en vivo</strong>, donde se publican las votaciones de Asambleas Generales y de Comisión Directiva.</div>
-        </div>
-        <div class="oact-faq-item">
-          <button type="button" class="oact-faq-q">¿Qué validez tiene un acta del CEFTA? <span class="icon">+</span></button>
-          <div class="oact-faq-a">Toda acta asentada en el Libro Foliado oficial cuenta con <strong>firma tripartita</strong> (Presidencia, Secretaría General y Secretaría de Actas), otorgando fe pública institucional a las decisiones tomadas.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section class="oact-sec oact-sec-dark">
-    <div class="oact-container">
-      <div class="oact-dark-grid oact-reveal">
-        <div>
-          <span class="oact-badge" style="margin-bottom:12px;">Fe pública documental</span>
-          <h2 class="oact-title" style="color:#fff;">Atención y solicitudes documentales</h2>
-          <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
-            Todo estudiante o delegado de la FTA puede solicitar vista o copias certificadas de las actas de asambleas y resoluciones del Centro.
-          </p>
-          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
-            📍 <strong>Oficina gremial:</strong> FTA (Av. Cárcano 3590).
-            <button type="button" class="oact-copy-link" id="oact-copy-addr">Copiar dirección</button>
-          </p>
-          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
-            📱 <strong>WhatsApp:</strong> +54 9 351 786-8570
-            <button type="button" class="oact-copy-link" id="oact-copy-wa-bot">Copiar número</button>
-          </p>
-          <p style="margin:0; font-size:0.9rem; color:#fff;">📜 <strong>Mesa de entrada digital:</strong> Solicitudes formales mediante el formulario de Actas o el Buzón FTA.</p>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-green" style="flex:1;">Solicitar Acta</a>
-            <a href="/secretar%C3%ADas" class="oact-btn oact-btn-white-out" style="flex:1;">Volver a Secretarías</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TOAST -->
-  <div class="oact-toast" id="oact-toast">¡Copiado!</div>
-</div>
-
-<script>
-  (function () {
-    const WHATSAPP_NUMBER = "+54 9 351 786-8570";
-
-    const toast = document.getElementById("oact-toast");
-    let toastTimer;
-    function showToast(msg) {
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
-    }
-    function copyText(text, msg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg));
-      }
-    }
-
-    // 1. Estado de oficina en vivo
-    const now = new Date();
-    const day = now.getDay();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-    const dot = document.getElementById("oact-dot");
-    const txt = document.getElementById("oact-dot-txt");
-    if (dot && txt) {
-      if (isOpen) {
-        dot.classList.add("open");
-        txt.textContent = "Oficina abierta ahora • Ver horarios";
-      } else {
-        txt.textContent = "Oficina cerrada ahora • Ver horarios";
-      }
-    }
-
-    // 2. Scroll Reveal
-    const reveals = document.querySelectorAll(".oact-reveal");
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      reveals.forEach(el => obs.observe(el));
-    } else {
-      reveals.forEach(el => el.classList.add("visible"));
-    }
-
-    // 3. Pestañas (Estatuto / Lineamientos)
-    const tabs = document.querySelectorAll("#oact-tabs .oact-tab");
-    const panels = {
-      estatuto: document.getElementById("panel-estatuto"),
-      lineamientos: document.getElementById("panel-lineamientos")
-    };
-    tabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        tabs.forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        Object.values(panels).forEach(p => p && p.classList.remove("active"));
-        const target = panels[tab.dataset.tab];
-        if (target) target.classList.add("active");
-      });
-    });
-
-    // 4. Archivo Interactivo de Actas y Resoluciones (2024–2026)
-    const ACTAS = [
-      {
-        fecha: "09/12/2026",
-        folio: "Resolución 03/2026 (2 fojas)",
-        gestion: "OASIS",
-        title: "Creación de Subcomisión de Recreación y Cultura y designación de titular",
-        body: "En uso de las atribuciones del Art. 21º inc. f) del Estatuto del CEFTA:\n• Art. 1º: Se crea formalmente la Subcomisión de Recreación y Cultura, dependiente de la Secretaría homónima.\n• Art. 2º: Se designa a Chiara Di Forte Reusa (DNI N.º 49.687.346) como Coordinadora.\n• Art. 3º: La asignación es técnico-operativa y no implica integración como miembro electo de la Comisión Directiva ni voto resolutivo en ella.\n• Art. 4º: Vigencia hasta el fin del mandato actual o revocación fundada por la CD."
-      },
-      {
-        fecha: "09/12/2026",
-        folio: "Folio 22 / Res. 02/2026",
-        gestion: "OASIS",
-        title: "Encomienda transitoria de la Secretaría de Asuntos Estudiantiles",
-        body: "Ante la vacante producida por la renuncia de la titular:\n• Art. 1º: Se encomienda transitoriamente el despacho, firma, tramitación administrativa y representación de la Secretaría de Asuntos Estudiantiles a la Presidencia y Secretaría General del CEFTA.\n• Art. 2º: Vigencia hasta la cobertura definitiva por la CD al inicio del ciclo ordinario 2027.\n• Art. 3º: Registrar, comunicar al Decanato, a la SAEyG y archivar en el legajo de actas."
-      },
-      {
-        fecha: "06/12/2026",
-        folio: "Folios 21–22",
-        gestion: "OASIS",
-        title: "Constancia de renuncia voluntaria — Sec. de Asuntos Estudiantiles",
-        body: "Mediante comunicación oficial telemática asentada en el Libro de Actas, Kiara Estefanía Ibáñez presenta su renuncia voluntaria, expresa e indeclinable al cargo de Secretaria de Asuntos Estudiantiles.\n• Motivo: Razones estrictamente personales y de cuidado de su salud integral, con retorno a su localidad de origen.\n• Descargo: No mantiene activos físicos, documentación retenida ni pasivos pendientes.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero."
-      },
-      {
-        fecha: "01/12/2026",
-        folio: "Folios 20–21",
-        gestion: "OASIS",
-        title: "Recepción y control del correo institucional oficial",
-        body: "Reunión virtual formalizada vía mensajería digital. Presidencia y Secretaría General asumen el control pleno de la casilla centrodeestudiantes.fta@upc.edu.ar:\n• Cambio de contraseña de acceso.\n• Activación de verificación y autenticación en dos factores.\n• Desvinculación de teléfonos y correos secundarios de la gestión saliente.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero."
-      },
-      {
-        fecha: "25–26/11/2026",
-        folio: "Folios 16–19",
-        gestion: "OASIS",
-        title: "Reunión de Gabinete Ampliado Nº 2: pautas operativas y fondo solidario",
-        body: "Sesión virtual del 25/11 (10:40 a 12:28 hs.) y ratificación presencial el 26/11:\n1) Adhesión a Lineamientos Directivos (Res. 01/2026) por Actas (Melisa Robledo), Ambiente (Giselle Echegaray) y Recreación y Cultura (Guillermo Sosa).\n2) Finanzas: Se ratifica el inicio contable en $0,00 y operatoria en Naranja X ($616,57). Se crea un Fondo Solidario Voluntario de $5.000,00 por integrante (acreditados: Florencia Salguero y Giselle Echegaray).\n3) Comunicación: 7 votos a favor de lenguaje genérico e institucional inclusivo obligatorio en redes; 1 voto disidente (Prensa, Abigail Gómez).\n4) Planificación: Fecha tope 21/12/2026 para entregar planificación operativa 2027."
-      },
-      {
-        fecha: "25/11/2026",
-        folio: "Resolución Conjunta 01/2026",
-        gestion: "OASIS",
-        title: "Lineamientos Directivos y Compromisos de Gestión",
-        body: "Resolución ejecutiva conjunta de Presidencia y Secretaría General (Arts. 1º al 10º):\n• Art. 1º: Unidad de conducción y coordinación.\n• Art. 2º: Plan anual en 25 días y reportes quincenales.\n• Art. 3º: Asistencia obligatoria (3 faltas injustificadas habilitan apercibimiento).\n• Art. 4º: Remisión de notas/expedientes en 48 hs. a Secretaría de Actas.\n• Art. 5º: Control de fondos en cuenta oficial, autorización conjunta y comprobante fiscal.\n• Art. 6º: Centralización y resguardo de plataformas digitales.\n• Art. 7º: Ética y uso exclusivo institucional del inmueble.\n• Art. 8º: Régimen progresivo de sanciones (diálogo, apercibimiento, reorganización/remoción).\n• Firmas iniciales en planilla: Salguero, Ibáñez, Boissonnet Boscatto y Gómez."
-      },
-      {
-        fecha: "24/11/2026",
-        folio: "Folios 14–15",
-        gestion: "OASIS",
-        title: "Reunión Ordinaria de CD — 1ra Instancia",
-        body: "Horario: 16:10 a 18:40 hs. Presentes (5): Presidencia (Villarreal), Sec. General (Salguero), Finanzas (Boissonnet), Asuntos Estudiantiles (Ibáñez) y Prensa (Gómez).\n1) Repaso del Estatuto Marco y acuerdos programáticos 2026–2028.\n2) Balance inicial: 5 votos unánimes a favor de iniciar el libro contable en $0,00 (descartando reclamar los $9.000,00 informales sin rendición).\n3) Jornada de cine debate descartada provisoriamente por presupuesto y calendario de exámenes."
-      },
-      {
-        fecha: "24/11/2026",
-        folio: "Anexo Financiero (2 págs.)",
-        gestion: "OASIS",
-        title: "Informe Diagnóstico Financiero de Corte de Gestión",
-        body: "Presentado por Braian Ezequiel Boissonnet Boscatto (Sec. de Finanzas). Sin libros contables entregados por la gestión saliente.\n• Ingresos documentados (Folio 7): $68.166,00 (Festival Intercentros UPC) + $250.000,00 (66º Aniversario FTA) = $318.166,00.\n• Egresos documentados (Folio 10): $87.000,00 (3 pavas eléctricas, Factura B Ferrini).\n• Remanente declarado de palabra (no entregado ni rendido): $9.000,00.\n• Saldo contable no justificado ni entregado: $222.166,00.\n• Cuenta oficial OASIS (Naranja X): saldo al 24/11/2026 de $616,57 ($600,00 donación anónima + $16,57 rendimientos)."
-      },
-      {
-        fecha: "17/11/2026",
-        folio: "Folios 19–20",
-        gestion: "OASIS",
-        title: "Acta de recepción patrimonial: llave del armario principal",
-        body: "En la sede de Av. Ramón J. Cárcano N.º 3590 (Bº Chateau Carreras), Presidencia y Secretaría General reciben materialmente la llave de apertura del armario metálico esmaltado color blanco ubicado en el hall de planta baja.\n• Nota: El encabezado manuscrito consigna por error material '17 de noviembre 2027', correspondiendo al 17/11/2026.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero."
-      },
-      {
-        fecha: "17/11/2026",
-        folio: "Folio 12",
-        gestion: "Transición",
-        title: "Acta formal de traspaso de Comisión Directiva (Sacha Huasca → OASIS)",
-        body: "Cierre: 14:00 hs. Asume formalmente la Lista OASIS (8 miembros) en presencia de autoridades salientes y del Lic. Pablo Tomás Bedini (SAEyG):\n• Presidencia: Luciano José Villarreal (DNI 43.811.916)\n• Sec. General: Florencia Abigail Salguero (DNI 46.766.816)\n• Asuntos Estudiantiles: Kiara Estefanía Ibáñez (DNI 48.420.885)\n• Finanzas: Braian Ezequiel Boissonnet Boscatto (DNI 44.243.660)\n• Ambiente: Giselle Ivana Echegaray (DNI 36.147.161)\n• Prensa y Difusión: Débora Abigail Gómez (DNI 44.672.377)\n• Recreación y Cultura: Guillermo Ramiro Sosa Canseco (DNI 47.305.011)\n• Actas: Melisa Zoe Robledo (DNI 35.054.695) [enmienda salvada al margen]."
-      },
-      {
-        fecha: "12/11/2026",
-        folio: "Folio 13",
-        gestion: "Transición",
-        title: "Acta de Escrutinio Definitivo — Elecciones Generales 2026",
-        body: "Cómputo final realizado por la Junta Electoral y apoderados:\n• Total de votantes: 138 alumnos regulares.\n• Lista OASIS: 125 votos.\n• Votos en blanco: 11 votos.\n• Abstenciones / No emitidos: 2 votos.\n• Se declara formalmente ganadora a la Lista OASIS."
-      },
-      {
-        fecha: "18/09/2026",
-        folio: "Folio 10 y Factura B",
-        gestion: "Sacha Huasca",
-        title: "Adquisición de 3 pavas eléctricas (Factura Ferrini)",
-        body: "Constancia firmada por Flavia Anahí Solís y Camila Vercellino Allo:\n• Factura Electrónica B N.º 00008-00007243 de EQUIPAR S.R.L. ('FERRINI Equipamiento', CUIT 30-70888756-7).\n• Receptor: Camila Allo (Consumidor Final), con mención al CEFTA.\n• Detalle: 3 × Pava Eléctrica Ultracomb 4909 ($29.000,00 c/u) = $87.000,00.\n• Condición: Contado transferencia (Pagado y Entregado). CAE 86383693716199 (Vto. 28/09/2026). IVA contenido: $15.099,17."
-      },
-      {
-        fecha: "09/09/2026",
-        folio: "Folio 11 y anexo",
-        gestion: "Sacha Huasca",
-        title: "Asambleas electorales 2026 (ambos turnos) y Junta Electoral",
-        body: "• Turno Mañana (11:00 a 12:36 hs. — 18 asistentes): Rol de delegados de curso, acceso a la información, plazos de listas e incorporación de 3 estudiantes a la Junta Electoral.\n• Turno Tarde/Noche (17:00 a 18:13 hs. — ~50 asistentes): Funciones de Junta Electoral, 2 delegados por curso, contingencias por eventos en Estadio Kempes, fotocopiadora y pedido de espacio físico propio. Se incorporan 3 nuevos miembros completando la Junta. Próxima asamblea: 23/09/2026."
-      },
-      {
-        fecha: "16/03/2026",
-        folio: "Folios 8–9",
-        gestion: "Sacha Huasca",
-        title: "Prórroga de mandato ciclo 2026 ante SAEyG",
-        body: "Intercambio de correo institucional impreso el 30/04/2026.\n• Solicitud (09:16 hs.): Sacha Huasca pide continuidad operativa para el ciclo 2026.\n• Respuesta (13:41 hs.): Lic. Pablo Tomás Bedini otorga prórroga provisoria solicitando nómina actual de CD, cronograma de asambleas/elecciones 2026 y plan de trabajo con prioridades.\n• Nota: Imagen referenciada en Folio 9 (postimage) aparece inaccesible."
-      },
-      {
-        fecha: "03/09/2025",
-        folio: "Folio 7",
-        gestion: "Sacha Huasca",
-        title: "Asamblea estudiantil ordinaria: fondos, elecciones y repudio",
-        body: "Asiento de la asamblea del 02/09/2025 (16:00 hs.). Temario:\n• Organización de festejos del Día del Estudiante.\n• Destino prioritario de los fondos acumulados.\n• Calendarización del proceso electoral y conformación de nueva Junta Electoral.\n• Tratamiento y repudio institucional por inscripciones de corte fascista detectadas en los sanitarios de la Facultad."
-      },
-      {
-        fecha: "28/08/2025",
-        folio: "Folio 7",
-        gestion: "Sacha Huasca",
-        title: "Asiento de recaudaciones: Festival UPC y 66º Aniversario FTA",
-        body: "• Festival Intercentros UPC (11/04/2025 entre 7 centros: FTA, FES, FAD): $37.646,00 asignación directa + $30.520,00 puesto de feria = $68.166,00.\n• 66º Aniversario de la FTA (11/06/2025): $250.000,00.\n• Total consolidado ingresado asentado: $318.166,00."
-      },
-      {
-        fecha: "18/08/2025",
-        folio: "Folio 6",
-        gestion: "Sacha Huasca",
-        title: "Renuncia en Prensa y asunción de nuevos titulares de Secretaría",
-        body: "Se acepta la renuncia de Naim Ayala a la Secretaría de Prensa y Difusión y se formaliza la cobertura de vacantes:\n• Asuntos Estudiantiles: Rocío Oliva.\n• Secretaría de Actas: Christian Flores.\n• Secretaría de Ambiente: Micaela Boaglio.\n• Prensa y Difusión: A. Gabriel Ceballos."
-      },
-      {
-        fecha: "14/04/2025",
-        folio: "Folio 6",
-        gestion: "Sacha Huasca",
-        title: "Renuncias a cargos directivos (Ambiente, Asuntos Estudiantiles y Actas)",
-        body: "Horario: 16:10 a 18:00 hs. Se formalizan las dimisiones de:\n• María Candelaria Medrano (Secretaría de Ambiente).\n• Franco Saires (Secretaría de Asuntos Estudiantiles).\n• Macarena Juncos (Secretaría de Actas)."
-      },
-      {
-        fecha: "17/10/2024",
-        folio: "Folio 5",
-        gestion: "Sacha Huasca",
-        title: "Primera reunión institucional con autoridades de la FTA-UPC",
-        body: "Horario: 14:30 a 17:00 hs. Encuentro protocolar en Decanato con autoridades de la Facultad para fijar líneas de trabajo, cursadas y canal de diálogo:\n• Lic. Fernando Westergaard (Decano), Lic. Valeria Koeter, Lic. Horacio Vepa, Biól. Silvana Rafini, Mgtr. Laura Luna y Lic. Pablo Tomás Bedini (SAEyG)."
-      },
-      {
-        fecha: "16/10/2024",
-        folio: "Folio 4",
-        gestion: "Sacha Huasca",
-        title: "Asignación de cargos (D'Hondt) y proclamación de CD 2024",
-        body: "Aplicación de Estatuto Marco 101-14 y sistema D'Hondt:\n• Presidencia: Camila Allo (DNI 44.146.399)\n• Sec. General: Flavia Solís (DNI 35.578.677)\n• Asuntos Estudiantiles: Franco Saires (DNI 43.884.962)\n• Ambiente: María Candelaria Medrano (DNI 39.495.073)\n• Recreación y Cultura: Morena Rodríguez (DNI 42.699.186)\n• Prensa y Difusión: Naim Ayala (DNI 45.082.562)\n• Extensión: Amaru Lassa Aissa (DNI 44.439.232)\n• Finanzas: Benjamín Pasetti (DNI 46.034.435)\n• Actas: Macarena Juncos (DNI 28.969.228)\n• Se declara disuelta la Junta Electoral."
-      },
-      {
-        fecha: "10/10/2024",
-        folio: "Folio 2 / Acta Of. 1",
-        gestion: "Sacha Huasca",
-        title: "Acto comicial y escrutinio definitivo — Elecciones 2024",
-        body: "Votación: 09:00 a 21:00 hs. Escrutinio: 22:10 hs.\n• Total de sufragantes: 376 estudiantes.\n• Lista 8 ('Sacha Huasca'): 234 votos.\n• Lista 65 ('La Montes'): 142 votos.\n• Nulos, recurridos y en blanco: asentados con guiones en acta oficial."
-      },
-      {
-        fecha: "09/09/2024",
-        folio: "Sin folio visible",
-        gestion: "Sacha Huasca",
-        title: "Asamblea de convocatoria y conformación de Junta Electoral 2024",
-        body: "Horario: 14:15 a 14:54 hs. Coordinación mediante grupo WhatsApp 'Asamblea FTA'.\nJunta Electoral conformada por:\n• Analía Piovano (Guía de Turismo)\n• Joaquín González (Guardaparque)\n• Levi Gual (Gastronomía)\n• Agostina Celeste Yáñez (Guardaparque)\n• José David Fleita (Guía de Turismo)\n• Participación sincrónica de 4 integrantes vía Google Meet y firmas presenciales."
-      }
-    ];
-
-    const actasListEl = document.getElementById("oact-actas-list");
-    function renderActas(filterGestion = "all", query = "") {
-      if (!actasListEl) return;
-      const q = query.trim().toLowerCase();
-      actasListEl.innerHTML = "";
-      let count = 0;
-      ACTAS.forEach((a, idx) => {
-        const matchG = filterGestion === "all" || a.gestion === filterGestion;
-        const matchQ = !q || (a.fecha + " " + a.folio + " " + a.gestion + " " + a.title + " " + a.body).toLowerCase().includes(q);
-        if (!matchG || !matchQ) return;
-        count++;
-        const colorClass = a.gestion === "Sacha Huasca" ? " acta-burgundy" : (a.gestion === "Transición" ? " acta-transicion" : "");
-        const div = document.createElement("div");
-        div.className = "oact-art-item" + colorClass + (q ? " open" : (idx === 0 && filterGestion === "all" ? " open" : ""));
-        div.innerHTML = `
-          <button type="button" class="oact-art-header">
             <div>
-              <span class="oact-art-meta">${a.fecha} • ${a.folio} • Gestión ${a.gestion}</span>
-              <span class="oact-art-title">${a.title}</span>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-out-b" style="width:100%;">Solicitar copia de acta →</a>
             </div>
-            <span class="oact-art-icon">+</span>
-          </button>
-          <div class="oact-art-body">${a.body}</div>
-        `;
-        div.querySelector(".oact-art-header").addEventListener("click", () => div.classList.toggle("open"));
-        actasListEl.appendChild(div);
-      });
-      if (count === 0) {
-        actasListEl.innerHTML = `<div class="oact-empty-msg">No se encontraron actas que coincidan con tu búsqueda.</div>`;
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVO INTERACTIVO DE ACTAS Y RESOLUCIONES (2024–2026) -->
+    <section class="oact-sec oact-sec-soft" id="archivo-actas-digital">
+      <div class="oact-container">
+        <div class="oact-head oact-reveal">
+          <span class="oact-eyebrow green">Legajo consolidado 2024–2026</span>
+          <h2 class="oact-title">Archivo completo de Actas y Resoluciones</h2>
+          <p class="oact-sub">Consultá los 22 registros cronológicos abiertos al estudiantado: gestión saliente Sacha Huasca, transición electoral y resoluciones OASIS.</p>
+        </div>
+
+        <div class="oact-reader-controls oact-reveal">
+          <div class="oact-search-wrap">
+            <span class="oact-search-icon">🔍</span>
+            <input type="text" id="oact-actas-search" class="oact-search-input" placeholder="Buscar acta por fecha, folio, resolución o tema (ej: pavas, renuncia, escrutinio)...">
+          </div>
+          <div class="oact-filter-pills" id="oact-actas-filters">
+            <button type="button" class="oact-pill-btn active" data-gestion="all">Todas (22)</button>
+            <button type="button" class="oact-pill-btn" data-gestion="OASIS">Gestión OASIS (2026)</button>
+            <button type="button" class="oact-pill-btn" data-gestion="Transición">Transición Electoral</button>
+            <button type="button" class="oact-pill-btn" data-gestion="Sacha Huasca">Gestión Sacha Huasca (2024–2026)</button>
+          </div>
+        </div>
+
+        <div class="oact-articles-list oact-reveal" id="oact-actas-list"></div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
+    <section class="oact-sec oact-sec-white">
+      <div class="oact-container">
+        <div class="oact-head oact-reveal">
+          <span class="oact-eyebrow green">Dudas rápidas</span>
+          <h2 class="oact-title">Preguntas frecuentes</h2>
+          <p class="oact-sub">Buscá o desplegá respuestas sobre actas oficiales, votaciones y copias certificadas.</p>
+        </div>
+
+        <div class="oact-faq-search oact-reveal">
+          <span class="oact-faq-search-icon">🔍</span>
+          <input type="text" id="oact-faq-input" class="oact-faq-input" placeholder="Buscar pregunta (ej: copia, votaciones, firma)...">
+        </div>
+
+        <div class="oact-faq-list oact-reveal" id="oact-faq-list">
+          <div class="oact-faq-item">
+            <button type="button" class="oact-faq-q">¿Cómo pido copia de un acta o resolución? <span class="icon">+</span></button>
+            <div class="oact-faq-a">Podés solicitar vista o copia certificada completando el formulario de <strong>Solicitud de actas</strong> en esta página, o acercándote personalmente a la oficina gremial en los horarios de atención.</div>
+          </div>
+          <div class="oact-faq-item">
+            <button type="button" class="oact-faq-q">¿Dónde puedo ver el resultado de las votaciones en vivo? <span class="icon">+</span></button>
+            <div class="oact-faq-a">En los botones del Módulo B o desde el menú superior en <strong>Sesiones y Asambleas en vivo</strong>, donde se publican las votaciones de Asambleas Generales y de Comisión Directiva.</div>
+          </div>
+          <div class="oact-faq-item">
+            <button type="button" class="oact-faq-q">¿Qué validez tiene un acta del CEFTA? <span class="icon">+</span></button>
+            <div class="oact-faq-a">Toda acta asentada en el Libro Foliado oficial cuenta con <strong>firma tripartita</strong> (Presidencia, Secretaría General y Secretaría de Actas), otorgando fe pública institucional a las decisiones tomadas.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="oact-sec oact-sec-dark">
+      <div class="oact-container">
+        <div class="oact-dark-grid oact-reveal">
+          <div>
+            <span class="oact-badge" style="margin-bottom:12px;">Fe pública documental</span>
+            <h2 class="oact-title" style="color:#fff;">Atención y solicitudes documentales</h2>
+            <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
+              Todo estudiante o delegado de la FTA puede solicitar vista o copias certificadas de las actas de asambleas y resoluciones del Centro.
+            </p>
+            <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
+              📍 <strong>Oficina gremial:</strong> FTA (Av. Cárcano 3590).
+              <button type="button" class="oact-copy-link" id="oact-copy-addr">Copiar dirección</button>
+            </p>
+            <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
+              📱 <strong>WhatsApp:</strong> +54 9 351 786-8570
+              <button type="button" class="oact-copy-link" id="oact-copy-wa-bot">Copiar número</button>
+            </p>
+            <p style="margin:0; font-size:0.9rem; color:#fff;">📜 <strong>Mesa de entrada digital:</strong> Solicitudes formales mediante el formulario de Actas o el Buzón FTA.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oact-btn oact-btn-green" style="padding:12px 20px; width:100%;">Solicitar Acta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="oact-toast" id="oact-toast">¡Copiado!</div>
+  </div>
+
+  <div id="oasis-footer-slot"></div>
+
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "+54 9 351 786-8570";
+
+      const toast = document.getElementById("oact-toast");
+      let toastTimer;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
       }
-    }
-    renderActas();
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg));
+        }
+      }
 
-    let currentGestion = "all";
-    const actasSearchInput = document.getElementById("oact-actas-search");
-    document.querySelectorAll("#oact-actas-filters .oact-pill-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#oact-actas-filters .oact-pill-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentGestion = btn.dataset.gestion;
-        renderActas(currentGestion, actasSearchInput ? actasSearchInput.value : "");
-      });
-    });
-    if (actasSearchInput) {
-      actasSearchInput.addEventListener("input", () => renderActas(currentGestion, actasSearchInput.value));
-    }
+      // 1. Estado de oficina en vivo
+      const now = new Date();
+      const day = now.getDay();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
+      const dot = document.getElementById("oact-dot");
+      const txt = document.getElementById("oact-dot-txt");
+      if (dot && txt) {
+        if (isOpen) {
+          dot.classList.add("open");
+          txt.textContent = "Oficina abierta ahora • Ver horarios";
+        } else {
+          txt.textContent = "Oficina cerrada ahora • Ver horarios";
+        }
+      }
 
-    // 5. Acordeón FAQ + Buscador
-    document.querySelectorAll(".oact-faq-q").forEach(btn => {
-      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
-    });
-    const faqInput = document.getElementById("oact-faq-input");
-    const faqItems = document.querySelectorAll("#oact-faq-list .oact-faq-item");
-    if (faqInput) {
-      faqInput.addEventListener("input", () => {
-        const q = faqInput.value.trim().toLowerCase();
-        faqItems.forEach(item => {
-          const match = !q || item.textContent.toLowerCase().includes(q);
-          item.classList.toggle("hidden", !match);
+      // 2. Scroll Reveal
+      const reveals = document.querySelectorAll(".oact-reveal");
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => obs.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add("visible"));
+      }
+
+      // 3. Pestañas (Estatuto / Lineamientos)
+      const tabs = document.querySelectorAll("#oact-tabs .oact-tab");
+      const panels = {
+        estatuto: document.getElementById("panel-estatuto"),
+        lineamientos: document.getElementById("panel-lineamientos")
+      };
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          tabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          Object.values(panels).forEach(p => p && p.classList.remove("active"));
+          const target = panels[tab.dataset.tab];
+          if (target) target.classList.add("active");
         });
       });
-    }
 
-    // 6. Copiar WhatsApp y Dirección
-    const waTop = document.getElementById("oact-copy-wa-top");
-    const waBot = document.getElementById("oact-copy-wa-bot");
-    const copyAddr = document.getElementById("oact-copy-addr");
-    if (waTop) waTop.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    if (waBot) waBot.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
-  })();
-</script>
-<div id="oasis-footer-slot"></div>
-<script src="layout.js"></script>
+      // 4. Archivo Interactivo de Actas y Resoluciones (2024–2026)
+      const ACTAS = [
+        {
+          fecha: "09/12/2026",
+          folio: "Resolución 03/2026 (2 fojas)",
+          gestion: "OASIS",
+          title: "Creación de Subcomisión de Recreación y Cultura y designación de titular",
+          body: "En uso de las atribuciones del Art. 21º inc. f) del Estatuto del CEFTA:\n• Art. 1º: Se crea formalmente la Subcomisión de Recreación y Cultura, dependiente de la Secretaría homónima.\n• Art. 2º: Se designa a Chiara Di Forte Reusa (DNI N.º 49.687.346) como Coordinadora.\n• Art. 3º: La asignación es técnico-operativa y no implica integración como miembro electo de la Comisión Directiva ni voto resolutivo en ella.\n• Art. 4º: Vigencia hasta el fin del mandato actual o revocación fundada por la CD."
+        },
+        {
+          fecha: "09/12/2026",
+          folio: "Folio 22 / Res. 02/2026",
+          gestion: "OASIS",
+          title: "Encomienda transitoria de la Secretaría de Asuntos Estudiantiles",
+          body: "Ante la vacante producida por la renuncia de la titular:\n• Art. 1º: Se encomienda transitoriamente el despacho, firma, tramitación administrativa y representación de la Secretaría de Asuntos Estudiantiles a la Presidencia y Secretaría General del CEFTA.\n• Art. 2º: Vigencia hasta la cobertura definitiva por la CD al inicio del ciclo ordinario 2027.\n• Art. 3º: Registrar, comunicar al Decanato, a la SAEyG y archivar en el legajo de actas."
+        },
+        {
+          fecha: "06/12/2026",
+          folio: "Folios 21–22",
+          gestion: "OASIS",
+          title: "Constancia de renuncia voluntaria — Sec. de Asuntos Estudiantiles",
+          body: "Mediante comunicación oficial telemática asentada en el Libro de Actas, Kiara Estefanía Ibáñez presenta su renuncia voluntaria, expresa e indeclinable al cargo de Secretaria de Asuntos Estudiantiles.\n• Motivo: Razones estrictamente personales y de cuidado de su salud integral, con retorno a su localidad de origen.\n• Descargo: No mantiene activos físicos, documentación retenida ni pasivos pendientes.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero."
+        },
+        {
+          fecha: "01/12/2026",
+          folio: "Folios 20–21",
+          gestion: "OASIS",
+          title: "Recepción y control del correo institucional oficial",
+          body: "Reunión virtual formalizada vía mensajería digital. Presidencia y Secretaría General asumen el control pleno de la casilla centrodeestudiantes.fta@upc.edu.ar:\n• Cambio de contraseña de acceso.\n• Activación de verificación y autenticación en dos factores.\n• Desvinculación de teléfonos y correos secundarios de la gestión saliente.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero."
+        },
+        {
+          fecha: "25–26/11/2026",
+          folio: "Folios 16–19",
+          gestion: "OASIS",
+          title: "Reunión de Gabinete Ampliado Nº 2: pautas operativas y fondo solidario",
+          body: "Sesión virtual del 25/11 (10:40 a 12:28 hs.) y ratificación presencial el 26/11:\n1) Adhesión a Lineamientos Directivos (Res. 01/2026) por Actas (Melisa Robledo), Ambiente (Giselle Echegaray) y Recreación y Cultura (Guillermo Sosa).\n2) Finanzas: Se ratifica el inicio contable en $0,00 y operatoria en Naranja X ($616,57). Se crea un Fondo Solidario Voluntario de $5.000,00 por integrante (acreditados: Florencia Salguero y Giselle Echegaray).\n3) Comunicación: 7 votos a favor de lenguaje genérico e institucional inclusivo obligatorio en redes; 1 voto disidente (Prensa, Abigail Gómez).\n4) Planificación: Fecha tope 21/12/2026 para entregar planificación operativa 2027."
+        },
+        {
+          fecha: "25/11/2026",
+          folio: "Resolución Conjunta 01/2026",
+          gestion: "OASIS",
+          title: "Lineamientos Directivos y Compromisos de Gestión",
+          body: "Resolución ejecutiva conjunta de Presidencia y Secretaría General (Arts. 1º al 10º):\n• Art. 1º: Unidad de conducción y coordinación.\n• Art. 2º: Plan anual en 25 días y reportes quincenales.\n• Art. 3º: Asistencia obligatoria (3 faltas injustificadas habilitan apercibimiento).\n• Art. 4º: Remisión de notas/expedientes en 48 hs. a Secretaría de Actas.\n• Art. 5º: Control de fondos en cuenta oficial, autorización conjunta y comprobante fiscal.\n• Art. 6º: Centralización y resguardo de plataformas digitales.\n• Art. 7º: Ética y uso exclusivo institucional del inmueble.\n• Art. 8º: Régimen progresivo de sanciones (diálogo, apercibimiento, reorganización/remoción).\n• Firmas iniciales en planilla: Salguero, Ibáñez, Boissonnet Boscatto y Gómez."
+        },
+        {
+          fecha: "24/11/2026",
+          folio: "Folios 14–15",
+          gestion: "OASIS",
+          title: "Reunión Ordinaria de CD — 1ra Instancia",
+          body: "Horario: 16:10 a 18:40 hs. Presentes (5): Presidencia (Villarreal), Sec. General (Salguero), Finanzas (Boissonnet), Asuntos Estudiantiles (Ibáñez) y Prensa (Gómez).\n1) Repaso del Estatuto Marco y acuerdos programáticos 2026–2028.\n2) Balance inicial: 5 votos unánimes a favor de iniciar el libro contable en $0,00 (descartando reclamar los $9.000,00 informales sin rendición).\n3) Jornada de cine debate descartada provisoriamente por presupuesto y calendario de exámenes."
+        },
+        {
+          fecha: "24/11/2026",
+          folio: "Anexo Financiero (2 págs.)",
+          gestion: "OASIS",
+          title: "Informe Diagnóstico Financiero de Corte de Gestión",
+          body: "Presentado por Braian Ezequiel Boissonnet Boscatto (Sec. de Finanzas). Sin libros contables entregados por la gestión saliente.\n• Ingresos documentados (Folio 7): $68.166,00 (Festival Intercentros UPC) + $250.000,00 (66º Aniversario FTA) = $318.166,00.\n• Egresos documentados (Folio 10): $87.000,00 (3 pavas eléctricas, Factura B Ferrini).\n• Remanente declarado de palabra (no entregado ni rendido): $9.000,00.\n• Saldo contable no justificado ni entregado: $222.166,00.\n• Cuenta oficial OASIS (Naranja X): saldo al 24/11/2026 de $616,57 ($600,00 donación anónima + $16,57 rendimientos)."
+        },
+        {
+          fecha: "17/11/2026",
+          folio: "Folios 19–20",
+          gestion: "OASIS",
+          title: "Acta de recepción patrimonial: llave del armario principal",
+          body: "En la sede de Av. Ramón J. Cárcano N.º 3590 (Bº Chateau Carreras), Presidencia y Secretaría General reciben materialmente la llave de apertura del armario metálico esmaltado color blanco ubicado en el hall de planta baja.\n• Nota: El encabezado manuscrito consigna por error material '17 de noviembre 2027', correspondiendo al 17/11/2026.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero."
+        },
+        {
+          fecha: "17/11/2026",
+          folio: "Folio 12",
+          gestion: "Transición",
+          title: "Acta formal de traspaso de Comisión Directiva (Sacha Huasca → OASIS)",
+          body: "Cierre: 14:00 hs. Asume formalmente la Lista OASIS (8 miembros) en presencia de autoridades salientes y del Lic. Pablo Tomás Bedini (SAEyG):\n• Presidencia: Luciano José Villarreal (DNI 43.811.916)\n• Sec. General: Florencia Abigail Salguero (DNI 46.766.816)\n• Asuntos Estudiantiles: Kiara Estefanía Ibáñez (DNI 48.420.885)\n• Finanzas: Braian Ezequiel Boissonnet Boscatto (DNI 44.243.660)\n• Ambiente: Giselle Ivana Echegaray (DNI 36.147.161)\n• Prensa y Difusión: Débora Abigail Gómez (DNI 44.672.377)\n• Recreación y Cultura: Guillermo Ramiro Sosa Canseco (DNI 47.305.011)\n• Actas: Melisa Zoe Robledo (DNI 35.054.695) [enmienda salvada al margen]."
+        },
+        {
+          fecha: "12/11/2026",
+          folio: "Folio 13",
+          gestion: "Transición",
+          title: "Acta de Escrutinio Definitivo — Elecciones Generales 2026",
+          body: "Cómputo final realizado por la Junta Electoral y apoderados:\n• Total de votantes: 138 alumnos regulares.\n• Lista OASIS: 125 votos.\n• Votos en blanco: 11 votos.\n• Abstenciones / No emitidos: 2 votos.\n• Se declara formalmente ganadora a la Lista OASIS."
+        },
+        {
+          fecha: "18/09/2026",
+          folio: "Folio 10 y Factura B",
+          gestion: "Sacha Huasca",
+          title: "Adquisición de 3 pavas eléctricas (Factura Ferrini)",
+          body: "Constancia firmada por Flavia Anahí Solís y Camila Vercellino Allo:\n• Factura Electrónica B N.º 00008-00007243 de EQUIPAR S.R.L. ('FERRINI Equipamiento', CUIT 30-70888756-7).\n• Receptor: Camila Allo (Consumidor Final), con mención al CEFTA.\n• Detalle: 3 × Pava Eléctrica Ultracomb 4909 ($29.000,00 c/u) = $87.000,00.\n• Condición: Contado transferencia (Pagado y Entregado). CAE 86383693716199 (Vto. 28/09/2026). IVA contenido: $15.099,17."
+        },
+        {
+          fecha: "09/09/2026",
+          folio: "Folio 11 y anexo",
+          gestion: "Sacha Huasca",
+          title: "Asambleas electorales 2026 (ambos turnos) y Junta Electoral",
+          body: "• Turno Mañana (11:00 a 12:36 hs. — 18 asistentes): Rol de delegados de curso, acceso a la información, plazos de listas e incorporación de 3 estudiantes a la Junta Electoral.\n• Turno Tarde/Noche (17:00 a 18:13 hs. — ~50 asistentes): Funciones de Junta Electoral, 2 delegados por curso, contingencias por eventos en Estadio Kempes, fotocopiadora y pedido de espacio físico propio. Se incorporan 3 nuevos miembros completando la Junta. Próxima asamblea: 23/09/2026."
+        },
+        {
+          fecha: "16/03/2026",
+          folio: "Folios 8–9",
+          gestion: "Sacha Huasca",
+          title: "Prórroga de mandato ciclo 2026 ante SAEyG",
+          body: "Intercambio de correo institucional impreso el 30/04/2026.\n• Solicitud (09:16 hs.): Sacha Huasca pide continuidad operativa para el ciclo 2026.\n• Respuesta (13:41 hs.): Lic. Pablo Tomás Bedini otorga prórroga provisoria solicitando nómina actual de CD, cronograma de asambleas/elecciones 2026 y plan de trabajo con prioridades.\n• Nota: Imagen referenciada en Folio 9 (postimage) aparece inaccesible."
+        },
+        {
+          fecha: "03/09/2025",
+          folio: "Folio 7",
+          gestion: "Sacha Huasca",
+          title: "Asamblea estudiantil ordinaria: fondos, elecciones y repudio",
+          body: "Asiento de la asamblea del 02/09/2025 (16:00 hs.). Temario:\n• Organización de festejos del Día del Estudiante.\n• Destino prioritario de los fondos acumulados.\n• Calendarización del proceso electoral y conformación de nueva Junta Electoral.\n• Tratamiento y repudio institucional por inscripciones de corte fascista detectadas en los sanitarios de la Facultad."
+        },
+        {
+          fecha: "28/08/2025",
+          folio: "Folio 7",
+          gestion: "Sacha Huasca",
+          title: "Asiento de recaudaciones: Festival UPC y 66º Aniversario FTA",
+          body: "• Festival Intercentros UPC (11/04/2025 entre 7 centros: FTA, FES, FAD): $37.646,00 asignación directa + $30.520,00 puesto de feria = $68.166,00.\n• 66º Aniversario de la FTA (11/06/2025): $250.000,00.\n• Total consolidado ingresado asentado: $318.166,00."
+        },
+        {
+          fecha: "18/08/2025",
+          folio: "Folio 6",
+          gestion: "Sacha Huasca",
+          title: "Renuncia en Prensa y asunción de nuevos titulares de Secretaría",
+          body: "Se acepta la renuncia de Naim Ayala a la Secretaría de Prensa y Difusión y se formaliza la cobertura de vacantes:\n• Asuntos Estudiantiles: Rocío Oliva.\n• Secretaría de Actas: Christian Flores.\n• Secretaría de Ambiente: Micaela Boaglio.\n• Prensa y Difusión: A. Gabriel Ceballos."
+        },
+        {
+          fecha: "14/04/2025",
+          folio: "Folio 6",
+          gestion: "Sacha Huasca",
+          title: "Renuncias a cargos directivos (Ambiente, Asuntos Estudiantiles y Actas)",
+          body: "Horario: 16:10 a 18:00 hs. Se formalizan las dimisiones de:\n• María Candelaria Medrano (Secretaría de Ambiente).\n• Franco Saires (Secretaría de Asuntos Estudiantiles).\n• Macarena Juncos (Secretaría de Actas)."
+        },
+        {
+          fecha: "17/10/2024",
+          folio: "Folio 5",
+          gestion: "Sacha Huasca",
+          title: "Primera reunión institucional con autoridades de la FTA-UPC",
+          body: "Horario: 14:30 a 17:00 hs. Encuentro protocolar en Decanato con autoridades de la Facultad para fijar líneas de trabajo, cursadas y canal de diálogo:\n• Lic. Fernando Westergaard (Decano), Lic. Valeria Koeter, Lic. Horacio Vepa, Biól. Silvana Rafini, Mgtr. Laura Luna y Lic. Pablo Tomás Bedini (SAEyG)."
+        },
+        {
+          fecha: "16/10/2024",
+          folio: "Folio 4",
+          gestion: "Sacha Huasca",
+          title: "Asignación de cargos (D'Hondt) y proclamación de CD 2024",
+          body: "Aplicación de Estatuto Marco 101-14 y sistema D'Hondt:\n• Presidencia: Camila Allo (DNI 44.146.399)\n• Sec. General: Flavia Solís (DNI 35.578.677)\n• Asuntos Estudiantiles: Franco Saires (DNI 43.884.962)\n• Ambiente: María Candelaria Medrano (DNI 39.495.073)\n• Recreación y Cultura: Morena Rodríguez (DNI 42.699.186)\n• Prensa y Difusión: Naim Ayala (DNI 45.082.562)\n• Extensión: Amaru Lassa Aissa (DNI 44.439.232)\n• Finanzas: Benjamín Pasetti (DNI 46.034.435)\n• Actas: Macarena Juncos (DNI 28.969.228)\n• Se declara disuelta la Junta Electoral."
+        },
+        {
+          fecha: "10/10/2024",
+          folio: "Folio 2 / Acta Of. 1",
+          gestion: "Sacha Huasca",
+          title: "Acto comicial y escrutinio definitivo — Elecciones 2024",
+          body: "Votación: 09:00 a 21:00 hs. Escrutinio: 22:10 hs.\n• Total de sufragantes: 376 estudiantes.\n• Lista 8 ('Sacha Huasca'): 234 votos.\n• Lista 65 ('La Montes'): 142 votos.\n• Nulos, recurridos y en blanco: asentados con guiones en acta oficial."
+        },
+        {
+          fecha: "09/09/2024",
+          folio: "Sin folio visible",
+          gestion: "Sacha Huasca",
+          title: "Asamblea de convocatoria y conformación de Junta Electoral 2024",
+          body: "Horario: 14:15 a 14:54 hs. Coordinación mediante grupo WhatsApp 'Asamblea FTA'.\nJunta Electoral conformada por:\n• Analía Piovano (Guía de Turismo)\n• Joaquín González (Guardaparque)\n• Levi Gual (Gastronomía)\n• Agostina Celeste Yáñez (Guardaparque)\n• José David Fleita (Guía de Turismo)\n• Participación sincrónica de 4 integrantes vía Google Meet y firmas presenciales."
+        }
+      ];
+
+      const actasListEl = document.getElementById("oact-actas-list");
+      function renderActas(filterGestion = "all", query = "") {
+        if (!actasListEl) return;
+        const q = query.trim().toLowerCase();
+        actasListEl.innerHTML = "";
+        let count = 0;
+        ACTAS.forEach((a, idx) => {
+          const matchG = filterGestion === "all" || a.gestion === filterGestion;
+          const matchQ = !q || (a.fecha + " " + a.folio + " " + a.gestion + " " + a.title + " " + a.body).toLowerCase().includes(q);
+          if (!matchG || !matchQ) return;
+          count++;
+          const colorClass = a.gestion === "Sacha Huasca" ? " acta-burgundy" : (a.gestion === "Transición" ? " acta-transicion" : "");
+          const div = document.createElement("div");
+          div.className = "oact-art-item" + colorClass + (q ? " open" : (idx === 0 && filterGestion === "all" ? " open" : ""));
+          div.innerHTML = `
+            <button type="button" class="oact-art-header">
+              <div>
+                <span class="oact-art-meta">${a.fecha} • ${a.folio} • Gestión ${a.gestion}</span>
+                <span class="oact-art-title">${a.title}</span>
+              </div>
+              <span class="oact-art-icon">+</span>
+            </button>
+            <div class="oact-art-body">${a.body}</div>
+          `;
+          div.querySelector(".oact-art-header").addEventListener("click", () => div.classList.toggle("open"));
+          actasListEl.appendChild(div);
+        });
+        if (count === 0) {
+          actasListEl.innerHTML = `<div class="oact-empty-msg">No se encontraron actas que coincidan con tu búsqueda.</div>`;
+        }
+      }
+      renderActas();
+
+      let currentGestion = "all";
+      const actasSearchInput = document.getElementById("oact-actas-search");
+      document.querySelectorAll("#oact-actas-filters .oact-pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#oact-actas-filters .oact-pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentGestion = btn.dataset.gestion;
+          renderActas(currentGestion, actasSearchInput ? actasSearchInput.value : "");
+        });
+      });
+      if (actasSearchInput) {
+        actasSearchInput.addEventListener("input", () => renderActas(currentGestion, actasSearchInput.value));
+      }
+
+      // 5. Acordeón FAQ + Buscador
+      document.querySelectorAll(".oact-faq-q").forEach(btn => {
+        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+      });
+      const faqInput = document.getElementById("oact-faq-input");
+      const faqItems = document.querySelectorAll("#oact-faq-list .oact-faq-item");
+      if (faqInput) {
+        faqInput.addEventListener("input", () => {
+          const q = faqInput.value.trim().toLowerCase();
+          faqItems.forEach(item => {
+            const match = !q || item.textContent.toLowerCase().includes(q);
+            item.classList.toggle("hidden", !match);
+          });
+        });
+      }
+
+      // 6. Copiar WhatsApp y Dirección
+      const waTop = document.getElementById("oact-copy-wa-top");
+      const waBot = document.getElementById("oact-copy-wa-bot");
+      const copyAddr = document.getElementById("oact-copy-addr");
+      if (waTop) waTop.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+      if (waBot) waBot.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+      if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+    })();
+  </script>
+</body>
+</html>
