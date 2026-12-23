@@ -1,0 +1,656 @@
+<style>
+  .oasis-finanzas-full {
+    --oasis-burgundy: #7a0e19;
+    --oasis-burgundy-dark: #5c0912;
+    --oasis-green: #0d6355;
+    --oasis-green-dark: #073b33;
+    --oasis-text: #1c1e21;
+    --oasis-muted: #5a6069;
+    --oasis-border: #e5e7eb;
+    --oasis-bg: #ffffff;
+    --oasis-soft: #f8f9fa;
+    --oasis-dark: #1a1a1a;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--oasis-text);
+    background: var(--oasis-bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+
+  .oasis-finanzas-full * { box-sizing: border-box; }
+  .oasis-finanzas-full h1, .oasis-finanzas-full h2, .oasis-finanzas-full h3, .oasis-finanzas-full h4 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .ofin-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .ofin-sec { padding: 68px 0; }
+  .ofin-sec-white { background: #ffffff; }
+  .ofin-sec-soft { background: var(--oasis-soft); }
+  .ofin-sec-dark { background: var(--oasis-dark); color: #ffffff; }
+
+  /* SCROLL REVEAL */
+  .ofin-reveal {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ofin-reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* HERO */
+  .ofin-hero {
+    width: 100%;
+    background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
+    color: #ffffff;
+    padding: 72px 24px 64px 24px;
+    text-align: left !important;
+  }
+  .ofin-hero-grid {
+    display: grid; grid-template-columns: 1.35fr 0.78fr; gap: 40px; align-items: center;
+  }
+  .ofin-hero-grid > div:first-child { text-align: left !important; }
+  .ofin-badges {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+    justify-content: flex-start !important;
+  }
+  .ofin-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .ofin-live-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 0.76rem; font-weight: 700; color: #fff;
+    background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 14px; border-radius: 999px; text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .ofin-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
+  .ofin-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+  .ofin-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: ofin-pulse 2s infinite; }
+  @keyframes ofin-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+    70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+  }
+
+  .ofin-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
+  .ofin-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
+  .ofin-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
+
+  /* BARRA WHATSAPP EN HERO */
+  .ofin-wa-strip {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 14px; border-radius: 12px; margin-bottom: 22px; font-size: 0.9rem; color: #fff;
+    justify-content: flex-start !important;
+  }
+  .ofin-wa-copy {
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
+    border-radius: 8px; cursor: pointer; transition: background 0.2s ease;
+  }
+  .ofin-wa-copy:hover { background: rgba(255,255,255,0.3); }
+
+  .ofin-hero-btns {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: flex-start !important;
+  }
+
+  /* PÓSTER VERTICAL BRAIAN */
+  .ofin-poster {
+    display: block; position: relative; border-radius: 18px; overflow: hidden;
+    background: #241114; aspect-ratio: 4 / 5; width: 100%; max-width: 350px; margin: 0 auto;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    text-align: left;
+  }
+  .ofin-poster::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+    background: var(--oasis-green); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.32s ease; z-index: 3;
+  }
+  .ofin-poster:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.44); }
+  .ofin-poster:hover::after { transform: scaleX(1); }
+  .ofin-poster img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  }
+  .ofin-poster:hover img { transform: scale(1.06); filter: brightness(0.92); }
+  .ofin-poster-badge {
+    position: absolute; top: 16px; left: 16px; background: rgba(92,9,18,0.9);
+    color: #fff; font-size: 0.72rem; font-weight: 700; padding: 6px 12px;
+    border-radius: 999px; letter-spacing: 0.03em; z-index: 3;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .ofin-poster-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(20, 8, 10, 0.94) 0%,
+      rgba(20, 8, 10, 0.48) 45%,
+      rgba(20, 8, 10, 0.04) 100%
+    );
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 24px 20px; color: #ffffff; z-index: 2;
+  }
+  .ofin-poster-role {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #ff9ea6; margin-bottom: 4px;
+  }
+  .ofin-poster-name { font-size: 1.38rem; font-weight: 700; margin: 0 0 6px 0; line-height: 1.25; color: #fff; }
+  .ofin-poster-meta { font-size: 0.82rem; color: rgba(255,255,255,0.88); margin: 0; line-height: 1.45; }
+
+  .ofin-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
+  .ofin-wave svg { display: block; width: 100%; height: 72px; }
+
+  /* BOTONES */
+  .ofin-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 10px; font-weight: 700; text-decoration: none;
+    padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
+    border: 1.5px solid transparent; cursor: pointer;
+  }
+  .ofin-btn:active { transform: scale(0.97); }
+  .ofin-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .ofin-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
+  .ofin-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .ofin-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
+  .ofin-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
+  .ofin-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
+  .ofin-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 16px; font-size: 0.86rem; }
+  .ofin-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
+  .ofin-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 16px; font-size: 0.86rem; }
+  .ofin-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
+
+  /* ENCABEZADOS */
+  .ofin-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
+  .ofin-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
+  .ofin-eyebrow.green { color: var(--oasis-green); }
+  .ofin-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
+  .ofin-sub { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
+
+  /* KPIS */
+  .ofin-kpi-card {
+    background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 18px;
+    padding: 28px 20px; text-align: center; transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .ofin-kpi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
+  .ofin-kpi-icon {
+    width: 50px; height: 50px; border-radius: 50%; display: inline-flex; align-items: center;
+    justify-content: center; font-size: 1.35rem; color: #fff; background: var(--oasis-burgundy); margin-bottom: 12px;
+  }
+  .ofin-kpi-icon.green { background: var(--oasis-green); }
+  .ofin-kpi-val { font-family: "Outfit", sans-serif; font-size: 2rem; font-weight: 800; color: var(--oasis-text); line-height: 1.1; margin-bottom: 4px; }
+  .ofin-kpi-lbl { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--oasis-muted); }
+
+  /* GRILLAS */
+  .ofin-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .ofin-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+
+  /* TARJETAS */
+  .ofin-card {
+    background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
+    border-radius: 18px; padding: 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    text-align: left; transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .ofin-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
+  .ofin-card.green { border-top-color: var(--oasis-green); }
+  .ofin-card.left-b { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy); }
+  .ofin-card.left-g { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green); }
+  .ofin-card h3 { margin: 0 0 8px 0; font-size: 1.12rem; font-weight: 800; color: var(--oasis-text); }
+  .ofin-card p { margin: 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
+  .ofin-list { margin: 8px 0 0 0; padding-left: 18px; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.55; }
+  .ofin-list li { margin-bottom: 5px; }
+
+  .ofin-icon-circle {
+    width: 48px; height: 48px; border-radius: 50%; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 1.3rem;
+    background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 10px;
+  }
+  .ofin-card.green .ofin-icon-circle { background: #eaf4f2; color: var(--oasis-green); }
+
+  .ofin-pill {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 11px;
+    border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 8px;
+  }
+  .ofin-pill.green { background: #eaf4f2; color: var(--oasis-green); }
+
+  /* PESTAÑAS INTERACTIVAS */
+  .ofin-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
+  .ofin-tab {
+    padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
+    background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .ofin-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+  .ofin-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .ofin-panel { display: none; animation: ofin-fade 0.25s ease; }
+  .ofin-panel.active { display: block; }
+  @keyframes ofin-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* BUSCADOR + FAQ */
+  .ofin-faq-search { max-width: 820px; margin: 0 auto 18px auto; position: relative; }
+  .ofin-faq-input {
+    width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px;
+    border: 1px solid #d1d5db; font-size: 0.92rem; outline: none; background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .ofin-faq-input:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
+  .ofin-faq-search-icon {
+    position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+    font-size: 0.9rem; color: var(--oasis-muted); pointer-events: none;
+  }
+  .ofin-faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .ofin-faq-item {
+    background: #fff; border: 1px solid var(--oasis-border); border-radius: 14px; overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .ofin-faq-item.hidden { display: none; }
+  .ofin-faq-item.open { border-color: var(--oasis-burgundy); }
+  .ofin-faq-q {
+    width: 100%; background: transparent; border: 0; padding: 18px 20px;
+    text-align: left; font-size: 0.98rem; font-weight: 700; color: var(--oasis-text);
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px;
+  }
+  .ofin-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-burgundy); transition: transform 0.2s ease; }
+  .ofin-faq-item.open .ofin-faq-q span.icon { transform: rotate(45deg); }
+  .ofin-faq-a {
+    max-height: 0; overflow: hidden; transition: max-height 0.28s ease;
+    padding: 0 20px; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55;
+  }
+  .ofin-faq-item.open .ofin-faq-a { max-height: 220px; padding: 0 20px 18px 20px; }
+
+  /* CONTACTO */
+  .ofin-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
+  .ofin-copy-link {
+    background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem;
+    font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px;
+  }
+
+  /* TOAST */
+  .ofin-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
+  }
+  .ofin-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 960px) {
+    .ofin-hero,
+    .ofin-hero-grid > div:first-child,
+    .ofin-dark-grid { text-align: center !important; }
+    .ofin-hero-grid, .ofin-dark-grid { grid-template-columns: 1fr; }
+    .ofin-badges, .ofin-hero-btns, .ofin-wa-strip { justify-content: center !important; }
+    .ofin-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .ofin-grid-3, .ofin-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="oasis-finanzas-full">
+  <!-- HERO -->
+  <section class="ofin-hero">
+    <div class="ofin-container">
+      <div class="ofin-hero-grid">
+        <div>
+          <div class="ofin-badges">
+            <span class="ofin-badge">Secretaría de Área • CEFTA</span>
+            <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="ofin-live-pill">
+              <span class="ofin-dot" id="ofin-dot"></span>
+              <span id="ofin-dot-txt">Ver horarios de oficina</span>
+            </a>
+          </div>
+          <h1>Secretaría de Finanzas</h1>
+          <p class="ofin-hero-sub">Administración rigurosa de fondos, contabilidad al día, firma conjunta y rendición pública de cuentas</p>
+          <p class="ofin-hero-lead">
+            Dependencia ejecutiva de la Comisión Directiva encargada de la custodia, el control contable, la administración patrimonial y la transparencia en el manejo de los recursos económicos del Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC).
+          </p>
+
+          <div class="ofin-wa-strip">
+            <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
+            <button type="button" class="ofin-wa-copy" id="ofin-copy-wa-top">Copiar número</button>
+          </div>
+
+          <div class="ofin-hero-btns">
+            <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="ofin-btn ofin-btn-green">Ver balances publicados</a>
+            <a href="#modulos-operativos" class="ofin-btn ofin-btn-white-out">¿En qué se invierte?</a>
+          </div>
+        </div>
+
+        <!-- PÓSTER VERTICAL BRAIAN BOISSONNET -->
+        <div>
+          <div class="ofin-poster">
+            <span class="ofin-poster-badge">Estatuto: Art. 20º inc. f / Art. 29º y 45º</span>
+            <img src="/web/image/478-1de2b82e/WhatsApp%20Image%202026-11-07%20at%2019.06.04%20%281%29.webp" alt="Braian Boissonnet - Secretario de Finanzas" loading="lazy">
+            <div class="ofin-poster-overlay">
+              <span class="ofin-poster-role">Secretaría de Área</span>
+              <h3 class="ofin-poster-name">Braian Boissonnet</h3>
+              <p class="ofin-poster-meta">Secretario de Finanzas • Custodia y control patrimonial</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ofin-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#5c0912" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <!-- DASHBOARD KPIS -->
+  <section class="ofin-sec ofin-sec-white">
+    <div class="ofin-container">
+      <div class="ofin-grid-3 ofin-reveal">
+        <div class="ofin-kpi-card">
+          <div class="ofin-kpi-icon">🧾</div>
+          <div class="ofin-kpi-val">100%</div>
+          <div class="ofin-kpi-lbl">Comprobantes fiscales y facturas</div>
+        </div>
+        <div class="ofin-kpi-card">
+          <div class="ofin-kpi-icon green">✍️</div>
+          <div class="ofin-kpi-val">Firma Conjunta</div>
+          <div class="ofin-kpi-lbl">Aval indivisible con Presidencia</div>
+        </div>
+        <div class="ofin-kpi-card">
+          <div class="ofin-kpi-icon">📊</div>
+          <div class="ofin-kpi-val">Auditable</div>
+          <div class="ofin-kpi-lbl">Balances trimestrales públicos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARCO ESTATUTARIO Y LINEAMIENTOS CON PESTAÑAS -->
+  <section class="ofin-sec ofin-sec-soft">
+    <div class="ofin-container">
+      <div class="ofin-head ofin-reveal">
+        <span class="ofin-eyebrow green">Atribuciones y mandato estatutario</span>
+        <h2 class="ofin-title">Marco estatutario y control financiero</h2>
+        <p class="ofin-sub">Alterná entre las competencias fijadas por el Estatuto del CEFTA y los estándares de control vigentes.</p>
+      </div>
+
+      <div class="ofin-tabs ofin-reveal" id="ofin-tabs">
+        <button type="button" class="ofin-tab active" data-tab="estatuto">Marco estatutario (Art. 20º, 29º y 45º)</button>
+        <button type="button" class="ofin-tab" data-tab="lineamientos">Garantías de control (Res. 01/2026)</button>
+      </div>
+
+      <div class="ofin-panel active ofin-reveal" id="panel-estatuto">
+        <div class="ofin-grid-3">
+          <div class="ofin-card">
+            <div>
+              <div class="ofin-icon-circle">🏛️</div>
+              <h3>Comisión Directiva (Art. 20º, inc. f)</h3>
+              <p>Formada y elegida formalmente como una de las secretarías de área del órgano ejecutivo y administrativo del CEFTA.</p>
+            </div>
+          </div>
+
+          <div class="ofin-card green">
+            <div>
+              <div class="ofin-icon-circle">⚖️</div>
+              <h3>Funciones específicas (Art. 29º)</h3>
+              <ul class="ofin-list">
+                <li><strong>a)</strong> Administrar los fondos del CEFTA.</li>
+                <li><strong>b)</strong> Autorizar toda utilización de fondos con firma de Finanzas.</li>
+                <li><strong>c)</strong> Llevar la contabilidad y confeccionar balances periódicos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ofin-card">
+            <div>
+              <div class="ofin-icon-circle">💰</div>
+              <h3>Patrimonio y recaudación (Art. 45º)</h3>
+              <ul class="ofin-list">
+                <li>Contribución mensual voluntaria del alumnado.</li>
+                <li>Festivales, peñas y campeonatos.</li>
+                <li>Derechos de concesión de cantina y fotocopiadora.</li>
+                <li>Todo otro medio lícito.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:24px;">
+          <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ofin-btn ofin-btn-out-b">Leer Estatuto completo del CEFTA →</a>
+        </div>
+      </div>
+
+      <div class="ofin-panel" id="panel-lineamientos">
+        <div class="ofin-grid-2">
+          <div class="ofin-card left-b">
+            <h3>✍️ Autorización conjunta e indivisible</h3>
+            <p>Todo gasto o contratación requiere la autorización de la Secretaría de Finanzas acompañada del aval escrito de Presidencia o Secretaría General.</p>
+          </div>
+          <div class="ofin-card left-g">
+            <h3>🧾 Comprobantes fiscales obligatorios</h3>
+            <p>Queda prohibido cualquier desembolso a nombre del CEFTA sin las firmas autorizantes y la factura o comprobante fiscal respaldatorio.</p>
+          </div>
+          <div class="ofin-card left-g">
+            <h3>📒 Contabilidad al día</h3>
+            <p>Los libros y registros contables se mantienen permanentemente actualizados para su fiscalización periódica ante Comisión Directiva y Delegados.</p>
+          </div>
+          <div class="ofin-card left-b">
+            <h3>🗂️ Planificación y legajo de área</h3>
+            <p>Elabora su <strong>Plan Anual</strong>, eleva <strong>Informes Mensuales</strong> con el detalle del uso de recursos y custodia su <strong>Legajo de Área</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULOS OPERATIVOS (3 TARJETAS EQUILIBRADAS, SIN SOLICITUD INTERNA) -->
+  <section class="ofin-sec ofin-sec-white" id="modulos-operativos">
+    <div class="ofin-container">
+      <div class="ofin-head ofin-reveal">
+        <span class="ofin-eyebrow">Fiscalización y transparencia</span>
+        <h2 class="ofin-title">Rendición pública y destino de los fondos</h2>
+        <p class="ofin-sub">Herramientas de acceso abierto para que toda la comunidad estudiantil conozca cómo se administran los recursos.</p>
+      </div>
+
+      <div class="ofin-grid-3 ofin-reveal">
+        <!-- Módulo A -->
+        <div class="ofin-card" id="balances-reportes">
+          <div>
+            <span class="ofin-pill">Módulo A • Transparencia</span>
+            <h3>Balances trimestrales y reportes públicos</h3>
+            <p>Exposición periódica en carteleras físicas y en la nube de los informes financieros respaldados, para que cualquier estudiante pueda consultarlos y descargarlos.</p>
+          </div>
+          <div>
+            <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="ofin-btn ofin-btn-burgundy" style="width:100%;">Abrir carpeta de Balances →</a>
+          </div>
+        </div>
+
+        <!-- Módulo B -->
+        <div class="ofin-card green">
+          <div>
+            <span class="ofin-pill green">Módulo B • Autogestión</span>
+            <h3>Fondo comunitario e inversiones</h3>
+            <p>Los ingresos de peñas, ferias, torneos y concesiones lícitas se destinan al mantenimiento de la oficina, botiquín solidario, higiene, pavas, bandejas y proyectos estudiantiles.</p>
+          </div>
+          <div>
+            <a href="/bienestar-y-actividades" class="ofin-btn ofin-btn-out-g" style="width:100%;">Ver bienestar y servicios →</a>
+          </div>
+        </div>
+
+        <!-- Módulo C -->
+        <div class="ofin-card" id="inventario-patrimonio">
+          <div>
+            <span class="ofin-pill">Módulo C • Patrimonio</span>
+            <h3>Inventario y acta de transición</h3>
+            <p>El cierre de cada mandato se realiza mediante la firma del <strong>Acta de Transición Obligatoria</strong>, garantizando el traspaso auditado de bienes físicos, inventario y saldos.</p>
+          </div>
+          <div>
+            <a href="/estatuto-y-transparencia" class="ofin-btn ofin-btn-out-b" style="width:100%;">Ver Estatuto y normativa →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
+  <section class="ofin-sec ofin-sec-soft">
+    <div class="ofin-container">
+      <div class="ofin-head ofin-reveal">
+        <span class="ofin-eyebrow green">Dudas rápidas</span>
+        <h2 class="ofin-title">Preguntas frecuentes</h2>
+        <p class="ofin-sub">Buscá o desplegá respuestas sobre el manejo de los recursos y la rendición de cuentas.</p>
+      </div>
+
+      <div class="ofin-faq-search ofin-reveal">
+        <span class="ofin-faq-search-icon">🔍</span>
+        <input type="text" id="ofin-faq-input" class="ofin-faq-input" placeholder="Buscar pregunta (ej: balances, factura, ingresos)...">
+      </div>
+
+      <div class="ofin-faq-list ofin-reveal" id="ofin-faq-list">
+        <div class="ofin-faq-item">
+          <button type="button" class="ofin-faq-q">¿De dónde provienen los fondos que administra el CEFTA? <span class="icon">+</span></button>
+          <div class="ofin-faq-a">Según el Artículo 45º del Estatuto, provienen de contribuciones voluntarias, eventos (festivales, peñas, campeonatos), derechos de concesión de cantina/fotocopiadora y todo medio lícito.</div>
+        </div>
+        <div class="ofin-faq-item">
+          <button type="button" class="ofin-faq-q">¿Dónde puedo ver los balances y comprobantes? <span class="icon">+</span></button>
+          <div class="ofin-faq-a">Podés acceder directamente desde el botón <strong>Ver balances publicados</strong> en esta página, que abre la carpeta pública en Google Drive con todos los reportes trimestrales.</div>
+        </div>
+        <div class="ofin-faq-item">
+          <button type="button" class="ofin-faq-q">¿Qué pasa si tengo una duda sobre un gasto o quiero proponer una actividad para recaudar? <span class="icon">+</span></button>
+          <div class="ofin-faq-a">Podés escribirnos por el <strong>Buzón FTA</strong>, mandarnos un mensaje por WhatsApp o acercarte a la oficina gremial en los horarios de atención.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="ofin-sec ofin-sec-dark">
+    <div class="ofin-container">
+      <div class="ofin-dark-grid ofin-reveal">
+        <div>
+          <span class="ofin-badge" style="margin-bottom:12px;">Transparencia abierta</span>
+          <h2 class="ofin-title" style="color:#fff;">Consultas financieras y atención</h2>
+          <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
+            Cualquier estudiante de la FTA tiene derecho a conocer el destino y administración de cada recurso del gremio.
+          </p>
+          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
+            📍 <strong>Oficina gremial:</strong> FTA (Av. Cárcano 3590).
+            <button type="button" class="ofin-copy-link" id="ofin-copy-addr">Copiar dirección</button>
+          </p>
+          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
+            📱 <strong>WhatsApp:</strong> +54 9 351 786-8570
+            <button type="button" class="ofin-copy-link" id="ofin-copy-wa-bot">Copiar número</button>
+          </p>
+          <p style="margin:0; font-size:0.9rem; color:#fff;">💼 <strong>Consultas y proveedores:</strong> Mesa de entrada virtual vía Buzón FTA.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="ofin-btn ofin-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="ofin-btn ofin-btn-green" style="flex:1;">Balances</a>
+            <a href="/secretar%C3%ADas" class="ofin-btn ofin-btn-white-out" style="flex:1;">Volver a Secretarías</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST -->
+  <div class="ofin-toast" id="ofin-toast">¡Copiado!</div>
+</div>
+
+<script>
+  (function () {
+    const WHATSAPP_NUMBER = "+54 9 351 786-8570";
+
+    const toast = document.getElementById("ofin-toast");
+    let toastTimer;
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      }
+    }
+
+    // 1. Estado de oficina en vivo
+    const now = new Date();
+    const day = now.getDay();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
+    const dot = document.getElementById("ofin-dot");
+    const txt = document.getElementById("ofin-dot-txt");
+    if (dot && txt) {
+      if (isOpen) {
+        dot.classList.add("open");
+        txt.textContent = "Oficina abierta ahora • Ver horarios";
+      } else {
+        txt.textContent = "Oficina cerrada ahora • Ver horarios";
+      }
+    }
+
+    // 2. Scroll Reveal
+    const reveals = document.querySelectorAll(".ofin-reveal");
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(el => obs.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add("visible"));
+    }
+
+    // 3. Pestañas (Estatuto / Lineamientos)
+    const tabs = document.querySelectorAll("#ofin-tabs .ofin-tab");
+    const panels = {
+      estatuto: document.getElementById("panel-estatuto"),
+      lineamientos: document.getElementById("panel-lineamientos")
+    };
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        Object.values(panels).forEach(p => p && p.classList.remove("active"));
+        const target = panels[tab.dataset.tab];
+        if (target) target.classList.add("active");
+      });
+    });
+
+    // 4. Acordeón FAQ + Buscador
+    document.querySelectorAll(".ofin-faq-q").forEach(btn => {
+      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+    });
+    const faqInput = document.getElementById("ofin-faq-input");
+    const faqItems = document.querySelectorAll("#ofin-faq-list .ofin-faq-item");
+    if (faqInput) {
+      faqInput.addEventListener("input", () => {
+        const q = faqInput.value.trim().toLowerCase();
+        faqItems.forEach(item => {
+          const match = !q || item.textContent.toLowerCase().includes(q);
+          item.classList.toggle("hidden", !match);
+        });
+      });
+    }
+
+    // 5. Copiar WhatsApp y Dirección
+    const waTop = document.getElementById("ofin-copy-wa-top");
+    const waBot = document.getElementById("ofin-copy-wa-bot");
+    const copyAddr = document.getElementById("ofin-copy-addr");
+    if (waTop) waTop.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+    if (waBot) waBot.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+    if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+  })();
+</script>
