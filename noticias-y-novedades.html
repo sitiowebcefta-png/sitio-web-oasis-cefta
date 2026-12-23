@@ -1,0 +1,729 @@
+<style>
+  .oasis-not-full {
+    --oasis-burgundy: #7a0e19;
+    --oasis-burgundy-dark: #5c0912;
+    --oasis-green: #0d6355;
+    --oasis-green-dark: #073b33;
+    --oasis-text: #1c1e21;
+    --oasis-muted: #5a6069;
+    --oasis-border: #e5e7eb;
+    --oasis-bg: #ffffff;
+    --oasis-soft: #f8f9fa;
+    --oasis-dark: #1a1a1a;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--oasis-text);
+    background: var(--oasis-bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+
+  .oasis-not-full * { box-sizing: border-box; }
+  .oasis-not-full h1, .oasis-not-full h2, .oasis-not-full h3, .oasis-not-full h4 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .onot-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .onot-sec { padding: 68px 0; }
+  .onot-sec-white { background: #ffffff; }
+  .onot-sec-soft { background: var(--oasis-soft); }
+  .onot-sec-dark { background: var(--oasis-dark); color: #ffffff; }
+
+  /* HERO */
+  .onot-hero {
+    width: 100%;
+    background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
+    color: #ffffff;
+    padding: 72px 24px 64px 24px;
+    text-align: left !important;
+  }
+  .onot-hero-grid { display: grid; grid-template-columns: 1.35fr 0.78fr; gap: 40px; align-items: center; }
+  .onot-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .onot-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .onot-live-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 0.76rem; font-weight: 700; color: #fff;
+    background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 14px; border-radius: 999px; text-decoration: none;
+  }
+  .onot-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+  .onot-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); }
+  .onot-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
+  .onot-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
+  .onot-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 650px; }
+
+  .onot-wa-strip {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 14px; border-radius: 12px; margin-bottom: 22px; font-size: 0.9rem; color: #fff;
+  }
+  .onot-wa-copy {
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+  }
+  .onot-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .onot-hero-card {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 18px; padding: 26px 22px; color: #fff; text-align: left;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+  }
+  .onot-hero-card-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; background: var(--oasis-green); color: #fff;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .onot-hero-card h3 { margin: 0 0 8px 0; font-size: 1.32rem; font-weight: 800; color: #fff; }
+  .onot-hero-card p { margin: 0 0 16px 0; font-size: 0.9rem; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+  .onot-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
+  .onot-wave svg { display: block; width: 100%; height: 72px; }
+
+  /* BOTONES */
+  .onot-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 10px; font-weight: 700; text-decoration: none;
+    padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
+    border: 1.5px solid transparent; cursor: pointer;
+  }
+  .onot-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .onot-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
+  .onot-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .onot-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
+  .onot-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
+  .onot-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
+  .onot-btn-sm { padding: 8px 14px; font-size: 0.84rem; }
+  .onot-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+  .onot-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
+  .onot-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); }
+  .onot-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
+
+  /* ENCABEZADOS */
+  .onot-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
+  .onot-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
+  .onot-eyebrow.green { color: var(--oasis-green); }
+  .onot-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
+  .onot-sub { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
+
+  /* FILTROS Y BUSCADOR */
+  .onot-controls { max-width: 960px; margin: 0 auto 24px auto; display: flex; flex-direction: column; gap: 14px; }
+  .onot-search {
+    width: 100%; padding: 12px 18px; border-radius: 999px; border: 1px solid #d1d5db;
+    font-size: 0.94rem; outline: none; background: #fff;
+  }
+  .onot-search:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
+  .onot-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .onot-filter {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
+    background: #fff; color: var(--oasis-muted); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .onot-filter.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+
+  /* CARRUSEL PRINCIPAL DE NOTICIAS */
+  .onot-news-carousel-wrap {
+    position: relative;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 44px;
+  }
+  .onot-news-viewport {
+    overflow: hidden;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid var(--oasis-border);
+    background: #fff;
+  }
+  .onot-news-track {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .onot-slide-card {
+    min-width: 100%;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    background: #fff;
+    min-height: 440px;
+  }
+  .onot-slide-media {
+    position: relative;
+    background: #141414;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 360px;
+    max-height: 500px;
+  }
+  .onot-slide-media img {
+    width: 100%;
+    height: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+  }
+  .onot-photo-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(0,0,0,0.62);
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    transition: background 0.18s ease;
+  }
+  .onot-photo-nav:hover { background: var(--oasis-burgundy); }
+  .onot-photo-prev { left: 12px; }
+  .onot-photo-next { right: 12px; }
+  .onot-photo-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    z-index: 3;
+  }
+
+  .onot-slide-content {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    border-top: 5px solid var(--oasis-burgundy);
+  }
+  .onot-slide-card.green .onot-slide-content { border-top-color: var(--oasis-green); }
+
+  .onot-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .onot-tag {
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 4px 10px; border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy);
+  }
+  .onot-slide-card.green .onot-tag { background: #eaf4f2; color: var(--oasis-green); }
+  .onot-date { font-size: 0.82rem; font-weight: 600; color: var(--oasis-muted); }
+  .onot-slide-content h3 { margin: 0 0 12px 0; font-size: 1.42rem; font-weight: 800; color: var(--oasis-text); line-height: 1.25; }
+  .onot-slide-content p { margin: 0 0 18px 0; font-size: 0.94rem; color: var(--oasis-muted); line-height: 1.62; }
+
+  .onot-news-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--oasis-border);
+    background: #fff;
+    color: var(--oasis-burgundy);
+    font-size: 1.6rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: all 0.18s ease;
+  }
+  .onot-news-arrow:hover { background: var(--oasis-burgundy); color: #fff; border-color: var(--oasis-burgundy); }
+  .onot-news-prev { left: -6px; }
+  .onot-news-next { right: -6px; }
+
+  .onot-news-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .onot-news-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: 0;
+    background: #cbd5e1;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.2s ease;
+  }
+  .onot-news-dot.active { width: 28px; background: var(--oasis-burgundy); }
+
+  /* MINIATURAS RÁPIDAS ABAJO DEL CARRUSEL */
+  .onot-thumbs-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    max-width: 1040px;
+    margin: 22px auto 0 auto;
+  }
+  .onot-thumb-item {
+    background: #fff;
+    border: 2px solid var(--oasis-border);
+    border-radius: 12px;
+    padding: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+  }
+  .onot-thumb-item:hover { border-color: var(--oasis-green); }
+  .onot-thumb-item.active { border-color: var(--oasis-burgundy); box-shadow: 0 4px 12px rgba(122,14,25,0.16); }
+  .onot-thumb-date { display: block; font-size: 0.7rem; font-weight: 800; color: var(--oasis-burgundy); text-transform: uppercase; margin-bottom: 2px; }
+  .onot-thumb-title { display: block; font-size: 0.78rem; font-weight: 700; color: var(--oasis-text); line-height: 1.25; }
+
+  /* RESOLUCIONES */
+  .onot-res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .onot-res-card {
+    background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green);
+    border-radius: 16px; padding: 22px; text-align: left;
+  }
+  .onot-res-card h3 { margin: 6px 0; font-size: 1.08rem; font-weight: 800; }
+  .onot-res-card p { margin: 0; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.5; }
+
+  .onot-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
+  .onot-copy-link { background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
+  .onot-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 10002;
+  }
+  .onot-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 960px) {
+    .onot-hero, .onot-dark-grid { text-align: center !important; }
+    .onot-hero-grid, .onot-dark-grid, .onot-res-grid { grid-template-columns: 1fr; }
+    .onot-badges, .onot-hero-btns, .onot-wa-strip { justify-content: center !important; }
+    .onot-slide-card { grid-template-columns: 1fr; }
+    .onot-slide-media { min-height: 280px; max-height: 360px; }
+    .onot-news-carousel-wrap { padding: 0 12px; }
+    .onot-news-arrow { top: 150px; width: 38px; height: 38px; font-size: 1.3rem; }
+    .onot-news-prev { left: 4px; }
+    .onot-news-next { right: 4px; }
+    .onot-thumbs-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+
+<div class="oasis-not-full">
+  <!-- HERO -->
+  <section class="onot-hero">
+    <div class="onot-container">
+      <div class="onot-hero-grid">
+        <div>
+          <div class="onot-badges">
+            <span class="onot-badge">Boletín oficial • Gestión OASIS</span>
+            <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="onot-live-pill">
+              <span class="onot-dot" id="onot-dot"></span>
+              <span id="onot-dot-txt">Ver horarios de oficina</span>
+            </a>
+          </div>
+          <h1>Noticias, novedades y resoluciones</h1>
+          <p class="onot-hero-sub">Crónica institucional, elecciones, articulación interfacultades y actos administrativos del CEFTA</p>
+          <p class="onot-hero-lead">
+            Recorré el carrusel de noticias del Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC): jornada electoral, puesta en marcha de la oficina, actos universitarios, vínculos con otras facultades y resoluciones vigentes.
+          </p>
+
+          <div class="onot-wa-strip">
+            <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
+            <button type="button" class="onot-wa-copy" id="onot-copy-wa-top">Copiar número</button>
+          </div>
+
+          <div class="onot-hero-btns">
+            <a href="#carrusel-noticias" class="onot-btn onot-btn-green">Ver carrusel de noticias</a>
+            <a href="#resoluciones-nuevas" class="onot-btn onot-btn-white-out">Resoluciones nuevas</a>
+          </div>
+        </div>
+
+        <div class="onot-hero-card">
+          <span class="onot-hero-card-tag">Canal oficial</span>
+          <h3>¿Querés difundir una actividad?</h3>
+          <p>Enviá gacetillas, convocatorias de curso o propuestas de resolución por el Buzón FTA.</p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="onot-btn onot-btn-white-out" style="width:100%;">Ir al Buzón FTA →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="onot-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#5c0912" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <!-- RESOLUCIONES NUEVAS -->
+  <section class="onot-sec onot-sec-white" id="resoluciones-nuevas">
+    <div class="onot-container">
+      <div class="onot-head">
+        <span class="onot-eyebrow green">Marco administrativo</span>
+        <h2 class="onot-title">Resoluciones nuevas y vigentes</h2>
+        <p class="onot-sub">Instrumentos promulgados por la conducción y el gabinete del CEFTA.</p>
+      </div>
+      <div class="onot-res-grid">
+        <div class="onot-res-card">
+          <span class="onot-tag">Vigente</span>
+          <h3>Res. Conjunta N.º 01/2026</h3>
+          <p>Lineamientos directivos, circuito de doble firma en Finanzas y exigencia de comprobante fiscal formal.</p>
+        </div>
+        <div class="onot-res-card">
+          <span class="onot-tag">Oficina</span>
+          <h3>Res. de Puesta en Marcha de Sede</h3>
+          <p>Acondicionamiento, inventario y habilitación operativa del espacio físico del CEFTA para el ciclo lectivo.</p>
+        </div>
+        <div class="onot-res-card">
+          <span class="onot-tag">Próxima carga</span>
+          <h3>Nuevas Resoluciones 2026–2027</h3>
+          <p>Espacio reservado para incorporar las próximas resoluciones de Comisión Directiva y Cuerpo de Delegados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRUSEL DE NOTICIAS -->
+  <section class="onot-sec onot-sec-soft" id="carrusel-noticias">
+    <div class="onot-container">
+      <div class="onot-head">
+        <span class="onot-eyebrow">Archivo y actualidad</span>
+        <h2 class="onot-title">Carrusel de Noticias OASIS</h2>
+        <p class="onot-sub">Deslizá entre publicaciones con las flechas laterales o cambiá de foto dentro de cada noticia sin recortes.</p>
+      </div>
+
+      <div class="onot-controls">
+        <input type="text" id="onot-search" class="onot-search" placeholder="Buscar noticia (ej: elecciones, oficina, UPC, IPEF, asunción, reunión)...">
+        <div class="onot-filters" id="onot-filters">
+          <button type="button" class="onot-filter active" data-cat="all">Todas</button>
+          <button type="button" class="onot-filter" data-cat="gestion">Gestión y Sede</button>
+          <button type="button" class="onot-filter" data-cat="institucional">Institucional UPC</button>
+          <button type="button" class="onot-filter" data-cat="elecciones">Elecciones</button>
+          <button type="button" class="onot-filter" data-cat="interfacultades">Interfacultades</button>
+        </div>
+      </div>
+
+      <div class="onot-news-carousel-wrap">
+        <button type="button" class="onot-news-arrow onot-news-prev" id="onot-news-prev" aria-label="Noticia anterior">‹</button>
+        <div class="onot-news-viewport">
+          <div class="onot-news-track" id="onot-news-track">
+            <!-- Inyectado por JS -->
+          </div>
+        </div>
+        <button type="button" class="onot-news-arrow onot-news-next" id="onot-news-next" aria-label="Siguiente noticia">›</button>
+      </div>
+
+      <div class="onot-news-dots" id="onot-news-dots"></div>
+      <div class="onot-thumbs-strip" id="onot-thumbs-strip"></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="onot-sec onot-sec-dark">
+    <div class="onot-container">
+      <div class="onot-dark-grid">
+        <div>
+          <span class="onot-badge" style="margin-bottom:12px;">Prensa y Difusión</span>
+          <h2 class="onot-title" style="color:#fff;">Transparencia y comunicación abierta</h2>
+          <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
+            Consultá el Libro de Actas digital, revisá las resoluciones o enviá novedades de tu comisión.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="onot-btn onot-btn-white-out">Libro de Actas digital</a>
+            <a href="/estatuto-y-transparencia" class="onot-btn onot-btn-white-out">Estatuto y transparencia</a>
+          </div>
+          <p style="margin:0 0 6px 0; font-size:0.9rem; color:#fff;">
+            📍 <strong>Sede:</strong> FTA (Av. Cárcano 3590, Bº Chateau Carreras, Córdoba).
+            <button type="button" class="onot-copy-link" id="onot-copy-addr">Copiar dirección</button>
+          </p>
+          <p style="margin:0; font-size:0.9rem; color:#fff;">
+            📱 <strong>WhatsApp:</strong> +54 9 351 786-8570
+            <button type="button" class="onot-copy-link" id="onot-copy-wa-bot">Copiar número</button>
+          </p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="onot-btn onot-btn-burgundy" style="padding:14px 20px;">Enviar novedad o consulta (Buzón FTA)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="onot-toast" id="onot-toast">¡Copiado!</div>
+</div>
+
+<script>
+  (function () {
+    const WHATSAPP_NUMBER = "+54 9 351 786-8570";
+    const toast = document.getElementById("onot-toast");
+    let toastTimer;
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      }
+    }
+
+    // Estado de oficina
+    const now = new Date();
+    const day = now.getDay();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
+    const dot = document.getElementById("onot-dot");
+    const txt = document.getElementById("onot-dot-txt");
+    if (dot && txt) {
+      if (isOpen) { dot.classList.add("open"); txt.textContent = "Oficina abierta ahora • Ver horarios"; }
+      else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
+    }
+
+    const gImg = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+
+    const NOTICIAS = [
+      {
+        id: "oficina",
+        cat: "gestion",
+        green: true,
+        tag: "Gestión y Sede",
+        date: "15 de diciembre de 2026",
+        shortDate: "15 dic",
+        shortTitle: "Oficina CEFTA",
+        title: "Puesta en marcha y mantenimiento de la Oficina oficial del CEFTA",
+        body: "Con el inicio de la gestión, la Comisión Directiva del CEFTA llevó adelante tareas de limpieza profunda, ordenamiento de cajas y estanterías, inventario de materiales y fichas, y preparación del cartel de bienvenida para ingresantes (FTA / UPC), dejando un espacio abierto y operativo para todo el estudiantado.",
+        photos: [
+          "18HuqZBw5gdT52tLWJngt_z3Q5KdPlF8-",
+          "167bDh0Oe-FxhGfoaEtUMbKz8BTTepSRB",
+          "1laCEaHm_EIz0YShUdU6nylo6OWUS8H4Y",
+          "1baf1Mup2029jRDePvzENM8PIf-c9Icwr",
+          "1_Sx-FKKy9L5gwfTPCOxsEVZl76sNfihP"
+        ],
+        links: []
+      },
+      {
+        id: "upc",
+        cat: "institucional",
+        green: false,
+        tag: "Institucional UPC",
+        date: "1 de diciembre de 2026",
+        shortDate: "1 dic",
+        shortTitle: "Asunción UPC",
+        title: "El CEFTA participa de la Asunción de Autoridades de la UPC",
+        body: "Representantes y equipo del espacio estudiantil acompañaron la ceremonia oficial de Asunción de Autoridades de la Universidad Provincial de Córdoba realizada en diciembre de 2026, fortaleciendo los canales de diálogo universitario y el compromiso con la educación pública.",
+        photos: [
+          "13h0a55wgcAh-zy3jFdnwNihpxy2q61B0",
+          "1NT641NvRo55D2R3VkbeuQjhUH2WA1UFu",
+          "1lnzHhK9-OmjXDOuH2sNUY1epiNkiKVr9",
+          "1JbiRWd_ugSnvFW0vsrd81uiObhMcx03Q",
+          "1kERMN129wkeUMMffKidhkKlZ5L4c8yKu",
+          "1RmU13w8BnuJDSYrQ-vfgWVMtNkmeTeOR"
+        ],
+        links: []
+      },
+      {
+        id: "reunion",
+        cat: "gestion",
+        green: false,
+        tag: "Institucional • Cogobierno",
+        date: "24 de noviembre de 2026",
+        shortDate: "24 nov",
+        shortTitle: "Inicio Gestión",
+        title: "Inicio de la gestión OASIS en el CEFTA",
+        body: "La Comisión Directiva de la Gestión OASIS mantuvo su reunión de trabajo para dar inicio formal a sus funciones en el CEFTA – UPC, definiendo pautas claras de organización interna, transparencia administrativa y trabajo articulado entre todas las secretarías de área.",
+        photos: ["1TUIB7mL_zJWQR94eQcazBnSTongW0Tzx"],
+        links: [
+          { label: "Fórmula ejecutiva", href: "/quiénes-somos", cls: "onot-btn-out-b" },
+          { label: "Secretarías de área", href: "/secretarías", cls: "onot-btn-out-g" }
+        ]
+      },
+      {
+        id: "asuncion",
+        cat: "institucional",
+        green: true,
+        tag: "Institucional • Traspaso",
+        date: "17 de noviembre de 2026",
+        shortDate: "17 nov",
+        shortTitle: "Traspaso FTA",
+        title: "Asunción de la nueva conducción de la FTA",
+        body: "Con la participación de la Comisión Directiva saliente, autoridades de la Secretaría de Asuntos Estudiantiles y Graduados (SAEyG) y la conducción entrante de OASIS, se formalizó el traspaso institucional dando comienzo al período gremial 2026–2027.",
+        photos: [
+          "1vXrz1WGiwTAaEKEijnKW8T5lsohCq1xO",
+          "1etxHbpP2lcQ2op1avAFr6wkAesfgHiK_",
+          "1yXwgxUj1kH9POA_ZTf3LmSPYHQb0mKUE"
+        ],
+        links: [
+          { label: "Ver marco institucional", href: "/estatuto-y-transparencia", cls: "onot-btn-out-b" },
+          { label: "Canal de WhatsApp", href: "https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f", cls: "onot-btn-out-g", ext: true }
+        ]
+      },
+      {
+        id: "ipef",
+        cat: "interfacultades",
+        green: true,
+        tag: "Interfacultades",
+        date: "14 de noviembre de 2026",
+        shortDate: "14 nov",
+        shortTitle: "Saludo IPEF",
+        title: "Felicitaciones a la lista INSURGENTES electa de la FEF (IPEF)",
+        body: "Desde el Centro de Estudiantes Electo OASIS (FTA) se emitió el saludo institucional a @insurgentes_fefipef por su victoria en las elecciones de la Facultad de Educación Física (IPEF) y el reconocimiento a la lista @red_fef26 por su participación democrática.",
+        photos: ["1CRAO4yqcEfhrutcgznjYtTDLMwekOrSe"],
+        links: []
+      },
+      {
+        id: "elecciones",
+        cat: "elecciones",
+        green: false,
+        tag: "Elecciones • 2026",
+        date: "12 de noviembre de 2026",
+        shortDate: "12 nov",
+        shortTitle: "Elecciones",
+        title: "Jornada electoral del CEFTA: ¡OASIS resulta electo!",
+        body: "El 12 de noviembre se celebraron las elecciones del Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC). Postulantes de la actual conducción emitieron su voto y, al cierre del escrutinio, la lista OASIS fue electa para encabezar el período 2026–2027.",
+        photos: [
+          "1eF5YTieJEAG55MPK16O5G0r75HfQ1amH",
+          "1gaISaC9g6r7xtMwqVCbjNzd-IEGjDR02",
+          "1SEoKUjfDG6HxjH6OFMcFRPyGvAxOgM9B",
+          "1pKxj2mrABpazlDL8vR66N_mPIP6TzV6o"
+        ],
+        links: []
+      }
+    ];
+
+    const track = document.getElementById("onot-news-track");
+    const dotsEl = document.getElementById("onot-news-dots");
+    const thumbsEl = document.getElementById("onot-thumbs-strip");
+    let filtered = [...NOTICIAS];
+    let currentSlide = 0;
+
+    function goToSlide(idx) {
+      if (!filtered.length) return;
+      currentSlide = (idx + filtered.length) % filtered.length;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dotsEl.querySelectorAll(".onot-news-dot").forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+      thumbsEl.querySelectorAll(".onot-thumb-item").forEach((t, i) => t.classList.toggle("active", i === currentSlide));
+    }
+
+    function renderCarousel() {
+      track.innerHTML = "";
+      dotsEl.innerHTML = "";
+      thumbsEl.innerHTML = "";
+
+      if (!filtered.length) {
+        track.innerHTML = `<div style="min-width:100%; padding:50px; text-align:center; color:#5a6069;">No se encontraron noticias para esa búsqueda.</div>`;
+        return;
+      }
+
+      filtered.forEach((n, idx) => {
+        const slide = document.createElement("article");
+        slide.className = "onot-slide-card" + (n.green ? " green" : "");
+        const hasMulti = n.photos.length > 1;
+        const linksHtml = (n.links || []).map(l =>
+          `<a href="${l.href}" ${l.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="onot-btn ${l.cls} onot-btn-sm">${l.label}</a>`
+        ).join("");
+
+        slide.innerHTML = `
+          <div class="onot-slide-media" data-photo-idx="0">
+            <img src="${gImg(n.photos[0])}" alt="${n.title}" loading="lazy" />
+            ${hasMulti ? `<button type="button" class="onot-photo-nav onot-photo-prev" aria-label="Foto anterior">‹</button>` : ""}
+            ${hasMulti ? `<button type="button" class="onot-photo-nav onot-photo-next" aria-label="Siguiente foto">›</button>` : ""}
+            ${hasMulti ? `<span class="onot-photo-counter">1 / ${n.photos.length}</span>` : ""}
+          </div>
+          <div class="onot-slide-content">
+            <div>
+              <div class="onot-meta">
+                <span class="onot-tag">${n.tag}</span>
+                <span class="onot-date">${n.date}</span>
+              </div>
+              <h3>${n.title}</h3>
+              <p>${n.body}</p>
+            </div>
+            ${linksHtml ? `<div style="display:flex; flex-wrap:wrap; gap:8px;">${linksHtml}</div>` : ""}
+          </div>
+        `;
+
+        if (hasMulti) {
+          const media = slide.querySelector(".onot-slide-media");
+          const img = media.querySelector("img");
+          const counter = media.querySelector(".onot-photo-counter");
+          const updatePhoto = (delta) => {
+            let pIdx = parseInt(media.dataset.photoIdx, 10) || 0;
+            pIdx = (pIdx + delta + n.photos.length) % n.photos.length;
+            media.dataset.photoIdx = pIdx;
+            img.src = gImg(n.photos[pIdx]);
+            counter.textContent = `${pIdx + 1} / ${n.photos.length}`;
+          };
+          media.querySelector(".onot-photo-prev").addEventListener("click", (e) => { e.stopPropagation(); updatePhoto(-1); });
+          media.querySelector(".onot-photo-next").addEventListener("click", (e) => { e.stopPropagation(); updatePhoto(1); });
+        }
+
+        track.appendChild(slide);
+
+        const dotBtn = document.createElement("button");
+        dotBtn.type = "button";
+        dotBtn.className = "onot-news-dot" + (idx === 0 ? " active" : "");
+        dotBtn.ariaLabel = `Ir a noticia ${idx + 1}`;
+        dotBtn.addEventListener("click", () => goToSlide(idx));
+        dotsEl.appendChild(dotBtn);
+
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "onot-thumb-item" + (idx === 0 ? " active" : "");
+        thumb.innerHTML = `<span class="onot-thumb-date">${n.shortDate}</span><span class="onot-thumb-title">${n.shortTitle}</span>`;
+        thumb.addEventListener("click", () => goToSlide(idx));
+        thumbsEl.appendChild(thumb);
+      });
+
+      goToSlide(0);
+    }
+
+    document.getElementById("onot-news-prev").addEventListener("click", () => goToSlide(currentSlide - 1));
+    document.getElementById("onot-news-next").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+    let currentCat = "all";
+    const searchEl = document.getElementById("onot-search");
+    function applyFilter() {
+      const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+      filtered = NOTICIAS.filter(n => {
+        const matchCat = currentCat === "all" || n.cat === currentCat;
+        const matchQ = !q || (n.title + " " + n.body + " " + n.date + " " + n.tag).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      renderCarousel();
+    }
+    document.querySelectorAll("#onot-filters .onot-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#onot-filters .onot-filter").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        applyFilter();
+      });
+    });
+    if (searchEl) searchEl.addEventListener("input", applyFilter);
+
+    renderCarousel();
+
+    const waTop = document.getElementById("onot-copy-wa-top");
+    const waBot = document.getElementById("onot-copy-wa-bot");
+    const copyAddr = document.getElementById("onot-copy-addr");
+    if (waTop) waTop.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+    if (waBot) waBot.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+    if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+  })();
+</script>
