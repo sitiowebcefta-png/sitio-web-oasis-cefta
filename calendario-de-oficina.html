@@ -1,0 +1,379 @@
+<style>
+  .oasis-ofi-full {
+    --oasis-burgundy: #7a0e19;
+    --oasis-burgundy-dark: #5c0912;
+    --oasis-green: #0d6355;
+    --oasis-text: #1c1e21;
+    --oasis-muted: #5a6069;
+    --oasis-border: #e5e7eb;
+    --oasis-bg: #ffffff;
+    --oasis-soft: #f7f7f8;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    color: var(--oasis-text);
+    background: var(--oasis-bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+
+  .oasis-ofi-full * { box-sizing: border-box; }
+  .oasis-ofi-full h1, .oasis-ofi-full h2, .oasis-ofi-full h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* HERO BORDÓ */
+  .oasis-ofi-hero {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 64px 24px 56px 24px;
+    margin: 0;
+  }
+
+  .oasis-ofi-hero-inner { max-width: 840px; margin: 0 auto; }
+
+  .oasis-ofi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .oasis-ofi-hero h1 {
+    font-size: clamp(2rem, 4.2vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 12px 0;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+
+  .oasis-ofi-hero p {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* OLA ÚNICA */
+  .oasis-ofi-wave {
+    width: 100%;
+    line-height: 0;
+    background: #ffffff;
+    margin-top: -1px;
+    overflow: hidden;
+  }
+  .oasis-ofi-wave svg { display: block; width: 100%; height: 76px; }
+
+  /* CONTENIDO */
+  .oasis-ofi-content {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 32px 24px 72px 24px;
+    background: #ffffff;
+  }
+
+  /* BANNER UBICACIÓN Y CONTACTO */
+  .oasis-ofi-info {
+    background: linear-gradient(135deg, #fdf2f3 0%, #ffffff 100%);
+    border: 1px solid #f4d0d4;
+    border-left: 5px solid var(--oasis-burgundy);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .oasis-ofi-info h2 {
+    margin: 0 0 4px 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--oasis-burgundy);
+  }
+
+  .oasis-ofi-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--oasis-text);
+    line-height: 1.45;
+  }
+
+  .oasis-ofi-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .oasis-ofi-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: var(--oasis-burgundy);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid var(--oasis-burgundy);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .oasis-ofi-btn:hover { background: var(--oasis-burgundy-dark); color: #ffffff; }
+  .oasis-ofi-btn-out {
+    background: #ffffff;
+    color: var(--oasis-green);
+    border-color: var(--oasis-green);
+  }
+  .oasis-ofi-btn-out:hover { background: var(--oasis-green); color: #ffffff; }
+
+  .oasis-ofi-sec-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--oasis-text);
+    text-align: left;
+    padding-left: 12px;
+    border-left: 4px solid var(--oasis-burgundy);
+    margin: 0 0 16px 0;
+  }
+
+  /* AVISO PRÓXIMAMENTE */
+  .oasis-ofi-soon-box {
+    background: #ffffff;
+    border: 1px solid var(--oasis-border);
+    border-top: 4px solid var(--oasis-green);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.045);
+    text-align: left;
+    margin-bottom: 32px;
+  }
+  .oasis-ofi-soon-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .oasis-ofi-soon-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eaf4f2;
+    color: var(--oasis-green);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .oasis-ofi-soon-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--oasis-green);
+  }
+  .oasis-ofi-soon-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--oasis-text);
+  }
+  .oasis-ofi-soon-box p {
+    margin: 0 0 18px 0;
+    font-size: 0.95rem;
+    color: var(--oasis-muted);
+    line-height: 1.6;
+    max-width: 820px;
+  }
+
+  /* GRILLA SEMANAL PRÓXIMAMENTE */
+  .oasis-ofi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  .oasis-ofi-card {
+    background: var(--oasis-soft);
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .oasis-ofi-day-name {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--oasis-burgundy);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--oasis-border);
+  }
+  .oasis-ofi-tbd {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--oasis-green);
+    background: #eaf4f2;
+    padding: 8px 10px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .oasis-ofi-note {
+    font-size: 0.78rem;
+    color: var(--oasis-muted);
+    line-height: 1.4;
+  }
+
+  /* TRÁMITES PRESENCIALES */
+  .oasis-ofi-tasks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .oasis-ofi-task-card {
+    background: var(--oasis-soft);
+    border: 1px solid var(--oasis-border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-align: left;
+  }
+  .oasis-ofi-task-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--oasis-text);
+  }
+  .oasis-ofi-task-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--oasis-muted);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 980px) {
+    .oasis-ofi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .oasis-ofi-grid,
+    .oasis-ofi-tasks { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="oasis-ofi-full">
+  <section class="oasis-ofi-hero">
+    <div class="oasis-ofi-hero-inner">
+      <span class="oasis-ofi-badge">OASIS • Atención presencial</span>
+      <h1>Calendario de oficina</h1>
+      <p>
+        Cronograma de días, horarios y secretarías de atención del Centro de Estudiantes en la Facultad de Turismo y Ambiente (UPC).
+      </p>
+    </div>
+  </section>
+
+  <div class="oasis-ofi-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <section class="oasis-ofi-content">
+    <div class="oasis-ofi-info">
+      <div>
+        <h2>¿Dónde está la oficina?</h2>
+        <p>
+          Debajo de las escaleras, en la esquina interior de la FTA (Av. Ramón J. Cárcano 3590, Campus Norte).<br>
+          <em>Mientras se define la grilla del ciclo lectivo 2027, las consultas se canalizan por medios digitales.</em>
+        </p>
+      </div>
+      <div class="oasis-ofi-actions">
+        <a class="oasis-ofi-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer">Ir al Buzón FTA</a>
+        <a class="oasis-ofi-btn oasis-ofi-btn-out" href="/calendario-2027">Ver Calendario 2027</a>
+      </div>
+    </div>
+
+    <h2 class="oasis-ofi-sec-title">Horarios de atención semanal</h2>
+
+    <div class="oasis-ofi-soon-box">
+      <div class="oasis-ofi-soon-top">
+        <span class="oasis-ofi-soon-pill">
+          <span class="oasis-ofi-soon-dot"></span>
+          Próximamente • Ciclo lectivo 2027
+        </span>
+      </div>
+      <h3>Grilla de guardias en definición</h3>
+      <p>
+        La Comisión Directiva de la Gestión OASIS aún no definió los turnos fijos de oficina porque todavía restan acordar criterios internos y confirmar los horarios de cursada del próximo ciclo lectivo. Cuando quede aprobada la cobertura por secretaría, se publicará aquí.
+      </p>
+
+      <div class="oasis-ofi-grid">
+        <article class="oasis-ofi-card">
+          <div class="oasis-ofi-day-name">Lunes</div>
+          <div class="oasis-ofi-tbd">Próximamente</div>
+          <div class="oasis-ofi-note">Sujeto a horarios de cursada 2027.</div>
+        </article>
+        <article class="oasis-ofi-card">
+          <div class="oasis-ofi-day-name">Martes</div>
+          <div class="oasis-ofi-tbd">Próximamente</div>
+          <div class="oasis-ofi-note">Sujeto a horarios de cursada 2027.</div>
+        </article>
+        <article class="oasis-ofi-card">
+          <div class="oasis-ofi-day-name">Miércoles</div>
+          <div class="oasis-ofi-tbd">Próximamente</div>
+          <div class="oasis-ofi-note">Sujeto a horarios de cursada 2027.</div>
+        </article>
+        <article class="oasis-ofi-card">
+          <div class="oasis-ofi-day-name">Jueves</div>
+          <div class="oasis-ofi-tbd">Próximamente</div>
+          <div class="oasis-ofi-note">Sujeto a horarios de cursada 2027.</div>
+        </article>
+        <article class="oasis-ofi-card">
+          <div class="oasis-ofi-day-name">Viernes</div>
+          <div class="oasis-ofi-tbd">Próximamente</div>
+          <div class="oasis-ofi-note">Sujeto a horarios de cursada 2027.</div>
+        </article>
+      </div>
+    </div>
+
+    <h2 class="oasis-ofi-sec-title">¿Qué se podrá resolver cuando se habilite la grilla?</h2>
+    <div class="oasis-ofi-tasks">
+      <article class="oasis-ofi-task-card">
+        <h3>Biblioteca y materiales</h3>
+        <p>Retiro, devolución y donación de apuntes impresos, libros, uniformes y calculadoras.</p>
+      </article>
+      <article class="oasis-ofi-task-card">
+        <h3>Asesoramiento estudiantil</h3>
+        <p>Dudas sobre inscripciones, correlatividades, Boleto Educativo Cordobés y becas.</p>
+      </article>
+      <article class="oasis-ofi-task-card">
+        <h3>Reclamos y propuestas</h3>
+        <p>Recepción de inquietudes edilicias o académicas para elevar ante las autoridades de la FTA.</p>
+      </article>
+      <article class="oasis-ofi-task-card">
+        <h3>Actividades y cultura</h3>
+        <p>Información sobre eventos, jornadas, salidas, recreación y proyectos del Centro.</p>
+      </article>
+    </div>
+  </section>
+</div>
