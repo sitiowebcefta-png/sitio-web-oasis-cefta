@@ -1,0 +1,326 @@
+<style>
+  .oasis-buzon-wrap {
+    --burgundy: #7a0e19;
+    --burgundy-dark: #5c0912;
+    --emerald: #0d6355;
+    --emerald-dark: #094a3f;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --border: #e3e5e9;
+    --text: #1c1e21;
+    --muted: #5a6069;
+
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+  .oasis-buzon-wrap * { box-sizing: border-box; }
+  .oasis-buzon-wrap h1, .oasis-buzon-wrap h2, .oasis-buzon-wrap h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* HERO */
+  .oasis-buzon-hero {
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 64px 24px 52px;
+  }
+  .oasis-buzon-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .oasis-buzon-hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; margin: 0 0 12px; color: #fff; }
+  .oasis-buzon-hero p.lead {
+    font-size: 1.02rem; color: rgba(255,255,255,0.92);
+    max-width: 780px; margin: 0 auto 24px; line-height: 1.55;
+  }
+  .oasis-buzon-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .oasis-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+  .oasis-btn.emerald { background: var(--emerald); color: #fff; }
+  .oasis-btn.emerald:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
+  .oasis-btn.white { background: #fff; color: var(--burgundy); }
+  .oasis-btn.white:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
+  .oasis-btn.ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .oasis-btn.ghost:hover { background: rgba(255,255,255,0.24); transform: translateY(-2px); }
+
+  .oasis-buzon-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
+  .oasis-buzon-wave svg { display: block; width: 100%; height: 66px; }
+
+  .oasis-buzon-main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+
+  /* BARRA ESTADO */
+  .oasis-status-bar {
+    background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--emerald);
+    border-radius: 14px; padding: 14px 20px; margin-bottom: 30px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+  .oasis-dot { width: 10px; height: 10px; border-radius: 999px; background: #16a34a; display: inline-block; margin-right: 8px; }
+
+  /* SELECTOR DE ÁREAS */
+  .oasis-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 28px; margin-bottom: 34px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+  }
+  .oasis-sec-kicker {
+    display: block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--burgundy); margin-bottom: 4px;
+  }
+  .oasis-sec-title { font-size: clamp(1.45rem, 2.5vw, 1.9rem); font-weight: 800; margin: 0 0 10px; }
+
+  .oasis-area-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 18px 0 14px; }
+  .oasis-area-tab {
+    text-align: left; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--border);
+    background: #f9fafb; color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .oasis-area-tab.active {
+    background: #fdf2f3; border-color: var(--burgundy); color: var(--burgundy);
+    box-shadow: 0 2px 8px rgba(122,14,25,0.08);
+  }
+  .oasis-area-detail {
+    background: #f8f9fa; border-left: 4px solid var(--emerald); border-radius: 12px;
+    padding: 16px 20px; font-size: 0.92rem; color: var(--muted); line-height: 1.55; margin-bottom: 20px;
+  }
+
+  /* CATEGORÍAS */
+  .oasis-grid-3 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px; margin-bottom: 34px;
+  }
+  .oasis-cat-card {
+    background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--burgundy);
+    border-radius: 16px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+  .oasis-cat-card.emerald { border-top-color: var(--emerald); }
+  .oasis-cat-card h3 { font-size: 1.06rem; font-weight: 800; margin: 6px 0 8px; }
+  .oasis-cat-card p { font-size: 0.88rem; color: var(--muted); margin: 0 0 8px; line-height: 1.5; }
+
+  /* CIRCUITO 5 PASOS */
+  .oasis-steps-5 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px; margin-bottom: 34px;
+  }
+  .oasis-step-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+  }
+  .oasis-step-n {
+    display: inline-flex; width: 26px; height: 26px; border-radius: 999px;
+    background: var(--burgundy); color: #fff; font-size: 0.8rem; font-weight: 800;
+    align-items: center; justify-content: center; margin-bottom: 8px;
+  }
+  .oasis-step-box.done .oasis-step-n { background: var(--emerald); }
+  .oasis-step-box strong { display: block; font-size: 0.92rem; margin-bottom: 4px; }
+  .oasis-step-box p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
+  /* FAQ */
+  .oasis-faq { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 34px; }
+  .oasis-faq-item + .oasis-faq-item { border-top: 1px solid var(--border); }
+  .oasis-faq-q {
+    width: 100%; text-align: left; background: none; border: none; padding: 18px 22px;
+    font-size: 0.95rem; font-weight: 700; color: var(--text); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .oasis-faq-a { display: none; padding: 0 22px 18px; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+  .oasis-faq-item.open .oasis-faq-a { display: block; }
+  .oasis-faq-item.open .oasis-faq-icon { transform: rotate(45deg); }
+  .oasis-faq-icon { font-size: 1.2rem; color: var(--burgundy); transition: transform 0.15s ease; }
+
+  /* ATENCIÓN PRESENCIAL */
+  .oasis-cta-banner {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d0d12 100%);
+    color: #fff; border-radius: 20px; padding: 32px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+  }
+  .oasis-cta-banner h2 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 800; color: #fff; }
+  .oasis-cta-banner p { margin: 0 0 10px; color: rgba(255,255,255,0.88); max-width: 660px; font-size: 0.92rem; line-height: 1.5; }
+  .oasis-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
+</style>
+
+<div class="oasis-buzon-wrap">
+  <section class="oasis-buzon-hero">
+    <span class="oasis-buzon-badge">✉️ Mesa de ayuda virtual • CEFTA OASIS</span>
+    <h1>Buzón FTA y atención estudiantil</h1>
+    <p class="lead">
+      Canal oficial, directo y confidencial (con opción de anonimato) para consultas académicas, reclamos de cursada, becas, infraestructura y propuestas comunitarias en la FTA – UPC.
+    </p>
+    <div class="oasis-buzon-cta">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn emerald">Abrir Buzón FTA ↗</a>
+      <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener" class="oasis-btn white">Canal de WhatsApp</a>
+      <a href="#atencion-presencial" class="oasis-btn ghost">Atención presencial</a>
+    </div>
+  </section>
+
+  <div class="oasis-buzon-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <div class="oasis-buzon-main">
+    <div class="oasis-status-bar">
+      <div style="font-size:0.9rem;font-weight:700;">
+        <span class="oasis-dot"></span>Buzón FTA activo las 24 hs • Respuesta estimada: 24 a 48 hs hábiles
+      </div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn emerald" style="padding:8px 18px;font-size:0.84rem;">
+        Enviar consulta ↗
+      </a>
+    </div>
+
+    <!-- SELECTOR DE ÁREAS -->
+    <section id="buzon-fta" class="oasis-card">
+      <span class="oasis-sec-kicker">Guía rápida antes de enviar</span>
+      <h2 class="oasis-sec-title">¿Qué necesitás canalizar?</h2>
+      <p style="font-size:0.92rem;color:var(--muted);margin:0;">
+        Seleccioná el área para ver qué información conviene incluir en el formulario del Buzón FTA. Podés enviar sugerencias generales de forma anónima.
+      </p>
+
+      <div class="oasis-area-tabs" id="buzon-tabs">
+        <button type="button" class="oasis-area-tab active" data-area="acad">🎓 Cursada y trámites</button>
+        <button type="button" class="oasis-area-tab" data-area="catedras">👩‍🏫 Cátedras y regímenes</button>
+        <button type="button" class="oasis-area-tab" data-area="becas">🚌 Becas y transporte</button>
+        <button type="button" class="oasis-area-tab" data-area="propuestas">💡 Infraestructura y ideas</button>
+      </div>
+      <div class="oasis-area-detail" id="buzon-detail">
+        <strong>Trámites académicos:</strong> correlatividades, actas, inscripciones o revisión de notas. Indicá carrera, comisión y medio de contacto para seguimiento.
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+        <span style="font-size:0.84rem;color:var(--muted);">🔒 Datos resguardados por el equipo gremial del CEFTA.</span>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn white" style="border:1px solid var(--burgundy);">
+          Ir al formulario del Buzón FTA ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <div id="categorias-atencion" style="margin-bottom:14px;">
+      <span class="oasis-sec-kicker">Intervención gremial</span>
+      <h2 class="oasis-sec-title">Áreas de acompañamiento</h2>
+    </div>
+
+    <div class="oasis-grid-3">
+      <article class="oasis-cat-card">
+        <div style="font-size:1.5rem;">📚</div>
+        <h3>Tutela académica y cursado</h3>
+        <p>Evaluaciones, finales, asistencia, regularidades y acompañamiento en Régimen Especial (Res. Rectoral N.º 0157/2023).</p>
+      </article>
+      <article class="oasis-cat-card emerald">
+        <div style="font-size:1.5rem;">🚌</div>
+        <h3>Transporte y becas</h3>
+        <p>Orientación sobre Boleto Educativo Cordobés, becas y servicios de apuntes o fotocopiadora del Centro.</p>
+      </article>
+      <article class="oasis-cat-card">
+        <div style="font-size:1.5rem;">🏛️</div>
+        <h3>Infraestructura y campus</h3>
+        <p>Reportes edilicios, Wi-Fi, aulas, botiquín solidario y propuestas para la Feria Emprendedora o actividades.</p>
+      </article>
+      <article class="oasis-cat-card emerald" style="grid-column:span 1;">
+        <div style="font-size:1.5rem;">💜</div>
+        <h3>Género y contención confidencial</h3>
+        <p>Acompañamiento gremial y derivación al Protocolo de Género UPC (Res. Rectoral N.º 0196/2018, mod. 0177/2022).</p>
+      </article>
+    </div>
+
+    <!-- CIRCUITO 5 PASOS -->
+    <div style="margin-bottom:14px;">
+      <span class="oasis-sec-kicker">Trazabilidad</span>
+      <h2 class="oasis-sec-title">¿Cómo se gestiona tu envío?</h2>
+    </div>
+
+    <div class="oasis-steps-5">
+      <div class="oasis-step-box"><span class="oasis-step-n">1</span><strong>Ingreso</strong><p>Completás el Buzón FTA las 24 hs.</p></div>
+      <div class="oasis-step-box"><span class="oasis-step-n">2</span><strong>Clasificación</strong><p>Se deriva a la Secretaría correspondiente.</p></div>
+      <div class="oasis-step-box"><span class="oasis-step-n">3</span><strong>Expediente</strong><p>Se redactan petitorios si es colectivo.</p></div>
+      <div class="oasis-step-box"><span class="oasis-step-n">4</span><strong>Gestión</strong><p>Intervención ante FTA o UPC.</p></div>
+      <div class="oasis-step-box done"><span class="oasis-step-n">5</span><strong>Devolución</strong><p>Respuesta en 24–48 hs hábiles.</p></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="oasis-faq" id="buzon-faq">
+      <div class="oasis-faq-item open">
+        <button type="button" class="oasis-faq-q">
+          <span>¿Es confidencial o anónimo?</span>
+          <span class="oasis-faq-icon">+</span>
+        </button>
+        <div class="oasis-faq-a">
+          Sí. Podés enviar sugerencias o reportes generales de forma anónima; si necesitás seguimiento individual, tus datos quedan resguardados por el equipo gremial.
+        </div>
+      </div>
+      <div class="oasis-faq-item">
+        <button type="button" class="oasis-faq-q">
+          <span>¿Cuánto tarda la respuesta?</span>
+          <span class="oasis-faq-icon">+</span>
+        </button>
+        <div class="oasis-faq-a">
+          Entre 24 y 48 horas hábiles como referencia, según la complejidad del caso y los plazos institucionales.
+        </div>
+      </div>
+      <div class="oasis-faq-item">
+        <button type="button" class="oasis-faq-q">
+          <span>¿Qué hago ante una urgencia en cursado o examen?</span>
+          <span class="oasis-faq-icon">+</span>
+        </button>
+        <div class="oasis-faq-a">
+          Acercate a la oficina del Centro en el Campus Norte durante los turnos de atención o escribinos por el Buzón FTA.
+        </div>
+      </div>
+    </div>
+
+    <!-- ATENCIÓN PRESENCIAL -->
+    <section id="atencion-presencial" class="oasis-cta-banner">
+      <div>
+        <h2>Atención presencial y canales oficiales</h2>
+        <p>📍 <strong>Campus Norte FTA:</strong> Av. Cárcano 3590, Bº Chateau Carreras, Córdoba.</p>
+        <p>🏛️ <strong>Sede Central UPC:</strong> Av. Pablo Ricchieri 1955 • Tel: (0351) 4430362.</p>
+        <p style="margin:0;">✉️ <strong>Digital:</strong> Buzón FTA, Instagram @ce.oasis.fta y Canal de WhatsApp.</p>
+      </div>
+      <div class="oasis-cta-actions">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn white">Abrir Buzón FTA ↗</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener" class="oasis-btn emerald" style="flex:1;padding:9px 14px;font-size:0.82rem;">WhatsApp</a>
+          <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener" class="oasis-btn ghost" style="flex:1;padding:9px 14px;font-size:0.82rem;">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const details = {
+      acad: "<strong>Trámites académicos:</strong> correlatividades, actas, inscripciones o revisión de notas. Indicá carrera, comisión y medio de contacto para seguimiento.",
+      catedras: "<strong>Cátedras y regímenes:</strong> asistencia, reprogramación de instancias o aplicación del Régimen Especial para estudiantes trabajadores/as.",
+      becas: "<strong>Becas y transporte:</strong> consultas sobre Boleto Educativo Cordobés, subsidios y servicios estudiantiles del CEFTA.",
+      propuestas: "<strong>Infraestructura e ideas:</strong> reportes de aulas/Wi-Fi, sugerencias anónimas o proyectos para la comunidad."
+    };
+    const tabs = [...document.querySelectorAll("#buzon-tabs .oasis-area-tab")];
+    const detail = document.getElementById("buzon-detail");
+    tabs.forEach(t => t.addEventListener("click", () => {
+      tabs.forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      detail.innerHTML = details[t.dataset.area] || "";
+    }));
+
+    document.querySelectorAll("#buzon-faq .oasis-faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+  })();
+</script>
