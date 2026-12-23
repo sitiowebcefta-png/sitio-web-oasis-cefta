@@ -1,0 +1,370 @@
+<style>
+  .oasis-acad-wrap {
+    --burgundy: #7a0e19;
+    --burgundy-dark: #5c0912;
+    --emerald: #0d6355;
+    --emerald-dark: #094a3f;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --border: #e3e5e9;
+    --text: #1c1e21;
+    --muted: #5a6069;
+
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+  .oasis-acad-wrap * { box-sizing: border-box; }
+  .oasis-acad-wrap h1, .oasis-acad-wrap h2, .oasis-acad-wrap h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* HERO */
+  .oasis-acad-hero {
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 64px 24px 52px;
+  }
+  .oasis-acad-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .oasis-acad-hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; margin: 0 0 12px; color: #fff; }
+  .oasis-acad-hero p.lead { font-size: 1.02rem; color: rgba(255,255,255,0.92); max-width: 780px; margin: 0 auto 26px; line-height: 1.55; }
+  .oasis-acad-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .oasis-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+  .oasis-btn.emerald { background: var(--emerald); color: #fff; }
+  .oasis-btn.emerald:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
+  .oasis-btn.white { background: #fff; color: var(--burgundy); }
+  .oasis-btn.white:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
+  .oasis-btn.ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .oasis-btn.ghost:hover { background: rgba(255,255,255,0.24); transform: translateY(-2px); }
+
+  .oasis-acad-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
+  .oasis-acad-wave svg { display: block; width: 100%; height: 66px; }
+
+  .oasis-acad-main { max-width: 1220px; margin: 0 auto; padding: 26px 24px 72px; text-align: left; }
+
+  .oasis-sec-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .oasis-sec-kicker {
+    display: block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--burgundy); margin-bottom: 4px;
+  }
+  .oasis-sec-title { font-size: clamp(1.45rem, 2.6vw, 1.95rem); font-weight: 800; margin: 0; }
+  .oasis-sec-sub { font-size: 0.94rem; color: var(--muted); margin: 4px 0 0; }
+
+  /* FILTRO */
+  .oasis-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .oasis-chip {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .oasis-chip.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+
+  /* GRILLAS */
+  .oasis-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 18px; margin-bottom: 22px; }
+  .oasis-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; margin-bottom: 28px; }
+
+  .oasis-card {
+    background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--burgundy);
+    border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .oasis-card.emerald-top { border-top-color: var(--emerald); }
+  .oasis-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+  .oasis-icon-box {
+    width: 46px; height: 46px; border-radius: 12px; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 12px;
+    background: #fdf2f3; color: var(--burgundy);
+  }
+  .oasis-card.emerald-top .oasis-icon-box { background: #e8f5f1; color: var(--emerald); }
+  .oasis-card h3 { font-size: 1.12rem; font-weight: 800; margin: 0 0 8px; }
+  .oasis-card p { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.52; }
+
+  .oasis-card-link {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%;
+    padding: 10px 14px; border-radius: 12px; font-size: 0.86rem; font-weight: 700;
+    text-decoration: none; border: 1.5px solid var(--burgundy); color: var(--burgundy); background: #fff;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .oasis-card-link:hover { background: var(--burgundy); color: #fff; }
+  .oasis-card.emerald-top .oasis-card-link { border-color: var(--emerald); color: var(--emerald); }
+  .oasis-card.emerald-top .oasis-card-link:hover { background: var(--emerald); color: #fff; }
+
+  .oasis-note-box {
+    background: #ffffff; border: 1px dashed #cbd2d9; border-radius: 14px;
+    padding: 14px 18px; font-size: 0.86rem; color: var(--muted); text-align: center;
+    margin-bottom: 42px;
+  }
+
+  /* FAQ ACORDEÓN */
+  .oasis-faq { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 40px; }
+  .oasis-faq-item + .oasis-faq-item { border-top: 1px solid var(--border); }
+  .oasis-faq-q {
+    width: 100%; text-align: left; background: none; border: none; padding: 18px 22px;
+    font-size: 0.96rem; font-weight: 700; color: var(--text); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .oasis-faq-a { display: none; padding: 0 22px 18px; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+  .oasis-faq-item.open .oasis-faq-a { display: block; }
+  .oasis-faq-item.open .oasis-faq-icon { transform: rotate(45deg); }
+  .oasis-faq-icon { font-size: 1.2rem; color: var(--burgundy); transition: transform 0.15s ease; }
+
+  /* BANNER FINAL */
+  .oasis-cta-banner {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d0d12 100%);
+    color: #fff; border-radius: 20px; padding: 34px 32px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+  }
+  .oasis-cta-banner h2 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 800; color: #fff; }
+  .oasis-cta-banner p { margin: 0 0 12px; color: rgba(255,255,255,0.85); max-width: 640px; font-size: 0.94rem; line-height: 1.5; }
+  .oasis-cta-meta { font-size: 0.84rem; color: rgba(255,255,255,0.78); line-height: 1.6; }
+  .oasis-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
+
+  @media (max-width: 720px) {
+    .oasis-grid-2, .oasis-grid-3 { grid-template-columns: 1fr; }
+    .oasis-cta-banner { padding: 26px 20px; }
+  }
+</style>
+
+<div class="oasis-acad-wrap">
+  <section class="oasis-acad-hero">
+    <span class="oasis-acad-badge">Gestión pedagógica y derechos estudiantiles • CEFTA</span>
+    <h1>Portal académico y apoyo estudiantil</h1>
+    <p class="lead">
+      Accedé al banco digital de apuntes, la biblioteca física, información sobre Becas Progresar y Boleto Educativo Cordobés, talleres formativos y canales directos de acompañamiento en la FTA (UPC).
+    </p>
+    <div class="oasis-acad-cta">
+      <a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener" class="oasis-btn emerald">Banco digital de apuntes ↗</a>
+      <a href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener" class="oasis-btn white">Biblioteca física ↗</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn ghost">Buzón FTA ↗</a>
+    </div>
+  </section>
+
+  <div class="oasis-acad-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <div class="oasis-acad-main">
+    <!-- BIBLIOTECA Y APUNTES -->
+    <div class="oasis-sec-head">
+      <div>
+        <span class="oasis-sec-kicker">Acceso democrático al material de estudio</span>
+        <h2 class="oasis-sec-title">Biblioteca Digital y Física</h2>
+        <p class="oasis-sec-sub">Apuntes, resúmenes y bibliografía recomendada por las cátedras de la FTA.</p>
+      </div>
+      <div class="oasis-filters" id="acad-filters">
+        <button type="button" class="oasis-chip active" data-cat="all">Todos</button>
+        <button type="button" class="oasis-chip" data-cat="digital">Digital</button>
+        <button type="button" class="oasis-chip" data-cat="fisica">Física</button>
+        <button type="button" class="oasis-chip" data-cat="tramites">Trámites</button>
+      </div>
+    </div>
+
+    <div class="oasis-grid-3" id="acad-grid">
+      <article class="oasis-card" data-cat="digital">
+        <div>
+          <div class="oasis-icon-box">📚</div>
+          <h3>Banco Digital de Apuntes</h3>
+          <p>Carpetas organizadas por carrera, año y materia para todas las tecnicaturas, la Licenciatura en Turismo y el cursillo de ingreso.</p>
+        </div>
+        <a class="oasis-card-link" href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener">Abrir Drive de apuntes →</a>
+      </article>
+
+      <article class="oasis-card emerald-top" data-cat="fisica">
+        <div>
+          <div class="oasis-icon-box">📖</div>
+          <h3>Biblioteca Física CEFTA</h3>
+          <p>Consultá el listado actualizado de libros y material impreso disponible en la oficina del Centro para préstamo estudiantil.</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener">Ver catálogo en planilla →</a>
+      </article>
+
+      <article class="oasis-card" data-cat="tramites">
+        <div>
+          <div class="oasis-icon-box">🗓️</div>
+          <h3>Calendario de Oficina</h3>
+          <p>Revisá los horarios presenciales de atención para retirar libros, hacer consultas académicas o acercar documentación.</p>
+        </div>
+        <a class="oasis-card-link" href="https://oasiscefta.odoo.com/calendario-de-oficina">Ver horarios de atención →</a>
+      </article>
+    </div>
+
+    <div class="oasis-note-box">
+      💡 <strong>Criterio pedagógico transparente:</strong> El repositorio se enfoca en resúmenes, apuntes y bibliografía obligatoria recomendada por las cátedras, sin modelos de examen, como insumo formalmente legitimado para el aprendizaje.
+    </div>
+
+    <!-- BECAS NACIONALES Y TRANSPORTE -->
+    <div class="oasis-sec-head">
+      <div>
+        <span class="oasis-sec-kicker">Información de programas externos (sin financiamiento propio del Centro)</span>
+        <h2 class="oasis-sec-title">Becas Progresar y Boleto Educativo Cordobés</h2>
+      </div>
+    </div>
+
+    <div class="oasis-grid-2">
+      <article class="oasis-card">
+        <div>
+          <div class="oasis-icon-box">🎓</div>
+          <h3>Becas Progresar (Ministerio de Educación)</h3>
+          <p>Programa nacional de acompañamiento económico para la continuidad de estudios superiores. El Centro de Estudiantes no administra ni financia becas propias: la inscripción, requisitos, fechas y pagos dependen exclusivamente del sitio oficial.</p>
+        </div>
+        <a class="oasis-card-link" href="https://www.argentina.gob.ar/educacion/progresar" target="_blank" rel="noopener">Ir al portal oficial Progresar →</a>
+      </article>
+
+      <article class="oasis-card emerald-top">
+        <div>
+          <div class="oasis-icon-box">🚌</div>
+          <h3>Boleto Educativo Cordobés (BEC)</h3>
+          <p>Orientación informativa para tramitar el beneficio provincial de transporte con CiDi Nivel 2 y condición de estudiante regular.</p>
+        </div>
+        <a class="oasis-card-link" href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener">Ir al instructivo oficial →</a>
+      </article>
+    </div>
+
+    <!-- FORMACIÓN Y PARTICIPACIÓN -->
+    <div class="oasis-sec-head">
+      <div>
+        <span class="oasis-sec-kicker">Formación complementaria y vida universitaria</span>
+        <h2 class="oasis-sec-title">Talleres y propuestas estudiantiles</h2>
+      </div>
+    </div>
+
+    <div class="oasis-grid-3">
+      <article class="oasis-card">
+        <div>
+          <div class="oasis-icon-box">🚑</div>
+          <h3>Primeros Auxilios y RCP</h3>
+          <p>Talleres prácticos con certificación orientados a guiado, hotelería, gastronomía y guardaparques.</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Proponer taller o actividad →</a>
+      </article>
+
+      <article class="oasis-card emerald-top">
+        <div>
+          <div class="oasis-icon-box">🤝</div>
+          <h3>Educación Sexual Integral (ESI)</h3>
+          <p>Jornadas de debate sobre ESI, derechos humanos, erradicación de violencias y perspectiva de género en la facultad.</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener">Consultar o proponer por Buzón FTA →</a>
+      </article>
+
+      <article class="oasis-card">
+        <div>
+          <div class="oasis-icon-box">🌿</div>
+          <h3>Campañas Ambientales y Verdes</h3>
+          <p>Participá en iniciativas sustentables, jornadas ambientales y emprendimientos con impacto positivo.</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeDNJ_MoZ0krwWTx7dhHrlI0aPnS1-CMO3i1lKlJrBDSU7NWQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Inscribirme a campañas →</a>
+      </article>
+    </div>
+
+    <!-- FAQ -->
+    <div class="oasis-sec-head">
+      <div>
+        <span class="oasis-sec-kicker">Dudas recurrentes</span>
+        <h2 class="oasis-sec-title">Preguntas frecuentes académicas</h2>
+      </div>
+    </div>
+
+    <div class="oasis-faq" id="acad-faq">
+      <div class="oasis-faq-item open">
+        <button type="button" class="oasis-faq-q">
+          <span>¿El Centro de Estudiantes otorga becas económicas propias?</span>
+          <span class="oasis-faq-icon">+</span>
+        </button>
+        <div class="oasis-faq-a">
+          No. El CEFTA no financia ni adjudica becas económicas propias. Para postulaciones, estados de trámite y requisitos vigentes consultá directamente <strong>Becas Progresar</strong> en el portal oficial del Estado nacional.
+        </div>
+      </div>
+      <div class="oasis-faq-item">
+        <button type="button" class="oasis-faq-q">
+          <span>¿Qué requisitos necesito para tramitar el Boleto Educativo Cordobés?</span>
+          <span class="oasis-faq-icon">+</span>
+        </button>
+        <div class="oasis-faq-a">
+          Contar con cuenta verificada en <strong>Ciudadano Digital (CiDi) Nivel 2</strong>, estar matriculado/a como estudiante regular en el ciclo lectivo actual y residir a más de 10 cuadras del establecimiento. El trámite se inicia en el portal oficial del Gobierno de Córdoba.
+        </div>
+      </div>
+      <div class="oasis-faq-item">
+        <button type="button" class="oasis-faq-q">
+          <span>¿Cómo pido un libro de la biblioteca física?</span>
+          <span class="oasis-faq-icon">+</span>
+        </button>
+        <div class="oasis-faq-a">
+          Revisá primero si está disponible en la planilla de la <strong>Biblioteca física</strong> y acercate a la oficina del CEFTA dentro de los horarios publicados en el <strong>Calendario de oficina</strong>.
+        </div>
+      </div>
+      <div class="oasis-faq-item">
+        <button type="button" class="oasis-faq-q">
+          <span>¿Puedo proponer un taller, charla o sumar apuntes?</span>
+          <span class="oasis-faq-icon">+</span>
+        </button>
+        <div class="oasis-faq-a">
+          ¡Sí! Usá el formulario de <strong>Proponer actividades</strong> para iniciativas formativas o escribinos por el <strong>Buzón FTA</strong> para compartir apuntes y sugerencias académicas.
+        </div>
+      </div>
+    </div>
+
+    <!-- BANNER FINAL -->
+    <section class="oasis-cta-banner">
+      <div>
+        <h2>Sedes de atención y mesa de ayuda</h2>
+        <p>Estamos para acompañarte en cada etapa de tu carrera. Acercate a la oficina del CEFTA o usá nuestros canales digitales.</p>
+        <div class="oasis-cta-meta">
+          📍 <strong>Campus Norte FTA:</strong> Av. Cárcano 3590, B° Chateau Carreras, Córdoba.<br>
+          🏛️ <strong>Sede Central UPC:</strong> Av. Pablo Ricchieri 1955 · Tel: (0351) 4430362.
+        </div>
+      </div>
+      <div class="oasis-cta-actions">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn white">Abrir Buzón FTA ↗</a>
+        <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="oasis-btn emerald">Ver Calendario de oficina</a>
+        <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener" class="oasis-btn ghost">Instagram @ce.oasis.fta</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const chips = [...document.querySelectorAll("#acad-filters .oasis-chip")];
+    const cards = [...document.querySelectorAll("#acad-grid .oasis-card")];
+    chips.forEach(ch => {
+      ch.addEventListener("click", () => {
+        chips.forEach(x => x.classList.remove("active"));
+        ch.classList.add("active");
+        const cat = ch.dataset.cat;
+        cards.forEach(card => {
+          card.style.display = (cat === "all" || card.dataset.cat === cat) ? "flex" : "none";
+        });
+      });
+    });
+
+    document.querySelectorAll("#acad-faq .oasis-faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+  })();
+</script>
