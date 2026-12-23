@@ -1,145 +1,1238 @@
 (function () {
+  // 1. Inyectar fuentes de Google si no existen
+  if (!document.getElementById("oasis-google-fonts")) {
+    const fontLink = document.createElement("link");
+    fontLink.id = "oasis-google-fonts";
+    fontLink.rel = "stylesheet";
+    fontLink.href =
+      "https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
+    document.head.appendChild(fontLink);
+  }
+
+  // 2. Inyectar estilos unificados (Header + Footer)
   const style = document.createElement("style");
+  style.id = "oasis-layout-styles";
   style.textContent = `
-    .oasis-header { --burgundy:#8f1422; --emerald:#0d7a68; --text-nav:#222226; --border-nav:#ececef; background:#fff; border-bottom:1px solid var(--border-nav); position:relative; z-index:1000; width:100%; font-family:"Plus Jakarta Sans",sans-serif; }
-    .oasis-header * { box-sizing:border-box; }
-    .oasis-h-top { display:flex; align-items:center; justify-content:center; padding:14px 20px 6px; position:relative; }
-    .oasis-h-logo img { max-height:44px; width:auto; display:block; }
-    .oasis-menu-toggle { display:none; position:absolute; right:20px; background:none; border:1px solid #d1d5db; border-radius:8px; padding:6px 10px; font-size:1.1rem; cursor:pointer; }
-    .oasis-nav { max-width:1280px; margin:0 auto; padding:0 16px; }
-    .oasis-nav-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 10px; }
-    .oasis-nav-item { position:relative; }
-    .oasis-nav-link { display:inline-flex; align-items:center; gap:5px; padding:12px 10px; color:var(--text-nav); text-decoration:none; font-size:0.9rem; font-weight:500; cursor:pointer; background:none; border:none; font-family:inherit; }
-    .oasis-nav-link:hover, .oasis-nav-item:hover > .oasis-nav-link { color:var(--burgundy); }
-    .oasis-dropdown { display:none; position:absolute; top:100%; left:0; min-width:240px; background:#fff; border:1px solid #e5e7eb; border-radius:6px; box-shadow:0 10px 25px rgba(0,0,0,0.12); padding:6px 0; margin:0; list-style:none; z-index:1001; }
-    .oasis-nav-item:hover > .oasis-dropdown, .oasis-nav-item.open > .oasis-dropdown { display:block; }
-    .oasis-dropdown li a { display:block; padding:9px 16px; color:#374151; text-decoration:none; font-size:0.88rem; }
-    .oasis-dropdown li a:hover { background:var(--burgundy); color:#fff; }
-    @media (max-width:900px) {
-      .oasis-h-top { justify-content:flex-start; padding:12px 16px; }
-      .oasis-menu-toggle { display:block; }
-      .oasis-nav { display:none; padding:8px 16px 16px; border-top:1px solid var(--border-nav); }
-      .oasis-nav.open { display:block; }
-      .oasis-nav-list { flex-direction:column; align-items:stretch; gap:0; }
-      .oasis-nav-link { width:100%; justify-content:space-between; padding:12px 4px; border-bottom:1px solid #f3f4f6; }
-      .oasis-dropdown { position:static; box-shadow:none; border:none; background:#f9fafb; padding-left:12px; }
+    /* ===== HEADER / MENÚ SUPERIOR ===== */
+    .oasis-header-wrap {
+      --oh-burgundy: #7a0e19;
+      --oh-burgundy-dark: #5c0912;
+      --oh-green: #0d6355;
+      --oh-green-dark: #094a40;
+      --oh-text: #1c1e21;
+      --oh-muted: #525860;
+      --oh-border: #e5e7eb;
+      --oh-soft: #f8f9fa;
+      --oh-surface: rgba(255, 255, 255, 0.94);
+
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background: var(--oh-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--oh-border);
+      box-shadow: 0 4px 20px rgba(17, 19, 24, 0.05);
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .oasis-footer { --burgundy:#8f1422; --emerald:#0d7a68; --bg-foot:#1b1b20; --surface-foot:#26262c; --border-foot:rgba(255,255,255,0.14); --muted-foot:#d1d5db; background:var(--bg-foot); color:#fff; width:100%; border-top:3px solid var(--burgundy); font-family:"Plus Jakarta Sans",sans-serif; }
-    .oasis-footer * { box-sizing:border-box; }
-    .oasis-footer-inner { max-width:1220px; margin:0 auto; padding:48px 24px 28px; }
-    .oasis-footer-grid { display:grid; grid-template-columns:1.25fr 1fr 1fr 1fr; gap:32px; margin-bottom:32px; }
-    .oasis-f-brand { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
-    .oasis-f-brand img { max-height:46px; border-radius:8px; }
-    .oasis-f-sede { font-size:0.82rem; color:#e5e7eb; padding:12px 14px; background:var(--surface-foot); border-left:3px solid var(--emerald); border-radius:10px; }
-    .oasis-f-sede a { color:#6ee7b7; text-decoration:none; font-weight:700; }
-    .oasis-f-col h5 { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border-foot); color:#fff; }
-    .oasis-f-links { list-style:none; padding:0; margin:0; display:grid; gap:9px; }
-    .oasis-f-links a { color:#e5e7eb; text-decoration:none; font-size:0.86rem; }
-    .oasis-footer-bottom { border-top:1px solid var(--border-foot); padding-top:18px; font-size:0.8rem; color:var(--muted-foot); }
-    @media (max-width:960px) { .oasis-footer-grid { grid-template-columns:1fr 1fr; } }
-    @media (max-width:580px) { .oasis-footer-grid { grid-template-columns:1fr; } }
+
+    .oasis-header-wrap *,
+    .oasis-header-wrap *::before,
+    .oasis-header-wrap *::after {
+      box-sizing: border-box;
+    }
+
+    .oasis-header-wrap a:focus-visible,
+    .oasis-header-wrap button:focus-visible,
+    .oasis-header-wrap input:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+    }
+
+    .oasis-header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .oasis-h-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+      border-radius: 10px;
+      padding: 2px 4px;
+      transition: transform 0.18s ease;
+    }
+    .oasis-h-logo:hover { transform: scale(1.02); }
+    .oasis-h-logo img {
+      height: 42px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .oasis-h-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .oasis-h-brand strong {
+      font-family: "Outfit", "Inter", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--oh-burgundy);
+      letter-spacing: -0.01em;
+    }
+    .oasis-h-brand span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--oh-green);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .oasis-nav {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      justify-content: center;
+    }
+    .oasis-nav-list {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .oasis-nav-item { position: relative; }
+
+    .oasis-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 0;
+      background: transparent;
+      color: var(--oh-text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .oasis-nav-link:hover,
+    .oasis-nav-item.open > .oasis-nav-link {
+      background: #fdf2f3;
+      color: var(--oh-burgundy);
+    }
+    .oasis-nav-link.is-active {
+      background: #fdf2f3;
+      color: var(--oh-burgundy);
+      box-shadow: inset 0 -2px 0 var(--oh-burgundy);
+    }
+    .oasis-caret {
+      display: inline-block;
+      font-size: 0.72rem;
+      transition: transform 0.2s ease;
+    }
+    .oasis-nav-item.open > .oasis-nav-link .oasis-caret {
+      transform: rotate(180deg);
+    }
+
+    .oasis-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 280px;
+      background: #ffffff;
+      border: 1px solid var(--oh-border);
+      border-top: 3px solid var(--oh-burgundy);
+      border-radius: 16px;
+      padding: 8px;
+      list-style: none;
+      margin: 0;
+      box-shadow: 0 18px 40px rgba(17, 19, 24, 0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px) scale(0.98);
+      transform-origin: top left;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s;
+      z-index: 1005;
+    }
+    .oasis-nav-item:last-child .oasis-dropdown {
+      left: auto;
+      right: 0;
+      transform-origin: top right;
+    }
+    .oasis-dropdown.cols-2 {
+      min-width: 460px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+    .oasis-nav-item.open > .oasis-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    .oasis-dropdown a {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--oh-text);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .oasis-dropdown a:hover {
+      background: var(--oh-soft);
+      transform: translateX(2px);
+    }
+    .oasis-dd-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #fdf2f3;
+      color: var(--oh-burgundy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .oasis-dropdown.green-accent { border-top-color: var(--oh-green); }
+    .oasis-dropdown.green-accent .oasis-dd-ico {
+      background: #eaf4f2;
+      color: var(--oh-green);
+    }
+    .oasis-dd-text strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--oh-text);
+      line-height: 1.25;
+    }
+    .oasis-dropdown a:hover .oasis-dd-text strong { color: var(--oh-burgundy); }
+    .oasis-dropdown.green-accent a:hover .oasis-dd-text strong { color: var(--oh-green); }
+    .oasis-dd-text small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--oh-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .oasis-h-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .oasis-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--oh-border);
+      background: #fff;
+      color: var(--oh-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .oasis-icon-btn:hover {
+      border-color: var(--oh-burgundy);
+      color: var(--oh-burgundy);
+      background: #fdf2f3;
+    }
+    .oasis-icon-btn[aria-expanded="true"] {
+      background: var(--oh-burgundy);
+      border-color: var(--oh-burgundy);
+      color: #fff;
+    }
+    .oasis-cta-buzon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--oh-green);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(13, 99, 85, 0.22);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .oasis-cta-buzon:hover {
+      background: var(--oh-green-dark);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .oasis-utility-bar {
+      display: none;
+      border-top: 1px solid var(--oh-border);
+      background: var(--oh-soft);
+      padding: 12px 20px;
+    }
+    .oasis-utility-bar.open {
+      display: block;
+      animation: oh-slide 0.2s ease;
+    }
+    @keyframes oh-slide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .oasis-utility-inner { max-width: 900px; margin: 0 auto; }
+    .oasis-quick-search-box { position: relative; }
+    .oasis-quick-search-input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--oh-text);
+    }
+    .oasis-quick-search-input:focus {
+      border-color: var(--oh-burgundy);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(122, 14, 25, 0.12);
+    }
+    .oasis-quick-search-ico {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--oh-muted);
+    }
+    .oasis-search-results {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .oasis-search-results a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #fff;
+      border: 1px solid var(--oh-border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--oh-text);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .oasis-search-results a:hover {
+      border-color: var(--oh-burgundy);
+      color: var(--oh-burgundy);
+      background: #fdf2f3;
+    }
+    .oasis-a11y-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .oasis-a11y-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .oasis-a11y-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--oh-text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .oasis-a11y-btn:hover { border-color: var(--oh-burgundy); color: var(--oh-burgundy); }
+    .oasis-a11y-btn.active { background: var(--oh-burgundy); color: #fff; border-color: var(--oh-burgundy); }
+
+    .oasis-menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--oh-border);
+      background: #fff;
+      color: var(--oh-burgundy);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+    .oasis-sr-only, .of-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1180px) {
+      .oasis-menu-toggle { display: inline-flex; }
+      .oasis-h-brand span { display: none; }
+      .oasis-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-top: 1px solid var(--oh-border);
+        border-bottom: 2px solid var(--oh-burgundy);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+        padding: 14px 20px 22px;
+        max-height: calc(100vh - 68px);
+        overflow-y: auto;
+        justify-content: flex-start;
+      }
+      .oasis-nav.open { display: block; animation: oh-slide 0.2s ease; }
+      .oasis-nav-list { flex-direction: column; align-items: stretch; gap: 4px; }
+      .oasis-nav-link { width: 100%; justify-content: space-between; padding: 11px 12px; font-size: 0.95rem; }
+      .oasis-dropdown,
+      .oasis-dropdown.cols-2 {
+        position: static;
+        min-width: 100%;
+        display: none;
+        grid-template-columns: 1fr;
+        box-shadow: none;
+        border: 0;
+        border-left: 3px solid var(--oh-burgundy);
+        border-radius: 0;
+        margin: 4px 0 8px 12px;
+        padding: 4px 0 4px 10px;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      .oasis-dropdown.green-accent { border-left-color: var(--oh-green); }
+      .oasis-nav-item.open > .oasis-dropdown { display: grid; }
+    }
+
+    @media (max-width: 520px) {
+      .oasis-cta-buzon .cta-txt { display: none; }
+      .oasis-cta-buzon::after { content: "Buzón"; }
+    }
+
+    /* ===== FOOTER / PIE DE PÁGINA ===== */
+    .oasis-footer {
+      --of-burgundy: #7a0e19;
+      --of-burgundy-hover: #991321;
+      --of-emerald: #0d6355;
+      --of-emerald-hover: #117a69;
+      --of-bg: #16171b;
+      --of-surface: #212228;
+      --of-border: rgba(255, 255, 255, 0.14);
+      --of-text: #ffffff;
+      --of-muted: #d1d5db;
+
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--of-bg) !important;
+      color: var(--of-text) !important;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      border-top: 4px solid var(--of-burgundy);
+      overflow-x: hidden;
+    }
+
+    .oasis-footer *,
+    .oasis-footer *::before,
+    .oasis-footer *::after {
+      box-sizing: border-box;
+    }
+
+    .oasis-footer h2,
+    .oasis-footer h3 {
+      font-family: "Outfit", "Inter", "Plus Jakarta Sans", sans-serif;
+      color: #ffffff !important;
+    }
+
+    .oasis-footer a:focus-visible,
+    .oasis-footer button:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .oasis-footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 52px 24px 28px;
+    }
+
+    .oasis-footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1fr;
+      gap: 34px;
+      margin-bottom: 36px;
+    }
+
+    .oasis-f-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      text-decoration: none !important;
+    }
+    .oasis-f-brand img {
+      max-height: 46px;
+      width: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    .oasis-f-brand-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff !important;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+    .oasis-f-brand-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: #9eead9 !important;
+      font-weight: 700;
+    }
+    .oasis-f-desc {
+      font-size: 0.87rem;
+      line-height: 1.6;
+      color: var(--of-muted) !important;
+      margin: 0 0 16px;
+    }
+
+    .oasis-f-sede {
+      font-size: 0.84rem;
+      color: #f3f4f6 !important;
+      line-height: 1.55;
+      padding: 14px 16px;
+      background: var(--of-surface);
+      border: 1px solid var(--of-border);
+      border-left: 4px solid var(--of-emerald);
+      border-radius: 12px;
+    }
+    .oasis-f-sede-row { margin: 0 0 6px 0; }
+    .oasis-f-sede-row:last-child { margin-bottom: 0; }
+    .oasis-f-sede a {
+      color: #86efac !important;
+      text-decoration: underline !important;
+      text-underline-offset: 3px;
+      font-weight: 700;
+    }
+    .oasis-f-sede a:hover { color: #ffffff !important; }
+
+    .oasis-f-copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #9eead9 !important;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 6px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .oasis-f-copy-btn:hover {
+      background: var(--of-emerald);
+      border-color: var(--of-emerald);
+      color: #ffffff !important;
+    }
+
+    .oasis-f-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e5e7eb;
+      margin-bottom: 6px;
+    }
+    .oasis-f-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .oasis-f-dot.open {
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+    }
+
+    .oasis-f-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .oasis-footer a.oasis-f-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      color: #ffffff !important;
+      background: var(--of-emerald) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .oasis-footer a.oasis-f-pill.burgundy { background: var(--of-burgundy) !important; }
+    .oasis-footer a.oasis-f-pill:hover {
+      background: var(--of-emerald-hover) !important;
+      transform: translateY(-2px);
+    }
+    .oasis-footer a.oasis-f-pill.burgundy:hover {
+      background: var(--of-burgundy-hover) !important;
+    }
+
+    .oasis-f-col h3 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #ffffff !important;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--of-border);
+    }
+    .oasis-f-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 9px;
+    }
+    .oasis-f-links a {
+      color: #e5e7eb !important;
+      text-decoration: none !important;
+      font-size: 0.87rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 0;
+      transition: color 0.16s ease, transform 0.16s ease;
+    }
+    .oasis-f-links a .of-link-txt {
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.16s ease;
+    }
+    .oasis-f-links a:hover {
+      color: #ffffff !important;
+      transform: translateX(4px);
+    }
+    .oasis-f-links a:hover .of-link-txt {
+      border-bottom-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .oasis-footer-bottom {
+      border-top: 1px solid var(--of-border);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--of-muted) !important;
+    }
+    .oasis-f-bottom-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .oasis-f-legal { display: flex; flex-wrap: wrap; gap: 16px; }
+    .oasis-f-legal a {
+      color: #e5e7eb !important;
+      text-decoration: underline !important;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255, 255, 255, 0.35) !important;
+    }
+    .oasis-f-legal a:hover {
+      color: #ffffff !important;
+      text-decoration-color: #ffffff !important;
+    }
+
+    .oasis-f-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--of-surface);
+      border: 1px solid var(--of-border);
+      color: #ffffff !important;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .oasis-f-top-btn:hover {
+      background: var(--of-burgundy);
+      border-color: var(--of-burgundy);
+      transform: translateY(-2px);
+    }
+
+    .oasis-f-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #111318;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 10000;
+    }
+    .oasis-f-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .oasis-footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .oasis-footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .oasis-footer-inner { padding: 40px 20px 24px; }
+      .oasis-footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .oasis-h-logo,
+      .oasis-nav-link,
+      .oasis-caret,
+      .oasis-dropdown,
+      .oasis-dropdown a,
+      .oasis-icon-btn,
+      .oasis-cta-buzon,
+      .oasis-f-links a,
+      .oasis-f-links a .of-link-txt,
+      .oasis-footer a.oasis-f-pill,
+      .oasis-f-copy-btn,
+      .oasis-f-top-btn,
+      .oasis-f-toast { transition: none; }
+      .oasis-utility-bar.open,
+      .oasis-nav.open { animation: none; }
+    }
   `;
   document.head.appendChild(style);
 
+  // 3. HTML del Header
   const headerHTML = `
-    <header class="oasis-header">
-      <div class="oasis-h-top">
-        <a href="index.html" class="oasis-h-logo">
-          <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo OASIS">
+    <header class="oasis-header-wrap" id="oasis-header">
+      <div class="oasis-header-inner">
+        <a href="index.html" class="oasis-h-logo" aria-label="CEFTA OASIS — Volver a la página de inicio">
+          <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="">
+          <div class="oasis-h-brand">
+            <strong>CEFTA OASIS</strong>
+            <span>FTA • UPC 2026–2027</span>
+          </div>
         </a>
-        <button class="oasis-menu-toggle" aria-label="Abrir menú" onclick="document.querySelector('.oasis-nav').classList.toggle('open')">☰</button>
+
+        <nav class="oasis-nav" id="oasis-nav" aria-label="Navegación principal del portal">
+          <ul class="oasis-nav-list">
+            <li class="oasis-nav-item">
+              <a href="index.html" class="oasis-nav-link">Inicio</a>
+            </li>
+
+            <li class="oasis-nav-item">
+              <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-institucional">
+                Institucional <span class="oasis-caret" aria-hidden="true">▾</span>
+              </button>
+              <ul class="oasis-dropdown cols-2" id="dd-institucional">
+                <li><a href="formula-ejecutiva.html"><span class="oasis-dd-ico" aria-hidden="true">🏛️</span><span class="oasis-dd-text"><strong>Fórmula Ejecutiva</strong><small>Presidencia, Sec. General y resoluciones</small></span></a></li>
+                <li><a href="calendario-de-oficina.html"><span class="oasis-dd-ico" aria-hidden="true">🗓️</span><span class="oasis-dd-text"><strong>Calendario de oficina</strong><small>Horarios de guardia y trámites</small></span></a></li>
+                <li><a href="cuerpo-de-delegados.html"><span class="oasis-dd-ico" aria-hidden="true">🤝</span><span class="oasis-dd-text"><strong>Cuerpo de Delegados</strong><small>Representación por carrera y curso</small></span></a></li>
+                <li><a href="asamblea-general.html"><span class="oasis-dd-ico" aria-hidden="true">📣</span><span class="oasis-dd-text"><strong>Asamblea General</strong><small>Órgano soberano de estudiantes</small></span></a></li>
+                <li><a href="estatuto-y-transparencia.html"><span class="oasis-dd-ico" aria-hidden="true">📜</span><span class="oasis-dd-text"><strong>Estatuto y transparencia</strong><small>Articulado oficial y descargas</small></span></a></li>
+                <li><a href="noticias-y-novedades.html"><span class="oasis-dd-ico" aria-hidden="true">📰</span><span class="oasis-dd-text"><strong>Noticias y novedades</strong><small>Comunicados y anuncios recientes</small></span></a></li>
+                <li><a href="archivo-historico.html"><span class="oasis-dd-ico" aria-hidden="true">🕰️</span><span class="oasis-dd-text"><strong>Archivo Histórico</strong><small>Hitos y memoria institucional</small></span></a></li>
+              </ul>
+            </li>
+
+            <li class="oasis-nav-item">
+              <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-secretarias">
+                Secretarías <span class="oasis-caret" aria-hidden="true">▾</span>
+              </button>
+              <ul class="oasis-dropdown cols-2 green-accent" id="dd-secretarias">
+                <li><a href="asuntos-estudiantiles.html"><span class="oasis-dd-ico" aria-hidden="true">🎓</span><span class="oasis-dd-text"><strong>Asuntos Estudiantiles</strong><small>Becas, cursado y defensa gremial</small></span></a></li>
+                <li><a href="ambiente.html"><span class="oasis-dd-ico" aria-hidden="true">🌿</span><span class="oasis-dd-text"><strong>Ambiente</strong><small>Sustentabilidad y territorio</small></span></a></li>
+                <li><a href="prensa-y-difusion.html"><span class="oasis-dd-ico" aria-hidden="true">📢</span><span class="oasis-dd-text"><strong>Prensa y Difusión</strong><small>Comunicación oficial y redes</small></span></a></li>
+                <li><a href="finanzas.html"><span class="oasis-dd-ico" aria-hidden="true">💼</span><span class="oasis-dd-text"><strong>Finanzas</strong><small>Balances y control patrimonial</small></span></a></li>
+                <li><a href="actas.html"><span class="oasis-dd-ico" aria-hidden="true">🗂️</span><span class="oasis-dd-text"><strong>Actas</strong><small>Registro formal y archivo</small></span></a></li>
+                <li><a href="recreacion-y-cultura.html"><span class="oasis-dd-ico" aria-hidden="true">🎨</span><span class="oasis-dd-text"><strong>Recreación y Cultura</strong><small>Eventos, talleres y deporte</small></span></a></li>
+              </ul>
+            </li>
+
+            <li class="oasis-nav-item">
+              <a href="ingreso-2027.html" class="oasis-nav-link">Ingreso 2027</a>
+            </li>
+
+            <li class="oasis-nav-item">
+              <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-sesiones">
+                Sesiones en vivo <span class="oasis-caret" aria-hidden="true">▾</span>
+              </button>
+              <ul class="oasis-dropdown" id="dd-sesiones">
+                <li><a href="votaciones-asambleas-generales.html"><span class="oasis-dd-ico" aria-hidden="true">🗳️</span><span class="oasis-dd-text"><strong>Asambleas Generales</strong><small>Tablero de votaciones en vivo</small></span></a></li>
+                <li><a href="votaciones-comision-directiva.html"><span class="oasis-dd-ico" aria-hidden="true">⚖️</span><span class="oasis-dd-text"><strong>Comisión Directiva</strong><small>Sesiones, quórum y mayoría</small></span></a></li>
+              </ul>
+            </li>
+
+            <li class="oasis-nav-item">
+              <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-vida">
+                Vida estudiantil <span class="oasis-caret" aria-hidden="true">▾</span>
+              </button>
+              <ul class="oasis-dropdown green-accent" id="dd-vida">
+                <li><a href="calendario-2027.html"><span class="oasis-dd-ico" aria-hidden="true">📅</span><span class="oasis-dd-text"><strong>Calendario 2027</strong><small>Fechas académicas y mesas</small></span></a></li>
+                <li><a href="carreras.html"><span class="oasis-dd-ico" aria-hidden="true">🧭</span><span class="oasis-dd-text"><strong>Carreras</strong><small>Oferta académica y planes</small></span></a></li>
+                <li><a href="reglamento-general-de-cursado.html"><span class="oasis-dd-ico" aria-hidden="true">📘</span><span class="oasis-dd-text"><strong>Reglamento de Cursado</strong><small>Condiciones y correlatividades</small></span></a></li>
+                <li><a href="bienestar-y-servicios.html"><span class="oasis-dd-ico" aria-hidden="true">🚌</span><span class="oasis-dd-text"><strong>Bienestar y servicios</strong><small>Becas, boleto y protocolo UPC</small></span></a></li>
+                <li><a href="feria-emprendedora.html"><span class="oasis-dd-ico" aria-hidden="true">🛍️</span><span class="oasis-dd-text"><strong>Feria Emprendedora</strong><small>Catálogo e inscripción</small></span></a></li>
+              </ul>
+            </li>
+
+            <li class="oasis-nav-item">
+              <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-herramientas">
+                Herramientas <span class="oasis-caret" aria-hidden="true">▾</span>
+              </button>
+              <ul class="oasis-dropdown cols-2" id="dd-herramientas">
+                <li><a href="guia-de-idiomas.html"><span class="oasis-dd-ico" aria-hidden="true">🗣️</span><span class="oasis-dd-text"><strong>Guía de idiomas</strong><small>Recursos y acreditación</small></span></a></li>
+                <li><a href="calculadora-de-asistencia.html"><span class="oasis-dd-ico" aria-hidden="true">🧮</span><span class="oasis-dd-text"><strong>Calculadora de asistencia</strong><small>Calculá tu % de regularidad</small></span></a></li>
+                <li><a href="simulador-avance-carrera.html"><span class="oasis-dd-ico" aria-hidden="true">📈</span><span class="oasis-dd-text"><strong>Simulador de avance</strong><small>Seguimiento de materias aprobadas</small></span></a></li>
+                <li><a href="portal-academico-y-apuntes.html"><span class="oasis-dd-ico" aria-hidden="true">📂</span><span class="oasis-dd-text"><strong>Banco de apuntes</strong><small>Bibliografía y programas</small></span></a></li>
+                <li><a href="biblioteca-del-centro.html"><span class="oasis-dd-ico" aria-hidden="true">📚</span><span class="oasis-dd-text"><strong>Biblioteca del Centro</strong><small>Préstamo de material físico</small></span></a></li>
+                <li><a href="colectivos.html"><span class="oasis-dd-ico" aria-hidden="true">🚏</span><span class="oasis-dd-text"><strong>Colectivos</strong><small>Líneas hacia la FTA</small></span></a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="oasis-h-actions">
+          <button type="button" class="oasis-icon-btn" id="oh-btn-search" aria-label="Buscar sección en el portal" aria-expanded="false" aria-controls="oh-panel-search" title="Buscar en el portal">
+            <span aria-hidden="true">🔍</span>
+          </button>
+          <button type="button" class="oasis-icon-btn" id="oh-btn-a11y" aria-label="Opciones de accesibilidad y tamaño de texto" aria-expanded="false" aria-controls="oh-panel-a11y" title="Accesibilidad">
+            <span aria-hidden="true">Aa</span>
+          </button>
+          <a href="buzon-fta.html" class="oasis-cta-buzon">
+            <span aria-hidden="true">📩</span>
+            <span class="cta-txt">Buzón FTA</span>
+          </a>
+          <button type="button" class="oasis-menu-toggle" id="oh-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="oasis-nav">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
       </div>
-      <nav class="oasis-nav">
-        <ul class="oasis-nav-list">
-          <li class="oasis-nav-item"><a href="index.html" class="oasis-nav-link">Inicio</a></li>
-          <li class="oasis-nav-item">
-            <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Institucional ▾</button>
-            <ul class="oasis-dropdown">
-              <li><a href="formula-ejecutiva.html">Fórmula Ejecutiva</a></li>
-              <li><a href="calendario-de-oficina.html">Calendario de oficina</a></li>
-              <li><a href="cuerpo-de-delegados.html">Cuerpo de Delegados</a></li>
-              <li><a href="asamblea-general.html">Asamblea General de Estudiantes</a></li>
-              <li><a href="estatuto-y-transparencia.html">Estatuto y transparencia</a></li>
-              <li><a href="noticias-y-novedades.html">Noticias y novedades</a></li>
-              <li><a href="archivo-historico.html">Archivo Histórico</a></li>
-            </ul>
-          </li>
-          <li class="oasis-nav-item">
-            <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Secretarías ▾</button>
-            <ul class="oasis-dropdown">
-              <li><a href="asuntos-estudiantiles.html">Asuntos Estudiantiles</a></li>
-              <li><a href="ambiente.html">Ambiente</a></li>
-              <li><a href="prensa-y-difusion.html">Prensa y Difusión</a></li>
-              <li><a href="finanzas.html">Finanzas</a></li>
-              <li><a href="actas.html">Actas</a></li>
-              <li><a href="recreacion-y-cultura.html">Recreación y Cultura</a></li>
-            </ul>
-          </li>
-          <li class="oasis-nav-item"><a href="ingreso-2027.html" class="oasis-nav-link">Ingreso 2027</a></li>
-          <li class="oasis-nav-item">
-            <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Sesiones y Asambleas en vivo ▾</button>
-            <ul class="oasis-dropdown">
-              <li><a href="votaciones-asambleas-generales.html">Votaciones Asambleas Generales</a></li>
-              <li><a href="votaciones-comision-directiva.html">Votaciones Sesiones de la Comisión Directiva</a></li>
-            </ul>
-          </li>
-          <li class="oasis-nav-item">
-            <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Vida estudiantil ▾</button>
-            <ul class="oasis-dropdown">
-              <li><a href="calendario-2027.html">Calendario 2027</a></li>
-              <li><a href="carreras.html">Carreras</a></li>
-              <li><a href="reglamento-general-de-cursado.html">Reglamento General de Cursado</a></li>
-              <li><a href="bienestar-y-servicios.html">Bienestar y servicios</a></li>
-              <li><a href="feria-emprendedora.html">Feria Emprendedora</a></li>
-            </ul>
-          </li>
-          <li class="oasis-nav-item">
-            <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Herramientas ▾</button>
-            <ul class="oasis-dropdown">
-              <li><a href="guia-de-idiomas.html">Guía de idiomas</a></li>
-              <li><a href="calculadora-de-asistencia.html">Calculadora de asistencia</a></li>
-              <li><a href="simulador-avance-carrera.html">Simulador de avance de carrera</a></li>
-              <li><a href="portal-academico-y-apuntes.html">Portal académico y apuntes</a></li>
-              <li><a href="biblioteca-del-centro.html">Biblioteca del Centro</a></li>
-              <li><a href="colectivos.html">Colectivos</a></li>
-            </ul>
-          </li>
-          <li class="oasis-nav-item">
-            <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Atención y contactos ▾</button>
-            <ul class="oasis-dropdown">
-              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener">Buzón FTA</a></li>
-            </ul>
-          </li>
-        </ul>
-      </nav>
+
+      <div class="oasis-utility-bar" id="oh-panel-search" role="region" aria-label="Buscador rápido del portal">
+        <div class="oasis-utility-inner">
+          <div class="oasis-quick-search-box">
+            <label for="oh-search-input" class="oasis-sr-only">Buscar sección o herramienta del portal</label>
+            <span class="oasis-quick-search-ico" aria-hidden="true">🔍</span>
+            <input type="search" id="oh-search-input" class="oasis-quick-search-input" placeholder="¿Qué estás buscando? (ej: apuntes, becas, estatuto, colectivos, simulador...)">
+          </div>
+          <div class="oasis-search-results" id="oh-search-results" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="oasis-utility-bar" id="oh-panel-a11y" role="region" aria-label="Herramientas de accesibilidad">
+        <div class="oasis-utility-inner oasis-a11y-row">
+          <strong style="font-size:0.88rem; color:var(--oh-text);">Tamaño de lectura en el portal:</strong>
+          <div class="oasis-a11y-btns">
+            <button type="button" class="oasis-a11y-btn" data-font="100">Normal (100%)</button>
+            <button type="button" class="oasis-a11y-btn" data-font="112">Grande (112%)</button>
+            <button type="button" class="oasis-a11y-btn" data-font="125">Muy grande (125%)</button>
+          </div>
+        </div>
+      </div>
     </header>
   `;
 
+  // 4. HTML del Footer
   const footerHTML = `
-    <footer class="oasis-footer">
+    <footer class="oasis-footer" aria-label="Pie de página del Portal Estudiantil CEFTA OASIS">
       <div class="oasis-footer-inner">
         <div class="oasis-footer-grid">
           <div>
-            <div class="oasis-f-brand">
-              <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo OASIS">
-              <div><strong>CEFTA • OASIS</strong><br><span style="font-size:0.78rem;color:#d1d5db;">Gestión 2026–2027</span></div>
-            </div>
+            <a href="index.html" class="oasis-f-brand" aria-label="CEFTA OASIS — Ir a la página principal">
+              <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="" loading="lazy">
+              <div>
+                <h2 class="oasis-f-brand-title">CEFTA • OASIS</h2>
+                <span class="oasis-f-brand-sub">Gestión 2026–2027</span>
+              </div>
+            </a>
+            <p class="oasis-f-desc">
+              Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC). Representación gremial, transparencia y comunidad activa.
+            </p>
+
             <div class="oasis-f-sede">
-              📍 <strong>Sede FTA:</strong> Av. Cárcano 3590, Córdoba.<br>
-              🕒 <a href="calendario-de-oficina.html">Calendario de oficina →</a>
+              <div class="oasis-f-live">
+                <span class="oasis-f-dot" id="of-office-dot" aria-hidden="true"></span>
+                <span id="of-office-status">Atención L a V: 9–12 y 14–17 hs (Córdoba)</span>
+              </div>
+              <p class="oasis-f-sede-row">
+                <span aria-hidden="true">📍 </span><strong>Sede FTA:</strong> Av. Cárcano 3590, Bº Chateau Carreras, Córdoba.
+                <button type="button" class="oasis-f-copy-btn" id="of-copy-addr">Copiar dirección</button>
+              </p>
+              <p class="oasis-f-sede-row">
+                <span aria-hidden="true">🕒 </span><strong>Oficina:</strong> <a href="https://oasiscefta.odoo.com/calendario-de-oficina">Ver calendario de oficina <span aria-hidden="true">→</span></a>
+              </p>
+            </div>
+
+            <div class="oasis-f-actions">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oasis-f-pill burgundy">
+                <span aria-hidden="true">✉️</span> Buzón FTA <span class="of-sr-only">(abre en una nueva pestaña)</span>
+              </a>
+              <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="oasis-f-pill">
+                <span aria-hidden="true">💬</span> Escribinos por WhatsApp <span class="of-sr-only">(abre en una nueva pestaña)</span>
+              </a>
             </div>
           </div>
-          <div class="oasis-f-col"><h5>Institucional</h5><ul class="oasis-f-links"><li><a href="formula-ejecutiva.html">Fórmula Ejecutiva</a></li><li><a href="cuerpo-de-delegados.html">Cuerpo de Delegados</a></li><li><a href="estatuto-y-transparencia.html">Estatuto y transparencia</a></li></ul></div>
-          <div class="oasis-f-col"><h5>Comunidad</h5><ul class="oasis-f-links"><li><a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener">Canal de WhatsApp</a></li><li><a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener">@ce.oasis.fta</a></li></ul></div>
-          <div class="oasis-f-col"><h5>Contacto</h5><ul class="oasis-f-links"><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener">Buzón FTA</a></li><li><a href="index.html">Inicio</a></li></ul></div>
+
+          <nav class="oasis-f-col" aria-labelledby="of-col-recursos">
+            <h3 id="of-col-recursos">Recursos y Vida Estudiantil</h3>
+            <ul class="oasis-f-links">
+              <li><a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📂</span><span class="of-link-txt">Banco digital de apuntes</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📚</span><span class="of-link-txt">Biblioteca física</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🚌</span><span class="of-link-txt">Boleto Educativo</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🛍️</span><span class="of-link-txt">Stand en la Feria</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdiixcYeyiHQ8PVOHu0whdPCzYEK4VBvl89mFRxp2VG2kCjkg/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌱</span><span class="of-link-txt">Emprendimientos verdes</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+            </ul>
+          </nav>
+
+          <nav class="oasis-f-col" aria-labelledby="of-col-comunidad">
+            <h3 id="of-col-comunidad">Participación y Comunidad</h3>
+            <ul class="oasis-f-links">
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeDNJ_MoZ0krwWTx7dhHrlI0aPnS1-CMO3i1lKlJrBDSU7NWQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">♻️</span><span class="of-link-txt">Campañas ambientales</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💡</span><span class="of-link-txt">Proponer actividades</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdG0l9a3HFy0gaZEZxi44JBQEifYUAn_iuwB6t-EyL11ET8MA/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⚽</span><span class="of-link-txt">Equipos FTA</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📢</span><span class="of-link-txt">Canal de WhatsApp</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📷</span><span class="of-link-txt">Instagram @ce.oasis.fta</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+            </ul>
+          </nav>
+
+          <nav class="oasis-f-col" aria-labelledby="of-col-transparencia">
+            <h3 id="of-col-transparencia">Transparencia y Actas</h3>
+            <ul class="oasis-f-links">
+              <li><a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📜</span><span class="of-link-txt">Estatuto</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📊</span><span class="of-link-txt">Balances</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📖</span><span class="of-link-txt">Libro de Actas digital</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📝</span><span class="of-link-txt">Solicitud de actas</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+            </ul>
+          </nav>
         </div>
-        <div class="oasis-footer-bottom">© 2026 CEFTA – Universidad Provincial de Córdoba. Gestión OASIS.</div>
+
+        <div class="oasis-footer-bottom">
+          <span>© 2026 Centro de Estudiantes de la Facultad de Turismo y Ambiente (CEFTA) – Universidad Provincial de Córdoba. Gestión OASIS.</span>
+          <div class="oasis-f-bottom-right">
+            <div class="oasis-f-legal">
+              <a href="/privacy">Protección de Datos y Términos</a>
+            </div>
+            <button type="button" class="oasis-f-top-btn" id="of-scroll-top" aria-label="Volver al inicio de la página">
+              <span aria-hidden="true">↑</span> Volver arriba
+            </button>
+          </div>
+        </div>
       </div>
+
+      <div class="oasis-f-toast" id="of-toast" role="status" aria-live="polite"></div>
     </footer>
   `;
 
+  // 5. Inyectar en los slots
   const hSlot = document.getElementById("oasis-header-slot");
   const fSlot = document.getElementById("oasis-footer-slot");
   if (hSlot) hSlot.innerHTML = headerHTML;
   if (fSlot) fSlot.innerHTML = footerHTML;
+
+  // 6. Lógica del Header
+  const header = document.getElementById("oasis-header");
+  if (header) {
+    const nav = document.getElementById("oasis-nav");
+    const menuToggle = document.getElementById("oh-menu-toggle");
+    const dropdownItems = Array.from(header.querySelectorAll(".oasis-nav-item")).filter(
+      (li) => li.querySelector(".oasis-dropdown")
+    );
+
+    const currentFile = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    header.querySelectorAll(".oasis-nav a[href]").forEach((link) => {
+      const href = link.getAttribute("href").toLowerCase();
+      if (href === currentFile) {
+        link.classList.add("is-active");
+        link.setAttribute("aria-current", "page");
+        const parentItem = link.closest(".oasis-nav-item");
+        if (parentItem) {
+          const parentBtn = parentItem.querySelector("button.oasis-nav-link");
+          if (parentBtn) parentBtn.classList.add("is-active");
+        }
+      }
+    });
+
+    function closeAllDropdowns(exceptItem) {
+      dropdownItems.forEach((item) => {
+        if (item !== exceptItem) {
+          item.classList.remove("open");
+          const btn = item.querySelector("button.oasis-nav-link");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    dropdownItems.forEach((item) => {
+      const btn = item.querySelector("button.oasis-nav-link");
+      if (!btn) return;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !item.classList.contains("open");
+        closeAllDropdowns(item);
+        item.classList.toggle("open", willOpen);
+        btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+    });
+
+    if (menuToggle && nav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+        );
+      });
+    }
+
+    const btnSearch = document.getElementById("oh-btn-search");
+    const panelSearch = document.getElementById("oh-panel-search");
+    const searchInput = document.getElementById("oh-search-input");
+    const searchResults = document.getElementById("oh-search-results");
+    const btnA11y = document.getElementById("oh-btn-a11y");
+    const panelA11y = document.getElementById("oh-panel-a11y");
+
+    function toggleUtility(btn, panel, otherBtn, otherPanel) {
+      const willOpen = !panel.classList.contains("open");
+      if (otherPanel) otherPanel.classList.remove("open");
+      if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+      panel.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      return willOpen;
+    }
+
+    if (btnSearch && panelSearch) {
+      btnSearch.addEventListener("click", () => {
+        const opened = toggleUtility(btnSearch, panelSearch, btnA11y, panelA11y);
+        if (opened && searchInput) searchInput.focus();
+      });
+    }
+
+    if (btnA11y && panelA11y) {
+      btnA11y.addEventListener("click", () => {
+        toggleUtility(btnA11y, panelA11y, btnSearch, panelSearch);
+      });
+    }
+
+    const navLinksData = Array.from(
+      header.querySelectorAll("#oasis-nav a[href], .oasis-cta-buzon")
+    ).map((a) => ({
+      title: (a.querySelector("strong") ? a.querySelector("strong").textContent : a.textContent).trim(),
+      desc: a.querySelector("small") ? a.querySelector("small").textContent.trim() : "Acceso directo",
+      href: a.getAttribute("href"),
+    }));
+
+    function renderSearchResults(query) {
+      if (!searchResults) return;
+      const q = query.trim().toLowerCase();
+      searchResults.replaceChildren();
+      if (!q) return;
+
+      const matches = navLinksData.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        const emptyMsg = document.createElement("span");
+        emptyMsg.style.cssText = "font-size:0.84rem; color:#525860; padding:6px 0;";
+        emptyMsg.textContent =
+          'No encontramos esa sección. Probá con "apuntes", "becas", "estatuto" o "colectivos".';
+        searchResults.appendChild(emptyMsg);
+        return;
+      }
+
+      matches.slice(0, 8).forEach((m) => {
+        const link = document.createElement("a");
+        link.href = m.href;
+        const label = document.createElement("span");
+        label.textContent = m.title;
+        link.appendChild(label);
+        searchResults.appendChild(link);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => renderSearchResults(e.target.value));
+    }
+
+    const a11yBtns = header.querySelectorAll(".oasis-a11y-btn");
+    function setFontSize(pct) {
+      const valid = ["100", "112", "125"].includes(String(pct)) ? String(pct) : "100";
+      document.documentElement.style.fontSize = valid + "%";
+      try { localStorage.setItem("oasis_font_pct", valid); } catch (e) {}
+      a11yBtns.forEach((b) => b.classList.toggle("active", b.dataset.font === valid));
+    }
+
+    const savedPct = (() => {
+      try { return localStorage.getItem("oasis_font_pct"); } catch (e) { return null; }
+    })() || "100";
+    setFontSize(savedPct);
+    a11yBtns.forEach((b) => b.addEventListener("click", () => setFontSize(b.dataset.font)));
+
+    document.addEventListener("click", (e) => {
+      if (!header.contains(e.target)) closeAllDropdowns(null);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAllDropdowns(null);
+        if (panelSearch) panelSearch.classList.remove("open");
+        if (btnSearch) btnSearch.setAttribute("aria-expanded", "false");
+        if (panelA11y) panelA11y.classList.remove("open");
+        if (btnA11y) btnA11y.setAttribute("aria-expanded", "false");
+        if (nav && nav.classList.contains("open")) {
+          nav.classList.remove("open");
+          if (menuToggle) {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.focus();
+          }
+        }
+      }
+    });
+  }
+
+  // 7. Lógica del Footer
+  const dot = document.getElementById("of-office-dot");
+  const statusTxt = document.getElementById("of-office-status");
+  if (dot && statusTxt) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Argentina/Cordoba",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      const isWeekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(map.weekday);
+      const hour = parseInt(map.hour, 10) % 24;
+      const mins = hour * 60 + parseInt(map.minute, 10);
+      const isOpen = isWeekday && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
+      if (isOpen) {
+        dot.classList.add("open");
+        statusTxt.textContent = "Oficina abierta ahora (L a V 9–12 y 14–17 hs)";
+      } else {
+        statusTxt.textContent = "Oficina cerrada ahora (L a V 9–12 y 14–17 hs)";
+      }
+    } catch (e) {}
+  }
+
+  const copyBtn = document.getElementById("of-copy-addr");
+  const toast = document.getElementById("of-toast");
+  let toastTimer;
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      const address = "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba";
+      const onCopied = () => {
+        const prev = copyBtn.dataset.prev || copyBtn.textContent;
+        copyBtn.dataset.prev = prev;
+        copyBtn.textContent = "¡Copiada!";
+        showToast("¡Dirección de la sede copiada!");
+        clearTimeout(copyBtn._timer);
+        copyBtn._timer = setTimeout(() => { copyBtn.textContent = prev; }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(address)
+          .then(onCopied)
+          .catch(() => showToast("No se pudo copiar"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = address;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); onCopied(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  const topBtn = document.getElementById("of-scroll-top");
+  if (topBtn) {
+    topBtn.addEventListener("click", () => {
+      const reduceMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
 })();
