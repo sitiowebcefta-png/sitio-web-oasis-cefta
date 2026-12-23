@@ -1,751 +1,1202 @@
-<style>
-  .oasis-home-full {
-    --oasis-burgundy: #7a0e19;
-    --oasis-burgundy-dark: #5c0912;
-    --oasis-green: #0d6355;
-    --oasis-green-dark: #094a40;
-    --oasis-text: #1c1e21;
-    --oasis-muted: #5a6069;
-    --oasis-border: #e5e7eb;
-    --oasis-bg: #ffffff;
-    --oasis-soft: #f7f7f8;
-    --oasis-dark: #1a1a1a;
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    color: var(--oasis-text);
-    background: var(--oasis-bg);
-    width: 100vw;
-    position: relative;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    overflow-x: hidden;
-  }
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEFTA • OASIS — Centro de Estudiantes FTA (UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #ffffff;
+    }
 
-  .oasis-home-full * { box-sizing: border-box; }
+    /* ===== HEADER / MENÚ SUPERIOR ===== */
+    .oasis-header {
+      --burgundy: #8f1422;
+      --emerald: #0d7a68;
+      --text-nav: #222226;
+      --border-nav: #ececef;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-nav);
+      position: relative;
+      z-index: 1000;
+      width: 100%;
+    }
+    .oasis-header * { box-sizing: border-box; }
 
-  .oasis-home-full h1,
-  .oasis-home-full h2,
-  .oasis-home-full h3,
-  .oasis-home-full h4 {
-    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
-  }
+    .oasis-h-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px 6px;
+      position: relative;
+    }
+    .oasis-h-logo img {
+      max-height: 44px;
+      width: auto;
+      display: block;
+    }
+    .oasis-menu-toggle {
+      display: none;
+      position: absolute;
+      right: 20px;
+      background: none;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text-nav);
+    }
 
-  .ohf-container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
-  .ohf-sec { padding: 72px 0; }
-  .ohf-sec-white { background: #ffffff; }
-  .ohf-sec-soft { background: #f8f9fa; }
-  .ohf-sec-dark { background: var(--oasis-dark); color: #ffffff; }
+    .oasis-nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .oasis-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 4px 10px;
+    }
+    .oasis-nav-item {
+      position: relative;
+    }
+    .oasis-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 12px 10px;
+      color: var(--text-nav);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      transition: color 0.15s ease;
+    }
+    .oasis-nav-link:hover,
+    .oasis-nav-item:hover > .oasis-nav-link {
+      color: var(--burgundy);
+    }
+    .oasis-caret {
+      font-size: 0.65rem;
+      opacity: 0.7;
+    }
 
-  /* HERO BORDÓ */
-  .ohf-hero {
-    width: 100%;
-    background: var(--oasis-burgundy);
-    color: #ffffff;
-    text-align: center;
-    padding: 76px 24px 68px 24px;
-  }
-  .ohf-hero-inner { max-width: 860px; margin: 0 auto; }
-  .ohf-logo { max-height: 112px; width: auto; margin: 0 auto 20px auto; display: block; transition: transform 0.25s ease; }
-  .ohf-logo:hover { transform: scale(1.04); }
+    .oasis-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 240px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      padding: 6px 0;
+      margin: 0;
+      list-style: none;
+      z-index: 1001;
+    }
+    .oasis-nav-item:hover > .oasis-dropdown,
+    .oasis-nav-item.open > .oasis-dropdown {
+      display: block;
+    }
+    .oasis-dropdown li a {
+      display: block;
+      padding: 9px 16px;
+      color: #374151;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .oasis-dropdown li a:hover {
+      background: var(--burgundy);
+      color: #ffffff;
+    }
 
-  .ohf-badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
-  .ohf-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: #ffffff; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
-    padding: 6px 15px; border-radius: 999px;
-  }
-  .ohf-live-pill {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 0.78rem; font-weight: 700; color: #ffffff;
-    background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
-    padding: 6px 14px; border-radius: 999px; text-decoration: none; transition: background 0.15s ease;
-  }
-  .ohf-live-pill:hover { background: rgba(0,0,0,0.36); color: #ffffff; }
-  .ohf-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
-  .ohf-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); }
+    @media (max-width: 900px) {
+      .oasis-h-top { justify-content: flex-start; padding: 12px 16px; }
+      .oasis-menu-toggle { display: block; }
+      .oasis-nav { display: none; padding: 8px 16px 16px; border-top: 1px solid var(--border-nav); }
+      .oasis-nav.open { display: block; }
+      .oasis-nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+      .oasis-nav-link { width: 100%; justify-content: space-between; padding: 12px 4px; border-bottom: 1px solid #f3f4f6; }
+      .oasis-dropdown { position: static; box-shadow: none; border: none; background: #f9fafb; padding-left: 12px; }
+    }
 
-  .ohf-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px 0; color: #ffffff; letter-spacing: -0.02em; }
-  .ohf-hero-sub { font-size: 1.18rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
-  .ohf-hero-lead { font-size: 1.02rem; line-height: 1.55; color: rgba(255,255,255,0.9); max-width: 680px; margin: 0 auto 28px auto; }
-  .ohf-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    /* ===== PÁGINA DE INICIO ===== */
+    .oasis-home-full {
+      --oasis-burgundy: #7a0e19;
+      --oasis-burgundy-dark: #5c0912;
+      --oasis-green: #0d6355;
+      --oasis-green-dark: #094a40;
+      --oasis-text: #1c1e21;
+      --oasis-muted: #5a6069;
+      --oasis-border: #e5e7eb;
+      --oasis-bg: #ffffff;
+      --oasis-soft: #f7f7f8;
+      --oasis-dark: #1a1a1a;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--oasis-text);
+      background: var(--oasis-bg);
+      width: 100%;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-  /* OLA ÚNICA */
-  .ohf-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
-  .ohf-wave svg { display: block; width: 100%; height: 76px; }
+    .oasis-home-full * { box-sizing: border-box; }
 
-  /* BOTONES */
-  .ohf-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border-radius: 10px; font-weight: 700; text-decoration: none;
-    padding: 11px 20px; font-size: 0.92rem; transition: all 0.18s ease;
-    border: 1.5px solid transparent; cursor: pointer;
-  }
-  .ohf-btn:active { transform: scale(0.98); }
-  .ohf-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
-  .ohf-btn-green:hover { background: var(--oasis-green-dark); color: #ffffff; }
-  .ohf-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
-  .ohf-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #ffffff; }
-  .ohf-btn-white-out { background: transparent; border-color: #ffffff; color: #ffffff; }
-  .ohf-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #ffffff; }
-  .ohf-btn-white-soft { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); color: #ffffff; }
-  .ohf-btn-white-soft:hover { background: rgba(255,255,255,0.24); color: #ffffff; }
-  .ohf-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 8px 14px; font-size: 0.84rem; }
-  .ohf-btn-out-b:hover { background: var(--oasis-burgundy); color: #ffffff; }
-  .ohf-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 8px 14px; font-size: 0.84rem; }
-  .ohf-btn-out-g:hover { background: var(--oasis-green); color: #ffffff; }
+    .oasis-home-full h1,
+    .oasis-home-full h2,
+    .oasis-home-full h3,
+    .oasis-home-full h4 {
+      font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+    }
 
-  /* ENCABEZADOS */
-  .ohf-head-center { text-align: center; max-width: 750px; margin: 0 auto 28px auto; }
-  .ohf-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
-  .ohf-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
-  .ohf-eyebrow.green { color: var(--oasis-green); }
-  .ohf-title { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
-  .ohf-subtitle { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
+    .ohf-container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    .ohf-sec { padding: 72px 0; }
+    .ohf-sec-white { background: #ffffff; }
+    .ohf-sec-soft { background: #f8f9fa; }
+    .ohf-sec-dark { background: var(--oasis-dark); color: #ffffff; }
 
-  /* TABS Y BUSCADOR */
-  .ohf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
-  .ohf-tab {
-    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
-    background: #ffffff; color: var(--oasis-muted); font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
-  }
-  .ohf-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
-  .ohf-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
+    .ohf-hero {
+      width: 100%;
+      background: var(--oasis-burgundy);
+      color: #ffffff;
+      text-align: center;
+      padding: 76px 24px 68px 24px;
+    }
+    .ohf-hero-inner { max-width: 860px; margin: 0 auto; }
+    .ohf-logo { max-height: 112px; width: auto; margin: 0 auto 20px auto; display: block; transition: transform 0.25s ease; }
+    .ohf-logo:hover { transform: scale(1.04); }
 
-  .ohf-search-wrap { max-width: 420px; margin: 0 0 24px 0; }
-  .ohf-search {
-    width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #d1d5db;
-    font-size: 0.92rem; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  .ohf-search:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
+    .ohf-badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .ohf-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #ffffff; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 15px; border-radius: 999px;
+    }
+    .ohf-live-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.78rem; font-weight: 700; color: #ffffff;
+      background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 14px; border-radius: 999px; text-decoration: none; transition: background 0.15s ease;
+    }
+    .ohf-live-pill:hover { background: rgba(0,0,0,0.36); color: #ffffff; }
+    .ohf-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+    .ohf-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); }
 
-  /* GRILLAS */
-  .ohf-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .ohf-grid-services { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-  .ohf-grid-services .ohf-card { flex: 1 1 320px; max-width: 390px; }
-  .ohf-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .ohf-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px 0; color: #ffffff; letter-spacing: -0.02em; }
+    .ohf-hero-sub { font-size: 1.18rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
+    .ohf-hero-lead { font-size: 1.02rem; line-height: 1.55; color: rgba(255,255,255,0.9); max-width: 680px; margin: 0 auto 28px auto; }
+    .ohf-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
-  /* TARJETAS */
-  .ohf-card {
-    background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
-    border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-    text-align: left; transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .ohf-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.08); }
-  .ohf-card.green { border-top-color: var(--oasis-green); }
+    .ohf-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
+    .ohf-wave svg { display: block; width: 100%; height: 76px; }
 
-  .ohf-icon {
-    width: 48px; height: 48px; border-radius: 50%; background: #fdf2f3; color: var(--oasis-burgundy);
-    display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 12px;
-  }
-  .ohf-card.green .ohf-icon { background: #eaf4f2; color: var(--oasis-green); }
-  .ohf-card h3 { font-size: 1.1rem; font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); }
-  .ohf-card p { font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.5; margin: 0; }
+    .ohf-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 10px; font-weight: 700; text-decoration: none;
+      padding: 11px 20px; font-size: 0.92rem; transition: all 0.18s ease;
+      border: 1.5px solid transparent; cursor: pointer;
+    }
+    .ohf-btn:active { transform: scale(0.98); }
+    .ohf-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
+    .ohf-btn-green:hover { background: var(--oasis-green-dark); color: #ffffff; }
+    .ohf-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
+    .ohf-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #ffffff; }
+    .ohf-btn-white-out { background: transparent; border-color: #ffffff; color: #ffffff; }
+    .ohf-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #ffffff; }
+    .ohf-btn-white-soft { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); color: #ffffff; }
+    .ohf-btn-white-soft:hover { background: rgba(255,255,255,0.24); color: #ffffff; }
+    .ohf-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 8px 14px; font-size: 0.84rem; }
+    .ohf-btn-out-b:hover { background: var(--oasis-burgundy); color: #ffffff; }
+    .ohf-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 8px 14px; font-size: 0.84rem; }
+    .ohf-btn-out-g:hover { background: var(--oasis-green); color: #ffffff; }
 
-  /* FERIA */
-  .ohf-feria-box {
-    background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 22px;
-    padding: 36px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;
-  }
-  .ohf-pill {
-    display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 4px 12px;
-    border-radius: 999px; background: #ffffff; border: 1px solid var(--oasis-border);
-    color: var(--oasis-burgundy); margin-bottom: 10px;
-  }
-  .ohf-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px 0; }
-  .ohf-tag { font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #ffffff; border: 1px solid var(--oasis-border); color: var(--oasis-text); }
-  .ohf-feria-side { background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 18px; padding: 24px; }
+    .ohf-head-center { text-align: center; max-width: 750px; margin: 0 auto 28px auto; }
+    .ohf-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
+    .ohf-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
+    .ohf-eyebrow.green { color: var(--oasis-green); }
+    .ohf-title { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
+    .ohf-subtitle { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
 
-  /* FÓRMULA EJECUTIVA */
-  .ohf-profile {
-    background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
-    border-radius: 20px; padding: 28px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
-    display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .ohf-profile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,0.07); }
-  .ohf-profile.green { border-top-color: var(--oasis-green); }
-  .ohf-profile-top { display: flex; align-items: center; gap: 18px; }
-  .ohf-avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 4px solid var(--oasis-burgundy); }
-  .ohf-profile.green .ohf-avatar { border-color: var(--oasis-green); }
+    .ohf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+    .ohf-tab {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
+      background: #ffffff; color: var(--oasis-muted); font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+    }
+    .ohf-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+    .ohf-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
 
-  /* DELEGADOS ACORDEÓN */
-  .ohf-delegate-card {
-    background: #ffffff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
-    border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.025);
-    cursor: pointer; transition: box-shadow 0.15s ease, transform 0.15s ease;
-  }
-  .ohf-delegate-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
-  .ohf-delegate-card.green { border-left-color: var(--oasis-green); }
-  .ohf-delegate-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .ohf-delegate-status { font-size: 0.72rem; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 3px 8px; border-radius: 999px; display: inline-block; margin-top: 8px; }
-  .ohf-delegate-extra { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--oasis-border); font-size: 0.84rem; color: var(--oasis-muted); line-height: 1.45; }
-  .ohf-delegate-card.open .ohf-delegate-extra { display: block; }
+    .ohf-search-wrap { max-width: 420px; margin: 0 0 24px 0; }
+    .ohf-search {
+      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #d1d5db;
+      font-size: 0.92rem; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ohf-search:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
 
-  /* SECRETARÍAS */
-  .ohf-sec-card {
-    background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 16px; padding: 20px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .ohf-sec-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
-  .ohf-sec-link { font-size: 0.85rem; font-weight: 700; color: var(--oasis-burgundy); text-decoration: none; }
-  .ohf-sec-link.green { color: var(--oasis-green); }
+    .ohf-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .ohf-grid-services { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .ohf-grid-services .ohf-card { flex: 1 1 320px; max-width: 390px; }
+    .ohf-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
-  /* BLOQUE OSCURO */
-  .ohf-dark-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
+    .ohf-card {
+      background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
+      border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      text-align: left; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ohf-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.08); }
+    .ohf-card.green { border-top-color: var(--oasis-green); }
 
-  /* MODAL INTERACTIVO DEL ESTATUTO */
-  .ohf-modal-backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
-    z-index: 9999; align-items: center; justify-content: center; padding: 20px;
-  }
-  .ohf-modal-backdrop.show { display: flex; }
-  .ohf-modal {
-    background: #ffffff; border-radius: 20px; width: 100%; max-width: 820px; max-height: 88vh;
-    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
-  }
-  .ohf-modal-head {
-    display: flex; align-items: center; justify-content: space-between; padding: 16px 20px;
-    border-bottom: 1px solid var(--oasis-border); background: #fdf2f3;
-  }
-  .ohf-modal-head h3 { margin: 0; font-size: 1.08rem; color: var(--oasis-burgundy); }
-  .ohf-modal-close { border: 0; background: transparent; font-size: 1.5rem; font-weight: 800; color: var(--oasis-text); cursor: pointer; line-height: 1; }
-  .ohf-modal-tools { padding: 12px 20px; border-bottom: 1px solid var(--oasis-border); background: #fafafa; }
-  .ohf-modal-body { flex: 1; overflow-y: auto; padding: 20px; background: #ffffff; text-align: left; }
-  .ohf-statute-item {
-    border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
-    border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff;
-  }
-  .ohf-statute-item h4 { margin: 0 0 6px 0; font-size: 0.98rem; color: var(--oasis-burgundy); }
-  .ohf-statute-item p { margin: 0; font-size: 0.88rem; color: var(--oasis-text); line-height: 1.5; }
-  .ohf-modal-foot {
-    padding: 12px 20px; border-top: 1px solid var(--oasis-border);
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #ffffff;
-  }
+    .ohf-icon {
+      width: 48px; height: 48px; border-radius: 50%; background: #fdf2f3; color: var(--oasis-burgundy);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 12px;
+    }
+    .ohf-card.green .ohf-icon { background: #eaf4f2; color: var(--oasis-green); }
+    .ohf-card h3 { font-size: 1.1rem; font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); }
+    .ohf-card p { font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.5; margin: 0; }
 
-  .ohf-hidden { display: none !important; }
-  .ohf-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.45s ease; }
-  .ohf-reveal.in { opacity: 1; transform: translateY(0); }
+    .ohf-feria-box {
+      background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 22px;
+      padding: 36px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;
+    }
+    .ohf-pill {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 4px 12px;
+      border-radius: 999px; background: #ffffff; border: 1px solid var(--oasis-border);
+      color: var(--oasis-burgundy); margin-bottom: 10px;
+    }
+    .ohf-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px 0; }
+    .ohf-tag { font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #ffffff; border: 1px solid var(--oasis-border); color: var(--oasis-text); }
+    .ohf-feria-side { background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 18px; padding: 24px; }
 
-  @media (max-width: 960px) {
-    .ohf-grid-3 { grid-template-columns: repeat(2, 1fr); }
-    .ohf-feria-box, .ohf-dark-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .ohf-grid-3, .ohf-grid-2 { grid-template-columns: 1fr; }
-    .ohf-grid-services .ohf-card { max-width: 100%; }
-    .ohf-profile-top { flex-direction: column; text-align: center; }
-  }
-</style>
+    .ohf-profile {
+      background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
+      border-radius: 20px; padding: 28px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+      display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ohf-profile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,0.07); }
+    .ohf-profile.green { border-top-color: var(--oasis-green); }
+    .ohf-profile-top { display: flex; align-items: center; gap: 18px; }
+    .ohf-avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 4px solid var(--oasis-burgundy); }
+    .ohf-profile.green .ohf-avatar { border-color: var(--oasis-green); }
 
-<div class="oasis-home-full">
-  <section class="ohf-hero">
-    <div class="ohf-hero-inner">
-      <img class="ohf-logo" src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo OASIS CEFTA" loading="lazy">
-      <div class="ohf-badges-row">
-        <span class="ohf-badge">CEFTA • Gestión OASIS 2026-2027</span>
-        <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="ohf-live-pill" id="ohf-office-status">
-          <span class="ohf-dot" id="ohf-office-dot"></span>
-          <span id="ohf-office-text">Ver horarios de oficina</span>
-        </a>
-      </div>
-      <h1>Centro de Estudiantes FTA</h1>
-      <p class="ohf-hero-sub">Representación, compromiso y comunidad activa</p>
-      <p class="ohf-hero-lead">
-        Portal oficial para canalizar reclamos en el Buzón FTA, descargar apuntes, consultar becas y acceder a la rendición de cuentas del gremio.
-      </p>
-      <div class="ohf-hero-btns">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Buzón FTA</a>
-        <a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-white-out">Banco digital de apuntes</a>
-        <a href="#ohf-sec-grid" class="ohf-btn ohf-btn-white-soft">Secretarías de área</a>
-        <button type="button" class="ohf-btn ohf-btn-white-soft" data-open-estatuto="">Estatuto del CEFTA</button>
-      </div>
+    .ohf-delegate-card {
+      background: #ffffff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
+      border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+      cursor: pointer; transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .ohf-delegate-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
+    .ohf-delegate-card.green { border-left-color: var(--oasis-green); }
+    .ohf-delegate-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ohf-delegate-status { font-size: 0.72rem; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 3px 8px; border-radius: 999px; display: inline-block; margin-top: 8px; }
+    .ohf-delegate-extra { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--oasis-border); font-size: 0.84rem; color: var(--oasis-muted); line-height: 1.45; }
+    .ohf-delegate-card.open .ohf-delegate-extra { display: block; }
+
+    .ohf-sec-card {
+      background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ohf-sec-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
+    .ohf-sec-link { font-size: 0.85rem; font-weight: 700; color: var(--oasis-burgundy); text-decoration: none; }
+    .ohf-sec-link.green { color: var(--oasis-green); }
+
+    .ohf-dark-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
+
+    .ohf-modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      z-index: 9999; align-items: center; justify-content: center; padding: 20px;
+    }
+    .ohf-modal-backdrop.show { display: flex; }
+    .ohf-modal {
+      background: #ffffff; border-radius: 20px; width: 100%; max-width: 820px; max-height: 88vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .ohf-modal-head {
+      display: flex; align-items: center; justify-content: space-between; padding: 16px 20px;
+      border-bottom: 1px solid var(--oasis-border); background: #fdf2f3;
+    }
+    .ohf-modal-head h3 { margin: 0; font-size: 1.08rem; color: var(--oasis-burgundy); }
+    .ohf-modal-close { border: 0; background: transparent; font-size: 1.5rem; font-weight: 800; color: var(--oasis-text); cursor: pointer; line-height: 1; }
+    .ohf-modal-tools { padding: 12px 20px; border-bottom: 1px solid var(--oasis-border); background: #fafafa; }
+    .ohf-modal-body { flex: 1; overflow-y: auto; padding: 20px; background: #ffffff; text-align: left; }
+    .ohf-statute-item {
+      border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff;
+    }
+    .ohf-statute-item h4 { margin: 0 0 6px 0; font-size: 0.98rem; color: var(--oasis-burgundy); }
+    .ohf-statute-item p { margin: 0; font-size: 0.88rem; color: var(--oasis-text); line-height: 1.5; }
+    .ohf-modal-foot {
+      padding: 12px 20px; border-top: 1px solid var(--oasis-border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #ffffff;
+    }
+
+    .ohf-hidden { display: none !important; }
+    .ohf-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .ohf-reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .ohf-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .ohf-feria-box, .ohf-dark-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .ohf-grid-3, .ohf-grid-2 { grid-template-columns: 1fr; }
+      .ohf-grid-services .ohf-card { max-width: 100%; }
+      .ohf-profile-top { flex-direction: column; text-align: center; }
+    }
+
+    /* ===== FOOTER / PIE DE PÁGINA ===== */
+    .oasis-footer {
+      --burgundy: #8f1422;
+      --emerald: #0d7a68;
+      --bg-foot: #1b1b20;
+      --surface-foot: #26262c;
+      --border-foot: rgba(255, 255, 255, 0.14);
+      --text-foot: #ffffff;
+      --muted-foot: #d1d5db;
+
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-foot) !important;
+      color: var(--text-foot) !important;
+      width: 100%;
+      position: relative;
+      border-top: 3px solid var(--burgundy);
+      overflow-x: hidden;
+    }
+    .oasis-footer * { box-sizing: border-box; }
+    .oasis-footer h4, .oasis-footer h5 {
+      font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+      color: #ffffff !important;
+    }
+    .oasis-footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 52px 24px 28px;
+    }
+    .oasis-footer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+    .oasis-f-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .oasis-f-brand img {
+      max-height: 46px;
+      width: auto;
+      border-radius: 8px;
+    }
+    .oasis-f-brand h4 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff !important;
+      letter-spacing: 0.02em;
+    }
+    .oasis-f-brand span {
+      font-size: 0.78rem;
+      color: var(--muted-foot) !important;
+      font-weight: 600;
+    }
+    .oasis-f-desc {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--muted-foot) !important;
+      margin: 0 0 14px;
+    }
+    .oasis-f-sede {
+      font-size: 0.82rem;
+      color: #e5e7eb !important;
+      line-height: 1.5;
+      padding: 12px 14px;
+      background: var(--surface-foot);
+      border: 1px solid var(--border-foot);
+      border-left: 3px solid var(--emerald);
+      border-radius: 10px;
+    }
+    .oasis-f-sede a {
+      color: #6ee7b7 !important;
+      text-decoration: none !important;
+      font-weight: 700;
+    }
+    .oasis-f-col h5 {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #ffffff !important;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-foot);
+    }
+    .oasis-f-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .oasis-f-links a {
+      color: #e5e7eb !important;
+      text-decoration: none !important;
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+    .oasis-f-links a:hover {
+      color: #ffffff !important;
+      transform: translateX(3px);
+    }
+    .oasis-f-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .oasis-footer a.oasis-f-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      color: #ffffff !important;
+      background: var(--emerald) !important;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .oasis-footer a.oasis-f-pill.burgundy {
+      background: var(--burgundy) !important;
+    }
+    .oasis-footer a.oasis-f-pill:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      color: #ffffff !important;
+    }
+    .oasis-footer-bottom {
+      border-top: 1px solid var(--border-foot);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted-foot) !important;
+    }
+    .oasis-f-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .oasis-f-legal a {
+      color: #e5e7eb !important;
+      text-decoration: none !important;
+    }
+    .oasis-f-legal a:hover {
+      color: #ffffff !important;
+    }
+    @media (max-width: 960px) {
+      .oasis-footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .oasis-footer-grid { grid-template-columns: 1fr; gap: 26px; }
+      .oasis-footer-inner { padding: 40px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER / MENÚ SUPERIOR ===== -->
+  <header class="oasis-header">
+    <div class="oasis-h-top">
+      <a href="index.html" class="oasis-h-logo">
+        <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo OASIS">
+      </a>
+      <button class="oasis-menu-toggle" aria-label="Abrir menú" onclick="document.querySelector('.oasis-nav').classList.toggle('open')">☰</button>
     </div>
-  </section>
 
-  <div class="ohf-wave" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
-      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
-    </svg>
-  </div>
+    <nav class="oasis-nav">
+      <ul class="oasis-nav-list">
+        <li class="oasis-nav-item">
+          <a href="index.html" class="oasis-nav-link">Inicio</a>
+        </li>
 
-  <section class="ohf-sec ohf-sec-white ohf-reveal">
-    <div class="ohf-container">
-      <div class="ohf-head-center">
-        <span class="ohf-eyebrow">Herramientas al servicio estudiantil</span>
-        <h2 class="ohf-title">Servicios y herramientas cotidianas</h2>
-        <p class="ohf-subtitle">Respuestas inmediatas para resolver gestiones académicas, transporte y vida universitaria en el campus.</p>
+        <li class="oasis-nav-item">
+          <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Institucional <span class="oasis-caret">▾</span></button>
+          <ul class="oasis-dropdown">
+            <li><a href="#">Fórmula Ejecutiva</a></li>
+            <li><a href="calendario-de-oficina.html">Calendario de oficina</a></li>
+            <li><a href="#">Cuerpo de Delegados</a></li>
+            <li><a href="#">Asamblea General de Estudiantes</a></li>
+            <li><a href="#">Estatuto y transparencia</a></li>
+            <li><a href="#">Noticias y novedades</a></li>
+            <li><a href="#">Archivo Histórico</a></li>
+          </ul>
+        </li>
+
+        <li class="oasis-nav-item">
+          <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Secretarías <span class="oasis-caret">▾</span></button>
+          <ul class="oasis-dropdown">
+            <li><a href="#">Asuntos Estudiantiles</a></li>
+            <li><a href="#">Ambiente</a></li>
+            <li><a href="#">Prensa y Difusión</a></li>
+            <li><a href="#">Finanzas</a></li>
+            <li><a href="#">Actas</a></li>
+            <li><a href="#">Recreación y Cultura</a></li>
+          </ul>
+        </li>
+
+        <li class="oasis-nav-item">
+          <a href="ingreso-2027.html" class="oasis-nav-link">Ingreso 2027</a>
+        </li>
+
+        <li class="oasis-nav-item">
+          <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Sesiones y Asambleas en vivo <span class="oasis-caret">▾</span></button>
+          <ul class="oasis-dropdown">
+            <li><a href="#">Votaciones Asambleas Generales</a></li>
+            <li><a href="#">Votaciones Sesiones de la Comisión Directiva</a></li>
+            <li><a href="#">Nuevo diseño</a></li>
+          </ul>
+        </li>
+
+        <li class="oasis-nav-item">
+          <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Vida estudiantil <span class="oasis-caret">▾</span></button>
+          <ul class="oasis-dropdown">
+            <li><a href="#">Calendario 2027</a></li>
+            <li><a href="#">Carreras</a></li>
+            <li><a href="#">Reglamento General de Cursado</a></li>
+            <li><a href="#">Bienestar y servicios</a></li>
+            <li><a href="#">Feria Emprendedora</a></li>
+          </ul>
+        </li>
+
+        <li class="oasis-nav-item">
+          <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Herramientas <span class="oasis-caret">▾</span></button>
+          <ul class="oasis-dropdown">
+            <li><a href="#">Guía de idiomas</a></li>
+            <li><a href="#">Calculadora de asistencia</a></li>
+            <li><a href="#">Simulador de avance de carrera</a></li>
+            <li><a href="#">Portal académico y apuntes</a></li>
+            <li><a href="#">Biblioteca del Centro</a></li>
+            <li><a href="#">Colectivos</a></li>
+          </ul>
+        </li>
+
+        <li class="oasis-nav-item">
+          <button class="oasis-nav-link" onclick="this.parentElement.classList.toggle('open')">Atención y contactos <span class="oasis-caret">▾</span></button>
+          <ul class="oasis-dropdown">
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener">Buzón FTA</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== PÁGINA DE INICIO ===== -->
+  <div class="oasis-home-full">
+    <section class="ohf-hero">
+      <div class="ohf-hero-inner">
+        <img class="ohf-logo" src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo OASIS CEFTA" loading="lazy">
+        <div class="ohf-badges-row">
+          <span class="ohf-badge">CEFTA • Gestión OASIS 2026-2027</span>
+          <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="ohf-live-pill" id="ohf-office-status">
+            <span class="ohf-dot" id="ohf-office-dot"></span>
+            <span id="ohf-office-text">Ver horarios de oficina</span>
+          </a>
+        </div>
+        <h1>Centro de Estudiantes FTA</h1>
+        <p class="ohf-hero-sub">Representación, compromiso y comunidad activa</p>
+        <p class="ohf-hero-lead">
+          Portal oficial para canalizar reclamos en el Buzón FTA, descargar apuntes, consultar becas y acceder a la rendición de cuentas del gremio.
+        </p>
+        <div class="ohf-hero-btns">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Buzón FTA</a>
+          <a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-white-out">Banco digital de apuntes</a>
+          <a href="#ohf-sec-grid" class="ohf-btn ohf-btn-white-soft">Secretarías de área</a>
+          <button type="button" class="ohf-btn ohf-btn-white-soft" data-open-estatuto="">Estatuto del CEFTA</button>
+        </div>
       </div>
+    </section>
 
-      <div class="ohf-tabs" id="ohf-service-tabs">
-        <button type="button" class="ohf-tab active" data-filter="todos">Todos (5)</button>
-        <button type="button" class="ohf-tab" data-filter="academico">Académico y apuntes</button>
-        <button type="button" class="ohf-tab" data-filter="tramites">Trámites y oficina</button>
-      </div>
-
-      <div class="ohf-grid-services" id="ohf-services-grid">
-        <article class="ohf-card" data-cat="tramites">
-          <div>
-            <div class="ohf-icon">📩</div>
-            <h3>Buzón FTA — Mesa de Ayuda Virtual</h3>
-            <p>Canal digital oficial de la Gestión OASIS para enviar reclamos académicos, consultas sobre el Boleto Educativo Cordobés (BEC), solicitudes de becas y sugerencias. Seguimiento en 24 a 48 hs hábiles.</p>
-          </div>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-out-b">Buzón FTA</a>
-        </article>
-
-        <article class="ohf-card green" data-cat="academico">
-          <div>
-            <div class="ohf-icon">📂</div>
-            <h3>Banco Digital de Apuntes</h3>
-            <p>Repositorio colaborativo en la nube organizado por carrera y año. Accedé a los planes de estudio oficiales, programas de cátedra, bibliografía obligatoria y resúmenes compartidos.</p>
-          </div>
-          <a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-out-g">Abrir Drive de apuntes</a>
-        </article>
-
-        <article class="ohf-card" data-cat="academico">
-          <div>
-            <div class="ohf-icon">📚</div>
-            <h3>Biblioteca física (apuntes donados)</h3>
-            <p>Espacio en la oficina del centro con apuntes impresos donados por estudiantes para consulta o préstamo. Si tenés apuntes que ya no usás, podés acercarlos para sumar al banco.</p>
-          </div>
-          <a href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-out-b">Ver apuntes disponibles</a>
-        </article>
-
-        <article class="ohf-card green" data-cat="tramites">
-          <div>
-            <div class="ohf-icon">🚌</div>
-            <h3>Boleto Educativo Cordobés (BEC)</h3>
-            <p>Accedé al sitio oficial del Gobierno de Córdoba para gestionar o renovar el boleto gratuito urbano e interurbano mediante CiDi Nivel 2.</p>
-          </div>
-          <a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-out-g">Ir a Boleto Cordobés</a>
-        </article>
-
-        <article class="ohf-card" data-cat="tramites">
-          <div>
-            <div class="ohf-icon">🗓️</div>
-            <h3>Calendario de oficina</h3>
-            <p>Consultá los días y horarios de atención semanal de la Comisión Directiva en la oficina ubicada debajo de las escaleras de la FTA.</p>
-          </div>
-          <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="ohf-btn ohf-btn-out-b">Ver horarios semanales</a>
-        </article>
-      </div>
+    <div class="ohf-wave" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+      </svg>
     </div>
-  </section>
 
-  <section class="ohf-sec ohf-sec-white ohf-reveal" style="padding-top: 0;">
-    <div class="ohf-container">
-      <div class="ohf-feria-box">
-        <div>
-          <span class="ohf-pill">Economía estudiantil</span>
-          <h2 class="ohf-title">Feria de Emprendedores y Turismo Sustentable</h2>
-          <p class="ohf-subtitle">
-            Espacio ferial en los patios y pasillos de la facultad para que los estudiantes trabajadores expongan y vendan sus productos de gastronomía artesanal, diseño sustentable, indumentaria y servicios turísticos.
-          </p>
-          <div class="ohf-tags">
-            <span class="ohf-tag">Stands 100% gratuitos</span>
-            <span class="ohf-tag">Sin plásticos de un solo uso</span>
-            <span class="ohf-tag">Comercio justo estudiantil</span>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-burgundy">Inscribir mi stand gratuito</a>
-            <a href="/feria-emprendedora" class="ohf-btn ohf-btn-out-g">Ver catálogo de feriantes →</a>
-          </div>
+    <section class="ohf-sec ohf-sec-white ohf-reveal">
+      <div class="ohf-container">
+        <div class="ohf-head-center">
+          <span class="ohf-eyebrow">Herramientas al servicio estudiantil</span>
+          <h2 class="ohf-title">Servicios y herramientas cotidianas</h2>
+          <p class="ohf-subtitle">Respuestas inmediatas para resolver gestiones académicas, transporte y vida universitaria en el campus.</p>
         </div>
-        <div class="ohf-feria-side">
-          <h3 style="font-size:0.9rem; text-transform:uppercase; letter-spacing:0.05em; margin:0 0 8px 0;">Próxima edición en la FTA</h3>
-          <p class="ohf-subtitle" style="font-size:0.88rem; margin-bottom:14px;">
-            Convocatoria abierta para estudiantes de todas las carreras de la FTA. Asignación ordenada de tablones coordinada por las secretarías de Ambiente y Recreación.
-          </p>
-          <div style="background:#f8f9fa; padding:12px 14px; border-radius:12px; font-size:0.86rem;">
-            <strong>📍 Lugar:</strong> Patio central y pasillos de la FTA.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="ohf-sec ohf-sec-soft ohf-reveal">
-    <div class="ohf-container">
-      <div class="ohf-head-row">
-        <div>
-          <span class="ohf-eyebrow">Conducción Institucional • CEFTA</span>
-          <h2 class="ohf-title">Fórmula Ejecutiva de la Gestión OASIS</h2>
-          <p class="ohf-subtitle">Representación legal, política y operativa del gremio estudiantil para el período 2026-2027.</p>
+        <div class="ohf-tabs" id="ohf-service-tabs">
+          <button type="button" class="ohf-tab active" data-filter="todos">Todos (5)</button>
+          <button type="button" class="ohf-tab" data-filter="academico">Académico y apuntes</button>
+          <button type="button" class="ohf-tab" data-filter="tramites">Trámites y oficina</button>
         </div>
-        <a href="/qui%C3%A9nes-somos" class="ohf-btn ohf-btn-burgundy">Ver perfil institucional completo →</a>
-      </div>
 
-      <div class="ohf-grid-2">
-        <article class="ohf-profile">
-          <div class="ohf-profile-top">
-            <img class="ohf-avatar" src="https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp" alt="Luciano Villarreal" loading="lazy">
+        <div class="ohf-grid-services" id="ohf-services-grid">
+          <article class="ohf-card" data-cat="tramites">
             <div>
-              <span class="ohf-pill">Gestión OASIS • 2026-2027</span>
-              <h3 style="margin:0 0 4px 0; font-size:1.3rem;">Luciano Villarreal</h3>
-              <p style="margin:0; font-weight:700; color:var(--oasis-burgundy); font-size:0.92rem;">Presidencia del CEFTA</p>
+              <div class="ohf-icon">📩</div>
+              <h3>Buzón FTA — Mesa de Ayuda Virtual</h3>
+              <p>Canal digital oficial de la Gestión OASIS para enviar reclamos académicos, consultas sobre el Boleto Educativo Cordobés (BEC), solicitudes de becas y sugerencias. Seguimiento en 24 a 48 hs hábiles.</p>
+            </div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-out-b">Buzón FTA</a>
+          </article>
+
+          <article class="ohf-card green" data-cat="academico">
+            <div>
+              <div class="ohf-icon">📂</div>
+              <h3>Banco Digital de Apuntes</h3>
+              <p>Repositorio colaborativo en la nube organizado por carrera y año. Accedé a los planes de estudio oficiales, programas de cátedra, bibliografía obligatoria y resúmenes compartidos.</p>
+            </div>
+            <a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-out-g">Abrir Drive de apuntes</a>
+          </article>
+
+          <article class="ohf-card" data-cat="academico">
+            <div>
+              <div class="ohf-icon">📚</div>
+              <h3>Biblioteca física (apuntes donados)</h3>
+              <p>Espacio en la oficina del centro con apuntes impresos donados por estudiantes para consulta o préstamo. Si tenés apuntes que ya no usás, podés acercarlos para sumar al banco.</p>
+            </div>
+            <a href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-out-b">Ver apuntes disponibles</a>
+          </article>
+
+          <article class="ohf-card green" data-cat="tramites">
+            <div>
+              <div class="ohf-icon">🚌</div>
+              <h3>Boleto Educativo Cordobés (BEC)</h3>
+              <p>Accedé al sitio oficial del Gobierno de Córdoba para gestionar o renovar el boleto gratuito urbano e interurbano mediante CiDi Nivel 2.</p>
+            </div>
+            <a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-out-g">Ir a Boleto Cordobés</a>
+          </article>
+
+          <article class="ohf-card" data-cat="tramites">
+            <div>
+              <div class="ohf-icon">🗓️</div>
+              <h3>Calendario de oficina</h3>
+              <p>Consultá los días y horarios de atención semanal de la Comisión Directiva en la oficina ubicada debajo de las escaleras de la FTA.</p>
+            </div>
+            <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="ohf-btn ohf-btn-out-b">Ver horarios semanales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ohf-sec ohf-sec-white ohf-reveal" style="padding-top: 0;">
+      <div class="ohf-container">
+        <div class="ohf-feria-box">
+          <div>
+            <span class="ohf-pill">Economía estudiantil</span>
+            <h2 class="ohf-title">Feria de Emprendedores y Turismo Sustentable</h2>
+            <p class="ohf-subtitle">
+              Espacio ferial en los patios y pasillos de la facultad para que los estudiantes trabajadores expongan y vendan sus productos de gastronomía artesanal, diseño sustentable, indumentaria y servicios turísticos.
+            </p>
+            <div class="ohf-tags">
+              <span class="ohf-tag">Stands 100% gratuitos</span>
+              <span class="ohf-tag">Sin plásticos de un solo uso</span>
+              <span class="ohf-tag">Comercio justo estudiantil</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-burgundy">Inscribir mi stand gratuito</a>
+              <a href="/feria-emprendedora" class="ohf-btn ohf-btn-out-g">Ver catálogo de feriantes →</a>
             </div>
           </div>
-          <p class="ohf-subtitle" style="font-size:0.88rem;">
-            <strong>Rol principal:</strong> Conducción institucional, representación oficial ante las autoridades del Decanato, Rectorado y Consejo Directivo de la UPC, y defensa gremial estudiantil.
-          </p>
-        </article>
-
-        <article class="ohf-profile green">
-          <div class="ohf-profile-top">
-            <img class="ohf-avatar" src="https://oasiscefta.odoo.com/web/image/484-9d3f81be/foto%20flor%20camisa%20blanca.webp" alt="Florencia Salguero" loading="lazy">
-            <div>
-              <span class="ohf-pill" style="color:var(--oasis-green);">Gestión OASIS • 2026-2027</span>
-              <h3 style="margin:0 0 4px 0; font-size:1.3rem;">Florencia Salguero</h3>
-              <p style="margin:0; font-weight:700; color:var(--oasis-green); font-size:0.92rem;">Secretaría General del CEFTA</p>
+          <div class="ohf-feria-side">
+            <h3 style="font-size:0.9rem; text-transform:uppercase; letter-spacing:0.05em; margin:0 0 8px 0;">Próxima edición en la FTA</h3>
+            <p class="ohf-subtitle" style="font-size:0.88rem; margin-bottom:14px;">
+              Convocatoria abierta para estudiantes de todas las carreras de la FTA. Asignación ordenada de tablones coordinada por las secretarías de Ambiente y Recreación.
+            </p>
+            <div style="background:#f8f9fa; padding:12px 14px; border-radius:12px; font-size:0.86rem;">
+              <strong>📍 Lugar:</strong> Patio central y pasillos de la FTA.
             </div>
           </div>
-          <p class="ohf-subtitle" style="font-size:0.88rem;">
-            <strong>Rol principal:</strong> Coordinación general del gabinete ejecutivo, articulación cotidiana entre las secretarías temáticas y seguimiento operativo del plan de gobierno.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="ohf-sec ohf-sec-soft ohf-reveal" style="padding-top: 0;">
-    <div class="ohf-container">
-      <div class="ohf-head-row">
-        <div>
-          <span class="ohf-eyebrow green">Representación de Base</span>
-          <h2 class="ohf-title">Cuerpo de Delegados por carrera</h2>
-          <p class="ohf-subtitle">Actualmente en proceso de renovación de cargos. Hacé clic en tu carrera para ver el estado.</p>
-        </div>
-        <a href="/cuerpo-de-delegados" class="ohf-btn ohf-btn-out-g">Portal del Cuerpo de Delegados →</a>
-      </div>
-
-      <div class="ohf-grid-3" id="ohf-delegates-grid">
-        <div class="ohf-delegate-card">
-          <div class="ohf-delegate-top"><strong>Guía de Turismo</strong><span class="ohf-tag">1º a 3º Año</span></div>
-          <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
-          <div class="ohf-delegate-extra">
-            Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
-            <a href="/cuerpo-de-delegados" class="ohf-sec-link" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
-          </div>
-        </div>
-        <div class="ohf-delegate-card green">
-          <div class="ohf-delegate-top"><strong>Hotelería</strong><span class="ohf-tag">1º a 3º Año</span></div>
-          <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
-          <div class="ohf-delegate-extra">
-            Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
-            <a href="/cuerpo-de-delegados" class="ohf-sec-link green" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
-          </div>
-        </div>
-        <div class="ohf-delegate-card">
-          <div class="ohf-delegate-top"><strong>Guardaparque</strong><span class="ohf-tag">1º a 3º Año</span></div>
-          <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
-          <div class="ohf-delegate-extra">
-            Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
-            <a href="/cuerpo-de-delegados" class="ohf-sec-link" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
-          </div>
-        </div>
-        <div class="ohf-delegate-card green">
-          <div class="ohf-delegate-top"><strong>Licenciatura en Turismo</strong><span class="ohf-tag">Ciclo de Grado</span></div>
-          <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
-          <div class="ohf-delegate-extra">
-            Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
-            <a href="/cuerpo-de-delegados" class="ohf-sec-link green" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
-          </div>
-        </div>
-        <div class="ohf-delegate-card">
-          <div class="ohf-delegate-top"><strong>Gastronomía</strong><span class="ohf-tag">1º a 3º Año</span></div>
-          <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
-          <div class="ohf-delegate-extra">
-            Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
-            <a href="/cuerpo-de-delegados" class="ohf-sec-link" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
-          </div>
-        </div>
-        <div class="ohf-delegate-card green">
-          <div class="ohf-delegate-top"><strong>Gestión de Viajes</strong><span class="ohf-tag">1º a 3º Año</span></div>
-          <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
-          <div class="ohf-delegate-extra">
-            Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
-            <a href="/cuerpo-de-delegados" class="ohf-sec-link green" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
-          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="ohf-sec ohf-sec-white ohf-reveal">
-    <div class="ohf-container">
-      <div class="ohf-head-row">
-        <div>
-          <span class="ohf-eyebrow">Estructura Operativa • Gabinete OASIS</span>
-          <h2 class="ohf-title">Proyectos y acciones de las 6 secretarías</h2>
-          <p class="ohf-subtitle">Cada área temática coordina servicios concretos para la comunidad de la FTA.</p>
-        </div>
-        <a href="#ohf-sec-grid" class="ohf-btn ohf-btn-green">Ver gabinete completo →</a>
-      </div>
-
-      <div class="ohf-search-wrap">
-        <input type="text" id="ohf-sec-search" class="ohf-search" placeholder="Buscar secretaría o tema (ej.: becas, residuos, actas, peñas)...">
-      </div>
-
-      <div class="ohf-grid-3" id="ohf-sec-grid">
-        <article class="ohf-sec-card">
+    <section class="ohf-sec ohf-sec-soft ohf-reveal">
+      <div class="ohf-container">
+        <div class="ohf-head-row">
           <div>
-            <h3 style="margin:0 0 8px 0; font-size:1rem;">🎓 1. Asuntos Estudiantiles</h3>
-            <p class="ohf-subtitle" style="font-size:0.86rem;">Orientación en trámites universitarios, inscripción a materias, BEC, becas de estudio y dudas de cursado.</p>
+            <span class="ohf-eyebrow">Conducción Institucional • CEFTA</span>
+            <h2 class="ohf-title">Fórmula Ejecutiva de la Gestión OASIS</h2>
+            <p class="ohf-subtitle">Representación legal, política y operativa del gremio estudiantil para el período 2026-2027.</p>
           </div>
-          <a href="https://oasiscefta.odoo.com/asuntos-estudiantiles" class="ohf-sec-link">Ver secretaría →</a>
-        </article>
-
-        <article class="ohf-sec-card">
-          <div>
-            <h3 style="margin:0 0 8px 0; font-size:1rem;">🌿 2. Ambiente</h3>
-            <p class="ohf-subtitle" style="font-size:0.86rem;">Separación de residuos en la facultad, cuidado del campus, concientización ambiental y salidas sostenibles.</p>
-          </div>
-          <a href="https://oasiscefta.odoo.com/ambiente" class="ohf-sec-link green">Ver secretaría →</a>
-        </article>
-
-        <article class="ohf-sec-card">
-          <div>
-            <h3 style="margin:0 0 8px 0; font-size:1rem;">📢 3. Prensa y Difusión</h3>
-            <p class="ohf-subtitle" style="font-size:0.86rem;">Canal de WhatsApp y redes oficiales al día con fechas clave, avisos del Decanato y comunicados del gremio.</p>
-          </div>
-          <a href="https://oasiscefta.odoo.com/prensa-y-difusi%C3%B3n" class="ohf-sec-link">Ver secretaría →</a>
-        </article>
-
-        <article class="ohf-sec-card">
-          <div>
-            <h3 style="margin:0 0 8px 0; font-size:1rem;">💼 4. Finanzas</h3>
-            <p class="ohf-subtitle" style="font-size:0.86rem;">Administración transparente de los fondos del Centro de Estudiantes, garantizando rendición y publicación abierta.</p>
-          </div>
-          <a href="https://oasiscefta.odoo.com/finanzas" class="ohf-sec-link green">Ver secretaría →</a>
-        </article>
-
-        <article class="ohf-sec-card">
-          <div>
-            <h3 style="margin:0 0 8px 0; font-size:1rem;">📜 5. Actas</h3>
-            <p class="ohf-subtitle" style="font-size:0.86rem;">Registro de decisiones de reuniones de gabinete y asambleas, resguardando documentos oficiales y resoluciones.</p>
-          </div>
-          <a href="https://oasiscefta.odoo.com/actas" class="ohf-sec-link">Ver secretaría →</a>
-        </article>
-
-        <article class="ohf-sec-card">
-          <div>
-            <h3 style="margin:0 0 8px 0; font-size:1rem;">🎉 6. Recreación y Cultura</h3>
-            <p class="ohf-subtitle" style="font-size:0.86rem;">Peñas universitarias, torneos deportivos interfacultades, mateadas e iniciativas culturales para integrar a la FTA.</p>
-          </div>
-          <a href="https://oasiscefta.odoo.com/recreaci%C3%B3n-y-cultura" class="ohf-sec-link green">Ver secretaría →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="ohf-sec ohf-sec-soft ohf-reveal">
-    <div class="ohf-container">
-      <div class="ohf-head-center">
-        <span class="ohf-eyebrow green">Gobierno Abierto • Transparencia Activa</span>
-        <h2 class="ohf-title">Portal de transparencia activa y resoluciones</h2>
-        <p class="ohf-subtitle">Publicación accesible de resoluciones de la Comisión Directiva, balances financieros y memoria documental del gremio.</p>
-      </div>
-
-      <div class="ohf-grid-3">
-        <article class="ohf-card">
-          <div>
-            <span class="ohf-pill">Sesiones Oficiales</span>
-            <h3>Resoluciones de la Comisión Directiva</h3>
-            <p>Acceso público a las decisiones, actas y disposiciones aprobadas en las sesiones de la Comisión Directiva del Centro de Estudiantes.</p>
-          </div>
-          <a href="/estatuto-y-transparencia" class="ohf-btn ohf-btn-out-b">Consultar resoluciones →</a>
-        </article>
-
-        <article class="ohf-card green">
-          <div>
-            <span class="ohf-pill" style="color:var(--oasis-green);">Carta Magna</span>
-            <h3>Estatuto del CEFTA</h3>
-            <p>Consultá el resumen interactivo de los títulos y artículos acá mismo o abrí el documento completo en Google Drive.</p>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" class="ohf-btn ohf-btn-out-g" data-open-estatuto="">Leer acá</button>
-            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green" style="padding:8px 14px; font-size:0.84rem;">Abrir en Drive →</a>
-          </div>
-        </article>
-
-        <article class="ohf-card">
-          <div>
-            <span class="ohf-pill">Rendición contable</span>
-            <h3>Balances financieros trimestrales</h3>
-            <p>Publicación periódica de ingresos por eventos y egresos respaldados con comprobantes fiscales formales.</p>
-          </div>
-          <a href="/estatuto-y-transparencia#tab_balances_link" class="ohf-btn ohf-btn-out-b">Ver balances públicos →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="ohf-sec ohf-sec-dark">
-    <div class="ohf-container">
-      <div class="ohf-dark-grid">
-        <div>
-          <span class="ohf-pill" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);">Atención y Sedes</span>
-          <h2 class="ohf-title" style="color:#ffffff;">Cuadrante de atención presencial y guardia</h2>
-          <p class="ohf-subtitle" style="color:rgba(255,255,255,0.85); margin-bottom:16px;">
-            Encontrá al equipo de la conducción en el campus durante los turnos fijos de guardia presencial o comunicate por los canales digitales oficiales.
-          </p>
-          <p style="margin:0 0 6px 0; font-size:0.9rem; color:#ffffff;">📍 <strong>Campus Norte FTA (Oficina CEFTA):</strong> Av. Cárcano 3590, Bº Chateau Carreras (debajo de las escaleras).</p>
-          <p style="margin:0 0 6px 0; font-size:0.9rem; color:#ffffff;">🏛️ <strong>Sede Central UPC:</strong> Av. Pablo Ricchieri 1955. Teléfono: (0351) 4430362.</p>
-          <p style="margin:0; font-size:0.9rem; color:#ffffff;">✉️ <strong>Mesa de entrada:</strong> En el espacio físico del Centro y recepción continua en el Buzón FTA.</p>
+          <a href="/qui%C3%A9nes-somos" class="ohf-btn ohf-btn-burgundy">Ver perfil institucional completo →</a>
         </div>
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-burgundy" style="padding:14px 20px; font-size:1rem;">Buzón FTA</a>
-          <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green" style="padding:12px 20px;">Escribirnos por WhatsApp</a>
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-white-soft" style="flex:1;">Canal de WhatsApp</a>
-            <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
+
+        <div class="ohf-grid-2">
+          <article class="ohf-profile">
+            <div class="ohf-profile-top">
+              <img class="ohf-avatar" src="https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp" alt="Luciano Villarreal" loading="lazy">
+              <div>
+                <span class="ohf-pill">Gestión OASIS • 2026-2027</span>
+                <h3 style="margin:0 0 4px 0; font-size:1.3rem;">Luciano Villarreal</h3>
+                <p style="margin:0; font-weight:700; color:var(--oasis-burgundy); font-size:0.92rem;">Presidencia del CEFTA</p>
+              </div>
+            </div>
+            <p class="ohf-subtitle" style="font-size:0.88rem;">
+              <strong>Rol principal:</strong> Conducción institucional, representación oficial ante las autoridades del Decanato, Rectorado y Consejo Directivo de la UPC, y defensa gremial estudiantil.
+            </p>
+          </article>
+
+          <article class="ohf-profile green">
+            <div class="ohf-profile-top">
+              <img class="ohf-avatar" src="https://oasiscefta.odoo.com/web/image/484-9d3f81be/foto%20flor%20camisa%20blanca.webp" alt="Florencia Salguero" loading="lazy">
+              <div>
+                <span class="ohf-pill" style="color:var(--oasis-green);">Gestión OASIS • 2026-2027</span>
+                <h3 style="margin:0 0 4px 0; font-size:1.3rem;">Florencia Salguero</h3>
+                <p style="margin:0; font-weight:700; color:var(--oasis-green); font-size:0.92rem;">Secretaría General del CEFTA</p>
+              </div>
+            </div>
+            <p class="ohf-subtitle" style="font-size:0.88rem;">
+              <strong>Rol principal:</strong> Coordinación general del gabinete ejecutivo, articulación cotidiana entre las secretarías temáticas y seguimiento operativo del plan de gobierno.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ohf-sec ohf-sec-soft ohf-reveal" style="padding-top: 0;">
+      <div class="ohf-container">
+        <div class="ohf-head-row">
+          <div>
+            <span class="ohf-eyebrow green">Representación de Base</span>
+            <h2 class="ohf-title">Cuerpo de Delegados por carrera</h2>
+            <p class="ohf-subtitle">Actualmente en proceso de renovación de cargos. Hacé clic en tu carrera para ver el estado.</p>
+          </div>
+          <a href="/cuerpo-de-delegados" class="ohf-btn ohf-btn-out-g">Portal del Cuerpo de Delegados →</a>
+        </div>
+
+        <div class="ohf-grid-3" id="ohf-delegates-grid">
+          <div class="ohf-delegate-card">
+            <div class="ohf-delegate-top"><strong>Guía de Turismo</strong><span class="ohf-tag">1º a 3º Año</span></div>
+            <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
+            <div class="ohf-delegate-extra">
+              Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
+              <a href="/cuerpo-de-delegados" class="ohf-sec-link" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
+            </div>
+          </div>
+          <div class="ohf-delegate-card green">
+            <div class="ohf-delegate-top"><strong>Hotelería</strong><span class="ohf-tag">1º a 3º Año</span></div>
+            <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
+            <div class="ohf-delegate-extra">
+              Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
+              <a href="/cuerpo-de-delegados" class="ohf-sec-link green" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
+            </div>
+          </div>
+          <div class="ohf-delegate-card">
+            <div class="ohf-delegate-top"><strong>Guardaparque</strong><span class="ohf-tag">1º a 3º Año</span></div>
+            <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
+            <div class="ohf-delegate-extra">
+              Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
+              <a href="/cuerpo-de-delegados" class="ohf-sec-link" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
+            </div>
+          </div>
+          <div class="ohf-delegate-card green">
+            <div class="ohf-delegate-top"><strong>Licenciatura en Turismo</strong><span class="ohf-tag">Ciclo de Grado</span></div>
+            <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
+            <div class="ohf-delegate-extra">
+              Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
+              <a href="/cuerpo-de-delegados" class="ohf-sec-link green" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
+            </div>
+          </div>
+          <div class="ohf-delegate-card">
+            <div class="ohf-delegate-top"><strong>Gastronomía</strong><span class="ohf-tag">1º a 3º Año</span></div>
+            <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
+            <div class="ohf-delegate-extra">
+              Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
+              <a href="/cuerpo-de-delegados" class="ohf-sec-link" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
+            </div>
+          </div>
+          <div class="ohf-delegate-card green">
+            <div class="ohf-delegate-top"><strong>Gestión de Viajes</strong><span class="ohf-tag">1º a 3º Año</span></div>
+            <span class="ohf-delegate-status">En proceso de renovación de cargos</span>
+            <div class="ohf-delegate-extra">
+              Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria.<br>
+              <a href="/cuerpo-de-delegados" class="ohf-sec-link green" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="ohf-modal-backdrop" id="ohf-estatuto-modal" role="dialog" aria-modal="true" aria-labelledby="ohf-estatuto-title">
-    <div class="ohf-modal">
-      <div class="ohf-modal-head">
-        <h3 id="ohf-estatuto-title">Estatuto del CEFTA — Lectura rápida</h3>
-        <button type="button" class="ohf-modal-close" id="ohf-estatuto-close" aria-label="Cerrar">×</button>
+    <section class="ohf-sec ohf-sec-white ohf-reveal">
+      <div class="ohf-container">
+        <div class="ohf-head-row">
+          <div>
+            <span class="ohf-eyebrow">Estructura Operativa • Gabinete OASIS</span>
+            <h2 class="ohf-title">Proyectos y acciones de las 6 secretarías</h2>
+            <p class="ohf-subtitle">Cada área temática coordina servicios concretos para la comunidad de la FTA.</p>
+          </div>
+          <a href="#ohf-sec-grid" class="ohf-btn ohf-btn-green">Ver gabinete completo →</a>
+        </div>
+
+        <div class="ohf-search-wrap">
+          <input type="text" id="ohf-sec-search" class="ohf-search" placeholder="Buscar secretaría o tema (ej.: becas, residuos, actas, peñas)...">
+        </div>
+
+        <div class="ohf-grid-3" id="ohf-sec-grid">
+          <article class="ohf-sec-card">
+            <div>
+              <h3 style="margin:0 0 8px 0; font-size:1rem;">🎓 1. Asuntos Estudiantiles</h3>
+              <p class="ohf-subtitle" style="font-size:0.86rem;">Orientación en trámites universitarios, inscripción a materias, BEC, becas de estudio y dudas de cursado.</p>
+            </div>
+            <a href="https://oasiscefta.odoo.com/asuntos-estudiantiles" class="ohf-sec-link">Ver secretaría →</a>
+          </article>
+
+          <article class="ohf-sec-card">
+            <div>
+              <h3 style="margin:0 0 8px 0; font-size:1rem;">🌿 2. Ambiente</h3>
+              <p class="ohf-subtitle" style="font-size:0.86rem;">Separación de residuos en la facultad, cuidado del campus, concientización ambiental y salidas sostenibles.</p>
+            </div>
+            <a href="https://oasiscefta.odoo.com/ambiente" class="ohf-sec-link green">Ver secretaría →</a>
+          </article>
+
+          <article class="ohf-sec-card">
+            <div>
+              <h3 style="margin:0 0 8px 0; font-size:1rem;">📢 3. Prensa y Difusión</h3>
+              <p class="ohf-subtitle" style="font-size:0.86rem;">Canal de WhatsApp y redes oficiales al día con fechas clave, avisos del Decanato y comunicados del gremio.</p>
+            </div>
+            <a href="https://oasiscefta.odoo.com/prensa-y-difusi%C3%B3n" class="ohf-sec-link">Ver secretaría →</a>
+          </article>
+
+          <article class="ohf-sec-card">
+            <div>
+              <h3 style="margin:0 0 8px 0; font-size:1rem;">💼 4. Finanzas</h3>
+              <p class="ohf-subtitle" style="font-size:0.86rem;">Administración transparente de los fondos del Centro de Estudiantes, garantizando rendición y publicación abierta.</p>
+            </div>
+            <a href="https://oasiscefta.odoo.com/finanzas" class="ohf-sec-link green">Ver secretaría →</a>
+          </article>
+
+          <article class="ohf-sec-card">
+            <div>
+              <h3 style="margin:0 0 8px 0; font-size:1rem;">📜 5. Actas</h3>
+              <p class="ohf-subtitle" style="font-size:0.86rem;">Registro de decisiones de reuniones de gabinete y asambleas, resguardando documentos oficiales y resoluciones.</p>
+            </div>
+            <a href="https://oasiscefta.odoo.com/actas" class="ohf-sec-link">Ver secretaría →</a>
+          </article>
+
+          <article class="ohf-sec-card">
+            <div>
+              <h3 style="margin:0 0 8px 0; font-size:1rem;">🎉 6. Recreación y Cultura</h3>
+              <p class="ohf-subtitle" style="font-size:0.86rem;">Peñas universitarias, torneos deportivos interfacultades, mateadas e iniciativas culturales para integrar a la FTA.</p>
+            </div>
+            <a href="https://oasiscefta.odoo.com/recreaci%C3%B3n-y-cultura" class="ohf-sec-link green">Ver secretaría →</a>
+          </article>
+        </div>
       </div>
-      <div class="ohf-modal-tools">
-        <input type="text" id="ohf-statute-search" class="ohf-search" placeholder="Buscar en el estatuto (ej.: asamblea, delegados, elecciones, quórum, sanciones)...">
+    </section>
+
+    <section class="ohf-sec ohf-sec-soft ohf-reveal">
+      <div class="ohf-container">
+        <div class="ohf-head-center">
+          <span class="ohf-eyebrow green">Gobierno Abierto • Transparencia Activa</span>
+          <h2 class="ohf-title">Portal de transparencia activa y resoluciones</h2>
+          <p class="ohf-subtitle">Publicación accesible de resoluciones de la Comisión Directiva, balances financieros y memoria documental del gremio.</p>
+        </div>
+
+        <div class="ohf-grid-3">
+          <article class="ohf-card">
+            <div>
+              <span class="ohf-pill">Sesiones Oficiales</span>
+              <h3>Resoluciones de la Comisión Directiva</h3>
+              <p>Acceso público a las decisiones, actas y disposiciones aprobadas en las sesiones de la Comisión Directiva del Centro de Estudiantes.</p>
+            </div>
+            <a href="/estatuto-y-transparencia" class="ohf-btn ohf-btn-out-b">Consultar resoluciones →</a>
+          </article>
+
+          <article class="ohf-card green">
+            <div>
+              <span class="ohf-pill" style="color:var(--oasis-green);">Carta Magna</span>
+              <h3>Estatuto del CEFTA</h3>
+              <p>Consultá el resumen interactivo de los títulos y artículos acá mismo o abrí el documento completo en Google Drive.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="ohf-btn ohf-btn-out-g" data-open-estatuto="">Leer acá</button>
+              <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green" style="padding:8px 14px; font-size:0.84rem;">Abrir en Drive →</a>
+            </div>
+          </article>
+
+          <article class="ohf-card">
+            <div>
+              <span class="ohf-pill">Rendición contable</span>
+              <h3>Balances financieros trimestrales</h3>
+              <p>Publicación periódica de ingresos por eventos y egresos respaldados con comprobantes fiscales formales.</p>
+            </div>
+            <a href="/estatuto-y-transparencia#tab_balances_link" class="ohf-btn ohf-btn-out-b">Ver balances públicos →</a>
+          </article>
+        </div>
       </div>
-      <div class="ohf-modal-body" id="ohf-statute-list">
-        <article class="ohf-statute-item">
-          <h4>Título 1º — Constitución y Fines (Art. 1º al 3º)</h4>
-          <p>Constituye al CEFTA como único representante de todos los estudiantes de la FTA (UPC). Sus fines son promover el desarrollo integral, la unión estudiantil, actividades culturales/deportivas/académicas, defender derechos estudiantiles, bregar por el cogobierno participativo, la igualdad y equidad de género, y afrontar los retos ambientales. No adscribe a ideologías discriminatorias.</p>
-        </article>
-        <article class="ohf-statute-item">
-          <h4>Título 2º — Órganos: Asamblea General (Art. 4º al 12º)</h4>
-          <p>La Asamblea General es la autoridad máxima (integrada por todos los estudiantes matriculados con voz y voto). Sesiona ordinariamente una vez por semestre (aviso con 10 días hábiles) y extraordinariamente con 5 días hábiles. Quórum inicial: 10% del alumnado; 15 minutos después sesiona con los presentes. Resoluciones por simple mayoría.</p>
-        </article>
-        <article class="ohf-statute-item">
-          <h4>Título 2º — Cuerpo de Delegados (Art. 13º al 19º)</h4>
-          <p>Integrado por 1 delegado titular (y 1 suplente opcional) por curso. Atribuciones: convocar Asamblea, proponer reformas, asesorar a la Comisión Directiva y representar a su curso. Quórum: mínimo 10 miembros. Preside el/la Secretario/a General. Caducan en sus funciones a las 4 inasistencias o al culminar el mandato.</p>
-        </article>
-        <article class="ohf-statute-item">
-          <h4>Título 2º — Comisión Directiva (Art. 20º al 31º)</h4>
-          <p>Integrada por Presidencia, Secretaría General y 6 Secretarías: Asuntos Estudiantiles, Recreación y Cultura, Ambiente, Finanzas, Prensa y Difusión, y Actas. Sesiona ordinariamente una vez al mes con quórum de la mitad más uno.</p>
-        </article>
-        <article class="ohf-statute-item">
-          <h4>Título 3º — Elecciones, Mandato y Junta Electoral (Art. 32º al 44º)</h4>
-          <p>Mandatos de 1 año con reelección permitida. Voto directo, secreto y universal por lista completa. Las 6 secretarías se distribuyen por sistema D'Hondt. Requisitos de lista: cubrir todos los cargos y tener estudiantes de al menos 4 carreras (incluyendo obligatoriamente Licenciatura en Turismo). Listas oficializadas 15 días hábiles antes ante la Junta Electoral.</p>
-        </article>
-        <article class="ohf-statute-item">
-          <h4>Título 4º — Patrimonio (Art. 45º)</h4>
-          <p>Fondos recaudados mediante contribución mensual voluntaria, festivales/peñas/campeonatos, derechos de concesión de cantina, fotocopiadora y todo otro medio lícito.</p>
-        </article>
-        <article class="ohf-statute-item">
-          <h4>Título 5º — Reforma del Estatuto (Art. 46º al 48º)</h4>
-          <p>Puede reformarse total o parcialmente a solicitud de la Comisión Directiva o Cuerpo de Delegados (aprobado por simple mayoría del órgano solicitante), debiendo someterse a resolución definitiva de la Asamblea General.</p>
-        </article>
-        <article class="ohf-statute-item">
-          <h4>Título 6º — Parlamento Estudiantil y Sanciones (Art. 49º al 64º)</h4>
-          <p>Integrado por estudiantes no pertenecientes al CEFTA y 1 delegado por curso o 3 en general. Puede iniciar procedimientos sancionatorios (separación temporal o definitiva) por incumplimiento del estatuto, por denuncia escrita de cualquier estudiante o de oficio, debiendo expedirse en un plazo máximo de 72 hs.</p>
-        </article>
+    </section>
+
+    <section class="ohf-sec ohf-sec-dark">
+      <div class="ohf-container">
+        <div class="ohf-dark-grid">
+          <div>
+            <span class="ohf-pill" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);">Atención y Sedes</span>
+            <h2 class="ohf-title" style="color:#ffffff;">Cuadrante de atención presencial y guardia</h2>
+            <p class="ohf-subtitle" style="color:rgba(255,255,255,0.85); margin-bottom:16px;">
+              Encontrá al equipo de la conducción en el campus durante los turnos fijos de guardia presencial o comunicate por los canales digitales oficiales.
+            </p>
+            <p style="margin:0 0 6px 0; font-size:0.9rem; color:#ffffff;">📍 <strong>Campus Norte FTA (Oficina CEFTA):</strong> Av. Cárcano 3590, Bº Chateau Carreras (debajo de las escaleras).</p>
+            <p style="margin:0 0 6px 0; font-size:0.9rem; color:#ffffff;">🏛️ <strong>Sede Central UPC:</strong> Av. Pablo Ricchieri 1955. Teléfono: (0351) 4430362.</p>
+            <p style="margin:0; font-size:0.9rem; color:#ffffff;">✉️ <strong>Mesa de entrada:</strong> En el espacio físico del Centro y recepción continua en el Buzón FTA.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-burgundy" style="padding:14px 20px; font-size:1rem;">Buzón FTA</a>
+            <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green" style="padding:12px 20px;">Escribirnos por WhatsApp</a>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-white-soft" style="flex:1;">Canal de WhatsApp</a>
+              <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="ohf-modal-foot">
-        <span style="font-size:0.8rem; color:var(--oasis-muted);">Resumen del Estatuto vigente</span>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="ohf-btn ohf-btn-out-b" id="ohf-estatuto-close-btn">Cerrar</button>
-          <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Abrir PDF completo en Drive</a>
+    </section>
+
+    <div class="ohf-modal-backdrop" id="ohf-estatuto-modal" role="dialog" aria-modal="true" aria-labelledby="ohf-estatuto-title">
+      <div class="ohf-modal">
+        <div class="ohf-modal-head">
+          <h3 id="ohf-estatuto-title">Estatuto del CEFTA — Lectura rápida</h3>
+          <button type="button" class="ohf-modal-close" id="ohf-estatuto-close" aria-label="Cerrar">×</button>
+        </div>
+        <div class="ohf-modal-tools">
+          <input type="text" id="ohf-statute-search" class="ohf-search" placeholder="Buscar en el estatuto (ej.: asamblea, delegados, elecciones, quórum, sanciones)...">
+        </div>
+        <div class="ohf-modal-body" id="ohf-statute-list">
+          <article class="ohf-statute-item">
+            <h4>Título 1º — Constitución y Fines (Art. 1º al 3º)</h4>
+            <p>Constituye al CEFTA como único representante de todos los estudiantes de la FTA (UPC). Sus fines son promover el desarrollo integral, la unión estudiantil, actividades culturales/deportivas/académicas, defender derechos estudiantiles, bregar por el cogobierno participativo, la igualdad y equidad de género, y afrontar los retos ambientales. No adscribe a ideologías discriminatorias.</p>
+          </article>
+          <article class="ohf-statute-item">
+            <h4>Título 2º — Órganos: Asamblea General (Art. 4º al 12º)</h4>
+            <p>La Asamblea General es la autoridad máxima (integrada por todos los estudiantes matriculados con voz y voto). Sesiona ordinariamente una vez por semestre (aviso con 10 días hábiles) y extraordinariamente con 5 días hábiles. Quórum inicial: 10% del alumnado; 15 minutos después sesiona con los presentes. Resoluciones por simple mayoría.</p>
+          </article>
+          <article class="ohf-statute-item">
+            <h4>Título 2º — Cuerpo de Delegados (Art. 13º al 19º)</h4>
+            <p>Integrado por 1 delegado titular (y 1 suplente opcional) por curso. Atribuciones: convocar Asamblea, proponer reformas, asesorar a la Comisión Directiva y representar a su curso. Quórum: mínimo 10 miembros. Preside el/la Secretario/a General. Caducan en sus funciones a las 4 inasistencias o al culminar el mandato.</p>
+          </article>
+          <article class="ohf-statute-item">
+            <h4>Título 2º — Comisión Directiva (Art. 20º al 31º)</h4>
+            <p>Integrada por Presidencia, Secretaría General y 6 Secretarías: Asuntos Estudiantiles, Recreación y Cultura, Ambiente, Finanzas, Prensa y Difusión, y Actas. Sesiona ordinariamente una vez al mes con quórum de la mitad más uno.</p>
+          </article>
+          <article class="ohf-statute-item">
+            <h4>Título 3º — Elecciones, Mandato y Junta Electoral (Art. 32º al 44º)</h4>
+            <p>Mandatos de 1 año con reelección permitida. Voto directo, secreto y universal por lista completa. Las 6 secretarías se distribuyen por sistema D'Hondt. Requisitos de lista: cubrir todos los cargos y tener estudiantes de al menos 4 carreras (incluyendo obligatoriamente Licenciatura en Turismo). Listas oficializadas 15 días hábiles antes ante la Junta Electoral.</p>
+          </article>
+          <article class="ohf-statute-item">
+            <h4>Título 4º — Patrimonio (Art. 45º)</h4>
+            <p>Fondos recaudados mediante contribución mensual voluntaria, festivales/peñas/campeonatos, derechos de concesión de cantina, fotocopiadora y todo otro medio lícito.</p>
+          </article>
+          <article class="ohf-statute-item">
+            <h4>Título 5º — Reforma del Estatuto (Art. 46º al 48º)</h4>
+            <p>Puede reformarse total o parcialmente a solicitud de la Comisión Directiva o Cuerpo de Delegados (aprobado por simple mayoría del órgano solicitante), debiendo someterse a resolución definitiva de la Asamblea General.</p>
+          </article>
+          <article class="ohf-statute-item">
+            <h4>Título 6º — Parlamento Estudiantil y Sanciones (Art. 49º al 64º)</h4>
+            <p>Integrado por estudiantes no pertenecientes al CEFTA y 1 delegado por curso o 3 en general. Puede iniciar procedimientos sancionatorios (separación temporal o definitiva) por incumplimiento del estatuto, por denuncia escrita de cualquier estudiante o de oficio, debiendo expedirse en un plazo máximo de 72 hs.</p>
+          </article>
+        </div>
+        <div class="ohf-modal-foot">
+          <span style="font-size:0.8rem; color:var(--oasis-muted);">Resumen del Estatuto vigente</span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="ohf-btn ohf-btn-out-b" id="ohf-estatuto-close-btn">Cerrar</button>
+            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Abrir PDF completo en Drive</a>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
-<script>
-  (function () {
-    const now = new Date();
-    const day = now.getDay();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    const isWeekday = day >= 1 && day <= 5;
-    const isOpen = isWeekday && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
+  <!-- ===== FOOTER / PIE DE PÁGINA ===== -->
+  <footer class="oasis-footer">
+    <div class="oasis-footer-inner">
+      <div class="oasis-footer-grid">
+        <div>
+          <div class="oasis-f-brand">
+            <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo OASIS" loading="lazy">
+            <div>
+              <h4>CEFTA • OASIS</h4>
+              <span>Gestión 2026–2027</span>
+            </div>
+          </div>
+          <p class="oasis-f-desc">
+            Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC). Representación gremial, transparencia y comunidad activa.
+          </p>
+          <div class="oasis-f-sede">
+            📍 <strong>Sede FTA:</strong> Av. Cárcano 3590, Bº Chateau Carreras, Córdoba.<br>
+            🕒 <strong>Atención:</strong> <a href="https://oasiscefta.odoo.com/calendario-de-oficina">Ver calendario de oficina →</a>
+          </div>
+          <div class="oasis-f-actions">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-f-pill burgundy">✉️ Buzón FTA</a>
+            <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener" class="oasis-f-pill">💬 WhatsApp</a>
+          </div>
+        </div>
 
-    const dot = document.getElementById("ohf-office-dot");
-    const statusText = document.getElementById("ohf-office-text");
-    if (dot && statusText) {
-      if (isOpen) {
-        dot.classList.add("open");
-        statusText.textContent = "Oficina abierta ahora • Ver horarios";
-      } else {
-        statusText.textContent = "Oficina cerrada ahora • Ver horarios";
+        <div class="oasis-f-col">
+          <h5>Recursos y Vida Estudiantil</h5>
+          <ul class="oasis-f-links">
+            <li><a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener">📂 Banco digital de apuntes</a></li>
+            <li><a href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener">📚 Biblioteca física</a></li>
+            <li><a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener">🚌 Boleto Educativo</a></li>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor" target="_blank" rel="noopener">🛍️ Stand en la Feria</a></li>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdiixcYeyiHQ8PVOHu0whdPCzYEK4VBvl89mFRxp2VG2kCjkg/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">🌱 Emprendimientos verdes</a></li>
+          </ul>
+        </div>
+
+        <div class="oasis-f-col">
+          <h5>Participación y Comunidad</h5>
+          <ul class="oasis-f-links">
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeDNJ_MoZ0krwWTx7dhHrlI0aPnS1-CMO3i1lKlJrBDSU7NWQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">♻️ Campañas ambientales</a></li>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">💡 Proponer actividades</a></li>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdG0l9a3HFy0gaZEZxi44JBQEifYUAn_iuwB6t-EyL11ET8MA/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">⚽ Equipos FTA</a></li>
+            <li><a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener">📢 Canal de WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener">📷 @ce.oasis.fta</a></li>
+          </ul>
+        </div>
+
+        <div class="oasis-f-col">
+          <h5>Transparencia y Actas</h5>
+          <ul class="oasis-f-links">
+            <li><a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener">📜 Estatuto</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener">📊 Balances</a></li>
+            <li><a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener">📖 Libro de Actas digital</a></li>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">📝 Solicitud de actas</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oasis-footer-bottom">
+        <span>© 2026 Centro de Estudiantes de la Facultad de Turismo y Ambiente (CEFTA) – Universidad Provincial de Córdoba. Gestión OASIS.</span>
+        <div class="oasis-f-legal">
+          <a href="/privacy">Protección de Datos Personales</a>
+          <a href="/privacy">Términos y Condiciones</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const now = new Date();
+      const day = now.getDay();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const isWeekday = day >= 1 && day <= 5;
+      const isOpen = isWeekday && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
+
+      const dot = document.getElementById("ohf-office-dot");
+      const statusText = document.getElementById("ohf-office-text");
+      if (dot && statusText) {
+        if (isOpen) {
+          dot.classList.add("open");
+          statusText.textContent = "Oficina abierta ahora • Ver horarios";
+        } else {
+          statusText.textContent = "Oficina cerrada ahora • Ver horarios";
+        }
       }
-    }
 
-    const tabs = document.querySelectorAll("#ohf-service-tabs .ohf-tab");
-    const cards = document.querySelectorAll("#ohf-services-grid .ohf-card");
-    tabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        tabs.forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const filter = tab.dataset.filter;
-        cards.forEach(card => {
-          card.classList.toggle("ohf-hidden", !(filter === "todos" || card.dataset.cat === filter));
+      const tabs = document.querySelectorAll("#ohf-service-tabs .ohf-tab");
+      const cards = document.querySelectorAll("#ohf-services-grid .ohf-card");
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          tabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          const filter = tab.dataset.filter;
+          cards.forEach(card => {
+            card.classList.toggle("ohf-hidden", !(filter === "todos" || card.dataset.cat === filter));
+          });
         });
       });
-    });
 
-    document.querySelectorAll("#ohf-delegates-grid .ohf-delegate-card").forEach(card => {
-      card.addEventListener("click", (e) => {
-        if (e.target.tagName === "A") return;
-        card.classList.toggle("open");
-      });
-    });
-
-    const secSearch = document.getElementById("ohf-sec-search");
-    const secCards = document.querySelectorAll("#ohf-sec-grid .ohf-sec-card");
-    if (secSearch) {
-      secSearch.addEventListener("input", () => {
-        const q = secSearch.value.trim().toLowerCase();
-        secCards.forEach(card => {
-          card.classList.toggle("ohf-hidden", q && !card.textContent.toLowerCase().includes(q));
+      document.querySelectorAll("#ohf-delegates-grid .ohf-delegate-card").forEach(card => {
+        card.addEventListener("click", (e) => {
+          if (e.target.tagName === "A") return;
+          card.classList.toggle("open");
         });
       });
-    }
 
-    const modal = document.getElementById("ohf-estatuto-modal");
-    const stSearch = document.getElementById("ohf-statute-search");
-    const stItems = document.querySelectorAll("#ohf-statute-list .ohf-statute-item");
-
-    if (stSearch) {
-      stSearch.addEventListener("input", () => {
-        const q = stSearch.value.trim().toLowerCase();
-        stItems.forEach(item => {
-          item.classList.toggle("ohf-hidden", q && !item.textContent.toLowerCase().includes(q));
+      const secSearch = document.getElementById("ohf-sec-search");
+      const secCards = document.querySelectorAll("#ohf-sec-grid .ohf-sec-card");
+      if (secSearch) {
+        secSearch.addEventListener("input", () => {
+          const q = secSearch.value.trim().toLowerCase();
+          secCards.forEach(card => {
+            card.classList.toggle("ohf-hidden", q && !card.textContent.toLowerCase().includes(q));
+          });
         });
-      });
-    }
+      }
 
-    function openModal() { if (modal) modal.classList.add("show"); }
-    function closeModal() { if (modal) modal.classList.remove("show"); }
+      const modal = document.getElementById("ohf-estatuto-modal");
+      const stSearch = document.getElementById("ohf-statute-search");
+      const stItems = document.querySelectorAll("#ohf-statute-list .ohf-statute-item");
 
-    document.querySelectorAll("[data-open-estatuto]").forEach(btn => btn.addEventListener("click", openModal));
-    const c1 = document.getElementById("ohf-estatuto-close");
-    const c2 = document.getElementById("ohf-estatuto-close-btn");
-    if (c1) c1.addEventListener("click", closeModal);
-    if (c2) c2.addEventListener("click", closeModal);
-    if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-
-    const reveals = document.querySelectorAll(".ohf-reveal");
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            obs.unobserve(entry.target);
-          }
+      if (stSearch) {
+        stSearch.addEventListener("input", () => {
+          const q = stSearch.value.trim().toLowerCase();
+          stItems.forEach(item => {
+            item.classList.toggle("ohf-hidden", q && !item.textContent.toLowerCase().includes(q));
+          });
         });
-      }, { threshold: 0.1 });
-      reveals.forEach(el => obs.observe(el));
-    } else {
-      reveals.forEach(el => el.classList.add("in"));
-    }
-  })();
-</script>
+      }
+
+      function openModal() { if (modal) modal.classList.add("show"); }
+      function closeModal() { if (modal) modal.classList.remove("show"); }
+
+      document.querySelectorAll("[data-open-estatuto]").forEach(btn => btn.addEventListener("click", openModal));
+      const c1 = document.getElementById("ohf-estatuto-close");
+      const c2 = document.getElementById("ohf-estatuto-close-btn");
+      if (c1) c1.addEventListener("click", closeModal);
+      if (c2) c2.addEventListener("click", closeModal);
+      if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+      const reveals = document.querySelectorAll(".ohf-reveal");
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => obs.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add("in"));
+      }
+    })();
+  </script>
+</body>
+</html>
