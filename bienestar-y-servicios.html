@@ -1,0 +1,447 @@
+<style>
+  .oasis-bien-wrap {
+    --burgundy: #7a0e19;
+    --burgundy-dark: #5c0912;
+    --emerald: #0d6355;
+    --emerald-dark: #094a3f;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --border: #e3e5e9;
+    --text: #1c1e21;
+    --muted: #5a6069;
+
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+  .oasis-bien-wrap * { box-sizing: border-box; }
+  .oasis-bien-wrap h1, .oasis-bien-wrap h2, .oasis-bien-wrap h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* HERO */
+  .oasis-bien-hero {
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 64px 24px 52px;
+  }
+  .oasis-bien-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .oasis-bien-hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; margin: 0 0 12px; color: #fff; }
+  .oasis-bien-hero p.lead { font-size: 1.02rem; color: rgba(255,255,255,0.92); max-width: 800px; margin: 0 auto 26px; line-height: 1.55; }
+  .oasis-bien-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .oasis-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+  .oasis-btn.emerald { background: var(--emerald); color: #fff; }
+  .oasis-btn.emerald:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
+  .oasis-btn.white { background: #fff; color: var(--burgundy); }
+  .oasis-btn.white:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
+  .oasis-btn.ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .oasis-btn.ghost:hover { background: rgba(255,255,255,0.24); transform: translateY(-2px); }
+
+  .oasis-bien-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
+  .oasis-bien-wave svg { display: block; width: 100%; height: 66px; }
+
+  .oasis-bien-main { max-width: 1220px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+
+  /* ACCESOS RÁPIDOS */
+  .oasis-quick-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px; margin-bottom: 34px;
+  }
+  .oasis-quick {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px 16px; text-align: center; text-decoration: none; color: var(--text);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03); transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .oasis-quick:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,0.07); border-color: var(--burgundy); }
+  .oasis-quick span.ico { font-size: 1.9rem; display: block; margin-bottom: 6px; }
+  .oasis-quick strong { display: block; font-size: 0.96rem; font-weight: 800; }
+  .oasis-quick small { font-size: 0.79rem; color: var(--muted); }
+
+  /* CABECERA Y FILTROS */
+  .oasis-sec-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .oasis-sec-kicker {
+    display: block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--burgundy); margin-bottom: 4px;
+  }
+  .oasis-sec-title { font-size: clamp(1.45rem, 2.6vw, 1.95rem); font-weight: 800; margin: 0; }
+  .oasis-sec-sub { font-size: 0.94rem; color: var(--muted); margin: 4px 0 0; }
+
+  .oasis-filter-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 16px; margin-bottom: 22px;
+  }
+  .oasis-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .oasis-chip {
+    padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: #f9fafb; color: var(--muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .oasis-chip.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .oasis-search {
+    min-width: 220px; flex: 1; max-width: 300px; padding: 8px 12px;
+    border-radius: 10px; border: 1px solid #d1d5db; font-size: 0.88rem; outline: none;
+  }
+  .oasis-search:focus { border-color: var(--burgundy); }
+
+  /* TARJETAS */
+  .oasis-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-bottom: 36px; }
+  .oasis-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; margin-bottom: 36px; }
+
+  .oasis-card {
+    background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--burgundy);
+    border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .oasis-card.emerald-top { border-top-color: var(--emerald); }
+  .oasis-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+  .oasis-icon-box {
+    width: 46px; height: 46px; border-radius: 12px; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 12px;
+    background: #fdf2f3; color: var(--burgundy);
+  }
+  .oasis-card.emerald-top .oasis-icon-box { background: #e8f5f1; color: var(--emerald); }
+  .oasis-card h3 { font-size: 1.12rem; font-weight: 800; margin: 0 0 8px; }
+  .oasis-card p { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.52; }
+
+  .oasis-card-link {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%;
+    padding: 10px 14px; border-radius: 12px; font-size: 0.86rem; font-weight: 700;
+    text-decoration: none; border: 1.5px solid var(--burgundy); color: var(--burgundy); background: #fff;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .oasis-card-link:hover { background: var(--burgundy); color: #fff; }
+  .oasis-card.emerald-top .oasis-card-link { border-color: var(--emerald); color: var(--emerald); }
+  .oasis-card.emerald-top .oasis-card-link:hover { background: var(--emerald); color: #fff; }
+
+  /* FERIA DESTACADA */
+  .oasis-feature-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 28px 30px; margin-bottom: 36px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
+  }
+  .oasis-feature-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 0.9rem; color: var(--muted); }
+  .oasis-feature-list li { background: #f8f9fa; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+
+  /* FAQ */
+  .oasis-faq { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 40px; }
+  .oasis-faq-item + .oasis-faq-item { border-top: 1px solid var(--border); }
+  .oasis-faq-q {
+    width: 100%; text-align: left; background: none; border: none; padding: 18px 22px;
+    font-size: 0.96rem; font-weight: 700; color: var(--text); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .oasis-faq-a { display: none; padding: 0 22px 18px; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+  .oasis-faq-item.open .oasis-faq-a { display: block; }
+  .oasis-faq-item.open .oasis-faq-icon { transform: rotate(45deg); }
+  .oasis-faq-icon { font-size: 1.2rem; color: var(--burgundy); transition: transform 0.15s ease; }
+
+  /* BANNER FINAL */
+  .oasis-cta-banner {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d0d12 100%);
+    color: #fff; border-radius: 20px; padding: 34px 32px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+  }
+  .oasis-cta-banner h2 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 800; color: #fff; }
+  .oasis-cta-banner p { margin: 0 0 12px; color: rgba(255,255,255,0.85); max-width: 640px; font-size: 0.94rem; line-height: 1.5; }
+  .oasis-cta-meta { font-size: 0.84rem; color: rgba(255,255,255,0.78); line-height: 1.6; }
+  .oasis-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
+
+  @media (max-width: 820px) {
+    .oasis-feature-box { grid-template-columns: 1fr; }
+    .oasis-grid-2, .oasis-grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="oasis-bien-wrap">
+  <section class="oasis-bien-hero">
+    <span class="oasis-bien-badge">Comunidad y calidad de vida estudiantil • CEFTA</span>
+    <h1>Bienestar, servicios y vida comunitaria</h1>
+    <p class="lead">
+      Botiquín solidario, Feria de Emprendedores, deporte universitario, campañas ambientales, espacio de escucha con Protocolo UPC e información oficial de Becas Progresar y Boleto Educativo Cordobés.
+    </p>
+    <div class="oasis-bien-cta">
+      <a href="#catalogo-bienestar" class="oasis-btn emerald">Explorar servicios</a>
+      <a href="#feria-emprendedores" class="oasis-btn white">Feria de Emprendedores</a>
+      <a href="#salud-genero" class="oasis-btn ghost">Espacio de escucha y Protocolo UPC</a>
+    </div>
+  </section>
+
+  <div class="oasis-bien-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <div class="oasis-bien-main">
+    <!-- ACCESOS RÁPIDOS -->
+    <div class="oasis-quick-grid">
+      <a href="#catalogo-bienestar" class="oasis-quick"><span class="ico">🩺</span><strong>Botiquín solidario</strong><small>Primeros auxilios e higiene</small></a>
+      <a href="#feria-emprendedores" class="oasis-quick"><span class="ico">🛍️</span><strong>Feria estudiantil</strong><small>Stand gratuito para vender</small></a>
+      <a href="#recreacion-deporte" class="oasis-quick"><span class="ico">⚽</span><strong>Deportes UPC</strong><small>Equipos FTA e Interfacultades</small></a>
+      <a href="#salud-genero" class="oasis-quick"><span class="ico">💜</span><strong>Género y escucha</strong><small>Protocolo UPC y contención</small></a>
+    </div>
+
+    <!-- CATÁLOGO FILTRABLE -->
+    <div id="catalogo-bienestar" class="oasis-sec-head">
+      <div>
+        <span class="oasis-sec-kicker">Servicios, comunidad y participación</span>
+        <h2 class="oasis-sec-title">Todo lo que ofrece el CEFTA</h2>
+        <p class="oasis-sec-sub">Filtrá por área o buscá un servicio para ir directo al formulario o enlace oficial.</p>
+      </div>
+    </div>
+
+    <div class="oasis-filter-bar">
+      <div class="oasis-chips" id="bien-filters">
+        <button type="button" class="oasis-chip active" data-cat="all">Todos</button>
+        <button type="button" class="oasis-chip" data-cat="oficina">Oficina</button>
+        <button type="button" class="oasis-chip" data-cat="comunidad">Comunidad</button>
+        <button type="button" class="oasis-chip" data-cat="deporte">Deporte</button>
+        <button type="button" class="oasis-chip" data-cat="derechos">Derechos y programas</button>
+      </div>
+      <input type="text" class="oasis-search" id="bien-search" placeholder="Buscar servicio, taller, beca...">
+    </div>
+
+    <div class="oasis-grid-3" id="bien-grid">
+      <article class="oasis-card" data-cat="oficina">
+        <div>
+          <div class="oasis-icon-box">🩺</div>
+          <h3>Botiquín solidario autogestionado</h3>
+          <p>Insumos básicos de primeros auxilios (gasas, apósitos, desinfectantes) e higiene personal disponibles en la oficina, sostenido a voluntad por la comunidad.</p>
+        </div>
+        <a class="oasis-card-link" href="https://oasiscefta.odoo.com/calendario-de-oficina">Ver horarios de oficina →</a>
+      </article>
+
+      <article class="oasis-card emerald-top" data-cat="oficina">
+        <div>
+          <div class="oasis-icon-box">📖</div>
+          <h3>Biblioteca física y pañol</h3>
+          <p>Atención presencial en turnos rotativos para consultas, préstamo de libros y retiro de material disponible en la oficina del Centro.</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener">Ver catálogo de libros →</a>
+      </article>
+
+      <article class="oasis-card" data-cat="comunidad">
+        <div>
+          <div class="oasis-icon-box">🎉</div>
+          <h3>Peñas, mateadas y propuestas</h3>
+          <p>Jornadas culturales y de integración entre todas las carreras de la FTA. Podés sumar tus ideas de eventos o talleres directamente en el formulario.</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Proponer actividad o mateada →</a>
+      </article>
+
+      <article class="oasis-card emerald-top" data-cat="deporte" id="recreacion-deporte">
+        <div>
+          <div class="oasis-icon-box">⚽</div>
+          <h3>Equipos deportivos FTA</h3>
+          <p>Convocatoria abierta para fútbol, vóley y básquet en equipos masculinos, femeninos y mixtos rumbo a los torneos Interfacultades de la UPC.</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdG0l9a3HFy0gaZEZxi44JBQEifYUAn_iuwB6t-EyL11ET8MA/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Anotarme en Equipos FTA →</a>
+      </article>
+
+      <article class="oasis-card" data-cat="comunidad">
+        <div>
+          <div class="oasis-icon-box">🌿</div>
+          <h3>Campañas ambientales</h3>
+          <p>Iniciativas de sustentabilidad, concientización ecológica y cuidado del ambiente impulsadas junto a estudiantes de la facultad.</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeDNJ_MoZ0krwWTx7dhHrlI0aPnS1-CMO3i1lKlJrBDSU7NWQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Sumarme a campañas →</a>
+      </article>
+
+      <article class="oasis-card emerald-top" data-cat="comunidad">
+        <div>
+          <div class="oasis-icon-box">♻️</div>
+          <h3>Emprendimientos verdes</h3>
+          <p>Espacio de difusión y registro para proyectos estudiantiles sustentables con impacto social o ambiental positivo.</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdiixcYeyiHQ8PVOHu0whdPCzYEK4VBvl89mFRxp2VG2kCjkg/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Registrar emprendimiento verde →</a>
+      </article>
+
+      <article class="oasis-card" data-cat="derechos">
+        <div>
+          <div class="oasis-icon-box">🎓</div>
+          <h3>Becas Progresar (Nacional)</h3>
+          <p>Programa oficial del Estado nacional. El CEFTA no financia ni adjudica becas propias: la inscripción y los pagos se gestionan exclusivamente en la web oficial.</p>
+        </div>
+        <a class="oasis-card-link" href="https://www.argentina.gob.ar/educacion/progresar" target="_blank" rel="noopener">Ir a Becas Progresar →</a>
+      </article>
+
+      <article class="oasis-card emerald-top" data-cat="derechos">
+        <div>
+          <div class="oasis-icon-box">🚌</div>
+          <h3>Boleto Educativo Cordobés (BEC)</h3>
+          <p>Información oficial para tramitar el beneficio provincial de transporte urbano e interurbano con CiDi Nivel 2 y condición regular.</p>
+        </div>
+        <a class="oasis-card-link" href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener">Instructivo oficial del BEC →</a>
+      </article>
+
+      <article class="oasis-card" data-cat="derechos">
+        <div>
+          <div class="oasis-icon-box">📄</div>
+          <h3>Estatuto y Balances</h3>
+          <p>Transparencia institucional abierta: revisá el estatuto vigente y los balances del Centro de Estudiantes.</p>
+        </div>
+        <a class="oasis-card-link" href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener">Ver carpeta de Balances →</a>
+      </article>
+    </div>
+
+    <!-- FERIA DE EMPRENDEDORES DESTACADA -->
+    <section id="feria-emprendedores" class="oasis-feature-box">
+      <div>
+        <span class="oasis-sec-kicker">Economía del estudiante trabajador</span>
+        <h2 class="oasis-sec-title" style="margin-bottom:10px;">Feria de Emprendedores</h2>
+        <p style="font-size:0.94rem;color:var(--muted);line-height:1.55;margin:0 0 18px;">
+          Organizamos ferias estudiantiles periódicas en los patios y pasillos de la FTA para acompañar los ingresos de quienes emprenden. La participación es <strong>100% gratuita</strong> con inscripción previa para organizar los espacios.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor" target="_blank" rel="noopener" class="oasis-btn emerald">Inscribir mi stand ↗</a>
+          <a href="/feria-emprendedora" class="oasis-btn white" style="border:1px solid var(--border);">Ver página de la Feria</a>
+        </div>
+      </div>
+      <ul class="oasis-feature-list">
+        <li>✅ <strong>Gastronomía casera</strong> y opciones vegetarianas / veganas.</li>
+        <li>✅ <strong>Artesanías, accesorios</strong> y diseño sustentable.</li>
+        <li>✅ <strong>Productos de turismo sustentable</strong> y emprendimientos verdes.</li>
+      </ul>
+    </section>
+
+    <!-- SALUD Y GÉNERO -->
+    <div id="salud-genero" class="oasis-sec-head">
+      <div>
+        <span class="oasis-sec-kicker">Derechos humanos e inclusión</span>
+        <h2 class="oasis-sec-title">Salud integral, género y contención</h2>
+      </div>
+    </div>
+
+    <div class="oasis-grid-2">
+      <article class="oasis-card">
+        <div>
+          <div class="oasis-icon-box">💜</div>
+          <h3>Espacio de escucha y Protocolo UPC</h3>
+          <p>Contención empática y confidencial frente a situaciones de violencia, discriminación o acoso en la universidad, articulando con el Protocolo de Prevención de Violencias de Género de la UPC (Res. Rectoral N° 0196/2018, mod. N° 0177/2022).</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener">Contactar por Buzón FTA →</a>
+      </article>
+
+      <article class="oasis-card emerald-top">
+        <div>
+          <div class="oasis-icon-box">🩺</div>
+          <h3>Talleres de ESI, Primeros Auxilios y RCP</h3>
+          <p>Jornadas de debate sobre Educación Sexual Integral y capacitaciones prácticas de RCP y Primeros Auxilios para el estudiantado.</p>
+        </div>
+        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Proponer taller o fecha →</a>
+      </article>
+    </div>
+
+    <!-- FAQ -->
+    <div class="oasis-sec-head">
+      <div>
+        <span class="oasis-sec-kicker">Dudas frecuentes</span>
+        <h2 class="oasis-sec-title">Preguntas sobre bienestar y servicios</h2>
+      </div>
+    </div>
+
+    <div class="oasis-faq" id="bien-faq">
+      <div class="oasis-faq-item open">
+        <button type="button" class="oasis-faq-q">
+          <span>¿Tiene costo participar en la Feria de Emprendedores?</span>
+          <span class="oasis-faq-icon">+</span>
+        </button>
+        <div class="oasis-faq-a">
+          No, es totalmente gratuita para estudiantes de la FTA. Solo tenés que completar el formulario de inscripción a stand para que podamos organizar los lugares.
+        </div>
+      </div>
+      <div class="oasis-faq-item">
+        <button type="button" class="oasis-faq-q">
+          <span>¿El Centro otorga becas económicas o subsidios propios?</span>
+          <span class="oasis-faq-icon">+</span>
+        </button>
+        <div class="oasis-faq-a">
+          No. El CEFTA no financia becas propias. Para acompañamiento económico consultá <strong>Becas Progresar</strong> en el portal oficial del Estado nacional.
+        </div>
+      </div>
+      <div class="oasis-faq-item">
+        <button type="button" class="oasis-faq-q">
+          <span>¿Cómo me sumo a los equipos deportivos de la FTA?</span>
+          <span class="oasis-faq-icon">+</span>
+        </button>
+        <div class="oasis-faq-a">
+          Completá el formulario de <strong>Equipos FTA</strong> indicando la disciplina de tu interés (fútbol, vóley o básquet) y te contactamos con las próximas convocatorias.
+        </div>
+      </div>
+    </div>
+
+    <!-- BANNER FINAL -->
+    <section class="oasis-cta-banner">
+      <div>
+        <h2>Oficina gremial y canales comunitarios</h2>
+        <p>Acercate a la oficina del CEFTA dentro del horario publicado o escribinos por los canales digitales.</p>
+        <div class="oasis-cta-meta">
+          📍 <strong>Campus Norte FTA:</strong> Av. Cárcano 3590, B° Chateau Carreras, Córdoba.<br>
+          🏛️ <strong>Sede Central UPC:</strong> Av. Pablo Ricchieri 1955 · Tel: (0351) 4430362.
+        </div>
+      </div>
+      <div class="oasis-cta-actions">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn white">Abrir Buzón FTA ↗</a>
+        <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="oasis-btn emerald">Ver Calendario de oficina</a>
+        <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener" class="oasis-btn ghost">Canal de WhatsApp ↗</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const chips = [...document.querySelectorAll("#bien-filters .oasis-chip")];
+    const search = document.getElementById("bien-search");
+    const cards = [...document.querySelectorAll("#bien-grid .oasis-card")];
+    let activeCat = "all";
+
+    function applyFilters() {
+      const q = search.value.trim().toLowerCase();
+      cards.forEach(card => {
+        const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
+        const matchTxt = !q || card.textContent.toLowerCase().includes(q);
+        card.style.display = (matchCat && matchTxt) ? "flex" : "none";
+      });
+    }
+
+    chips.forEach(ch => {
+      ch.addEventListener("click", () => {
+        chips.forEach(x => x.classList.remove("active"));
+        ch.classList.add("active");
+        activeCat = ch.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    search.addEventListener("input", applyFilters);
+
+    document.querySelectorAll("#bien-faq .oasis-faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+  })();
+</script>
