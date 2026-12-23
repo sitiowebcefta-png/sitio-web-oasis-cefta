@@ -235,11 +235,11 @@
       outline: none; border-color: var(--oasis-burgundy); background: #fff;
     }
     .ledger-role-banner {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      display: none; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; background: #eaf4f2; border: 1px solid #b6e0d6; color: #073b33;
       padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; font-size: 0.86rem;
     }
-    .ledger-role-banner.guest { background: #f3f4f6; border-color: #e5e7eb; color: #4b5563; }
+    .ledger-role-banner.active { display: flex; }
     .ledger-table-wrap {
       background: #fff; border: 1px solid var(--oasis-border); border-radius: 16px;
       overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -498,7 +498,7 @@
       </div>
     </section>
 
-    <!-- LIBRO DE BALANCES PROPIO (INICIA EN $0) -->
+    <!-- LIBRO DE BALANCES PROPIO -->
     <section class="ofin-sec ofin-sec-soft" id="libro-balances">
       <div class="ofin-container">
         <div class="ofin-head ofin-reveal">
@@ -507,9 +507,8 @@
           <p class="ofin-sub">Todos los movimientos aprobados por Presidencia o Secretaría General se publican automáticamente aquí.</p>
         </div>
 
-        <div class="ledger-role-banner guest" id="ledger-role-banner">
-          <span id="ledger-role-txt">👀 Estás viendo el libro público (solo movimientos <strong>Aprobados</strong>).</span>
-          <button type="button" class="ofin-btn ofin-btn-out-b" id="ledger-login-trigger" style="padding:6px 12px; font-size:0.8rem;">Ingresar como CD</button>
+        <div class="ledger-role-banner" id="ledger-role-banner">
+          <span id="ledger-role-txt"></span>
         </div>
 
         <div class="ledger-summary">
@@ -615,7 +614,6 @@
             <tbody id="ledger-tbody"></tbody>
           </table>
         </div>
-        <p id="ledger-sync-hint" style="font-size:0.78rem; color:#6b7280; margin:10px 4px 0 4px;"></p>
       </div>
     </section>
 
@@ -900,7 +898,7 @@
       if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
 
       // ============================================================
-      // 6. LIBRO DE BALANCES PROPIO (INICIA EN $0)
+      // 6. LIBRO DE BALANCES PROPIO
       // ============================================================
       const CAN_EDIT_IDS = [101, 102, 106];     // Presidencia, Sec. General, Finanzas
       const CAN_APPROVE_IDS = [101, 102];       // Presidencia, Sec. General
@@ -949,7 +947,6 @@
 
       async function fetchBalances() {
         const session = getSession();
-        const hint = document.getElementById("ledger-sync-hint");
         try {
           const res = await fetch(getApiUrl(), {
             method: "POST",
@@ -965,7 +962,6 @@
           if (data && data.ok && Array.isArray(data.items)) {
             allEntries = data.items;
             usingServer = true;
-            if (hint) hint.textContent = "🟢 Sincronizado con el servidor de Vercel.";
             renderLedger();
             return;
           }
@@ -973,14 +969,12 @@
         } catch {
           allEntries = loadLocal();
           usingServer = false;
-          if (hint) hint.textContent = "🟠 Modo local en $0 (agregá las acciones de balances en /api/portal de Vercel para compartir en vivo).";
           renderLedger();
         }
       }
 
       const roleBanner = document.getElementById("ledger-role-banner");
       const roleTxt = document.getElementById("ledger-role-txt");
-      const loginTrigger = document.getElementById("ledger-login-trigger");
       const newBtn = document.getElementById("ledger-new-btn");
       const filterStatus = document.getElementById("ledger-filter-status");
       const thActions = document.getElementById("th-actions");
@@ -1007,23 +1001,20 @@
         const approver = canApprove(session);
 
         if (approver) {
-          roleBanner.className = "ledger-role-banner";
+          roleBanner.className = "ledger-role-banner active";
           roleTxt.innerHTML = `👑 Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Podés <strong>cargar, editar, poner en revisión, denegar y aprobar</strong> movimientos.`;
-          loginTrigger.style.display = "none";
           newBtn.style.display = "inline-flex";
           filterStatus.style.display = "inline-block";
           thActions.style.display = "table-cell";
         } else if (editable) {
-          roleBanner.className = "ledger-role-banner";
+          roleBanner.className = "ledger-role-banner active";
           roleTxt.innerHTML = `✏️ Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Podés <strong>cargar y editar</strong>. Quedan <em>En revisión</em> hasta aprobación de Presidencia o Sec. General.`;
-          loginTrigger.style.display = "none";
           newBtn.style.display = "inline-flex";
           filterStatus.style.display = "inline-block";
           thActions.style.display = "table-cell";
         } else {
-          roleBanner.className = "ledger-role-banner guest";
-          roleTxt.innerHTML = "👀 Estás viendo el libro público (solo movimientos <strong>Aprobados</strong>).";
-          loginTrigger.style.display = "inline-flex";
+          roleBanner.className = "ledger-role-banner";
+          roleTxt.textContent = "";
           newBtn.style.display = "none";
           filterStatus.style.display = "none";
           thActions.style.display = "none";
@@ -1065,7 +1056,7 @@
           const td = document.createElement("td");
           td.colSpan = editable ? 8 : 7;
           td.style.cssText = "text-align:center; padding:26px; color:#6b7280;";
-          td.textContent = "No hay movimientos cargados todavía (Saldo inicial: $0).";
+          td.textContent = "No hay movimientos cargados todavía.";
           tr.appendChild(td);
           tbody.appendChild(tr);
           return;
@@ -1221,7 +1212,7 @@
         else allEntries.unshift(payloadItem);
         saveLocal(allEntries);
         formBox.classList.remove("open");
-        showToast("Movimiento guardado (modo local, En revisión).");
+        showToast("Movimiento guardado (En revisión).");
         renderLedger();
       }
 
@@ -1275,7 +1266,6 @@
         }
       }
 
-      if (loginTrigger) loginTrigger.addEventListener("click", () => window.oasisCD && window.oasisCD.openModal());
       if (newBtn) newBtn.addEventListener("click", () => openForm(null));
       if (lfCancelBtn) lfCancelBtn.addEventListener("click", () => formBox.classList.remove("open"));
       if (lfSaveBtn) lfSaveBtn.addEventListener("click", saveEntry);
