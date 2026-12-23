@@ -809,6 +809,7 @@
     (function () {
       const WHATSAPP_NUMBER = "+54 9 351 786-8570";
       const STORAGE_KEY = "oasis_balances_local_v1";
+      const POLL_INTERVAL_MS = 15000;
 
       const toast = document.getElementById("ofin-toast");
       let toastTimer;
@@ -905,6 +906,8 @@
 
       let allEntries = [];
       let usingServer = false;
+      let isFetching = false;
+      let lastSignature = "";
 
       function getSession() {
         return window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
@@ -945,11 +948,16 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
       }
 
-      async function fetchBalances() {
+      async function fetchBalances(forceRender = false) {
+        if (isFetching) return;
+        isFetching = true;
         const session = getSession();
+        const roleKey = `${getMemberId(session)}:${canEdit(session)}`;
+
         try {
-          const res = await fetch(getApiUrl(), {
+          const res = await fetch(`${getApiUrl()}?_ts=${Date.now()}`, {
             method: "POST",
+            cache: "no-store",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               action: "list_balances",
@@ -960,16 +968,24 @@
           if (!res.ok) throw new Error("not ok");
           const data = await res.json();
           if (data && data.ok && Array.isArray(data.items)) {
+            const nextSig = `${roleKey}|${JSON.stringify(data.items)}`;
             allEntries = data.items;
             usingServer = true;
-            renderLedger();
+            if (forceRender || nextSig !== lastSignature) {
+              lastSignature = nextSig;
+              renderLedger();
+            }
             return;
           }
           throw new Error("no items");
         } catch {
           allEntries = loadLocal();
           usingServer = false;
-          renderLedger();
+          if (forceRender || allEntries.length === 0) {
+            renderLedger();
+          }
+        } finally {
+          isFetching = false;
         }
       }
 
@@ -1002,13 +1018,13 @@
 
         if (approver) {
           roleBanner.className = "ledger-role-banner active";
-          roleTxt.innerHTML = `👑 Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Podés <strong>cargar, editar, poner en revisión, denegar y aprobar</strong> movimientos.`;
+          roleTxt.innerHTML = `👑 Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Podés <strong>cargar, editar, borrar, poner en revisión, denegar y aprobar</strong> movimientos.`;
           newBtn.style.display = "inline-flex";
           filterStatus.style.display = "inline-block";
           thActions.style.display = "table-cell";
         } else if (editable) {
           roleBanner.className = "ledger-role-banner active";
-          roleTxt.innerHTML = `✏️ Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Podés <strong>cargar y editar</strong>. Quedan <em>En revisión</em> hasta aprobación de Presidencia o Sec. General.`;
+          roleTxt.innerHTML = `✏️ Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Podés <strong>cargar, editar y borrar</strong>. Quedan <em>En revisión</em> hasta aprobación de Presidencia o Sec. General.`;
           newBtn.style.display = "inline-flex";
           filterStatus.style.display = "inline-block";
           thActions.style.display = "table-cell";
@@ -1095,6 +1111,13 @@
             editB.textContent = "✏️ Editar";
             editB.addEventListener("click", () => openForm(item));
             wrap.appendChild(editB);
+
+            const delB = document.createElement("button");
+            delB.type = "button";
+            delB.className = "act-btn deny";
+            delB.textContent = "🗑️ Borrar";
+            delB.addEventListener("click", () => deleteEntry(item.id, item.concepto));
+            wrap.appendChild(delB);
 
             if (approver) {
               if (item.status !== "APROBADO") {
@@ -1184,6 +1207,7 @@
           try {
             const res = await fetch(getApiUrl(), {
               method: "POST",
+              cache: "no-store",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 action: "save_balance",
@@ -1199,7 +1223,8 @@
             }
             formBox.classList.remove("open");
             showToast("Movimiento guardado (En revisión).");
-            fetchBalances();
+            lastSignature = "";
+            await fetchBalances(true);
             return;
           } catch {
             showToast("Error de conexión al guardar.");
@@ -1231,6 +1256,7 @@
           try {
             const res = await fetch(getApiUrl(), {
               method: "POST",
+              cache: "no-store",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 action: "review_balance",
@@ -1247,7 +1273,8 @@
               return;
             }
             showToast(`Estado actualizado a ${newStatus.replace("_", " ")}.`);
-            fetchBalances();
+            lastSignature = "";
+            await fetchBalances(true);
             return;
           } catch {
             showToast("Error de conexión al cambiar estado.");
@@ -1266,6 +1293,46 @@
         }
       }
 
+      async function deleteEntry(id, concepto) {
+        const session = getSession();
+        if (!canEdit(session)) return;
+        const ok = confirm(`¿Seguro que querés borrar el movimiento "${concepto}"?`);
+        if (!ok) return;
+
+        if (usingServer) {
+          try {
+            const res = await fetch(getApiUrl(), {
+              method: "POST",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "delete_balance",
+                memberId: getMemberId(session),
+                pin: session.pin,
+                id
+              })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              showToast(data.error || "No se pudo borrar en el servidor.");
+              return;
+            }
+            showToast("Movimiento eliminado.");
+            lastSignature = "";
+            await fetchBalances(true);
+            return;
+          } catch {
+            showToast("Error de conexión al borrar.");
+            return;
+          }
+        }
+
+        allEntries = allEntries.filter(e => String(e.id) !== String(id));
+        saveLocal(allEntries);
+        showToast("Movimiento eliminado.");
+        renderLedger();
+      }
+
       if (newBtn) newBtn.addEventListener("click", () => openForm(null));
       if (lfCancelBtn) lfCancelBtn.addEventListener("click", () => formBox.classList.remove("open"));
       if (lfSaveBtn) lfSaveBtn.addEventListener("click", saveEntry);
@@ -1273,8 +1340,23 @@
       if (filterTipo) filterTipo.addEventListener("change", renderLedger);
       if (filterStatus) filterStatus.addEventListener("change", renderLedger);
 
-      window.addEventListener("oasis:session-change", () => fetchBalances());
-      fetchBalances();
+      window.addEventListener("oasis:session-change", () => {
+        lastSignature = "";
+        fetchBalances(true);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !formBox.classList.contains("open")) {
+          fetchBalances(false);
+        }
+      });
+      window.addEventListener("online", () => fetchBalances(false));
+
+      fetchBalances(true);
+      setInterval(() => {
+        if (!document.hidden && !formBox.classList.contains("open")) {
+          fetchBalances(false);
+        }
+      }, POLL_INTERVAL_MS);
     })();
   </script>
 </body>
