@@ -166,7 +166,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border-radius: 10px; font-weight: 700; text-decoration: none;
       padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
-      border: 1.5px solid transparent; cursor: pointer;
+      border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
     }
     .ofin-btn:active { transform: scale(0.97); }
     .ofin-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
@@ -204,6 +204,107 @@
     /* GRILLAS */
     .ofin-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .ofin-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+
+    /* ===== LIBRO DE BALANCES PROPIO ===== */
+    .ledger-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px;
+    }
+    .ledger-stat {
+      background: #fff; border: 1px solid var(--oasis-border); border-radius: 16px;
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 4px;
+      border-left: 5px solid var(--oasis-green);
+    }
+    .ledger-stat.egreso { border-left-color: var(--oasis-burgundy); }
+    .ledger-stat.saldo { border-left-color: #1f2937; background: #16171b; color: #fff; border-color: #16171b; }
+    .ledger-stat span { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--oasis-muted); }
+    .ledger-stat.saldo span { color: #9eead9; }
+    .ledger-stat strong { font-family: "Outfit", sans-serif; font-size: 1.65rem; font-weight: 800; }
+
+    .ledger-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; background: #fff; border: 1px solid var(--oasis-border);
+      padding: 14px 16px; border-radius: 14px;
+    }
+    .ledger-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ledger-input, .ledger-select {
+      padding: 9px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      font-family: inherit; font-size: 0.86rem; background: #f9fafb; color: var(--oasis-text);
+    }
+    .ledger-input:focus, .ledger-select:focus {
+      outline: none; border-color: var(--oasis-burgundy); background: #fff;
+    }
+    .ledger-role-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: #eaf4f2; border: 1px solid #b6e0d6; color: #073b33;
+      padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: 0.88rem;
+    }
+    .ledger-role-banner.guest { background: #f3f4f6; border-color: #e5e7eb; color: #4b5563; }
+    .ledger-table-wrap {
+      background: #fff; border: 1px solid var(--oasis-border); border-radius: 16px;
+      overflow-x: auto; box-shadow: 0 6px 20px rgba(0,0,0,0.035);
+    }
+    .ledger-table {
+      width: 100%; border-collapse: collapse; min-width: 780px; text-align: left; font-size: 0.88rem;
+    }
+    .ledger-table th {
+      background: #f8f9fa; color: #374151; font-size: 0.76rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em; padding: 13px 14px;
+      border-bottom: 1px solid var(--oasis-border); white-space: nowrap;
+    }
+    .ledger-table td {
+      padding: 13px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+    }
+    .ledger-table tr:last-child td { border-bottom: 0; }
+    .ledger-table tr:hover td { background: #fafafa; }
+
+    .amt-in { color: #0d6355; font-weight: 800; white-space: nowrap; }
+    .amt-out { color: #7a0e19; font-weight: 800; white-space: nowrap; }
+
+    .st-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      white-space: nowrap; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .st-APROBADO { background: #dcfce7; color: #166534; }
+    .st-EN_REVISION { background: #fef3c7; color: #92400e; }
+    .st-PENDIENTE { background: #e0f2fe; color: #075985; }
+    .st-DENEGADO { background: #fee2e2; color: #991b1b; }
+
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .act-btn {
+      border: 1px solid #d1d5db; background: #fff; color: #1c1e21;
+      border-radius: 7px; padding: 5px 8px; font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .act-btn:hover { background: #f3f4f6; }
+    .act-btn.approve { border-color: #16a34a; color: #166534; background: #f0fdf4; }
+    .act-btn.approve:hover { background: #16a34a; color: #fff; }
+    .act-btn.review { border-color: #d97706; color: #92400e; background: #fffbeb; }
+    .act-btn.review:hover { background: #d97706; color: #fff; }
+    .act-btn.deny { border-color: #dc2626; color: #991b1b; background: #fef2f2; }
+    .act-btn.deny:hover { background: #dc2626; color: #fff; }
+
+    .ledger-note { display: block; font-size: 0.76rem; color: #6b7280; margin-top: 3px; font-style: italic; }
+
+    /* PANEL / FORMULARIO MODAL */
+    .ledger-form-box {
+      display: none; background: #fff; border: 1.5px solid var(--oasis-burgundy);
+      border-radius: 16px; padding: 20px; margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(122,14,25,0.08);
+    }
+    .ledger-form-box.open { display: block; }
+    .ledger-form-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px;
+    }
+    .ledger-form-grid label {
+      display: block; font-size: 0.76rem; font-weight: 700; color: #374151; margin-bottom: 4px;
+    }
+    .ledger-form-grid input, .ledger-form-grid select {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1.5px solid #d1d5db;
+      font-family: inherit; font-size: 0.88rem;
+    }
+    .ledger-form-grid .span-2 { grid-column: span 2; }
+    .ledger-form-grid .span-3 { grid-column: span 3; }
 
     /* TARJETAS */
     .ofin-card {
@@ -301,10 +402,13 @@
       .ofin-dark-grid { text-align: center !important; }
       .ofin-hero-grid, .ofin-dark-grid { grid-template-columns: 1fr; }
       .ofin-badges, .ofin-hero-btns, .ofin-wa-strip { justify-content: center !important; }
-      .ofin-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .ofin-grid-3, .ledger-summary { grid-template-columns: repeat(2, 1fr); }
+      .ledger-form-grid { grid-template-columns: repeat(2, 1fr); }
+      .ledger-form-grid .span-3 { grid-column: span 2; }
     }
     @media (max-width: 640px) {
-      .ofin-grid-3, .ofin-grid-2 { grid-template-columns: 1fr; }
+      .ofin-grid-3, .ofin-grid-2, .ledger-summary, .ledger-form-grid { grid-template-columns: 1fr; }
+      .ledger-form-grid .span-2, .ledger-form-grid .span-3 { grid-column: span 1; }
     }
   </style>
 </head>
@@ -337,7 +441,7 @@
             </div>
 
             <div class="ofin-hero-btns">
-              <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="ofin-btn ofin-btn-green">Ver balances publicados</a>
+              <a href="#libro-balances" class="ofin-btn ofin-btn-green">Ver Libro de Balances</a>
               <a href="#modulos-operativos" class="ofin-btn ofin-btn-white-out">¿En qué se invierte?</a>
             </div>
           </div>
@@ -381,14 +485,135 @@
           <div class="ofin-kpi-card">
             <div class="ofin-kpi-icon">📊</div>
             <div class="ofin-kpi-val">Auditable</div>
-            <div class="ofin-kpi-lbl">Balances trimestrales públicos</div>
+            <div class="ofin-kpi-lbl">Libro de balances en vivo</div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- LIBRO DE BALANCES PROPIO (SIN GOOGLE SHEETS) -->
+    <section class="ofin-sec ofin-sec-soft" id="libro-balances">
+      <div class="ofin-container">
+        <div class="ofin-head ofin-reveal">
+          <span class="ofin-eyebrow green">Contabilidad abierta y firma conjunta</span>
+          <h2 class="ofin-title">Libro de Balances del CEFTA</h2>
+          <p class="ofin-sub">Todos los movimientos aprobados por Presidencia o Secretaría General se publican automáticamente aquí.</p>
+        </div>
+
+        <div class="ledger-role-banner guest" id="ledger-role-banner">
+          <span id="ledger-role-txt">👀 Estás viendo el libro público (solo movimientos <strong>Aprobados</strong>).</span>
+          <button type="button" class="ofin-btn ofin-btn-out-b" id="ledger-login-trigger" style="padding:6px 12px; font-size:0.8rem;">Ingresar como CD</button>
+        </div>
+
+        <div class="ledger-summary">
+          <div class="ledger-stat">
+            <span>Total Ingresos Aprobados</span>
+            <strong id="sum-ingresos">$0</strong>
+          </div>
+          <div class="ledger-stat egreso">
+            <span>Total Egresos Aprobados</span>
+            <strong id="sum-egresos">$0</strong>
+          </div>
+          <div class="ledger-stat saldo">
+            <span>Saldo Actual en Caja</span>
+            <strong id="sum-saldo">$0</strong>
+          </div>
+        </div>
+
+        <!-- FORMULARIO DE CARGA / EDICIÓN (SOLO FINANZAS, SEC. GRAL Y PRESIDENCIA) -->
+        <div class="ledger-form-box" id="ledger-form-box">
+          <h3 style="margin:0 0 12px 0; font-size:1.1rem;" id="ledger-form-title">➕ Nuevo movimiento contable</h3>
+          <input type="hidden" id="lf-id">
+          <div class="ledger-form-grid">
+            <div>
+              <label for="lf-fecha">Fecha</label>
+              <input type="date" id="lf-fecha" required>
+            </div>
+            <div>
+              <label for="lf-tipo">Tipo</label>
+              <select id="lf-tipo">
+                <option value="INGRESO">Ingreso (+)</option>
+                <option value="EGRESO">Egreso (−)</option>
+              </select>
+            </div>
+            <div>
+              <label for="lf-monto">Monto (ARS)</label>
+              <input type="number" id="lf-monto" min="0" step="0.01" placeholder="Ej: 15000">
+            </div>
+            <div>
+              <label for="lf-cat">Categoría</label>
+              <select id="lf-cat">
+                <option value="Eventos / Peñas">Eventos / Peñas</option>
+                <option value="Concesiones">Concesiones</option>
+                <option value="Insumos de oficina">Insumos de oficina</option>
+                <option value="Botiquín / Higiene">Botiquín / Higiene</option>
+                <option value="Actividades / Cultura">Actividades / Cultura</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </div>
+            <div class="span-2">
+              <label for="lf-concepto">Concepto / Detalle</label>
+              <input type="text" id="lf-concepto" placeholder="Ej: Compra de yerba, vasos y servilletas">
+            </div>
+            <div class="span-2">
+              <label for="lf-comprobante">Comprobante / Nº Factura o enlace (opcional)</label>
+              <input type="text" id="lf-comprobante" placeholder="Ej: Factura B 0002-000145 o URL">
+            </div>
+            <div>
+              <label for="lf-nota">Observación (opcional)</label>
+              <input type="text" id="lf-nota" placeholder="Nota interna o de revisión">
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="ofin-btn ofin-btn-burgundy" id="lf-save-btn">Guardar movimiento</button>
+            <button type="button" class="ofin-btn ofin-btn-out-b" id="lf-cancel-btn">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="ledger-toolbar">
+          <div class="ledger-filters">
+            <input type="search" id="ledger-search" class="ledger-input" placeholder="Buscar concepto o categoría...">
+            <select id="ledger-filter-tipo" class="ledger-select">
+              <option value="">Todos los tipos</option>
+              <option value="INGRESO">Solo Ingresos</option>
+              <option value="EGRESO">Solo Egresos</option>
+            </select>
+            <select id="ledger-filter-status" class="ledger-select" style="display:none;">
+              <option value="">Todos los estados</option>
+              <option value="APROBADO">Aprobados</option>
+              <option value="EN_REVISION">En revisión</option>
+              <option value="PENDIENTE">Pendientes</option>
+              <option value="DENEGADO">Denegados</option>
+            </select>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="ofin-btn ofin-btn-green" id="ledger-new-btn" style="display:none; padding:9px 14px; font-size:0.84rem;">+ Cargar movimiento</button>
+          </div>
+        </div>
+
+        <div class="ledger-table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Categoría</th>
+                <th>Concepto</th>
+                <th>Monto</th>
+                <th>Estado</th>
+                <th>Comprobante</th>
+                <th id="th-actions" style="display:none;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+        <p id="ledger-sync-hint" style="font-size:0.78rem; color:#6b7280; margin:10px 4px 0 4px;"></p>
+      </div>
+    </section>
+
     <!-- MARCO ESTATUTARIO Y LINEAMIENTOS CON PESTAÑAS -->
-    <section class="ofin-sec ofin-sec-soft">
+    <section class="ofin-sec ofin-sec-white">
       <div class="ofin-container">
         <div class="ofin-head ofin-reveal">
           <span class="ofin-eyebrow green">Atribuciones y mandato estatutario</span>
@@ -465,7 +690,7 @@
     </section>
 
     <!-- MÓDULOS OPERATIVOS -->
-    <section class="ofin-sec ofin-sec-white" id="modulos-operativos">
+    <section class="ofin-sec ofin-sec-soft" id="modulos-operativos">
       <div class="ofin-container">
         <div class="ofin-head ofin-reveal">
           <span class="ofin-eyebrow">Fiscalización y transparencia</span>
@@ -477,11 +702,11 @@
           <div class="ofin-card" id="balances-reportes">
             <div>
               <span class="ofin-pill">Módulo A • Transparencia</span>
-              <h3>Balances trimestrales y reportes públicos</h3>
-              <p>Exposición periódica en carteleras físicas y en la nube de los informes financieros respaldados, para que cualquier estudiante pueda consultarlos y descargarlos.</p>
+              <h3>Libro de balances en línea</h3>
+              <p>Cada movimiento aprobado por Presidencia o Secretaría General se refleja en tiempo real en la tabla contable de esta página.</p>
             </div>
             <div>
-              <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="ofin-btn ofin-btn-burgundy" style="width:100%;">Abrir carpeta de Balances →</a>
+              <a href="#libro-balances" class="ofin-btn ofin-btn-burgundy" style="width:100%;">Ir al Libro de Balances ↑</a>
             </div>
           </div>
 
@@ -511,7 +736,7 @@
     </section>
 
     <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
-    <section class="ofin-sec ofin-sec-soft">
+    <section class="ofin-sec ofin-sec-white">
       <div class="ofin-container">
         <div class="ofin-head ofin-reveal">
           <span class="ofin-eyebrow green">Dudas rápidas</span>
@@ -530,8 +755,8 @@
             <div class="ofin-faq-a">Según el Artículo 45º del Estatuto, provienen de contribuciones voluntarias, eventos (festivales, peñas, campeonatos), derechos de concesión de cantina/fotocopiadora y todo medio lícito.</div>
           </div>
           <div class="ofin-faq-item">
-            <button type="button" class="ofin-faq-q">¿Dónde puedo ver los balances y comprobantes? <span class="icon">+</span></button>
-            <div class="ofin-faq-a">Podés acceder directamente desde el botón <strong>Ver balances publicados</strong> en esta página, que abre la carpeta pública en Google Drive con todos los reportes trimestrales.</div>
+            <button type="button" class="ofin-faq-q">¿Cómo se aprueba un movimiento en el Libro de Balances? <span class="icon">+</span></button>
+            <div class="ofin-faq-a">La Secretaría de Finanzas carga el movimiento con su comprobante respaldatorio. Queda en revisión hasta que <strong>Presidencia</strong> o <strong>Secretaría General</strong> lo aprueben para su publicación pública, lo mantengan en revisión o lo denieguen.</div>
           </div>
           <div class="ofin-faq-item">
             <button type="button" class="ofin-faq-q">¿Qué pasa si tengo una duda sobre un gasto o quiero proponer una actividad para recaudar? <span class="icon">+</span></button>
@@ -563,7 +788,7 @@
           </div>
           <div style="display:flex; flex-direction:column; gap:12px;">
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="ofin-btn ofin-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
-            <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="ofin-btn ofin-btn-green" style="padding:12px 20px; width:100%;">Ver Balances</a>
+            <a href="#libro-balances" class="ofin-btn ofin-btn-green" style="padding:12px 20px; width:100%;">Ver Libro de Balances</a>
           </div>
         </div>
       </div>
@@ -574,10 +799,11 @@
 
   <div id="oasis-footer-slot"></div>
 
-  <script src="layout.js"></script>
+  <script src="layout.js?v=4"></script>
   <script>
     (function () {
       const WHATSAPP_NUMBER = "+54 9 351 786-8570";
+      const STORAGE_KEY = "oasis_balances_local_v1";
 
       const toast = document.getElementById("ofin-toast");
       let toastTimer;
@@ -586,7 +812,7 @@
         toast.textContent = msg;
         toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
       }
       function copyText(text, msg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -665,6 +891,415 @@
       if (waTop) waTop.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
       if (waBot) waBot.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
       if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+
+      // ============================================================
+      // 6. LIBRO DE BALANCES PROPIO CON PERMISOS Y APROBACIÓN
+      // ============================================================
+      const CAN_EDIT_IDS = [101, 102, 106];     // Presidencia, Sec. General, Finanzas
+      const CAN_APPROVE_IDS = [101, 102];       // Presidencia, Sec. General
+
+      let allEntries = [];
+      let usingServer = false;
+
+      const DEFAULT_ENTRIES = [
+        {
+          id: "demo-1",
+          fecha: "2026-12-01",
+          tipo: "INGRESO",
+          categoria: "Eventos / Peñas",
+          concepto: "Recaudación inicial ejemplo (Saldo de apertura)",
+          monto: 50000,
+          comprobante: "Acta Nº 01",
+          status: "APROBADO",
+          nota: "Registro de ejemplo — podés editarlo o reemplazarlo.",
+          updatedBy: "Presidencia"
+        }
+      ];
+
+      function getSession() {
+        return window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      }
+      function getApiUrl() {
+        return window.oasisCD && window.oasisCD.apiUrl ? window.oasisCD.apiUrl : "https://oasis-portal-cd.vercel.app/api/portal";
+      }
+      function getMemberId(session) {
+        return session && session.member ? Number(session.member.id) : 0;
+      }
+      function canEdit(session) {
+        return CAN_EDIT_IDS.includes(getMemberId(session));
+      }
+      function canApprove(session) {
+        return CAN_APPROVE_IDS.includes(getMemberId(session));
+      }
+      function fmtARS(n) {
+        return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(Number(n) || 0);
+      }
+      function statusLabel(st) {
+        const map = {
+          APROBADO: "✅ Aprobado",
+          EN_REVISION: "🟡 En revisión",
+          PENDIENTE: "🔵 Pendiente",
+          DENEGADO: "🔴 Denegado"
+        };
+        return map[st] || st;
+      }
+
+      function loadLocal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch {}
+        return DEFAULT_ENTRIES.slice();
+      }
+      function saveLocal(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+      }
+
+      async function fetchBalances() {
+        const session = getSession();
+        const hint = document.getElementById("ledger-sync-hint");
+        try {
+          const res = await fetch(getApiUrl(), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "list_balances",
+              memberId: getMemberId(session),
+              pin: session ? session.pin : ""
+            })
+          });
+          if (!res.ok) throw new Error("not ok");
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.items)) {
+            allEntries = data.items;
+            usingServer = true;
+            if (hint) hint.textContent = "🟢 Sincronizado con el servidor de Vercel.";
+            renderLedger();
+            return;
+          }
+          throw new Error("no items");
+        } catch {
+          allEntries = loadLocal();
+          usingServer = false;
+          if (hint) hint.textContent = "🟠 Modo local temporal (agregá las acciones de balances en /api/portal de Vercel para que todos vean los mismos datos).";
+          renderLedger();
+        }
+      }
+
+      const roleBanner = document.getElementById("ledger-role-banner");
+      const roleTxt = document.getElementById("ledger-role-txt");
+      const loginTrigger = document.getElementById("ledger-login-trigger");
+      const newBtn = document.getElementById("ledger-new-btn");
+      const filterStatus = document.getElementById("ledger-filter-status");
+      const thActions = document.getElementById("th-actions");
+      const tbody = document.getElementById("ledger-tbody");
+      const searchEl = document.getElementById("ledger-search");
+      const filterTipo = document.getElementById("ledger-filter-tipo");
+
+      const formBox = document.getElementById("ledger-form-box");
+      const formTitle = document.getElementById("ledger-form-title");
+      const lfId = document.getElementById("lf-id");
+      const lfFecha = document.getElementById("lf-fecha");
+      const lfTipo = document.getElementById("lf-tipo");
+      const lfMonto = document.getElementById("lf-monto");
+      const lfCat = document.getElementById("lf-cat");
+      const lfConcepto = document.getElementById("lf-concepto");
+      const lfComprobante = document.getElementById("lf-comprobante");
+      const lfNota = document.getElementById("lf-nota");
+      const lfSaveBtn = document.getElementById("lf-save-btn");
+      const lfCancelBtn = document.getElementById("lf-cancel-btn");
+
+      function renderLedger() {
+        const session = getSession();
+        const editable = canEdit(session);
+        const approver = canApprove(session);
+
+        // Banner de rol y controles
+        if (approver) {
+          roleBanner.className = "ledger-role-banner";
+          roleTxt.innerHTML = `👑 Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Podés <strong>cargar, editar, poner en revisión, denegar y aprobar</strong> movimientos.`;
+          loginTrigger.style.display = "none";
+          newBtn.style.display = "inline-flex";
+          filterStatus.style.display = "inline-block";
+          thActions.style.display = "table-cell";
+        } else if (editable) {
+          roleBanner.className = "ledger-role-banner";
+          roleTxt.innerHTML = `✏️ Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Podés <strong>cargar y editar</strong>. Quedan <em>En revisión</em> hasta aprobación de Presidencia o Sec. General.`;
+          loginTrigger.style.display = "none";
+          newBtn.style.display = "inline-flex";
+          filterStatus.style.display = "inline-block";
+          thActions.style.display = "table-cell";
+        } else {
+          roleBanner.className = "ledger-role-banner guest";
+          roleTxt.innerHTML = "👀 Estás viendo el libro público (solo movimientos <strong>Aprobados</strong>).";
+          loginTrigger.style.display = "inline-flex";
+          newBtn.style.display = "none";
+          filterStatus.style.display = "none";
+          thActions.style.display = "none";
+          formBox.classList.remove("open");
+        }
+
+        // Totales (SIEMPRE sobre APROBADOS)
+        let ingresos = 0, egresos = 0;
+        allEntries.forEach(item => {
+          if (item.status === "APROBADO") {
+            const m = Number(item.monto) || 0;
+            if (item.tipo === "INGRESO") ingresos += m;
+            else egresos += m;
+          }
+        });
+        document.getElementById("sum-ingresos").textContent = fmtARS(ingresos);
+        document.getElementById("sum-egresos").textContent = fmtARS(egresos);
+        document.getElementById("sum-saldo").textContent = fmtARS(ingresos - egresos);
+
+        // Filtros
+        const q = (searchEl.value || "").trim().toLowerCase();
+        const tFilter = filterTipo.value;
+        const sFilter = editable ? filterStatus.value : "APROBADO";
+
+        const filtered = allEntries
+          .filter(item => {
+            if (!editable && item.status !== "APROBADO") return false;
+            if (sFilter && item.status !== sFilter) return false;
+            if (tFilter && item.tipo !== tFilter) return false;
+            if (q) {
+              const hay = `${item.concepto} ${item.categoria} ${item.comprobante || ""} ${item.nota || ""}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+
+        tbody.innerHTML = "";
+        if (filtered.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = editable ? 8 : 7;
+          td.style.cssText = "text-align:center; padding:26px; color:#6b7280;";
+          td.textContent = "No hay movimientos para mostrar con estos filtros.";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        filtered.forEach(item => {
+          const tr = document.createElement("tr");
+
+          const comp = item.comprobante
+            ? (/^https?:\/\//i.test(item.comprobante)
+                ? `<a href="${item.comprobante}" target="_blank" rel="noopener noreferrer" style="color:#0d6355;font-weight:700;">Ver archivo ↗</a>`
+                : item.comprobante)
+            : "—";
+
+          tr.innerHTML = `
+            <td style="white-space:nowrap;">${item.fecha || "—"}</td>
+            <td><strong>${item.tipo === "INGRESO" ? "Ingreso" : "Egreso"}</strong></td>
+            <td>${item.categoria || "—"}</td>
+            <td>
+              <strong>${item.concepto || ""}</strong>
+              ${item.nota ? `<span class="ledger-note">Nota: ${item.nota}</span>` : ""}
+            </td>
+            <td class="${item.tipo === "INGRESO" ? "amt-in" : "amt-out"}">${item.tipo === "INGRESO" ? "+" : "−"}${fmtARS(item.monto)}</td>
+            <td><span class="st-pill st-${item.status}">${statusLabel(item.status)}</span></td>
+            <td>${comp}</td>
+          `;
+
+          if (editable) {
+            const tdAct = document.createElement("td");
+            const wrap = document.createElement("div");
+            wrap.className = "row-actions";
+
+            const editB = document.createElement("button");
+            editB.type = "button";
+            editB.className = "act-btn";
+            editB.textContent = "✏️ Editar";
+            editB.addEventListener("click", () => openForm(item));
+            wrap.appendChild(editB);
+
+            if (approver) {
+              if (item.status !== "APROBADO") {
+                const appB = document.createElement("button");
+                appB.type = "button";
+                appB.className = "act-btn approve";
+                appB.textContent = "✅ Aprobar";
+                appB.addEventListener("click", () => changeStatus(item.id, "APROBADO"));
+                wrap.appendChild(appB);
+              }
+              if (item.status !== "EN_REVISION") {
+                const revB = document.createElement("button");
+                revB.type = "button";
+                revB.className = "act-btn review";
+                revB.textContent = "🟡 Revisión";
+                revB.addEventListener("click", () => changeStatus(item.id, "EN_REVISION"));
+                wrap.appendChild(revB);
+              }
+              if (item.status !== "DENEGADO") {
+                const denB = document.createElement("button");
+                denB.type = "button";
+                denB.className = "act-btn deny";
+                denB.textContent = "🔴 Denegar";
+                denB.addEventListener("click", () => changeStatus(item.id, "DENEGADO"));
+                wrap.appendChild(denB);
+              }
+            }
+
+            tdAct.appendChild(wrap);
+            tr.appendChild(tdAct);
+          }
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      function openForm(item) {
+        if (item) {
+          formTitle.textContent = "✏️ Editar movimiento contable";
+          lfId.value = item.id;
+          lfFecha.value = item.fecha || "";
+          lfTipo.value = item.tipo || "INGRESO";
+          lfMonto.value = item.monto || "";
+          lfCat.value = item.categoria || "Eventos / Peñas";
+          lfConcepto.value = item.concepto || "";
+          lfComprobante.value = item.comprobante || "";
+          lfNota.value = item.nota || "";
+        } else {
+          formTitle.textContent = "➕ Nuevo movimiento contable";
+          lfId.value = "";
+          lfFecha.value = new Date().toISOString().slice(0, 10);
+          lfTipo.value = "INGRESO";
+          lfMonto.value = "";
+          lfCat.value = "Eventos / Peñas";
+          lfConcepto.value = "";
+          lfComprobante.value = "";
+          lfNota.value = "";
+        }
+        formBox.classList.add("open");
+        lfConcepto.focus();
+      }
+
+      async function saveEntry() {
+        const session = getSession();
+        if (!canEdit(session)) return;
+        const concepto = lfConcepto.value.trim();
+        const monto = Number(lfMonto.value);
+        if (!lfFecha.value || !concepto || !(monto > 0)) {
+          showToast("Completá fecha, concepto y un monto válido.");
+          return;
+        }
+        const approver = canApprove(session);
+        const existingId = lfId.value;
+        const payloadItem = {
+          id: existingId || ("mov-" + Date.now()),
+          fecha: lfFecha.value,
+          tipo: lfTipo.value,
+          categoria: lfCat.value,
+          concepto,
+          monto,
+          comprobante: lfComprobante.value.trim(),
+          nota: lfNota.value.trim(),
+          // Si edita Finanzas, pasa a EN_REVISION obligatoriamente
+          status: approver ? "EN_REVISION" : "EN_REVISION",
+          updatedBy: session.member.name
+        };
+
+        if (usingServer) {
+          try {
+            const res = await fetch(getApiUrl(), {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "save_balance",
+                memberId: getMemberId(session),
+                pin: session.pin,
+                item: payloadItem
+              })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              showToast(data.error || "No se pudo guardar en el servidor.");
+              return;
+            }
+            formBox.classList.remove("open");
+            showToast("Movimiento guardado (En revisión).");
+            fetchBalances();
+            return;
+          } catch {
+            showToast("Error de conexión al guardar.");
+            return;
+          }
+        }
+
+        // Fallback local
+        const idx = allEntries.findIndex(e => String(e.id) === String(payloadItem.id));
+        if (idx >= 0) allEntries[idx] = payloadItem;
+        else allEntries.unshift(payloadItem);
+        saveLocal(allEntries);
+        formBox.classList.remove("open");
+        showToast("Movimiento guardado (modo local, En revisión).");
+        renderLedger();
+      }
+
+      async function changeStatus(id, newStatus) {
+        const session = getSession();
+        if (!canApprove(session)) return;
+
+        let nota = "";
+        if (newStatus === "DENEGADO" || newStatus === "EN_REVISION") {
+          const input = prompt(newStatus === "DENEGADO" ? "Motivo de denegación (opcional):" : "Nota de revisión (opcional):", "");
+          if (input === null) return;
+          nota = input.trim();
+        }
+
+        if (usingServer) {
+          try {
+            const res = await fetch(getApiUrl(), {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "review_balance",
+                memberId: getMemberId(session),
+                pin: session.pin,
+                id,
+                status: newStatus,
+                note: nota
+              })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              showToast(data.error || "No se pudo actualizar el estado.");
+              return;
+            }
+            showToast(`Estado actualizado a ${newStatus.replace("_", " ")}.`);
+            fetchBalances();
+            return;
+          } catch {
+            showToast("Error de conexión al cambiar estado.");
+            return;
+          }
+        }
+
+        // Fallback local
+        const item = allEntries.find(e => String(e.id) === String(id));
+        if (item) {
+          item.status = newStatus;
+          if (nota) item.nota = nota;
+          item.updatedBy = session.member.name;
+          saveLocal(allEntries);
+          showToast(`Estado actualizado a ${newStatus.replace("_", " ")}.`);
+          renderLedger();
+        }
+      }
+
+      if (loginTrigger) loginTrigger.addEventListener("click", () => window.oasisCD && window.oasisCD.openModal());
+      if (newBtn) newBtn.addEventListener("click", () => openForm(null));
+      if (lfCancelBtn) lfCancelBtn.addEventListener("click", () => formBox.classList.remove("open"));
+      if (lfSaveBtn) lfSaveBtn.addEventListener("click", saveEntry);
+      if (searchEl) searchEl.addEventListener("input", renderLedger);
+      if (filterTipo) filterTipo.addEventListener("change", renderLedger);
+      if (filterStatus) filterStatus.addEventListener("change", renderLedger);
+
+      window.addEventListener("oasis:session-change", () => fetchBalances());
+      fetchBalances();
     })();
   </script>
 </body>
