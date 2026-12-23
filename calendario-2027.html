@@ -1,0 +1,460 @@
+<style>
+  .oasis-cal-full {
+    --oasis-burgundy: #7a0e19;
+    --oasis-burgundy-dark: #5c0912;
+    --oasis-green: #0d6355;
+    --oasis-text: #1c1e21;
+    --oasis-muted: #5a6069;
+    --oasis-border: #e5e7eb;
+    --oasis-bg: #ffffff;
+    --oasis-soft: #f7f7f8;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    color: var(--oasis-text);
+    background: var(--oasis-bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+
+  .oasis-cal-full * { box-sizing: border-box; }
+  .oasis-cal-full h1, .oasis-cal-full h2, .oasis-cal-full h3 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* HERO BORDÓ */
+  .oasis-cal-hero {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 64px 24px 56px 24px;
+    margin: 0;
+  }
+  .oasis-cal-hero-inner { max-width: 880px; margin: 0 auto; }
+  .oasis-cal-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #ffffff; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 16px;
+  }
+  .oasis-cal-hero h1 {
+    font-size: clamp(2rem, 4.2vw, 2.9rem); font-weight: 800; line-height: 1.15;
+    margin: 0 0 12px 0; color: #ffffff; letter-spacing: -0.02em;
+  }
+  .oasis-cal-hero p {
+    font-size: 1.02rem; line-height: 1.55; color: rgba(255, 255, 255, 0.92);
+    max-width: 720px; margin: 0 auto;
+  }
+
+  .oasis-cal-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
+  .oasis-cal-wave svg { display: block; width: 100%; height: 76px; }
+
+  .oasis-cal-content { max-width: 1220px; margin: 0 auto; padding: 28px 24px 72px 24px; background: #ffffff; }
+
+  /* BANNER AGENDA CENTRO (PRÓXIMAMENTE) */
+  .oasis-centro-banner {
+    background: linear-gradient(135deg, #eaf4f2 0%, #ffffff 100%);
+    border: 1px solid #bfe3dc; border-left: 5px solid var(--oasis-green);
+    border-radius: 16px; padding: 18px 22px; margin-bottom: 22px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; text-align: left;
+  }
+  .oasis-centro-banner h2 { margin: 0 0 4px 0; font-size: 1.06rem; font-weight: 800; color: var(--oasis-green); }
+  .oasis-centro-banner p { margin: 0; font-size: 0.9rem; color: var(--oasis-text); line-height: 1.45; }
+  .oasis-centro-link {
+    display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 10px;
+    background: var(--oasis-green); color: #fff; font-size: 0.86rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  .oasis-centro-link:hover { background: #073b33; color: #fff; }
+
+  /* PESTAÑAS */
+  .oasis-cal-tabs {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+    align-items: center; justify-content: space-between;
+  }
+  .oasis-tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .oasis-tab-btn {
+    padding: 9px 18px; border-radius: 999px; border: 1px solid var(--oasis-border);
+    background: #ffffff; color: var(--oasis-text); font-size: 0.88rem; font-weight: 700; cursor: pointer;
+  }
+  .oasis-tab-btn.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
+  .oasis-tab-btn.green.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
+  .oasis-cal-count { font-size: 0.85rem; color: var(--oasis-muted); font-weight: 600; }
+
+  /* TOOLBAR */
+  .oasis-cal-toolbar {
+    background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 16px;
+    padding: 18px 20px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: flex-end; justify-content: space-between;
+  }
+  .oasis-cal-field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 210px; }
+  .oasis-cal-field label { font-size: 0.78rem; font-weight: 700; color: var(--oasis-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .oasis-cal-field input, .oasis-cal-field select {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    background: #ffffff; font-size: 0.92rem; color: var(--oasis-text); outline: none;
+  }
+  .oasis-cal-btn {
+    padding: 10px 16px; border-radius: 10px; border: 1px solid var(--oasis-burgundy);
+    background: var(--oasis-burgundy); color: #ffffff; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+  }
+  .oasis-cal-btn:hover { background: var(--oasis-burgundy-dark); }
+  .oasis-cal-btn.secondary { background: #ffffff; color: var(--oasis-text); border-color: #d1d5db; }
+
+  /* CHIPS */
+  .oasis-cal-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .oasis-chip {
+    padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    border: 1px solid var(--oasis-border); background: #ffffff; color: var(--oasis-muted); cursor: pointer;
+  }
+  .oasis-chip.active { background: #1c1e21; border-color: #1c1e21; color: #ffffff; }
+
+  /* MESES Y TARJETAS */
+  .oasis-month-block { margin-bottom: 28px; }
+  .oasis-month-title {
+    font-size: 1.08rem; font-weight: 800; color: var(--oasis-text); padding-left: 12px;
+    border-left: 4px solid var(--oasis-burgundy); margin: 0 0 12px 0;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .oasis-month-title span.meta { font-size: 0.8rem; font-weight: 500; color: var(--oasis-muted); }
+
+  .oasis-event-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .oasis-event-card {
+    background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 14px;
+    padding: 15px 16px; display: flex; gap: 14px; align-items: flex-start; text-align: left;
+  }
+  .oasis-event-card.is-centro { border-left: 4px solid var(--oasis-green); background: #f8fcfa; }
+  .oasis-date-pill {
+    flex-shrink: 0; min-width: 96px; background: #fdf2f3; color: var(--oasis-burgundy);
+    border: 1px solid #f4d0d4; border-radius: 10px; padding: 8px 10px;
+    text-align: center; font-weight: 800; font-size: 0.82rem; line-height: 1.25;
+  }
+  .oasis-event-card.is-centro .oasis-date-pill {
+    background: #eaf4f2; color: var(--oasis-green); border-color: #bfe3dc;
+  }
+  .oasis-event-body { flex: 1; min-width: 0; }
+  .oasis-event-cat {
+    display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .cat-examen { background: #fdecea; color: #b71c1c; }
+  .cat-inscripcion { background: #eef4ff; color: #0d47a1; }
+  .cat-cursado { background: #e8f5e9; color: #1b5e20; }
+  .cat-cieu { background: #f3e8ff; color: #6b21a8; }
+  .cat-tramite { background: #fff8e1; color: #b45309; }
+  .cat-admin { background: #f3f4f6; color: #4b5563; }
+  .cat-cultura { background: #fef3c7; color: #92400e; }
+  .cat-ambiente { background: #dcfce7; color: #166534; }
+  .cat-asamblea { background: #ffe4e6; color: #9f1239; }
+  .cat-sesion { background: #e0f2fe; color: #075985; }
+
+  .oasis-event-title { font-size: 0.93rem; font-weight: 700; color: var(--oasis-text); line-height: 1.38; margin: 0; }
+  .oasis-event-note { font-size: 0.8rem; color: var(--oasis-muted); margin: 5px 0 0 0; line-height: 1.4; }
+
+  .oasis-cieu-banner {
+    background: #faf5ff; border: 1px solid #e9d5ff; border-left: 4px solid #7e22ce;
+    border-radius: 14px; padding: 16px 20px; margin-bottom: 20px; font-size: 0.9rem; color: #3b0764; text-align: left;
+  }
+  .oasis-cal-empty {
+    text-align: center; padding: 40px 20px; color: var(--oasis-muted);
+    background: var(--oasis-soft); border-radius: 14px; border: 1px dashed #d1d5db;
+  }
+  .oasis-cal-footer {
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--oasis-border);
+    font-size: 0.8rem; color: var(--oasis-muted); text-align: center; line-height: 1.5;
+  }
+
+  @media (max-width: 640px) {
+    .oasis-event-list { grid-template-columns: 1fr; }
+    .oasis-date-pill { min-width: 82px; font-size: 0.78rem; }
+  }
+</style>
+
+<div class="oasis-cal-full">
+  <section class="oasis-cal-hero">
+    <div class="oasis-cal-hero-inner">
+      <span class="oasis-cal-badge">OASIS • Agenda FTA + CEFTA 2027</span>
+      <h1>Calendario 2027: Facultad y Centro</h1>
+      <p>
+        Agenda integrada con el cronograma oficial de la FTA (Res. Decanal N.º 225/2026) y las actividades del Centro de Estudiantes: eventos culturales, jornadas de ambiente, asambleas y sesiones de Comisión Directiva.
+      </p>
+    </div>
+  </section>
+
+  <div class="oasis-cal-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <section class="oasis-cal-content">
+    <div class="oasis-centro-banner">
+      <div>
+        <h2>Agenda del Centro de Estudiantes (Gestión OASIS) — Próximamente</h2>
+        <p>
+          Las fechas de jornadas ambientales, ciclos culturales, Asambleas Generales y sesiones de Comisión Directiva se irán sumando a medida que se convoquen. Mientras tanto, ya podés consultar todo el cronograma oficial de la Facultad.
+        </p>
+      </div>
+      <a class="oasis-centro-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer">Proponer actividad →</a>
+    </div>
+
+    <div class="oasis-cal-tabs">
+      <div class="oasis-tab-group">
+        <button type="button" class="oasis-tab-btn active" data-tab="todo">Todo integrado (FTA + CEFTA)</button>
+        <button type="button" class="oasis-tab-btn green" data-tab="centro">Solo Centro (Próximamente)</button>
+        <button type="button" class="oasis-tab-btn" data-tab="cieu">CIEU 2027 (Anexo II)</button>
+      </div>
+      <div class="oasis-cal-count" id="oasis-cal-count"></div>
+    </div>
+
+    <div class="oasis-cal-toolbar">
+      <div class="oasis-cal-field">
+        <label for="oasis-cal-search">Buscar actividad</label>
+        <input type="text" id="oasis-cal-search" placeholder="Ej.: examen, asamblea, ambiente, cultura, sesión, matriculación...">
+      </div>
+      <div class="oasis-cal-field" id="oasis-month-wrap" style="max-width: 240px;">
+        <label for="oasis-cal-month">Filtrar por mes</label>
+        <select id="oasis-cal-month">
+          <option value="todos">Todos los meses</option>
+          <option value="Próximamente">Próximamente (CEFTA)</option>
+          <option value="Enero">Enero</option>
+          <option value="Febrero">Febrero</option>
+          <option value="Marzo">Marzo</option>
+          <option value="Abril">Abril</option>
+          <option value="Mayo">Mayo</option>
+          <option value="Junio">Junio</option>
+          <option value="Julio">Julio</option>
+          <option value="Agosto">Agosto</option>
+          <option value="Septiembre">Septiembre</option>
+          <option value="Octubre">Octubre</option>
+          <option value="Noviembre">Noviembre</option>
+          <option value="Diciembre">Diciembre</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="oasis-cal-btn secondary" id="oasis-cal-clear">Limpiar filtros</button>
+        <button type="button" class="oasis-cal-btn" id="oasis-cal-print">Imprimir / PDF</button>
+      </div>
+    </div>
+
+    <div class="oasis-cal-chips" id="oasis-cal-chips">
+      <button type="button" class="oasis-chip active" data-cat="todas">Todas</button>
+      <button type="button" class="oasis-chip" data-cat="cultura">Cultura (CEFTA)</button>
+      <button type="button" class="oasis-chip" data-cat="ambiente">Ambiente (CEFTA)</button>
+      <button type="button" class="oasis-chip" data-cat="asamblea">Asambleas (CEFTA)</button>
+      <button type="button" class="oasis-chip" data-cat="sesion">Sesiones CD (CEFTA)</button>
+      <button type="button" class="oasis-chip" data-cat="examen">Exámenes (FTA)</button>
+      <button type="button" class="oasis-chip" data-cat="inscripcion">Inscripciones (FTA)</button>
+      <button type="button" class="oasis-chip" data-cat="cursado">Cursado (FTA)</button>
+      <button type="button" class="oasis-chip" data-cat="tramite">Trámites (FTA)</button>
+      <button type="button" class="oasis-chip" data-cat="admin">Recesos (FTA)</button>
+    </div>
+
+    <div class="oasis-cieu-banner" id="oasis-cieu-info" style="display:none;">
+      <strong>Curso de Introducción a los Estudios Universitarios (CIEU) 2027 — Res. Decanal N.º 245/25</strong><br>
+      Preinscripciones: del 1/12 al 22/12 (2026) y del 1/02 al 18/02 (2027). Modalidad según carrera.
+    </div>
+
+    <div id="oasis-cal-list"></div>
+
+    <div class="oasis-cal-footer">
+      Cronograma oficial FTA: Resolución Decanal N.º 225/2026 (UPC) • Agenda del Centro de Estudiantes: sujeta a convocatorias de la Gestión OASIS 2026–2027.
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const CAT_LABELS = {
+      cultura: "CEFTA • Cultura",
+      ambiente: "CEFTA • Ambiente",
+      asamblea: "CEFTA • Asamblea",
+      sesion: "CEFTA • Sesión CD",
+      examen: "FTA • Exámenes y mesas",
+      inscripcion: "FTA • Inscripción / Matriculación",
+      cursado: "FTA • Cursado",
+      cieu: "FTA • CIEU / Ingresantes",
+      tramite: "FTA • Trámites y encuestas",
+      admin: "FTA • Receso / Administrativo"
+    };
+
+    const CENTRO_EVENTS = [
+      { month: "Próximamente", date: "A confirmar", cat: "cultura", centro: true, title: "Eventos y jornadas culturales del CEFTA", note: "Próximamente: ciclos, encuentros estudiantiles y actividades de recreación." },
+      { month: "Próximamente", date: "A confirmar", cat: "ambiente", centro: true, title: "Jornadas de Ambiente y campo", note: "Próximamente: campañas, salidas y proyectos coordinados por Secretaría de Ambiente." },
+      { month: "Próximamente", date: "A confirmar", cat: "asamblea", centro: true, title: "Asambleas Generales de Estudiantes", note: "Próximamente: convocatorias, orden del día y tablero en vivo." },
+      { month: "Próximamente", date: "A confirmar", cat: "sesion", centro: true, title: "Sesiones de la Comisión Directiva", note: "Próximamente: cronograma ordinario y extraordinario con registro en Actas." }
+    ];
+
+    const FTA_EVENTS = [
+      { month: "Enero", date: "1/1 al 30/1", cat: "admin", title: "Receso administrativo académico", note: "" },
+      { month: "Febrero", date: "1/2", cat: "admin", title: "Retorno a la actividad laboral", note: "Personal con antigüedad menor a 15 años y equipo de gestión." },
+      { month: "Febrero", date: "1/2 al 18/2", cat: "inscripcion", title: "Ampliación de preinscripciones", note: "" },
+      { month: "Febrero", date: "1/2 al 31/8", cat: "inscripcion", title: "Matriculación anual para estudiantes regulares (online)", note: "" },
+      { month: "Febrero", date: "3/2 al 10/2", cat: "examen", title: "Inscripción a exámenes finales — 1º llamado", note: "Turno ordinario febrero/marzo 2027 (online)." },
+      { month: "Febrero", date: "15/2", cat: "admin", title: "Retorno a la actividad laboral", note: "Personal con antigüedad mayor a 15 años." },
+      { month: "Febrero", date: "15/2 al 20/2", cat: "examen", title: "Mesas de examen final — 1º llamado", note: "Turno ordinario febrero/marzo 2027." },
+      { month: "Febrero", date: "22/2 al 9/3", cat: "inscripcion", title: "Inscripción a UC para estudiantes regulares (online)", note: "Unidades curriculares cuatrimestrales y/o anuales." },
+      { month: "Febrero", date: "23/2 al 12/3", cat: "cieu", title: "CIEU (Curso de Introducción a los Estudios Universitarios)", note: "Carreras con inicio en primer semestre (ver pestaña CIEU 2027)." },
+      { month: "Febrero", date: "24/2 al 26/2", cat: "examen", title: "Inscripción a exámenes finales — 2º llamado", note: "Turno ordinario febrero/marzo 2027 (online)." },
+      { month: "Marzo", date: "1/3 al 6/3", cat: "examen", title: "Mesas de examen final — 2º llamado", note: "Turno ordinario febrero/marzo 2027." },
+      { month: "Marzo", date: "1/3 al 6/3", cat: "tramite", title: "Solicitudes de adscripciones y ayudantías", note: "" },
+      { month: "Marzo", date: "10/3 al 12/3", cat: "inscripcion", title: "Matriculación inicial e inscripción a UC — Ingresantes 2027", note: "Presencial, asistida." },
+      { month: "Marzo", date: "10/3 al 20/3", cat: "tramite", title: "Solicitud de reconocimiento de saberes, pases y equivalencias", note: "" },
+      { month: "Marzo", date: "15/3", cat: "cursado", title: "Inicio de cursado para estudiantes regulares", note: "" },
+      { month: "Marzo", date: "15/3 al 23/3", cat: "tramite", title: "Solicitudes de cambio de turno vía Coordinación de carrera", note: "" },
+      { month: "Marzo", date: "15/3 al 9/4", cat: "tramite", title: "Solicitudes de régimen de estudiante trabajador o con personas a cargo", note: "" },
+      { month: "Marzo", date: "17/3", cat: "cursado", title: "Inicio de cursado para ingresantes 2027", note: "" },
+      { month: "Abril", date: "19/4 al 26/4", cat: "examen", title: "Solicitudes para exámenes finales — Turno especial mayo 2027", note: "" },
+      { month: "Mayo", date: "4/5 al 6/5", cat: "examen", title: "Inscripción a exámenes finales — Turno especial mayo 2027 (online)", note: "" },
+      { month: "Mayo", date: "10/5 al 15/5", cat: "examen", title: "Mesas de examen final — Turno especial mayo 2027", note: "" },
+      { month: "Junio", date: "1/6 al 2/7", cat: "tramite", title: "Encuesta de satisfacción a estudiantes y evaluación de desempeño docente", note: "" },
+      { month: "Junio", date: "7/6 al 5/7", cat: "inscripcion", title: "Preinscripción 2027 (online) — Segundo semestre", note: "" },
+      { month: "Junio", date: "24/6", cat: "cursado", title: "Finalización de cursado — Cierre definitivo de condiciones", note: "Para UC cuatrimestrales." },
+      { month: "Junio", date: "29/6 al 30/6", cat: "examen", title: "Inscripción a exámenes finales — 1º llamado", note: "Turno ordinario julio/agosto 2027." },
+      { month: "Julio", date: "2, 3, 5, 7 y 8/7", cat: "examen", title: "Mesas de examen final — 1º llamado", note: "Turno ordinario julio/agosto 2027." },
+      { month: "Julio", date: "12/7 al 24/7", cat: "admin", title: "Receso invernal", note: "" },
+      { month: "Julio", date: "19/7 al 23/7", cat: "examen", title: "Inscripción a exámenes finales — 2º llamado", note: "Turno ordinario julio/agosto 2027." },
+      { month: "Julio", date: "26/7 al 30/7", cat: "tramite", title: "Solicitudes de adscripciones y ayudantías", note: "" },
+      { month: "Julio", date: "27/7 al 4/8", cat: "inscripcion", title: "Inscripción a UC para estudiantes regulares (online)", note: "Segundo semestre." },
+      { month: "Julio", date: "27/7 al 31/8 y 2/8", cat: "examen", title: "Mesas de examen final — 2º llamado", note: "Según Anexo I oficial." },
+      { month: "Julio", date: "29/7 al 31/7", cat: "cieu", title: "CIEU — CCC Licenciatura en Turismo", note: "" },
+      { month: "Julio", date: "31/7", cat: "inscripcion", title: "Fecha límite de presentación de documentación", note: "Matriculación definitiva." },
+      { month: "Julio", date: "31/7 al 3/8", cat: "inscripcion", title: "Matriculación inicial e inscripción a UC — Ingresantes CCC Lic. en Turismo", note: "" },
+      { month: "Agosto", date: "9/8", cat: "cursado", title: "Inicio de cursado — Segundo semestre", note: "" },
+      { month: "Agosto", date: "9/8 al 13/8", cat: "tramite", title: "Solicitudes de cambio de turno vía Coordinación de carrera", note: "" },
+      { month: "Agosto", date: "9/8 al 14/8", cat: "tramite", title: "Solicitud de reconocimiento de saberes, pases y equivalencias", note: "" },
+      { month: "Septiembre", date: "1/9 al 4/9", cat: "examen", title: "Solicitudes para exámenes finales — Turno especial septiembre 2027", note: "" },
+      { month: "Septiembre", date: "6/9 al 7/9", cat: "examen", title: "Inscripción a exámenes finales — Turno especial septiembre 2027", note: "" },
+      { month: "Septiembre", date: "13/9 al 18/9", cat: "examen", title: "Mesas de examen final — Turno especial septiembre 2027", note: "" },
+      { month: "Octubre", date: "12/10 al 26/11", cat: "tramite", title: "Encuesta de satisfacción a estudiantes y evaluación de desempeño docente", note: "" },
+      { month: "Noviembre", date: "23/11", cat: "cursado", title: "Finalización de cursado — Cierre definitivo de condiciones", note: "" },
+      { month: "Noviembre", date: "28 y 29/11", cat: "examen", title: "Inscripción a exámenes finales — 1º llamado", note: "Turno ordinario noviembre/diciembre 2027." },
+      { month: "Diciembre", date: "1, 2, 3, 4, 6 y 7/12", cat: "examen", title: "Mesas de examen final — 1º llamado", note: "Turno ordinario noviembre/diciembre 2027." },
+      { month: "Diciembre", date: "1/12 al 20/12", cat: "inscripcion", title: "Preinscripción (online) — Ingresantes ciclo lectivo 2028", note: "" },
+      { month: "Diciembre", date: "10/12 al 12/12", cat: "examen", title: "Inscripción a exámenes finales — 2º llamado", note: "" },
+      { month: "Diciembre", date: "14/12 al 20/12", cat: "examen", title: "Mesas de examen final — 2º llamado", note: "" },
+      { month: "Diciembre", date: "30/12", cat: "inscripcion", title: "Fecha límite de presentación de documentación", note: "Matriculación definitiva (2.º semestre)." },
+      { month: "Diciembre", date: "31/12", cat: "admin", title: "Cierre administrativo académico 2027", note: "" }
+    ];
+
+    const CIEU_EVENTS = [
+      { month: "Preinscripción", date: "1/12 al 22/12 (2026) y 1/2 al 18/2 (2027)", cat: "inscripcion", title: "Preinscripciones CIEU 2027", note: "" },
+      { month: "Febrero", date: "Mar. 23/2", cat: "cieu", title: "1° módulo: Introducción a la vida universitaria", note: "Virtual, 18 a 20 hs." },
+      { month: "Febrero", date: "Mié. 24, Jue. 25 y Vie. 26/2", cat: "cieu", title: "2° módulo: Información sobre cada carrera", note: "" },
+      { month: "Febrero", date: "Jue. 25/2", cat: "examen", title: "Examen de idoneidad +25", note: "18 hs. Presencial digital." },
+      { month: "Marzo", date: "Lun. 1 al Vie. 5/3", cat: "examen", title: "3° módulo: Evaluación", note: "" },
+      { month: "Marzo", date: "Mar. 9/3", cat: "cieu", title: "Publicación de resultados en aulas virtuales", note: "" },
+      { month: "Marzo", date: "Mié. 10/3", cat: "cieu", title: "4° módulo: Herramientas para el cursado y la vida universitaria", note: "Virtual, 10 a 12 hs." },
+      { month: "Marzo", date: "Jue. 11 y Vie. 12/3", cat: "cieu", title: "4° módulo (presencial)", note: "" },
+      { month: "Marzo", date: "Mié. 10, Jue. 11 y Vie. 12/3", cat: "inscripcion", title: "Matriculación", note: "Presencial." },
+      { month: "Marzo", date: "Lun. 15 y Mar. 16/3", cat: "admin", title: "Carga de comisiones", note: "" },
+      { month: "Marzo", date: "Mié. 17/3", cat: "cursado", title: "Inicio de cursado", note: "" }
+    ];
+
+    let activeTab = "todo";
+    let activeCat = "todas";
+
+    const listEl = document.getElementById("oasis-cal-list");
+    const countEl = document.getElementById("oasis-cal-count");
+    const searchEl = document.getElementById("oasis-cal-search");
+    const monthEl = document.getElementById("oasis-cal-month");
+    const monthWrap = document.getElementById("oasis-month-wrap");
+    const chipsWrap = document.getElementById("oasis-cal-chips");
+    const cieuInfo = document.getElementById("oasis-cieu-info");
+
+    function render() {
+      let source = [...CENTRO_EVENTS, ...FTA_EVENTS];
+      if (activeTab === "centro") source = CENTRO_EVENTS;
+      if (activeTab === "cieu") source = CIEU_EVENTS;
+
+      const q = searchEl.value.trim().toLowerCase();
+      const monthFilter = monthEl.value;
+
+      const filtered = source.filter(item => {
+        const matchSearch = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.date.toLowerCase().includes(q) ||
+          item.month.toLowerCase().includes(q) ||
+          (item.note && item.note.toLowerCase().includes(q));
+        const matchMonth = activeTab === "cieu" || monthFilter === "todos" || item.month === monthFilter;
+        const matchCat = activeTab === "cieu" || activeCat === "todas" || item.cat === activeCat;
+        return matchSearch && matchMonth && matchCat;
+      });
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "registro" : "registros"}`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="oasis-cal-empty">No se encontraron actividades con esos filtros.</div>`;
+        return;
+      }
+
+      const groups = [];
+      filtered.forEach(item => {
+        let g = groups.find(x => x.month === item.month);
+        if (!g) { g = { month: item.month, items: [] }; groups.push(g); }
+        g.items.push(item);
+      });
+
+      listEl.innerHTML = groups.map(group => `
+        <div class="oasis-month-block">
+          <h2 class="oasis-month-title">
+            <span>${group.month}</span>
+            <span class="meta">${group.items.length} ${group.items.length === 1 ? "actividad" : "actividades"}</span>
+          </h2>
+          <div class="oasis-event-list">
+            ${group.items.map(ev => `
+              <article class="oasis-event-card ${ev.centro ? "is-centro" : ""}">
+                <div class="oasis-date-pill">${ev.date}</div>
+                <div class="oasis-event-body">
+                  <span class="oasis-event-cat cat-${ev.cat}">${CAT_LABELS[ev.cat] || "Evento"}</span>
+                  <h3 class="oasis-event-title">${ev.title}</h3>
+                  ${ev.note ? `<p class="oasis-event-note">${ev.note}</p>` : ""}
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".oasis-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".oasis-tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        const isCieu = activeTab === "cieu";
+        monthWrap.style.display = isCieu ? "none" : "flex";
+        chipsWrap.style.display = isCieu ? "none" : "flex";
+        cieuInfo.style.display = isCieu ? "block" : "none";
+        render();
+      });
+    });
+
+    document.querySelectorAll(".oasis-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".oasis-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeCat = chip.dataset.cat;
+        render();
+      });
+    });
+
+    searchEl.addEventListener("input", render);
+    monthEl.addEventListener("change", render);
+
+    document.getElementById("oasis-cal-clear").addEventListener("click", () => {
+      searchEl.value = "";
+      monthEl.value = "todos";
+      activeCat = "todas";
+      document.querySelectorAll(".oasis-chip").forEach(c => c.classList.toggle("active", c.dataset.cat === "todas"));
+      render();
+    });
+
+    document.getElementById("oasis-cal-print").addEventListener("click", () => window.print());
+
+    render();
+  })();
+</script>
