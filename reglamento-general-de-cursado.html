@@ -1,0 +1,471 @@
+<style>
+  .oasis-reg {
+    --oasis-burgundy: #7a0e19;
+    --oasis-burgundy-dark: #5c0912;
+    --oasis-green: #0d6355;
+    --oasis-green-dark: #094a40;
+    --oasis-text: #1c1e21;
+    --oasis-muted: #5a6069;
+    --oasis-border: #e5e7eb;
+    --oasis-bg: #ffffff;
+    --oasis-soft: #f7f7f8;
+    --oasis-dark: #1a1a1a;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--oasis-text);
+    background: var(--oasis-bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+  .oasis-reg * { box-sizing: border-box; }
+  .oasis-reg h1, .oasis-reg h2, .oasis-reg h3, .oasis-reg h4 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .or-container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+  .or-sec { padding: 64px 0; }
+  .or-sec-soft { background: var(--oasis-soft); }
+
+  .or-hero {
+    background: linear-gradient(135deg, var(--oasis-burgundy) 0%, #4b0911 100%);
+    color: #fff;
+    padding: 68px 24px 58px;
+    text-align: center;
+  }
+  .or-hero-inner { max-width: 880px; margin: 0 auto; }
+  .or-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .or-hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; margin: 0 0 10px; line-height: 1.12; }
+  .or-hero p { color: rgba(255,255,255,0.92); max-width: 740px; margin: 0 auto; font-size: 1.02rem; line-height: 1.55; }
+
+  .or-wave { width: 100%; line-height: 0; background: #fff; margin-top: -1px; }
+  .or-wave svg { display: block; width: 100%; height: 68px; }
+
+  .or-grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
+  .or-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .or-card {
+    background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
+    border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+  }
+  .or-card.green { border-top-color: var(--oasis-green); }
+
+  .or-eyebrow { display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--oasis-burgundy); margin-bottom: 4px; }
+  .or-eyebrow.green { color: var(--oasis-green); }
+
+  .or-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .or-tab {
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--oasis-border);
+    background: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+  }
+  .or-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+  .or-tab.active { background: var(--oasis-burgundy); color: #fff; border-color: var(--oasis-burgundy); }
+
+  .or-subbox {
+    background: #f8f9fa; border: 1px solid var(--oasis-border); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 14px; font-size: 0.86rem;
+  }
+  .or-turns { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 14px 0; }
+  .or-turn-btn {
+    padding: 10px 6px; border-radius: 10px; border: 1px solid var(--oasis-border);
+    background: #f8f9fa; font-weight: 800; font-size: 0.8rem; cursor: pointer; text-align: center;
+    transition: all 0.15s ease;
+  }
+  .or-turn-btn:hover { border-color: var(--oasis-burgundy); }
+  .or-turn-btn.used { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+  .or-alert {
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    padding: 14px 16px; border-radius: 12px; font-size: 0.9rem; line-height: 1.5;
+  }
+  .or-alert.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .or-alert.danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+  /* CALCULADORA */
+  .or-range-group { margin-bottom: 14px; }
+  .or-range-group label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+  .or-range-group input[type="range"] { width: 100%; accent-color: var(--oasis-green); cursor: pointer; }
+
+  /* MITOS VS REALIDAD */
+  .or-myth-card {
+    background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
+    border-radius: 14px; padding: 18px; cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .or-myth-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
+  .or-myth-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #fee2e2; color: #991b1b; margin-bottom: 8px; }
+  .or-myth-card.open { border-left-color: var(--oasis-green); }
+  .or-myth-card.open .or-myth-badge { background: #dcfce7; color: #166534; }
+  .or-myth-answer { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--oasis-border); font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.5; }
+  .or-myth-card.open .or-myth-answer { display: block; }
+
+  /* ACORDEÓN DE ARTÍCULOS */
+  .or-tools-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .or-search {
+    flex: 1 1 300px; max-width: 480px; padding: 11px 14px; border: 1px solid #d1d5db;
+    border-radius: 12px; font-size: 0.92rem;
+  }
+  .or-btn-sm {
+    padding: 9px 13px; border-radius: 10px; border: 1px solid var(--oasis-border);
+    background: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .or-btn-sm:hover { border-color: var(--oasis-green); color: var(--oasis-green); }
+
+  .or-article {
+    background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green);
+    border-radius: 14px; margin-bottom: 12px; overflow: hidden;
+  }
+  .or-article-head {
+    width: 100%; background: transparent; border: 0; padding: 16px 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    text-align: left; cursor: pointer;
+  }
+  .or-article-head h4 { margin: 0; color: var(--oasis-burgundy); font-size: 1rem; }
+  .or-article-body {
+    display: none; padding: 0 20px 18px; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.6;
+  }
+  .or-article.open .or-article-body { display: block; }
+  .or-article-body ul { margin: 8px 0 0; padding-left: 18px; }
+  .or-article-body li { margin-bottom: 5px; }
+
+  .or-hidden { display: none !important; }
+
+  @media (max-width: 960px) {
+    .or-grid-2, .or-grid-3 { grid-template-columns: 1fr; }
+    .or-turns { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+
+<div class="oasis-reg" id="reglamento-cursado">
+  <section class="or-hero">
+    <div class="or-hero-inner">
+      <div class="or-pill">CEFTA • Gestión OASIS • Disposición N° 000002/2019 (UPC)</div>
+      <h1>Reglamento General de Cursado</h1>
+      <p>
+        Conocé tus derechos, simulá cuántos turnos te quedan antes de perder una regularidad o promoción y consultá los 9 artículos oficiales del Reglamento General de Estudios de la Universidad Provincial de Córdoba.
+      </p>
+    </div>
+  </section>
+
+  <div class="or-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <!-- SIMULADOR + CALCULADORA -->
+  <section class="or-sec">
+    <div class="or-container">
+      <div class="or-grid-2">
+        <div class="or-card">
+          <span class="or-eyebrow">Simulador interactivo</span>
+          <h2 style="margin:0 0 6px;">¿Cuántos turnos te quedan?</h2>
+          <p style="margin:0; color:var(--oasis-muted); font-size:0.9rem;">
+            Elegí tu condición al cerrar el cursado y marcá los turnos ordinarios que ya pasaron (se cuentan de forma consecutiva desde el cierre de la materia).
+          </p>
+
+          <div class="or-tabs" id="or-cond-tabs">
+            <button type="button" class="or-tab active" data-cond="regular">Regular (7 turnos)</button>
+            <button type="button" class="or-tab" data-cond="promo-dir">Promoción Directa (2 → 5)</button>
+            <button type="button" class="or-tab" data-cond="promo-ind">Promoción Indirecta (2 → 6 ó 5)</button>
+          </div>
+
+          <div class="or-subbox or-hidden" id="or-indirect-opts">
+            <strong>Si no aprobaste el coloquio, ¿en qué turno te presentaste?</strong>
+            <div class="or-tabs" style="margin:8px 0 0;" id="or-coloquio-tabs">
+              <button type="button" class="or-tab active" data-col="1">1º turno inmediato (pasa a 6 regulares)</button>
+              <button type="button" class="or-tab" data-col="2">2º turno o venció (pasa a 5 regulares)</button>
+            </div>
+          </div>
+
+          <div class="or-turns" id="or-turns-grid"></div>
+
+          <div class="or-alert" id="or-sim-status"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <button type="button" id="or-reset-turns" class="or-btn-sm">Reiniciar simulación</button>
+            <span style="font-size:0.8rem; color:var(--oasis-muted); align-self:center;">* Aplica a materias anuales y cuatrimestrales.</span>
+          </div>
+        </div>
+
+        <div class="or-card green">
+          <span class="or-eyebrow green">Calculadora rápida</span>
+          <h3 style="margin:0 0 6px;">¿Qué condición alcanzás?</h3>
+          <p style="margin:0 0 16px; color:var(--oasis-muted); font-size:0.88rem;">
+            Deslizá tu nota de parciales/cursado y tu porcentaje de asistencia presencial según el Art. 2°:
+          </p>
+
+          <div class="or-range-group">
+            <label for="or-grade"><span>Nota de evaluaciones de cursado</span><strong id="or-grade-val">7</strong></label>
+            <input type="range" id="or-grade" min="1" max="10" step="1" value="7">
+          </div>
+
+          <div class="or-range-group">
+            <label for="or-att"><span>Asistencia a clases presenciales</span><strong id="or-att-val">75%</strong></label>
+            <input type="range" id="or-att" min="0" max="100" step="5" value="75">
+          </div>
+
+          <div class="or-alert" id="or-calc-result"></div>
+          <p style="margin:12px 0 0; font-size:0.82rem; color:var(--oasis-muted); line-height:1.45;">
+            Recordá que la condición habilitada en cada materia depende de lo definido en el plan de estudios y en el programa de cátedra.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MITOS VS REALIDAD -->
+  <section class="or-sec or-sec-soft">
+    <div class="or-container">
+      <span class="or-eyebrow">Desarmando dudas de pasillo</span>
+      <h2 style="margin:0 0 16px;">Mitos vs. Realidad (hacé clic para ver)</h2>
+      <div class="or-grid-3" id="or-myths">
+        <div class="or-myth-card">
+          <span class="or-myth-badge">Mito frecuente</span>
+          <h4 style="margin:0;">"Si no me presento al 1º llamado, igual puedo ir al 2º."</h4>
+          <div class="or-myth-answer">
+            <strong>Falso.</strong> Si te ausentás sin dar de baja la inscripción a tiempo (o desaprobás en el 1º llamado), quedás inhabilitado/a para inscribirte en el 2º llamado del mismo turno ordinario en esa materia (Art. 3°).
+          </div>
+        </div>
+        <div class="or-myth-card">
+          <span class="or-myth-badge">Mito frecuente</span>
+          <h4 style="margin:0;">"La regularidad dura solo 6 turnos."</h4>
+          <div class="or-myth-answer">
+            <strong>Falso.</strong> Según el Reglamento General de Estudios de la UPC (Arts. 2° y 3°), la condición de <strong>Regular</strong> obtenida al cierre del cursado habilita <strong>7 turnos ordinarios consecutivos</strong>.
+          </div>
+        </div>
+        <div class="or-myth-card">
+          <span class="or-myth-badge">Mito frecuente</span>
+          <h4 style="margin:0;">"Si hay paro docente pierdo el turno."</h4>
+          <div class="or-myth-answer">
+            <strong>Falso.</strong> Cuando el examen final no se lleva a cabo por razones institucionales ajenas al estudiante (paro docente, caso fortuito o fuerza mayor), tu condición se prorroga (Art. 2°).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTÍCULOS DETALLADOS -->
+  <section class="or-sec">
+    <div class="or-container">
+      <span class="or-eyebrow green">Texto reglamentario completo (Anexo Disposición N° 000002/2019)</span>
+      <h2 style="margin:0 0 6px;">Guía detallada por artículos</h2>
+      <p style="margin:0 0 14px; color:var(--oasis-muted);">Buscá por palabra clave o desplegá cada artículo para leer el detalle.</p>
+
+      <div class="or-tools-row">
+        <input type="text" id="or-search" class="or-search" placeholder="Buscar (ej.: recuperatorio, libre, 30%, mayo, libreta, CDAT, analítico)...">
+        <button type="button" class="or-btn-sm" id="or-expand-all">Expandir todo</button>
+        <button type="button" class="or-btn-sm" id="or-collapse-all">Contraer todo</button>
+      </div>
+
+      <div id="or-articles">
+        <article class="or-article open">
+          <button type="button" class="or-article-head"><h4>Art. 1° — Categorías de Estudiante (Activo y Regular)</h4><span>▾</span></button>
+          <div class="or-article-body">
+            <ul>
+              <li><strong>Estudiante de la Universidad:</strong> quien completó la matriculación inicial.</li>
+              <li><strong>Estudiante Activo:</strong> quien realizó la matriculación anual del año lectivo vigente (febrero a diciembre).</li>
+              <li><strong>Estudiante Regular:</strong> quien además de matricularse anualmente se inscribió a cursar al menos 1 unidad curricular en el año lectivo vigente.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="or-article">
+          <button type="button" class="or-article-head"><h4>Art. 2° — Condiciones Académicas, Asistencia, Recuperatorios y Prórroga</h4><span>▾</span></button>
+          <div class="or-article-body">
+            <ul>
+              <li><strong>Regla general:</strong> siempre se respeta el régimen de correlatividades del plan de estudios.</li>
+              <li><strong>Prórroga institucional:</strong> si la mesa no se toma por paro docente, caso fortuito o fuerza mayor, la condición se prorroga hasta la reprogramación o los turnos que dure la imposibilidad.</li>
+              <li><strong>Promoción (Directa o Indirecta):</strong> mínimo 2 parciales obligatorios, calificación de <strong>7 o más</strong> y <strong>75% de asistencia presencial</strong>. Tenés derecho a <strong>1 evaluatorio recuperatorio</strong> (por ausencia justificada o nota de 4 a 6, teniendo aprobadas las instancias). Cuenta con <strong>2 turnos ordinarios consecutivos</strong> inmediatos al cierre del cursado.</li>
+              <li><strong>Regular:</strong> mínimo 2 parciales obligatorios, calificación de <strong>4 o más</strong> y <strong>65% de asistencia presencial</strong>. Tenés derecho a recuperar el <strong>50% de las instancias evaluativas</strong>. Habilita <strong>7 turnos ordinarios consecutivos</strong>. El examen final se aprueba con 4 o más.</li>
+              <li><strong>Libre:</strong> solo en materias que lo permitan, con matrícula anual al día, correlatividades aprobadas y hasta un <strong>30% del total de materias del plan</strong>. Consta de dos instancias eliminatorias: escrita/técnica y oral (ambas aprobadas con 4 o más sobre todo el programa; la nota final es el promedio).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="or-article">
+          <button type="button" class="or-article-head"><h4>Art. 3° — Turnos de Exámenes Finales, Inscripción y Cómputo de Plazos</h4><span>▾</span></button>
+          <div class="or-article-body">
+            <ul>
+              <li><strong>Turnos ordinarios (2 llamados c/u):</strong> Febrero/Marzo, Julio/Agosto y Noviembre/Diciembre. Permiten rendir materias correlativas entre llamados.</li>
+              <li><strong>Turnos extraordinarios (1 llamado c/u):</strong> Mayo y Septiembre. Exclusivos para quienes adeuden hasta <strong>4 unidades curriculares</strong> para finalizar la carrera (excluido trabajo final). No alteran el cursado.</li>
+              <li><strong>Requisito de matrícula anual:</strong> obligatoria en febrero/marzo de cada año lectivo para inscribirse a finales.</li>
+              <li><strong>Ausencia o desaprobado en 1º llamado:</strong> si te ausentás sin dar de baja a tiempo o desaprobás el 1º llamado, quedás inhabilitado para el 2º llamado del mismo turno en esa materia.</li>
+              <li><strong>Pase de Promoción a Regular:</strong> Promoción Directa tiene 2 turnos inmediatos; si no firmás, pasás a Regular con 5 turnos. Promoción Indirecta tiene 2 turnos para coloquio; si no aprobás o faltás en el 1º turno pasás a Regular con 6 turnos; si pasa en el 2º o vence, pasás a Regular con 5 turnos.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="or-article">
+          <button type="button" class="or-article-head"><h4>Art. 4° — Escala de Calificaciones</h4><span>▾</span></button>
+          <div class="or-article-body">
+            <p style="margin:0;">Todas las calificaciones de cursado y finales son numéricas, en una escala del <strong>1 (uno) al 10 (diez)</strong>, para todos los formatos curriculares (asignaturas, seminarios, talleres y prácticas).</p>
+          </div>
+        </article>
+
+        <article class="or-article">
+          <button type="button" class="or-article-head"><h4>Art. 5° — Libreta Universitaria y Actas de Examen</h4><span>▾</span></button>
+          <div class="or-article-body">
+            <ul>
+              <li>Es indispensable e indiscutible presentarla para rendir exámenes finales.</li>
+              <li><strong>No reemplaza al certificado analítico parcial:</strong> la validez oficial reside en las <strong>Actas de Exámenes Finales</strong> firmadas por docentes y estudiantes presentes.</li>
+              <li>Su pérdida debe acreditarse con denuncia policial; cualquier alteración se informa al Decanato.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="or-article">
+          <button type="button" class="or-article-head"><h4>Arts. 6° a 9° — Certificados, CDAT y Título Final</h4><span>▾</span></button>
+          <div class="or-article-body">
+            <ul>
+              <li><strong>Art. 6° — Certificado de Estudiante Regular:</strong> otorgado por la Facultad a solicitud (requiere matrícula anual e inscripción a al menos 1 materia).</li>
+              <li><strong>Art. 7° — Certificado Analítico Parcial:</strong> acredita las materias aprobadas previo control en los libros de actas.</li>
+              <li><strong>Art. 8° — CDAT (Constancia de Diploma y Analítico en Trámite):</strong> se otorga al egresar y presentar la documentación para el título.</li>
+              <li><strong>Art. 9° — Diploma y Analítico Final:</strong> la Facultad los confecciona digitalmente y los remite a Secretaría Académica de Rectorado para emisión en papel y certificación ministerial.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const root = document.getElementById("reglamento-cursado");
+    if (!root) return;
+
+    const LIMITS = { "regular": 7, "promo-dir": 2, "promo-ind": 2 };
+    let cond = "regular";
+    let coloquioTurno = 1;
+    let used = 0;
+
+    const turnsGrid = root.querySelector("#or-turns-grid");
+    const statusBox = root.querySelector("#or-sim-status");
+    const indirectOpts = root.querySelector("#or-indirect-opts");
+
+    function renderTurns() {
+      const total = LIMITS[cond];
+      if (used > total) used = total;
+      indirectOpts.classList.toggle("or-hidden", cond !== "promo-ind");
+
+      turnsGrid.innerHTML = "";
+      for (let i = 1; i <= total; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "or-turn-btn" + (i <= used ? " used" : "");
+        btn.textContent = "Turno " + i;
+        btn.addEventListener("click", () => {
+          used = (used === i) ? i - 1 : i;
+          renderTurns();
+        });
+        turnsGrid.appendChild(btn);
+      }
+
+      const left = total - used;
+      statusBox.className = "or-alert";
+      if (left === 0) {
+        statusBox.classList.add("danger");
+        if (cond === "promo-dir") {
+          statusBox.textContent = "Vencieron los 2 turnos de Promoción Directa: pasás a condición REGULAR con 5 turnos ordinarios consecutivos.";
+        } else if (cond === "promo-ind") {
+          const regLeft = coloquioTurno === 1 ? 6 : 5;
+          statusBox.textContent = `Venció o no aprobaste el coloquio de Promoción Indirecta (opción ${coloquioTurno}º turno): pasás a condición REGULAR con ${regLeft} turnos ordinarios consecutivos.`;
+        } else {
+          statusBox.textContent = "Agotaste los 7 turnos ordinarios de Regularidad: corresponde recursar la materia o rendirla libre (si el plan de estudios lo permite).";
+        }
+      } else if (left <= 1 || (cond === "regular" && left <= 2)) {
+        statusBox.classList.add("warn");
+        statusBox.textContent = `Atención: te queda(n) ${left} turno(s) ordinario(s) bajo esta condición.`;
+      } else {
+        statusBox.textContent = `Te quedan ${left} turno(s) ordinario(s) disponibles bajo esta condición.`;
+      }
+    }
+
+    root.querySelectorAll("#or-cond-tabs .or-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        root.querySelectorAll("#or-cond-tabs .or-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        cond = btn.dataset.cond;
+        used = 0;
+        renderTurns();
+      });
+    });
+
+    root.querySelectorAll("#or-coloquio-tabs .or-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        root.querySelectorAll("#or-coloquio-tabs .or-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        coloquioTurno = Number(btn.dataset.col);
+        renderTurns();
+      });
+    });
+
+    root.querySelector("#or-reset-turns").addEventListener("click", () => {
+      used = 0;
+      renderTurns();
+    });
+
+    // Calculadora de condición
+    const gradeInput = root.querySelector("#or-grade");
+    const attInput = root.querySelector("#or-att");
+    const calcRes = root.querySelector("#or-calc-result");
+
+    function updateCalc() {
+      const g = Number(gradeInput.value);
+      const a = Number(attInput.value);
+      root.querySelector("#or-grade-val").textContent = g;
+      root.querySelector("#or-att-val").textContent = a + "%";
+
+      calcRes.className = "or-alert";
+      if (g >= 7 && a >= 75) {
+        calcRes.innerHTML = "<strong>Alcanzás PROMOCIÓN</strong> (si la materia la habilita): 2 turnos ordinarios inmediatos (y si pasa a Regular, 5 o 6 turnos).";
+      } else if (g >= 4 && a >= 65) {
+        calcRes.classList.add("warn");
+        calcRes.innerHTML = "<strong>Alcanzás REGULARIDAD:</strong> 7 turnos ordinarios consecutivos para rendir el final (aprobás con 4+).";
+      } else {
+        calcRes.classList.add("danger");
+        calcRes.innerHTML = "<strong>Condición LIBRE:</strong> no llegás a los mínimos de cursado. Solo podés rendir libre si el plan lo permite (tope 30% del plan).";
+      }
+    }
+    gradeInput.addEventListener("input", updateCalc);
+    attInput.addEventListener("input", updateCalc);
+
+    // Mitos vs Realidad
+    root.querySelectorAll("#or-myths .or-myth-card").forEach(card => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("open");
+        const badge = card.querySelector(".or-myth-badge");
+        badge.textContent = card.classList.contains("open") ? "Realidad reglamentaria" : "Mito frecuente";
+      });
+    });
+
+    // Acordeón y buscador de artículos
+    const articles = Array.from(root.querySelectorAll("#or-articles .or-article"));
+    articles.forEach(art => {
+      art.querySelector(".or-article-head").addEventListener("click", () => {
+        art.classList.toggle("open");
+      });
+    });
+    root.querySelector("#or-expand-all").addEventListener("click", () => articles.forEach(a => a.classList.add("open")));
+    root.querySelector("#or-collapse-all").addEventListener("click", () => articles.forEach(a => a.classList.remove("open")));
+
+    const search = root.querySelector("#or-search");
+    search.addEventListener("input", () => {
+      const q = search.value.trim().toLowerCase();
+      articles.forEach(a => {
+        const match = !q || a.textContent.toLowerCase().includes(q);
+        a.classList.toggle("or-hidden", !match);
+        if (q && match) a.classList.add("open");
+      });
+    });
+
+    renderTurns();
+    updateCalc();
+  })();
+</script>
