@@ -1,6 +1,8 @@
 <div id="oasis-header-slot"></div>
 <style>
-  .oasis-cd-full {
+  :root,
+  .oasis-cd-full,
+  .oasis-cd-ed-backdrop {
     --oasis-burgundy: #7a0e19;
     --oasis-burgundy-dark: #5c0912;
     --oasis-green: #0d6355;
@@ -10,6 +12,9 @@
     --oasis-border: #e5e7eb;
     --oasis-bg: #ffffff;
     --oasis-soft: #f7f7f8;
+  }
+
+  .oasis-cd-full {
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
     color: var(--oasis-text);
     background: var(--oasis-bg);
@@ -22,8 +27,15 @@
     overflow-x: hidden;
   }
 
-  .oasis-cd-full * { box-sizing: border-box; }
-  .oasis-cd-full h1, .oasis-cd-full h2, .oasis-cd-full h3 {
+  .oasis-cd-full *,
+  .oasis-cd-full *::before,
+  .oasis-cd-full *::after {
+    box-sizing: border-box;
+  }
+
+  .oasis-cd-full h1,
+  .oasis-cd-full h2,
+  .oasis-cd-full h3 {
     font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
   }
 
@@ -74,6 +86,7 @@
     display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px;
     border-radius: 999px; font-size: 0.9rem; font-weight: 700; text-decoration: none;
     cursor: pointer; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; border: none;
+    font-family: inherit;
   }
   .oasis-cd-pill-btn.solid { background: #ffffff; color: var(--oasis-burgundy); }
   .oasis-cd-pill-btn.solid:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22); }
@@ -107,6 +120,7 @@
   .oasis-cd-tool-btn {
     background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.16);
     padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; cursor: pointer;
+    font-family: inherit;
   }
   .oasis-cd-tool-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
   .oasis-cd-iframe-wrap { position: relative; width: 100%; height: 76vh; min-height: 540px; max-height: 840px; background: #111318; }
@@ -128,7 +142,7 @@
   .oasis-cd-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .oasis-cd-tab {
     padding: 9px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
-    background: #ffffff; color: var(--oasis-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    background: #ffffff; color: var(--oasis-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .oasis-cd-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
   .oasis-cd-tab.green.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
@@ -147,7 +161,7 @@
   .oasis-cd-sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
   .oasis-cd-sim-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--oasis-text); margin-bottom: 4px; }
   .oasis-cd-sim-field input, .oasis-cd-sim-field select {
-    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.9rem;
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.9rem; font-family: inherit;
   }
   .oasis-cd-sim-result {
     background: #fdf2f3; border: 1px solid #f4d0d4; border-left: 4px solid var(--oasis-burgundy);
@@ -185,6 +199,11 @@
   }
   .oasis-cd-tag-soon.burgundy { background: #fdf2f3; color: var(--oasis-burgundy); }
   .oasis-cd-tag-soon.gray { background: #e2e8f0; color: #334155; }
+  .oasis-cd-card-link {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.83rem; font-weight: 700;
+    color: var(--oasis-green); text-decoration: none; margin-top: 8px;
+  }
+  .oasis-cd-card-link:hover { text-decoration: underline; }
 
   .oasis-cd-mini-table {
     width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.82rem;
@@ -254,6 +273,68 @@
     font-weight: 800;
     white-space: nowrap;
   }
+
+  /* LIBRO DE ACTAS VINCULADO EN VIVO */
+  .oasis-cd-actas-live-box {
+    margin-top: 28px; background: #ffffff; border: 1px solid var(--oasis-border);
+    border-top: 4px solid var(--oasis-green); border-radius: 18px; padding: 22px 24px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.04); text-align: left;
+  }
+  .oasis-cd-actas-meta {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .oasis-cd-actas-chip {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px; background: #eaf4f2; color: var(--oasis-green-dark);
+  }
+  .oasis-cd-actas-chip.live { background: #fdf2f3; color: var(--oasis-burgundy); border: 1px solid #f4d0d4; }
+  .oasis-cd-actas-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .oasis-cd-acta-item {
+    border: 1px solid var(--oasis-border); border-radius: 12px; padding: 14px 16px; background: var(--oasis-soft);
+  }
+  .oasis-cd-acta-item strong { display: block; font-size: 0.96rem; color: var(--oasis-text); margin-bottom: 4px; }
+  .oasis-cd-acta-item small { display: block; font-size: 0.75rem; color: var(--oasis-muted); margin-bottom: 6px; font-weight: 700; }
+  .oasis-cd-acta-item p { margin: 0 0 8px 0; font-size: 0.85rem; color: var(--oasis-muted); line-height: 1.45; }
+
+  /* MODAL EDITOR CD (SOLO 101 Y 102) */
+  .oasis-cd-ed-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 10020;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .oasis-cd-ed-backdrop.open { display: flex; }
+  .oasis-cd-ed-modal {
+    width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; background: #ffffff;
+    color: var(--oasis-text); border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
+    padding: 24px 28px 24px 24px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+  }
+  .oasis-cd-ed-close {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #e5e7eb; background: #f8f9fa; color: #374151; font-size: 1.15rem; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; z-index: 2;
+  }
+  .oasis-cd-ed-close:hover { background: #fdf2f3; color: var(--oasis-burgundy); border-color: var(--oasis-burgundy); }
+  .oasis-cd-ed-field { margin-bottom: 12px; }
+  .oasis-cd-ed-field label { display: block; font-size: 0.78rem; font-weight: 800; color: var(--oasis-text); margin-bottom: 4px; }
+  .oasis-cd-ed-field input, .oasis-cd-ed-field textarea, .oasis-cd-ed-field select {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+    font-family: inherit; font-size: 0.9rem; color: var(--oasis-text); background: #f9fafb;
+  }
+  .oasis-cd-ed-field textarea { min-height: 86px; resize: vertical; }
+  .oasis-cd-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .oasis-cd-ed-btn {
+    padding: 10px 16px; border-radius: 10px; border: 0; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer;
+  }
+  .oasis-cd-ed-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .oasis-cd-ed-btn.primary { background: var(--oasis-burgundy); color: #ffffff; }
+  .oasis-cd-ed-btn.primary:hover:not(:disabled) { background: var(--oasis-burgundy-dark); }
+  .oasis-cd-ed-btn.ghost { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .oasis-cd-ed-btn.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .oasis-cd-ed-item-card {
+    border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; background: #f8fafc; margin-bottom: 10px;
+  }
+  .oasis-cd-ed-msg { margin-top: 10px; font-size: 0.86rem; font-weight: 700; min-height: 20px; }
 
   /* MODAL / LIGHTBOX INTERNO */
   .oasis-cd-lightbox {
@@ -328,7 +409,7 @@
   }
   @media (max-width: 720px) {
     .oasis-cd-iframe-wrap { height: 64vh; min-height: 440px; }
-    .oasis-cd-sim-row, .oasis-cd-vote-gallery { grid-template-columns: 1fr; }
+    .oasis-cd-sim-row, .oasis-cd-vote-gallery, .oasis-cd-ed-row2 { grid-template-columns: 1fr; }
     .oasis-cd-mini-table { display: block; overflow-x: auto; }
   }
 </style>
@@ -338,7 +419,7 @@
     <div class="oasis-cd-hero-inner">
       <span class="oasis-cd-badge">
         <span class="oasis-cd-dot"></span>
-        OASIS • Comisión directiva en vivo
+        <span id="vcd-hero-badge">OASIS • Comisión directiva en vivo</span>
       </span>
       <h1>Sesiones de la comisión directiva</h1>
       <p>
@@ -347,6 +428,7 @@
       <div class="oasis-cd-actions">
         <a class="oasis-cd-pill-btn solid" href="#pantalla-vivo-cd">Ver tablero en vivo</a>
         <a class="oasis-cd-pill-btn outline" href="#sesiones-registro">Órdenes del día y aprobaciones</a>
+        <a class="oasis-cd-pill-btn outline" href="#vcd-actas-live">Actas en vivo</a>
         <a class="oasis-cd-pill-btn outline" href="https://cefta-votaciones.vercel.app/?v=2" target="_blank" rel="noopener">Abrir aparte ↗</a>
       </div>
     </div>
@@ -434,11 +516,11 @@
         <p class="oasis-cd-sec-sub">Registro público de resoluciones internas, convocatorias y temarios de la Comisión Directiva.</p>
       </div>
 
-      <div class="oasis-cd-soon-banner">
+      <div class="oasis-cd-soon-banner" id="vcd-status-banner">
         <div>
-          <span class="oasis-cd-soon-pill">3 sesiones publicadas</span>
-          <h3 style="margin:0 0 4px 0; font-size:1.12rem; font-weight:800; color:var(--oasis-text);">Actas y votaciones oficiales disponibles</h3>
-          <p style="margin:0; font-size:0.9rem; color:var(--oasis-muted);">
+          <span class="oasis-cd-soon-pill" id="vcd-banner-pill">3 sesiones publicadas</span>
+          <h3 id="vcd-banner-title" style="margin:0 0 4px 0; font-size:1.12rem; font-weight:800; color:var(--oasis-text);">Actas y votaciones oficiales disponibles</h3>
+          <p id="vcd-banner-desc" style="margin:0; font-size:0.9rem; color:var(--oasis-muted);">
             Consultá las resoluciones, votaciones nominales, capturas oficiales y órdenes del día de las sesiones del 24/11, 25–26/11 y 22/12 de 2026. Próxima sesión ordinaria: <strong>miércoles 3 de febrero de 2027</strong> (virtual).
           </p>
         </div>
@@ -455,6 +537,24 @@
       </div>
 
       <div class="oasis-cd-agenda-grid" id="oasis-cd-agenda-grid"></div>
+
+      <!-- LIBRO DE ACTAS VINCULADO EN VIVO DESDE API ?module=actas (FILTRADO SOLO A COMISIÓN DIRECTIVA) -->
+      <div class="oasis-cd-actas-live-box" id="vcd-actas-live">
+        <div class="oasis-cd-actas-meta">
+          <div>
+            <span class="oasis-cd-sec-eyebrow" style="margin-bottom:2px;">Vinculación en vivo</span>
+            <h3 style="margin:0; font-size:1.2rem; font-weight:800; color:var(--oasis-green-dark);">Actas de Comisión Directiva (Secretaría de Actas)</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <span class="oasis-cd-actas-chip" id="vcd-libro-folio">Folio: —</span>
+            <span class="oasis-cd-actas-chip" id="vcd-libro-sesion">Sincronizando...</span>
+            <button type="button" class="oasis-cd-tool-btn" style="color:#1c1e21; background:#f1f5f9; border-color:#cbd5e1;" id="vcd-actas-retry">↻ Reintentar</button>
+            <a class="oasis-cd-tool-btn" style="color:#1c1e21; background:#f1f5f9; border-color:#cbd5e1;" href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Abrir Libro externo ↗</a>
+          </div>
+        </div>
+        <p id="vcd-libro-temario" style="margin:0 0 14px 0; font-size:0.88rem; color:var(--oasis-muted);">Consultando registro oficial...</p>
+        <div class="oasis-cd-actas-list" id="vcd-actas-list"></div>
+      </div>
     </div>
   </section>
 
@@ -477,9 +577,129 @@
   </div>
 </div>
 
+<!-- MODAL EDITOR CD (SOLO 101 Y 102) -->
+<div class="oasis-cd-ed-backdrop" id="vcd-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="vcd-ed-title">
+  <div class="oasis-cd-ed-modal">
+    <button type="button" class="oasis-cd-ed-close" id="vcd-ed-close" aria-label="Cerrar editor">×</button>
+    <span class="oasis-cd-screen-tag" style="display:inline-block; margin-bottom:8px;">Presidencia &amp; Sec. General</span>
+    <h3 id="vcd-ed-title" style="margin:0 0 12px 0; font-size:1.3rem; font-weight:800;">Editor — Sesiones de Comisión Directiva</h3>
+
+    <div class="oasis-cd-tabs" id="vcd-ed-tabs">
+      <button type="button" class="oasis-cd-tab active" data-edtab="general">Estado y Banner</button>
+      <button type="button" class="oasis-cd-tab" data-edtab="cards">Tarjetas Adicionales</button>
+    </div>
+
+    <div id="vcd-ed-pane-general">
+      <div class="oasis-cd-ed-field">
+        <label for="vcd-ed-badge">Badge del hero</label>
+        <input id="vcd-ed-badge" type="text">
+      </div>
+      <div class="oasis-cd-ed-row2">
+        <div class="oasis-cd-ed-field">
+          <label for="vcd-ed-pill">Etiqueta del banner</label>
+          <input id="vcd-ed-pill" type="text">
+        </div>
+        <div class="oasis-cd-ed-field">
+          <label for="vcd-ed-banner-active">Mostrar banner</label>
+          <select id="vcd-ed-banner-active">
+            <option value="true">Visible</option>
+            <option value="false">Oculto</option>
+          </select>
+        </div>
+      </div>
+      <div class="oasis-cd-ed-field">
+        <label for="vcd-ed-banner-title">Título del banner</label>
+        <input id="vcd-ed-banner-title" type="text">
+      </div>
+      <div class="oasis-cd-ed-field">
+        <label for="vcd-ed-banner-desc">Descripción del banner</label>
+        <textarea id="vcd-ed-banner-desc"></textarea>
+      </div>
+      <button type="button" class="oasis-cd-ed-btn primary" id="vcd-ed-save-general">Guardar estado y banner</button>
+    </div>
+
+    <div id="vcd-ed-pane-cards" style="display:none;">
+      <p style="font-size:0.84rem; color:var(--oasis-muted); margin:0 0 12px 0;">
+        Agregá nuevas resoluciones, órdenes del día o temas a tratar. Si no hay tarjetas personalizadas en una sección, se muestran automáticamente las sesiones base.
+      </p>
+      <div class="oasis-cd-ed-field">
+        <label for="vcd-ed-col">Sección de tarjetas</label>
+        <select id="vcd-ed-col">
+          <option value="aprobado">Aprobado por CD</option>
+          <option value="orden">Órdenes del día</option>
+          <option value="temas">Temas a tratar</option>
+        </select>
+      </div>
+      <div id="vcd-ed-cards-list"></div>
+      <hr style="border:0; border-top:1px solid #e5e7eb; margin:14px 0;">
+      <div class="oasis-cd-ed-row2">
+        <div class="oasis-cd-ed-field">
+          <label for="vcd-new-tag">Etiqueta / Fecha</label>
+          <input id="vcd-new-tag" type="text" placeholder="Ej: Sesión 01/2027 • 03/02/2027">
+        </div>
+        <div class="oasis-cd-ed-field">
+          <label for="vcd-new-title">Título *</label>
+          <input id="vcd-new-title" type="text" placeholder="Título de la tarjeta">
+        </div>
+      </div>
+      <div class="oasis-cd-ed-field">
+        <label for="vcd-new-meta">Subtítulo / Metadatos (opcional)</label>
+        <input id="vcd-new-meta" type="text" placeholder="Ej: Modalidad virtual • 8 presentes">
+      </div>
+      <div class="oasis-cd-ed-field">
+        <label for="vcd-new-text">Detalle / Puntos (un punto por línea) *</label>
+        <textarea id="vcd-new-text" placeholder="Escribí cada resolución o punto en una línea..."></textarea>
+      </div>
+      <div class="oasis-cd-ed-field">
+        <label for="vcd-new-link">Enlace opcional (https://...)</label>
+        <input id="vcd-new-link" type="url" placeholder="https://...">
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="oasis-cd-ed-btn ghost" id="vcd-add-card-btn">+ Agregar tarjeta</button>
+        <button type="button" class="oasis-cd-ed-btn primary" id="vcd-save-cards-btn">Guardar tarjetas en Redis</button>
+      </div>
+    </div>
+
+    <div class="oasis-cd-ed-msg" id="vcd-ed-msg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
 <script>
   (function () {
+    if (window.__OASIS_VOT_CD_INIT__) return;
+    window.__OASIS_VOT_CD_INIT__ = true;
+
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const EXEC_SET = new Set([101, 102]);
     const LIVE_URL = "https://cefta-votaciones.vercel.app/";
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    function safeUrl(raw) {
+      const val = String(raw || "").trim();
+      if (!val) return "";
+      try {
+        const u = new URL(val, window.location.origin);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    async function parseJsonSafe(res) {
+      const text = await res.text().catch(() => "");
+      if (!text) return {};
+      try { return JSON.parse(text); } catch (_) { return { error: text.slice(0, 180) }; }
+    }
+
     const iframe = document.getElementById("oasis-cd-live-iframe");
     const reloadBtn = document.getElementById("oasis-cd-btn-reload");
     const fsBtn = document.getElementById("oasis-cd-btn-fullscreen");
@@ -558,12 +778,6 @@
     lbNext.addEventListener("click", () => openLightbox(lbIndex + 1));
     lbClose.addEventListener("click", closeLightbox);
     lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
-    document.addEventListener("keydown", (e) => {
-      if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
-      if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
-    });
 
     const GUIDES = {
       como: {
@@ -646,7 +860,7 @@
       </div>
     `;
 
-    const AGENDA = {
+    const DEFAULT_AGENDA = {
       aprobado: [
         {
           badge: "Sesión Extraordinaria 02/2026 • 22/12/2026",
@@ -823,9 +1037,56 @@
       ]
     };
 
+    // --- ESTADO EDITABLE DESDE REDIS ---
+    let cdVotData = {
+      badge: "OASIS • Comisión directiva en vivo",
+      statusBanner: {
+        active: true,
+        pill: "3 sesiones publicadas",
+        title: "Actas y votaciones oficiales disponibles",
+        desc: "Consultá las resoluciones, votaciones nominales, capturas oficiales y órdenes del día de las sesiones del 24/11, 25–26/11 y 22/12 de 2026. Próxima sesión ordinaria: miércoles 3 de febrero de 2027 (virtual)."
+      },
+      aprobado: [],
+      orden: [],
+      temas: []
+    };
+    let activeAgendaTab = "aprobado";
+    let draftCards = [];
+
     const aGrid = document.getElementById("oasis-cd-agenda-grid");
-    function renderAgenda(key) {
-      aGrid.innerHTML = AGENDA[key].map(item => `
+
+    function renderCdPage() {
+      const badgeEl = document.getElementById("vcd-hero-badge");
+      if (badgeEl) badgeEl.textContent = cdVotData.badge || "OASIS • Comisión directiva en vivo";
+
+      const sb = cdVotData.statusBanner || {};
+      const bannerEl = document.getElementById("vcd-status-banner");
+      if (bannerEl) {
+        bannerEl.style.display = sb.active === false ? "none" : "flex";
+        document.getElementById("vcd-banner-pill").textContent = sb.pill || "Comisión Directiva";
+        document.getElementById("vcd-banner-title").textContent = sb.title || "Actas y votaciones oficiales";
+        document.getElementById("vcd-banner-desc").textContent = sb.desc || "";
+      }
+
+      const customList = Array.isArray(cdVotData[activeAgendaTab]) ? cdVotData[activeAgendaTab] : [];
+      const defaultList = DEFAULT_AGENDA[activeAgendaTab] || [];
+
+      const customHtml = customList.map(c => {
+        const href = safeUrl(c.link);
+        const lines = String(c.text || "").split("\n").map(l => l.trim()).filter(Boolean);
+        return `
+          <article class="oasis-cd-agenda-card">
+            <span class="oasis-cd-tag-soon">${esc(c.tag || "Oficial")}</span>
+            <h3>${esc(c.title)}</h3>
+            ${c.meta ? `<div class="oasis-cd-agenda-meta">${esc(c.meta)}</div>` : ""}
+            ${lines.length > 1
+              ? `<ul class="oasis-cd-agenda-list">${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>`
+              : `<p>${esc(c.text)}</p>`}
+            ${href ? `<a class="oasis-cd-card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Ver documento ↗</a>` : ""}
+          </article>`;
+      }).join("");
+
+      const defaultHtml = defaultList.map(item => `
         <article class="oasis-cd-agenda-card ${item.cardClass}">
           <span class="oasis-cd-tag-soon ${item.badgeClass}">${item.badge}</span>
           <h3>${item.title}</h3>
@@ -835,18 +1096,270 @@
         </article>
       `).join("");
 
+      aGrid.innerHTML = customHtml + defaultHtml;
+
       aGrid.querySelectorAll(".oasis-cd-vote-shot").forEach(btn => {
         btn.addEventListener("click", () => openLightbox(parseInt(btn.dataset.lbIndex, 10) || 0));
       });
     }
+
     document.querySelectorAll("#oasis-cd-agenda-tabs .oasis-cd-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#oasis-cd-agenda-tabs .oasis-cd-tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        renderAgenda(btn.dataset.agenda);
+        activeAgendaTab = btn.dataset.agenda;
+        renderCdPage();
       });
     });
-    renderAgenda("aprobado");
+
+    async function loadCdVotData() {
+      try {
+        const res = await fetch(`${API_URL}?module=vot_cd&_ts=${Date.now()}`, { cache: "no-store" });
+        const json = await parseJsonSafe(res);
+        if (res.ok && json.ok && json.data && typeof json.data === "object") {
+          cdVotData = {
+            ...cdVotData,
+            ...json.data,
+            statusBanner: {
+              ...cdVotData.statusBanner,
+              ...(json.data.statusBanner && typeof json.data.statusBanner === "object" ? json.data.statusBanner : {})
+            },
+            aprobado: Array.isArray(json.data.aprobado) ? json.data.aprobado : cdVotData.aprobado,
+            orden: Array.isArray(json.data.orden) ? json.data.orden : cdVotData.orden,
+            temas: Array.isArray(json.data.temas) ? json.data.temas : cdVotData.temas
+          };
+          renderCdPage();
+        }
+      } catch (_) {
+        renderCdPage();
+      }
+    }
+
+    // --- VINCULACIÓN EN VIVO CON LIBRO DE ACTAS (?module=actas) — FILTRADO SOLO A COMISIÓN DIRECTIVA ---
+    async function loadActasLinked() {
+      const folioEl = document.getElementById("vcd-libro-folio");
+      const sesionEl = document.getElementById("vcd-libro-sesion");
+      const temarioEl = document.getElementById("vcd-libro-temario");
+      const listEl = document.getElementById("vcd-actas-list");
+      sesionEl.textContent = "Sincronizando...";
+      try {
+        const res = await fetch(`${API_URL}?module=actas&_ts=${Date.now()}`, { cache: "no-store" });
+        const json = await parseJsonSafe(res);
+        const data = json?.data || json || {};
+        const libro = data.libro || {};
+        const allActas = Array.isArray(data.actas) ? data.actas : (Array.isArray(json?.actas) ? json.actas : []);
+        const actas = allActas.filter(a => a.gestion === "Comisión Directiva");
+
+        folioEl.textContent = `Folio: ${libro.folio || "Sin folio"}`;
+        if (libro.sesionActiva) {
+          sesionEl.textContent = `Sesión activa${libro.sesionFecha ? ` · ${libro.sesionFecha}` : ""}`;
+          sesionEl.className = "oasis-cd-actas-chip live";
+        } else {
+          sesionEl.textContent = "Sin sesión activa";
+          sesionEl.className = "oasis-cd-actas-chip";
+        }
+        temarioEl.textContent = libro.sesionTemario
+          ? `Temario registrado: ${libro.sesionTemario}`
+          : "Sin temario activo cargado en Secretaría de Actas.";
+
+        if (!actas.length) {
+          listEl.innerHTML = `<div class="oasis-cd-acta-item"><strong>Sin actas de Comisión Directiva aún</strong><p>Las actas cargadas como <em>Comisión Directiva</em> en <a href="actas.html">Secretaría de Actas</a> aparecerán acá automáticamente.</p></div>`;
+          return;
+        }
+        listEl.innerHTML = actas.map(a => {
+          const href = safeUrl(a.link);
+          return `
+            <article class="oasis-cd-acta-item">
+              <small>${esc(a.fecha || "")} ${a.folio ? `· Folio ${esc(a.folio)}` : ""} · ${esc(a.gestion || "Comisión Directiva")}</small>
+              <strong>${esc(a.title || "Acta")}</strong>
+              <p>${esc((a.body || "").slice(0, 170))}${(a.body || "").length > 170 ? "…" : ""}</p>
+              ${href ? `<a class="oasis-cd-card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Abrir acta ↗</a>` : ""}
+            </article>`;
+        }).join("");
+      } catch (_) {
+        sesionEl.textContent = "No disponible";
+        temarioEl.textContent = "No se pudo sincronizar el Libro de Actas en este momento.";
+        listEl.innerHTML = `<div class="oasis-cd-acta-item"><strong>Error de conexión</strong><p>Verificá que la API de Vercel esté activa y tocá Reintentar.</p></div>`;
+      }
+    }
+    document.getElementById("vcd-actas-retry").addEventListener("click", loadActasLinked);
+
+    // --- EDITOR CD (SOLO 101 Y 102) ---
+    const edBackdrop = document.getElementById("vcd-editor-backdrop");
+    const edMsg = document.getElementById("vcd-ed-msg");
+    const edColSelect = document.getElementById("vcd-ed-col");
+
+    function getAuth() {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      const id = Number(s?.member?.id || 0);
+      const pin = String(s?.pin || "");
+      return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+    }
+
+    function syncDraftCards() {
+      const col = edColSelect.value;
+      draftCards = Array.isArray(cdVotData[col]) ? cdVotData[col].map(x => ({ ...x })) : [];
+      renderDraftCards();
+    }
+
+    function renderDraftCards() {
+      const wrap = document.getElementById("vcd-ed-cards-list");
+      if (!draftCards.length) {
+        wrap.innerHTML = `<p style="font-size:0.84rem; color:var(--oasis-muted);">Sin tarjetas adicionales en esta sección.</p>`;
+        return;
+      }
+      wrap.innerHTML = draftCards.map((c, i) => `
+        <div class="oasis-cd-ed-item-card">
+          <strong>${esc(c.title)}</strong> <span class="oasis-cd-tag-soon">${esc(c.tag || "Oficial")}</span>
+          <p style="margin:6px 0; font-size:0.84rem; color:#4b5563;">${esc(c.text)}</p>
+          <button type="button" class="oasis-cd-ed-btn danger" data-delcard="${i}">Quitar</button>
+        </div>
+      `).join("");
+      wrap.querySelectorAll("[data-delcard]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          draftCards.splice(Number(btn.dataset.delcard), 1);
+          renderDraftCards();
+        });
+      });
+    }
+
+    function openEditor() {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      edMsg.textContent = "";
+      document.getElementById("vcd-ed-badge").value = cdVotData.badge || "";
+      document.getElementById("vcd-ed-pill").value = cdVotData.statusBanner?.pill || "";
+      document.getElementById("vcd-ed-banner-active").value = String(cdVotData.statusBanner?.active !== false);
+      document.getElementById("vcd-ed-banner-title").value = cdVotData.statusBanner?.title || "";
+      document.getElementById("vcd-ed-banner-desc").value = cdVotData.statusBanner?.desc || "";
+      syncDraftCards();
+      edBackdrop.classList.add("open");
+    }
+
+    document.getElementById("vcd-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+
+    document.querySelectorAll("#vcd-ed-tabs .oasis-cd-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#vcd-ed-tabs .oasis-cd-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.edtab;
+        document.getElementById("vcd-ed-pane-general").style.display = t === "general" ? "block" : "none";
+        document.getElementById("vcd-ed-pane-cards").style.display = t === "cards" ? "block" : "none";
+      });
+    });
+
+    edColSelect.addEventListener("change", syncDraftCards);
+
+    document.getElementById("vcd-add-card-btn").addEventListener("click", () => {
+      const title = document.getElementById("vcd-new-title").value.trim();
+      const text = document.getElementById("vcd-new-text").value.trim();
+      const meta = document.getElementById("vcd-new-meta").value.trim();
+      const rawLink = document.getElementById("vcd-new-link").value.trim();
+      const link = rawLink ? safeUrl(rawLink) : "";
+      if (!title || !text) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Completá título y detalle de la tarjeta.";
+        return;
+      }
+      if (rawLink && !link) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "El enlace debe comenzar con http:// o https://.";
+        return;
+      }
+      draftCards.push({
+        id: `vcd-${Date.now()}`,
+        tag: document.getElementById("vcd-new-tag").value.trim() || "Oficial",
+        title,
+        meta,
+        text,
+        link
+      });
+      document.getElementById("vcd-new-tag").value = "";
+      document.getElementById("vcd-new-title").value = "";
+      document.getElementById("vcd-new-meta").value = "";
+      document.getElementById("vcd-new-text").value = "";
+      document.getElementById("vcd-new-link").value = "";
+      edMsg.textContent = "";
+      renderDraftCards();
+    });
+
+    async function saveCdVotPayload(nextData, btnEl) {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      if (btnEl) btnEl.disabled = true;
+      edMsg.style.color = "#374151";
+      edMsg.textContent = "Guardando en Redis...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_vot_cd",
+            memberId: auth.memberId,
+            pin: auth.pin,
+            data: nextData
+          })
+        });
+        const json = await parseJsonSafe(res);
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = json.error || `Error al guardar (HTTP ${res.status}).`;
+          return;
+        }
+        cdVotData = { ...cdVotData, ...(json.data || nextData) };
+        renderCdPage();
+        edMsg.style.color = "#0d6355";
+        edMsg.textContent = "¡Guardado y publicado en vivo!";
+      } catch (_) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    const saveGenBtn = document.getElementById("vcd-ed-save-general");
+    saveGenBtn.addEventListener("click", () => {
+      saveCdVotPayload({
+        ...cdVotData,
+        badge: document.getElementById("vcd-ed-badge").value.trim(),
+        statusBanner: {
+          active: document.getElementById("vcd-ed-banner-active").value === "true",
+          pill: document.getElementById("vcd-ed-pill").value.trim(),
+          title: document.getElementById("vcd-ed-banner-title").value.trim(),
+          desc: document.getElementById("vcd-ed-banner-desc").value.trim()
+        }
+      }, saveGenBtn);
+    });
+
+    const saveCardsBtn = document.getElementById("vcd-save-cards-btn");
+    saveCardsBtn.addEventListener("click", () => {
+      saveCdVotPayload({
+        ...cdVotData,
+        [edColSelect.value]: draftCards
+      }, saveCardsBtn);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lb.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
+        if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
+      } else if (edBackdrop.classList.contains("open") && e.key === "Escape") {
+        edBackdrop.classList.remove("open");
+      }
+    });
+
+    window.OASIS_VOT_CD_EDITOR = { open: openEditor };
+    window.addEventListener("oasis:open-vot-cd-editor", openEditor);
+
+    renderCdPage();
+    loadCdVotData();
+    loadActasLinked();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
