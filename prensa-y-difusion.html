@@ -46,6 +46,37 @@
     .opre-sec-soft { background: var(--oasis-soft); }
     .opre-sec-dark { background: var(--oasis-dark); color: #ffffff; }
 
+    /* BANNER URGENTE EN VIVO */
+    .opre-alert-bar {
+      display: none;
+      background: #fef2f2;
+      border-bottom: 2px solid var(--oasis-burgundy);
+      color: #450a0a;
+      padding: 12px 24px;
+    }
+    .opre-alert-bar.show { display: block; }
+    .opre-alert-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .opre-alert-tag {
+      background: var(--oasis-burgundy);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+
     /* SCROLL REVEAL */
     .opre-reveal {
       opacity: 0; transform: translateY(22px);
@@ -179,6 +210,8 @@
     .opre-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
     .opre-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 16px; font-size: 0.86rem; }
     .opre-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
+    .opre-btn-danger-out { background: transparent; border-color: #b91c1c; color: #b91c1c; padding: 7px 12px; font-size: 0.82rem; }
+    .opre-btn-danger-out:hover { background: #b91c1c; color: #fff; }
 
     /* ENCABEZADOS */
     .opre-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
@@ -228,6 +261,55 @@
       border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 8px;
     }
     .opre-pill.green { background: #eaf4f2; color: var(--oasis-green); }
+
+    /* HERRAMIENTAS DE PRENSA */
+    .opre-field {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--oasis-text);
+    }
+    .opre-field:focus {
+      outline: none;
+      border-color: var(--oasis-burgundy);
+      box-shadow: 0 0 0 3px rgba(122,14,25,0.12);
+    }
+    .opre-verify-result {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+    }
+    .opre-verify-result.ok { display: block; background: #eaf4f2; color: #073b33; border: 1px solid #99f6e4; }
+    .opre-verify-result.warn { display: block; background: #fef2f2; color: #7f1d1d; border: 1px solid #fecaca; }
+
+    .opre-swatch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .opre-swatch {
+      border: 1px solid var(--oasis-border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8f9fa;
+      cursor: pointer;
+    }
+    .opre-swatch-dot { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.12); }
+
+    /* PANEL ADMIN */
+    .opre-admin-list { margin-top: 14px; display: grid; gap: 10px; }
+    .opre-admin-row {
+      background: #fff; border: 1px solid var(--oasis-border); border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center;
+    }
+    .opre-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* PESTAÑAS INTERACTIVAS */
     .opre-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
@@ -299,13 +381,24 @@
       .opre-grid-3 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .opre-grid-3, .opre-grid-2 { grid-template-columns: 1fr; }
+      .opre-grid-3, .opre-grid-2, .opre-swatch-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <div id="oasis-header-slot"></div>
+
+  <!-- BANNER DE COMUNICADO URGENTE EN VIVO -->
+  <div class="opre-alert-bar" id="prensa-alert-bar" role="region" aria-label="Aviso urgente oficial">
+    <div class="opre-alert-inner">
+      <div>
+        <span class="opre-alert-tag" id="prensa-alert-tag">Aviso oficial</span>
+        <strong id="prensa-alert-text"></strong>
+      </div>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-burgundy" id="prensa-alert-link" style="display:none; padding:6px 14px; font-size:0.82rem;">Ver detalle →</a>
+    </div>
+  </div>
 
   <div class="oasis-prensa-full">
     <!-- HERO -->
@@ -333,7 +426,7 @@
 
             <div class="opre-hero-btns">
               <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-green">Canal oficial de WhatsApp</a>
-              <a href="#transparencia-cartelera" class="opre-btn opre-btn-white-out">Cartelera y transparencia</a>
+              <a href="#herramientas-prensa" class="opre-btn opre-btn-white-out">Herramientas de Prensa</a>
             </div>
           </div>
 
@@ -376,7 +469,7 @@
         </div>
 
         <div class="opre-grid-3 opre-reveal" id="opre-avisos-grid">
-          <div class="opre-card" data-cat="institucional">
+          <div class="opre-card opre-default-aviso" data-cat="institucional">
             <div>
               <span class="opre-pill">Institucional • Gestión 2026-2027</span>
               <h3>Inicio de la gestión OASIS y asunción en la FTA</h3>
@@ -385,18 +478,16 @@
             <a href="noticias-y-novedades.html" class="opre-btn opre-btn-out-b">Ver noticias y novedades →</a>
           </div>
 
-          <div class="opre-card green" data-cat="resoluciones">
+          <div class="opre-card green opre-default-aviso" data-cat="resoluciones">
             <div>
               <span class="opre-pill green">Gremial • Normativa</span>
-              <h3>Resoluciones de Comisión Directiva (01, 02 y 03/2026)</h3>
-              <p><strong>Res. Conjunta N.º 01/2026:</strong> Lineamientos Directivos y Compromisos de Gestión.<br>
-              <strong>Res. N.º 02/2026:</strong> [Título breve de la resolución].<br>
-              <strong>Res. N.º 03/2026:</strong> [Título breve de la resolución].</p>
+              <h3>Resoluciones de Comisión Directiva (01/2026)</h3>
+              <p><strong>Res. Conjunta N.º 01/2026:</strong> Lineamientos Directivos y Compromisos de Gestión del Centro de Estudiantes.</p>
             </div>
             <a href="estatuto-y-transparencia.html" class="opre-btn opre-btn-out-g">Consultar resoluciones →</a>
           </div>
 
-          <div class="opre-card" data-cat="comunidad">
+          <div class="opre-card opre-default-aviso" data-cat="comunidad">
             <div>
               <span class="opre-pill">Comunidad • Atención</span>
               <h3>Apertura del Buzón FTA y transparencia activa</h3>
@@ -408,8 +499,72 @@
       </div>
     </section>
 
+    <!-- HERRAMIENTAS DE PRENSA Y DIFUSIÓN -->
+    <section class="opre-sec opre-sec-soft" id="herramientas-prensa">
+      <div class="opre-container">
+        <div class="opre-head opre-reveal">
+          <span class="opre-eyebrow green">Utilidades para estudiantes y secretarías</span>
+          <h2 class="opre-title">Herramientas de Prensa y Difusión</h2>
+          <p class="opre-sub">Verificá canales, usá la identidad visual oficial o armá tu pedido de difusión en segundos.</p>
+        </div>
+
+        <div class="opre-grid-3 opre-reveal">
+          <!-- 1. Verificador de Canal Oficial -->
+          <div class="opre-card">
+            <div>
+              <span class="opre-pill">Seguridad • Antifraude</span>
+              <h3>Verificador de Canal Oficial</h3>
+              <p>Comprobá si un usuario, enlace o número pertenece a los medios verificados del CEFTA OASIS.</p>
+              <div style="display:grid; gap:9px; margin-top:12px;">
+                <input type="text" id="opre-verify-input" class="opre-field" placeholder="Ej: @ce.oasis.fta, whatsapp.com/channel/... o 786-8570">
+                <button type="button" class="opre-btn opre-btn-burgundy" id="opre-verify-btn">Verificar canal</button>
+              </div>
+              <div class="opre-verify-result" id="opre-verify-result"></div>
+            </div>
+          </div>
+
+          <!-- 2. Kit de Prensa y Marca -->
+          <div class="opre-card green">
+            <div>
+              <span class="opre-pill green">Identidad • Brand Kit</span>
+              <h3>Kit de Prensa y Marca</h3>
+              <p>Tocá cualquier color para copiar el HEX y descargá el logo oficial para flyers o comunicados.</p>
+              <div class="opre-swatch-grid">
+                <button type="button" class="opre-swatch" data-hex="#7A0E19">
+                  <span><strong style="font-size:0.82rem;">Bordó OASIS</strong><br><small style="color:#5a6069;">#7A0E19</small></span>
+                  <span class="opre-swatch-dot" style="background:#7a0e19;"></span>
+                </button>
+                <button type="button" class="opre-swatch" data-hex="#0D6355">
+                  <span><strong style="font-size:0.82rem;">Verde FTA</strong><br><small style="color:#5a6069;">#0D6355</small></span>
+                  <span class="opre-swatch-dot" style="background:#0d6355;"></span>
+                </button>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-out-g" style="flex:1;">Abrir logo oficial →</a>
+            </div>
+          </div>
+
+          <!-- 3. Generador de solicitud de difusión -->
+          <div class="opre-card">
+            <div>
+              <span class="opre-pill">Mesa de entrada • Rápido</span>
+              <h3>Solicitar difusión por WhatsApp</h3>
+              <p>Completá los datos de tu actividad o proyecto y generá el mensaje listo para enviar a Prensa.</p>
+              <div style="display:grid; gap:8px; margin-top:12px;">
+                <input type="text" id="opre-req-title" class="opre-field" placeholder="Título de la actividad o aviso">
+                <input type="text" id="opre-req-when" class="opre-field" placeholder="Fecha, horario y lugar">
+                <textarea id="opre-req-desc" class="opre-field" rows="2" placeholder="Resumen breve o enlace de inscripción"></textarea>
+                <button type="button" class="opre-btn opre-btn-green" id="opre-req-send">Enviar por WhatsApp</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- MARCO NORMATIVO Y LINEAMIENTOS CON PESTAÑAS -->
-    <section class="opre-sec opre-sec-soft">
+    <section class="opre-sec opre-sec-white">
       <div class="opre-container">
         <div class="opre-head opre-reveal">
           <span class="opre-eyebrow green">Sustento normativo y validez institucional</span>
@@ -476,56 +631,6 @@
       </div>
     </section>
 
-    <!-- MÓDULOS OPERATIVOS -->
-    <section class="opre-sec opre-sec-white" id="transparencia-cartelera">
-      <div class="opre-container">
-        <div class="opre-head opre-reveal">
-          <span class="opre-eyebrow">Gestión comunicacional y control democrático</span>
-          <h2 class="opre-title">Módulos operativos y servicios</h2>
-          <p class="opre-sub">Ejes de trabajo destinados a garantizar información oficial, transparente y resguardada.</p>
-        </div>
-
-        <div class="opre-grid-3 opre-reveal">
-          <!-- Módulo A -->
-          <div class="opre-card">
-            <div>
-              <span class="opre-pill">Módulo A • Difusión</span>
-              <h3>Comunicación fehaciente y comunicados</h3>
-              <p>Redacción y diseño de avisos sobre turnos de exámenes, Asambleas Generales, inscripciones y gestiones. Operación continua de Instagram (@ce.oasis.fta), Canal de WhatsApp y portal web.</p>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-green">Canal de WhatsApp →</a>
-              <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-out-b">Instagram Oficial →</a>
-            </div>
-          </div>
-
-          <!-- Módulo B -->
-          <div class="opre-card green">
-            <div>
-              <span class="opre-pill green">Módulo B • Control público</span>
-              <h3>Transparencia activa y cartelera digital</h3>
-              <p>Exposición pública y accesible de los informes financieros de la Secretaría de Finanzas, balances trimestrales, Estatuto y acuerdos promulgados por la conducción ejecutiva.</p>
-            </div>
-            <div>
-              <a href="estatuto-y-transparencia.html" class="opre-btn opre-btn-out-g">Ver balances y Estatuto →</a>
-            </div>
-          </div>
-
-          <!-- Módulo C -->
-          <div class="opre-card">
-            <div>
-              <span class="opre-pill">Módulo C • Resguardo</span>
-              <h3>Custodia del patrimonio digital</h3>
-              <p>Las cuentas en redes sociales, credenciales, repositorios gráficos y dominios constituyen <strong>patrimonio inalienable del CEFTA</strong> y se transfieren formalmente por acta al cierre de cada mandato.</p>
-            </div>
-            <div>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-out-b">Solicitar difusión (Buzón)</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
     <section class="opre-sec opre-sec-soft">
       <div class="opre-container">
@@ -547,13 +652,88 @@
           </div>
           <div class="opre-faq-item">
             <button type="button" class="opre-faq-q">¿Cómo pido que difundan una actividad estudiantil o proyecto? <span class="icon">+</span></button>
-            <div class="opre-faq-a">Podés enviar los datos (fecha, horario, lugar y texto o flyer) a través del Buzón FTA o escribirnos por WhatsApp para que la Secretaría de Prensa coordine la publicación.</div>
+            <div class="opre-faq-a">Podés usar el generador de WhatsApp de esta página, enviar los datos por el Buzón FTA o escribirnos directamente para que Prensa coordine la publicación.</div>
           </div>
           <div class="opre-faq-item">
             <button type="button" class="opre-faq-q">¿Dónde puedo consultar los balances y resoluciones? <span class="icon">+</span></button>
-            <div class="opre-faq-a">Todo el material público se encuentra disponible en la sección de <strong>Estatuto y transparencia</strong> de este portal y en el botón de cartelera digital del Módulo B.</div>
+            <div class="opre-faq-a">Todo el material público se encuentra disponible en la sección de <strong>Estatuto y transparencia</strong> de este portal y en la cartelera digital.</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- PANEL EDITABLE EN VIVO • PRENSA (SOLO CD 101 / 102 / 107) -->
+    <section class="opre-sec opre-sec-white" id="prensa-live-admin" style="display:none; border-top: 2px dashed var(--oasis-burgundy);">
+      <div class="opre-container">
+        <div class="opre-head">
+          <span class="opre-eyebrow">Gestión en vivo • Comisión Directiva</span>
+          <h2 class="opre-title">Panel editable de Prensa y Difusión</h2>
+          <p class="opre-sub" id="prensa-admin-who">Sesión activa</p>
+        </div>
+
+        <div class="opre-grid-3">
+          <!-- 1. Avisos oficiales -->
+          <div class="opre-card">
+            <div>
+              <span class="opre-pill" id="prensa-aviso-pill">Nuevo aviso</span>
+              <h3 id="prensa-aviso-heading">Avisos oficiales</h3>
+              <input type="hidden" id="prensa-aviso-id">
+              <div style="display:grid; gap:9px; margin-top:8px;">
+                <input id="prensa-aviso-title" class="opre-field" type="text" placeholder="Título del comunicado">
+                <select id="prensa-aviso-cat" class="opre-field">
+                  <option value="institucional">Institucional</option>
+                  <option value="resoluciones">Resoluciones</option>
+                  <option value="comunidad">Comunidad</option>
+                </select>
+                <input id="prensa-aviso-tag" class="opre-field" type="text" placeholder="Etiqueta (ej: Normativa • 2026)">
+                <textarea id="prensa-aviso-body" class="opre-field" rows="2" placeholder="Texto breve del aviso"></textarea>
+                <input id="prensa-aviso-link" class="opre-field" type="url" placeholder="Enlace opcional (https://...)">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="opre-btn opre-btn-burgundy" id="prensa-aviso-save" style="flex:1;">Guardar aviso</button>
+                  <button type="button" class="opre-btn opre-btn-out-b" id="prensa-aviso-cancel" style="display:none;">Cancelar</button>
+                </div>
+              </div>
+              <div class="opre-admin-list" id="prensa-aviso-admin-list"></div>
+            </div>
+          </div>
+
+          <!-- 2. Banner urgente -->
+          <div class="opre-card green">
+            <div>
+              <span class="opre-pill green">Alerta</span>
+              <h3>Banner urgente en vivo</h3>
+              <div style="display:grid; gap:9px; margin-top:8px;">
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:700;">
+                  <input type="checkbox" id="prensa-alert-active"> Mostrar banner urgente en la página
+                </label>
+                <input id="prensa-alert-tag-inp" class="opre-field" type="text" placeholder="Etiqueta (ej: Urgente, Mesa de examen)">
+                <input id="prensa-alert-text-inp" class="opre-field" type="text" placeholder="Mensaje corto del comunicado">
+                <input id="prensa-alert-link-inp" class="opre-field" type="url" placeholder="Enlace opcional (https://...)">
+                <button type="button" class="opre-btn opre-btn-green" id="prensa-alert-save">Guardar banner</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. FAQs de Prensa -->
+          <div class="opre-card">
+            <div>
+              <span class="opre-pill" id="prensa-faq-pill">Nueva FAQ</span>
+              <h3 id="prensa-faq-heading">Preguntas frecuentes</h3>
+              <input type="hidden" id="prensa-faq-id">
+              <div style="display:grid; gap:9px; margin-top:8px;">
+                <input id="prensa-faq-q" class="opre-field" type="text" placeholder="Pregunta">
+                <textarea id="prensa-faq-a" class="opre-field" rows="2" placeholder="Respuesta"></textarea>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="opre-btn opre-btn-out-b" id="prensa-faq-save" style="flex:1;">Publicar FAQ</button>
+                  <button type="button" class="opre-btn opre-btn-out-g" id="prensa-faq-cancel" style="display:none;">Cancelar</button>
+                </div>
+              </div>
+              <div class="opre-admin-list" id="prensa-faq-admin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="prensa-admin-msg" style="margin-top:14px; font-weight:700; color:var(--oasis-burgundy); text-align:center;"></div>
       </div>
     </section>
 
@@ -597,6 +777,17 @@
   <script>
     (function () {
       const WHATSAPP_NUMBER = "+54 9 351 786-8570";
+      const ALLOWED_IDS = [101, 102, 107];
+      const OFFICIAL_TOKENS = [
+        "ce.oasis.fta",
+        "0029vbdsi8u3gvweight",
+        "0029vbdsi8u3gvwgdqp1640f",
+        "jjn66wzn6y5nl1",
+        "786-8570",
+        "7868570",
+        "oasiscefta.odoo.com",
+        "sitiowebcefta-png.github.io"
+      ];
 
       const toast = document.getElementById("opre-toast");
       let toastTimer;
@@ -613,7 +804,7 @@
         }
       }
 
-      // 1. Estado de oficina en vivo
+      // 1. Estado de oficina
       const now = new Date();
       const day = now.getDay();
       const mins = now.getHours() * 60 + now.getMinutes();
@@ -621,23 +812,16 @@
       const dot = document.getElementById("opre-dot");
       const txt = document.getElementById("opre-dot-txt");
       if (dot && txt) {
-        if (isOpen) {
-          dot.classList.add("open");
-          txt.textContent = "Oficina abierta ahora • Ver horarios";
-        } else {
-          txt.textContent = "Oficina cerrada ahora • Ver horarios";
-        }
+        if (isOpen) { dot.classList.add("open"); txt.textContent = "Oficina abierta ahora • Ver horarios"; }
+        else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
       }
 
-      // 2. Scroll Reveal
+      // 2. Reveal
       const reveals = document.querySelectorAll(".opre-reveal");
       if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              obs.unobserve(entry.target);
-            }
+            if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); }
           });
         }, { threshold: 0.1 });
         reveals.forEach(el => obs.observe(el));
@@ -645,22 +829,25 @@
         reveals.forEach(el => el.classList.add("visible"));
       }
 
-      // 3. Filtros de Últimos Avisos
+      // 3. Filtros de Avisos
+      let activeCat = "todos";
       const filterBtns = document.querySelectorAll("#opre-filters .opre-filter-btn");
-      const avisoCards = document.querySelectorAll("#opre-avisos-grid .opre-card");
+      function applyAvisoFilter() {
+        document.querySelectorAll("#opre-avisos-grid .opre-card").forEach(card => {
+          const match = activeCat === "todos" || card.dataset.cat === activeCat;
+          card.classList.toggle("hidden", !match);
+        });
+      }
       filterBtns.forEach(btn => {
         btn.addEventListener("click", () => {
           filterBtns.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
-          const cat = btn.dataset.cat;
-          avisoCards.forEach(card => {
-            const match = cat === "todos" || card.dataset.cat === cat;
-            card.classList.toggle("hidden", !match);
-          });
+          activeCat = btn.dataset.cat;
+          applyAvisoFilter();
         });
       });
 
-      // 4. Pestañas (Estatuto / Lineamientos)
+      // 4. Pestañas
       const tabs = document.querySelectorAll("#opre-tabs .opre-tab");
       const panels = {
         estatuto: document.getElementById("panel-estatuto"),
@@ -671,34 +858,303 @@
           tabs.forEach(t => t.classList.remove("active"));
           tab.classList.add("active");
           Object.values(panels).forEach(p => p && p.classList.remove("active"));
-          const target = panels[tab.dataset.tab];
-          if (target) target.classList.add("active");
+          if (panels[tab.dataset.tab]) panels[tab.dataset.tab].classList.add("active");
         });
       });
 
-      // 5. Acordeón FAQ + Buscador
-      document.querySelectorAll(".opre-faq-q").forEach(btn => {
-        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
-      });
+      // 5. FAQ + Buscador
+      const faqList = document.getElementById("opre-faq-list");
+      function bindFaq(item) {
+        const btn = item.querySelector(".opre-faq-q");
+        if (btn) btn.addEventListener("click", () => item.classList.toggle("open"));
+      }
+      document.querySelectorAll("#opre-faq-list .opre-faq-item").forEach(bindFaq);
       const faqInput = document.getElementById("opre-faq-input");
-      const faqItems = document.querySelectorAll("#opre-faq-list .opre-faq-item");
-      if (faqInput) {
+      if (faqInput && faqList) {
         faqInput.addEventListener("input", () => {
           const q = faqInput.value.trim().toLowerCase();
-          faqItems.forEach(item => {
-            const match = !q || item.textContent.toLowerCase().includes(q);
-            item.classList.toggle("hidden", !match);
+          faqList.querySelectorAll(".opre-faq-item").forEach(item => {
+            item.classList.toggle("hidden", Boolean(q) && !item.textContent.toLowerCase().includes(q));
           });
         });
       }
 
-      // 6. Copiar WhatsApp y Dirección
-      const waTop = document.getElementById("opre-copy-wa-top");
-      const waBot = document.getElementById("opre-copy-wa-bot");
-      const copyAddr = document.getElementById("opre-copy-addr");
-      if (waTop) waTop.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-      if (waBot) waBot.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-      if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+      // 6. Copiar datos & Brand Kit
+      document.getElementById("opre-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+      document.getElementById("opre-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+      document.getElementById("opre-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+      document.querySelectorAll(".opre-swatch").forEach(sw => {
+        sw.addEventListener("click", () => copyText(sw.dataset.hex, `Color ${sw.dataset.hex} copiado`));
+      });
+
+      // 7. Verificador de canal oficial
+      document.getElementById("opre-verify-btn")?.addEventListener("click", () => {
+        const raw = (document.getElementById("opre-verify-input").value || "").trim().toLowerCase();
+        const box = document.getElementById("opre-verify-result");
+        if (!raw) return;
+        const ok = OFFICIAL_TOKENS.some(tok => raw.includes(tok));
+        box.className = "opre-verify-result " + (ok ? "ok" : "warn");
+        box.textContent = ok
+          ? "Canal verificado: pertenece a la comunicación oficial de CEFTA OASIS."
+          : "No figura en la lista oficial. Ante dudas, consultá por el Buzón FTA.";
+      });
+
+      // 8. Generador de solicitud por WhatsApp
+      document.getElementById("opre-req-send")?.addEventListener("click", () => {
+        const t = (document.getElementById("opre-req-title").value || "").trim();
+        const w = (document.getElementById("opre-req-when").value || "").trim();
+        const d = (document.getElementById("opre-req-desc").value || "").trim();
+        if (!t) { showToast("Escribí el título de la actividad."); return; }
+        const msg = `Hola Prensa CEFTA OASIS, solicito difusión:\n• Actividad: ${t}\n• Fecha/Lugar: ${w || "A confirmar"}\n• Detalle: ${d || "-"}`;
+        window.open(`https://wa.me/5493517868570?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+
+      // 9. Sincronización en vivo con api/portal.js (module=prensa)
+      const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+      const adminSec = document.getElementById("prensa-live-admin");
+      const adminWho = document.getElementById("prensa-admin-who");
+      const adminMsg = document.getElementById("prensa-admin-msg");
+
+      function createAdminRow(title, subtitle, onEdit, onDelete) {
+        const row = document.createElement("div");
+        row.className = "opre-admin-row";
+        const info = document.createElement("div");
+        const st = document.createElement("strong"); st.textContent = title || "";
+        const sub = document.createElement("div"); sub.style.cssText = "font-size:0.78rem; color:var(--oasis-muted);"; sub.textContent = subtitle || "";
+        info.append(st, sub);
+        const act = document.createElement("div"); act.className = "opre-admin-actions";
+        if (onEdit) {
+          const bEdit = document.createElement("button"); bEdit.type = "button"; bEdit.className = "opre-btn opre-btn-out-g"; bEdit.textContent = "Editar";
+          bEdit.addEventListener("click", onEdit); act.appendChild(bEdit);
+        }
+        const bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "opre-btn opre-btn-danger-out"; bDel.textContent = "Borrar";
+        bDel.addEventListener("click", onDelete); act.appendChild(bDel);
+        row.append(info, act);
+        return row;
+      }
+
+      function resetAvisoForm() {
+        document.getElementById("prensa-aviso-id").value = "";
+        document.getElementById("prensa-aviso-title").value = "";
+        document.getElementById("prensa-aviso-cat").value = "institucional";
+        document.getElementById("prensa-aviso-tag").value = "";
+        document.getElementById("prensa-aviso-body").value = "";
+        document.getElementById("prensa-aviso-link").value = "";
+        document.getElementById("prensa-aviso-pill").textContent = "Nuevo aviso";
+        document.getElementById("prensa-aviso-heading").textContent = "Avisos oficiales";
+        document.getElementById("prensa-aviso-save").textContent = "Guardar aviso";
+        document.getElementById("prensa-aviso-cancel").style.display = "none";
+      }
+
+      function resetFaqForm() {
+        document.getElementById("prensa-faq-id").value = "";
+        document.getElementById("prensa-faq-q").value = "";
+        document.getElementById("prensa-faq-a").value = "";
+        document.getElementById("prensa-faq-pill").textContent = "Nueva FAQ";
+        document.getElementById("prensa-faq-heading").textContent = "Preguntas frecuentes";
+        document.getElementById("prensa-faq-save").textContent = "Publicar FAQ";
+        document.getElementById("prensa-faq-cancel").style.display = "none";
+      }
+
+      function renderPrensa(payload) {
+        const alerta = payload?.alerta || {};
+        const alertBar = document.getElementById("prensa-alert-bar");
+        const alertTag = document.getElementById("prensa-alert-tag");
+        const alertText = document.getElementById("prensa-alert-text");
+        const alertLink = document.getElementById("prensa-alert-link");
+        if (alertBar) {
+          const isShow = Boolean(alerta.active && alerta.text);
+          alertBar.classList.toggle("show", isShow);
+          if (alertTag) alertTag.textContent = alerta.tag || "Aviso oficial";
+          if (alertText) alertText.textContent = alerta.text || "";
+          if (alertLink) {
+            if (alerta.link) { alertLink.href = alerta.link; alertLink.style.display = "inline-flex"; }
+            else { alertLink.style.display = "none"; }
+          }
+        }
+        document.getElementById("prensa-alert-active").checked = Boolean(alerta.active);
+        document.getElementById("prensa-alert-tag-inp").value = alerta.tag || "";
+        document.getElementById("prensa-alert-text-inp").value = alerta.text || "";
+        document.getElementById("prensa-alert-link-inp").value = alerta.link || "";
+
+        const avisos = Array.isArray(payload?.avisos) ? payload.avisos : [];
+        const grid = document.getElementById("opre-avisos-grid");
+        if (avisos.length && grid) {
+          grid.replaceChildren();
+          avisos.forEach((av, i) => {
+            const card = document.createElement("div");
+            card.className = "opre-card" + (i % 2 === 1 ? " green" : "");
+            card.dataset.cat = av.category || "institucional";
+            const box = document.createElement("div");
+            const pill = document.createElement("span");
+            pill.className = "opre-pill" + (i % 2 === 1 ? " green" : "");
+            pill.textContent = av.tag || av.category || "Oficial";
+            const h3 = document.createElement("h3"); h3.textContent = av.title || "";
+            const p = document.createElement("p"); p.textContent = av.body || "";
+            box.append(pill, h3, p);
+            card.appendChild(box);
+            if (av.link) {
+              const a = document.createElement("a");
+              a.href = av.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+              a.className = "opre-btn " + (i % 2 === 1 ? "opre-btn-out-g" : "opre-btn-out-b");
+              a.textContent = "Ver comunicado →";
+              card.appendChild(a);
+            }
+            grid.appendChild(card);
+          });
+          applyAvisoFilter();
+        }
+
+        const avisoAdmin = document.getElementById("prensa-aviso-admin-list");
+        avisoAdmin.replaceChildren();
+        avisos.forEach(av => {
+          avisoAdmin.appendChild(createAdminRow(
+            av.title,
+            av.category || "institucional",
+            () => {
+              document.getElementById("prensa-aviso-id").value = av.id || "";
+              document.getElementById("prensa-aviso-title").value = av.title || "";
+              document.getElementById("prensa-aviso-cat").value = av.category || "institucional";
+              document.getElementById("prensa-aviso-tag").value = av.tag || "";
+              document.getElementById("prensa-aviso-body").value = av.body || "";
+              document.getElementById("prensa-aviso-link").value = av.link || "";
+              document.getElementById("prensa-aviso-pill").textContent = "Editando";
+              document.getElementById("prensa-aviso-heading").textContent = "Reeditar aviso";
+              document.getElementById("prensa-aviso-save").textContent = "Guardar cambios";
+              document.getElementById("prensa-aviso-cancel").style.display = "inline-flex";
+            },
+            async () => {
+              if (!confirm(`¿Borrar aviso "${av.title}"?`)) return;
+              const ok = await savePrensa("prensa_delete_aviso", { id: av.id });
+              if (ok && document.getElementById("prensa-aviso-id").value === String(av.id)) resetAvisoForm();
+            }
+          ));
+        });
+
+        const extraFaqs = Array.isArray(payload?.faqs) ? payload.faqs : [];
+        const faqAdmin = document.getElementById("prensa-faq-admin-list");
+        faqAdmin.replaceChildren();
+        extraFaqs.forEach(f => {
+          faqAdmin.appendChild(createAdminRow(
+            f.q,
+            "FAQ publicada",
+            () => {
+              document.getElementById("prensa-faq-id").value = f.id || "";
+              document.getElementById("prensa-faq-q").value = f.q || "";
+              document.getElementById("prensa-faq-a").value = f.a || "";
+              document.getElementById("prensa-faq-pill").textContent = "Editando";
+              document.getElementById("prensa-faq-heading").textContent = "Reeditar FAQ";
+              document.getElementById("prensa-faq-save").textContent = "Guardar cambios";
+              document.getElementById("prensa-faq-cancel").style.display = "inline-flex";
+            },
+            async () => {
+              if (!confirm(`¿Borrar pregunta "${f.q}"?`)) return;
+              const ok = await savePrensa("prensa_delete_faq", { id: f.id });
+              if (ok && document.getElementById("prensa-faq-id").value === String(f.id)) resetFaqForm();
+            }
+          ));
+        });
+
+        if (faqList) {
+          faqList.querySelectorAll(".prensa-dyn-faq").forEach(n => n.remove());
+          extraFaqs.forEach(f => {
+            const item = document.createElement("div"); item.className = "opre-faq-item prensa-dyn-faq";
+            const btn = document.createElement("button"); btn.type = "button"; btn.className = "opre-faq-q";
+            btn.append(document.createTextNode((f.q || "") + " "));
+            const icon = document.createElement("span"); icon.className = "icon"; icon.textContent = "+";
+            btn.appendChild(icon);
+            const ans = document.createElement("div"); ans.className = "opre-faq-a"; ans.textContent = f.a || "";
+            item.append(btn, ans); bindFaq(item); faqList.appendChild(item);
+          });
+        }
+      }
+
+      async function loadPrensa() {
+        try {
+          const res = await fetch(`${apiUrl}?module=prensa`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.ok) renderPrensa(data.data || {});
+        } catch (_) {}
+      }
+
+      function syncSession() {
+        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+        const canEdit = Boolean(s && s.member && ALLOWED_IDS.includes(Number(s.member.id)));
+        if (adminSec) adminSec.style.display = canEdit ? "block" : "none";
+        if (adminWho && canEdit) adminWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
+      }
+
+      async function savePrensa(action, extra) {
+        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+        if (!s || !s.member) {
+          if (adminMsg) adminMsg.textContent = "Iniciá sesión en el Portal CD para editar.";
+          showToast("Sin sesión activa.");
+          return false;
+        }
+        if (adminMsg) adminMsg.textContent = "Guardando...";
+        try {
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action, module: "prensa", memberId: s.member.id, pin: s.pin, ...extra })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            if (adminMsg) adminMsg.textContent = data.error || "No se pudo guardar.";
+            showToast(data.error || "Error al guardar.");
+            return false;
+          }
+          if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
+          showToast("Cambios guardados en vivo.");
+          await loadPrensa();
+          return true;
+        } catch (_) {
+          if (adminMsg) adminMsg.textContent = "Error de red al guardar.";
+          showToast("Error de red.");
+          return false;
+        }
+      }
+
+      document.getElementById("prensa-aviso-save")?.addEventListener("click", async () => {
+        const id = document.getElementById("prensa-aviso-id").value.trim();
+        const title = document.getElementById("prensa-aviso-title").value.trim();
+        const category = document.getElementById("prensa-aviso-cat").value;
+        const tag = document.getElementById("prensa-aviso-tag").value.trim();
+        const body = document.getElementById("prensa-aviso-body").value.trim();
+        const link = document.getElementById("prensa-aviso-link").value.trim();
+        if (!title || !body) { showToast("Completá título y texto."); return; }
+        const ok = await savePrensa("prensa_save_aviso", { aviso: { id, title, category, tag, body, link } });
+        if (ok) resetAvisoForm();
+      });
+      document.getElementById("prensa-aviso-cancel")?.addEventListener("click", resetAvisoForm);
+
+      document.getElementById("prensa-alert-save")?.addEventListener("click", async () => {
+        await savePrensa("prensa_set_alerta", {
+          alerta: {
+            active: document.getElementById("prensa-alert-active").checked,
+            tag: document.getElementById("prensa-alert-tag-inp").value.trim(),
+            text: document.getElementById("prensa-alert-text-inp").value.trim(),
+            link: document.getElementById("prensa-alert-link-inp").value.trim()
+          }
+        });
+      });
+
+      document.getElementById("prensa-faq-save")?.addEventListener("click", async () => {
+        const id = document.getElementById("prensa-faq-id").value.trim();
+        const q = document.getElementById("prensa-faq-q").value.trim();
+        const a = document.getElementById("prensa-faq-a").value.trim();
+        if (!q || !a) { showToast("Completá pregunta y respuesta."); return; }
+        const ok = id
+          ? await savePrensa("prensa_update_faq", { faq: { id, q, a } })
+          : await savePrensa("prensa_add_faq", { faq: { q, a } });
+        if (ok) resetFaqForm();
+      });
+      document.getElementById("prensa-faq-cancel")?.addEventListener("click", resetFaqForm);
+
+      window.addEventListener("oasis:session-change", syncSession);
+      syncSession();
+      loadPrensa();
     })();
   </script>
 </body>
