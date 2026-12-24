@@ -23,6 +23,7 @@
   const INICIO_STORAGE_KEY = "oasis_inicio_v1";
   const OFFICE_POLL_MS = 15000;
   const EXEC_IDS = new Set([101, 102]);
+  const ASAMBLEA_EDITORS = new Set([101, 102]); // Sumá 108 si Actas también edita Asamblea
   const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
 
   if (!document.getElementById("oasis-google-fonts")) {
@@ -338,6 +339,15 @@
       }
       .oasis-cd-btn.is-logged:hover {
         background: var(--oh-burgundy-dark);
+      }
+      .oasis-edit-btn {
+        border-color: var(--oh-green);
+        color: var(--oh-green);
+        background: #eaf4f2;
+      }
+      .oasis-edit-btn:hover {
+        background: var(--oh-green);
+        color: #fff;
       }
 
       .oasis-cta-buzon {
@@ -698,6 +708,11 @@
           border: 1px solid var(--oh-border);
           background: #fff;
           box-shadow: none;
+        }
+        .oasis-cd-btn.oasis-edit-btn {
+          background: #eaf4f2;
+          border-color: var(--oh-green);
+          color: var(--oh-green);
         }
         .oasis-cd-btn .cd-txt { display: none; }
         .oasis-cta-buzon { padding: 6px 8px; font-size: 0.72rem; }
@@ -1249,6 +1264,10 @@
           <button type="button" class="oasis-icon-btn" id="oh-btn-a11y" aria-label="Opciones de accesibilidad y tamaño de texto" aria-expanded="false" aria-controls="oh-panel-a11y" title="Accesibilidad">
             <span aria-hidden="true">Aa</span>
           </button>
+          <button type="button" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-edit-page" style="display:none;" title="Editar esta página">
+            <span aria-hidden="true">✏️</span>
+            <span class="cd-txt">Editar</span>
+          </button>
           <button type="button" class="oasis-cd-btn" id="oh-btn-cd" title="Acceso Comisión Directiva">
             <span aria-hidden="true">🔐</span>
             <span class="cd-txt" id="oh-cd-btn-txt">Acceso CD</span>
@@ -1423,6 +1442,7 @@
   window.oasisCD = {
     apiUrl: PORTAL_API_URL,
     execIds: EXEC_IDS,
+    asambleaEditors: ASAMBLEA_EDITORS,
     email: CENTER_EMAIL,
     getSession,
     getMemberInfo,
@@ -1439,6 +1459,7 @@
 
   // 6. Lógica del Header
   const header = document.getElementById("oasis-header");
+  const editPageBtn = document.getElementById("oh-btn-edit-page");
   const cdBtn = document.getElementById("oh-btn-cd");
   const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
   const cdBackdrop = document.getElementById("oasis-cd-backdrop");
@@ -1453,24 +1474,35 @@
   const cdProfName = document.getElementById("oasis-cd-prof-name");
   const cdProfArea = document.getElementById("oasis-cd-prof-area");
 
+  const currentFile = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const isAsambleaPage = currentFile === "asamblea-general.html";
+
+  function updateEditPageButton(session) {
+    if (!editPageBtn) return;
+    const allowed = isAsambleaPage && canEdit(ASAMBLEA_EDITORS, session);
+    editPageBtn.style.display = allowed ? "inline-flex" : "none";
+  }
+
   function updateCdUI() {
     const session = getSession();
     const member = getMemberInfo(session);
-    if (!cdBtn || !cdBtnTxt || !cdLoginView || !cdSessionView) return;
-    if (member) {
-      const firstName = String(member.name || "").split(" ")[0] || "CD";
-      cdBtn.classList.add("is-logged");
-      cdBtnTxt.textContent = firstName;
-      cdLoginView.style.display = "none";
-      cdSessionView.style.display = "block";
-      if (cdProfName) cdProfName.textContent = member.name;
-      if (cdProfArea) cdProfArea.textContent = `${member.area} • Rol: ${member.role}`;
-    } else {
-      cdBtn.classList.remove("is-logged");
-      cdBtnTxt.textContent = "Acceso CD";
-      cdLoginView.style.display = "block";
-      cdSessionView.style.display = "none";
+    if (cdBtn && cdBtnTxt && cdLoginView && cdSessionView) {
+      if (member) {
+        const firstName = String(member.name || "").split(" ")[0] || "CD";
+        cdBtn.classList.add("is-logged");
+        cdBtnTxt.textContent = firstName;
+        cdLoginView.style.display = "none";
+        cdSessionView.style.display = "block";
+        if (cdProfName) cdProfName.textContent = member.name;
+        if (cdProfArea) cdProfArea.textContent = `${member.area} • Rol: ${member.role}`;
+      } else {
+        cdBtn.classList.remove("is-logged");
+        cdBtnTxt.textContent = "Acceso CD";
+        cdLoginView.style.display = "block";
+        cdSessionView.style.display = "none";
+      }
     }
+    updateEditPageButton(session);
   }
 
   function openCdModal() {
@@ -1485,6 +1517,16 @@
     if (cdBackdrop) cdBackdrop.classList.remove("open");
   }
 
+  if (editPageBtn) {
+    editPageBtn.addEventListener("click", () => {
+      if (window.OASIS_ASSEMBLY_EDITOR && typeof window.OASIS_ASSEMBLY_EDITOR.open === "function") {
+        window.OASIS_ASSEMBLY_EDITOR.open();
+      } else {
+        window.dispatchEvent(new CustomEvent("oasis:open-assembly-editor"));
+      }
+    });
+  }
+
   if (header) {
     const nav = document.getElementById("oasis-nav");
     const menuToggle = document.getElementById("oh-menu-toggle");
@@ -1492,7 +1534,6 @@
       (li) => li.querySelector(".oasis-dropdown")
     );
 
-    const currentFile = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
     header.querySelectorAll(".oasis-nav a[href]").forEach((link) => {
       const href = link.getAttribute("href").toLowerCase();
       if (href === currentFile) {
