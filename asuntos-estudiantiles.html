@@ -520,6 +520,17 @@
     </div>
   </section>
 
+  <!-- TABLERO PÚBLICO DE CONVOCATORIAS (SE PUEBLA DESDE /api/portal) -->
+  <section class="osae-sec osae-sec-soft" id="sae-convocatorias-pub" style="display:none;">
+    <div class="osae-container">
+      <div class="osae-head">
+        <span class="osae-eyebrow green">Actualizado en vivo</span>
+        <h2 class="osae-title">Convocatorias y avisos vigentes</h2>
+      </div>
+      <div class="osae-grid-3" id="sae-conv-list"></div>
+    </div>
+  </section>
+
   <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
   <section class="osae-sec osae-sec-soft">
     <div class="osae-container">
@@ -552,6 +563,57 @@
           <div class="osae-faq-a">El programa se encuentra en etapa de preparación y abrirá próximamente. Avisaremos por Instagram (@ce.oasis.fta) y nuestro Canal de WhatsApp apenas se habiliten las inscripciones.</div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- PANEL EDITABLE EN VIVO • ASUNTOS ESTUDIANTILES (SOLO CD 101 / 102 / 103) -->
+  <section class="osae-sec osae-sec-soft" id="sae-live-admin" style="display:none; border-top: 2px dashed var(--oasis-burgundy);">
+    <div class="osae-container">
+      <div class="osae-head">
+        <span class="osae-eyebrow">Gestión en vivo • Comisión Directiva</span>
+        <h2 class="osae-title">Panel editable de Asuntos Estudiantiles</h2>
+        <p class="osae-sub" id="sae-admin-who">Sesión activa</p>
+      </div>
+
+      <div class="osae-grid-2">
+        <!-- 1. Convocatorias / Becas -->
+        <div class="osae-card">
+          <div>
+            <span class="osae-pill">Convocatorias y BEC</span>
+            <h3>Publicar convocatoria o aviso</h3>
+            <div style="display:grid; gap:10px; margin-top:10px;">
+              <input id="sae-conv-title" type="text" placeholder="Título (ej: Inscripción BEC 2027)" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
+              <input id="sae-conv-deadline" type="text" placeholder="Plazo / Vigencia (ej: Hasta 28/02)" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
+              <textarea id="sae-conv-body" rows="3" placeholder="Requisitos o resumen breve" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;"></textarea>
+              <button type="button" class="osae-btn osae-btn-burgundy" id="sae-conv-save">Guardar convocatoria</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Tutorías entre pares + FAQ -->
+        <div class="osae-card green">
+          <div>
+            <span class="osae-pill green">Tutorías y FAQ</span>
+            <h3>Estado de Tutorías entre Pares</h3>
+            <div style="display:grid; gap:10px; margin-top:10px;">
+              <select id="sae-tut-status" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
+                <option value="soon">Próximamente (bloqueado)</option>
+                <option value="open">Inscripciones abiertas</option>
+                <option value="closed">Cupos completos</option>
+              </select>
+              <input id="sae-tut-note" type="text" placeholder="Detalle (ej: Contabilidad, Turismo I, cupo 25)" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
+              <button type="button" class="osae-btn osae-btn-green" id="sae-tut-save">Actualizar tutorías</button>
+
+              <hr style="border:0; border-top:1px solid var(--oasis-border); margin:6px 0;">
+              <input id="sae-faq-q" type="text" placeholder="Nueva pregunta frecuente" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
+              <textarea id="sae-faq-a" rows="2" placeholder="Respuesta oficial" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;"></textarea>
+              <button type="button" class="osae-btn osae-btn-out-g" id="sae-faq-add">Agregar a FAQ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="sae-admin-msg" style="margin-top:14px; font-weight:700; color:var(--oasis-green); text-align:center;"></div>
     </div>
   </section>
 
@@ -615,6 +677,7 @@
 <script>
   (function () {
     const WHATSAPP_NUMBER = "+54 9 351 786-8570";
+    const ALLOWED_IDS = [101, 102, 103]; // Presidencia, Sec. General (interinato Res. 02/2026) y SAE
 
     const toast = document.getElementById("osae-toast");
     let toastTimer;
@@ -639,12 +702,8 @@
     const dot = document.getElementById("osae-dot");
     const txt = document.getElementById("osae-dot-txt");
     if (dot && txt) {
-      if (isOpen) {
-        dot.classList.add("open");
-        txt.textContent = "Oficina abierta ahora • Ver horarios";
-      } else {
-        txt.textContent = "Oficina cerrada ahora • Ver horarios";
-      }
+      if (isOpen) { dot.classList.add("open"); txt.textContent = "Oficina abierta ahora • Ver horarios"; }
+      else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
     }
 
     // 2. Scroll Reveal
@@ -652,10 +711,7 @@
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); }
         });
       }, { threshold: 0.1 });
       reveals.forEach(el => obs.observe(el));
@@ -663,7 +719,7 @@
       reveals.forEach(el => el.classList.add("visible"));
     }
 
-    // 3. Pestañas (Estatuto / Lineamientos)
+    // 3. Pestañas
     const tabs = document.querySelectorAll("#osae-tabs .osae-tab");
     const panels = {
       estatuto: document.getElementById("panel-estatuto"),
@@ -674,23 +730,24 @@
         tabs.forEach(t => t.classList.remove("active"));
         tab.classList.add("active");
         Object.values(panels).forEach(p => p && p.classList.remove("active"));
-        const target = panels[tab.dataset.tab];
-        if (target) target.classList.add("active");
+        if (panels[tab.dataset.tab]) panels[tab.dataset.tab].classList.add("active");
       });
     });
 
-    // 4. Acordeón FAQ + Buscador
-    document.querySelectorAll(".osae-faq-q").forEach(btn => {
-      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
-    });
+    // 4. FAQ + Buscador
+    const faqList = document.getElementById("osae-faq-list");
+    function bindFaq(item) {
+      const btn = item.querySelector(".osae-faq-q");
+      if (btn) btn.addEventListener("click", () => item.classList.toggle("open"));
+    }
+    document.querySelectorAll("#osae-faq-list .osae-faq-item").forEach(bindFaq);
+
     const faqInput = document.getElementById("osae-faq-input");
-    const faqItems = document.querySelectorAll("#osae-faq-list .osae-faq-item");
-    if (faqInput) {
+    if (faqInput && faqList) {
       faqInput.addEventListener("input", () => {
         const q = faqInput.value.trim().toLowerCase();
-        faqItems.forEach(item => {
-          const match = !q || item.textContent.toLowerCase().includes(q);
-          item.classList.toggle("hidden", !match);
+        faqList.querySelectorAll(".osae-faq-item").forEach(item => {
+          item.classList.toggle("hidden", Boolean(q) && !item.textContent.toLowerCase().includes(q));
         });
       });
     }
@@ -712,6 +769,179 @@
     closeBtns.forEach(b => b && b.addEventListener("click", closeModal));
     if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+    // 7. Integración en vivo con /api/portal
+    const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const adminSec = document.getElementById("sae-live-admin");
+    const adminWho = document.getElementById("sae-admin-who");
+    const adminMsg = document.getElementById("sae-admin-msg");
+
+    function applyTutoriasUI(tut) {
+      const card = document.getElementById("tutorias-pares");
+      if (!card || !tut) return;
+      const btn = card.querySelector("button.osae-btn");
+      const soonPill = card.querySelector(".osae-pill.soon");
+      if (soonPill) {
+        soonPill.textContent = tut.status === "open" ? "Abierta" : tut.status === "closed" ? "Cupos completos" : "Próximamente";
+      }
+      if (btn) {
+        if (tut.status === "open") {
+          btn.disabled = false;
+          btn.className = "osae-btn osae-btn-burgundy";
+          btn.textContent = "Consultar inscripción";
+          btn.onclick = () => window.open("https://wa.me/5493517868570", "_blank", "noopener");
+        } else {
+          btn.disabled = true;
+          btn.className = "osae-btn osae-btn-disabled";
+          btn.textContent = tut.status === "closed" ? "Cupos completos" : "Próximamente";
+        }
+      }
+      if (tut.note) {
+        let noteEl = card.querySelector(".sae-tut-note");
+        if (!noteEl) {
+          noteEl = document.createElement("p");
+          noteEl.className = "sae-tut-note";
+          noteEl.style.cssText = "margin-top:8px; font-weight:700; color:var(--oasis-green);";
+          card.querySelector("div").appendChild(noteEl);
+        }
+        noteEl.textContent = tut.note;
+      }
+    }
+
+    function renderPublicData(payload) {
+      const convSec = document.getElementById("sae-convocatorias-pub");
+      const convList = document.getElementById("sae-conv-list");
+      const convs = (payload && payload.convocatorias) || [];
+      if (convSec && convList) {
+        convList.replaceChildren();
+        convs.forEach(c => {
+          const el = document.createElement("article");
+          el.className = "osae-card";
+          const pill = document.createElement("span");
+          pill.className = "osae-pill";
+          pill.textContent = c.deadline || "Vigente";
+          const h3 = document.createElement("h3");
+          h3.textContent = c.title || "";
+          const p = document.createElement("p");
+          p.textContent = c.body || "";
+          const wrap = document.createElement("div");
+          wrap.append(pill, h3, p);
+          el.appendChild(wrap);
+          convList.appendChild(el);
+        });
+        convSec.style.display = convs.length ? "block" : "none";
+      }
+
+      if (payload && payload.tutorias) {
+        applyTutoriasUI(payload.tutorias);
+        const sel = document.getElementById("sae-tut-status");
+        const noteInp = document.getElementById("sae-tut-note");
+        if (sel && payload.tutorias.status) sel.value = payload.tutorias.status;
+        if (noteInp && payload.tutorias.note) noteInp.value = payload.tutorias.note;
+      }
+
+      const extraFaqs = (payload && payload.faqs) || [];
+      if (faqList && extraFaqs.length) {
+        faqList.querySelectorAll(".sae-dyn-faq").forEach(n => n.remove());
+        extraFaqs.forEach(f => {
+          const item = document.createElement("div");
+          item.className = "osae-faq-item sae-dyn-faq";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "osae-faq-q";
+          btn.append(document.createTextNode((f.q || "") + " "));
+          const icon = document.createElement("span");
+          icon.className = "icon";
+          icon.textContent = "+";
+          btn.appendChild(icon);
+
+          const ans = document.createElement("div");
+          ans.className = "osae-faq-a";
+          ans.textContent = f.a || "";
+
+          item.append(btn, ans);
+          bindFaq(item);
+          faqList.appendChild(item);
+        });
+      }
+    }
+
+    async function loadSAE() {
+      try {
+        const res = await fetch(`${apiUrl}?module=sae`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok) renderPublicData(data.data || {});
+      } catch (_) {}
+    }
+
+    function syncSession() {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      const canEdit = Boolean(s && s.member && ALLOWED_IDS.includes(Number(s.member.id)));
+      if (adminSec) adminSec.style.display = canEdit ? "block" : "none";
+      if (adminWho && canEdit) adminWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
+    }
+
+    async function saveSAE(action, extra) {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      if (!s || !s.member) return;
+      if (adminMsg) adminMsg.textContent = "Guardando...";
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, module: "sae", memberId: s.member.id, pin: s.pin, ...extra })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          if (adminMsg) adminMsg.textContent = data.error || "No se pudo guardar.";
+          return;
+        }
+        if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
+        showToast("Cambios guardados en vivo.");
+        loadSAE();
+      } catch (_) {
+        if (adminMsg) adminMsg.textContent = "Error de red al guardar.";
+      }
+    }
+
+    document.getElementById("sae-conv-save")?.addEventListener("click", () => {
+      const titleEl = document.getElementById("sae-conv-title");
+      const deadlineEl = document.getElementById("sae-conv-deadline");
+      const bodyEl = document.getElementById("sae-conv-body");
+      const title = titleEl.value.trim();
+      const deadline = deadlineEl.value.trim();
+      const body = bodyEl.value.trim();
+      if (!title || !body) return;
+      saveSAE("sae_add_convocatoria", { convocatoria: { title, deadline, body } });
+      titleEl.value = "";
+      deadlineEl.value = "";
+      bodyEl.value = "";
+    });
+
+    document.getElementById("sae-tut-save")?.addEventListener("click", () => {
+      saveSAE("sae_set_tutorias", {
+        tutorias: {
+          status: document.getElementById("sae-tut-status").value,
+          note: document.getElementById("sae-tut-note").value.trim()
+        }
+      });
+    });
+
+    document.getElementById("sae-faq-add")?.addEventListener("click", () => {
+      const qEl = document.getElementById("sae-faq-q");
+      const aEl = document.getElementById("sae-faq-a");
+      const q = qEl.value.trim();
+      const a = aEl.value.trim();
+      if (!q || !a) return;
+      saveSAE("sae_add_faq", { faq: { q, a } });
+      qEl.value = "";
+      aEl.value = "";
+    });
+
+    window.addEventListener("oasis:session-change", syncSession);
+    syncSession();
+    loadSAE();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
