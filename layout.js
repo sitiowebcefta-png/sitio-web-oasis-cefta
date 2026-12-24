@@ -1,4 +1,17 @@
 (function () {
+  // ===== 0. ASEGURAR VIEWPORT MÓVIL EN TODAS LAS PÁGINAS =====
+  (function ensureViewport() {
+    let meta = document.querySelector('meta[name="viewport"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "viewport";
+      meta.content = "width=device-width, initial-scale=1.0";
+      document.head.insertBefore(meta, document.head.firstChild);
+    } else if (!/width\s*=\s*device-width/i.test(meta.content)) {
+      meta.content = "width=device-width, initial-scale=1.0";
+    }
+  })();
+
   // ===== CONFIGURACIÓN DEL PORTAL CD =====
   const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
 
@@ -17,6 +30,11 @@
     const style = document.createElement("style");
     style.id = "oasis-layout-styles";
     style.textContent = `
+      html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
       /* ===== HEADER / MENÚ SUPERIOR ===== */
       .oasis-header-wrap {
         --oh-burgundy: #7a0e19;
@@ -674,12 +692,9 @@
         font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         background: var(--of-bg) !important;
         color: var(--of-text) !important;
-        width: 100vw;
+        width: 100%;
         position: relative;
-        left: 50%;
-        right: 50%;
-        margin-left: -50vw;
-        margin-right: -50vw;
+        margin: 0;
         border-top: 4px solid var(--of-burgundy);
         overflow-x: hidden;
       }
