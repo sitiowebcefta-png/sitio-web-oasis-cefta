@@ -492,12 +492,12 @@
 
       <div class="oasis-agenda-grid" id="oasis-agenda-grid"></div>
 
-      <!-- LIBRO DE ACTAS VINCULADO EN VIVO DESDE API ?module=actas -->
+      <!-- LIBRO DE ACTAS VINCULADO EN VIVO DESDE API ?module=actas (FILTRADO A ASAMBLEA GENERAL) -->
       <div class="oasis-actas-live-box" id="va-actas-live">
         <div class="oasis-actas-meta">
           <div>
             <span class="oasis-sec-eyebrow" style="margin-bottom:2px;">Vinculación en vivo</span>
-            <h3 style="margin:0; font-size:1.2rem; font-weight:800; color:var(--oasis-green-dark);">Libro de Actas Digital (Secretaría de Actas)</h3>
+            <h3 style="margin:0; font-size:1.2rem; font-weight:800; color:var(--oasis-green-dark);">Actas de Asamblea General (Secretaría de Actas)</h3>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <span class="oasis-actas-chip" id="va-libro-folio">Folio: —</span>
@@ -992,7 +992,7 @@
       }
     }
 
-    // --- VINCULACIÓN EN VIVO CON LIBRO DE ACTAS (?module=actas) ---
+    // --- VINCULACIÓN EN VIVO CON LIBRO DE ACTAS (?module=actas) — FILTRADO A ASAMBLEA GENERAL ---
     async function loadActasLinked() {
       const folioEl = document.getElementById("va-libro-folio");
       const sesionEl = document.getElementById("va-libro-sesion");
@@ -1004,7 +1004,8 @@
         const json = await parseJsonSafe(res);
         const data = json?.data || json || {};
         const libro = data.libro || {};
-        const actas = Array.isArray(data.actas) ? data.actas : (Array.isArray(json?.actas) ? json.actas : []);
+        const allActas = Array.isArray(data.actas) ? data.actas : (Array.isArray(json?.actas) ? json.actas : []);
+        const actas = allActas.filter(a => a.gestion === "Asamblea General");
 
         folioEl.textContent = `Folio: ${libro.folio || "Sin folio"}`;
         if (libro.sesionActiva) {
@@ -1019,14 +1020,14 @@
           : "Sin temario activo cargado en Secretaría de Actas.";
 
         if (!actas.length) {
-          listEl.innerHTML = `<div class="oasis-acta-item"><strong>Sin actas cargadas aún</strong><p>Las actas publicadas en <a href="actas.html">Secretaría de Actas</a> aparecerán acá automáticamente.</p></div>`;
+          listEl.innerHTML = `<div class="oasis-acta-item"><strong>Sin actas de Asamblea General aún</strong><p>Las actas cargadas como <em>Asamblea General de Estudiantes</em> en <a href="actas.html">Secretaría de Actas</a> aparecerán acá automáticamente.</p></div>`;
           return;
         }
-        listEl.innerHTML = actas.slice(0, 6).map(a => {
+        listEl.innerHTML = actas.map(a => {
           const href = safeUrl(a.link);
           return `
             <article class="oasis-acta-item">
-              <small>${esc(a.fecha || "")} ${a.folio ? `· Folio ${esc(a.folio)}` : ""} · ${esc(a.gestion || "OASIS")}</small>
+              <small>${esc(a.fecha || "")} ${a.folio ? `· Folio ${esc(a.folio)}` : ""} · ${esc(a.gestion || "Asamblea General")}</small>
               <strong>${esc(a.title || "Acta")}</strong>
               <p>${esc((a.body || "").slice(0, 170))}${(a.body || "").length > 170 ? "…" : ""}</p>
               ${href ? `<a class="oasis-card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Abrir acta ↗</a>` : ""}
