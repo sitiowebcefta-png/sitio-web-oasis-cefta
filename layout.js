@@ -26,6 +26,7 @@
   const ASAMBLEA_EDITORS = new Set([101, 102]); // Sumá 108 si Actas también edita Asamblea
   const NOTICIAS_EDITORS = new Set([101, 102]); // Sumá 107 si Prensa y Difusión también edita Noticias
   const ACTAS_EDITORS = new Set([101, 102, 108]);
+  const CALENDARIO_EDITORS = new Set([101, 102]);
   const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
 
   if (!document.getElementById("oasis-google-fonts")) {
@@ -1466,6 +1467,7 @@
     asambleaEditors: ASAMBLEA_EDITORS,
     noticiasEditors: NOTICIAS_EDITORS,
     actasEditors: ACTAS_EDITORS,
+    calendarioEditors: CALENDARIO_EDITORS,
     email: CENTER_EMAIL,
     getSession,
     getMemberInfo,
@@ -1502,6 +1504,9 @@
   const isVotAsambleaPage = currentSlug === "votaciones-asambleas-generales";
   const isVotCdPage = currentSlug === "votaciones-comision-directiva";
   const isActasPage = currentSlug === "actas";
+  const isCalendarioPage =
+    currentSlug === "calendario-2027" ||
+    Boolean(document.getElementById("cal-editor-backdrop") || window.OASIS_CAL_2027_EDITOR);
 
   function updateEditPageButton(session) {
     if (!editPageBtn) return;
@@ -1510,7 +1515,8 @@
       (isNoticiasPage && canEdit(NOTICIAS_EDITORS, session)) ||
       (isVotAsambleaPage && canEdit(EXEC_IDS, session)) ||
       (isVotCdPage && canEdit(EXEC_IDS, session)) ||
-      (isActasPage && canEdit(ACTAS_EDITORS, session));
+      (isActasPage && canEdit(ACTAS_EDITORS, session)) ||
+      (isCalendarioPage && canEdit(CALENDARIO_EDITORS, session));
     editPageBtn.style.display = allowed ? "inline-flex" : "none";
   }
 
@@ -1587,6 +1593,14 @@
           window.OASIS_ACTAS_EDITOR.open();
         } else {
           window.dispatchEvent(new CustomEvent("oasis:open-actas-editor"));
+        }
+        return;
+      }
+      if (isCalendarioPage) {
+        if (window.OASIS_CAL_2027_EDITOR && typeof window.OASIS_CAL_2027_EDITOR.open === "function") {
+          window.OASIS_CAL_2027_EDITOR.open();
+        } else {
+          window.dispatchEvent(new CustomEvent("oasis:open-cal-2027-editor"));
         }
       }
     });
