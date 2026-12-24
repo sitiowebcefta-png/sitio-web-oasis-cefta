@@ -18,6 +18,9 @@
 
   // ===== CONFIGURACIÓN DEL PORTAL CD =====
   const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
+  const SESSION_STORAGE_KEY = "oasis_cd_session";
+  const EXEC_IDS = new Set([101, 102]);
+  const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
 
   if (!document.getElementById("oasis-google-fonts")) {
     const fontLink = document.createElement("link");
@@ -1039,6 +1042,119 @@
     document.head.appendChild(style);
   }
 
+  // ===== CONTRATO DE SESIÓN UNIFICADO (EVITA DESINCRONIZACIÓN ENTRE PÁGINAS) =====
+  function normalizeSession(rawSession) {
+    if (!rawSession || typeof rawSession !== "object") return null;
+    const memberSrc =
+      rawSession.member && typeof rawSession.member === "object"
+        ? rawSession.member
+        : rawSession.user && typeof rawSession.user === "object"
+        ? rawSession.user
+        : rawSession;
+
+    const id = Number(memberSrc.id ?? memberSrc.memberId ?? rawSession.memberId);
+    if (!Number.isFinite(id) || id <= 0) return null;
+
+    const pin = String(
+      rawSession.pin ??
+        memberSrc.pin ??
+        sessionStorage.getItem("oasis_cd_pin") ??
+        localStorage.getItem("oasis_cd_pin") ??
+        ""
+    ).trim();
+
+    return {
+      member: {
+        id,
+        name: String(memberSrc.name || `Miembro ${id}`).trim(),
+        role: String(memberSrc.role || "cd").trim(),
+        area: String(memberSrc.area || "Comisión Directiva").trim(),
+      },
+      pin,
+    };
+  }
+
+  function readStoredSession() {
+    for (const store of [localStorage, sessionStorage]) {
+      for (const key of [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasisUser"]) {
+        try {
+          const raw = store.getItem(key);
+          if (!raw) continue;
+          const normalized = normalizeSession(JSON.parse(raw));
+          if (normalized) return normalized;
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+
+  const sessionListeners = new Set();
+
+  function getSession() {
+    return readStoredSession();
+  }
+
+  function getMemberInfo(session = getSession()) {
+    const norm = normalizeSession(session);
+    return norm ? norm.member : null;
+  }
+
+  function getMemberId(session = getSession()) {
+    const info = getMemberInfo(session);
+    return info ? info.id : NaN;
+  }
+
+  function getPin(session = getSession()) {
+    const norm = normalizeSession(session);
+    return norm ? norm.pin : "";
+  }
+
+  function canEdit(allowedIds, session = getSession()) {
+    const id = getMemberId(session);
+    if (!Number.isFinite(id)) return false;
+    if (allowedIds instanceof Set) return allowedIds.has(id);
+    if (Array.isArray(allowedIds)) return allowedIds.map(Number).includes(id);
+    return EXEC_IDS.has(id);
+  }
+
+  function isExec(session = getSession()) {
+    return canEdit(EXEC_IDS, session);
+  }
+
+  function emitSessionChange(session) {
+    const normalized = normalizeSession(session);
+    sessionListeners.forEach((fn) => {
+      try { fn(normalized); } catch (_) {}
+    });
+    window.dispatchEvent(new CustomEvent("oasis:session-change", { detail: normalized }));
+  }
+
+  function setSession(rawSession) {
+    const normalized = normalizeSession(rawSession);
+    try {
+      if (normalized) {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(normalized));
+      } else {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+      }
+    } catch (_) {}
+    updateCdUI();
+    emitSessionChange(normalized);
+  }
+
+  function clearSession() {
+    setSession(null);
+  }
+
+  function onSessionChange(callback, { immediate = true } = {}) {
+    if (typeof callback !== "function") return () => {};
+    sessionListeners.add(callback);
+    if (immediate) {
+      try { callback(getSession()); } catch (_) {}
+    }
+    return () => sessionListeners.delete(callback);
+  }
+
   // 3. HTML del Header
   const headerHTML = `
     <header class="oasis-header-wrap" id="oasis-header">
@@ -1226,6 +1342,10 @@
                 <button type="button" class="oasis-f-copy-btn" id="of-copy-addr">Copiar dirección</button>
               </p>
               <p class="oasis-f-sede-row">
+                <span aria-hidden="true">✉️ </span><strong>Correo oficial:</strong> <a href="mailto:centrodeestudiantes.fta@upc.edu.ar">centrodeestudiantes.fta@upc.edu.ar</a>
+                <button type="button" class="oasis-f-copy-btn" id="of-copy-mail">Copiar correo</button>
+              </p>
+              <p class="oasis-f-sede-row">
                 <span aria-hidden="true">🕒 </span><strong>Oficina:</strong> <a href="calendario-de-oficina.html">Ver calendario de oficina <span aria-hidden="true">→</span></a>
               </p>
             </div>
@@ -1292,8 +1412,72 @@
   if (hSlot) hSlot.innerHTML = headerHTML;
   if (fSlot) fSlot.innerHTML = footerHTML;
 
+  // Exponer contrato global antes de despachar eventos
+  window.oasisCD = {
+    apiUrl: PORTAL_API_URL,
+    execIds: EXEC_IDS,
+    email: CENTER_EMAIL,
+    getSession,
+    getMemberInfo,
+    getMemberId,
+    getPin,
+    canEdit,
+    isExec,
+    setSession,
+    clearSession,
+    onSessionChange,
+    openModal: () => openCdModal(),
+    closeModal: () => closeCdModal(),
+  };
+
   // 6. Lógica del Header
   const header = document.getElementById("oasis-header");
+  const cdBtn = document.getElementById("oh-btn-cd");
+  const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
+  const cdBackdrop = document.getElementById("oasis-cd-backdrop");
+  const cdClose = document.getElementById("oasis-cd-close");
+  const cdLoginView = document.getElementById("oasis-cd-login-view");
+  const cdSessionView = document.getElementById("oasis-cd-session-view");
+  const cdSelect = document.getElementById("oasis-cd-select");
+  const cdPin = document.getElementById("oasis-cd-pin");
+  const cdSubmit = document.getElementById("oasis-cd-submit");
+  const cdLogout = document.getElementById("oasis-cd-logout");
+  const cdError = document.getElementById("oasis-cd-error");
+  const cdProfName = document.getElementById("oasis-cd-prof-name");
+  const cdProfArea = document.getElementById("oasis-cd-prof-area");
+
+  function updateCdUI() {
+    const session = getSession();
+    const member = getMemberInfo(session);
+    if (!cdBtn || !cdBtnTxt || !cdLoginView || !cdSessionView) return;
+    if (member) {
+      const firstName = String(member.name || "").split(" ")[0] || "CD";
+      cdBtn.classList.add("is-logged");
+      cdBtnTxt.textContent = firstName;
+      cdLoginView.style.display = "none";
+      cdSessionView.style.display = "block";
+      if (cdProfName) cdProfName.textContent = member.name;
+      if (cdProfArea) cdProfArea.textContent = `${member.area} • Rol: ${member.role}`;
+    } else {
+      cdBtn.classList.remove("is-logged");
+      cdBtnTxt.textContent = "Acceso CD";
+      cdLoginView.style.display = "block";
+      cdSessionView.style.display = "none";
+    }
+  }
+
+  function openCdModal() {
+    if (!cdBackdrop) return;
+    if (cdError) cdError.textContent = "";
+    updateCdUI();
+    cdBackdrop.classList.add("open");
+    if (!getSession() && cdPin) cdPin.focus();
+  }
+
+  function closeCdModal() {
+    if (cdBackdrop) cdBackdrop.classList.remove("open");
+  }
+
   if (header) {
     const nav = document.getElementById("oasis-nav");
     const menuToggle = document.getElementById("oh-menu-toggle");
@@ -1437,67 +1621,11 @@
       if (!header.contains(e.target)) closeAllDropdowns(null);
     });
 
-    // ===== LÓGICA DEL LOGIN CD DENTRO DE LA WEB =====
-    const cdBtn = document.getElementById("oh-btn-cd");
-    const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
-    const cdBackdrop = document.getElementById("oasis-cd-backdrop");
-    const cdClose = document.getElementById("oasis-cd-close");
-    const cdLoginView = document.getElementById("oasis-cd-login-view");
-    const cdSessionView = document.getElementById("oasis-cd-session-view");
-    const cdSelect = document.getElementById("oasis-cd-select");
-    const cdPin = document.getElementById("oasis-cd-pin");
-    const cdSubmit = document.getElementById("oasis-cd-submit");
-    const cdLogout = document.getElementById("oasis-cd-logout");
-    const cdError = document.getElementById("oasis-cd-error");
-    const cdProfName = document.getElementById("oasis-cd-prof-name");
-    const cdProfArea = document.getElementById("oasis-cd-prof-area");
-
-    function getSession() {
-      try {
-        const raw = localStorage.getItem("oasis_cd_session");
-        return raw ? JSON.parse(raw) : null;
-      } catch { return null; }
-    }
-
-    function updateCdUI() {
-      const session = getSession();
-      if (session && session.member) {
-        const firstName = String(session.member.name || "").split(" ")[0] || "CD";
-        cdBtn.classList.add("is-logged");
-        cdBtnTxt.textContent = firstName;
-        cdLoginView.style.display = "none";
-        cdSessionView.style.display = "block";
-        cdProfName.textContent = session.member.name;
-        cdProfArea.textContent = `${session.member.area} • Rol: ${session.member.role}`;
-      } else {
-        cdBtn.classList.remove("is-logged");
-        cdBtnTxt.textContent = "Acceso CD";
-        cdLoginView.style.display = "block";
-        cdSessionView.style.display = "none";
-      }
-      window.dispatchEvent(new CustomEvent("oasis:session-change", { detail: session }));
-    }
-
-    function openCdModal() {
-      cdError.textContent = "";
-      updateCdUI();
-      cdBackdrop.classList.add("open");
-      if (!getSession() && cdPin) cdPin.focus();
-    }
-
-    function closeCdModal() {
-      cdBackdrop.classList.remove("open");
-    }
-
-    window.oasisCD = {
-      getSession,
-      openModal: openCdModal,
-      closeModal: closeCdModal,
-      apiUrl: PORTAL_API_URL
-    };
-
     window.addEventListener("storage", (e) => {
-      if (e.key === "oasis_cd_session") updateCdUI();
+      if (!e.key || e.key === SESSION_STORAGE_KEY || e.key === "oasisSession") {
+        updateCdUI();
+        emitSessionChange(getSession());
+      }
     });
 
     if (cdBtn) cdBtn.addEventListener("click", openCdModal);
@@ -1510,10 +1638,10 @@
 
     if (cdSubmit) {
       cdSubmit.addEventListener("click", async () => {
-        cdError.textContent = "";
-        const pin = cdPin.value.trim();
+        if (cdError) cdError.textContent = "";
+        const pin = cdPin ? cdPin.value.trim() : "";
         if (!pin) {
-          cdError.textContent = "Ingresá tu PIN individual.";
+          if (cdError) cdError.textContent = "Ingresá tu PIN individual.";
           return;
         }
         cdSubmit.disabled = true;
@@ -1525,23 +1653,19 @@
             body: JSON.stringify({
               action: "login",
               memberId: Number(cdSelect.value),
-              pin: pin
-            })
+              pin,
+            }),
           });
           const data = await res.json();
           if (!res.ok || !data.ok) {
-            cdError.textContent = data.error || "PIN o perfil incorrecto.";
+            if (cdError) cdError.textContent = data.error || "PIN o perfil incorrecto.";
             return;
           }
-          localStorage.setItem("oasis_cd_session", JSON.stringify({
-            member: data.member,
-            pin: pin
-          }));
-          cdPin.value = "";
-          updateCdUI();
+          setSession({ member: data.member, pin });
+          if (cdPin) cdPin.value = "";
           showToast(`¡Bienvenido/a, ${String(data.member.name || "").split(" ")[0]}!`);
         } catch {
-          cdError.textContent = "Error de red o CORS. Revisá /api/portal en Vercel.";
+          if (cdError) cdError.textContent = "Error de red o CORS. Revisá /api/portal en Vercel.";
         } finally {
           cdSubmit.disabled = false;
           cdSubmit.textContent = "Ingresar";
@@ -1557,14 +1681,14 @@
 
     if (cdLogout) {
       cdLogout.addEventListener("click", () => {
-        localStorage.removeItem("oasis_cd_session");
-        updateCdUI();
+        clearSession();
         closeCdModal();
         showToast("Sesión cerrada.");
       });
     }
 
     updateCdUI();
+    emitSessionChange(getSession());
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -1611,7 +1735,6 @@
     } catch (e) {}
   }
 
-  const copyBtn = document.getElementById("of-copy-addr");
   const toast = document.getElementById("of-toast");
   let toastTimer;
 
@@ -1623,26 +1746,27 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
   }
 
-  if (copyBtn) {
-    copyBtn.addEventListener("click", () => {
-      const address = "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba";
+  function bindCopyButton(btnId, textToCopy, buttonFeedback, toastMessage) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener("click", () => {
       const onCopied = () => {
-        const prev = copyBtn.dataset.prev || copyBtn.textContent;
-        copyBtn.dataset.prev = prev;
-        copyBtn.textContent = "¡Copiada!";
-        showToast("¡Dirección de la sede copiada!");
-        clearTimeout(copyBtn._timer);
-        copyBtn._timer = setTimeout(() => { copyBtn.textContent = prev; }, 2000);
+        const prev = btn.dataset.prev || btn.textContent;
+        btn.dataset.prev = prev;
+        btn.textContent = buttonFeedback;
+        showToast(toastMessage);
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(() => { btn.textContent = prev; }, 2000);
       };
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard
-          .writeText(address)
+          .writeText(textToCopy)
           .then(onCopied)
           .catch(() => showToast("No se pudo copiar"));
       } else {
         const ta = document.createElement("textarea");
-        ta.value = address;
+        ta.value = textToCopy;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
@@ -1652,6 +1776,19 @@
       }
     });
   }
+
+  bindCopyButton(
+    "of-copy-addr",
+    "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba",
+    "¡Copiada!",
+    "¡Dirección de la sede copiada!"
+  );
+  bindCopyButton(
+    "of-copy-mail",
+    CENTER_EMAIL,
+    "¡Copiado!",
+    "¡Correo del Centro copiado!"
+  );
 
   const topBtn = document.getElementById("of-scroll-top");
   if (topBtn) {
