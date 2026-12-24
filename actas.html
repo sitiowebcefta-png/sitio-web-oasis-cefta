@@ -203,7 +203,7 @@
     .oact-kpi-val { font-family: "Outfit", sans-serif; font-size: 2rem; font-weight: 800; color: var(--oasis-text); line-height: 1.1; margin-bottom: 4px; }
     .oact-kpi-lbl { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--oasis-muted); }
 
-    /* AVISO DE PRÓXIMA SESIÓN EN VIVO */
+    /* AVISO DE PRÓXIMA SESIÓN */
     .oact-session-banner {
       display: none;
       margin-top: 22px;
@@ -600,7 +600,7 @@
       </div>
     </section>
 
-    <!-- ARCHIVO INTERACTIVO DE ACTAS Y RESOLUCIONES (2024–2026 + EN VIVO) -->
+    <!-- ARCHIVO INTERACTIVO DE ACTAS Y RESOLUCIONES -->
     <section class="oact-sec oact-sec-soft" id="archivo-actas-digital">
       <div class="oact-container">
         <div class="oact-head oact-reveal">
@@ -657,11 +657,11 @@
       </div>
     </section>
 
-    <!-- PANEL EDITABLE EN VIVO • ACTAS (SOLO CD 101 / 102 / 108) -->
+    <!-- PANEL EDITABLE • ACTAS (SOLO CD 101 / 102 / 108) -->
     <section class="oact-sec oact-sec-soft" id="actas-live-admin" style="display:none; border-top: 2px dashed var(--oasis-burgundy);">
       <div class="oact-container">
         <div class="oact-head">
-          <span class="oact-eyebrow">Gestión en vivo • Comisión Directiva</span>
+          <span class="oact-eyebrow">Gestión documental • Comisión Directiva</span>
           <h2 class="oact-title">Panel editable de Secretaría de Actas</h2>
           <p class="oact-sub" id="actas-admin-who">Sesión activa</p>
         </div>
@@ -672,6 +672,7 @@
             <div>
               <span class="oact-pill" id="actas-doc-pill">Nueva acta</span>
               <h3 id="actas-doc-heading">Actas y Resoluciones</h3>
+              <button type="button" class="oact-btn oact-btn-out-g" id="actas-import-base-btn" style="width:100%; margin-bottom:10px; display:none;">Importar las 22 actas base a Redis</button>
               <input type="hidden" id="actas-doc-id">
               <div style="display:grid; gap:9px; margin-top:8px;">
                 <input id="actas-doc-fecha" class="oact-field" type="text" placeholder="Fecha (ej: 24/12/2026)">
@@ -787,7 +788,7 @@
         }
       }
 
-      // 1. Estado de oficina en vivo
+      // 1. Estado de oficina
       const now = new Date();
       const day = now.getDay();
       const mins = now.getHours() * 60 + now.getMinutes();
@@ -835,7 +836,7 @@
         });
       });
 
-      // 4. Archivo base de Actas y Resoluciones (2024–2026)
+      // 4. Semilla inicial de Actas (2024–2026) — Solo se usa si Redis aún está vacío o al importarlas
       const BASE_ACTAS = [
         { id: "base-22", fecha: "09/12/2026", folio: "Resolución 03/2026 (2 fojas)", gestion: "OASIS", title: "Creación de Subcomisión de Recreación y Cultura y designación de titular", body: "En uso de las atribuciones del Art. 21º inc. f) del Estatuto del CEFTA:\n• Art. 1º: Se crea formalmente la Subcomisión de Recreación y Cultura, dependiente de la Secretaría homónima.\n• Art. 2º: Se designa a Chiara Di Forte Reusa (DNI N.º 49.687.346) como Coordinadora.\n• Art. 3º: La asignación es técnico-operativa y no implica integración como miembro electo de la Comisión Directiva ni voto resolutivo en ella.\n• Art. 4º: Vigencia hasta el fin del mandato actual o revocación fundada por la CD." },
         { id: "base-21", fecha: "09/12/2026", folio: "Folio 22 / Res. 02/2026", gestion: "OASIS", title: "Encomienda transitoria de la Secretaría de Asuntos Estudiantiles", body: "Ante la vacante producida por la renuncia de la titular:\n• Art. 1º: Se encomienda transitoriamente el despacho, firma, tramitación administrativa y representación de la Secretaría de Asuntos Estudiantiles a la Presidencia y Secretaría General del CEFTA.\n• Art. 2º: Vigencia hasta la cobertura definitiva por la CD al inicio del ciclo ordinario 2027.\n• Art. 3º: Registrar, comunicar al Decanato, a la SAEyG y archivar en el legajo de actas." },
@@ -870,7 +871,7 @@
       const actasSearchInput = document.getElementById("oact-actas-search");
 
       function getAllActas() {
-        return [...liveActas, ...BASE_ACTAS];
+        return liveActas.length > 0 ? liveActas : BASE_ACTAS;
       }
 
       function updateCounters() {
@@ -917,7 +918,7 @@
           const left = document.createElement("div");
           const meta = document.createElement("span");
           meta.className = "oact-art-meta";
-          meta.textContent = `${a.fecha || ""} • ${a.folio || ""} • Gestión ${a.gestion || "OASIS"}${a.isLive ? " • EN VIVO" : ""}`;
+          meta.textContent = `${a.fecha || ""} • ${a.folio || ""} • Gestión ${a.gestion || "OASIS"}`;
           const title = document.createElement("span");
           title.className = "oact-art-title";
           title.textContent = a.title || "";
@@ -990,11 +991,12 @@
       document.getElementById("oact-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
       document.getElementById("oact-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
 
-      // 7. Sincronización en vivo con api/portal.js (module=actas)
+      // 7. Sincronización automática con api/portal.js (module=actas)
       const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
       const adminSec = document.getElementById("actas-live-admin");
       const adminWho = document.getElementById("actas-admin-who");
       const adminMsg = document.getElementById("actas-admin-msg");
+      const importBtn = document.getElementById("actas-import-base-btn");
 
       function createAdminRow(title, subtitle, onEdit, onDelete) {
         const row = document.createElement("div");
@@ -1070,8 +1072,15 @@
         if (sesionTemarioEl) sesionTemarioEl.value = liveLibro.sesionTemario;
 
         const docs = Array.isArray(payload?.actas) ? payload.actas : [];
-        liveActas = docs.map(d => ({ ...d, isLive: true }));
+        liveActas = docs;
         renderActas();
+
+        if (importBtn) {
+          const existingIds = new Set(docs.map(d => String(d.id)));
+          const missing = BASE_ACTAS.filter(b => !existingIds.has(b.id)).length;
+          importBtn.style.display = missing > 0 ? "inline-flex" : "none";
+          importBtn.textContent = `Importar ${missing} actas base a Redis`;
+        }
 
         const docAdminList = document.getElementById("actas-doc-admin-list");
         if (docAdminList) {
@@ -1159,14 +1168,14 @@
         if (adminWho && canEdit) adminWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
       }
 
-      async function saveActas(action, extra) {
+      async function saveActas(action, extra, silent = false) {
         const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
         if (!s || !s.member) {
           if (adminMsg) adminMsg.textContent = "Iniciá sesión en el Portal CD para editar.";
           showToast("Sin sesión activa.");
           return false;
         }
-        if (adminMsg) adminMsg.textContent = "Guardando...";
+        if (!silent && adminMsg) adminMsg.textContent = "Guardando...";
         try {
           const res = await fetch(apiUrl, {
             method: "POST",
@@ -1179,15 +1188,37 @@
             showToast(data.error || "Error al guardar.");
             return false;
           }
-          if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
-          showToast("Cambios guardados en vivo.");
-          await loadActasLive();
+          if (!silent) {
+            if (adminMsg) adminMsg.textContent = "Publicado correctamente.";
+            showToast("Cambios guardados.");
+            await loadActasLive();
+          }
           return true;
         } catch (_) {
           if (adminMsg) adminMsg.textContent = "Error de red al guardar.";
           showToast("Error de red.");
           return false;
         }
+      }
+
+      if (importBtn) {
+        importBtn.addEventListener("click", async () => {
+          const existingIds = new Set(liveActas.map(d => String(d.id)));
+          const toImport = [...BASE_ACTAS].reverse().filter(b => !existingIds.has(b.id));
+          if (toImport.length === 0) return;
+          if (!confirm(`¿Importar las ${toImport.length} actas base a Redis para poder editarlas y borrarlas?`)) return;
+          importBtn.disabled = true;
+          let okCount = 0;
+          for (let i = 0; i < toImport.length; i++) {
+            if (adminMsg) adminMsg.textContent = `Importando ${i + 1} de ${toImport.length}...`;
+            const ok = await saveActas("actas_save_doc", { acta: toImport[i] }, true);
+            if (ok) okCount++;
+          }
+          importBtn.disabled = false;
+          if (adminMsg) adminMsg.textContent = `¡Listo! Se importaron ${okCount} actas a Redis.`;
+          showToast(`${okCount} actas importadas.`);
+          await loadActasLive();
+        });
       }
 
       document.getElementById("actas-doc-save")?.addEventListener("click", async () => {
