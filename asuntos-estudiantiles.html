@@ -50,9 +50,7 @@
   .osae-hero-grid {
     display: grid; grid-template-columns: 1.35fr 0.78fr; gap: 40px; align-items: center;
   }
-  .osae-hero-grid > div:first-child {
-    text-align: left !important;
-  }
+  .osae-hero-grid > div:first-child { text-align: left !important; }
   .osae-badges {
     display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
     justify-content: flex-start !important;
@@ -84,7 +82,6 @@
   .osae-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
   .osae-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
 
-  /* BARRA WHATSAPP EN HERO */
   .osae-wa-strip {
     display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
     background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
@@ -98,12 +95,8 @@
   }
   .osae-wa-copy:hover { background: rgba(255,255,255,0.3); }
 
-  .osae-hero-btns {
-    display: flex; flex-wrap: wrap; gap: 12px;
-    justify-content: flex-start !important;
-  }
+  .osae-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start !important; }
 
-  /* TARJETA PÓSTER DOBLE */
   .osae-poster-btn {
     display: block; position: relative; border-radius: 18px; overflow: hidden;
     background: #242733; aspect-ratio: 4 / 5; width: 100%; max-width: 360px; margin: 0 auto;
@@ -119,15 +112,8 @@
   .osae-poster-btn:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42); }
   .osae-poster-btn:hover::after { transform: scaleX(1); }
 
-  .osae-split-img {
-    display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 100%;
-    gap: 2px; background: #ffffff;
-  }
-  .osae-split-img img {
-    width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
-  }
-  .osae-poster-btn:hover .osae-split-img img { transform: scale(1.06); filter: brightness(0.92); }
+  .osae-split-img { display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 100%; gap: 2px; background: #ffffff; }
+  .osae-split-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
   .osae-badge-interina {
     position: absolute; top: 16px; left: 16px; background: var(--oasis-burgundy);
@@ -136,93 +122,62 @@
   }
   .osae-poster-overlay {
     position: absolute; inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(17, 19, 24, 0.94) 0%,
-      rgba(17, 19, 24, 0.5) 45%,
-      rgba(17, 19, 24, 0.06) 100%
-    );
+    background: linear-gradient(to top, rgba(17, 19, 24, 0.94) 0%, rgba(17, 19, 24, 0.5) 45%, rgba(17, 19, 24, 0.06) 100%);
     display: flex; flex-direction: column; justify-content: flex-end;
     padding: 24px 20px; color: #ffffff; z-index: 2;
   }
-  .osae-poster-role {
-    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.08em; color: #ff9ea6; margin-bottom: 4px;
-  }
+  .osae-poster-role { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ff9ea6; margin-bottom: 4px; }
   .osae-poster-name { font-size: 1.3rem; font-weight: 700; margin: 0 0 6px 0; line-height: 1.25; color: #fff; }
-  .osae-poster-desc {
-    font-size: 0.84rem; line-height: 1.42; color: rgba(255,255,255,0.88);
-    margin: 0 0 12px 0; max-height: 0; opacity: 0; overflow: hidden;
-    transition: max-height 0.35s ease, opacity 0.3s ease;
-  }
-  .osae-poster-btn:hover .osae-poster-desc { max-height: 80px; opacity: 1; }
+  .osae-poster-desc { font-size: 0.84rem; line-height: 1.42; color: rgba(255,255,255,0.88); margin: 0 0 12px 0; }
   .osae-poster-cta {
     display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600;
     color: #fff; padding: 7px 14px; border-radius: 999px;
-    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    align-self: flex-start; transition: background 0.25s ease, border-color 0.25s ease;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); align-self: flex-start;
   }
-  .osae-poster-btn:hover .osae-poster-cta { background: var(--oasis-green); border-color: var(--oasis-green); }
 
   .osae-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
   .osae-wave svg { display: block; width: 100%; height: 72px; }
 
-  /* BOTONES */
   .osae-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     border-radius: 10px; font-weight: 700; text-decoration: none;
     padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
     border: 1.5px solid transparent; cursor: pointer;
   }
-  .osae-btn:active { transform: scale(0.97); }
   .osae-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
-  .osae-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
   .osae-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-  .osae-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
   .osae-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
-  .osae-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
-  .osae-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 8px 15px; font-size: 0.85rem; }
+  .osae-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 7px 13px; font-size: 0.82rem; }
   .osae-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
-  .osae-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 8px 15px; font-size: 0.85rem; }
+  .osae-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 7px 13px; font-size: 0.82rem; }
   .osae-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
-  .osae-btn-disabled {
-    background: #eef0f2; border-color: #d1d5db; color: #6b7280;
-    padding: 8px 15px; font-size: 0.85rem; cursor: not-allowed;
-  }
+  .osae-btn-danger-out { background: transparent; border-color: #b91c1c; color: #b91c1c; padding: 7px 13px; font-size: 0.82rem; }
+  .osae-btn-danger-out:hover { background: #b91c1c; color: #fff; }
+  .osae-btn-disabled { background: #eef0f2; border-color: #d1d5db; color: #6b7280; padding: 8px 15px; font-size: 0.85rem; cursor: not-allowed; }
 
-  /* ENCABEZADOS */
   .osae-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
   .osae-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
   .osae-eyebrow.green { color: var(--oasis-green); }
   .osae-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
   .osae-sub { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
 
-  /* PESTAÑAS INTERACTIVAS */
   .osae-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
   .osae-tab {
     padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
-    background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700;
-    cursor: pointer; transition: all 0.16s ease;
+    background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700; cursor: pointer;
   }
-  .osae-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
   .osae-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-  .osae-panel { display: none; animation: osae-fade 0.25s ease; }
+  .osae-panel { display: none; }
   .osae-panel.active { display: block; }
-  @keyframes osae-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* GRILLAS */
   .osae-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .osae-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 
-  /* TARJETAS */
   .osae-card {
     background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
     border-radius: 18px; padding: 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    text-align: left; transition: transform 0.22s ease, box-shadow 0.22s ease;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-align: left;
   }
-  .osae-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
   .osae-card.green { border-top-color: var(--oasis-green); }
   .osae-card.left-b { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy); }
   .osae-card.left-g { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green); }
@@ -243,29 +198,20 @@
   .osae-pill.green { background: #eaf4f2; color: var(--oasis-green); }
   .osae-pill.soon { background: #fef3c7; color: #92400e; margin-left: 6px; }
 
-  /* BUSCADOR FAQ */
-  .osae-faq-search {
-    max-width: 820px; margin: 0 auto 18px auto; position: relative;
+  .sae-admin-list { margin-top: 16px; display: grid; gap: 10px; }
+  .sae-admin-row {
+    background: #fff; border: 1px solid var(--oasis-border); border-radius: 12px;
+    padding: 14px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;
   }
-  .osae-faq-input {
-    width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px;
-    border: 1px solid #d1d5db; font-size: 0.92rem; outline: none; background: #fff;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .osae-faq-input:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
-  .osae-faq-search-icon {
-    position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-    font-size: 0.9rem; color: var(--oasis-muted); pointer-events: none;
-  }
+  .sae-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-  /* FAQ ACORDEÓN */
+  .osae-faq-search { max-width: 820px; margin: 0 auto 18px auto; position: relative; }
+  .osae-faq-input { width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px; border: 1px solid #d1d5db; font-size: 0.92rem; }
+  .osae-faq-search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; color: var(--oasis-muted); }
+
   .osae-faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-  .osae-faq-item {
-    background: #fff; border: 1px solid var(--oasis-border); border-radius: 14px; overflow: hidden;
-    transition: border-color 0.2s ease;
-  }
+  .osae-faq-item { background: #fff; border: 1px solid var(--oasis-border); border-radius: 14px; overflow: hidden; }
   .osae-faq-item.hidden { display: none; }
-  .osae-faq-item.open { border-color: var(--oasis-burgundy); }
   .osae-faq-q {
     width: 100%; background: transparent; border: 0; padding: 18px 20px;
     text-align: left; font-size: 0.98rem; font-weight: 700; color: var(--oasis-text);
@@ -273,58 +219,32 @@
   }
   .osae-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-burgundy); transition: transform 0.2s ease; }
   .osae-faq-item.open .osae-faq-q span.icon { transform: rotate(45deg); }
-  .osae-faq-a {
-    max-height: 0; overflow: hidden; transition: max-height 0.28s ease;
-    padding: 0 20px; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55;
-  }
+  .osae-faq-a { max-height: 0; overflow: hidden; transition: max-height 0.28s ease; padding: 0 20px; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
   .osae-faq-item.open .osae-faq-a { max-height: 220px; padding: 0 20px 18px 20px; }
 
-  /* CONTACTO */
   .osae-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
-  .osae-copy-link {
-    background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem;
-    font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px;
-  }
+  .osae-copy-link { background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
 
-  /* MODAL NORMATIVO */
-  .osae-modal-backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
-    z-index: 9999; align-items: center; justify-content: center; padding: 20px;
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
-  }
+  .osae-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
   .osae-modal-backdrop.show { display: flex; }
-  .osae-modal {
-    background: #fff; border-radius: 20px; width: 100%; max-width: 680px; max-height: 86vh;
-    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
-  }
-  .osae-modal-head {
-    display: flex; justify-content: space-between; align-items: center; padding: 16px 20px;
-    background: #fdf2f3; border-bottom: 1px solid var(--oasis-border);
-  }
+  .osae-modal { background: #fff; border-radius: 20px; width: 100%; max-width: 680px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; }
+  .osae-modal-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: #fdf2f3; border-bottom: 1px solid var(--oasis-border); }
   .osae-modal-head h3 { margin: 0; font-size: 1.05rem; color: var(--oasis-burgundy); }
   .osae-modal-close { border: 0; background: transparent; font-size: 1.5rem; font-weight: 800; cursor: pointer; }
   .osae-modal-body { padding: 22px; overflow-y: auto; text-align: left; font-size: 0.92rem; line-height: 1.55; }
   .osae-modal-foot { padding: 12px 20px; border-top: 1px solid var(--oasis-border); display: flex; justify-content: flex-end; gap: 10px; }
 
-  /* TOAST */
   .osae-toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
-    font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
-    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
+    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
   }
   .osae-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 960px) {
-    .osae-hero,
-    .osae-hero-grid > div:first-child,
-    .osae-dark-grid {
-      text-align: center !important;
-    }
+    .osae-hero, .osae-hero-grid > div:first-child, .osae-dark-grid { text-align: center !important; }
     .osae-hero-grid, .osae-dark-grid { grid-template-columns: 1fr; }
-    .osae-badges, .osae-hero-btns, .osae-wa-strip {
-      justify-content: center !important;
-    }
+    .osae-badges, .osae-hero-btns, .osae-wa-strip { justify-content: center !important; }
     .osae-grid-3 { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
@@ -352,7 +272,6 @@
             Espacio gremial dedicado a la atención e intervención en todos los asuntos que afecten o interesen a la comunidad estudiantil o a cada estudiante en particular de la Facultad de Turismo y Ambiente.
           </p>
 
-          <!-- NÚMERO DE WHATSAPP DIRECTO -->
           <div class="osae-wa-strip">
             <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
             <button type="button" class="osae-wa-copy" id="osae-copy-wa-top">Copiar número</button>
@@ -364,7 +283,6 @@
           </div>
         </div>
 
-        <!-- FOTO DOBLE TIPO PÓSTER -->
         <div>
           <button type="button" class="osae-poster-btn" id="osae-poster-modal" title="Ver Resolución Interna N.º 02/2026">
             <span class="osae-badge-interina">A cargo interinamente</span>
@@ -390,7 +308,7 @@
     </svg>
   </div>
 
-  <!-- MARCO NORMATIVO Y LINEAMIENTOS CON PESTAÑAS -->
+  <!-- MARCO NORMATIVO -->
   <section class="osae-sec osae-sec-soft">
     <div class="osae-container">
       <div class="osae-head osae-reveal">
@@ -406,29 +324,9 @@
 
       <div class="osae-panel active osae-reveal" id="panel-estatuto">
         <div class="osae-grid-3">
-          <div class="osae-card">
-            <div>
-              <div class="osae-icon-circle">🏛️</div>
-              <h3>Pertenencia a la Comisión Directiva</h3>
-              <p>Integra la Comisión Directiva como una de sus secretarías de área fundamentales para la conducción gremial y la representación estudiantil de la FTA.</p>
-            </div>
-          </div>
-
-          <div class="osae-card green">
-            <div>
-              <div class="osae-icon-circle">⚖️</div>
-              <h3>Función estatutaria (Art. 26º)</h3>
-              <p>Le corresponde <strong>atender todos los asuntos que afecten e interesen a la comunidad estudiantil o a cada estudiante en particular</strong>, interviniendo ante autoridades u organismos cuando se requiera.</p>
-            </div>
-          </div>
-
-          <div class="osae-card">
-            <div>
-              <div class="osae-icon-circle">👑</div>
-              <h3>Precedencia en delegados (Art. 17º)</h3>
-              <p>En las sesiones del Cuerpo de Delegados, ante la ausencia de Secretaría General y Presidencia, preside en tercer término un miembro de esta Secretaría.</p>
-            </div>
-          </div>
+          <div class="osae-card"><div><div class="osae-icon-circle">🏛️</div><h3>Pertenencia a la Comisión Directiva</h3><p>Integra la Comisión Directiva como una de sus secretarías de área fundamentales para la conducción gremial y la representación estudiantil de la FTA.</p></div></div>
+          <div class="osae-card green"><div><div class="osae-icon-circle">⚖️</div><h3>Función estatutaria (Art. 26º)</h3><p>Le corresponde <strong>atender todos los asuntos que afecten e interesen a la comunidad estudiantil o a cada estudiante en particular</strong>, interviniendo ante autoridades u organismos cuando se requiera.</p></div></div>
+          <div class="osae-card"><div><div class="osae-icon-circle">👑</div><h3>Precedencia en delegados (Art. 17º)</h3><p>En las sesiones del Cuerpo de Delegados, ante la ausencia de Secretaría General y Presidencia, preside en tercer término un miembro de esta Secretaría.</p></div></div>
         </div>
         <div style="text-align:center; margin-top:24px;">
           <button type="button" class="osae-btn osae-btn-out-b" id="osae-open-normativa">Ver detalle de la Resolución Interna N.º 02/2026</button>
@@ -437,28 +335,16 @@
 
       <div class="osae-panel" id="panel-lineamientos">
         <div class="osae-grid-2">
-          <div class="osae-card left-b">
-            <h3>🛡️ Misión central e intervención</h3>
-            <p>Defensa integral de los derechos estudiantiles y canalización formal de reclamos individuales o colectivos ante la facultad u organismos correspondientes.</p>
-          </div>
-          <div class="osae-card left-g">
-            <h3>🗳️ Cogobierno y participación</h3>
-            <p>Fortalecimiento de la representación estudiantil en los órganos colegiados y mecanismos de consulta participativa.</p>
-          </div>
-          <div class="osae-card left-b">
-            <h3>📊 Planificación y rendición de cuentas</h3>
-            <p>Plan Anual de Trabajo e Informes Mensuales de Avance con el detalle de trámites y solicitudes procesadas.</p>
-          </div>
-          <div class="osae-card left-g">
-            <h3>📁 Legajo de área</h3>
-            <p>Mantenimiento y custodia continua del legajo documental y digital de todas las actuaciones gremiales y administrativas.</p>
-          </div>
+          <div class="osae-card left-b"><h3>🛡️ Misión central e intervención</h3><p>Defensa integral de los derechos estudiantiles y canalización formal de reclamos individuales o colectivos ante la facultad u organismos correspondientes.</p></div>
+          <div class="osae-card left-g"><h3>🗳️ Cogobierno y participación</h3><p>Fortalecimiento de la representación estudiantil en los órganos colegiados y mecanismos de consulta participativa.</p></div>
+          <div class="osae-card left-b"><h3>📊 Planificación y rendición de cuentas</h3><p>Plan Anual de Trabajo e Informes Mensuales de Avance con el detalle de trámites y solicitudes procesadas.</p></div>
+          <div class="osae-card left-g"><h3>📁 Legajo de área</h3><p>Mantenimiento y custodia continua del legajo documental y digital de todas las actuaciones gremiales y administrativas.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SERVICIOS Y PROYECTOS OPERATIVOS (2x2 SIMÉTRICO) -->
+  <!-- SERVICIOS -->
   <section class="osae-sec osae-sec-white" id="servicios-operativos">
     <div class="osae-container">
       <div class="osae-head osae-reveal">
@@ -468,59 +354,30 @@
       </div>
 
       <div class="osae-grid-2 osae-reveal">
-        <!-- Módulo A -->
         <div class="osae-card">
-          <div>
-            <span class="osae-pill">Módulo A • Virtual</span>
-            <h3>Tutela Académica y Atención Virtual («Buzón FTA»)</h3>
-            <p>Dispositivo digital de recepción continua (con opción de anonimato) para registrar reclamos sobre cursado, evaluaciones, trámites o necesidades edilicias, canalizándolos ante la Secretaría Académica.</p>
-          </div>
-          <div>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-burgundy" style="padding:9px 16px; font-size:0.86rem;">Cargar reclamo en el Buzón FTA</a>
-          </div>
+          <div><span class="osae-pill">Módulo A • Virtual</span><h3>Tutela Académica y Atención Virtual («Buzón FTA»)</h3><p>Dispositivo digital de recepción continua (con opción de anonimato) para registrar reclamos sobre cursado, evaluaciones, trámites o necesidades edilicias, canalizándolos ante la Secretaría Académica.</p></div>
+          <div><a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-burgundy" style="padding:9px 16px; font-size:0.86rem;">Cargar reclamo en el Buzón FTA</a></div>
         </div>
 
-        <!-- Módulo B -->
         <div class="osae-card green" id="beg-becas">
-          <div>
-            <span class="osae-pill green">Módulo B • Transporte y Becas</span>
-            <h3>Asesoramiento en Becas y Transporte (BEC)</h3>
-            <p>Orientación presencial e informativa para la postulación a becas de estudio, material didáctico y el beneficio del <strong>Boleto Educativo Cordobés (BEC)</strong> urbano e interurbano provincial.</p>
-          </div>
-          <div>
-            <a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-out-g">Consultar requisitos BEC →</a>
-          </div>
+          <div><span class="osae-pill green">Módulo B • Transporte y Becas</span><h3>Asesoramiento en Becas y Transporte (BEC)</h3><p>Orientación presencial e informativa para la postulación a becas de estudio, material didáctico y el beneficio del <strong>Boleto Educativo Cordobés (BEC)</strong> urbano e interurbano provincial.</p></div>
+          <div><a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-out-g">Consultar requisitos BEC →</a></div>
         </div>
 
-        <!-- Módulo C (PRÓXIMAMENTE) -->
         <div class="osae-card" id="tutorias-pares">
-          <div>
-            <span class="osae-pill">Módulo C • Académico</span>
-            <span class="osae-pill soon">Próximamente</span>
-            <h3>Apoyo pedagógico horizontal (Tutorías entre Pares)</h3>
-            <p>Coordinación de grupos de estudio liderados por estudiantes avanzados para acompañar a ingresantes en asignaturas de alta vulnerabilidad académica y prevenir la deserción.</p>
-          </div>
-          <div>
-            <button type="button" class="osae-btn osae-btn-disabled" disabled="">Próximamente</button>
-          </div>
+          <div><span class="osae-pill">Módulo C • Académico</span><span class="osae-pill soon">Próximamente</span><h3>Apoyo pedagógico horizontal (Tutorías entre Pares)</h3><p>Coordinación de grupos de estudio liderados por estudiantes avanzados para acompañar a ingresantes en asignaturas de alta vulnerabilidad académica y prevenir la deserción.</p></div>
+          <div><button type="button" class="osae-btn osae-btn-disabled" disabled="">Próximamente</button></div>
         </div>
 
-        <!-- Módulo D -->
         <div class="osae-card green">
-          <div>
-            <span class="osae-pill green">Módulo D • Gestión directa</span>
-            <h3>Trámites, notas y acompañamiento presencial</h3>
-            <p>Orientación en la redacción de notas formales, pedidos de mesas especiales, equivalencias y seguimiento de expedientes en las oficinas de la Facultad.</p>
-          </div>
-          <div>
-            <a href="https://wa.me/5493517868570" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-out-g">Consultar por WhatsApp</a>
-          </div>
+          <div><span class="osae-pill green">Módulo D • Gestión directa</span><h3>Trámites, notas y acompañamiento presencial</h3><p>Orientación en la redacción de notas formales, pedidos de mesas especiales, equivalencias y seguimiento de expedientes en las oficinas de la Facultad.</p></div>
+          <div><a href="https://wa.me/5493517868570" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-out-g">Consultar por WhatsApp</a></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TABLERO PÚBLICO DE CONVOCATORIAS (SE PUEBLA DESDE /api/portal) -->
+  <!-- TABLERO PÚBLICO DE CONVOCATORIAS -->
   <section class="osae-sec osae-sec-soft" id="sae-convocatorias-pub" style="display:none;">
     <div class="osae-container">
       <div class="osae-head">
@@ -531,7 +388,7 @@
     </div>
   </section>
 
-  <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
+  <!-- FAQ -->
   <section class="osae-sec osae-sec-soft">
     <div class="osae-container">
       <div class="osae-head osae-reveal">
@@ -539,34 +396,20 @@
         <h2 class="osae-title">Preguntas frecuentes</h2>
         <p class="osae-sub">Buscá o desplegá las respuestas sobre reclamos, BEC, tutorías y atención en la oficina del CEFTA.</p>
       </div>
-
       <div class="osae-faq-search osae-reveal">
         <span class="osae-faq-search-icon">🔍</span>
         <input type="text" id="osae-faq-input" class="osae-faq-input" placeholder="Buscar pregunta (ej: anónimo, BEC, tutorías)...">
       </div>
-
       <div class="osae-faq-list osae-reveal" id="osae-faq-list">
-        <div class="osae-faq-item">
-          <button type="button" class="osae-faq-q">¿Puedo hacer un reclamo anónimo en el Buzón FTA? <span class="icon">+</span></button>
-          <div class="osae-faq-a">Sí. El formulario del Buzón FTA permite cargar tu consulta o reclamo de forma anónima si así lo preferís, para que podamos elevar el planteo sin exponer tus datos.</div>
-        </div>
-        <div class="osae-faq-item">
-          <button type="button" class="osae-faq-q">¿Quién está a cargo actualmente de la Secretaría? <span class="icon">+</span></button>
-          <div class="osae-faq-a">Por la Resolución Interna de Comisión Directiva N.º 02/2026, la conducción transitoria y el despacho de la Secretaría de Asuntos Estudiantiles están a cargo de la Presidencia (Luciano Villarreal) y la Secretaría General (Florencia Salguero).</div>
-        </div>
-        <div class="osae-faq-item">
-          <button type="button" class="osae-faq-q">¿Dónde y cuándo me asesoran para el BEC? <span class="icon">+</span></button>
-          <div class="osae-faq-a">Podés acercarte a la oficina del CEFTA (debajo de las escaleras de la FTA) en nuestros horarios de atención presencial o escribirnos directo al WhatsApp +54 9 351 786-8570.</div>
-        </div>
-        <div class="osae-faq-item">
-          <button type="button" class="osae-faq-q">¿Cuándo abren las Tutorías entre Pares? <span class="icon">+</span></button>
-          <div class="osae-faq-a">El programa se encuentra en etapa de preparación y abrirá próximamente. Avisaremos por Instagram (@ce.oasis.fta) y nuestro Canal de WhatsApp apenas se habiliten las inscripciones.</div>
-        </div>
+        <div class="osae-faq-item"><button type="button" class="osae-faq-q">¿Puedo hacer un reclamo anónimo en el Buzón FTA? <span class="icon">+</span></button><div class="osae-faq-a">Sí. El formulario del Buzón FTA permite cargar tu consulta o reclamo de forma anónima si así lo preferís, para que podamos elevar el planteo sin exponer tus datos.</div></div>
+        <div class="osae-faq-item"><button type="button" class="osae-faq-q">¿Quién está a cargo actualmente de la Secretaría? <span class="icon">+</span></button><div class="osae-faq-a">Por la Resolución Interna de Comisión Directiva N.º 02/2026, la conducción transitoria y el despacho de la Secretaría de Asuntos Estudiantiles están a cargo de la Presidencia (Luciano Villarreal) y la Secretaría General (Florencia Salguero).</div></div>
+        <div class="osae-faq-item"><button type="button" class="osae-faq-q">¿Dónde y cuándo me asesoran para el BEC? <span class="icon">+</span></button><div class="osae-faq-a">Podés acercarte a la oficina del CEFTA (debajo de las escaleras de la FTA) en nuestros horarios de atención presencial o escribirnos directo al WhatsApp +54 9 351 786-8570.</div></div>
+        <div class="osae-faq-item"><button type="button" class="osae-faq-q">¿Cuándo abren las Tutorías entre Pares? <span class="icon">+</span></button><div class="osae-faq-a">El programa se encuentra en etapa de preparación y abrirá próximamente. Avisaremos por Instagram (@ce.oasis.fta) y nuestro Canal de WhatsApp apenas se habiliten las inscripciones.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- PANEL EDITABLE EN VIVO • ASUNTOS ESTUDIANTILES (SOLO CD 101 / 102 / 103) -->
+  <!-- PANEL EDITABLE EN VIVO -->
   <section class="osae-sec osae-sec-soft" id="sae-live-admin" style="display:none; border-top: 2px dashed var(--oasis-burgundy);">
     <div class="osae-container">
       <div class="osae-head">
@@ -576,21 +419,26 @@
       </div>
 
       <div class="osae-grid-2">
-        <!-- 1. Convocatorias / Becas -->
+        <!-- 1. Crear / Editar / Borrar Convocatorias -->
         <div class="osae-card">
           <div>
-            <span class="osae-pill">Convocatorias y BEC</span>
-            <h3>Publicar convocatoria o aviso</h3>
+            <span class="osae-pill" id="sae-conv-mode-pill">Nueva convocatoria</span>
+            <h3 id="sae-conv-form-title">Publicar convocatoria o aviso</h3>
+            <input type="hidden" id="sae-conv-id">
             <div style="display:grid; gap:10px; margin-top:10px;">
               <input id="sae-conv-title" type="text" placeholder="Título (ej: Inscripción BEC 2027)" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
               <input id="sae-conv-deadline" type="text" placeholder="Plazo / Vigencia (ej: Hasta 28/02)" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
               <textarea id="sae-conv-body" rows="3" placeholder="Requisitos o resumen breve" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;"></textarea>
-              <button type="button" class="osae-btn osae-btn-burgundy" id="sae-conv-save">Guardar convocatoria</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="osae-btn osae-btn-burgundy" id="sae-conv-save" style="flex:1;">Guardar convocatoria</button>
+                <button type="button" class="osae-btn osae-btn-out-b" id="sae-conv-cancel" style="display:none;">Cancelar edición</button>
+              </div>
             </div>
+            <div class="sae-admin-list" id="sae-conv-admin-list"></div>
           </div>
         </div>
 
-        <!-- 2. Tutorías entre pares + FAQ -->
+        <!-- 2. Tutorías + FAQ -->
         <div class="osae-card green">
           <div>
             <span class="osae-pill green">Tutorías y FAQ</span>
@@ -624,17 +472,9 @@
         <div>
           <span class="osae-badge" style="margin-bottom:12px;">Atención Gremial</span>
           <h2 class="osae-title" style="color:#fff;">Canales de contacto y atención</h2>
-          <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
-            Escribinos o acercate a la oficina del Centro de Estudiantes ante cualquier inquietud académica o socioeconómica.
-          </p>
-          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
-            📍 <strong>Atención presencial:</strong> Oficina del CEFTA (Av. Cárcano 3590, FTA).
-            <button type="button" class="osae-copy-link" id="osae-copy-addr">Copiar dirección</button>
-          </p>
-          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
-            📱 <strong>WhatsApp:</strong> +54 9 351 786-8570
-            <button type="button" class="osae-copy-link" id="osae-copy-wa-bot">Copiar número</button>
-          </p>
+          <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">Escribinos o acercate a la oficina del Centro de Estudiantes ante cualquier inquietud académica o socioeconómica.</p>
+          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">📍 <strong>Atención presencial:</strong> Oficina del CEFTA (Av. Cárcano 3590, FTA). <button type="button" class="osae-copy-link" id="osae-copy-addr">Copiar dirección</button></p>
+          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">📱 <strong>WhatsApp:</strong> +54 9 351 786-8570 <button type="button" class="osae-copy-link" id="osae-copy-wa-bot">Copiar número</button></p>
           <p style="margin:0; font-size:0.9rem; color:#fff;">✉️ <strong>Mesa de entrada digital:</strong> Formulario del Buzón FTA.</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
@@ -651,10 +491,7 @@
   <!-- MODAL NORMATIVA -->
   <div class="osae-modal-backdrop" id="osae-modal" role="dialog" aria-modal="true">
     <div class="osae-modal">
-      <div class="osae-modal-head">
-        <h3>Resolución Interna de Comisión Directiva N.º 02/2026</h3>
-        <button type="button" class="osae-modal-close" id="osae-modal-close">×</button>
-      </div>
+      <div class="osae-modal-head"><h3>Resolución Interna de Comisión Directiva N.º 02/2026</h3><button type="button" class="osae-modal-close" id="osae-modal-close">×</button></div>
       <div class="osae-modal-body">
         <p><strong>Fecha:</strong> 09 de diciembre de 2026</p>
         <p><strong>Asunto:</strong> Continuidad operativa de la Secretaría de Asuntos Estudiantiles ante ausencia en el cargo de su titular.</p>
@@ -664,20 +501,18 @@
           <li><strong>Art. 3º:</strong> Comuníquese, publíquese y archívese.</li>
         </ul>
       </div>
-      <div class="osae-modal-foot">
-        <button type="button" class="osae-btn osae-btn-out-b" id="osae-modal-close-btn">Cerrar</button>
-      </div>
+      <div class="osae-modal-foot"><button type="button" class="osae-btn osae-btn-out-b" id="osae-modal-close-btn">Cerrar</button></div>
     </div>
   </div>
 
-  <!-- TOAST -->
   <div class="osae-toast" id="osae-toast">¡Copiado!</div>
 </div>
 
 <script>
   (function () {
     const WHATSAPP_NUMBER = "+54 9 351 786-8570";
-    const ALLOWED_IDS = [101, 102, 103]; // Presidencia, Sec. General (interinato Res. 02/2026) y SAE
+    const ALLOWED_IDS = [101, 102, 103];
+    let currentConvs = [];
 
     const toast = document.getElementById("osae-toast");
     let toastTimer;
@@ -689,12 +524,9 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
     function copyText(text, msg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg));
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(msg));
     }
 
-    // 1. Estado de oficina en vivo
     const now = new Date();
     const day = now.getDay();
     const mins = now.getHours() * 60 + now.getMinutes();
@@ -706,25 +538,18 @@
       else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
     }
 
-    // 2. Scroll Reveal
     const reveals = document.querySelectorAll(".osae-reveal");
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); }
-        });
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); } });
       }, { threshold: 0.1 });
       reveals.forEach(el => obs.observe(el));
     } else {
       reveals.forEach(el => el.classList.add("visible"));
     }
 
-    // 3. Pestañas
     const tabs = document.querySelectorAll("#osae-tabs .osae-tab");
-    const panels = {
-      estatuto: document.getElementById("panel-estatuto"),
-      lineamientos: document.getElementById("panel-lineamientos")
-    };
+    const panels = { estatuto: document.getElementById("panel-estatuto"), lineamientos: document.getElementById("panel-lineamientos") };
     tabs.forEach(tab => {
       tab.addEventListener("click", () => {
         tabs.forEach(t => t.classList.remove("active"));
@@ -734,33 +559,22 @@
       });
     });
 
-    // 4. FAQ + Buscador
     const faqList = document.getElementById("osae-faq-list");
-    function bindFaq(item) {
-      const btn = item.querySelector(".osae-faq-q");
-      if (btn) btn.addEventListener("click", () => item.classList.toggle("open"));
-    }
+    function bindFaq(item) { const btn = item.querySelector(".osae-faq-q"); if (btn) btn.addEventListener("click", () => item.classList.toggle("open")); }
     document.querySelectorAll("#osae-faq-list .osae-faq-item").forEach(bindFaq);
 
     const faqInput = document.getElementById("osae-faq-input");
     if (faqInput && faqList) {
       faqInput.addEventListener("input", () => {
         const q = faqInput.value.trim().toLowerCase();
-        faqList.querySelectorAll(".osae-faq-item").forEach(item => {
-          item.classList.toggle("hidden", Boolean(q) && !item.textContent.toLowerCase().includes(q));
-        });
+        faqList.querySelectorAll(".osae-faq-item").forEach(item => item.classList.toggle("hidden", Boolean(q) && !item.textContent.toLowerCase().includes(q)));
       });
     }
 
-    // 5. Copiar WhatsApp y Dirección
-    const waTop = document.getElementById("osae-copy-wa-top");
-    const waBot = document.getElementById("osae-copy-wa-bot");
-    const copyAddr = document.getElementById("osae-copy-addr");
-    if (waTop) waTop.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    if (waBot) waBot.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+    document.getElementById("osae-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+    document.getElementById("osae-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+    document.getElementById("osae-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
 
-    // 6. Modal Normativa
     const modal = document.getElementById("osae-modal");
     const openBtns = [document.getElementById("osae-open-normativa"), document.getElementById("osae-poster-modal")];
     const closeBtns = [document.getElementById("osae-modal-close"), document.getElementById("osae-modal-close-btn")];
@@ -770,29 +584,92 @@
     if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
-    // 7. Integración en vivo con /api/portal
     const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const adminSec = document.getElementById("sae-live-admin");
     const adminWho = document.getElementById("sae-admin-who");
     const adminMsg = document.getElementById("sae-admin-msg");
+
+    function resetConvForm() {
+      document.getElementById("sae-conv-id").value = "";
+      document.getElementById("sae-conv-title").value = "";
+      document.getElementById("sae-conv-deadline").value = "";
+      document.getElementById("sae-conv-body").value = "";
+      document.getElementById("sae-conv-mode-pill").textContent = "Nueva convocatoria";
+      document.getElementById("sae-conv-form-title").textContent = "Publicar convocatoria o aviso";
+      document.getElementById("sae-conv-save").textContent = "Guardar convocatoria";
+      document.getElementById("sae-conv-cancel").style.display = "none";
+    }
+
+    function startEditConv(conv) {
+      document.getElementById("sae-conv-id").value = conv.id || "";
+      document.getElementById("sae-conv-title").value = conv.title || "";
+      document.getElementById("sae-conv-deadline").value = conv.deadline || "";
+      document.getElementById("sae-conv-body").value = conv.body || "";
+      document.getElementById("sae-conv-mode-pill").textContent = "Editando convocatoria";
+      document.getElementById("sae-conv-form-title").textContent = "Reeditar convocatoria";
+      document.getElementById("sae-conv-save").textContent = "Guardar cambios";
+      document.getElementById("sae-conv-cancel").style.display = "inline-flex";
+      document.getElementById("sae-conv-title").focus();
+    }
+
+    function renderAdminConvs(convs) {
+      const box = document.getElementById("sae-conv-admin-list");
+      if (!box) return;
+      box.replaceChildren();
+      if (!convs.length) {
+        const p = document.createElement("p");
+        p.style.cssText = "font-size:0.84rem; color:var(--oasis-muted);";
+        p.textContent = "No hay convocatorias cargadas.";
+        box.appendChild(p);
+        return;
+      }
+      convs.forEach(c => {
+        const row = document.createElement("div");
+        row.className = "sae-admin-row";
+        const info = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = c.title || "";
+        const meta = document.createElement("div");
+        meta.style.cssText = "font-size:0.8rem; color:var(--oasis-muted);";
+        meta.textContent = c.deadline || "Vigente";
+        info.append(strong, meta);
+
+        const actions = document.createElement("div");
+        actions.className = "sae-admin-actions";
+        const btnEdit = document.createElement("button");
+        btnEdit.type = "button";
+        btnEdit.className = "osae-btn osae-btn-out-b";
+        btnEdit.textContent = "Editar";
+        btnEdit.addEventListener("click", () => startEditConv(c));
+
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "osae-btn osae-btn-danger-out";
+        btnDel.textContent = "Borrar";
+        btnDel.addEventListener("click", async () => {
+          if (!confirm(`¿Borrar "${c.title}"?`)) return;
+          const ok = await saveSAE("sae_delete_convocatoria", { id: c.id });
+          if (ok && document.getElementById("sae-conv-id").value === String(c.id)) resetConvForm();
+        });
+
+        actions.append(btnEdit, btnDel);
+        row.append(info, actions);
+        box.appendChild(row);
+      });
+    }
 
     function applyTutoriasUI(tut) {
       const card = document.getElementById("tutorias-pares");
       if (!card || !tut) return;
       const btn = card.querySelector("button.osae-btn");
       const soonPill = card.querySelector(".osae-pill.soon");
-      if (soonPill) {
-        soonPill.textContent = tut.status === "open" ? "Abierta" : tut.status === "closed" ? "Cupos completos" : "Próximamente";
-      }
+      if (soonPill) soonPill.textContent = tut.status === "open" ? "Abierta" : tut.status === "closed" ? "Cupos completos" : "Próximamente";
       if (btn) {
         if (tut.status === "open") {
-          btn.disabled = false;
-          btn.className = "osae-btn osae-btn-burgundy";
-          btn.textContent = "Consultar inscripción";
+          btn.disabled = false; btn.className = "osae-btn osae-btn-burgundy"; btn.textContent = "Consultar inscripción";
           btn.onclick = () => window.open("https://wa.me/5493517868570", "_blank", "noopener");
         } else {
-          btn.disabled = true;
-          btn.className = "osae-btn osae-btn-disabled";
+          btn.disabled = true; btn.className = "osae-btn osae-btn-disabled";
           btn.textContent = tut.status === "closed" ? "Cupos completos" : "Próximamente";
         }
       }
@@ -809,30 +686,26 @@
     }
 
     function renderPublicData(payload) {
+      currentConvs = Array.isArray(payload?.convocatorias) ? payload.convocatorias : [];
       const convSec = document.getElementById("sae-convocatorias-pub");
       const convList = document.getElementById("sae-conv-list");
-      const convs = (payload && payload.convocatorias) || [];
       if (convSec && convList) {
         convList.replaceChildren();
-        convs.forEach(c => {
+        currentConvs.forEach(c => {
           const el = document.createElement("article");
           el.className = "osae-card";
-          const pill = document.createElement("span");
-          pill.className = "osae-pill";
-          pill.textContent = c.deadline || "Vigente";
-          const h3 = document.createElement("h3");
-          h3.textContent = c.title || "";
-          const p = document.createElement("p");
-          p.textContent = c.body || "";
-          const wrap = document.createElement("div");
-          wrap.append(pill, h3, p);
+          const pill = document.createElement("span"); pill.className = "osae-pill"; pill.textContent = c.deadline || "Vigente";
+          const h3 = document.createElement("h3"); h3.textContent = c.title || "";
+          const p = document.createElement("p"); p.textContent = c.body || "";
+          const wrap = document.createElement("div"); wrap.append(pill, h3, p);
           el.appendChild(wrap);
           convList.appendChild(el);
         });
-        convSec.style.display = convs.length ? "block" : "none";
+        convSec.style.display = currentConvs.length ? "block" : "none";
       }
+      renderAdminConvs(currentConvs);
 
-      if (payload && payload.tutorias) {
+      if (payload?.tutorias) {
         applyTutoriasUI(payload.tutorias);
         const sel = document.getElementById("sae-tut-status");
         const noteInp = document.getElementById("sae-tut-note");
@@ -840,28 +713,17 @@
         if (noteInp && payload.tutorias.note) noteInp.value = payload.tutorias.note;
       }
 
-      const extraFaqs = (payload && payload.faqs) || [];
-      if (faqList && extraFaqs.length) {
+      const extraFaqs = Array.isArray(payload?.faqs) ? payload.faqs : [];
+      if (faqList) {
         faqList.querySelectorAll(".sae-dyn-faq").forEach(n => n.remove());
         extraFaqs.forEach(f => {
-          const item = document.createElement("div");
-          item.className = "osae-faq-item sae-dyn-faq";
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "osae-faq-q";
+          const item = document.createElement("div"); item.className = "osae-faq-item sae-dyn-faq";
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "osae-faq-q";
           btn.append(document.createTextNode((f.q || "") + " "));
-          const icon = document.createElement("span");
-          icon.className = "icon";
-          icon.textContent = "+";
+          const icon = document.createElement("span"); icon.className = "icon"; icon.textContent = "+";
           btn.appendChild(icon);
-
-          const ans = document.createElement("div");
-          ans.className = "osae-faq-a";
-          ans.textContent = f.a || "";
-
-          item.append(btn, ans);
-          bindFaq(item);
-          faqList.appendChild(item);
+          const ans = document.createElement("div"); ans.className = "osae-faq-a"; ans.textContent = f.a || "";
+          item.append(btn, ans); bindFaq(item); faqList.appendChild(item);
         });
       }
     }
@@ -884,7 +746,7 @@
 
     async function saveSAE(action, extra) {
       const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-      if (!s || !s.member) return;
+      if (!s || !s.member) return false;
       if (adminMsg) adminMsg.textContent = "Guardando...";
       try {
         const res = await fetch(apiUrl, {
@@ -895,48 +757,44 @@
         const data = await res.json();
         if (!res.ok || !data.ok) {
           if (adminMsg) adminMsg.textContent = data.error || "No se pudo guardar.";
-          return;
+          return false;
         }
         if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
         showToast("Cambios guardados en vivo.");
-        loadSAE();
+        await loadSAE();
+        return true;
       } catch (_) {
         if (adminMsg) adminMsg.textContent = "Error de red al guardar.";
+        return false;
       }
     }
 
-    document.getElementById("sae-conv-save")?.addEventListener("click", () => {
-      const titleEl = document.getElementById("sae-conv-title");
-      const deadlineEl = document.getElementById("sae-conv-deadline");
-      const bodyEl = document.getElementById("sae-conv-body");
-      const title = titleEl.value.trim();
-      const deadline = deadlineEl.value.trim();
-      const body = bodyEl.value.trim();
+    document.getElementById("sae-conv-save")?.addEventListener("click", async () => {
+      const id = document.getElementById("sae-conv-id").value.trim();
+      const title = document.getElementById("sae-conv-title").value.trim();
+      const deadline = document.getElementById("sae-conv-deadline").value.trim();
+      const body = document.getElementById("sae-conv-body").value.trim();
       if (!title || !body) return;
-      saveSAE("sae_add_convocatoria", { convocatoria: { title, deadline, body } });
-      titleEl.value = "";
-      deadlineEl.value = "";
-      bodyEl.value = "";
+      const action = id ? "sae_update_convocatoria" : "sae_add_convocatoria";
+      const ok = await saveSAE(action, { convocatoria: { id, title, deadline, body } });
+      if (ok) resetConvForm();
     });
 
-    document.getElementById("sae-tut-save")?.addEventListener("click", () => {
-      saveSAE("sae_set_tutorias", {
-        tutorias: {
-          status: document.getElementById("sae-tut-status").value,
-          note: document.getElementById("sae-tut-note").value.trim()
-        }
+    document.getElementById("sae-conv-cancel")?.addEventListener("click", resetConvForm);
+
+    document.getElementById("sae-tut-save")?.addEventListener("click", async () => {
+      await saveSAE("sae_set_tutorias", {
+        tutorias: { status: document.getElementById("sae-tut-status").value, note: document.getElementById("sae-tut-note").value.trim() }
       });
     });
 
-    document.getElementById("sae-faq-add")?.addEventListener("click", () => {
+    document.getElementById("sae-faq-add")?.addEventListener("click", async () => {
       const qEl = document.getElementById("sae-faq-q");
       const aEl = document.getElementById("sae-faq-a");
-      const q = qEl.value.trim();
-      const a = aEl.value.trim();
+      const q = qEl.value.trim(); const a = aEl.value.trim();
       if (!q || !a) return;
-      saveSAE("sae_add_faq", { faq: { q, a } });
-      qEl.value = "";
-      aEl.value = "";
+      const ok = await saveSAE("sae_add_faq", { faq: { q, a } });
+      if (ok) { qEl.value = ""; aEl.value = ""; }
     });
 
     window.addEventListener("oasis:session-change", syncSession);
