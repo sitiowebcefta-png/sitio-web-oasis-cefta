@@ -885,41 +885,69 @@
       const POLL_MS = 15000;
       const EXEC_IDS = new Set([101, 102]);
 
-      function makeDefaultLevels(isCuatrimestre) {
-        if (isCuatrimestre) {
+      // ===== ESQUEMA DE TURNOS POR CARRERA =====
+      function getDelegateTemplate(careerId) {
+        if (careerId === "guardaparque") {
           return [
-            { label: "1º Cuatrimestre", turno: "", titular: "", suplente: "" },
-            { label: "2º Cuatrimestre", turno: "", titular: "", suplente: "" },
-            { label: "3º Cuatrimestre", turno: "", titular: "", suplente: "" }
+            { label: "1º Año — Turno Tarde", turno: "Tarde", titular: "", suplente: "" },
+            { label: "1º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" },
+            { label: "2º Año — Turno Tarde", turno: "Tarde", titular: "", suplente: "" },
+            { label: "2º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" },
+            { label: "3º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" }
+          ];
+        }
+        if (careerId === "viajes") {
+          return [
+            { label: "1º Año — Turno Mañana", turno: "Mañana", titular: "", suplente: "" },
+            { label: "1º Año — Turno Tarde", turno: "Tarde", titular: "", suplente: "" },
+            { label: "1º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" },
+            { label: "2º Año — Turno Mañana", turno: "Mañana", titular: "", suplente: "" },
+            { label: "2º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" },
+            { label: "3º Año — Turno Mañana", turno: "Mañana", titular: "", suplente: "" },
+            { label: "3º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" }
+          ];
+        }
+        if (careerId === "licenciatura") {
+          return [
+            { label: "1º Cuatrimestre — Turno 1", turno: "", titular: "", suplente: "" },
+            { label: "1º Cuatrimestre — Turno 2", turno: "", titular: "", suplente: "" },
+            { label: "2º Cuatrimestre — Turno 1", turno: "", titular: "", suplente: "" },
+            { label: "2º Cuatrimestre — Turno 2", turno: "", titular: "", suplente: "" },
+            { label: "3º Cuatrimestre — Turno 1", turno: "", titular: "", suplente: "" },
+            { label: "3º Cuatrimestre — Turno 2", turno: "", titular: "", suplente: "" }
           ];
         }
         return [
-          { label: "1º Año", turno: "", titular: "", suplente: "" },
-          { label: "2º Año", turno: "", titular: "", suplente: "" },
-          { label: "3º Año", turno: "", titular: "", suplente: "" }
+          { label: "1º Año — Turno 1", turno: "", titular: "", suplente: "" },
+          { label: "1º Año — Turno 2", turno: "", titular: "", suplente: "" },
+          { label: "2º Año — Turno 1", turno: "", titular: "", suplente: "" },
+          { label: "2º Año — Turno 2", turno: "", titular: "", suplente: "" },
+          { label: "3º Año — Turno 1", turno: "", titular: "", suplente: "" },
+          { label: "3º Año — Turno 2", turno: "", titular: "", suplente: "" }
         ];
       }
 
       const SEED_DELEGATES = [
-        { id: "guia", name: "Guía de Turismo", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(false) },
-        { id: "hoteleria", name: "Hotelería", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(false) },
-        { id: "guardaparque", name: "Guardaparque", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(false) },
-        { id: "licenciatura", name: "Licenciatura en Turismo", years: "1º a 3º Cuatrimestre", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(true) },
-        { id: "gastronomia", name: "Gastronomía", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(false) },
-        { id: "viajes", name: "Gestión de Viajes", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(false) }
+        { id: "guia", name: "Guía de Turismo", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("guia") },
+        { id: "hoteleria", name: "Hotelería", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("hoteleria") },
+        { id: "guardaparque", name: "Guardaparque", years: "1º y 2º (T/N) • 3º (N)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("guardaparque") },
+        { id: "licenciatura", name: "Licenciatura en Turismo", years: "1º a 3º Cuatr. (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("licenciatura") },
+        { id: "gastronomia", name: "Gastronomía", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("gastronomia") },
+        { id: "viajes", name: "Gestión de Viajes", years: "1º (M/T/N) • 2º y 3º (M/N)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("viajes") }
       ];
 
       function normalizeDelegates(list) {
         const src = Array.isArray(list) && list.length ? list : SEED_DELEGATES;
         return SEED_DELEGATES.map((seed) => {
           const found = src.find(d => d.id === seed.id) || {};
-          const isLic = seed.id === "licenciatura";
-          const defaults = makeDefaultLevels(isLic);
+          const defaults = getDelegateTemplate(seed.id);
+          const oldLevels = Array.isArray(found.levels) ? found.levels : [];
           const mergedLevels = defaults.map((def, i) => {
-            const lf = Array.isArray(found.levels) ? (found.levels[i] || {}) : {};
+            const byLabel = oldLevels.find(lv => lv && lv.label === def.label);
+            const lf = byLabel || oldLevels[i] || {};
             return {
               label: def.label,
-              turno: lf.turno || "",
+              turno: lf.turno || def.turno || "",
               titular: lf.titular || "",
               suplente: lf.suplente || ""
             };
@@ -959,6 +987,7 @@
 
       let officeRemoteMode = null;
       let currentSession = null;
+      let adminFormsRendered = false;
 
       function esc(str) {
         return String(str || "")
@@ -987,6 +1016,13 @@
         return EXEC_IDS.has(getMemberId(session));
       }
 
+      function isUserEditingAdmin() {
+        const box = document.getElementById("ohf-admin-box");
+        const active = document.activeElement;
+        if (!box || !active) return false;
+        return box.contains(active) && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName);
+      }
+
       function detectExistingSession() {
         const candidates = [
           window.oasisCD && typeof window.oasisCD.getSession === "function" ? window.oasisCD.getSession() : null,
@@ -1011,8 +1047,9 @@
       function mapOfficeStatusMode(statusMode) {
         if (statusMode === "soon") return "soon";
         if (statusMode === "recess") return "recess";
-        if (statusMode === "active" || statusMode === "special" || statusMode === "open") return "open";
+        if (statusMode === "open") return "open";
         if (statusMode === "closed") return "closed";
+        if (statusMode === "active" || statusMode === "special") return "clock";
         return null;
       }
 
@@ -1024,6 +1061,28 @@
           return mapOfficeStatusMode(parsed?.statusMode);
         } catch (_) {
           return null;
+        }
+      }
+
+      function isOpenByCordobaClock() {
+        try {
+          const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Argentina/Cordoba",
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).formatToParts(new Date());
+          const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+          const isWeekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(map.weekday);
+          const hour = parseInt(map.hour, 10) % 24;
+          const mins = hour * 60 + parseInt(map.minute, 10);
+          return isWeekday && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
+        } catch (_) {
+          const now = new Date();
+          const day = now.getDay();
+          const mins = now.getHours() * 60 + now.getMinutes();
+          return day >= 1 && day <= 5 && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
         }
       }
 
@@ -1056,11 +1115,7 @@
           return;
         }
 
-        const now = new Date();
-        const day = now.getDay();
-        const mins = now.getHours() * 60 + now.getMinutes();
-        const isOpen = day >= 1 && day <= 5 && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-        if (isOpen) {
+        if (isOpenByCordobaClock()) {
           dot.classList.add("open");
           text.textContent = "Oficina abierta ahora • Ver horarios";
         } else {
@@ -1073,7 +1128,6 @@
         document.getElementById("ohf-hero-lead").textContent = state.lead || "";
         computeOfficePill();
 
-        // Aviso superior
         const banner = document.getElementById("ohf-alert-banner");
         const tag = document.getElementById("ohf-alert-tag");
         const txt = document.getElementById("ohf-alert-text");
@@ -1092,7 +1146,6 @@
           banner.classList.remove("show");
         }
 
-        // Feria
         document.getElementById("ohf-feria-title").textContent = state.feria.title || "";
         document.getElementById("ohf-feria-desc").textContent = state.feria.desc || "";
         document.getElementById("ohf-feria-link").href = state.feria.link || "#";
@@ -1100,7 +1153,6 @@
         document.getElementById("ohf-feria-side-text").textContent = state.feria.sideText || "";
         document.getElementById("ohf-feria-place").textContent = state.feria.place || "";
 
-        // Delegados
         const delGrid = document.getElementById("ohf-delegates-grid");
         delGrid.replaceChildren();
         (state.delegates || []).forEach((d, idx) => {
@@ -1137,7 +1189,6 @@
           delGrid.appendChild(card);
         });
 
-        // Contacto y estatuto
         document.getElementById("ohf-campus-text").textContent = state.contact.campus || "";
         document.getElementById("ohf-sede-text").textContent = state.contact.sede || "";
         document.getElementById("ohf-wa-link").href = state.contact.whatsapp || "#";
@@ -1147,8 +1198,10 @@
         document.getElementById("ohf-estatuto-modal-link").href = state.contact.estatuto || "#";
       }
 
-      function renderAdminForms() {
+      function renderAdminForms(force = false) {
         if (!canEdit(currentSession)) return;
+        if (!force && adminFormsRendered && isUserEditingAdmin()) return;
+
         document.getElementById("ohf-in-badge").value = state.badge || "";
         document.getElementById("ohf-in-office-mode").value = state.officeMode || "auto";
         document.getElementById("ohf-in-lead").value = state.lead || "";
@@ -1167,7 +1220,7 @@
         const delBox = document.getElementById("ohf-admin-delegados");
         delBox.replaceChildren();
         (state.delegates || []).forEach((d, i) => {
-          const levels = Array.isArray(d.levels) ? d.levels : makeDefaultLevels(d.id === "licenciatura");
+          const levels = Array.isArray(d.levels) ? d.levels : getDelegateTemplate(d.id);
           const levelsHtml = levels.map((lv, j) => `
             <div class="ohf-del-level-box">
               <h5>${esc(lv.label)}</h5>
@@ -1217,6 +1270,7 @@
         document.getElementById("ohf-in-canal").value = state.contact.channel || "";
         document.getElementById("ohf-in-ig").value = state.contact.instagram || "";
         document.getElementById("ohf-in-estatuto").value = state.contact.estatuto || "";
+        adminFormsRendered = true;
       }
 
       const adminBox = document.getElementById("ohf-admin-box");
@@ -1230,10 +1284,11 @@
           adminBox.classList.add("show");
           adminBox.style.display = "block";
           adminUser.textContent = `${info.name || "Conducción"} (${info.area || info.role || "CD"})`;
-          renderAdminForms();
+          renderAdminForms(!adminFormsRendered);
         } else {
           adminBox.classList.remove("show");
           adminBox.style.display = "none";
+          adminFormsRendered = false;
         }
       }
 
@@ -1371,7 +1426,8 @@
                 contact: { ...state.contact, ...(p.contact || {}) },
                 delegates: normalizeDelegates(p.delegates)
               };
-              renderAll(); renderAdminForms();
+              renderAll();
+              if (!isUserEditingAdmin()) renderAdminForms(false);
             }
           }
         } catch (_) {}
@@ -1394,7 +1450,6 @@
         } catch (_) {}
       }
 
-      // Tabs servicios
       const tabs = document.querySelectorAll("#ohf-service-tabs .ohf-tab");
       const cards = document.querySelectorAll("#ohf-services-grid .ohf-card");
       tabs.forEach(tab => {
@@ -1408,7 +1463,6 @@
         });
       });
 
-      // Buscador secretarías
       const secSearch = document.getElementById("ohf-sec-search");
       const secCards = document.querySelectorAll("#ohf-sec-grid .ohf-sec-card");
       if (secSearch) {
@@ -1420,7 +1474,6 @@
         });
       }
 
-      // Modal estatuto
       const modal = document.getElementById("ohf-estatuto-modal");
       const stSearch = document.getElementById("ohf-statute-search");
       const stItems = document.querySelectorAll("#ohf-statute-list .ohf-statute-item");
@@ -1441,7 +1494,6 @@
       if (c2) c2.addEventListener("click", closeModal);
       if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
-      // Reveals
       const reveals = document.querySelectorAll(".ohf-reveal");
       if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver((entries) => {
