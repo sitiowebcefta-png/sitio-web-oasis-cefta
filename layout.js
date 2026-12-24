@@ -48,7 +48,7 @@
         --oh-muted: #525860;
         --oh-border: #e5e7eb;
         --oh-soft: #f8f9fa;
-        --oh-surface: rgba(255, 255, 255, 0.96);
+        --oh-surface: rgba(255, 255, 255, 0.98);
 
         position: sticky;
         top: 0;
@@ -57,8 +57,8 @@
         background: var(--oh-surface);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--oh-border);
-        box-shadow: 0 4px 20px rgba(17, 19, 24, 0.05);
+        border-bottom: none;
+        box-shadow: 0 6px 24px rgba(17, 19, 24, 0.08);
         font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
 
@@ -284,6 +284,7 @@
         font-weight: 700;
         cursor: pointer;
         transition: all 0.16s ease;
+        padding: 0;
       }
       .oasis-icon-btn:hover {
         border-color: var(--oh-burgundy);
@@ -299,6 +300,7 @@
       .oasis-cd-btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 4px;
         padding: 6px 9px;
         border-radius: 8px;
@@ -311,6 +313,7 @@
         cursor: pointer;
         white-space: nowrap;
         transition: all 0.18s ease;
+        line-height: 1;
       }
       .oasis-cd-btn:hover {
         background: #fdf2f3;
@@ -593,6 +596,7 @@
         cursor: pointer;
         align-items: center;
         justify-content: center;
+        padding: 0;
       }
       .oasis-sr-only, .of-sr-only {
         position: absolute;
@@ -607,7 +611,7 @@
       }
 
       @media (max-width: 1120px) {
-        .oasis-menu-toggle { display: inline-flex; flex-shrink: 0; }
+        .oasis-menu-toggle { display: inline-flex !important; flex-shrink: 0; }
         .oasis-h-brand span { display: none; }
         .oasis-cd-btn .cd-txt { display: none; }
         .oasis-nav {
@@ -670,13 +674,23 @@
         .oasis-h-logo img { height: 32px; }
         .oasis-h-brand strong { font-size: 0.84rem; }
         .oasis-h-actions { gap: 4px; }
-        .oasis-icon-btn { width: 31px; height: 31px; font-size: 0.8rem; }
-        .oasis-cd-btn { padding: 6px 8px; }
+        .oasis-icon-btn { width: 32px; height: 32px; font-size: 0.8rem; }
+        .oasis-cd-btn {
+          width: 32px;
+          height: 32px;
+          padding: 0;
+          border: 1px solid var(--oh-border);
+          background: #fff;
+          box-shadow: none;
+        }
         .oasis-cd-btn .cd-txt { display: none; }
-        .oasis-cta-buzon { padding: 6px 8px; font-size: 0.74rem; }
-        .oasis-menu-toggle { width: 34px; height: 34px; }
+        .oasis-cta-buzon { padding: 6px 9px; font-size: 0.75rem; }
+        .oasis-menu-toggle {
+          display: inline-flex !important;
+          width: 34px;
+          height: 34px;
+        }
 
-        /* Salvavidas para grids de páginas secundarias sin media query móvil */
         main [style*="grid-template-columns"],
         section [style*="grid-template-columns"] {
           grid-template-columns: 1fr !important;
