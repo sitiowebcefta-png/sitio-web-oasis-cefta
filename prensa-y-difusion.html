@@ -262,7 +262,7 @@
     }
     .opre-pill.green { background: #eaf4f2; color: var(--oasis-green); }
 
-    /* HERRAMIENTAS DE PRENSA */
+    /* PANEL ADMIN */
     .opre-field {
       width: 100%;
       padding: 10px 12px;
@@ -278,32 +278,6 @@
       border-color: var(--oasis-burgundy);
       box-shadow: 0 0 0 3px rgba(122,14,25,0.12);
     }
-    .opre-verify-result {
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      display: none;
-    }
-    .opre-verify-result.ok { display: block; background: #eaf4f2; color: #073b33; border: 1px solid #99f6e4; }
-    .opre-verify-result.warn { display: block; background: #fef2f2; color: #7f1d1d; border: 1px solid #fecaca; }
-
-    .opre-swatch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
-    .opre-swatch {
-      border: 1px solid var(--oasis-border);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #f8f9fa;
-      cursor: pointer;
-    }
-    .opre-swatch-dot { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.12); }
-
-    /* PANEL ADMIN */
     .opre-admin-list { margin-top: 14px; display: grid; gap: 10px; }
     .opre-admin-row {
       background: #fff; border: 1px solid var(--oasis-border); border-radius: 12px;
@@ -381,7 +355,7 @@
       .opre-grid-3 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .opre-grid-3, .opre-grid-2, .opre-swatch-grid { grid-template-columns: 1fr; }
+      .opre-grid-3, .opre-grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -426,7 +400,7 @@
 
             <div class="opre-hero-btns">
               <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-green">Canal oficial de WhatsApp</a>
-              <a href="#herramientas-prensa" class="opre-btn opre-btn-white-out">Herramientas de Prensa</a>
+              <a href="#transparencia-cartelera" class="opre-btn opre-btn-white-out">Cartelera y transparencia</a>
             </div>
           </div>
 
@@ -499,72 +473,8 @@
       </div>
     </section>
 
-    <!-- HERRAMIENTAS DE PRENSA Y DIFUSIÓN -->
-    <section class="opre-sec opre-sec-soft" id="herramientas-prensa">
-      <div class="opre-container">
-        <div class="opre-head opre-reveal">
-          <span class="opre-eyebrow green">Utilidades para estudiantes y secretarías</span>
-          <h2 class="opre-title">Herramientas de Prensa y Difusión</h2>
-          <p class="opre-sub">Verificá canales, usá la identidad visual oficial o armá tu pedido de difusión en segundos.</p>
-        </div>
-
-        <div class="opre-grid-3 opre-reveal">
-          <!-- 1. Verificador de Canal Oficial -->
-          <div class="opre-card">
-            <div>
-              <span class="opre-pill">Seguridad • Antifraude</span>
-              <h3>Verificador de Canal Oficial</h3>
-              <p>Comprobá si un usuario, enlace o número pertenece a los medios verificados del CEFTA OASIS.</p>
-              <div style="display:grid; gap:9px; margin-top:12px;">
-                <input type="text" id="opre-verify-input" class="opre-field" placeholder="Ej: @ce.oasis.fta, whatsapp.com/channel/... o 786-8570">
-                <button type="button" class="opre-btn opre-btn-burgundy" id="opre-verify-btn">Verificar canal</button>
-              </div>
-              <div class="opre-verify-result" id="opre-verify-result"></div>
-            </div>
-          </div>
-
-          <!-- 2. Kit de Prensa y Marca -->
-          <div class="opre-card green">
-            <div>
-              <span class="opre-pill green">Identidad • Brand Kit</span>
-              <h3>Kit de Prensa y Marca</h3>
-              <p>Tocá cualquier color para copiar el HEX y descargá el logo oficial para flyers o comunicados.</p>
-              <div class="opre-swatch-grid">
-                <button type="button" class="opre-swatch" data-hex="#7A0E19">
-                  <span><strong style="font-size:0.82rem;">Bordó OASIS</strong><br><small style="color:#5a6069;">#7A0E19</small></span>
-                  <span class="opre-swatch-dot" style="background:#7a0e19;"></span>
-                </button>
-                <button type="button" class="opre-swatch" data-hex="#0D6355">
-                  <span><strong style="font-size:0.82rem;">Verde FTA</strong><br><small style="color:#5a6069;">#0D6355</small></span>
-                  <span class="opre-swatch-dot" style="background:#0d6355;"></span>
-                </button>
-              </div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <a href="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-out-g" style="flex:1;">Abrir logo oficial →</a>
-            </div>
-          </div>
-
-          <!-- 3. Generador de solicitud de difusión -->
-          <div class="opre-card">
-            <div>
-              <span class="opre-pill">Mesa de entrada • Rápido</span>
-              <h3>Solicitar difusión por WhatsApp</h3>
-              <p>Completá los datos de tu actividad o proyecto y generá el mensaje listo para enviar a Prensa.</p>
-              <div style="display:grid; gap:8px; margin-top:12px;">
-                <input type="text" id="opre-req-title" class="opre-field" placeholder="Título de la actividad o aviso">
-                <input type="text" id="opre-req-when" class="opre-field" placeholder="Fecha, horario y lugar">
-                <textarea id="opre-req-desc" class="opre-field" rows="2" placeholder="Resumen breve o enlace de inscripción"></textarea>
-                <button type="button" class="opre-btn opre-btn-green" id="opre-req-send">Enviar por WhatsApp</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- MARCO NORMATIVO Y LINEAMIENTOS CON PESTAÑAS -->
-    <section class="opre-sec opre-sec-white">
+    <section class="opre-sec opre-sec-soft">
       <div class="opre-container">
         <div class="opre-head opre-reveal">
           <span class="opre-eyebrow green">Sustento normativo y validez institucional</span>
@@ -631,6 +541,56 @@
       </div>
     </section>
 
+    <!-- MÓDULOS OPERATIVOS -->
+    <section class="opre-sec opre-sec-white" id="transparencia-cartelera">
+      <div class="opre-container">
+        <div class="opre-head opre-reveal">
+          <span class="opre-eyebrow">Gestión comunicacional y control democrático</span>
+          <h2 class="opre-title">Módulos operativos y servicios</h2>
+          <p class="opre-sub">Ejes de trabajo destinados a garantizar información oficial, transparente y resguardada.</p>
+        </div>
+
+        <div class="opre-grid-3 opre-reveal">
+          <!-- Módulo A -->
+          <div class="opre-card">
+            <div>
+              <span class="opre-pill">Módulo A • Difusión</span>
+              <h3>Comunicación fehaciente y comunicados</h3>
+              <p>Redacción y diseño de avisos sobre turnos de exámenes, Asambleas Generales, inscripciones y gestiones. Operación continua de Instagram (@ce.oasis.fta), Canal de WhatsApp y portal web.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-green">Canal de WhatsApp →</a>
+              <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-out-b">Instagram Oficial →</a>
+            </div>
+          </div>
+
+          <!-- Módulo B -->
+          <div class="opre-card green">
+            <div>
+              <span class="opre-pill green">Módulo B • Control público</span>
+              <h3>Transparencia activa y cartelera digital</h3>
+              <p>Exposición pública y accesible de los informes financieros de la Secretaría de Finanzas, balances trimestrales, Estatuto y acuerdos promulgados por la conducción ejecutiva.</p>
+            </div>
+            <div>
+              <a href="estatuto-y-transparencia.html" class="opre-btn opre-btn-out-g">Ver balances y Estatuto →</a>
+            </div>
+          </div>
+
+          <!-- Módulo C -->
+          <div class="opre-card">
+            <div>
+              <span class="opre-pill">Módulo C • Resguardo</span>
+              <h3>Custodia del patrimonio digital</h3>
+              <p>Las cuentas en redes sociales, credenciales, repositorios gráficos y dominios constituyen <strong>patrimonio inalienable del CEFTA</strong> y se transfieren formalmente por acta al cierre de cada mandato.</p>
+            </div>
+            <div>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-out-b">Solicitar difusión (Buzón)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
     <section class="opre-sec opre-sec-soft">
       <div class="opre-container">
@@ -652,11 +612,11 @@
           </div>
           <div class="opre-faq-item">
             <button type="button" class="opre-faq-q">¿Cómo pido que difundan una actividad estudiantil o proyecto? <span class="icon">+</span></button>
-            <div class="opre-faq-a">Podés usar el generador de WhatsApp de esta página, enviar los datos por el Buzón FTA o escribirnos directamente para que Prensa coordine la publicación.</div>
+            <div class="opre-faq-a">Podés enviar los datos (fecha, horario, lugar y texto o flyer) a través del Buzón FTA o escribirnos por WhatsApp para que la Secretaría de Prensa coordine la publicación.</div>
           </div>
           <div class="opre-faq-item">
             <button type="button" class="opre-faq-q">¿Dónde puedo consultar los balances y resoluciones? <span class="icon">+</span></button>
-            <div class="opre-faq-a">Todo el material público se encuentra disponible en la sección de <strong>Estatuto y transparencia</strong> de este portal y en la cartelera digital.</div>
+            <div class="opre-faq-a">Todo el material público se encuentra disponible en la sección de <strong>Estatuto y transparencia</strong> de este portal y en la cartelera digital del Módulo B.</div>
           </div>
         </div>
       </div>
@@ -778,16 +738,6 @@
     (function () {
       const WHATSAPP_NUMBER = "+54 9 351 786-8570";
       const ALLOWED_IDS = [101, 102, 107];
-      const OFFICIAL_TOKENS = [
-        "ce.oasis.fta",
-        "0029vbdsi8u3gvweight",
-        "0029vbdsi8u3gvwgdqp1640f",
-        "jjn66wzn6y5nl1",
-        "786-8570",
-        "7868570",
-        "oasiscefta.odoo.com",
-        "sitiowebcefta-png.github.io"
-      ];
 
       const toast = document.getElementById("opre-toast");
       let toastTimer;
@@ -879,37 +829,12 @@
         });
       }
 
-      // 6. Copiar datos & Brand Kit
+      // 6. Copiar datos
       document.getElementById("opre-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
       document.getElementById("opre-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
       document.getElementById("opre-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
-      document.querySelectorAll(".opre-swatch").forEach(sw => {
-        sw.addEventListener("click", () => copyText(sw.dataset.hex, `Color ${sw.dataset.hex} copiado`));
-      });
 
-      // 7. Verificador de canal oficial
-      document.getElementById("opre-verify-btn")?.addEventListener("click", () => {
-        const raw = (document.getElementById("opre-verify-input").value || "").trim().toLowerCase();
-        const box = document.getElementById("opre-verify-result");
-        if (!raw) return;
-        const ok = OFFICIAL_TOKENS.some(tok => raw.includes(tok));
-        box.className = "opre-verify-result " + (ok ? "ok" : "warn");
-        box.textContent = ok
-          ? "Canal verificado: pertenece a la comunicación oficial de CEFTA OASIS."
-          : "No figura en la lista oficial. Ante dudas, consultá por el Buzón FTA.";
-      });
-
-      // 8. Generador de solicitud por WhatsApp
-      document.getElementById("opre-req-send")?.addEventListener("click", () => {
-        const t = (document.getElementById("opre-req-title").value || "").trim();
-        const w = (document.getElementById("opre-req-when").value || "").trim();
-        const d = (document.getElementById("opre-req-desc").value || "").trim();
-        if (!t) { showToast("Escribí el título de la actividad."); return; }
-        const msg = `Hola Prensa CEFTA OASIS, solicito difusión:\n• Actividad: ${t}\n• Fecha/Lugar: ${w || "A confirmar"}\n• Detalle: ${d || "-"}`;
-        window.open(`https://wa.me/5493517868570?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-      });
-
-      // 9. Sincronización en vivo con api/portal.js (module=prensa)
+      // 7. Sincronización en vivo con api/portal.js (module=prensa)
       const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
       const adminSec = document.getElementById("prensa-live-admin");
       const adminWho = document.getElementById("prensa-admin-who");
