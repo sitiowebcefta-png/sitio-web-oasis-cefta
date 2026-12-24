@@ -24,6 +24,7 @@
   const OFFICE_POLL_MS = 15000;
   const EXEC_IDS = new Set([101, 102]);
   const ASAMBLEA_EDITORS = new Set([101, 102]); // Sumá 108 si Actas también edita Asamblea
+  const NOTICIAS_EDITORS = new Set([101, 102]); // Sumá 107 si Prensa y Difusión también edita Noticias
   const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
 
   if (!document.getElementById("oasis-google-fonts")) {
@@ -1443,6 +1444,7 @@
     apiUrl: PORTAL_API_URL,
     execIds: EXEC_IDS,
     asambleaEditors: ASAMBLEA_EDITORS,
+    noticiasEditors: NOTICIAS_EDITORS,
     email: CENTER_EMAIL,
     getSession,
     getMemberInfo,
@@ -1476,10 +1478,16 @@
 
   const currentFile = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
   const isAsambleaPage = currentFile === "asamblea-general.html";
+  const isNoticiasPage =
+    currentFile === "noticias-y-novedades.html" ||
+    currentFile === "noticias.html" ||
+    currentFile === "noticias-y-novedades";
 
   function updateEditPageButton(session) {
     if (!editPageBtn) return;
-    const allowed = isAsambleaPage && canEdit(ASAMBLEA_EDITORS, session);
+    const allowed =
+      (isAsambleaPage && canEdit(ASAMBLEA_EDITORS, session)) ||
+      (isNoticiasPage && canEdit(NOTICIAS_EDITORS, session));
     editPageBtn.style.display = allowed ? "inline-flex" : "none";
   }
 
@@ -1519,10 +1527,20 @@
 
   if (editPageBtn) {
     editPageBtn.addEventListener("click", () => {
-      if (window.OASIS_ASSEMBLY_EDITOR && typeof window.OASIS_ASSEMBLY_EDITOR.open === "function") {
-        window.OASIS_ASSEMBLY_EDITOR.open();
-      } else {
-        window.dispatchEvent(new CustomEvent("oasis:open-assembly-editor"));
+      if (isAsambleaPage) {
+        if (window.OASIS_ASSEMBLY_EDITOR && typeof window.OASIS_ASSEMBLY_EDITOR.open === "function") {
+          window.OASIS_ASSEMBLY_EDITOR.open();
+        } else {
+          window.dispatchEvent(new CustomEvent("oasis:open-assembly-editor"));
+        }
+        return;
+      }
+      if (isNoticiasPage) {
+        if (window.OASIS_NOTICIAS_EDITOR && typeof window.OASIS_NOTICIAS_EDITOR.open === "function") {
+          window.OASIS_NOTICIAS_EDITOR.open();
+        } else {
+          window.dispatchEvent(new CustomEvent("oasis:open-noticias-editor"));
+        }
       }
     });
   }
