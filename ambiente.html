@@ -544,7 +544,7 @@
             </div>
           </div>
 
-          <!-- 2. Puntos Verdes -->
+          <!-- 2. Puntos Verdes + FAQs -->
           <div class="oamb-card burgundy">
             <div>
               <span class="oamb-pill burgundy">Campus</span>
@@ -557,12 +557,17 @@
               </div>
 
               <hr style="border:0; border-top:1px solid var(--oasis-border); margin:16px 0;">
-              <h3>Agregar FAQ ambiental</h3>
+              <h3 id="amb-faq-heading">Agregar FAQ ambiental</h3>
+              <input type="hidden" id="amb-faq-id">
               <div style="display:grid; gap:9px;">
                 <input id="amb-faq-q" class="oamb-field" type="text" placeholder="Pregunta frecuente">
                 <textarea id="amb-faq-a" class="oamb-field" rows="2" placeholder="Respuesta"></textarea>
-                <button type="button" class="oamb-btn oamb-btn-out-b" id="amb-faq-add">Publicar FAQ</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="oamb-btn oamb-btn-out-b" id="amb-faq-save" style="flex:1;">Publicar FAQ</button>
+                  <button type="button" class="oamb-btn oamb-btn-out-g" id="amb-faq-cancel" style="display:none;">Cancelar</button>
+                </div>
               </div>
+              <div class="oamb-admin-list" id="amb-faq-admin-list"></div>
             </div>
           </div>
 
@@ -634,7 +639,9 @@
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
       }
       function copyText(text, msg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(msg));
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg));
+        }
       }
 
       const now = new Date();
@@ -651,7 +658,9 @@
       const reveals = document.querySelectorAll(".oamb-reveal");
       if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver((entries) => {
-          entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); } });
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); }
+          });
         }, { threshold: 0.1 });
         reveals.forEach(el => obs.observe(el));
       } else {
@@ -659,7 +668,10 @@
       }
 
       const tabs = document.querySelectorAll("#oamb-tabs .oamb-tab");
-      const panels = { estatuto: document.getElementById("panel-estatuto"), lineamientos: document.getElementById("panel-lineamientos") };
+      const panels = {
+        estatuto: document.getElementById("panel-estatuto"),
+        lineamientos: document.getElementById("panel-lineamientos")
+      };
       tabs.forEach(tab => {
         tab.addEventListener("click", () => {
           tabs.forEach(t => t.classList.remove("active"));
@@ -670,7 +682,10 @@
       });
 
       const faqList = document.getElementById("oamb-faq-list");
-      function bindFaq(item) { const btn = item.querySelector(".oamb-faq-q"); if (btn) btn.addEventListener("click", () => item.classList.toggle("open")); }
+      function bindFaq(item) {
+        const btn = item.querySelector(".oamb-faq-q");
+        if (btn) btn.addEventListener("click", () => item.classList.toggle("open"));
+      }
       document.querySelectorAll("#oamb-faq-list .oamb-faq-item").forEach(bindFaq);
 
       const faqInput = document.getElementById("oamb-faq-input");
@@ -691,6 +706,41 @@
       const adminSec = document.getElementById("amb-live-admin");
       const adminWho = document.getElementById("amb-admin-who");
       const adminMsg = document.getElementById("amb-admin-msg");
+
+      function createAdminRow(title, subtitle, onEdit, onDelete) {
+        const row = document.createElement("div");
+        row.className = "oamb-admin-row";
+
+        const info = document.createElement("div");
+        const st = document.createElement("strong");
+        st.textContent = title || "";
+        const sub = document.createElement("div");
+        sub.style.cssText = "font-size:0.78rem; color:var(--oasis-muted);";
+        sub.textContent = subtitle || "";
+        info.append(st, sub);
+
+        const act = document.createElement("div");
+        act.className = "oamb-admin-actions";
+
+        if (onEdit) {
+          const bEdit = document.createElement("button");
+          bEdit.type = "button";
+          bEdit.className = "oamb-btn oamb-btn-out-g";
+          bEdit.textContent = "Editar";
+          bEdit.addEventListener("click", onEdit);
+          act.appendChild(bEdit);
+        }
+
+        const bDel = document.createElement("button");
+        bDel.type = "button";
+        bDel.className = "oamb-btn oamb-btn-danger-out";
+        bDel.textContent = "Borrar";
+        bDel.addEventListener("click", onDelete);
+        act.appendChild(bDel);
+
+        row.append(info, act);
+        return row;
+      }
 
       function resetCampForm() {
         document.getElementById("amb-camp-id").value = "";
@@ -738,10 +788,29 @@
         document.getElementById("amb-emp-cancel").style.display = "inline-flex";
       }
 
+      function resetFaqForm() {
+        document.getElementById("amb-faq-id").value = "";
+        document.getElementById("amb-faq-q").value = "";
+        document.getElementById("amb-faq-a").value = "";
+        document.getElementById("amb-faq-heading").textContent = "Agregar FAQ ambiental";
+        document.getElementById("amb-faq-save").textContent = "Publicar FAQ";
+        document.getElementById("amb-faq-cancel").style.display = "none";
+      }
+
+      function startEditFaq(f) {
+        document.getElementById("amb-faq-id").value = f.id || "";
+        document.getElementById("amb-faq-q").value = f.q || "";
+        document.getElementById("amb-faq-a").value = f.a || "";
+        document.getElementById("amb-faq-heading").textContent = "Reeditar FAQ ambiental";
+        document.getElementById("amb-faq-save").textContent = "Guardar cambios";
+        document.getElementById("amb-faq-cancel").style.display = "inline-flex";
+      }
+
       function renderAmb(payload) {
         const camps = Array.isArray(payload?.campanias) ? payload.campanias : [];
         const emps = Array.isArray(payload?.emprendimientos) ? payload.emprendimientos : [];
         const metrics = payload?.metricas || {};
+        const extraFaqs = Array.isArray(payload?.faqs) ? payload.faqs : [];
 
         const pubSec = document.getElementById("amb-live-pub");
         const hasMetrics = Boolean(metrics.puntos || metrics.estado || metrics.nota);
@@ -794,38 +863,54 @@
         const campAdmin = document.getElementById("amb-camp-admin-list");
         campAdmin.replaceChildren();
         camps.forEach(c => {
-          const row = document.createElement("div"); row.className = "oamb-admin-row";
-          const info = document.createElement("div"); info.innerHTML = `<strong>${c.title}</strong><div style="font-size:0.78rem; color:var(--oasis-muted);">${c.status}</div>`;
-          const act = document.createElement("div"); act.className = "oamb-admin-actions";
-          const bEdit = document.createElement("button"); bEdit.type = "button"; bEdit.className = "oamb-btn oamb-btn-out-g"; bEdit.textContent = "Editar";
-          bEdit.addEventListener("click", () => startEditCamp(c));
-          const bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "oamb-btn oamb-btn-danger-out"; bDel.textContent = "Borrar";
-          bDel.addEventListener("click", async () => {
-            if (!confirm(`¿Borrar campaña "${c.title}"?`)) return;
-            const ok = await saveAmb("amb_delete_campania", { id: c.id });
-            if (ok && document.getElementById("amb-camp-id").value === String(c.id)) resetCampForm();
-          });
-          act.append(bEdit, bDel); row.append(info, act); campAdmin.appendChild(row);
+          campAdmin.appendChild(
+            createAdminRow(
+              c.title,
+              c.status || "Activa",
+              () => startEditCamp(c),
+              async () => {
+                if (!confirm(`¿Borrar campaña "${c.title}"?`)) return;
+                const ok = await saveAmb("amb_delete_campania", { id: c.id });
+                if (ok && document.getElementById("amb-camp-id").value === String(c.id)) resetCampForm();
+              }
+            )
+          );
         });
 
         const empAdmin = document.getElementById("amb-emp-admin-list");
         empAdmin.replaceChildren();
         emps.forEach(e => {
-          const row = document.createElement("div"); row.className = "oamb-admin-row";
-          const info = document.createElement("div"); info.innerHTML = `<strong>${e.name}</strong><div style="font-size:0.78rem; color:var(--oasis-muted);">${e.rubro}</div>`;
-          const act = document.createElement("div"); act.className = "oamb-admin-actions";
-          const bEdit = document.createElement("button"); bEdit.type = "button"; bEdit.className = "oamb-btn oamb-btn-out-g"; bEdit.textContent = "Editar";
-          bEdit.addEventListener("click", () => startEditEmp(e));
-          const bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "oamb-btn oamb-btn-danger-out"; bDel.textContent = "Borrar";
-          bDel.addEventListener("click", async () => {
-            if (!confirm(`¿Borrar emprendimiento "${e.name}"?`)) return;
-            const ok = await saveAmb("amb_delete_emprendimiento", { id: e.id });
-            if (ok && document.getElementById("amb-emp-id").value === String(e.id)) resetEmpForm();
-          });
-          act.append(bEdit, bDel); row.append(info, act); empAdmin.appendChild(row);
+          empAdmin.appendChild(
+            createAdminRow(
+              e.name,
+              e.rubro || "Sustentable",
+              () => startEditEmp(e),
+              async () => {
+                if (!confirm(`¿Borrar emprendimiento "${e.name}"?`)) return;
+                const ok = await saveAmb("amb_delete_emprendimiento", { id: e.id });
+                if (ok && document.getElementById("amb-emp-id").value === String(e.id)) resetEmpForm();
+              }
+            )
+          );
         });
 
-        const extraFaqs = Array.isArray(payload?.faqs) ? payload.faqs : [];
+        const faqAdmin = document.getElementById("amb-faq-admin-list");
+        faqAdmin.replaceChildren();
+        extraFaqs.forEach(f => {
+          faqAdmin.appendChild(
+            createAdminRow(
+              f.q,
+              "FAQ publicada",
+              () => startEditFaq(f),
+              async () => {
+                if (!confirm(`¿Borrar pregunta "${f.q}"?`)) return;
+                const ok = await saveAmb("amb_delete_faq", { id: f.id });
+                if (ok && document.getElementById("amb-faq-id").value === String(f.id)) resetFaqForm();
+              }
+            )
+          );
+        });
+
         if (faqList) {
           faqList.querySelectorAll(".amb-dyn-faq").forEach(n => n.remove());
           extraFaqs.forEach(f => {
@@ -858,7 +943,11 @@
 
       async function saveAmb(action, extra) {
         const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-        if (!s || !s.member) return false;
+        if (!s || !s.member) {
+          if (adminMsg) adminMsg.textContent = "Iniciá sesión en el Portal CD para editar.";
+          showToast("Sin sesión activa.");
+          return false;
+        }
         if (adminMsg) adminMsg.textContent = "Guardando...";
         try {
           const res = await fetch(apiUrl, {
@@ -869,6 +958,7 @@
           const data = await res.json();
           if (!res.ok || !data.ok) {
             if (adminMsg) adminMsg.textContent = data.error || "No se pudo guardar.";
+            showToast(data.error || "Error al guardar.");
             return false;
           }
           if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
@@ -877,6 +967,7 @@
           return true;
         } catch (_) {
           if (adminMsg) adminMsg.textContent = "Error de red al guardar.";
+          showToast("Error de red.");
           return false;
         }
       }
@@ -887,7 +978,11 @@
         const status = document.getElementById("amb-camp-status").value;
         const meta = document.getElementById("amb-camp-meta").value.trim();
         const desc = document.getElementById("amb-camp-desc").value.trim();
-        if (!title || !desc) return;
+        if (!title || !desc) {
+          if (adminMsg) adminMsg.textContent = "Completá título y descripción de la campaña.";
+          showToast("Falta título o descripción.");
+          return;
+        }
         const ok = await saveAmb("amb_save_campania", { campania: { id, title, status, meta, desc } });
         if (ok) resetCampForm();
       });
@@ -908,20 +1003,31 @@
         const name = document.getElementById("amb-emp-name").value.trim();
         const rubro = document.getElementById("amb-emp-rubro").value.trim();
         const link = document.getElementById("amb-emp-link").value.trim();
-        if (!name || !rubro) return;
+        if (!name || !rubro) {
+          if (adminMsg) adminMsg.textContent = "Completá nombre y rubro del emprendimiento.";
+          showToast("Falta nombre o rubro.");
+          return;
+        }
         const ok = await saveAmb("amb_save_emprendimiento", { emprendimiento: { id, name, rubro, link } });
         if (ok) resetEmpForm();
       });
       document.getElementById("amb-emp-cancel")?.addEventListener("click", resetEmpForm);
 
-      document.getElementById("amb-faq-add")?.addEventListener("click", async () => {
-        const qEl = document.getElementById("amb-faq-q");
-        const aEl = document.getElementById("amb-faq-a");
-        const q = qEl.value.trim(); const a = aEl.value.trim();
-        if (!q || !a) return;
-        const ok = await saveAmb("amb_add_faq", { faq: { q, a } });
-        if (ok) { qEl.value = ""; aEl.value = ""; }
+      document.getElementById("amb-faq-save")?.addEventListener("click", async () => {
+        const id = document.getElementById("amb-faq-id").value.trim();
+        const q = document.getElementById("amb-faq-q").value.trim();
+        const a = document.getElementById("amb-faq-a").value.trim();
+        if (!q || !a) {
+          if (adminMsg) adminMsg.textContent = "Completá pregunta y respuesta.";
+          showToast("Falta pregunta o respuesta.");
+          return;
+        }
+        const ok = id
+          ? await saveAmb("amb_update_faq", { faq: { id, q, a } })
+          : await saveAmb("amb_add_faq", { faq: { q, a } });
+        if (ok) resetFaqForm();
       });
+      document.getElementById("amb-faq-cancel")?.addEventListener("click", resetFaqForm);
 
       window.addEventListener("oasis:session-change", syncSession);
       syncSession();
