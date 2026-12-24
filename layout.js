@@ -1489,6 +1489,17 @@
       cdBackdrop.classList.remove("open");
     }
 
+    window.oasisCD = {
+      getSession,
+      openModal: openCdModal,
+      closeModal: closeCdModal,
+      apiUrl: PORTAL_API_URL
+    };
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "oasis_cd_session") updateCdUI();
+    });
+
     if (cdBtn) cdBtn.addEventListener("click", openCdModal);
     if (cdClose) cdClose.addEventListener("click", closeCdModal);
     if (cdBackdrop) {
@@ -1552,13 +1563,6 @@
         showToast("Sesión cerrada.");
       });
     }
-
-    window.oasisCD = {
-      getSession,
-      openModal: openCdModal,
-      closeModal: closeCdModal,
-      apiUrl: PORTAL_API_URL
-    };
 
     updateCdUI();
 
