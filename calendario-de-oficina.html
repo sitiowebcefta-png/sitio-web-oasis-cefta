@@ -265,6 +265,7 @@
     padding: 6px 14px;
     border-radius: 999px;
   }
+  .oasis-ofi-soon-pill.open { background: #dcfce7; color: #166534; }
   .oasis-ofi-soon-pill.amber { background: #fef3c7; color: #92400e; }
   .oasis-ofi-soon-pill.burgundy { background: #fdf2f3; color: var(--oasis-burgundy); }
   .oasis-ofi-soon-dot {
@@ -475,8 +476,10 @@
             <select id="oofi-status-mode" class="oofi-select">
               <option value="soon">Próximamente • Ciclo lectivo 2027</option>
               <option value="recess">Receso / Guardias suspendidas</option>
-              <option value="active">Guardias activas</option>
+              <option value="active">Guardias activas (según turnos y hora)</option>
               <option value="special">Guardia especial</option>
+              <option value="open">Abierta ahora (forzar abierta)</option>
+              <option value="closed">Cerrada por hoy (forzar cerrada)</option>
             </select>
           </div>
           <div class="oofi-field">
@@ -642,7 +645,9 @@
       soon: { label: "Próximamente • Ciclo lectivo 2027", cls: "" },
       recess: { label: "Receso • Guardias suspendidas", cls: "amber" },
       active: { label: "Guardias activas", cls: "" },
-      special: { label: "Guardia especial", cls: "burgundy" }
+      special: { label: "Guardia especial", cls: "burgundy" },
+      open: { label: "Abierta ahora", cls: "open" },
+      closed: { label: "Cerrada por hoy", cls: "amber" }
     };
 
     const SEED_TRAMITES = [
@@ -667,6 +672,8 @@
     };
 
     let currentSession = null;
+    let adminFormsRendered = false;
+    let adminDirty = false;
 
     function esc(str) {
       return String(str || "")
@@ -700,7 +707,11 @@
     }
 
     function detectExistingSession() {
-      const candidates = [window.oasisSession, window.oasisCD && window.oasisCD.session];
+      const candidates = [
+        window.oasisCD && typeof window.oasisCD.getSession === "function" ? window.oasisCD.getSession() : null,
+        window.oasisSession,
+        window.oasisCD && window.oasisCD.session
+      ];
       for (const s of candidates) {
         if (s && !Number.isNaN(getMemberId(s))) return s;
       }
@@ -714,6 +725,45 @@
         } catch (_) {}
       }
       return null;
+    }
+
+    function getCordobaNow() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Argentina/Cordoba",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(new Date());
+        const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+        const dayMap = { Mon: "Lunes", Tue: "Martes", Wed: "Miércoles", Thu: "Jueves", Fri: "Viernes" };
+        const hour = parseInt(map.hour, 10) % 24;
+        const mins = hour * 60 + parseInt(map.minute, 10);
+        return { day: dayMap[map.weekday] || "", mins };
+      } catch (_) {
+        const now = new Date();
+        const dayMap = { 1: "Lunes", 2: "Martes", 3: "Miércoles", 4: "Jueves", 5: "Viernes" };
+        return { day: dayMap[now.getDay()] || "", mins: now.getHours() * 60 + now.getMinutes() };
+      }
+    }
+
+    function parseTimeRange(str) {
+      const m = String(str || "").match(/(\d{1,2}):(\d{2})\s*(?:a|-|–|—|al)\s*(\d{1,2}):(\d{2})/i);
+      if (!m) return null;
+      const start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      const end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+      return { start, end };
+    }
+
+    function isShiftOpenNow(shifts) {
+      const now = getCordobaNow();
+      if (!now.day) return false;
+      return (shifts || []).some(s => {
+        if (s.day !== now.day) return false;
+        const range = parseTimeRange(s.time);
+        return range && now.mins >= range.start && now.mins <= range.end;
+      });
     }
 
     function renderAll() {
@@ -735,7 +785,13 @@
       }
 
       // Estado y ubicación
-      const st = STATUS_MAP[state.statusMode] || STATUS_MAP.soon;
+      const mode = state.statusMode || "soon";
+      let st = STATUS_MAP[mode] || STATUS_MAP.soon;
+      if (mode === "active") {
+        st = isShiftOpenNow(state.shifts)
+          ? { label: "Abierta ahora • Guardia activa", cls: "open" }
+          : { label: "Guardias activas • Fuera de horario", cls: "amber" };
+      }
       const pill = document.getElementById("oofi-status-pill");
       pill.className = "oasis-ofi-soon-pill" + (st.cls ? ` ${st.cls}` : "");
       document.getElementById("oofi-status-label").textContent = st.label;
@@ -805,8 +861,9 @@
       });
     }
 
-    function renderAdminLists() {
+    function renderAdminLists(force = false) {
       if (!canEdit(currentSession)) return;
+      if (!force && (adminDirty || adminFormsRendered)) return;
 
       document.getElementById("oofi-status-mode").value = state.statusMode || "soon";
       document.getElementById("oofi-grid-title").value = state.gridTitle || "";
@@ -830,6 +887,7 @@
         const bEdit = document.createElement("button");
         bEdit.type = "button"; bEdit.className = "oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm"; bEdit.textContent = "Editar";
         bEdit.onclick = () => {
+          adminDirty = true;
           document.getElementById("oofi-turno-id").value = s.id;
           document.getElementById("oofi-turno-dia").value = s.day;
           document.getElementById("oofi-turno-hora").value = s.time;
@@ -840,7 +898,7 @@
         bDel.type = "button"; bDel.className = "oasis-ofi-btn oasis-ofi-btn-danger oasis-ofi-btn-sm"; bDel.textContent = "Borrar";
         bDel.onclick = () => {
           state.shifts = state.shifts.filter(x => x.id !== s.id);
-          renderAll(); renderAdminLists(); persistOffice("delete_office_shift", { id: s.id });
+          renderAll(); renderAdminLists(true); persistOffice("delete_office_shift", { id: s.id });
         };
         btns.append(bEdit, bDel);
         row.appendChild(btns);
@@ -858,6 +916,7 @@
         const bEdit = document.createElement("button");
         bEdit.type = "button"; bEdit.className = "oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm"; bEdit.textContent = "Editar";
         bEdit.onclick = () => {
+          adminDirty = true;
           document.getElementById("oofi-tramite-id").value = t.id;
           document.getElementById("oofi-tramite-title").value = t.title;
           document.getElementById("oofi-tramite-req").value = t.req || "";
@@ -867,7 +926,7 @@
         bDel.type = "button"; bDel.className = "oasis-ofi-btn oasis-ofi-btn-danger oasis-ofi-btn-sm"; bDel.textContent = "Borrar";
         bDel.onclick = () => {
           state.tramites = state.tramites.filter(x => x.id !== t.id);
-          renderAll(); renderAdminLists(); persistOffice("save_office");
+          renderAll(); renderAdminLists(true); persistOffice("save_office");
         };
         btns.append(bEdit, bDel);
         row.appendChild(btns);
@@ -884,27 +943,41 @@
         bDel.type = "button"; bDel.className = "oasis-ofi-btn oasis-ofi-btn-danger oasis-ofi-btn-sm"; bDel.textContent = "Borrar";
         bDel.onclick = () => {
           state.exceptions = state.exceptions.filter(x => x.id !== ex.id);
-          renderAll(); renderAdminLists(); persistOffice("save_office");
+          renderAll(); renderAdminLists(true); persistOffice("save_office");
         };
         row.appendChild(bDel);
         eList.appendChild(row);
       });
+
+      adminFormsRendered = true;
     }
 
     const adminBox = document.getElementById("oofi-admin-box");
     const adminUser = document.getElementById("oofi-admin-user");
     const adminStatus = document.getElementById("oofi-admin-status");
 
+    if (adminBox) {
+      const markDirty = () => {
+        adminDirty = true;
+        if (adminStatus) adminStatus.textContent = "Cambios sin guardar";
+      };
+      adminBox.addEventListener("input", markDirty);
+      adminBox.addEventListener("change", markDirty);
+    }
+
     function syncSessionUI(session) {
       currentSession = session || null;
       if (canEdit(currentSession)) {
+        const info = currentSession.member || currentSession;
         adminBox.classList.add("show");
         adminBox.style.display = "block";
-        adminUser.textContent = `${currentSession.name || "Conducción"} (${currentSession.role || "CD"})`;
-        renderAdminLists();
+        adminUser.textContent = `${info.name || "Conducción"} (${info.area || info.role || "CD"})`;
+        if (!adminFormsRendered) renderAdminLists(true);
       } else {
         adminBox.classList.remove("show");
         adminBox.style.display = "none";
+        adminFormsRendered = false;
+        adminDirty = false;
       }
     }
 
@@ -941,6 +1014,7 @@
           })
         });
         const data = await res.json().catch(() => ({}));
+        adminDirty = false;
         if (res.ok && data.ok !== false) {
           if (adminStatus) adminStatus.textContent = "Guardado ✓";
           showToast("Cambios guardados");
@@ -949,6 +1023,7 @@
           showToast("Guardado local en este navegador");
         }
       } catch (_) {
+        adminDirty = false;
         if (adminStatus) adminStatus.textContent = "Sin conexión API (local)";
       }
     }
@@ -984,7 +1059,7 @@
       const idx = state.shifts.findIndex(x => x.id === id);
       if (idx >= 0) state.shifts[idx] = item; else state.shifts.push(item);
       e.target.reset(); document.getElementById("oofi-turno-id").value = "";
-      renderAll(); renderAdminLists(); persistOffice("save_office");
+      renderAll(); renderAdminLists(true); persistOffice("save_office");
     });
     document.getElementById("oofi-turno-cancel").addEventListener("click", () => {
       document.getElementById("oofi-form-turno").reset(); document.getElementById("oofi-turno-id").value = "";
@@ -1002,7 +1077,7 @@
       const idx = state.tramites.findIndex(x => x.id === id);
       if (idx >= 0) state.tramites[idx] = item; else state.tramites.push(item);
       e.target.reset(); document.getElementById("oofi-tramite-id").value = "";
-      renderAll(); renderAdminLists(); persistOffice("save_office");
+      renderAll(); renderAdminLists(true); persistOffice("save_office");
     });
     document.getElementById("oofi-tramite-cancel").addEventListener("click", () => {
       document.getElementById("oofi-form-tramite").reset(); document.getElementById("oofi-tramite-id").value = "";
@@ -1016,10 +1091,11 @@
         reason: document.getElementById("oofi-exc-motivo").value.trim()
       });
       e.target.reset();
-      renderAll(); renderAdminLists(); persistOffice("save_office");
+      renderAll(); renderAdminLists(true); persistOffice("save_office");
     });
 
     async function fetchOffice() {
+      if (adminDirty) return;
       try {
         const res = await fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
@@ -1034,7 +1110,8 @@
             tramites: Array.isArray(payload.tramites) && payload.tramites.length ? payload.tramites : SEED_TRAMITES.slice(),
             exceptions: Array.isArray(payload.exceptions) ? payload.exceptions : state.exceptions
           };
-          renderAll(); renderAdminLists();
+          renderAll();
+          if (!adminFormsRendered) renderAdminLists(true);
         }
       } catch (_) {}
     }
