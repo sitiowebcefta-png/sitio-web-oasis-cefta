@@ -179,6 +179,8 @@
     .orec-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
     .orec-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 16px; font-size: 0.86rem; }
     .orec-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
+    .orec-btn-danger-out { background: transparent; border-color: #b91c1c; color: #b91c1c; padding: 7px 12px; font-size: 0.82rem; }
+    .orec-btn-danger-out:hover { background: #b91c1c; color: #fff; }
 
     /* ENCABEZADOS */
     .orec-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
@@ -187,11 +189,31 @@
     .orec-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
     .orec-sub { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
 
+    /* BANNER DE CONVOCATORIA EN VIVO */
+    .orec-conv-banner {
+      display: none;
+      margin: 0 auto 24px auto;
+      max-width: 960px;
+      background: #eaf4f2;
+      border: 1px solid #99d5ca;
+      border-left: 5px solid var(--oasis-green);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: none;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      color: var(--oasis-green-dark);
+    }
+    .orec-conv-banner.show { display: flex; }
+
     /* AGENDA DE PRÓXIMOS ENCUENTROS */
     .orec-agenda-card {
       background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 18px;
       padding: 24px 20px; text-align: left; transition: transform 0.22s ease, box-shadow 0.22s ease;
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
     .orec-agenda-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
     .orec-agenda-tag {
@@ -200,8 +222,9 @@
       text-transform: uppercase; letter-spacing: 0.04em;
     }
     .orec-agenda-tag.green { background: #eaf4f2; color: var(--oasis-green); }
-    .orec-agenda-card h3 { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--oasis-text); }
+    .orec-agenda-card h3 { margin: 6px 0 6px 0; font-size: 1.12rem; font-weight: 800; color: var(--oasis-text); }
     .orec-agenda-card p { margin: 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.5; }
+    .orec-agenda-meta { font-size: 0.82rem; font-weight: 700; color: var(--oasis-green-dark); margin-top: 8px; }
 
     /* GRILLAS */
     .orec-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -233,6 +256,29 @@
       border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 8px;
     }
     .orec-pill.green { background: #eaf4f2; color: var(--oasis-green); }
+
+    /* PANEL ADMIN */
+    .orec-field {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--oasis-text);
+    }
+    .orec-field:focus {
+      outline: none;
+      border-color: var(--oasis-burgundy);
+      box-shadow: 0 0 0 3px rgba(122,14,25,0.12);
+    }
+    .orec-admin-list { margin-top: 14px; display: grid; gap: 10px; max-height: 340px; overflow-y: auto; }
+    .orec-admin-row {
+      background: #fff; border: 1px solid var(--oasis-border); border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center;
+    }
+    .orec-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* PESTAÑAS INTERACTIVAS */
     .orec-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
@@ -373,21 +419,35 @@
           <p class="orec-sub">Sumate a las actividades abiertas. Las fechas exactas se confirman por el Canal de WhatsApp y en nuestro Calendario.</p>
         </div>
 
-        <div class="orec-grid-3 orec-reveal">
-          <div class="orec-agenda-card">
-            <span class="orec-agenda-tag green">Comunidad</span>
-            <h3>🧉 Mateada de Integración</h3>
-            <p>Encuentro intercarreras en el patio para compartir mates, charlas y dar la bienvenida a ingresantes y cursantes.</p>
+        <div class="orec-conv-banner" id="orec-conv-banner">
+          <div>
+            <span class="orec-agenda-tag green" id="orec-conv-tag">Convocatoria abierta</span>
+            <div style="margin-top:6px; font-weight:700;" id="orec-conv-text"></div>
           </div>
-          <div class="orec-agenda-card">
-            <span class="orec-agenda-tag">Deportes UPC</span>
-            <h3>⚽ Torneo relámpago FTA</h3>
-            <p>Convocatoria abierta para armar equipos y conformar los planteles representativos de fútbol y vóley.</p>
+          <a id="orec-conv-link" href="#" target="_blank" rel="noopener noreferrer" class="orec-btn orec-btn-green" style="display:none;">Inscribirme →</a>
+        </div>
+
+        <div class="orec-grid-3 orec-reveal" id="orec-agenda-grid">
+          <div class="orec-agenda-card orec-base-agenda">
+            <div>
+              <span class="orec-agenda-tag green">Comunidad</span>
+              <h3>🧉 Mateada de Integración</h3>
+              <p>Encuentro intercarreras en el patio para compartir mates, charlas y dar la bienvenida a ingresantes y cursantes.</p>
+            </div>
           </div>
-          <div class="orec-agenda-card">
-            <span class="orec-agenda-tag green">Cultura</span>
-            <h3>🎸 Música en el recreo</h3>
-            <p>Espacio acústico abierto para estudiantes músicos, bandas y artistas en los pasillos y patios de la facultad.</p>
+          <div class="orec-agenda-card orec-base-agenda">
+            <div>
+              <span class="orec-agenda-tag">Deportes UPC</span>
+              <h3>⚽ Torneo relámpago FTA</h3>
+              <p>Convocatoria abierta para armar equipos y conformar los planteles representativos de fútbol y vóley.</p>
+            </div>
+          </div>
+          <div class="orec-agenda-card orec-base-agenda">
+            <div>
+              <span class="orec-agenda-tag green">Cultura</span>
+              <h3>🎸 Música en el recreo</h3>
+              <p>Espacio acústico abierto para estudiantes músicos, bandas y artistas en los pasillos y patios de la facultad.</p>
+            </div>
           </div>
         </div>
 
@@ -476,7 +536,6 @@
         </div>
 
         <div class="orec-grid-3 orec-reveal">
-          <!-- Módulo A -->
           <div class="orec-card" id="penas-mateadas">
             <div>
               <span class="orec-pill">Módulo A • Comunidad</span>
@@ -488,7 +547,6 @@
             </div>
           </div>
 
-          <!-- Módulo B -->
           <div class="orec-card green" id="deporte-universitario">
             <div>
               <span class="orec-pill green">Módulo B • Deporte</span>
@@ -501,7 +559,6 @@
             </div>
           </div>
 
-          <!-- Módulo C -->
           <div class="orec-card" id="expresion-artistica">
             <div>
               <span class="orec-pill">Módulo C • Cultura</span>
@@ -548,6 +605,82 @@
       </div>
     </section>
 
+    <!-- PANEL EDITABLE EN VIVO • RECREACIÓN Y CULTURA (SOLO CD 101 / 102 / 104) -->
+    <section class="orec-sec orec-sec-white" id="rec-live-admin" style="display:none; border-top: 2px dashed var(--oasis-burgundy);">
+      <div class="orec-container">
+        <div class="orec-head">
+          <span class="orec-eyebrow">Gestión en vivo • Comisión Directiva</span>
+          <h2 class="orec-title">Panel editable de Recreación y Cultura</h2>
+          <p class="orec-sub" id="rec-admin-who">Sesión activa</p>
+        </div>
+
+        <div class="orec-grid-3">
+          <!-- 1. Agenda -->
+          <div class="orec-card">
+            <div>
+              <span class="orec-pill" id="rec-agenda-pill">Nuevo encuentro</span>
+              <h3 id="rec-agenda-heading">Agenda de encuentros</h3>
+              <input type="hidden" id="rec-agenda-id">
+              <div style="display:grid; gap:9px; margin-top:8px;">
+                <input id="rec-agenda-title" class="orec-field" type="text" placeholder="Título (ej: Peña Folklórica FTA)">
+                <select id="rec-agenda-category" class="orec-field">
+                  <option value="Comunidad">Comunidad</option>
+                  <option value="Deportes UPC">Deportes UPC</option>
+                  <option value="Cultura">Cultura</option>
+                </select>
+                <input id="rec-agenda-fecha" class="orec-field" type="text" placeholder="Fecha y hora (ej: Vie 20/03 • 17:30 hs)">
+                <input id="rec-agenda-lugar" class="orec-field" type="text" placeholder="Lugar (ej: Patio Central FTA)">
+                <textarea id="rec-agenda-desc" class="orec-field" rows="2" placeholder="Descripción breve"></textarea>
+                <input id="rec-agenda-link" class="orec-field" type="url" placeholder="Enlace opcional de inscripción (https://...)">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="orec-btn orec-btn-burgundy" id="rec-agenda-save" style="flex:1;">Guardar encuentro</button>
+                  <button type="button" class="orec-btn orec-btn-out-b" id="rec-agenda-cancel" style="display:none;">Cancelar</button>
+                </div>
+              </div>
+              <div class="orec-admin-list" id="rec-agenda-admin-list"></div>
+            </div>
+          </div>
+
+          <!-- 2. Convocatoria -->
+          <div class="orec-card green">
+            <div>
+              <span class="orec-pill green">Convocatoria</span>
+              <h3>Inscripciones y avisos</h3>
+              <div style="display:grid; gap:9px; margin-top:8px;">
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:700;">
+                  <input type="checkbox" id="rec-conv-active"> Mostrar convocatoria activa
+                </label>
+                <input id="rec-conv-tag" class="orec-field" type="text" placeholder="Etiqueta (ej: Deportes UPC / Cultura)">
+                <textarea id="rec-conv-text" class="orec-field" rows="3" placeholder="Texto de la convocatoria"></textarea>
+                <input id="rec-conv-link" class="orec-field" type="url" placeholder="Enlace del formulario (https://...)">
+                <button type="button" class="orec-btn orec-btn-green" id="rec-conv-save">Guardar convocatoria</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. FAQs -->
+          <div class="orec-card">
+            <div>
+              <span class="orec-pill" id="rec-faq-pill">Nueva FAQ</span>
+              <h3 id="rec-faq-heading">Preguntas frecuentes</h3>
+              <input type="hidden" id="rec-faq-id">
+              <div style="display:grid; gap:9px; margin-top:8px;">
+                <input id="rec-faq-q" class="orec-field" type="text" placeholder="Pregunta">
+                <textarea id="rec-faq-a" class="orec-field" rows="2" placeholder="Respuesta"></textarea>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="orec-btn orec-btn-out-b" id="rec-faq-save" style="flex:1;">Publicar FAQ</button>
+                  <button type="button" class="orec-btn orec-btn-out-g" id="rec-faq-cancel" style="display:none;">Cancelar</button>
+                </div>
+              </div>
+              <div class="orec-admin-list" id="rec-faq-admin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="rec-admin-msg" style="margin-top:14px; font-weight:700; color:var(--oasis-burgundy); text-align:center;"></div>
+      </div>
+    </section>
+
     <!-- CONTACTO -->
     <section class="orec-sec orec-sec-dark">
       <div class="orec-container">
@@ -588,6 +721,7 @@
   <script>
     (function () {
       const WHATSAPP_NUMBER = "+54 9 351 786-8570";
+      const ALLOWED_IDS = [101, 102, 104];
 
       const toast = document.getElementById("orec-toast");
       let toastTimer;
@@ -636,7 +770,7 @@
         reveals.forEach(el => el.classList.add("visible"));
       }
 
-      // 3. Pestañas (Estatuto / Lineamientos)
+      // 3. Pestañas
       const tabs = document.querySelectorAll("#orec-tabs .orec-tab");
       const panels = {
         estatuto: document.getElementById("panel-estatuto"),
@@ -652,29 +786,287 @@
         });
       });
 
-      // 4. Acordeón FAQ + Buscador
-      document.querySelectorAll(".orec-faq-q").forEach(btn => {
-        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
-      });
+      // 4. FAQ + Buscador
+      const faqList = document.getElementById("orec-faq-list");
+      function bindFaq(item) {
+        const btn = item.querySelector(".orec-faq-q");
+        if (btn) btn.addEventListener("click", () => item.classList.toggle("open"));
+      }
+      document.querySelectorAll("#orec-faq-list .orec-faq-item").forEach(bindFaq);
       const faqInput = document.getElementById("orec-faq-input");
-      const faqItems = document.querySelectorAll("#orec-faq-list .orec-faq-item");
-      if (faqInput) {
+      if (faqInput && faqList) {
         faqInput.addEventListener("input", () => {
           const q = faqInput.value.trim().toLowerCase();
-          faqItems.forEach(item => {
-            const match = !q || item.textContent.toLowerCase().includes(q);
-            item.classList.toggle("hidden", !match);
+          faqList.querySelectorAll(".orec-faq-item").forEach(item => {
+            item.classList.toggle("hidden", Boolean(q) && !item.textContent.toLowerCase().includes(q));
           });
         });
       }
 
       // 5. Copiar WhatsApp y Dirección
-      const waTop = document.getElementById("orec-copy-wa-top");
-      const waBot = document.getElementById("orec-copy-wa-bot");
-      const copyAddr = document.getElementById("orec-copy-addr");
-      if (waTop) waTop.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-      if (waBot) waBot.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-      if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+      document.getElementById("orec-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+      document.getElementById("orec-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+      document.getElementById("orec-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+
+      // 6. Sincronización en vivo con api/portal.js (module=rec)
+      const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+      const adminSec = document.getElementById("rec-live-admin");
+      const adminWho = document.getElementById("rec-admin-who");
+      const adminMsg = document.getElementById("rec-admin-msg");
+      const agendaGrid = document.getElementById("orec-agenda-grid");
+
+      function createAdminRow(title, subtitle, onEdit, onDelete) {
+        const row = document.createElement("div");
+        row.className = "orec-admin-row";
+        const info = document.createElement("div");
+        const st = document.createElement("strong"); st.textContent = title || "";
+        const sub = document.createElement("div"); sub.style.cssText = "font-size:0.78rem; color:var(--oasis-muted);"; sub.textContent = subtitle || "";
+        info.append(st, sub);
+        const act = document.createElement("div"); act.className = "orec-admin-actions";
+        if (onEdit) {
+          const bEdit = document.createElement("button"); bEdit.type = "button"; bEdit.className = "orec-btn orec-btn-out-g"; bEdit.textContent = "Editar";
+          bEdit.addEventListener("click", onEdit); act.appendChild(bEdit);
+        }
+        const bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "orec-btn orec-btn-danger-out"; bDel.textContent = "Borrar";
+        bDel.addEventListener("click", onDelete); act.appendChild(bDel);
+        row.append(info, act);
+        return row;
+      }
+
+      function resetAgendaForm() {
+        document.getElementById("rec-agenda-id").value = "";
+        document.getElementById("rec-agenda-title").value = "";
+        document.getElementById("rec-agenda-category").value = "Comunidad";
+        document.getElementById("rec-agenda-fecha").value = "";
+        document.getElementById("rec-agenda-lugar").value = "";
+        document.getElementById("rec-agenda-desc").value = "";
+        document.getElementById("rec-agenda-link").value = "";
+        document.getElementById("rec-agenda-pill").textContent = "Nuevo encuentro";
+        document.getElementById("rec-agenda-heading").textContent = "Agenda de encuentros";
+        document.getElementById("rec-agenda-save").textContent = "Guardar encuentro";
+        document.getElementById("rec-agenda-cancel").style.display = "none";
+      }
+
+      function resetFaqForm() {
+        document.getElementById("rec-faq-id").value = "";
+        document.getElementById("rec-faq-q").value = "";
+        document.getElementById("rec-faq-a").value = "";
+        document.getElementById("rec-faq-pill").textContent = "Nueva FAQ";
+        document.getElementById("rec-faq-heading").textContent = "Preguntas frecuentes";
+        document.getElementById("rec-faq-save").textContent = "Publicar FAQ";
+        document.getElementById("rec-faq-cancel").style.display = "none";
+      }
+
+      function renderRecLive(payload) {
+        const conv = payload?.convocatoria || {};
+        const banner = document.getElementById("orec-conv-banner");
+        const tag = document.getElementById("orec-conv-tag");
+        const text = document.getElementById("orec-conv-text");
+        const link = document.getElementById("orec-conv-link");
+        if (banner) {
+          const show = Boolean(conv.active && conv.text);
+          banner.classList.toggle("show", show);
+          if (tag) tag.textContent = conv.tag || "Convocatoria abierta";
+          if (text) text.textContent = conv.text || "";
+          if (link) {
+            if (conv.link) { link.href = conv.link; link.style.display = "inline-flex"; }
+            else link.style.display = "none";
+          }
+        }
+        document.getElementById("rec-conv-active").checked = Boolean(conv.active);
+        document.getElementById("rec-conv-tag").value = conv.tag || "";
+        document.getElementById("rec-conv-text").value = conv.text || "";
+        document.getElementById("rec-conv-link").value = conv.link || "";
+
+        const agenda = Array.isArray(payload?.agenda) ? payload.agenda : [];
+        if (agendaGrid) {
+          agendaGrid.querySelectorAll(".orec-dyn-agenda").forEach(n => n.remove());
+          agenda.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "orec-agenda-card orec-dyn-agenda";
+            const top = document.createElement("div");
+            const badge = document.createElement("span");
+            badge.className = "orec-agenda-tag" + (item.category === "Deportes UPC" ? "" : " green");
+            badge.textContent = item.category || "Comunidad";
+            const h3 = document.createElement("h3");
+            h3.textContent = item.title || "";
+            const p = document.createElement("p");
+            p.textContent = item.desc || "";
+            top.append(badge, h3, p);
+
+            if (item.fecha || item.lugar) {
+              const meta = document.createElement("div");
+              meta.className = "orec-agenda-meta";
+              meta.textContent = [item.fecha, item.lugar].filter(Boolean).join(" • ");
+              top.appendChild(meta);
+            }
+            card.appendChild(top);
+
+            if (item.link) {
+              const a = document.createElement("a");
+              a.href = item.link;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.className = "orec-btn orec-btn-out-g";
+              a.textContent = "Inscribirme →";
+              card.appendChild(a);
+            }
+            agendaGrid.prepend(card);
+          });
+        }
+
+        const agendaAdmin = document.getElementById("rec-agenda-admin-list");
+        agendaAdmin.replaceChildren();
+        agenda.forEach(item => {
+          agendaAdmin.appendChild(createAdminRow(
+            item.title,
+            `${item.category || "Comunidad"}${item.fecha ? " • " + item.fecha : ""}`,
+            () => {
+              document.getElementById("rec-agenda-id").value = item.id || "";
+              document.getElementById("rec-agenda-title").value = item.title || "";
+              document.getElementById("rec-agenda-category").value = item.category || "Comunidad";
+              document.getElementById("rec-agenda-fecha").value = item.fecha || "";
+              document.getElementById("rec-agenda-lugar").value = item.lugar || "";
+              document.getElementById("rec-agenda-desc").value = item.desc || "";
+              document.getElementById("rec-agenda-link").value = item.link || "";
+              document.getElementById("rec-agenda-pill").textContent = "Editando";
+              document.getElementById("rec-agenda-heading").textContent = "Reeditar encuentro";
+              document.getElementById("rec-agenda-save").textContent = "Guardar cambios";
+              document.getElementById("rec-agenda-cancel").style.display = "inline-flex";
+            },
+            async () => {
+              if (!confirm(`¿Borrar encuentro "${item.title}"?`)) return;
+              const ok = await saveRec("rec_delete_agenda", { id: item.id });
+              if (ok && document.getElementById("rec-agenda-id").value === String(item.id)) resetAgendaForm();
+            }
+          ));
+        });
+
+        const extraFaqs = Array.isArray(payload?.faqs) ? payload.faqs : [];
+        const faqAdmin = document.getElementById("rec-faq-admin-list");
+        faqAdmin.replaceChildren();
+        extraFaqs.forEach(f => {
+          faqAdmin.appendChild(createAdminRow(
+            f.q,
+            "FAQ publicada",
+            () => {
+              document.getElementById("rec-faq-id").value = f.id || "";
+              document.getElementById("rec-faq-q").value = f.q || "";
+              document.getElementById("rec-faq-a").value = f.a || "";
+              document.getElementById("rec-faq-pill").textContent = "Editando";
+              document.getElementById("rec-faq-heading").textContent = "Reeditar FAQ";
+              document.getElementById("rec-faq-save").textContent = "Guardar cambios";
+              document.getElementById("rec-faq-cancel").style.display = "inline-flex";
+            },
+            async () => {
+              if (!confirm(`¿Borrar pregunta "${f.q}"?`)) return;
+              const ok = await saveRec("rec_delete_faq", { id: f.id });
+              if (ok && document.getElementById("rec-faq-id").value === String(f.id)) resetFaqForm();
+            }
+          ));
+        });
+
+        if (faqList) {
+          faqList.querySelectorAll(".rec-dyn-faq").forEach(n => n.remove());
+          extraFaqs.forEach(f => {
+            const item = document.createElement("div"); item.className = "orec-faq-item rec-dyn-faq";
+            const btn = document.createElement("button"); btn.type = "button"; btn.className = "orec-faq-q";
+            btn.append(document.createTextNode((f.q || "") + " "));
+            const icon = document.createElement("span"); icon.className = "icon"; icon.textContent = "+";
+            btn.appendChild(icon);
+            const ans = document.createElement("div"); ans.className = "orec-faq-a"; ans.textContent = f.a || "";
+            item.append(btn, ans); bindFaq(item); faqList.appendChild(item);
+          });
+        }
+      }
+
+      async function loadRecLive() {
+        try {
+          const res = await fetch(`${apiUrl}?module=rec`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.ok) renderRecLive(data.data || {});
+        } catch (_) {}
+      }
+
+      function syncSession() {
+        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+        const canEdit = Boolean(s && s.member && ALLOWED_IDS.includes(Number(s.member.id)));
+        if (adminSec) adminSec.style.display = canEdit ? "block" : "none";
+        if (adminWho && canEdit) adminWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
+      }
+
+      async function saveRec(action, extra) {
+        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+        if (!s || !s.member) {
+          if (adminMsg) adminMsg.textContent = "Iniciá sesión en el Portal CD para editar.";
+          showToast("Sin sesión activa.");
+          return false;
+        }
+        if (adminMsg) adminMsg.textContent = "Guardando...";
+        try {
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action, module: "rec", memberId: s.member.id, pin: s.pin, ...extra })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            if (adminMsg) adminMsg.textContent = data.error || "No se pudo guardar.";
+            showToast(data.error || "Error al guardar.");
+            return false;
+          }
+          if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
+          showToast("Cambios guardados en vivo.");
+          await loadRecLive();
+          return true;
+        } catch (_) {
+          if (adminMsg) adminMsg.textContent = "Error de red al guardar.";
+          showToast("Error de red.");
+          return false;
+        }
+      }
+
+      document.getElementById("rec-agenda-save")?.addEventListener("click", async () => {
+        const id = document.getElementById("rec-agenda-id").value.trim();
+        const title = document.getElementById("rec-agenda-title").value.trim();
+        const category = document.getElementById("rec-agenda-category").value;
+        const fecha = document.getElementById("rec-agenda-fecha").value.trim();
+        const lugar = document.getElementById("rec-agenda-lugar").value.trim();
+        const desc = document.getElementById("rec-agenda-desc").value.trim();
+        const link = document.getElementById("rec-agenda-link").value.trim();
+        if (!title || !desc) { showToast("Completá título y descripción."); return; }
+        const ok = await saveRec("rec_save_agenda", { evento: { id, title, category, fecha, lugar, desc, link } });
+        if (ok) resetAgendaForm();
+      });
+      document.getElementById("rec-agenda-cancel")?.addEventListener("click", resetAgendaForm);
+
+      document.getElementById("rec-conv-save")?.addEventListener("click", async () => {
+        await saveRec("rec_set_convocatoria", {
+          convocatoria: {
+            active: document.getElementById("rec-conv-active").checked,
+            tag: document.getElementById("rec-conv-tag").value.trim(),
+            text: document.getElementById("rec-conv-text").value.trim(),
+            link: document.getElementById("rec-conv-link").value.trim()
+          }
+        });
+      });
+
+      document.getElementById("rec-faq-save")?.addEventListener("click", async () => {
+        const id = document.getElementById("rec-faq-id").value.trim();
+        const q = document.getElementById("rec-faq-q").value.trim();
+        const a = document.getElementById("rec-faq-a").value.trim();
+        if (!q || !a) { showToast("Completá pregunta y respuesta."); return; }
+        const ok = id
+          ? await saveRec("rec_update_faq", { faq: { id, q, a } })
+          : await saveRec("rec_add_faq", { faq: { q, a } });
+        if (ok) resetFaqForm();
+      });
+      document.getElementById("rec-faq-cancel")?.addEventListener("click", resetFaqForm);
+
+      window.addEventListener("oasis:session-change", syncSession);
+      syncSession();
+      loadRecLive();
     })();
   </script>
 </body>
