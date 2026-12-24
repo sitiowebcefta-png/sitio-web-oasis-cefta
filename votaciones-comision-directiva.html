@@ -1357,10 +1357,36 @@
     window.OASIS_VOT_CD_EDITOR = { open: openEditor };
     window.addEventListener("oasis:open-vot-cd-editor", openEditor);
 
+    // Fallback seguro: asegura que el botón ✏️ Editar aparezca para 101 y 102
+    // incluso si layout.js quedó en caché o la ruta no coincide exactamente.
+    function ensureCdEditButton(session) {
+      const btn = document.getElementById("oh-btn-edit-page");
+      if (!btn) return;
+      const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+      const id = Number(s?.member?.id || 0);
+      const allowed = EXEC_SET.has(id);
+      btn.style.display = allowed ? "inline-flex" : "none";
+      if (!btn.dataset.vcdBound) {
+        btn.dataset.vcdBound = "1";
+        btn.addEventListener("click", () => {
+          if (window.OASIS_VOT_CD_EDITOR && typeof window.OASIS_VOT_CD_EDITOR.open === "function") {
+            window.OASIS_VOT_CD_EDITOR.open();
+          }
+        });
+      }
+    }
+
+    if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+      window.oasisCD.onSessionChange(ensureCdEditButton);
+    } else {
+      window.addEventListener("oasis:session-change", (e) => ensureCdEditButton(e.detail));
+      window.addEventListener("load", () => ensureCdEditButton());
+    }
+
     renderCdPage();
     loadCdVotData();
     loadActasLinked();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
-<script src="layout.js"></script>
+<script src="layout.js?v=2"></script>
