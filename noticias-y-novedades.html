@@ -58,6 +58,7 @@
   }
   .onot-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
   .onot-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); }
+  .onot-dot.amber { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.28); }
   .onot-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
   .onot-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
   .onot-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 650px; }
@@ -171,6 +172,13 @@
     object-fit: contain;
     display: block;
     user-select: none;
+  }
+  .onot-slide-empty {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 24px;
+    text-align: center;
   }
   .onot-photo-nav {
     position: absolute;
@@ -310,6 +318,102 @@
   }
   .onot-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* MODAL DE EDICIÓN */
+  .onot-modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 9999;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .onot-modal-bg.open { display: flex; }
+  .onot-modal {
+    background: #fff; color: #1c1e21; width: 100%; max-width: 980px; max-height: 92vh;
+    overflow-y: auto; border-radius: 20px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.34);
+  }
+  .onot-modal-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;
+  }
+  .onot-modal h3 { margin: 0; font-size: 1.32rem; }
+  .onot-session-pill {
+    font-size: 0.82rem; color: #0d6355; background: #ecfdf5; border: 1px solid #a7f3d0;
+    padding: 8px 12px; border-radius: 10px; margin-bottom: 14px; font-weight: 700;
+  }
+  .onot-ed-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .onot-ed-tab {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff;
+    font-size: 0.86rem; font-weight: 700; color: #4b5563; cursor: pointer;
+  }
+  .onot-ed-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .onot-ed-panel { display: none; }
+  .onot-ed-panel.active { display: block; }
+
+  .onot-admin-card {
+    border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px; margin-bottom: 14px; background: #f9fafb;
+  }
+  .onot-admin-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .onot-grid-form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .onot-grid-form-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .onot-field { margin-bottom: 10px; }
+  .onot-field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: #374151; }
+  .onot-field input, .onot-field select, .onot-field textarea {
+    width: 100%; padding: 8px 11px; border: 1px solid #d1d5db; border-radius: 9px;
+    font-family: inherit; font-size: 0.86rem; background: #fff;
+  }
+  .onot-field textarea { min-height: 76px; resize: vertical; }
+
+  .onot-mini-btn {
+    padding: 5px 10px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff;
+    font-size: 0.76rem; font-weight: 700; cursor: pointer; color: #374151;
+  }
+  .onot-mini-btn:hover { background: #f3f4f6; }
+  .onot-mini-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+
+  /* 10 CASILLITAS DE FOTOS */
+  .onot-photos-header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin: 12px 0 8px 0; font-size: 0.82rem; font-weight: 800; color: #1c1e21;
+  }
+  .onot-photos-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .onot-photo-slot {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .onot-slot-head {
+    display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 800; color: var(--oasis-burgundy);
+  }
+  .onot-slot-actions { display: flex; gap: 3px; }
+  .onot-slot-btn {
+    width: 20px; height: 20px; border-radius: 5px; border: 1px solid #d1d5db;
+    background: #fff; font-size: 0.72rem; font-weight: 800; cursor: pointer; padding: 0; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .onot-slot-btn.del { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+  .onot-slot-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .onot-slot-preview {
+    width: 100%; height: 78px; border-radius: 7px; background: #f3f4f6;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    font-size: 0.72rem; font-weight: 700; color: #9ca3af; border: 1px dashed #d1d5db;
+  }
+  .onot-slot-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .onot-slot-input {
+    width: 100%; padding: 5px 7px; border: 1px solid #d1d5db; border-radius: 7px;
+    font-size: 0.72rem; font-family: inherit;
+  }
+
+  .onot-admin-footer {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid #e5e7eb;
+  }
+
   @media (max-width: 960px) {
     .onot-hero, .onot-dark-grid { text-align: center !important; }
     .onot-hero-grid, .onot-dark-grid, .onot-res-grid { grid-template-columns: 1fr; }
@@ -321,6 +425,8 @@
     .onot-news-prev { left: 4px; }
     .onot-news-next { right: 4px; }
     .onot-thumbs-strip { grid-template-columns: repeat(2, 1fr); }
+    .onot-photos-grid { grid-template-columns: repeat(2, 1fr); }
+    .onot-grid-form-2, .onot-grid-form-3 { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -332,7 +438,7 @@
         <div>
           <div class="onot-badges">
             <span class="onot-badge">Boletín oficial • Gestión OASIS</span>
-            <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="onot-live-pill">
+            <a href="calendario-de-oficina.html" class="onot-live-pill">
               <span class="onot-dot" id="onot-dot"></span>
               <span id="onot-dot-txt">Ver horarios de oficina</span>
             </a>
@@ -378,22 +484,8 @@
         <h2 class="onot-title">Resoluciones nuevas y vigentes</h2>
         <p class="onot-sub">Instrumentos promulgados por la conducción y el gabinete del CEFTA.</p>
       </div>
-      <div class="onot-res-grid">
-        <div class="onot-res-card">
-          <span class="onot-tag">Vigente</span>
-          <h3>Res. Conjunta N.º 01/2026</h3>
-          <p>Lineamientos directivos, circuito de doble firma en Finanzas y exigencia de comprobante fiscal formal.</p>
-        </div>
-        <div class="onot-res-card">
-          <span class="onot-tag">Oficina</span>
-          <h3>Res. de Puesta en Marcha de Sede</h3>
-          <p>Acondicionamiento, inventario y habilitación operativa del espacio físico del CEFTA para el ciclo lectivo.</p>
-        </div>
-        <div class="onot-res-card">
-          <span class="onot-tag">Próxima carga</span>
-          <h3>Nuevas Resoluciones 2026–2027</h3>
-          <p>Espacio reservado para incorporar las próximas resoluciones de Comisión Directiva y Cuerpo de Delegados.</p>
-        </div>
+      <div class="onot-res-grid" id="onot-res-grid">
+        <!-- Inyectado por JS -->
       </div>
     </div>
   </section>
@@ -421,9 +513,7 @@
       <div class="onot-news-carousel-wrap">
         <button type="button" class="onot-news-arrow onot-news-prev" id="onot-news-prev" aria-label="Noticia anterior">‹</button>
         <div class="onot-news-viewport">
-          <div class="onot-news-track" id="onot-news-track">
-            <!-- Inyectado por JS -->
-          </div>
+          <div class="onot-news-track" id="onot-news-track"></div>
         </div>
         <button type="button" class="onot-news-arrow onot-news-next" id="onot-news-next" aria-label="Siguiente noticia">›</button>
       </div>
@@ -463,42 +553,77 @@
     </div>
   </section>
 
+  <!-- MODAL DE EDICIÓN -->
+  <div class="onot-modal-bg" id="onot-modal-bg">
+    <div class="onot-modal">
+      <div class="onot-modal-head">
+        <h3>Editar Noticias y Resoluciones</h3>
+        <button type="button" class="onot-mini-btn" id="onot-close-x" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="onot-session-pill" id="onot-session-label">Sesión activa</div>
+
+      <div class="onot-ed-tabs">
+        <button type="button" class="onot-ed-tab active" data-ed-tab="noticias">Noticias del carrusel</button>
+        <button type="button" class="onot-ed-tab" data-ed-tab="resoluciones">Resoluciones vigentes</button>
+      </div>
+
+      <!-- TAB NOTICIAS -->
+      <div class="onot-ed-panel active" id="ed-panel-noticias">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <span style="font-size:0.84rem; color:#4b5563;">Cada noticia tiene <strong>10 casillitas fijas</strong> de fotos. Podés pegar un ID de Drive, un link de Google Drive o una URL directa de imagen.</span>
+          <button type="button" class="onot-btn onot-btn-green onot-btn-sm" id="ed-add-noticia">+ Nueva noticia</button>
+        </div>
+        <div id="ed-noticias-list"></div>
+      </div>
+
+      <!-- TAB RESOLUCIONES -->
+      <div class="onot-ed-panel" id="ed-panel-resoluciones">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <span style="font-size:0.84rem; color:#4b5563;">Editá las tarjetas de la sección <strong>Resoluciones nuevas y vigentes</strong>.</span>
+          <button type="button" class="onot-btn onot-btn-green onot-btn-sm" id="ed-add-res">+ Nueva resolución</button>
+        </div>
+        <div id="ed-res-list"></div>
+      </div>
+
+      <div class="onot-admin-footer">
+        <button type="button" class="onot-btn onot-btn-out-b onot-btn-sm" id="onot-close-modal">Cancelar</button>
+        <button type="button" class="onot-btn onot-btn-green onot-btn-sm" id="onot-save-btn">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
   <div class="onot-toast" id="onot-toast">¡Copiado!</div>
 </div>
 
+<script src="layout.js"></script>
 <script>
   (function () {
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const WHATSAPP_NUMBER = "+54 9 351 786-8570";
-    const toast = document.getElementById("onot-toast");
-    let toastTimer;
-    function showToast(msg) {
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
-    }
-    function copyText(text, msg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg));
+    const MAX_PHOTOS = 10;
+
+    const DEFAULT_RESOLUCIONES = [
+      {
+        tag: "Vigente",
+        title: "Res. Conjunta N.º 01/2026",
+        desc: "Lineamientos directivos, circuito de doble firma en Finanzas y exigencia de comprobante fiscal formal.",
+        link: ""
+      },
+      {
+        tag: "Oficina",
+        title: "Res. de Puesta en Marcha de Sede",
+        desc: "Acondicionamiento, inventario y habilitación operativa del espacio físico del CEFTA para el ciclo lectivo.",
+        link: ""
+      },
+      {
+        tag: "Próxima carga",
+        title: "Nuevas Resoluciones 2026–2027",
+        desc: "Espacio reservado para incorporar las próximas resoluciones de Comisión Directiva y Cuerpo de Delegados.",
+        link: ""
       }
-    }
+    ];
 
-    // Estado de oficina
-    const now = new Date();
-    const day = now.getDay();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-    const dot = document.getElementById("onot-dot");
-    const txt = document.getElementById("onot-dot-txt");
-    if (dot && txt) {
-      if (isOpen) { dot.classList.add("open"); txt.textContent = "Oficina abierta ahora • Ver horarios"; }
-      else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
-    }
-
-    const gImg = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
-
-    const NOTICIAS = [
+    const DEFAULT_NOTICIAS = [
       {
         id: "oficina",
         cat: "gestion",
@@ -607,6 +732,146 @@
       }
     ];
 
+    let NOTICIAS = JSON.parse(JSON.stringify(DEFAULT_NOTICIAS));
+    let RESOLUCIONES = JSON.parse(JSON.stringify(DEFAULT_RESOLUCIONES));
+    let draftNoticias = [];
+    let draftResoluciones = [];
+
+    const toast = document.getElementById("onot-toast");
+    let toastTimer;
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      }
+    }
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Normaliza ID de Drive, link completo de Drive o URL directa de imagen
+    function extractDriveId(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/);
+      if (m1) return m1[1];
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+      if (m2) return m2[1];
+      if (/^[a-zA-Z0-9_-]{20,}$/.test(s) && !s.includes("/")) return s;
+      return "";
+    }
+    function resolvePhotoUrl(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      const id = extractDriveId(s);
+      if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+      if (/^https?:\/\//i.test(s)) return s;
+      return "";
+    }
+    function normalizePhotoValue(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      const id = extractDriveId(s);
+      if (id) return id;
+      return s;
+    }
+    function padTo10(arr) {
+      const out = Array.isArray(arr) ? arr.slice(0, MAX_PHOTOS).map(x => String(x || "").trim()) : [];
+      while (out.length < MAX_PHOTOS) out.push("");
+      return out;
+    }
+
+    // Sesión unificada con layout.js
+    function getPortalSession() {
+      if (window.oasisCD && typeof window.oasisCD.getSession === "function") {
+        const s = window.oasisCD.getSession();
+        const memberId = Number(s?.member?.id);
+        const pin = String(s?.pin || "").trim();
+        if (Number.isFinite(memberId) && memberId > 0 && pin) {
+          return {
+            memberId,
+            pin,
+            name: String(s.member?.name || "").trim(),
+            area: String(s.member?.area || "").trim()
+          };
+        }
+      }
+      const keys = ["oasis_cd_session", "oasis_session", "oasis:session", "oasis_auth", "oasis_portal_session", "oasisUser"];
+      for (const store of [localStorage, sessionStorage]) {
+        for (const k of keys) {
+          try {
+            const raw = store.getItem(k);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            const memberId = Number(parsed?.member?.id ?? parsed?.memberId ?? parsed?.id);
+            const pin = String(parsed?.pin ?? parsed?.member?.pin ?? parsed?.memberPin ?? "").trim();
+            if (Number.isFinite(memberId) && memberId > 0 && pin) {
+              return {
+                memberId,
+                pin,
+                name: parsed?.member?.name || parsed?.name || "",
+                area: parsed?.member?.area || parsed?.area || ""
+              };
+            }
+          } catch (_) {}
+        }
+      }
+      return null;
+    }
+
+    function canEditNoticias() {
+      const sess = getPortalSession();
+      if (!sess) return false;
+      const allowed = window.oasisCD?.noticiasEditors || window.oasisCD?.execIds;
+      if (allowed instanceof Set) return allowed.has(Number(sess.memberId));
+      return [101, 102].includes(Number(sess.memberId));
+    }
+
+    // Estado real de oficina
+    async function loadOfficeDot() {
+      try {
+        const r = await fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" });
+        const j = await r.json();
+        const dot = document.getElementById("onot-dot");
+        const txt = document.getElementById("onot-dot-txt");
+        if (!dot || !txt || !j?.ok || !j?.data) return;
+        const mode = String(j.data.statusMode || "").toLowerCase();
+        dot.className = "onot-dot";
+        if (mode === "open" || mode === "active") {
+          dot.classList.add("open");
+          txt.textContent = "Oficina abierta ahora • Ver horarios";
+        } else if (mode === "soon" || mode === "recess") {
+          dot.classList.add("amber");
+          txt.textContent = "Grilla 2027 en definición • Ver horarios";
+        } else {
+          txt.textContent = "Ver horarios y estado de oficina";
+        }
+      } catch (_) {}
+    }
+
+    function renderResoluciones() {
+      const grid = document.getElementById("onot-res-grid");
+      if (!grid) return;
+      grid.innerHTML = RESOLUCIONES.map(r => `
+        <div class="onot-res-card">
+          <span class="onot-tag">${escapeHtml(r.tag || "Vigente")}</span>
+          <h3>${escapeHtml(r.title)}</h3>
+          <p>${escapeHtml(r.desc)}</p>
+          ${r.link ? `<div style="margin-top:10px;"><a href="${escapeHtml(r.link)}" target="_blank" rel="noopener noreferrer" class="onot-btn onot-btn-out-g onot-btn-sm">Ver documento →</a></div>` : ""}
+        </div>
+      `).join("");
+    }
+
     const track = document.getElementById("onot-news-track");
     const dotsEl = document.getElementById("onot-news-dots");
     const thumbsEl = document.getElementById("onot-thumbs-strip");
@@ -632,28 +897,31 @@
       }
 
       filtered.forEach((n, idx) => {
+        const photos = (Array.isArray(n.photos) ? n.photos : []).map(resolvePhotoUrl).filter(Boolean);
         const slide = document.createElement("article");
         slide.className = "onot-slide-card" + (n.green ? " green" : "");
-        const hasMulti = n.photos.length > 1;
+        const hasMulti = photos.length > 1;
         const linksHtml = (n.links || []).map(l =>
-          `<a href="${l.href}" ${l.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="onot-btn ${l.cls} onot-btn-sm">${l.label}</a>`
+          `<a href="${escapeHtml(l.href)}" ${l.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="onot-btn ${escapeHtml(l.cls || "onot-btn-out-b")} onot-btn-sm">${escapeHtml(l.label)}</a>`
         ).join("");
 
         slide.innerHTML = `
           <div class="onot-slide-media" data-photo-idx="0">
-            <img src="${gImg(n.photos[0])}" alt="${n.title}" loading="lazy" />
+            ${photos.length
+              ? `<img src="${escapeHtml(photos[0])}" alt="${escapeHtml(n.title)}" loading="lazy" />`
+              : `<div class="onot-slide-empty">Sin fotos cargadas en esta noticia</div>`}
             ${hasMulti ? `<button type="button" class="onot-photo-nav onot-photo-prev" aria-label="Foto anterior">‹</button>` : ""}
             ${hasMulti ? `<button type="button" class="onot-photo-nav onot-photo-next" aria-label="Siguiente foto">›</button>` : ""}
-            ${hasMulti ? `<span class="onot-photo-counter">1 / ${n.photos.length}</span>` : ""}
+            ${hasMulti ? `<span class="onot-photo-counter">1 / ${photos.length}</span>` : ""}
           </div>
           <div class="onot-slide-content">
             <div>
               <div class="onot-meta">
-                <span class="onot-tag">${n.tag}</span>
-                <span class="onot-date">${n.date}</span>
+                <span class="onot-tag">${escapeHtml(n.tag)}</span>
+                <span class="onot-date">${escapeHtml(n.date)}</span>
               </div>
-              <h3>${n.title}</h3>
-              <p>${n.body}</p>
+              <h3>${escapeHtml(n.title)}</h3>
+              <p>${escapeHtml(n.body)}</p>
             </div>
             ${linksHtml ? `<div style="display:flex; flex-wrap:wrap; gap:8px;">${linksHtml}</div>` : ""}
           </div>
@@ -665,10 +933,10 @@
           const counter = media.querySelector(".onot-photo-counter");
           const updatePhoto = (delta) => {
             let pIdx = parseInt(media.dataset.photoIdx, 10) || 0;
-            pIdx = (pIdx + delta + n.photos.length) % n.photos.length;
+            pIdx = (pIdx + delta + photos.length) % photos.length;
             media.dataset.photoIdx = pIdx;
-            img.src = gImg(n.photos[pIdx]);
-            counter.textContent = `${pIdx + 1} / ${n.photos.length}`;
+            img.src = photos[pIdx];
+            counter.textContent = `${pIdx + 1} / ${photos.length}`;
           };
           media.querySelector(".onot-photo-prev").addEventListener("click", (e) => { e.stopPropagation(); updatePhoto(-1); });
           media.querySelector(".onot-photo-next").addEventListener("click", (e) => { e.stopPropagation(); updatePhoto(1); });
@@ -686,7 +954,7 @@
         const thumb = document.createElement("button");
         thumb.type = "button";
         thumb.className = "onot-thumb-item" + (idx === 0 ? " active" : "");
-        thumb.innerHTML = `<span class="onot-thumb-date">${n.shortDate}</span><span class="onot-thumb-title">${n.shortTitle}</span>`;
+        thumb.innerHTML = `<span class="onot-thumb-date">${escapeHtml(n.shortDate || n.date)}</span><span class="onot-thumb-title">${escapeHtml(n.shortTitle || n.title)}</span>`;
         thumb.addEventListener("click", () => goToSlide(idx));
         thumbsEl.appendChild(thumb);
       });
@@ -718,15 +986,372 @@
     });
     if (searchEl) searchEl.addEventListener("input", applyFilter);
 
-    renderCarousel();
+    async function loadRemote() {
+      try {
+        const r = await fetch(`${API_URL}?module=noticias&_ts=${Date.now()}`, { cache: "no-store" });
+        const j = await r.json();
+        if (j && j.ok && j.data) {
+          if (Array.isArray(j.data.noticias) && j.data.noticias.length) {
+            NOTICIAS = j.data.noticias;
+          }
+          if (Array.isArray(j.data.resoluciones) && j.data.resoluciones.length) {
+            RESOLUCIONES = j.data.resoluciones;
+          }
+        }
+      } catch (_) {}
+      renderResoluciones();
+      applyFilter();
+    }
 
-    const waTop = document.getElementById("onot-copy-wa-top");
-    const waBot = document.getElementById("onot-copy-wa-bot");
-    const copyAddr = document.getElementById("onot-copy-addr");
-    if (waTop) waTop.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    if (waBot) waBot.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+    // ============ MODAL DE EDICIÓN ============
+    const modalBg = document.getElementById("onot-modal-bg");
+
+    function renderNoticiasEditor() {
+      const box = document.getElementById("ed-noticias-list");
+      box.innerHTML = draftNoticias.map((n, i) => {
+        const slots = padTo10(n.photos);
+        const photosHtml = slots.map((val, pIdx) => {
+          const preview = resolvePhotoUrl(val);
+          return `
+            <div class="onot-photo-slot" data-nidx="${i}" data-pidx="${pIdx}">
+              <div class="onot-slot-head">
+                <span>Foto ${pIdx + 1}</span>
+                <div class="onot-slot-actions">
+                  <button type="button" class="onot-slot-btn p-left" title="Mover a la izquierda" ${pIdx === 0 ? "disabled" : ""}>‹</button>
+                  <button type="button" class="onot-slot-btn p-right" title="Mover a la derecha" ${pIdx === MAX_PHOTOS - 1 ? "disabled" : ""}>›</button>
+                  <button type="button" class="onot-slot-btn del p-clear" title="Vaciar">✕</button>
+                </div>
+              </div>
+              <div class="onot-slot-preview">
+                ${preview ? `<img src="${escapeHtml(preview)}" alt="Foto ${pIdx + 1}">` : `Vacía`}
+              </div>
+              <input type="text" class="onot-slot-input" value="${escapeHtml(val)}" placeholder="ID o link Drive / URL">
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="onot-admin-card" data-idx="${i}">
+            <div class="onot-admin-top">
+              <strong style="font-size:0.95rem;">Noticia #${i + 1}: ${escapeHtml(n.shortTitle || n.title || "Sin título")}</strong>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="onot-mini-btn n-up" ${i === 0 ? "disabled" : ""}>↑ Subir</button>
+                <button type="button" class="onot-mini-btn n-down" ${i === draftNoticias.length - 1 ? "disabled" : ""}>↓ Bajar</button>
+                <button type="button" class="onot-mini-btn danger n-del">Eliminar</button>
+              </div>
+            </div>
+
+            <div class="onot-grid-form-3">
+              <div class="onot-field">
+                <label>Categoría</label>
+                <select class="n-cat">
+                  <option value="gestion" ${n.cat === "gestion" ? "selected" : ""}>Gestión y Sede</option>
+                  <option value="institucional" ${n.cat === "institucional" ? "selected" : ""}>Institucional UPC</option>
+                  <option value="elecciones" ${n.cat === "elecciones" ? "selected" : ""}>Elecciones</option>
+                  <option value="interfacultades" ${n.cat === "interfacultades" ? "selected" : ""}>Interfacultades</option>
+                </select>
+              </div>
+              <div class="onot-field">
+                <label>Etiqueta visible</label>
+                <input type="text" class="n-tag" value="${escapeHtml(n.tag)}" placeholder="Ej: Gestión y Sede">
+              </div>
+              <div class="onot-field">
+                <label>Estilo de borde</label>
+                <select class="n-green">
+                  <option value="0" ${!n.green ? "selected" : ""}>Bordó OASIS</option>
+                  <option value="1" ${n.green ? "selected" : ""}>Verde OASIS</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="onot-grid-form-3">
+              <div class="onot-field">
+                <label>Fecha completa</label>
+                <input type="text" class="n-date" value="${escapeHtml(n.date)}" placeholder="Ej: 15 de diciembre de 2026">
+              </div>
+              <div class="onot-field">
+                <label>Fecha corta (miniatura)</label>
+                <input type="text" class="n-short-date" value="${escapeHtml(n.shortDate)}" placeholder="Ej: 15 dic">
+              </div>
+              <div class="onot-field">
+                <label>Título corto (miniatura)</label>
+                <input type="text" class="n-short-title" value="${escapeHtml(n.shortTitle)}" placeholder="Ej: Oficina CEFTA">
+              </div>
+            </div>
+
+            <div class="onot-field">
+              <label>Título de la noticia</label>
+              <input type="text" class="n-title" value="${escapeHtml(n.title)}" placeholder="Título completo">
+            </div>
+
+            <div class="onot-field">
+              <label>Texto / cuerpo</label>
+              <textarea class="n-body" placeholder="Descripción de la noticia...">${escapeHtml(n.body)}</textarea>
+            </div>
+
+            <div class="onot-photos-header">
+              <span>Fotos (máximo 10 casillitas — en orden de izquierda a derecha)</span>
+              <span style="color:#0d6355;">${slots.filter(Boolean).length} / ${MAX_PHOTOS} cargadas</span>
+            </div>
+            <div class="onot-photos-grid">${photosHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      bindNoticiasEditorEvents();
+    }
+
+    function bindNoticiasEditorEvents() {
+      const box = document.getElementById("ed-noticias-list");
+      box.querySelectorAll(".onot-admin-card").forEach(card => {
+        const idx = Number(card.dataset.idx);
+        card.querySelector(".n-cat").onchange = e => { draftNoticias[idx].cat = e.target.value; };
+        card.querySelector(".n-tag").oninput = e => { draftNoticias[idx].tag = e.target.value; };
+        card.querySelector(".n-green").onchange = e => { draftNoticias[idx].green = e.target.value === "1"; };
+        card.querySelector(".n-date").oninput = e => { draftNoticias[idx].date = e.target.value; };
+        card.querySelector(".n-short-date").oninput = e => { draftNoticias[idx].shortDate = e.target.value; };
+        card.querySelector(".n-short-title").oninput = e => { draftNoticias[idx].shortTitle = e.target.value; };
+        card.querySelector(".n-title").oninput = e => { draftNoticias[idx].title = e.target.value; };
+        card.querySelector(".n-body").oninput = e => { draftNoticias[idx].body = e.target.value; };
+
+        card.querySelector(".n-up")?.addEventListener("click", () => {
+          if (idx === 0) return;
+          const tmp = draftNoticias[idx - 1];
+          draftNoticias[idx - 1] = draftNoticias[idx];
+          draftNoticias[idx] = tmp;
+          renderNoticiasEditor();
+        });
+        card.querySelector(".n-down")?.addEventListener("click", () => {
+          if (idx >= draftNoticias.length - 1) return;
+          const tmp = draftNoticias[idx + 1];
+          draftNoticias[idx + 1] = draftNoticias[idx];
+          draftNoticias[idx] = tmp;
+          renderNoticiasEditor();
+        });
+        card.querySelector(".n-del")?.addEventListener("click", () => {
+          draftNoticias.splice(idx, 1);
+          renderNoticiasEditor();
+        });
+
+        card.querySelectorAll(".onot-photo-slot").forEach(slotEl => {
+          const pIdx = Number(slotEl.dataset.pidx);
+          const input = slotEl.querySelector(".onot-slot-input");
+          const previewBox = slotEl.querySelector(".onot-slot-preview");
+
+          input.addEventListener("input", () => {
+            const slots = padTo10(draftNoticias[idx].photos);
+            slots[pIdx] = input.value.trim();
+            draftNoticias[idx].photos = slots;
+            const url = resolvePhotoUrl(slots[pIdx]);
+            previewBox.innerHTML = url ? `<img src="${escapeHtml(url)}" alt="Foto ${pIdx + 1}">` : `Vacía`;
+          });
+          slotEl.querySelector(".p-left")?.addEventListener("click", () => {
+            if (pIdx === 0) return;
+            const slots = padTo10(draftNoticias[idx].photos);
+            const tmp = slots[pIdx - 1];
+            slots[pIdx - 1] = slots[pIdx];
+            slots[pIdx] = tmp;
+            draftNoticias[idx].photos = slots;
+            renderNoticiasEditor();
+          });
+          slotEl.querySelector(".p-right")?.addEventListener("click", () => {
+            if (pIdx >= MAX_PHOTOS - 1) return;
+            const slots = padTo10(draftNoticias[idx].photos);
+            const tmp = slots[pIdx + 1];
+            slots[pIdx + 1] = slots[pIdx];
+            slots[pIdx] = tmp;
+            draftNoticias[idx].photos = slots;
+            renderNoticiasEditor();
+          });
+          slotEl.querySelector(".p-clear")?.addEventListener("click", () => {
+            const slots = padTo10(draftNoticias[idx].photos);
+            slots[pIdx] = "";
+            draftNoticias[idx].photos = slots;
+            renderNoticiasEditor();
+          });
+        });
+      });
+    }
+
+    function renderResolucionesEditor() {
+      const box = document.getElementById("ed-res-list");
+      box.innerHTML = draftResoluciones.map((r, i) => `
+        <div class="onot-admin-card" data-idx="${i}">
+          <div class="onot-admin-top">
+            <strong style="font-size:0.92rem;">Resolución #${i + 1}</strong>
+            <button type="button" class="onot-mini-btn danger r-del">Eliminar</button>
+          </div>
+          <div class="onot-grid-form-2">
+            <div class="onot-field">
+              <label>Etiqueta (ej: Vigente, Oficina)</label>
+              <input type="text" class="r-tag" value="${escapeHtml(r.tag)}">
+            </div>
+            <div class="onot-field">
+              <label>Título</label>
+              <input type="text" class="r-title" value="${escapeHtml(r.title)}">
+            </div>
+          </div>
+          <div class="onot-field">
+            <label>Descripción</label>
+            <textarea class="r-desc">${escapeHtml(r.desc)}</textarea>
+          </div>
+          <div class="onot-field">
+            <label>Link al documento (opcional)</label>
+            <input type="url" class="r-link" value="${escapeHtml(r.link || "")}" placeholder="https://drive.google.com/...">
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".onot-admin-card").forEach(card => {
+        const idx = Number(card.dataset.idx);
+        card.querySelector(".r-tag").oninput = e => { draftResoluciones[idx].tag = e.target.value; };
+        card.querySelector(".r-title").oninput = e => { draftResoluciones[idx].title = e.target.value; };
+        card.querySelector(".r-desc").oninput = e => { draftResoluciones[idx].desc = e.target.value; };
+        card.querySelector(".r-link").oninput = e => { draftResoluciones[idx].link = e.target.value; };
+        card.querySelector(".r-del").onclick = () => {
+          draftResoluciones.splice(idx, 1);
+          renderResolucionesEditor();
+        };
+      });
+    }
+
+    function openNoticiasEditor() {
+      const sess = getPortalSession();
+      if (!sess) {
+        if (window.oasisCD && typeof window.oasisCD.openModal === "function") {
+          window.oasisCD.openModal();
+        }
+        showToast("Iniciá sesión desde el menú superior para editar.");
+        return;
+      }
+      if (!canEditNoticias()) {
+        showToast("Tu perfil no tiene permisos para editar Noticias.");
+        return;
+      }
+      document.getElementById("onot-session-label").textContent =
+        sess.name
+          ? `Sesión activa: ${sess.name} (#${sess.memberId})${sess.area ? ` • ${sess.area}` : ""}`
+          : `Sesión activa (#${sess.memberId})`;
+
+      draftNoticias = NOTICIAS.map(n => ({ ...n, photos: padTo10(n.photos), links: Array.isArray(n.links) ? [...n.links] : [] }));
+      draftResoluciones = RESOLUCIONES.map(r => ({ ...r }));
+      renderNoticiasEditor();
+      renderResolucionesEditor();
+      modalBg.classList.add("open");
+    }
+
+    document.querySelectorAll(".onot-ed-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".onot-ed-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".onot-ed-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("ed-panel-" + btn.dataset.edTab)?.classList.add("active");
+      });
+    });
+
+    document.getElementById("ed-add-noticia")?.addEventListener("click", () => {
+      draftNoticias.unshift({
+        id: "not_" + Date.now(),
+        cat: "gestion",
+        green: false,
+        tag: "Novedades",
+        date: "",
+        shortDate: "",
+        shortTitle: "",
+        title: "",
+        body: "",
+        photos: padTo10([]),
+        links: []
+      });
+      renderNoticiasEditor();
+    });
+
+    document.getElementById("ed-add-res")?.addEventListener("click", () => {
+      draftResoluciones.unshift({ tag: "Vigente", title: "", desc: "", link: "" });
+      renderResolucionesEditor();
+    });
+
+    document.getElementById("onot-close-modal")?.addEventListener("click", () => modalBg.classList.remove("open"));
+    document.getElementById("onot-close-x")?.addEventListener("click", () => modalBg.classList.remove("open"));
+
+    document.getElementById("onot-save-btn")?.addEventListener("click", async () => {
+      const sess = getPortalSession();
+      if (!sess) return showToast("Iniciá sesión desde el menú superior para guardar.");
+      if (!canEditNoticias()) return showToast("Tu perfil no tiene permisos para guardar cambios.");
+
+      const cleanNoticias = draftNoticias
+        .map(n => ({
+          id: n.id || ("not_" + Date.now()),
+          cat: n.cat || "gestion",
+          green: Boolean(n.green),
+          tag: String(n.tag || "").trim(),
+          date: String(n.date || "").trim(),
+          shortDate: String(n.shortDate || "").trim(),
+          shortTitle: String(n.shortTitle || "").trim(),
+          title: String(n.title || "").trim(),
+          body: String(n.body || "").trim(),
+          photos: padTo10(n.photos).map(normalizePhotoValue).filter(Boolean),
+          links: Array.isArray(n.links) ? n.links : []
+        }))
+        .filter(n => n.title);
+
+      const cleanRes = draftResoluciones
+        .map(r => ({
+          tag: String(r.tag || "Vigente").trim(),
+          title: String(r.title || "").trim(),
+          desc: String(r.desc || "").trim(),
+          link: String(r.link || "").trim()
+        }))
+        .filter(r => r.title);
+
+      try {
+        const r = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_noticias",
+            memberId: sess.memberId,
+            pin: sess.pin,
+            data: { noticias: cleanNoticias, resoluciones: cleanRes }
+          })
+        });
+        const j = await r.json();
+        if (!j.ok) return showToast(j.error || "No se pudo guardar");
+        NOTICIAS = j.data?.noticias || cleanNoticias;
+        RESOLUCIONES = j.data?.resoluciones || cleanRes;
+        renderResoluciones();
+        applyFilter();
+        modalBg.classList.remove("open");
+        showToast("¡Noticias actualizadas!");
+      } catch (_) {
+        showToast("Error al guardar");
+      }
+    });
+
+    window.OASIS_NOTICIAS_EDITOR = { open: openNoticiasEditor };
+    window.addEventListener("oasis:open-noticias-editor", openNoticiasEditor);
+    window.addEventListener("oasis:session-change", (e) => {
+      if (!e.detail && modalBg.classList.contains("open")) {
+        modalBg.classList.remove("open");
+      }
+    });
+    document.querySelectorAll("[data-oasis-edit='noticias']").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openNoticiasEditor();
+      });
+    });
+
+    // COPIAR
+    document.getElementById("onot-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+    document.getElementById("onot-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+    document.getElementById("onot-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+
+    // INICIALIZAR
+    renderResoluciones();
+    applyFilter();
+    loadRemote();
+    loadOfficeDot();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
-<script src="layout.js"></script>
