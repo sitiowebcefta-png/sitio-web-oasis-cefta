@@ -38,7 +38,7 @@
     margin: 0;
   }
 
-  .oasis-live-hero-inner { max-width: 840px; margin: 0 auto; position: relative; z-index: 2; }
+  .oasis-live-hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 2; }
 
   .oasis-live-badge {
     display: inline-flex; align-items: center; gap: 8px;
@@ -65,7 +65,7 @@
 
   .oasis-live-hero p {
     font-size: 1.05rem; line-height: 1.55; color: rgba(255, 255, 255, 0.92);
-    max-width: 680px; margin: 0 auto 28px auto;
+    max-width: 700px; margin: 0 auto 28px auto;
   }
 
   .oasis-live-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -74,9 +74,12 @@
     display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px;
     border-radius: 999px; font-size: 0.9rem; font-weight: 700; text-decoration: none;
     cursor: pointer; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; border: none;
+    font-family: inherit;
   }
   .oasis-pill-btn.solid { background: #ffffff; color: var(--oasis-burgundy); }
   .oasis-pill-btn.solid:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22); }
+  .oasis-pill-btn.green-solid { background: var(--oasis-green); color: #ffffff; }
+  .oasis-pill-btn.green-solid:hover { background: var(--oasis-green-dark); transform: translateY(-2px); }
   .oasis-pill-btn.outline {
     background: rgba(255, 255, 255, 0.12); color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.35);
@@ -107,6 +110,7 @@
   .oasis-tool-btn {
     background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.16);
     padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; cursor: pointer;
+    font-family: inherit;
   }
   .oasis-tool-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
   .oasis-iframe-wrap { position: relative; width: 100%; height: 76vh; min-height: 540px; max-height: 840px; background: #111318; }
@@ -124,176 +128,54 @@
   }
   .oasis-sec-sub { margin: 0; color: var(--oasis-muted); font-size: 0.96rem; }
 
-  /* COMPOSICIÓN DEL HEMICICLO POR CARRERA */
+  /* HEMICICLO */
   .oasis-hemi-section { margin-bottom: 56px; }
-  .oasis-hemi-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.95fr;
-    gap: 20px;
-    align-items: start;
-  }
+  .oasis-hemi-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: start; }
   .oasis-hemi-card {
-    background: #ffffff;
-    border: 1px solid var(--oasis-border);
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-    text-align: left;
+    background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 18px;
+    padding: 22px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05); text-align: left;
   }
   .oasis-hemi-svg-wrap {
     width: 100%;
     background: radial-gradient(circle at 50% 78%, rgba(13,99,85,0.08), transparent 62%), #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    padding: 12px 10px 6px;
-    position: relative;
+    border: 1px solid #e5e7eb; border-radius: 14px; padding: 12px 10px 6px; position: relative;
   }
-  .oasis-hemi-svg-wrap svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    user-select: none;
-  }
-  .hemi-seat {
-    cursor: pointer;
-    transition: opacity 0.16s ease, filter 0.16s ease;
-  }
-  .hemi-seat:hover {
-    filter: brightness(1.15) drop-shadow(0 0 5px rgba(0, 0, 0, 0.25));
-  }
+  .oasis-hemi-svg-wrap svg { width: 100%; height: auto; display: block; user-select: none; }
+  .hemi-seat { cursor: pointer; transition: opacity 0.16s ease, filter 0.16s ease; }
+  .hemi-seat:hover { filter: brightness(1.15) drop-shadow(0 0 5px rgba(0, 0, 0, 0.25)); }
   .hemi-seat.dimmed { opacity: 0.2; }
   .hemi-tip {
-    position: fixed;
-    z-index: 9999;
-    pointer-events: none;
-    background: #111827;
-    color: #ffffff;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 7px 11px;
-    border-radius: 8px;
-    border: 1px solid #d8b25a;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-    display: none;
+    position: fixed; z-index: 9999; pointer-events: none; background: #111827; color: #ffffff;
+    font-size: 0.78rem; font-weight: 600; padding: 7px 11px; border-radius: 8px;
+    border: 1px solid #d8b25a; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); display: none;
   }
-  .oasis-hemi-kpis {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 14px;
-  }
-  .oasis-kpi-box {
-    background: var(--oasis-soft);
-    border: 1px solid var(--oasis-border);
-    border-radius: 12px;
-    padding: 10px 12px;
-    text-align: center;
-  }
-  .oasis-kpi-num {
-    display: block;
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: var(--oasis-burgundy);
-    line-height: 1.1;
-  }
-  .oasis-kpi-lbl {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--oasis-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
+  .oasis-hemi-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .oasis-kpi-box { background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 12px; padding: 10px 12px; text-align: center; }
+  .oasis-kpi-num { display: block; font-size: 1.35rem; font-weight: 800; color: var(--oasis-burgundy); line-height: 1.1; }
+  .oasis-kpi-lbl { font-size: 0.72rem; font-weight: 700; color: var(--oasis-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 
-  /* Leyenda / Lista de bloques */
-  .oasis-bloc-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 10px;
-  }
+  .oasis-bloc-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
   .oasis-bloc-item {
-    border: 1px solid var(--oasis-border);
-    border-radius: 12px;
-    padding: 11px 13px;
-    background: #ffffff;
-    cursor: pointer;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    border: 1px solid var(--oasis-border); border-radius: 12px; padding: 11px 13px; background: #ffffff;
+    cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
   }
-  .oasis-bloc-item:hover {
-    border-color: #cbd5e1;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  }
-  .oasis-bloc-item.active {
-    background: #fdf8f8;
-    border-color: var(--oasis-burgundy);
-    box-shadow: 0 0 0 2px rgba(122, 14, 25, 0.12);
-  }
-  .oasis-bloc-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-  .oasis-bloc-name {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.9rem;
-    font-weight: 800;
-    color: var(--oasis-text);
-  }
-  .oasis-bloc-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 4px;
-    flex-shrink: 0;
-  }
-  .oasis-bloc-count {
-    font-size: 0.85rem;
-    font-weight: 800;
-    color: var(--oasis-text);
-    white-space: nowrap;
-  }
-  .oasis-bloc-bar {
-    width: 100%;
-    height: 7px;
-    background: #f1f5f9;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .oasis-bloc-fill {
-    height: 100%;
-    border-radius: 999px;
-  }
-  .oasis-bloc-meta {
-    margin-top: 5px;
-    font-size: 0.76rem;
-    color: var(--oasis-muted);
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .oasis-bloc-item:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  .oasis-bloc-item.active { background: #fdf8f8; border-color: var(--oasis-burgundy); box-shadow: 0 0 0 2px rgba(122, 14, 25, 0.12); }
+  .oasis-bloc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .oasis-bloc-name { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 800; color: var(--oasis-text); }
+  .oasis-bloc-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
+  .oasis-bloc-count { font-size: 0.85rem; font-weight: 800; color: var(--oasis-text); white-space: nowrap; }
+  .oasis-bloc-bar { width: 100%; height: 7px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+  .oasis-bloc-fill { height: 100%; border-radius: 999px; }
+  .oasis-bloc-meta { margin-top: 5px; font-size: 0.76rem; color: var(--oasis-muted); display: flex; justify-content: space-between; gap: 8px; }
   .oasis-bloc-detail {
-    margin-top: 14px;
-    padding: 13px 14px;
-    border-radius: 12px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid var(--oasis-green);
-    font-size: 0.84rem;
-    color: var(--oasis-text);
+    margin-top: 14px; padding: 13px 14px; border-radius: 12px; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-left: 4px solid var(--oasis-green); font-size: 0.84rem; color: var(--oasis-text);
   }
   .oasis-bloc-detail strong { color: var(--oasis-burgundy); }
   .oasis-bloc-reset {
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    color: #334155;
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    cursor: pointer;
+    background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+    font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer;
   }
   .oasis-bloc-reset:hover { background: #e2e8f0; }
 
@@ -301,7 +183,7 @@
   .oasis-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .oasis-tab {
     padding: 9px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
-    background: #ffffff; color: var(--oasis-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    background: #ffffff; color: var(--oasis-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .oasis-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
   .oasis-tab.green.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
@@ -320,7 +202,7 @@
   .oasis-sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
   .oasis-sim-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--oasis-text); margin-bottom: 4px; }
   .oasis-sim-field input, .oasis-sim-field select {
-    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.9rem;
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.9rem; font-family: inherit;
   }
   .oasis-sim-result {
     background: #fdf2f3; border: 1px solid #f4d0d4; border-left: 4px solid var(--oasis-burgundy);
@@ -328,7 +210,7 @@
   }
   .oasis-sim-result.ok { background: #eaf4f2; border-color: #bfe3dc; border-left-color: var(--oasis-green); }
 
-  /* ASAMBLEAS / PRÓXIMAMENTE */
+  /* ASAMBLEAS / BANNER / AGENDA */
   .oasis-soon-banner {
     background: linear-gradient(135deg, #eaf4f2 0%, #ffffff 100%);
     border: 1px solid #bfe3dc; border-left: 5px solid var(--oasis-green);
@@ -342,21 +224,89 @@
   }
   .oasis-agenda-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
   .oasis-agenda-card {
-    background: var(--oasis-soft); border: 1px dashed #cbd5e1; border-radius: 16px; padding: 20px;
+    background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 16px; padding: 20px;
   }
-  .oasis-agenda-card h3 { margin: 6px 0 8px 0; font-size: 1.08rem; font-weight: 800; color: var(--oasis-text); }
-  .oasis-agenda-card p { margin: 0; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.55; }
+  .oasis-agenda-card h3 { margin: 8px 0 8px 0; font-size: 1.08rem; font-weight: 800; color: var(--oasis-text); }
+  .oasis-agenda-card p { margin: 0 0 10px 0; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.55; }
   .oasis-tag-soon {
     display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
     padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: #334155;
   }
+  .oasis-card-link {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.83rem; font-weight: 700;
+    color: var(--oasis-green); text-decoration: none;
+  }
+  .oasis-card-link:hover { text-decoration: underline; }
+
+  /* LIBRO DE ACTAS VINCULADO EN VIVO */
+  .oasis-actas-live-box {
+    margin-top: 28px; background: #ffffff; border: 1px solid var(--oasis-border);
+    border-top: 4px solid var(--oasis-green); border-radius: 18px; padding: 22px 24px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.04); text-align: left;
+  }
+  .oasis-actas-meta {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .oasis-actas-chip {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px; background: #eaf4f2; color: var(--oasis-green-dark);
+  }
+  .oasis-actas-chip.live { background: #fdf2f3; color: var(--oasis-burgundy); border: 1px solid #f4d0d4; }
+  .oasis-actas-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .oasis-acta-item {
+    border: 1px solid var(--oasis-border); border-radius: 12px; padding: 14px 16px; background: var(--oasis-soft);
+  }
+  .oasis-acta-item strong { display: block; font-size: 0.96rem; color: var(--oasis-text); margin-bottom: 4px; }
+  .oasis-acta-item small { display: block; font-size: 0.75rem; color: var(--oasis-muted); margin-bottom: 6px; font-weight: 700; }
+  .oasis-acta-item p { margin: 0 0 8px 0; font-size: 0.85rem; color: var(--oasis-muted); line-height: 1.45; }
+
+  /* MODALES (PROPONER TEMA + EDITOR CD) */
+  .oasis-va-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 10020;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .oasis-va-backdrop.open { display: flex; }
+  .oasis-va-modal {
+    width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; background: #ffffff;
+    color: var(--oasis-text); border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
+    padding: 24px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+  }
+  .oasis-va-modal.green-top { border-top-color: var(--oasis-green); max-width: 540px; }
+  .oasis-va-close {
+    position: sticky; top: 0; float: right; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #e5e7eb; background: #f8f9fa; color: #374151; font-size: 1.1rem; font-weight: 800; cursor: pointer;
+  }
+  .oasis-va-close:hover { background: #fdf2f3; color: var(--oasis-burgundy); border-color: var(--oasis-burgundy); }
+  .oasis-va-field { margin-bottom: 12px; }
+  .oasis-va-field label { display: block; font-size: 0.78rem; font-weight: 800; color: var(--oasis-text); margin-bottom: 4px; }
+  .oasis-va-field input, .oasis-va-field textarea, .oasis-va-field select {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+    font-family: inherit; font-size: 0.9rem; color: var(--oasis-text); background: #f9fafb;
+  }
+  .oasis-va-field textarea { min-height: 92px; resize: vertical; }
+  .oasis-va-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .oasis-va-btn {
+    padding: 10px 16px; border-radius: 10px; border: 0; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer;
+  }
+  .oasis-va-btn.primary { background: var(--oasis-burgundy); color: #ffffff; }
+  .oasis-va-btn.primary:hover { background: var(--oasis-burgundy-dark); }
+  .oasis-va-btn.green { background: var(--oasis-green); color: #ffffff; }
+  .oasis-va-btn.green:hover { background: var(--oasis-green-dark); }
+  .oasis-va-btn.ghost { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .oasis-va-btn.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .oasis-va-item-card {
+    border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; background: #f8fafc; margin-bottom: 10px;
+  }
+  .oasis-va-msg { margin-top: 10px; font-size: 0.86rem; font-weight: 700; min-height: 20px; }
 
   @media (max-width: 960px) {
     .oasis-guide-grid, .oasis-agenda-grid, .oasis-hemi-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
     .oasis-iframe-wrap { height: 64vh; min-height: 440px; }
-    .oasis-sim-row, .oasis-hemi-kpis { grid-template-columns: 1fr; }
+    .oasis-sim-row, .oasis-hemi-kpis, .oasis-va-row2 { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -365,16 +315,17 @@
     <div class="oasis-live-hero-inner">
       <span class="oasis-live-badge">
         <span class="oasis-live-dot"></span>
-        OASIS • Asamblea general en vivo
+        <span id="va-hero-badge">OASIS • Asamblea general en vivo</span>
       </span>
       <h1>Tablero de votaciones</h1>
       <p>
-        Seguí en vivo el recuento de votos, conocé cómo se reparten las bancas por carrera y consultá el registro de órdenes del día y resoluciones.
+        Seguí en vivo el recuento de votos, conocé cómo se reparten las bancas por carrera, proponé temas de debate y consultá el Libro de Actas vinculado.
       </p>
       <div class="oasis-live-actions">
         <a class="oasis-pill-btn solid" href="#pantalla-vivo">Ver tablero en vivo</a>
         <a class="oasis-pill-btn outline" href="#composicion-carreras">Bancas por carrera</a>
         <a class="oasis-pill-btn outline" href="#asambleas-registro">Órdenes del día</a>
+        <button type="button" class="oasis-pill-btn green-solid" id="va-open-proponer-hero">💡 Proponer tema a debatir</button>
         <a class="oasis-pill-btn outline" href="https://asamblea-cefta.vercel.app/" target="_blank" rel="noopener">Abrir aparte ↗</a>
       </div>
     </div>
@@ -509,17 +460,17 @@
         <p class="oasis-sec-sub">Archivo oficial de decisiones asamblearias y convocatorias de la Gestión OASIS.</p>
       </div>
 
-      <div class="oasis-soon-banner">
+      <div class="oasis-soon-banner" id="va-status-banner">
         <div>
-          <span class="oasis-soon-pill">Próximamente</span>
-          <h3 style="margin:0 0 4px 0; font-size:1.12rem; font-weight:800; color:var(--oasis-text);">Aún no se realizaron Asambleas Generales en esta gestión</h3>
-          <p style="margin:0; font-size:0.9rem; color:var(--oasis-muted);">
+          <span class="oasis-soon-pill" id="va-banner-pill">Próximamente</span>
+          <h3 id="va-banner-title" style="margin:0 0 4px 0; font-size:1.12rem; font-weight:800; color:var(--oasis-text);">Aún no se realizaron Asambleas Generales en esta gestión</h3>
+          <p id="va-banner-desc" style="margin:0; font-size:0.9rem; color:var(--oasis-muted);">
             Cuando se convoque la primera Asamblea General, aquí se publicarán su orden del día, los temas a tratar y lo aprobado.
           </p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <a class="oasis-pill-btn solid" style="border:1.5px solid var(--oasis-green); color:var(--oasis-green);" href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener">Libro de Actas</a>
-          <a class="oasis-pill-btn solid" style="border:1.5px solid var(--oasis-burgundy); color:var(--oasis-burgundy);" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener">Proponer tema (Buzón)</a>
+          <a class="oasis-pill-btn solid" style="border:1.5px solid var(--oasis-green); color:var(--oasis-green);" href="actas.html">Actas en vivo</a>
+          <button type="button" class="oasis-pill-btn solid" style="border:1.5px solid var(--oasis-burgundy); color:var(--oasis-burgundy);" id="va-open-proponer-banner">Proponer tema</button>
         </div>
       </div>
 
@@ -530,14 +481,161 @@
       </div>
 
       <div class="oasis-agenda-grid" id="oasis-agenda-grid"></div>
+
+      <!-- LIBRO DE ACTAS VINCULADO EN VIVO DESDE API ?module=actas -->
+      <div class="oasis-actas-live-box" id="va-actas-live">
+        <div class="oasis-actas-meta">
+          <div>
+            <span class="oasis-sec-eyebrow" style="margin-bottom:2px;">Vinculación en vivo</span>
+            <h3 style="margin:0; font-size:1.2rem; font-weight:800; color:var(--oasis-green-dark);">Libro de Actas Digital (Secretaría de Actas)</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <span class="oasis-actas-chip" id="va-libro-folio">Folio: —</span>
+            <span class="oasis-actas-chip" id="va-libro-sesion">Sincronizando...</span>
+            <a class="oasis-tool-btn" style="color:#1c1e21; background:#f1f5f9; border-color:#cbd5e1;" href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener">Abrir Libro externo ↗</a>
+          </div>
+        </div>
+        <p id="va-libro-temario" style="margin:0 0 14px 0; font-size:0.88rem; color:var(--oasis-muted);">Consultando registro oficial...</p>
+        <div class="oasis-actas-list" id="va-actas-list"></div>
+      </div>
     </div>
   </section>
 </div>
 
 <div class="hemi-tip" id="hemi-tip"></div>
 
+<!-- MODAL PÚBLICO: PROPONER TEMA A DEBATIR (BUZÓN INTERNO CD) -->
+<div class="oasis-va-backdrop" id="va-proponer-backdrop" role="dialog" aria-modal="true" aria-labelledby="va-prop-title">
+  <div class="oasis-va-modal green-top">
+    <button type="button" class="oasis-va-close" id="va-prop-close" aria-label="Cerrar">×</button>
+    <span class="oasis-soon-pill">Buzón interno de Asamblea</span>
+    <h3 id="va-prop-title" style="margin:0 0 6px 0; font-size:1.28rem; font-weight:800;">Proponer tema a debatir</h3>
+    <p style="margin:0 0 14px 0; font-size:0.86rem; color:var(--oasis-muted);">
+      Tu propuesta queda registrada en el buzón interno para revisión de <strong>Presidencia</strong> y <strong>Secretaría General</strong> (no se publica abiertamente hasta ser incorporada al temario).
+    </p>
+    <div class="oasis-va-field">
+      <label for="va-prop-tema">Título o eje del tema *</label>
+      <input id="va-prop-tema" type="text" maxlength="140" placeholder="Ej: Revisión de correlatividades en 2.º año">
+    </div>
+    <div class="oasis-va-field">
+      <label for="va-prop-desc">Fundamento / propuesta concreta *</label>
+      <textarea id="va-prop-desc" maxlength="1500" placeholder="Contá brevemente por qué conviene tratarlo en Asamblea General..."></textarea>
+    </div>
+    <div class="oasis-va-row2">
+      <div class="oasis-va-field">
+        <label for="va-prop-autor">Nombre y apellido (opcional)</label>
+        <input id="va-prop-autor" type="text" maxlength="80" placeholder="O dejalo anónimo">
+      </div>
+      <div class="oasis-va-field">
+        <label for="va-prop-carrera">Carrera / comisión</label>
+        <input id="va-prop-carrera" type="text" maxlength="80" placeholder="Ej: TUGVyT 2°C1">
+      </div>
+    </div>
+    <div class="oasis-va-field">
+      <label for="va-prop-contacto">Correo o contacto (opcional)</label>
+      <input id="va-prop-contacto" type="text" maxlength="120" placeholder="Solo si querés devolución interna">
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button type="button" class="oasis-va-btn ghost" id="va-prop-cancel">Cancelar</button>
+      <button type="button" class="oasis-va-btn green" id="va-prop-submit">Enviar propuesta</button>
+    </div>
+    <div class="oasis-va-msg" id="va-prop-msg"></div>
+  </div>
+</div>
+
+<!-- MODAL EDITOR CD (SOLO 101 Y 102) -->
+<div class="oasis-va-backdrop" id="va-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="va-ed-title">
+  <div class="oasis-va-modal">
+    <button type="button" class="oasis-va-close" id="va-ed-close" aria-label="Cerrar editor">×</button>
+    <span class="oasis-screen-tag" style="display:inline-block; margin-bottom:8px;">Presidencia &amp; Sec. General</span>
+    <h3 id="va-ed-title" style="margin:0 0 12px 0; font-size:1.3rem; font-weight:800;">Editor — Votaciones de Asamblea</h3>
+
+    <div class="oasis-tabs" id="va-ed-tabs">
+      <button type="button" class="oasis-tab active" data-edtab="general">Estado y Banner</button>
+      <button type="button" class="oasis-tab" data-edtab="cards">Tarjetas de Agenda</button>
+      <button type="button" class="oasis-tab" data-edtab="buzon">Buzón Interno <span id="va-buzon-count">(0)</span></button>
+    </div>
+
+    <div id="va-ed-pane-general">
+      <div class="oasis-va-field">
+        <label for="va-ed-badge">Badge del hero</label>
+        <input id="va-ed-badge" type="text">
+      </div>
+      <div class="oasis-va-row2">
+        <div class="oasis-va-field">
+          <label for="va-ed-pill">Etiqueta del banner</label>
+          <input id="va-ed-pill" type="text">
+        </div>
+        <div class="oasis-va-field">
+          <label for="va-ed-banner-active">Mostrar banner</label>
+          <select id="va-ed-banner-active">
+            <option value="true">Visible</option>
+            <option value="false">Oculto</option>
+          </select>
+        </div>
+      </div>
+      <div class="oasis-va-field">
+        <label for="va-ed-banner-title">Título del banner</label>
+        <input id="va-ed-banner-title" type="text">
+      </div>
+      <div class="oasis-va-field">
+        <label for="va-ed-banner-desc">Descripción del banner</label>
+        <textarea id="va-ed-banner-desc"></textarea>
+      </div>
+      <button type="button" class="oasis-va-btn primary" id="va-ed-save-general">Guardar estado y banner</button>
+    </div>
+
+    <div id="va-ed-pane-cards" style="display:none;">
+      <div class="oasis-va-field">
+        <label for="va-ed-col">Sección de tarjetas</label>
+        <select id="va-ed-col">
+          <option value="aprobado">Aprobado por Asamblea</option>
+          <option value="orden">Órdenes del día</option>
+          <option value="temas">Temas a tratar</option>
+        </select>
+      </div>
+      <div id="va-ed-cards-list"></div>
+      <hr style="border:0; border-top:1px solid #e5e7eb; margin:14px 0;">
+      <div class="oasis-va-row2">
+        <div class="oasis-va-field">
+          <label for="va-new-tag">Etiqueta</label>
+          <input id="va-new-tag" type="text" placeholder="Ej: Acta N.º 1 / Convocatoria">
+        </div>
+        <div class="oasis-va-field">
+          <label for="va-new-title">Título *</label>
+          <input id="va-new-title" type="text" placeholder="Título de la tarjeta">
+        </div>
+      </div>
+      <div class="oasis-va-field">
+        <label for="va-new-text">Texto *</label>
+        <textarea id="va-new-text" placeholder="Detalle o resolución..."></textarea>
+      </div>
+      <div class="oasis-va-field">
+        <label for="va-new-link">Enlace opcional (https://...)</label>
+        <input id="va-new-link" type="url" placeholder="https://...">
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="oasis-va-btn ghost" id="va-add-card-btn">+ Agregar tarjeta</button>
+        <button type="button" class="oasis-va-btn primary" id="va-save-cards-btn">Guardar tarjetas en Redis</button>
+      </div>
+    </div>
+
+    <div id="va-ed-pane-buzon" style="display:none;">
+      <p style="font-size:0.84rem; color:var(--oasis-muted); margin:0 0 12px 0;">
+        Propuestas enviadas por estudiantes. Solo visibles para Presidencia (101) y Secretaría General (102).
+      </p>
+      <div id="va-buzon-list">Cargando buzón interno...</div>
+    </div>
+
+    <div class="oasis-va-msg" id="va-ed-msg"></div>
+  </div>
+</div>
+
 <script>
   (function () {
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const EXEC_SET = new Set([101, 102]);
+
     const iframe = document.getElementById("oasis-live-iframe");
     const reloadBtn = document.getElementById("oasis-btn-reload");
     const fsBtn = document.getElementById("oasis-btn-fullscreen");
@@ -554,6 +652,7 @@
       });
     }
 
+    // --- HEMICICLO ---
     const CAREERS = [
       { key: "TUGVyT", name: "Gestión de Viajes y Turismo", color: "#2563eb", range: "Bancas 07–13", seats: ["B.07 (1°C1)","B.08 (1°C2)","B.09 (1°C3)","B.10 (2°C1)","B.11 (2°C2)","B.12 (3°C1)","B.13 (3°C2)"] },
       { key: "TUGT",   name: "Guía de Turismo",             color: "#0d6355", range: "Bancas 01–06", seats: ["B.01 (1°C1)","B.02 (1°C2)","B.03 (2°C1)","B.04 (2°C2)","B.05 (3°C1)","B.06 (3°C2)"] },
@@ -562,32 +661,19 @@
       { key: "TUGP",   name: "Guardaparque",                color: "#16a34a", range: "Bancas 20–24", seats: ["B.20 (1°C1)","B.21 (1°C2)","B.22 (2°C1)","B.23 (2°C2)","B.24 (3°)"] },
       { key: "CCC",    name: "Licenciatura en Turismo",     color: "#7c3aed", range: "Bancas 31–33", seats: ["B.31 (1°C)","B.32 (2°C)","B.33 (3°C)"] }
     ];
-
     const TOTAL_SEATS = 33;
     let activeCareer = null;
 
     const seatList = [];
-    CAREERS.forEach(c => {
-      c.seats.forEach(label => {
-        seatList.push({ career: c.key, name: c.name, color: c.color, label });
-      });
-    });
+    CAREERS.forEach(c => c.seats.forEach(label => seatList.push({ career: c.key, name: c.name, color: c.color, label })));
 
-    const rings = [
-      { r: 245, count: 14 },
-      { r: 192, count: 11 },
-      { r: 140, count: 8 }
-    ];
+    const rings = [{ r: 245, count: 14 }, { r: 192, count: 11 }, { r: 140, count: 8 }];
     const coords = [];
     const cx = 380, cy = 330;
     rings.forEach(({ r, count }) => {
       for (let i = 0; i < count; i++) {
         const angle = Math.PI - ((i + 0.5) / count) * Math.PI;
-        coords.push({
-          angle,
-          x: cx + r * Math.cos(angle),
-          y: cy - r * Math.sin(angle)
-        });
+        coords.push({ angle, x: cx + r * Math.cos(angle), y: cy - r * Math.sin(angle) });
       }
     });
     coords.sort((a, b) => b.angle - a.angle);
@@ -605,14 +691,13 @@
     }
 
     function selectCareer(key) {
-      activeCareer = (activeCareer === key) ? null : key;
+      activeCareer = activeCareer === key ? null : key;
       updateHighlight();
     }
 
     function updateHighlight() {
       svg.querySelectorAll(".hemi-seat[data-career]").forEach(el => {
-        const cKey = el.getAttribute("data-career");
-        el.classList.toggle("dimmed", Boolean(activeCareer && cKey !== activeCareer));
+        el.classList.toggle("dimmed", Boolean(activeCareer && el.getAttribute("data-career") !== activeCareer));
       });
       blocList.querySelectorAll(".oasis-bloc-item").forEach(el => {
         el.classList.toggle("active", activeCareer === el.getAttribute("data-career"));
@@ -624,13 +709,8 @@
       const c = CAREERS.find(x => x.key === activeCareer);
       if (!c) return;
       const pct = ((c.seats.length / TOTAL_SEATS) * 100).toFixed(1);
-      const missingForMajority = Math.max(0, 17 - c.seats.length);
-      blocDetail.innerHTML = `
-        <strong>${c.key} — ${c.name}</strong><br/>
-        • Bancas: <strong>${c.seats.length} de 33</strong> (${pct}% del recinto) · ${c.range}<br/>
-        • Para mayoría propia (17 votos) necesita sumar <strong>${missingForMajority}</strong> banca(s) de otras carreras.<br/>
-        • Comisiones: ${c.seats.join(", ")}.
-      `;
+      const missing = Math.max(0, 17 - c.seats.length);
+      blocDetail.innerHTML = `<strong>${c.key} — ${c.name}</strong><br>- Bancas: <strong>${c.seats.length} de 33</strong> (${pct}% del recinto) · ${c.range}<br>- Para mayoría propia (17 votos) necesita sumar <strong>${missing}</strong> banca(s) de otras carreras.<br>- Comisiones: ${c.seats.join(", ")}.`;
     }
 
     function renderHemicycle() {
@@ -638,36 +718,16 @@
       [140, 192, 245].forEach(r => {
         svg.appendChild(svgNode("path", {
           d: `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`,
-          fill: "none",
-          stroke: "#cbd5e1",
-          "stroke-width": "1.2",
-          "stroke-dasharray": "4 4"
+          fill: "none", stroke: "#cbd5e1", "stroke-width": "1.2", "stroke-dasharray": "4 4"
         }));
       });
-
       seatList.forEach((seat, idx) => {
         const pos = coords[idx];
         const g = svgNode("g", { class: "hemi-seat", "data-career": seat.career });
-        g.appendChild(svgNode("circle", {
-          cx: pos.x,
-          cy: pos.y,
-          r: 17,
-          fill: seat.color,
-          stroke: "#ffffff",
-          "stroke-width": "2"
-        }));
-        const txt = svgNode("text", {
-          x: pos.x,
-          y: pos.y + 3.5,
-          "text-anchor": "middle",
-          fill: "#ffffff",
-          "font-size": "8.2",
-          "font-weight": "800",
-          "font-family": "Inter, sans-serif"
-        });
+        g.appendChild(svgNode("circle", { cx: pos.x, cy: pos.y, r: 17, fill: seat.color, stroke: "#ffffff", "stroke-width": "2" }));
+        const txt = svgNode("text", { x: pos.x, y: pos.y + 3.5, "text-anchor": "middle", fill: "#ffffff", "font-size": "8.2", "font-weight": "800", "font-family": "Inter, sans-serif" });
         txt.textContent = seat.label.split(" ")[0];
         g.appendChild(txt);
-
         g.addEventListener("mouseenter", e => {
           tip.textContent = `${seat.career} (${seat.name}) · ${seat.label}`;
           tip.style.display = "block";
@@ -682,20 +742,13 @@
         g.addEventListener("click", () => selectCareer(seat.career));
         svg.appendChild(g);
       });
-
       const pg = svgNode("g", { class: "hemi-seat" });
-      pg.appendChild(svgNode("circle", {
-        cx, cy: cy - 26, r: 34,
-        fill: "#1f2937",
-        stroke: "#d8b25a",
-        "stroke-width": "3.5"
-      }));
+      pg.appendChild(svgNode("circle", { cx, cy: cy - 26, r: 34, fill: "#1f2937", stroke: "#d8b25a", "stroke-width": "3.5" }));
       const pt1 = svgNode("text", { x: cx, y: cy - 28, "text-anchor": "middle", fill: "#ffffff", "font-size": "8.5", "font-weight": "800", "font-family": "Inter, sans-serif" });
       pt1.textContent = "PRESIDENCIA";
       const pt2 = svgNode("text", { x: cx, y: cy - 16, "text-anchor": "middle", fill: "#fbbf24", "font-size": "7", "font-weight": "700", "font-family": "Inter, sans-serif" });
       pt2.textContent = "VOZ Y VOTO";
-      pg.appendChild(pt1);
-      pg.appendChild(pt2);
+      pg.appendChild(pt1); pg.appendChild(pt2);
       pg.addEventListener("mouseenter", e => {
         tip.textContent = "Presidencia CD (Luciano Villarreal) · Voz y voto (desempata)";
         tip.style.display = "block";
@@ -704,7 +757,6 @@
       });
       pg.addEventListener("mouseleave", () => { tip.style.display = "none"; });
       svg.appendChild(pg);
-
       const foot = svgNode("text", { x: cx, y: 382, "text-anchor": "middle", fill: "#64748b", "font-size": "11", "font-weight": "700", "font-family": "Inter, sans-serif" });
       foot.textContent = "Comisión Directiva: 7 secretarías con voz (sin voto en Asamblea)";
       svg.appendChild(foot);
@@ -716,38 +768,22 @@
         return `
           <div class="oasis-bloc-item" data-career="${c.key}">
             <div class="oasis-bloc-top">
-              <div class="oasis-bloc-name">
-                <span class="oasis-bloc-dot" style="background:${c.color};"></span>
-                <span>${c.key} · ${c.name}</span>
-              </div>
+              <div class="oasis-bloc-name"><span class="oasis-bloc-dot" style="background:${c.color};"></span><span>${c.key} · ${c.name}</span></div>
               <span class="oasis-bloc-count">${c.seats.length} bancas (${pct}%)</span>
             </div>
-            <div class="oasis-bloc-bar">
-              <div class="oasis-bloc-fill" style="width:${pct}%; background:${c.color};"></div>
-            </div>
-            <div class="oasis-bloc-meta">
-              <span>${c.range}</span>
-              <span>Faltan ${Math.max(0, 17 - c.seats.length)} para mayoría</span>
-            </div>
-          </div>
-        `;
+            <div class="oasis-bloc-bar"><div class="oasis-bloc-fill" style="width:${pct}%; background:${c.color};"></div></div>
+            <div class="oasis-bloc-meta"><span>${c.range}</span><span>Faltan ${Math.max(0, 17 - c.seats.length)} para mayoría</span></div>
+          </div>`;
       }).join("");
-
       blocList.querySelectorAll(".oasis-bloc-item").forEach(el => {
         el.addEventListener("click", () => selectCareer(el.getAttribute("data-career")));
       });
     }
-
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        activeCareer = null;
-        updateHighlight();
-      });
-    }
-
+    if (resetBtn) resetBtn.addEventListener("click", () => { activeCareer = null; updateHighlight(); });
     renderHemicycle();
     renderBlocList();
 
+    // --- GUÍA Y SIMULADOR ---
     const GUIDES = {
       como: {
         title: "Dinámica de votación",
@@ -783,11 +819,10 @@
         items: [
           "Se consigna fecha, hora, temario y resultado numérico de cada votación.",
           "Las resoluciones aprobadas pasan a seguimiento de la Comisión Directiva.",
-          "Podés consultar el historial en el <a href='https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing' target='_blank' rel='noopener'>Libro de Actas digital</a>."
+          "Podés consultar el historial en <a href='actas.html'>Secretaría de Actas</a> o en el <a href='https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing' target='_blank' rel='noopener'>Libro de Actas digital</a>."
         ]
       }
     };
-
     const gBox = document.getElementById("oasis-guide-content");
     document.querySelectorAll("#oasis-guide-tabs .oasis-tab").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -802,7 +837,6 @@
     const simAf = document.getElementById("sim-af");
     const simRule = document.getElementById("sim-rule");
     const simOut = document.getElementById("sim-out");
-
     function calcSim() {
       const total = Math.max(1, parseInt(simTotal.value, 10) || 1);
       const af = Math.max(0, Math.min(total, parseInt(simAf.value, 10) || 0));
@@ -818,42 +852,418 @@
     [simTotal, simAf, simRule].forEach(el => el && el.addEventListener("input", calcSim));
     calcSim();
 
-    const AGENDA = {
+    // --- ESTADO EDITABLE + AGENDA ---
+    const DEFAULT_AGENDA = {
       aprobado: [
-        { title: "Resoluciones aprobadas", text: "Próximamente se publicarán aquí las mociones y acuerdos ratificados por Asamblea General." },
-        { title: "Mandatos y comisiones", text: "Sin registros aún. Cada comisión creada en Asamblea figurará con su alcance y responsables." },
-        { title: "Actas vinculadas", text: "Próximamente se enlazarán las actas definitivas de cada sesión asamblearia." }
+        { tag: "Próximamente", title: "Resoluciones aprobadas", text: "Próximamente se publicarán aquí las mociones y acuerdos ratificados por Asamblea General.", link: "" },
+        { tag: "Próximamente", title: "Mandatos y comisiones", text: "Sin registros aún. Cada comisión creada en Asamblea figurará con su alcance y responsables.", link: "" },
+        { tag: "Próximamente", title: "Actas vinculadas", text: "Próximamente se enlazarán las actas definitivas de cada sesión asamblearia.", link: "" }
       ],
       orden: [
-        { title: "1.ª Asamblea General Ordinaria", text: "Próximamente: convocatoria, horario, sede y temario oficial." },
-        { title: "Asambleas Extraordinarias", text: "Próximamente: se habilitarán cuando surjan urgencias gremiales o académicas." },
-        { title: "Archivo de convocatorias", text: "Sin convocatorias previas en la Gestión OASIS 2026–2027." }
+        { tag: "Próximamente", title: "1.ª Asamblea General Ordinaria", text: "Próximamente: convocatoria, horario, sede y temario oficial.", link: "" },
+        { tag: "Próximamente", title: "Asambleas Extraordinarias", text: "Próximamente: se habilitarán cuando surjan urgencias gremiales o académicas.", link: "" },
+        { tag: "Próximamente", title: "Archivo de convocatorias", text: "Sin convocatorias previas en la Gestión OASIS 2026–2027.", link: "" }
       ],
       temas: [
-        { title: "Plan de trabajo estudiantil", text: "Próximamente: ejes propuestos por el estudiantado y las secretarías." },
-        { title: "Iniciativas de cursada y bienestar", text: "Próximamente: propuestas enviadas a través del Buzón FTA." },
-        { title: "Revisión de reglamentos", text: "Próximamente: puntos de debate abiertos a consulta previa." }
+        { tag: "Próximamente", title: "Plan de trabajo estudiantil", text: "Próximamente: ejes propuestos por el estudiantado y las secretarías.", link: "" },
+        { tag: "Próximamente", title: "Iniciativas de cursada y bienestar", text: "Próximamente: propuestas enviadas por el estudiantado.", link: "" },
+        { tag: "Próximamente", title: "Revisión de reglamentos", text: "Próximamente: puntos de debate abiertos a consulta previa.", link: "" }
       ]
     };
 
-    const aGrid = document.getElementById("oasis-agenda-grid");
-    function renderAgenda(key) {
-      aGrid.innerHTML = AGENDA[key].map(item => `
+    let votData = {
+      badge: "OASIS • Asamblea general en vivo",
+      statusBanner: {
+        active: true,
+        pill: "Próximamente",
+        title: "Aún no se realizaron Asambleas Generales en esta gestión",
+        desc: "Cuando se convoque la primera Asamblea General, aquí se publicarán su orden del día, los temas a tratar y lo aprobado."
+      },
+      aprobado: [],
+      orden: [],
+      temas: []
+    };
+    let activeAgendaTab = "aprobado";
+    let draftCards = [];
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderVotPage() {
+      const badgeEl = document.getElementById("va-hero-badge");
+      if (badgeEl) badgeEl.textContent = votData.badge || "OASIS • Asamblea general en vivo";
+
+      const sb = votData.statusBanner || {};
+      const bannerEl = document.getElementById("va-status-banner");
+      if (bannerEl) {
+        bannerEl.style.display = sb.active === false ? "none" : "flex";
+        document.getElementById("va-banner-pill").textContent = sb.pill || "Próximamente";
+        document.getElementById("va-banner-title").textContent = sb.title || "Asambleas Generales";
+        document.getElementById("va-banner-desc").textContent = sb.desc || "";
+      }
+
+      const list = (Array.isArray(votData[activeAgendaTab]) && votData[activeAgendaTab].length)
+        ? votData[activeAgendaTab]
+        : DEFAULT_AGENDA[activeAgendaTab];
+
+      const aGrid = document.getElementById("oasis-agenda-grid");
+      aGrid.innerHTML = list.map(item => `
         <article class="oasis-agenda-card">
-          <span class="oasis-tag-soon">Próximamente</span>
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
+          <span class="oasis-tag-soon">${esc(item.tag || "Oficial")}</span>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.text)}</p>
+          ${item.link ? `<a class="oasis-card-link" href="${esc(item.link)}" target="_blank" rel="noopener">Ver documento ↗</a>` : ""}
         </article>
       `).join("");
     }
+
     document.querySelectorAll("#oasis-agenda-tabs .oasis-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#oasis-agenda-tabs .oasis-tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        renderAgenda(btn.dataset.agenda);
+        activeAgendaTab = btn.dataset.agenda;
+        renderVotPage();
       });
     });
-    renderAgenda("aprobado");
+
+    async function loadVotData() {
+      try {
+        const res = await fetch(`${API_URL}?module=vot_asamblea&_ts=${Date.now()}`, { cache: "no-store" });
+        const json = await res.json();
+        if (res.ok && json.ok && json.data) {
+          votData = { ...votData, ...json.data };
+          renderVotPage();
+        }
+      } catch (_) {
+        renderVotPage();
+      }
+    }
+
+    // --- VINCULACIÓN EN VIVO CON LIBRO DE ACTAS (?module=actas) ---
+    async function loadActasLinked() {
+      const folioEl = document.getElementById("va-libro-folio");
+      const sesionEl = document.getElementById("va-libro-sesion");
+      const temarioEl = document.getElementById("va-libro-temario");
+      const listEl = document.getElementById("va-actas-list");
+      try {
+        const res = await fetch(`${API_URL}?module=actas&_ts=${Date.now()}`, { cache: "no-store" });
+        const json = await res.json();
+        const data = json?.data || {};
+        const libro = data.libro || {};
+        const actas = Array.isArray(data.actas) ? data.actas : [];
+
+        folioEl.textContent = `Folio: ${libro.folio || "Sin folio"}`;
+        if (libro.sesionActiva) {
+          sesionEl.textContent = `Sesión activa${libro.sesionFecha ? ` · ${libro.sesionFecha}` : ""}`;
+          sesionEl.className = "oasis-actas-chip live";
+        } else {
+          sesionEl.textContent = "Sin sesión activa";
+          sesionEl.className = "oasis-actas-chip";
+        }
+        temarioEl.textContent = libro.sesionTemario
+          ? `Temario registrado: ${libro.sesionTemario}`
+          : "Sin temario activo cargado en Secretaría de Actas.";
+
+        if (!actas.length) {
+          listEl.innerHTML = `<div class="oasis-acta-item"><strong>Sin actas cargadas aún</strong><p>Las actas publicadas en <a href="actas.html">Secretaría de Actas</a> aparecerán acá automáticamente.</p></div>`;
+          return;
+        }
+        listEl.innerHTML = actas.slice(0, 6).map(a => `
+          <article class="oasis-acta-item">
+            <small>${esc(a.fecha || "")} ${a.folio ? `· Folio ${esc(a.folio)}` : ""} · ${esc(a.gestion || "OASIS")}</small>
+            <strong>${esc(a.title || "Acta")}</strong>
+            <p>${esc((a.body || "").slice(0, 170))}${(a.body || "").length > 170 ? "…" : ""}</p>
+            ${a.link ? `<a class="oasis-card-link" href="${esc(a.link)}" target="_blank" rel="noopener">Abrir acta ↗</a>` : ""}
+          </article>
+        `).join("");
+      } catch (_) {
+        sesionEl.textContent = "No disponible";
+        temarioEl.textContent = "No se pudo sincronizar el Libro de Actas en este momento.";
+      }
+    }
+
+    // --- MODAL PÚBLICO: PROPONER TEMA ---
+    const propBackdrop = document.getElementById("va-proponer-backdrop");
+    const propMsg = document.getElementById("va-prop-msg");
+    function openProponer() {
+      propMsg.textContent = "";
+      propBackdrop.classList.add("open");
+      document.getElementById("va-prop-tema").focus();
+    }
+    function closeProponer() { propBackdrop.classList.remove("open"); }
+    document.getElementById("va-open-proponer-hero").addEventListener("click", openProponer);
+    document.getElementById("va-open-proponer-banner").addEventListener("click", openProponer);
+    document.getElementById("va-prop-close").addEventListener("click", closeProponer);
+    document.getElementById("va-prop-cancel").addEventListener("click", closeProponer);
+    propBackdrop.addEventListener("click", e => { if (e.target === propBackdrop) closeProponer(); });
+
+    document.getElementById("va-prop-submit").addEventListener("click", async () => {
+      const title = document.getElementById("va-prop-tema").value.trim();
+      const desc = document.getElementById("va-prop-desc").value.trim();
+      const author = document.getElementById("va-prop-autor").value.trim();
+      const career = document.getElementById("va-prop-carrera").value.trim();
+      const contact = document.getElementById("va-prop-contacto").value.trim();
+      if (!title || !desc) {
+        propMsg.style.color = "#b91c1c";
+        propMsg.textContent = "Completá el título y el fundamento del tema.";
+        return;
+      }
+      propMsg.style.color = "#374151";
+      propMsg.textContent = "Enviando al buzón interno...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "submit_vot_tema",
+            tema: { title, desc, author, career, contact }
+          })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          propMsg.style.color = "#b91c1c";
+          propMsg.textContent = json.error || "No se pudo enviar.";
+          return;
+        }
+        propMsg.style.color = "#0d6355";
+        propMsg.textContent = "¡Listo! Tu propuesta quedó enviada al buzón interno de Presidencia y Secretaría General.";
+        document.getElementById("va-prop-tema").value = "";
+        document.getElementById("va-prop-desc").value = "";
+        setTimeout(closeProponer, 1300);
+      } catch (_) {
+        propMsg.style.color = "#b91c1c";
+        propMsg.textContent = "Error de red al enviar la propuesta.";
+      }
+    });
+
+    // --- EDITOR CD (SOLO 101 Y 102) ---
+    const edBackdrop = document.getElementById("va-editor-backdrop");
+    const edMsg = document.getElementById("va-ed-msg");
+    const edColSelect = document.getElementById("va-ed-col");
+
+    function getAuth() {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      const id = Number(s?.member?.id || 0);
+      const pin = String(s?.pin || "");
+      return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+    }
+
+    function syncDraftCards() {
+      const col = edColSelect.value;
+      draftCards = Array.isArray(votData[col]) ? votData[col].map(x => ({ ...x })) : [];
+      renderDraftCards();
+    }
+
+    function renderDraftCards() {
+      const wrap = document.getElementById("va-ed-cards-list");
+      if (!draftCards.length) {
+        wrap.innerHTML = `<p style="font-size:0.84rem; color:var(--oasis-muted);">Sin tarjetas cargadas en esta sección (se muestra el texto base).</p>`;
+        return;
+      }
+      wrap.innerHTML = draftCards.map((c, i) => `
+        <div class="oasis-va-item-card">
+          <strong>${esc(c.title)}</strong> <span class="oasis-tag-soon">${esc(c.tag || "Oficial")}</span>
+          <p style="margin:6px 0; font-size:0.84rem; color:#4b5563;">${esc(c.text)}</p>
+          <button type="button" class="oasis-va-btn danger" data-delcard="${i}">Quitar</button>
+        </div>
+      `).join("");
+      wrap.querySelectorAll("[data-delcard]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          draftCards.splice(Number(btn.dataset.delcard), 1);
+          renderDraftCards();
+        });
+      });
+    }
+
+    async function loadBuzonInterno() {
+      const auth = getAuth();
+      const listEl = document.getElementById("va-buzon-list");
+      if (!auth.ok) {
+        listEl.textContent = "Solo Presidencia (101) o Secretaría General (102) pueden ver el buzón interno.";
+        return;
+      }
+      listEl.textContent = "Cargando propuestas internas...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "list_vot_temas", memberId: auth.memberId, pin: auth.pin })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          listEl.textContent = json.error || "No autorizado.";
+          return;
+        }
+        const items = Array.isArray(json.items) ? json.items : [];
+        document.getElementById("va-buzon-count").textContent = `(${items.length})`;
+        if (!items.length) {
+          listEl.innerHTML = `<p style="font-size:0.85rem; color:var(--oasis-muted);">No hay temas propuestos por el estudiantado todavía.</p>`;
+          return;
+        }
+        listEl.innerHTML = items.map(it => `
+          <div class="oasis-va-item-card">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <strong>${esc(it.title)}</strong>
+              <span class="oasis-tag-soon">${esc(it.status || "Pendiente")}</span>
+            </div>
+            <p style="margin:6px 0; font-size:0.85rem;">${esc(it.desc)}</p>
+            <small style="display:block; color:#6b7280; margin-bottom:8px;">
+              Por: ${esc(it.author || "Anónimo")} · Carrera: ${esc(it.career || "—")} ${it.contact ? `· Contacto: ${esc(it.contact)}` : ""}
+            </small>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="oasis-va-btn green" data-tema-status="Aceptado" data-id="${esc(it.id)}">Aceptar</button>
+              <button type="button" class="oasis-va-btn ghost" data-tema-status="Descartado" data-id="${esc(it.id)}">Descartar</button>
+              <button type="button" class="oasis-va-btn danger" data-tema-del="${esc(it.id)}">Eliminar</button>
+            </div>
+          </div>
+        `).join("");
+
+        listEl.querySelectorAll("[data-tema-status]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            await fetch(API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "update_vot_tema",
+                memberId: auth.memberId,
+                pin: auth.pin,
+                id: btn.dataset.id,
+                status: btn.dataset.temaStatus
+              })
+            });
+            loadBuzonInterno();
+          });
+        });
+
+        listEl.querySelectorAll("[data-tema-del]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            await fetch(API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "delete_vot_tema",
+                memberId: auth.memberId,
+                pin: auth.pin,
+                id: btn.dataset.temaDel
+              })
+            });
+            loadBuzonInterno();
+          });
+        });
+      } catch (_) {
+        listEl.textContent = "Error al cargar el buzón interno.";
+      }
+    }
+
+    function openEditor() {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      edMsg.textContent = "";
+      document.getElementById("va-ed-badge").value = votData.badge || "";
+      document.getElementById("va-ed-pill").value = votData.statusBanner?.pill || "Próximamente";
+      document.getElementById("va-ed-banner-active").value = String(votData.statusBanner?.active !== false);
+      document.getElementById("va-ed-banner-title").value = votData.statusBanner?.title || "";
+      document.getElementById("va-ed-banner-desc").value = votData.statusBanner?.desc || "";
+      syncDraftCards();
+      loadBuzonInterno();
+      edBackdrop.classList.add("open");
+    }
+
+    document.getElementById("va-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+
+    document.querySelectorAll("#va-ed-tabs .oasis-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#va-ed-tabs .oasis-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.edtab;
+        document.getElementById("va-ed-pane-general").style.display = t === "general" ? "block" : "none";
+        document.getElementById("va-ed-pane-cards").style.display = t === "cards" ? "block" : "none";
+        document.getElementById("va-ed-pane-buzon").style.display = t === "buzon" ? "block" : "none";
+        if (t === "buzon") loadBuzonInterno();
+      });
+    });
+
+    edColSelect.addEventListener("change", syncDraftCards);
+
+    document.getElementById("va-add-card-btn").addEventListener("click", () => {
+      const title = document.getElementById("va-new-title").value.trim();
+      const text = document.getElementById("va-new-text").value.trim();
+      if (!title || !text) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Completá título y texto de la tarjeta.";
+        return;
+      }
+      draftCards.push({
+        id: `va-${Date.now()}`,
+        tag: document.getElementById("va-new-tag").value.trim() || "Oficial",
+        title,
+        text,
+        link: document.getElementById("va-new-link").value.trim()
+      });
+      document.getElementById("va-new-title").value = "";
+      document.getElementById("va-new-text").value = "";
+      document.getElementById("va-new-link").value = "";
+      renderDraftCards();
+    });
+
+    async function saveVotPayload(nextData) {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      edMsg.style.color = "#374151";
+      edMsg.textContent = "Guardando en Redis...";
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "save_vot_asamblea",
+          memberId: auth.memberId,
+          pin: auth.pin,
+          data: nextData
+        })
+      });
+      const json = await res.json();
+      if (!res.ok || !json.ok) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = json.error || "Error al guardar.";
+        return;
+      }
+      votData = json.data;
+      renderVotPage();
+      edMsg.style.color = "#0d6355";
+      edMsg.textContent = "¡Guardado y publicado en vivo!";
+    }
+
+    document.getElementById("va-ed-save-general").addEventListener("click", () => {
+      saveVotPayload({
+        ...votData,
+        badge: document.getElementById("va-ed-badge").value.trim(),
+        statusBanner: {
+          active: document.getElementById("va-ed-banner-active").value === "true",
+          pill: document.getElementById("va-ed-pill").value.trim(),
+          title: document.getElementById("va-ed-banner-title").value.trim(),
+          desc: document.getElementById("va-ed-banner-desc").value.trim()
+        }
+      });
+    });
+
+    document.getElementById("va-save-cards-btn").addEventListener("click", () => {
+      saveVotPayload({
+        ...votData,
+        [edColSelect.value]: draftCards
+      });
+    });
+
+    window.OASIS_VOT_ASAMBLEA_EDITOR = { open: openEditor };
+    window.addEventListener("oasis:open-vot-asamblea-editor", openEditor);
+
+    renderVotPage();
+    loadVotData();
+    loadActasLinked();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
