@@ -46,14 +46,12 @@
     .oact-sec-soft { background: var(--oasis-soft); }
     .oact-sec-dark { background: var(--oasis-dark); color: #ffffff; }
 
-    /* SCROLL REVEAL */
     .oact-reveal {
       opacity: 0; transform: translateY(22px);
       transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .oact-reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* HERO */
     .oact-hero {
       width: 100%;
       background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
@@ -95,7 +93,6 @@
     .oact-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
     .oact-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
 
-    /* BARRA WHATSAPP EN HERO */
     .oact-wa-strip {
       display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
       background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
@@ -114,7 +111,6 @@
       justify-content: flex-start !important;
     }
 
-    /* PÓSTER VERTICAL MELISA */
     .oact-poster {
       display: block; position: relative; border-radius: 18px; overflow: hidden;
       background: #241114; aspect-ratio: 4 / 5; width: 100%; max-width: 350px; margin: 0 auto;
@@ -161,7 +157,6 @@
     .oact-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
     .oact-wave svg { display: block; width: 100%; height: 72px; }
 
-    /* BOTONES */
     .oact-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border-radius: 10px; font-weight: 700; text-decoration: none;
@@ -182,14 +177,12 @@
     .oact-btn-danger-out { background: transparent; border-color: #b91c1c; color: #b91c1c; padding: 7px 12px; font-size: 0.82rem; }
     .oact-btn-danger-out:hover { background: #b91c1c; color: #fff; }
 
-    /* ENCABEZADOS */
     .oact-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
     .oact-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
     .oact-eyebrow.green { color: var(--oasis-green); }
     .oact-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
     .oact-sub { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
 
-    /* KPIS */
     .oact-kpi-card {
       background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 18px;
       padding: 28px 20px; text-align: center; transition: transform 0.22s ease, box-shadow 0.22s ease;
@@ -203,7 +196,6 @@
     .oact-kpi-val { font-family: "Outfit", sans-serif; font-size: 2rem; font-weight: 800; color: var(--oasis-text); line-height: 1.1; margin-bottom: 4px; }
     .oact-kpi-lbl { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--oasis-muted); }
 
-    /* AVISO DE PRÓXIMA SESIÓN */
     .oact-session-banner {
       display: none;
       margin-top: 22px;
@@ -217,11 +209,9 @@
     }
     .oact-session-banner.show { display: block; }
 
-    /* GRILLAS */
     .oact-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .oact-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 
-    /* TARJETAS */
     .oact-card {
       background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
       border-radius: 18px; padding: 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
@@ -250,7 +240,6 @@
     }
     .oact-pill.green { background: #eaf4f2; color: var(--oasis-green); }
 
-    /* PANEL ADMIN */
     .oact-field {
       width: 100%;
       padding: 10px 12px;
@@ -273,7 +262,6 @@
     }
     .oact-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* PESTAÑAS INTERACTIVAS */
     .oact-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
     .oact-tab {
       padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
@@ -286,7 +274,6 @@
     .oact-panel.active { display: block; }
     @keyframes oact-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* ARCHIVO INTERACTIVO DE ACTAS (2024-2026) */
     .oact-reader-controls {
       display: flex; flex-direction: column; gap: 14px; max-width: 960px; margin: 0 auto 24px auto;
     }
@@ -315,6 +302,8 @@
     }
     .oact-art-item.acta-burgundy { border-left-color: var(--oasis-burgundy); }
     .oact-art-item.acta-transicion { border-left-color: #b45309; }
+    .oact-art-item.acta-cd { border-left-color: #1d4ed8; }
+    .oact-art-item.acta-asamblea { border-left-color: #0f766e; }
     .oact-art-header {
       width: 100%; background: transparent; border: 0; padding: 16px 20px; text-align: left;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
@@ -338,7 +327,6 @@
       background: #fff; border-radius: 14px; border: 1px dashed var(--oasis-border);
     }
 
-    /* BUSCADOR + FAQ */
     .oact-faq-search { max-width: 820px; margin: 0 auto 18px auto; position: relative; }
     .oact-faq-input {
       width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px;
@@ -370,14 +358,12 @@
     }
     .oact-faq-item.open .oact-faq-a { max-height: 220px; padding: 0 20px 18px 20px; }
 
-    /* CONTACTO */
     .oact-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
     .oact-copy-link {
       background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem;
       font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px;
     }
 
-    /* TOAST */
     .oact-toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
@@ -404,7 +390,6 @@
   <div id="oasis-header-slot"></div>
 
   <div class="oasis-actas-full">
-    <!-- HERO -->
     <section class="oact-hero">
       <div class="oact-container">
         <div class="oact-hero-grid">
@@ -433,7 +418,6 @@
             </div>
           </div>
 
-          <!-- PÓSTER VERTICAL MELISA ROBLEDO -->
           <div>
             <div class="oact-poster">
               <span class="oact-poster-badge">Estatuto: Art. 20º inc. h / Art. 31º</span>
@@ -455,7 +439,6 @@
       </svg>
     </div>
 
-    <!-- DASHBOARD KPIS -->
     <section class="oact-sec oact-sec-white">
       <div class="oact-container">
         <div class="oact-grid-3 oact-reveal">
@@ -482,7 +465,6 @@
       </div>
     </section>
 
-    <!-- MARCO ESTATUTARIO Y LINEAMIENTOS CON PESTAÑAS -->
     <section class="oact-sec oact-sec-soft">
       <div class="oact-container">
         <div class="oact-head oact-reveal">
@@ -553,7 +535,6 @@
       </div>
     </section>
 
-    <!-- MÓDULOS OPERATIVOS -->
     <section class="oact-sec oact-sec-white" id="repositorio-actas">
       <div class="oact-container">
         <div class="oact-head oact-reveal">
@@ -600,13 +581,12 @@
       </div>
     </section>
 
-    <!-- ARCHIVO INTERACTIVO DE ACTAS Y RESOLUCIONES -->
     <section class="oact-sec oact-sec-soft" id="archivo-actas-digital">
       <div class="oact-container">
         <div class="oact-head oact-reveal">
-          <span class="oact-eyebrow green">Legajo consolidado 2024–2026</span>
+          <span class="oact-eyebrow green">Legajo consolidado 2024–2027</span>
           <h2 class="oact-title">Archivo completo de Actas y Resoluciones</h2>
-          <p class="oact-sub" id="oact-archive-sub">Consultá los registros cronológicos abiertos al estudiantado: gestión saliente Sacha Huasca, transición electoral y resoluciones OASIS.</p>
+          <p class="oact-sub" id="oact-archive-sub">Consultá los registros cronológicos abiertos al estudiantado: resoluciones y gestión OASIS, sesiones de comisión directiva, asambleas generales, transición y gestión Sacha Huasca.</p>
         </div>
 
         <div class="oact-reader-controls oact-reveal">
@@ -616,7 +596,9 @@
           </div>
           <div class="oact-filter-pills" id="oact-actas-filters">
             <button type="button" class="oact-pill-btn active" data-gestion="all">Todas</button>
-            <button type="button" class="oact-pill-btn" data-gestion="OASIS">Gestión OASIS (2026)</button>
+            <button type="button" class="oact-pill-btn" data-gestion="OASIS">Gestión OASIS (2026–2027)</button>
+            <button type="button" class="oact-pill-btn" data-gestion="Comisión Directiva">Sesión de Comisión Directiva</button>
+            <button type="button" class="oact-pill-btn" data-gestion="Asamblea General">Asamblea General de Estudiantes</button>
             <button type="button" class="oact-pill-btn" data-gestion="Transición">Transición Electoral</button>
             <button type="button" class="oact-pill-btn" data-gestion="Sacha Huasca">Gestión Sacha Huasca (2024–2026)</button>
           </div>
@@ -626,7 +608,6 @@
       </div>
     </section>
 
-    <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
     <section class="oact-sec oact-sec-white">
       <div class="oact-container">
         <div class="oact-head oact-reveal">
@@ -646,8 +627,8 @@
             <div class="oact-faq-a">Podés solicitar vista o copia certificada completando el formulario de <strong>Solicitud de actas</strong> en esta página, o acercándote personalmente a la oficina gremial en los horarios de atención.</div>
           </div>
           <div class="oact-faq-item">
-            <button type="button" class="oact-faq-q">¿Dónde puedo ver el resultado de las votaciones en vivo? <span class="icon">+</span></button>
-            <div class="oact-faq-a">En los botones del Módulo B o desde el menú superior en <strong>Sesiones y Asambleas en vivo</strong>, donde se publican las votaciones de Asambleas Generales y de Comisión Directiva.</div>
+            <button type="button" class="oact-faq-q">¿Dónde puedo ver el resultado de las votaciones? <span class="icon">+</span></button>
+            <div class="oact-faq-a">En los botones del Módulo B o desde el menú superior en <strong>Sesiones y Asambleas</strong>, donde se publican las votaciones y actas de Asambleas Generales de Estudiantes y de Comisión Directiva.</div>
           </div>
           <div class="oact-faq-item">
             <button type="button" class="oact-faq-q">¿Qué validez tiene un acta del CEFTA? <span class="icon">+</span></button>
@@ -657,7 +638,6 @@
       </div>
     </section>
 
-    <!-- PANEL EDITABLE • ACTAS (SOLO CD 101 / 102 / 108) -->
     <section class="oact-sec oact-sec-soft" id="actas-live-admin" style="display:none; border-top: 2px dashed var(--oasis-burgundy);">
       <div class="oact-container">
         <div class="oact-head">
@@ -667,7 +647,6 @@
         </div>
 
         <div class="oact-grid-3">
-          <!-- 1. Actas y Resoluciones -->
           <div class="oact-card">
             <div>
               <span class="oact-pill" id="actas-doc-pill">Nueva acta</span>
@@ -678,9 +657,11 @@
                 <input id="actas-doc-fecha" class="oact-field" type="text" placeholder="Fecha (ej: 24/12/2026)">
                 <input id="actas-doc-folio" class="oact-field" type="text" placeholder="Folio o Resolución (ej: Folio 23 / Res. 04/2026)">
                 <select id="actas-doc-gestion" class="oact-field">
-                  <option value="OASIS">Gestión OASIS (2026)</option>
+                  <option value="OASIS">Gestión OASIS (2026–2027)</option>
+                  <option value="Comisión Directiva">Sesión de Comisión Directiva</option>
+                  <option value="Asamblea General">Asamblea General de Estudiantes</option>
                   <option value="Transición">Transición Electoral</option>
-                  <option value="Sacha Huasca">Gestión Sacha Huasca</option>
+                  <option value="Sacha Huasca">Gestión Sacha Huasca (2024–2026)</option>
                 </select>
                 <input id="actas-doc-title" class="oact-field" type="text" placeholder="Título del acta o resolución">
                 <textarea id="actas-doc-body" class="oact-field" rows="3" placeholder="Síntesis, artículos aprobados o firmas"></textarea>
@@ -694,7 +675,6 @@
             </div>
           </div>
 
-          <!-- 2. Estado del Libro y Próxima Sesión -->
           <div class="oact-card green">
             <div>
               <span class="oact-pill green">Libro y agenda</span>
@@ -711,7 +691,6 @@
             </div>
           </div>
 
-          <!-- 3. FAQs de Actas -->
           <div class="oact-card">
             <div>
               <span class="oact-pill" id="actas-faq-pill">Nueva FAQ</span>
@@ -734,7 +713,6 @@
       </div>
     </section>
 
-    <!-- CONTACTO -->
     <section class="oact-sec oact-sec-dark">
       <div class="oact-container">
         <div class="oact-dark-grid oact-reveal">
@@ -788,7 +766,6 @@
         }
       }
 
-      // 1. Estado de oficina
       const now = new Date();
       const day = now.getDay();
       const mins = now.getHours() * 60 + now.getMinutes();
@@ -804,7 +781,6 @@
         }
       }
 
-      // 2. Scroll Reveal
       const reveals = document.querySelectorAll(".oact-reveal");
       if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver((entries) => {
@@ -820,7 +796,6 @@
         reveals.forEach(el => el.classList.add("visible"));
       }
 
-      // 3. Pestañas
       const tabs = document.querySelectorAll("#oact-tabs .oact-tab");
       const panels = {
         estatuto: document.getElementById("panel-estatuto"),
@@ -836,30 +811,29 @@
         });
       });
 
-      // 4. Semilla inicial de Actas (2024–2026) — Solo se usa si Redis aún está vacío o al importarlas
       const BASE_ACTAS = [
         { id: "base-22", fecha: "09/12/2026", folio: "Resolución 03/2026 (2 fojas)", gestion: "OASIS", title: "Creación de Subcomisión de Recreación y Cultura y designación de titular", body: "En uso de las atribuciones del Art. 21º inc. f) del Estatuto del CEFTA:\n• Art. 1º: Se crea formalmente la Subcomisión de Recreación y Cultura, dependiente de la Secretaría homónima.\n• Art. 2º: Se designa a Chiara Di Forte Reusa (DNI N.º 49.687.346) como Coordinadora.\n• Art. 3º: La asignación es técnico-operativa y no implica integración como miembro electo de la Comisión Directiva ni voto resolutivo en ella.\n• Art. 4º: Vigencia hasta el fin del mandato actual o revocación fundada por la CD." },
         { id: "base-21", fecha: "09/12/2026", folio: "Folio 22 / Res. 02/2026", gestion: "OASIS", title: "Encomienda transitoria de la Secretaría de Asuntos Estudiantiles", body: "Ante la vacante producida por la renuncia de la titular:\n• Art. 1º: Se encomienda transitoriamente el despacho, firma, tramitación administrativa y representación de la Secretaría de Asuntos Estudiantiles a la Presidencia y Secretaría General del CEFTA.\n• Art. 2º: Vigencia hasta la cobertura definitiva por la CD al inicio del ciclo ordinario 2027.\n• Art. 3º: Registrar, comunicar al Decanato, a la SAEyG y archivar en el legajo de actas." },
         { id: "base-20", fecha: "06/12/2026", folio: "Folios 21–22", gestion: "OASIS", title: "Constancia de renuncia voluntaria — Sec. de Asuntos Estudiantiles", body: "Mediante comunicación oficial telemática asentada en el Libro de Actas, Kiara Estefanía Ibáñez presenta su renuncia voluntaria, expresa e indeclinable al cargo de Secretaria de Asuntos Estudiantiles.\n• Motivo: Razones estrictamente personales y de cuidado de su salud integral, con retorno a su localidad de origen.\n• Descargo: No mantiene activos físicos, documentación retenida ni pasivos pendientes.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero." },
         { id: "base-19", fecha: "01/12/2026", folio: "Folios 20–21", gestion: "OASIS", title: "Recepción y control del correo institucional oficial", body: "Reunión virtual formalizada vía mensajería digital. Presidencia y Secretaría General asumen el control pleno de la casilla centrodeestudiantes.fta@upc.edu.ar:\n• Cambio de contraseña de acceso.\n• Activación de verificación y autenticación en dos factores.\n• Desvinculación de teléfonos y correos secundarios de la gestión saliente.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero." },
-        { id: "base-18", fecha: "25–26/11/2026", folio: "Folios 16–19", gestion: "OASIS", title: "Reunión de Gabinete Ampliado Nº 2: pautas operativas y fondo solidario", body: "Sesión virtual del 25/11 (10:40 a 12:28 hs.) y ratificación presencial el 26/11:\n1) Adhesión a Lineamientos Directivos (Res. 01/2026) por Actas (Melisa Robledo), Ambiente (Giselle Echegaray) y Recreación y Cultura (Guillermo Sosa).\n2) Finanzas: Se ratifica el inicio contable en $0,00 y operatoria en Naranja X ($616,57). Se crea un Fondo Solidario Voluntario de $5.000,00 por integrante (acreditados: Florencia Salguero y Giselle Echegaray).\n3) Comunicación: 7 votos a favor de lenguaje genérico e institucional inclusivo obligatorio en redes; 1 voto disidente (Prensa, Abigail Gómez).\n4) Planificación: Fecha tope 21/12/2026 para entregar planificación operativa 2027." },
+        { id: "base-18", fecha: "25–26/11/2026", folio: "Folios 16–19", gestion: "Comisión Directiva", title: "Reunión de Gabinete Ampliado Nº 2: pautas operativas y fondo solidario", body: "Sesión virtual del 25/11 (10:40 a 12:28 hs.) y ratificación presencial el 26/11:\n1) Adhesión a Lineamientos Directivos (Res. 01/2026) por Actas (Melisa Robledo), Ambiente (Giselle Echegaray) y Recreación y Cultura (Guillermo Sosa).\n2) Finanzas: Se ratifica el inicio contable en $0,00 y operatoria en Naranja X ($616,57). Se crea un Fondo Solidario Voluntario de $5.000,00 por integrante (acreditados: Florencia Salguero y Giselle Echegaray).\n3) Comunicación: 7 votos a favor de lenguaje genérico e institucional inclusivo obligatorio en redes; 1 voto disidente (Prensa, Abigail Gómez).\n4) Planificación: Fecha tope 21/12/2026 para entregar planificación operativa 2027." },
         { id: "base-17", fecha: "25/11/2026", folio: "Resolución Conjunta 01/2026", gestion: "OASIS", title: "Lineamientos Directivos y Compromisos de Gestión", body: "Resolución ejecutiva conjunta de Presidencia y Secretaría General (Arts. 1º al 10º):\n• Art. 1º: Unidad de conducción y coordinación.\n• Art. 2º: Plan anual en 25 días y reportes quincenales.\n• Art. 3º: Asistencia obligatoria (3 faltas injustificadas habilitan apercibimiento).\n• Art. 4º: Remisión de notas/expedientes en 48 hs. a Secretaría de Actas.\n• Art. 5º: Control de fondos en cuenta oficial, autorización conjunta y comprobante fiscal.\n• Art. 6º: Centralización y resguardo de plataformas digitales.\n• Art. 7º: Ética y uso exclusivo institucional del inmueble.\n• Art. 8º: Régimen progresivo de sanciones (diálogo, apercibimiento, reorganización/remoción).\n• Firmas iniciales en planilla: Salguero, Ibáñez, Boissonnet Boscatto y Gómez." },
-        { id: "base-16", fecha: "24/11/2026", folio: "Folios 14–15", gestion: "OASIS", title: "Reunión Ordinaria de CD — 1ra Instancia", body: "Horario: 16:10 a 18:40 hs. Presentes (5): Presidencia (Villarreal), Sec. General (Salguero), Finanzas (Boissonnet), Asuntos Estudiantiles (Ibáñez) y Prensa (Gómez).\n1) Repaso del Estatuto Marco y acuerdos programáticos 2026–2028.\n2) Balance inicial: 5 votos unánimes a favor de iniciar el libro contable en $0,00 (descartando reclamar los $9.000,00 informales sin rendición).\n3) Jornada de cine debate descartada provisoriamente por presupuesto y calendario de exámenes." },
+        { id: "base-16", fecha: "24/11/2026", folio: "Folios 14–15", gestion: "Comisión Directiva", title: "Reunión Ordinaria de CD — 1ra Instancia", body: "Horario: 16:10 a 18:40 hs. Presentes (5): Presidencia (Villarreal), Sec. General (Salguero), Finanzas (Boissonnet), Asuntos Estudiantiles (Ibáñez) y Prensa (Gómez).\n1) Repaso del Estatuto Marco y acuerdos programáticos 2026–2028.\n2) Balance inicial: 5 votos unánimes a favor de iniciar el libro contable en $0,00 (descartando reclamar los $9.000,00 informales sin rendición).\n3) Jornada de cine debate descartada provisoriamente por presupuesto y calendario de exámenes." },
         { id: "base-15", fecha: "24/11/2026", folio: "Anexo Financiero (2 págs.)", gestion: "OASIS", title: "Informe Diagnóstico Financiero de Corte de Gestión", body: "Presentado por Braian Ezequiel Boissonnet Boscatto (Sec. de Finanzas). Sin libros contables entregados por la gestión saliente.\n• Ingresos documentados (Folio 7): $68.166,00 (Festival Intercentros UPC) + $250.000,00 (66º Aniversario FTA) = $318.166,00.\n• Egresos documentados (Folio 10): $87.000,00 (3 pavas eléctricas, Factura B Ferrini).\n• Remanente declarado de palabra (no entregado ni rendido): $9.000,00.\n• Saldo contable no justificado ni entregado: $222.166,00.\n• Cuenta oficial OASIS (Naranja X): saldo al 24/11/2026 de $616,57 ($600,00 donación anónima + $16,57 rendimientos)." },
         { id: "base-14", fecha: "17/11/2026", folio: "Folios 19–20", gestion: "OASIS", title: "Acta de recepción patrimonial: llave del armario principal", body: "En la sede de Av. Ramón J. Cárcano N.º 3590 (Bº Chateau Carreras), Presidencia y Secretaría General reciben materialmente la llave de apertura del armario metálico esmaltado color blanco ubicado en el hall de planta baja.\n• Nota: El encabezado manuscrito consigna por error material '17 de noviembre 2027', correspondiendo al 17/11/2026.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero." },
         { id: "base-13", fecha: "17/11/2026", folio: "Folio 12", gestion: "Transición", title: "Acta formal de traspaso de Comisión Directiva (Sacha Huasca → OASIS)", body: "Cierre: 14:00 hs. Asume formalmente la Lista OASIS (8 miembros) en presencia de autoridades salientes y del Lic. Pablo Tomás Bedini (SAEyG):\n• Presidencia: Luciano José Villarreal (DNI 43.811.916)\n• Sec. General: Florencia Abigail Salguero (DNI 46.766.816)\n• Asuntos Estudiantiles: Kiara Estefanía Ibáñez (DNI 48.420.885)\n• Finanzas: Braian Ezequiel Boissonnet Boscatto (DNI 44.243.660)\n• Ambiente: Giselle Ivana Echegaray (DNI 36.147.161)\n• Prensa y Difusión: Débora Abigail Gómez (DNI 44.672.377)\n• Recreación y Cultura: Guillermo Ramiro Sosa Canseco (DNI 47.305.011)\n• Actas: Melisa Zoe Robledo (DNI 35.054.695) [enmienda salvada al margen]." },
         { id: "base-12", fecha: "12/11/2026", folio: "Folio 13", gestion: "Transición", title: "Acta de Escrutinio Definitivo — Elecciones Generales 2026", body: "Cómputo final realizado por la Junta Electoral y apoderados:\n• Total de votantes: 138 alumnos regulares.\n• Lista OASIS: 125 votos.\n• Votos en blanco: 11 votos.\n• Abstenciones / No emitidos: 2 votos.\n• Se declara formalmente ganadora a la Lista OASIS." },
         { id: "base-11", fecha: "18/09/2026", folio: "Folio 10 y Factura B", gestion: "Sacha Huasca", title: "Adquisición de 3 pavas eléctricas (Factura Ferrini)", body: "Constancia firmada por Flavia Anahí Solís y Camila Vercellino Allo:\n• Factura Electrónica B N.º 00008-00007243 de EQUIPAR S.R.L. ('FERRINI Equipamiento', CUIT 30-70888756-7).\n• Receptor: Camila Allo (Consumidor Final), con mención al CEFTA.\n• Detalle: 3 × Pava Eléctrica Ultracomb 4909 ($29.000,00 c/u) = $87.000,00.\n• Condición: Contado transferencia (Pagado y Entregado). CAE 86383693716199 (Vto. 28/09/2026). IVA contenido: $15.099,17." },
-        { id: "base-10", fecha: "09/09/2026", folio: "Folio 11 y anexo", gestion: "Sacha Huasca", title: "Asambleas electorales 2026 (ambos turnos) y Junta Electoral", body: "• Turno Mañana (11:00 a 12:36 hs. — 18 asistentes): Rol de delegados de curso, acceso a la información, plazos de listas e incorporación de 3 estudiantes a la Junta Electoral.\n• Turno Tarde/Noche (17:00 a 18:13 hs. — ~50 asistentes): Funciones de Junta Electoral, 2 delegados por curso, contingencias por eventos en Estadio Kempes, fotocopiadora y pedido de espacio físico propio. Se incorporan 3 nuevos miembros completando la Junta. Próxima asamblea: 23/09/2026." },
+        { id: "base-10", fecha: "09/09/2026", folio: "Folio 11 y anexo", gestion: "Asamblea General", title: "Asambleas electorales 2026 (ambos turnos) y Junta Electoral", body: "• Turno Mañana (11:00 a 12:36 hs. — 18 asistentes): Rol de delegados de curso, acceso a la información, plazos de listas e incorporación de 3 estudiantes a la Junta Electoral.\n• Turno Tarde/Noche (17:00 a 18:13 hs. — ~50 asistentes): Funciones de Junta Electoral, 2 delegados por curso, contingencias por eventos en Estadio Kempes, fotocopiadora y pedido de espacio físico propio. Se incorporan 3 nuevos miembros completando la Junta. Próxima asamblea: 23/09/2026." },
         { id: "base-09", fecha: "16/03/2026", folio: "Folios 8–9", gestion: "Sacha Huasca", title: "Prórroga de mandato ciclo 2026 ante SAEyG", body: "Intercambio de correo institucional impreso el 30/04/2026.\n• Solicitud (09:16 hs.): Sacha Huasca pide continuidad operativa para el ciclo 2026.\n• Respuesta (13:41 hs.): Lic. Pablo Tomás Bedini otorga prórroga provisoria solicitando nómina actual de CD, cronograma de asambleas/elecciones 2026 y plan de trabajo con prioridades.\n• Nota: Imagen referenciada en Folio 9 (postimage) aparece inaccesible." },
-        { id: "base-08", fecha: "03/09/2025", folio: "Folio 7", gestion: "Sacha Huasca", title: "Asamblea estudiantil ordinaria: fondos, elecciones y repudio", body: "Asiento de la asamblea del 02/09/2025 (16:00 hs.). Temario:\n• Organización de festejos del Día del Estudiante.\n• Destino prioritario de los fondos acumulados.\n• Calendarización del proceso electoral y conformación de nueva Junta Electoral.\n• Tratamiento y repudio institucional por inscripciones de corte fascista detectadas en los sanitarios de la Facultad." },
+        { id: "base-08", fecha: "03/09/2025", folio: "Folio 7", gestion: "Asamblea General", title: "Asamblea estudiantil ordinaria: fondos, elecciones y repudio", body: "Asiento de la asamblea del 02/09/2025 (16:00 hs.). Temario:\n• Organización de festejos del Día del Estudiante.\n• Destino prioritario de los fondos acumulados.\n• Calendarización del proceso electoral y conformación de nueva Junta Electoral.\n• Tratamiento y repudio institucional por inscripciones de corte fascista detectadas en los sanitarios de la Facultad." },
         { id: "base-07", fecha: "28/08/2025", folio: "Folio 7", gestion: "Sacha Huasca", title: "Asiento de recaudaciones: Festival UPC y 66º Aniversario FTA", body: "• Festival Intercentros UPC (11/04/2025 entre 7 centros: FTA, FES, FAD): $37.646,00 asignación directa + $30.520,00 puesto de feria = $68.166,00.\n• 66º Aniversario de la FTA (11/06/2025): $250.000,00.\n• Total consolidado ingresado asentado: $318.166,00." },
         { id: "base-06", fecha: "18/08/2025", folio: "Folio 6", gestion: "Sacha Huasca", title: "Renuncia en Prensa y asunción de nuevos titulares de Secretaría", body: "Se acepta la renuncia de Naim Ayala a la Secretaría de Prensa y Difusión y se formaliza la cobertura de vacantes:\n• Asuntos Estudiantiles: Rocío Oliva.\n• Secretaría de Actas: Christian Flores.\n• Secretaría de Ambiente: Micaela Boaglio.\n• Prensa y Difusión: A. Gabriel Ceballos." },
         { id: "base-05", fecha: "14/04/2025", folio: "Folio 6", gestion: "Sacha Huasca", title: "Renuncias a cargos directivos (Ambiente, Asuntos Estudiantiles y Actas)", body: "Horario: 16:10 a 18:00 hs. Se formalizan las dimisiones de:\n• María Candelaria Medrano (Secretaría de Ambiente).\n• Franco Saires (Secretaría de Asuntos Estudiantiles).\n• Macarena Juncos (Secretaría de Actas)." },
         { id: "base-04", fecha: "17/10/2024", folio: "Folio 5", gestion: "Sacha Huasca", title: "Primera reunión institucional con autoridades de la FTA-UPC", body: "Horario: 14:30 a 17:00 hs. Encuentro protocolar en Decanato con autoridades de la Facultad para fijar líneas de trabajo, cursadas y canal de diálogo:\n• Lic. Fernando Westergaard (Decano), Lic. Valeria Koeter, Lic. Horacio Vepa, Biól. Silvana Rafini, Mgtr. Laura Luna y Lic. Pablo Tomás Bedini (SAEyG)." },
         { id: "base-03", fecha: "16/10/2024", folio: "Folio 4", gestion: "Sacha Huasca", title: "Asignación de cargos (D'Hondt) y proclamación de CD 2024", body: "Aplicación de Estatuto Marco 101-14 y sistema D'Hondt:\n• Presidencia: Camila Allo (DNI 44.146.399)\n• Sec. General: Flavia Solís (DNI 35.578.677)\n• Asuntos Estudiantiles: Franco Saires (DNI 43.884.962)\n• Ambiente: María Candelaria Medrano (DNI 39.495.073)\n• Recreación y Cultura: Morena Rodríguez (DNI 42.699.186)\n• Prensa y Difusión: Naim Ayala (DNI 45.082.562)\n• Extensión: Amaru Lassa Aissa (DNI 44.439.232)\n• Finanzas: Benjamín Pasetti (DNI 46.034.435)\n• Actas: Macarena Juncos (DNI 28.969.228)\n• Se declara disuelta la Junta Electoral." },
         { id: "base-02", fecha: "10/10/2024", folio: "Folio 2 / Acta Of. 1", gestion: "Sacha Huasca", title: "Acto comicial y escrutinio definitivo — Elecciones 2024", body: "Votación: 09:00 a 21:00 hs. Escrutinio: 22:10 hs.\n• Total de sufragantes: 376 estudiantes.\n• Lista 8 ('Sacha Huasca'): 234 votos.\n• Lista 65 ('La Montes'): 142 votos.\n• Nulos, recurridos y en blanco: asentados con guiones en acta oficial." },
-        { id: "base-01", fecha: "09/09/2024", folio: "Sin folio visible", gestion: "Sacha Huasca", title: "Asamblea de convocatoria y conformación de Junta Electoral 2024", body: "Horario: 14:15 a 14:54 hs. Coordinación mediante grupo WhatsApp 'Asamblea FTA'.\nJunta Electoral conformada por:\n• Analía Piovano (Guía de Turismo)\n• Joaquín González (Guardaparque)\n• Levi Gual (Gastronomía)\n• Agostina Celeste Yáñez (Guardaparque)\n• José David Fleita (Guía de Turismo)\n• Participación sincrónica de 4 integrantes vía Google Meet y firmas presenciales." }
+        { id: "base-01", fecha: "09/09/2024", folio: "Sin folio visible", gestion: "Asamblea General", title: "Asamblea de convocatoria y conformación de Junta Electoral 2024", body: "Horario: 14:15 a 14:54 hs. Coordinación mediante grupo WhatsApp 'Asamblea FTA'.\nJunta Electoral conformada por:\n• Analía Piovano (Guía de Turismo)\n• Joaquín González (Guardaparque)\n• Levi Gual (Gastronomía)\n• Agostina Celeste Yáñez (Guardaparque)\n• José David Fleita (Guía de Turismo)\n• Participación sincrónica de 4 integrantes vía Google Meet y firmas presenciales." }
       ];
 
       let liveActas = [];
@@ -877,6 +851,8 @@
       function updateCounters() {
         const all = getAllActas();
         const oasisCount = all.filter(a => a.gestion === "OASIS").length;
+        const cdCount = all.filter(a => a.gestion === "Comisión Directiva").length;
+        const agCount = all.filter(a => a.gestion === "Asamblea General").length;
         const transCount = all.filter(a => a.gestion === "Transición").length;
         const shCount = all.filter(a => a.gestion === "Sacha Huasca").length;
 
@@ -885,12 +861,25 @@
 
         const pillAll = document.querySelector('#oact-actas-filters [data-gestion="all"]');
         const pillOasis = document.querySelector('#oact-actas-filters [data-gestion="OASIS"]');
+        const pillCd = document.querySelector('#oact-actas-filters [data-gestion="Comisión Directiva"]');
+        const pillAg = document.querySelector('#oact-actas-filters [data-gestion="Asamblea General"]');
         const pillTrans = document.querySelector('#oact-actas-filters [data-gestion="Transición"]');
         const pillSh = document.querySelector('#oact-actas-filters [data-gestion="Sacha Huasca"]');
+
         if (pillAll) pillAll.textContent = `Todas (${all.length})`;
-        if (pillOasis) pillOasis.textContent = `Gestión OASIS (${oasisCount})`;
+        if (pillOasis) pillOasis.textContent = `Gestión OASIS 2026–2027 (${oasisCount})`;
+        if (pillCd) pillCd.textContent = `Comisión Directiva (${cdCount})`;
+        if (pillAg) pillAg.textContent = `Asamblea General (${agCount})`;
         if (pillTrans) pillTrans.textContent = `Transición Electoral (${transCount})`;
         if (pillSh) pillSh.textContent = `Gestión Sacha Huasca (${shCount})`;
+      }
+
+      function getGestionColorClass(gestion) {
+        if (gestion === "Sacha Huasca") return " acta-burgundy";
+        if (gestion === "Transición") return " acta-transicion";
+        if (gestion === "Comisión Directiva") return " acta-cd";
+        if (gestion === "Asamblea General") return " acta-asamblea";
+        return "";
       }
 
       function renderActas(filterGestion = currentGestion, query = (actasSearchInput ? actasSearchInput.value : "")) {
@@ -907,9 +896,8 @@
           if (!matchG || !matchQ) return;
           count++;
 
-          const colorClass = a.gestion === "Sacha Huasca" ? " acta-burgundy" : (a.gestion === "Transición" ? " acta-transicion" : "");
           const div = document.createElement("div");
-          div.className = "oact-art-item" + colorClass + (q ? " open" : (idx === 0 && filterGestion === "all" ? " open" : ""));
+          div.className = "oact-art-item" + getGestionColorClass(a.gestion) + (q ? " open" : (idx === 0 && filterGestion === "all" ? " open" : ""));
 
           const btn = document.createElement("button");
           btn.type = "button";
@@ -918,7 +906,7 @@
           const left = document.createElement("div");
           const meta = document.createElement("span");
           meta.className = "oact-art-meta";
-          meta.textContent = `${a.fecha || ""} • ${a.folio || ""} • Gestión ${a.gestion || "OASIS"}`;
+          meta.textContent = `${a.fecha || ""} • ${a.folio || ""} • ${a.gestion || "OASIS"}`;
           const title = document.createElement("span");
           title.className = "oact-art-title";
           title.textContent = a.title || "";
@@ -969,7 +957,6 @@
         actasSearchInput.addEventListener("input", () => renderActas(currentGestion, actasSearchInput.value));
       }
 
-      // 5. FAQ + Buscador
       const faqList = document.getElementById("oact-faq-list");
       function bindFaq(item) {
         const btn = item.querySelector(".oact-faq-q");
@@ -986,12 +973,10 @@
         });
       }
 
-      // 6. Copiar WhatsApp y Dirección
       document.getElementById("oact-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
       document.getElementById("oact-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
       document.getElementById("oact-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
 
-      // 7. Sincronización automática con api/portal.js (module=actas)
       const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
       const adminSec = document.getElementById("actas-live-admin");
       const adminWho = document.getElementById("actas-admin-who");
