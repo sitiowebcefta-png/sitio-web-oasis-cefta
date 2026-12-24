@@ -908,13 +908,11 @@
           ];
         }
         if (careerId === "licenciatura") {
+          // Virtual: 1 solo turno por cuatrimestre (3 titulares y 3 suplentes en total)
           return [
-            { label: "1º Cuatrimestre — Turno 1", turno: "", titular: "", suplente: "" },
-            { label: "1º Cuatrimestre — Turno 2", turno: "", titular: "", suplente: "" },
-            { label: "2º Cuatrimestre — Turno 1", turno: "", titular: "", suplente: "" },
-            { label: "2º Cuatrimestre — Turno 2", turno: "", titular: "", suplente: "" },
-            { label: "3º Cuatrimestre — Turno 1", turno: "", titular: "", suplente: "" },
-            { label: "3º Cuatrimestre — Turno 2", turno: "", titular: "", suplente: "" }
+            { label: "1º Cuatrimestre", turno: "Virtual", titular: "", suplente: "" },
+            { label: "2º Cuatrimestre", turno: "Virtual", titular: "", suplente: "" },
+            { label: "3º Cuatrimestre", turno: "Virtual", titular: "", suplente: "" }
           ];
         }
         return [
@@ -931,7 +929,7 @@
         { id: "guia", name: "Guía de Turismo", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("guia") },
         { id: "hoteleria", name: "Hotelería", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("hoteleria") },
         { id: "guardaparque", name: "Guardaparque", years: "1º y 2º (T/N) • 3º (N)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("guardaparque") },
-        { id: "licenciatura", name: "Licenciatura en Turismo", years: "1º a 3º Cuatr. (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("licenciatura") },
+        { id: "licenciatura", name: "Licenciatura en Turismo", years: "1º a 3º Cuatr. (Virtual • turno único)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("licenciatura") },
         { id: "gastronomia", name: "Gastronomía", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("gastronomia") },
         { id: "viajes", name: "Gestión de Viajes", years: "1º (M/T/N) • 2º y 3º (M/N)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("viajes") }
       ];
@@ -988,6 +986,7 @@
       let officeRemoteMode = null;
       let currentSession = null;
       let adminFormsRendered = false;
+      let adminDirty = false; // 🔒 Bloquea cualquier sobreescritura automática mientras el usuario edita
 
       function esc(str) {
         return String(str || "")
@@ -1016,13 +1015,6 @@
         return EXEC_IDS.has(getMemberId(session));
       }
 
-      function isUserEditingAdmin() {
-        const box = document.getElementById("ohf-admin-box");
-        const active = document.activeElement;
-        if (!box || !active) return false;
-        return box.contains(active) && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName);
-      }
-
       function detectExistingSession() {
         const candidates = [
           window.oasisCD && typeof window.oasisCD.getSession === "function" ? window.oasisCD.getSession() : null,
@@ -1045,11 +1037,12 @@
       }
 
       function mapOfficeStatusMode(statusMode) {
-        if (statusMode === "soon") return "soon";
-        if (statusMode === "recess") return "recess";
-        if (statusMode === "open") return "open";
-        if (statusMode === "closed") return "closed";
-        if (statusMode === "active" || statusMode === "special") return "clock";
+        const v = String(statusMode || "").trim().toLowerCase();
+        if (v === "soon" || v === "proximamente" || v === "próximamente") return "soon";
+        if (v === "recess" || v === "receso") return "recess";
+        if (v === "open" || v === "abierta" || v === "abierto") return "open";
+        if (v === "closed" || v === "cerrada" || v === "cerrado") return "closed";
+        if (v === "active" || v === "activo" || v === "special" || v === "auto" || v === "clock") return "clock";
         return null;
       }
 
@@ -1058,7 +1051,7 @@
           const raw = localStorage.getItem(OFFICE_STORAGE_KEY);
           if (!raw) return null;
           const parsed = JSON.parse(raw);
-          return mapOfficeStatusMode(parsed?.statusMode);
+          return mapOfficeStatusMode(parsed?.statusMode || parsed?.mode || parsed?.status);
         } catch (_) {
           return null;
         }
@@ -1200,7 +1193,8 @@
 
       function renderAdminForms(force = false) {
         if (!canEdit(currentSession)) return;
-        if (!force && adminFormsRendered && isUserEditingAdmin()) return;
+        // Si el usuario ya empezó a escribir en el panel, NO pisar ningún campo
+        if (!force && (adminDirty || adminFormsRendered)) return;
 
         document.getElementById("ohf-in-badge").value = state.badge || "";
         document.getElementById("ohf-in-office-mode").value = state.officeMode || "auto";
@@ -1226,7 +1220,7 @@
               <h5>${esc(lv.label)}</h5>
               <div class="ohf-field">
                 <label>Turno</label>
-                <input type="text" class="ohf-input ohf-del-lv-turno" data-idx="${i}" data-lv="${j}" placeholder="Mañana / Tarde / Noche" value="${esc(lv.turno)}">
+                <input type="text" class="ohf-input ohf-del-lv-turno" data-idx="${i}" data-lv="${j}" placeholder="Mañana / Tarde / Noche / Virtual" value="${esc(lv.turno)}">
               </div>
               <div class="ohf-field">
                 <label>Delegado/a Titular</label>
@@ -1277,6 +1271,16 @@
       const adminUser = document.getElementById("ohf-admin-user");
       const adminStatus = document.getElementById("ohf-admin-status");
 
+      // 🔒 Marcar el panel como "en edición" ante cualquier cambio del usuario
+      if (adminBox) {
+        const markDirty = () => {
+          adminDirty = true;
+          if (adminStatus) adminStatus.textContent = "Cambios sin guardar";
+        };
+        adminBox.addEventListener("input", markDirty);
+        adminBox.addEventListener("change", markDirty);
+      }
+
       function syncSessionUI(session) {
         currentSession = session || null;
         if (canEdit(currentSession)) {
@@ -1284,11 +1288,12 @@
           adminBox.classList.add("show");
           adminBox.style.display = "block";
           adminUser.textContent = `${info.name || "Conducción"} (${info.area || info.role || "CD"})`;
-          renderAdminForms(!adminFormsRendered);
+          if (!adminFormsRendered) renderAdminForms(true);
         } else {
           adminBox.classList.remove("show");
           adminBox.style.display = "none";
           adminFormsRendered = false;
+          adminDirty = false;
         }
       }
 
@@ -1331,13 +1336,16 @@
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok !== false) {
+            adminDirty = false;
             if (adminStatus) adminStatus.textContent = "Guardado ✓";
             showToast("Cambios guardados");
           } else {
+            adminDirty = false;
             if (adminStatus) adminStatus.textContent = data.error || "Guardado local";
             showToast("Guardado local en este navegador");
           }
         } catch (_) {
+          adminDirty = false;
           if (adminStatus) adminStatus.textContent = "Sin conexión API (local)";
         }
       }
@@ -1412,6 +1420,28 @@
       });
 
       async function fetchInicioAndOffice() {
+        // 1. Siempre actualizar el estado del calendario de oficina (no afecta el formulario)
+        try {
+          const rOfi = await fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" });
+          if (rOfi.ok) {
+            const jOfi = await rOfi.json();
+            const payload = jOfi && (jOfi.data || jOfi);
+            const rawMode = payload?.statusMode || payload?.mode || payload?.status;
+            const mapped = mapOfficeStatusMode(rawMode);
+            if (mapped) {
+              officeRemoteMode = mapped;
+              try {
+                const cachedOfi = JSON.parse(localStorage.getItem(OFFICE_STORAGE_KEY) || "{}");
+                localStorage.setItem(OFFICE_STORAGE_KEY, JSON.stringify({ ...cachedOfi, statusMode: rawMode }));
+              } catch (_) {}
+              computeOfficePill();
+            }
+          }
+        } catch (_) {}
+
+        // 2. Si el usuario está editando el panel, no sobreescribir el estado local
+        if (adminDirty) return;
+
         try {
           const res = await fetch(`${API_URL}?module=inicio&_ts=${Date.now()}`, { cache: "no-store" });
           if (res.ok) {
@@ -1427,24 +1457,7 @@
                 delegates: normalizeDelegates(p.delegates)
               };
               renderAll();
-              if (!isUserEditingAdmin()) renderAdminForms(false);
-            }
-          }
-        } catch (_) {}
-
-        try {
-          const rOfi = await fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" });
-          if (rOfi.ok) {
-            const jOfi = await rOfi.json();
-            const payload = jOfi && (jOfi.data || jOfi);
-            const mapped = mapOfficeStatusMode(payload?.statusMode);
-            if (mapped) {
-              officeRemoteMode = mapped;
-              try {
-                const cachedOfi = JSON.parse(localStorage.getItem(OFFICE_STORAGE_KEY) || "{}");
-                localStorage.setItem(OFFICE_STORAGE_KEY, JSON.stringify({ ...cachedOfi, statusMode: payload.statusMode }));
-              } catch (_) {}
-              computeOfficePill();
+              if (!adminFormsRendered) renderAdminForms(true);
             }
           }
         } catch (_) {}
