@@ -19,6 +19,9 @@
   // ===== CONFIGURACIÓN DEL PORTAL CD =====
   const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
   const SESSION_STORAGE_KEY = "oasis_cd_session";
+  const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
+  const INICIO_STORAGE_KEY = "oasis_inicio_v1";
+  const OFFICE_POLL_MS = 15000;
   const EXEC_IDS = new Set([101, 102]);
   const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
 
@@ -867,6 +870,10 @@
         background: #22c55e;
         box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
       }
+      .oasis-f-dot.amber {
+        background: #f59e0b;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+      }
 
       .oasis-f-actions {
         display: flex;
@@ -1626,6 +1633,9 @@
         updateCdUI();
         emitSessionChange(getSession());
       }
+      if (e.key === OFFICE_STORAGE_KEY || e.key === INICIO_STORAGE_KEY) {
+        syncOfficeFromStorageAndRender();
+      }
     });
 
     if (cdBtn) cdBtn.addEventListener("click", openCdModal);
@@ -1709,10 +1719,47 @@
     });
   }
 
-  // 7. Lógica del Footer
-  const dot = document.getElementById("of-office-dot");
-  const statusTxt = document.getElementById("of-office-status");
-  if (dot && statusTxt) {
+  // 7. Lógica del Footer (estado de oficina sincronizado con API + turnos reales)
+  let footerOfficeMode = null;
+  let footerOfficeShifts = [];
+  let footerInicioOverride = "auto";
+
+  function mapOfficeStatusMode(statusMode) {
+    const v = String(statusMode || "").trim().toLowerCase();
+    if (v === "soon" || v === "proximamente" || v === "próximamente") return "soon";
+    if (v === "recess" || v === "receso") return "recess";
+    if (v === "open" || v === "abierta" || v === "abierto") return "open";
+    if (v === "closed" || v === "cerrada" || v === "cerrado") return "closed";
+    if (v === "active" || v === "activo" || v === "special" || v === "auto" || v === "clock") return "clock";
+    return null;
+  }
+
+  function readLocalOfficeData() {
+    try {
+      const raw = localStorage.getItem(OFFICE_STORAGE_KEY);
+      if (!raw) return { mode: null, shifts: [] };
+      const parsed = JSON.parse(raw);
+      return {
+        mode: mapOfficeStatusMode(parsed?.statusMode || parsed?.mode || parsed?.status),
+        shifts: Array.isArray(parsed?.shifts) ? parsed.shifts : [],
+      };
+    } catch (_) {
+      return { mode: null, shifts: [] };
+    }
+  }
+
+  function readLocalInicioOverride() {
+    try {
+      const raw = localStorage.getItem(INICIO_STORAGE_KEY);
+      if (!raw) return "auto";
+      const parsed = JSON.parse(raw);
+      return parsed?.officeMode || "auto";
+    } catch (_) {
+      return "auto";
+    }
+  }
+
+  function getCordobaNow() {
     try {
       const parts = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/Argentina/Cordoba",
@@ -1722,18 +1769,136 @@
         hour12: false,
       }).formatToParts(new Date());
       const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-      const isWeekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(map.weekday);
+      const dayMap = { Mon: "Lunes", Tue: "Martes", Wed: "Miércoles", Thu: "Jueves", Fri: "Viernes" };
       const hour = parseInt(map.hour, 10) % 24;
-      const mins = hour * 60 + parseInt(map.minute, 10);
-      const isOpen = isWeekday && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-      if (isOpen) {
-        dot.classList.add("open");
-        statusTxt.textContent = "Oficina abierta ahora (L a V 9–12 y 14–17 hs)";
-      } else {
-        statusTxt.textContent = "Oficina cerrada ahora (L a V 9–12 y 14–17 hs)";
-      }
-    } catch (e) {}
+      return {
+        isWeekday: ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(map.weekday),
+        day: dayMap[map.weekday] || "",
+        mins: hour * 60 + parseInt(map.minute, 10),
+      };
+    } catch (_) {
+      const now = new Date();
+      const dayMap = { 1: "Lunes", 2: "Martes", 3: "Miércoles", 4: "Jueves", 5: "Viernes" };
+      const d = now.getDay();
+      return {
+        isWeekday: d >= 1 && d <= 5,
+        day: dayMap[d] || "",
+        mins: now.getHours() * 60 + now.getMinutes(),
+      };
+    }
   }
+
+  function isShiftOpenNow(shifts) {
+    const now = getCordobaNow();
+    if (!now.day || !Array.isArray(shifts) || !shifts.length) return false;
+    return shifts.some((s) => {
+      if (s.day !== now.day) return false;
+      const m = String(s.time || "").match(/(\d{1,2}):(\d{2})\s*(?:a|-|–|—|al)\s*(\d{1,2}):(\d{2})/i);
+      if (!m) return false;
+      const start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      const end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+      return now.mins >= start && now.mins <= end;
+    });
+  }
+
+  function isOpenByDefaultClock() {
+    const now = getCordobaNow();
+    return now.isWeekday && ((now.mins >= 540 && now.mins < 720) || (now.mins >= 840 && now.mins < 1020));
+  }
+
+  function renderFooterOfficeStatus() {
+    const dot = document.getElementById("of-office-dot");
+    const statusTxt = document.getElementById("of-office-status");
+    if (!dot || !statusTxt) return;
+
+    dot.className = "oasis-f-dot";
+    const localOfi = readLocalOfficeData();
+    const syncedMode = footerOfficeMode || localOfi.mode;
+    const syncedShifts = footerOfficeShifts.length ? footerOfficeShifts : localOfi.shifts;
+    const mode = footerInicioOverride === "auto" ? (syncedMode || "clock") : footerInicioOverride;
+
+    if (mode === "soon") {
+      dot.classList.add("amber");
+      statusTxt.textContent = "Grilla 2027 en definición • Ver oficina";
+      return;
+    }
+    if (mode === "recess") {
+      dot.classList.add("amber");
+      statusTxt.textContent = "Receso • Sin guardias fijas";
+      return;
+    }
+    if (mode === "open") {
+      dot.classList.add("open");
+      statusTxt.textContent = "Oficina abierta ahora • Ver horarios";
+      return;
+    }
+    if (mode === "closed") {
+      statusTxt.textContent = "Oficina cerrada • Ver horarios";
+      return;
+    }
+
+    const isOpen = syncedShifts.length ? isShiftOpenNow(syncedShifts) : isOpenByDefaultClock();
+    if (isOpen) {
+      dot.classList.add("open");
+      statusTxt.textContent = "Oficina abierta ahora • Ver horarios";
+    } else {
+      statusTxt.textContent = "Oficina cerrada ahora • Ver horarios";
+    }
+  }
+
+  function syncOfficeFromStorageAndRender() {
+    const localOfi = readLocalOfficeData();
+    footerOfficeMode = localOfi.mode;
+    footerOfficeShifts = localOfi.shifts;
+    footerInicioOverride = readLocalInicioOverride();
+    renderFooterOfficeStatus();
+  }
+
+  async function fetchFooterOfficeStatus() {
+    try {
+      const [rOfi, rIni] = await Promise.all([
+        fetch(`${PORTAL_API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" }),
+        fetch(`${PORTAL_API_URL}?module=inicio&_ts=${Date.now()}`, { cache: "no-store" }),
+      ]);
+
+      if (rOfi.ok) {
+        const jOfi = await rOfi.json();
+        const payload = jOfi && (jOfi.data || jOfi);
+        const rawMode = payload?.statusMode || payload?.mode || payload?.status;
+        const mapped = mapOfficeStatusMode(rawMode);
+        if (mapped) {
+          footerOfficeMode = mapped;
+          footerOfficeShifts = Array.isArray(payload?.shifts) ? payload.shifts : [];
+          try {
+            const cachedOfi = JSON.parse(localStorage.getItem(OFFICE_STORAGE_KEY) || "{}");
+            localStorage.setItem(
+              OFFICE_STORAGE_KEY,
+              JSON.stringify({ ...cachedOfi, statusMode: rawMode, shifts: footerOfficeShifts })
+            );
+          } catch (_) {}
+        }
+      }
+
+      if (rIni.ok) {
+        const jIni = await rIni.json();
+        const pIni = jIni && (jIni.data || jIni);
+        if (pIni && typeof pIni.officeMode === "string") {
+          footerInicioOverride = pIni.officeMode;
+        }
+      }
+
+      renderFooterOfficeStatus();
+    } catch (_) {}
+  }
+
+  syncOfficeFromStorageAndRender();
+  fetchFooterOfficeStatus();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) fetchFooterOfficeStatus();
+  });
+  setInterval(() => {
+    if (!document.hidden) fetchFooterOfficeStatus();
+  }, OFFICE_POLL_MS);
 
   const toast = document.getElementById("of-toast");
   let toastTimer;
