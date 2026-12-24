@@ -4,6 +4,7 @@
     --oasis-burgundy: #7a0e19;
     --oasis-burgundy-dark: #5c0912;
     --oasis-green: #0d6355;
+    --oasis-green-dark: #094a40;
     --oasis-text: #1c1e21;
     --oasis-muted: #5a6069;
     --oasis-border: #e5e7eb;
@@ -70,6 +71,37 @@
     color: rgba(255, 255, 255, 0.92);
     max-width: 680px;
     margin: 0 auto;
+  }
+
+  /* AVISO TEMPORAL */
+  .oofi-notice-banner {
+    display: none;
+    background: #fdf2f3;
+    border-bottom: 1px solid #f1c6cb;
+    border-top: 3px solid var(--oasis-burgundy);
+    padding: 13px 20px;
+  }
+  .oofi-notice-banner.show { display: block; }
+  .oofi-notice-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+  .oofi-notice-tag {
+    background: var(--oasis-burgundy);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
   }
 
   /* OLA ÚNICA */
@@ -146,6 +178,9 @@
     border-color: var(--oasis-green);
   }
   .oasis-ofi-btn-out:hover { background: var(--oasis-green); color: #ffffff; }
+  .oasis-ofi-btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
+  .oasis-ofi-btn-danger { background: #fff; border-color: #dc2626; color: #dc2626; }
+  .oasis-ofi-btn-danger:hover { background: #dc2626; color: #fff; }
 
   .oasis-ofi-sec-title {
     font-size: 1.2rem;
@@ -157,7 +192,48 @@
     margin: 0 0 16px 0;
   }
 
-  /* AVISO PRÓXIMAMENTE */
+  /* PANEL DE EDICIÓN (SOLO CONDUCCIÓN 101 / 102) */
+  .oofi-admin-box {
+    display: none;
+    background: #fff;
+    border: 2px solid var(--oasis-burgundy);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 26px;
+    box-shadow: 0 12px 28px rgba(122, 14, 25, 0.08);
+    text-align: left;
+  }
+  .oofi-admin-box.show { display: block; }
+  .oofi-admin-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--oasis-border);
+  }
+  .oofi-admin-tag {
+    background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+  }
+  .oofi-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .oofi-subtab {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
+    background: #f8f9fa; color: var(--oasis-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .oofi-subtab.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .oofi-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .oofi-form-full { grid-column: 1 / -1; }
+  .oofi-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--oasis-text); margin-bottom: 4px; }
+  .oofi-input, .oofi-select, .oofi-textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+    font-family: inherit; font-size: 0.88rem; color: var(--oasis-text); background: #fff;
+  }
+  .oofi-textarea { min-height: 76px; resize: vertical; }
+  .oofi-check-row { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 700; margin-top: 6px; }
+  .oofi-admin-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .oofi-admin-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    background: #f8f9fa; border: 1px solid var(--oasis-border); border-radius: 10px; padding: 10px 14px; font-size: 0.86rem;
+  }
+
+  /* AVISO GRILLA */
   .oasis-ofi-soon-box {
     background: #ffffff;
     border: 1px solid var(--oasis-border);
@@ -189,11 +265,13 @@
     padding: 6px 14px;
     border-radius: 999px;
   }
+  .oasis-ofi-soon-pill.amber { background: #fef3c7; color: #92400e; }
+  .oasis-ofi-soon-pill.burgundy { background: #fdf2f3; color: var(--oasis-burgundy); }
   .oasis-ofi-soon-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--oasis-green);
+    background: currentColor;
   }
   .oasis-ofi-soon-box h3 {
     margin: 0 0 8px 0;
@@ -209,7 +287,7 @@
     max-width: 820px;
   }
 
-  /* GRILLA SEMANAL PRÓXIMAMENTE */
+  /* GRILLA SEMANAL */
   .oasis-ofi-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -225,6 +303,7 @@
     flex-direction: column;
     gap: 10px;
   }
+  .oasis-ofi-card.has-shifts { border-style: solid; border-color: var(--oasis-border); background: #fff; }
   .oasis-ofi-day-name {
     font-size: 1.02rem;
     font-weight: 800;
@@ -241,10 +320,36 @@
     border-radius: 10px;
     text-align: center;
   }
+  .oofi-shift {
+    background: #f8f9fa;
+    border-left: 3px solid var(--oasis-green);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+  .oofi-shift-time { font-weight: 800; color: var(--oasis-text); }
+  .oofi-shift-area { color: var(--oasis-burgundy); font-weight: 700; font-size: 0.78rem; }
   .oasis-ofi-note {
     font-size: 0.78rem;
     color: var(--oasis-muted);
     line-height: 1.4;
+  }
+
+  /* EXCEPCIONES */
+  .oofi-exceptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .oofi-exc-chip {
+    background: #fdf2f3;
+    border: 1px solid #f1c6cb;
+    color: var(--oasis-burgundy);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
   }
 
   /* TRÁMITES PRESENCIALES */
@@ -272,13 +377,31 @@
     color: var(--oasis-muted);
     line-height: 1.45;
   }
+  .oofi-req {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--oasis-green);
+    background: #eaf4f2;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .oofi-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 10000;
+  }
+  .oofi-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 980px) {
     .oasis-ofi-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
     .oasis-ofi-grid,
-    .oasis-ofi-tasks { grid-template-columns: 1fr; }
+    .oasis-ofi-tasks,
+    .oofi-form-grid { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -293,6 +416,17 @@
     </div>
   </section>
 
+  <!-- AVISO TEMPORAL (EDITABLE) -->
+  <div class="oofi-notice-banner" id="oofi-notice-banner">
+    <div class="oofi-notice-inner">
+      <div>
+        <span class="oofi-notice-tag">Aviso de oficina</span>
+        <span id="oofi-notice-text"></span>
+      </div>
+      <a id="oofi-notice-link" href="#" target="_blank" rel="noopener noreferrer" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm" style="display:none;">Ver detalle →</a>
+    </div>
+  </div>
+
   <div class="oasis-ofi-wave" aria-hidden="true">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
       <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
@@ -303,80 +437,627 @@
     <div class="oasis-ofi-info">
       <div>
         <h2>¿Dónde está la oficina?</h2>
-        <p>
-          Debajo de las escaleras, en la esquina interior de la FTA (Av. Ramón J. Cárcano 3590, Campus Norte).<br>
-          <em>Mientras se define la grilla del ciclo lectivo 2027, las consultas se canalizan por medios digitales.</em>
+        <p id="oofi-location-text">
+          Debajo de las escaleras, en la esquina interior de la FTA (Av. Ramón J. Cárcano 3590, Campus Norte).
+        </p>
+        <p id="oofi-location-note" style="margin-top:4px; font-style:italic; color:var(--oasis-muted);">
+          Mientras se define la grilla del ciclo lectivo 2027, las consultas se canalizan por medios digitales.
         </p>
       </div>
       <div class="oasis-ofi-actions">
-        <a class="oasis-ofi-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer">Ir al Buzón FTA</a>
-        <a class="oasis-ofi-btn oasis-ofi-btn-out" href="/calendario-2027">Ver Calendario 2027</a>
+        <a id="oofi-buzon-link" class="oasis-ofi-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer">Ir al Buzón FTA</a>
+        <a id="oofi-cal-link" class="oasis-ofi-btn oasis-ofi-btn-out" href="/calendario-2027">Ver Calendario 2027</a>
       </div>
+    </div>
+
+    <!-- PANEL DE EDICIÓN (SOLO CONDUCCIÓN 101 / 102) -->
+    <div class="oofi-admin-box" id="oofi-admin-box">
+      <div class="oofi-admin-head">
+        <div>
+          <span class="oofi-admin-tag">Panel de oficina</span>
+          <strong style="margin-left:8px;" id="oofi-admin-user"></strong>
+        </div>
+        <span style="font-size:0.8rem; color:var(--oasis-muted);" id="oofi-admin-status">Sincronizado</span>
+      </div>
+
+      <div class="oofi-subtabs" id="oofi-subtabs">
+        <button type="button" class="oofi-subtab active" data-editor="estado">Estado y aviso</button>
+        <button type="button" class="oofi-subtab" data-editor="turnos">Turnos semanales</button>
+        <button type="button" class="oofi-subtab" data-editor="tramites">Trámites</button>
+        <button type="button" class="oofi-subtab" data-editor="excepciones">Excepciones</button>
+      </div>
+
+      <!-- 1. ESTADO Y AVISO -->
+      <form id="oofi-form-estado" class="oofi-editor-form">
+        <div class="oofi-form-grid">
+          <div class="oofi-field">
+            <label>Estado de la oficina</label>
+            <select id="oofi-status-mode" class="oofi-select">
+              <option value="soon">Próximamente • Ciclo lectivo 2027</option>
+              <option value="recess">Receso / Guardias suspendidas</option>
+              <option value="active">Guardias activas</option>
+              <option value="special">Guardia especial</option>
+            </select>
+          </div>
+          <div class="oofi-field">
+            <label>Título de la grilla</label>
+            <input type="text" id="oofi-grid-title" class="oofi-input" required>
+          </div>
+          <div class="oofi-field oofi-form-full">
+            <label>Descripción de la grilla</label>
+            <textarea id="oofi-grid-desc" class="oofi-textarea" required></textarea>
+          </div>
+          <div class="oofi-field oofi-form-full">
+            <label>Ubicación</label>
+            <input type="text" id="oofi-loc-text" class="oofi-input" required>
+          </div>
+          <div class="oofi-field oofi-form-full">
+            <label>Nota de ubicación</label>
+            <input type="text" id="oofi-loc-note" class="oofi-input">
+          </div>
+          <div class="oofi-field">
+            <label>Enlace Buzón FTA</label>
+            <input type="url" id="oofi-buzon-url" class="oofi-input">
+          </div>
+          <div class="oofi-field">
+            <label>Enlace Calendario 2027</label>
+            <input type="text" id="oofi-cal-url" class="oofi-input">
+          </div>
+          <div class="oofi-field oofi-form-full">
+            <label class="oofi-check-row">
+              <input type="checkbox" id="oofi-notice-active">
+              Mostrar aviso temporal arriba de la ola
+            </label>
+          </div>
+          <div class="oofi-field">
+            <label>Texto del aviso</label>
+            <input type="text" id="oofi-notice-input" class="oofi-input" placeholder="Ej: Guardia extraordinaria el jueves de 10 a 12 hs">
+          </div>
+          <div class="oofi-field">
+            <label>Enlace del aviso (opcional)</label>
+            <input type="url" id="oofi-notice-url" class="oofi-input" placeholder="https://...">
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-sm">Guardar estado y aviso</button>
+        </div>
+      </form>
+
+      <!-- 2. TURNOS SEMANALES -->
+      <form id="oofi-form-turno" class="oofi-editor-form" style="display:none;">
+        <input type="hidden" id="oofi-turno-id">
+        <div class="oofi-form-grid">
+          <div class="oofi-field">
+            <label>Día</label>
+            <select id="oofi-turno-dia" class="oofi-select">
+              <option value="Lunes">Lunes</option>
+              <option value="Martes">Martes</option>
+              <option value="Miércoles">Miércoles</option>
+              <option value="Jueves">Jueves</option>
+              <option value="Viernes">Viernes</option>
+            </select>
+          </div>
+          <div class="oofi-field">
+            <label>Franja horaria</label>
+            <input type="text" id="oofi-turno-hora" class="oofi-input" required placeholder="Ej: 09:00 a 12:00">
+          </div>
+          <div class="oofi-field">
+            <label>Secretaría / Responsable</label>
+            <input type="text" id="oofi-turno-area" class="oofi-input" required placeholder="Ej: Asuntos Estudiantiles">
+          </div>
+          <div class="oofi-field">
+            <label>Aclaración (opcional)</label>
+            <input type="text" id="oofi-turno-nota" class="oofi-input" placeholder="Ej: Retiro de apuntes">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+          <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm">Guardar turno</button>
+          <button type="button" id="oofi-turno-cancel" class="oasis-ofi-btn oasis-ofi-btn-sm">Limpiar</button>
+        </div>
+        <div class="oofi-admin-list" id="oofi-admin-turnos"></div>
+      </form>
+
+      <!-- 3. TRÁMITES -->
+      <form id="oofi-form-tramite" class="oofi-editor-form" style="display:none;">
+        <input type="hidden" id="oofi-tramite-id">
+        <div class="oofi-form-grid">
+          <div class="oofi-field">
+            <label>Título</label>
+            <input type="text" id="oofi-tramite-title" class="oofi-input" required placeholder="Ej: Biblioteca y materiales">
+          </div>
+          <div class="oofi-field">
+            <label>Requisito (opcional)</label>
+            <input type="text" id="oofi-tramite-req" class="oofi-input" placeholder="Ej: Traer DNI o libreta">
+          </div>
+          <div class="oofi-field oofi-form-full">
+            <label>Descripción</label>
+            <textarea id="oofi-tramite-desc" class="oofi-textarea" required></textarea>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+          <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-sm">Guardar trámite</button>
+          <button type="button" id="oofi-tramite-cancel" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm">Limpiar</button>
+        </div>
+        <div class="oofi-admin-list" id="oofi-admin-tramites"></div>
+      </form>
+
+      <!-- 4. EXCEPCIONES -->
+      <form id="oofi-form-exc" class="oofi-editor-form" style="display:none;">
+        <div class="oofi-form-grid">
+          <div class="oofi-field">
+            <label>Fecha</label>
+            <input type="text" id="oofi-exc-fecha" class="oofi-input" required placeholder="Ej: 25/12 o 02/03">
+          </div>
+          <div class="oofi-field">
+            <label>Motivo</label>
+            <input type="text" id="oofi-exc-motivo" class="oofi-input" required placeholder="Ej: Feriado, sin guardia">
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm">Agregar excepción</button>
+        </div>
+        <div class="oofi-admin-list" id="oofi-admin-exc"></div>
+      </form>
     </div>
 
     <h2 class="oasis-ofi-sec-title">Horarios de atención semanal</h2>
 
     <div class="oasis-ofi-soon-box">
       <div class="oasis-ofi-soon-top">
-        <span class="oasis-ofi-soon-pill">
+        <span class="oasis-ofi-soon-pill" id="oofi-status-pill">
           <span class="oasis-ofi-soon-dot"></span>
-          Próximamente • Ciclo lectivo 2027
+          <span id="oofi-status-label">Próximamente • Ciclo lectivo 2027</span>
         </span>
       </div>
-      <h3>Grilla de guardias en definición</h3>
-      <p>
+      <h3 id="oofi-grid-heading">Grilla de guardias en definición</h3>
+      <p id="oofi-grid-copy">
         La Comisión Directiva de la Gestión OASIS aún no definió los turnos fijos de oficina porque todavía restan acordar criterios internos y confirmar los horarios de cursada del próximo ciclo lectivo. Cuando quede aprobada la cobertura por secretaría, se publicará aquí.
       </p>
 
-      <div class="oasis-ofi-grid">
-        <article class="oasis-ofi-card">
-          <div class="oasis-ofi-day-name">Lunes</div>
-          <div class="oasis-ofi-tbd">Próximamente</div>
-          <div class="oasis-ofi-note">Sujeto a horarios de cursada 2027.</div>
-        </article>
-        <article class="oasis-ofi-card">
-          <div class="oasis-ofi-day-name">Martes</div>
-          <div class="oasis-ofi-tbd">Próximamente</div>
-          <div class="oasis-ofi-note">Sujeto a horarios de cursada 2027.</div>
-        </article>
-        <article class="oasis-ofi-card">
-          <div class="oasis-ofi-day-name">Miércoles</div>
-          <div class="oasis-ofi-tbd">Próximamente</div>
-          <div class="oasis-ofi-note">Sujeto a horarios de cursada 2027.</div>
-        </article>
-        <article class="oasis-ofi-card">
-          <div class="oasis-ofi-day-name">Jueves</div>
-          <div class="oasis-ofi-tbd">Próximamente</div>
-          <div class="oasis-ofi-note">Sujeto a horarios de cursada 2027.</div>
-        </article>
-        <article class="oasis-ofi-card">
-          <div class="oasis-ofi-day-name">Viernes</div>
-          <div class="oasis-ofi-tbd">Próximamente</div>
-          <div class="oasis-ofi-note">Sujeto a horarios de cursada 2027.</div>
-        </article>
-      </div>
+      <div class="oasis-ofi-grid" id="oofi-week-grid"></div>
+    </div>
+
+    <div id="oofi-exc-wrap" style="display:none;">
+      <h2 class="oasis-ofi-sec-title">Excepciones y cierres puntuales</h2>
+      <div class="oofi-exceptions" id="oofi-exc-list"></div>
     </div>
 
     <h2 class="oasis-ofi-sec-title">¿Qué se podrá resolver cuando se habilite la grilla?</h2>
-    <div class="oasis-ofi-tasks">
-      <article class="oasis-ofi-task-card">
-        <h3>Biblioteca y materiales</h3>
-        <p>Retiro, devolución y donación de apuntes impresos, libros, uniformes y calculadoras.</p>
-      </article>
-      <article class="oasis-ofi-task-card">
-        <h3>Asesoramiento estudiantil</h3>
-        <p>Dudas sobre inscripciones, correlatividades, Boleto Educativo Cordobés y becas.</p>
-      </article>
-      <article class="oasis-ofi-task-card">
-        <h3>Reclamos y propuestas</h3>
-        <p>Recepción de inquietudes edilicias o académicas para elevar ante las autoridades de la FTA.</p>
-      </article>
-      <article class="oasis-ofi-task-card">
-        <h3>Actividades y cultura</h3>
-        <p>Información sobre eventos, jornadas, salidas, recreación y proyectos del Centro.</p>
-      </article>
-    </div>
+    <div class="oasis-ofi-tasks" id="oofi-tasks-grid"></div>
   </section>
+
+  <div class="oofi-toast" id="oofi-toast">Guardado</div>
 </div>
 <div id="oasis-footer-slot"></div>
 <script src="layout.js"></script>
+<script>
+  (function () {
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const STORAGE_KEY = "oasis_oficina_v1";
+    const POLL_MS = 15000;
+    const EXEC_IDS = new Set([101, 102]);
+    const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
+
+    const STATUS_MAP = {
+      soon: { label: "Próximamente • Ciclo lectivo 2027", cls: "" },
+      recess: { label: "Receso • Guardias suspendidas", cls: "amber" },
+      active: { label: "Guardias activas", cls: "" },
+      special: { label: "Guardia especial", cls: "burgundy" }
+    };
+
+    const SEED_TRAMITES = [
+      { id: "tr-1", title: "Biblioteca y materiales", desc: "Retiro, devolución y donación de apuntes impresos, libros, uniformes y calculadoras.", req: "" },
+      { id: "tr-2", title: "Asesoramiento estudiantil", desc: "Dudas sobre inscripciones, correlatividades, Boleto Educativo Cordobés y becas.", req: "" },
+      { id: "tr-3", title: "Reclamos y propuestas", desc: "Recepción de inquietudes edilicias o académicas para elevar ante las autoridades de la FTA.", req: "" },
+      { id: "tr-4", title: "Actividades y cultura", desc: "Información sobre eventos, jornadas, salidas, recreación y proyectos del Centro.", req: "" }
+    ];
+
+    let state = {
+      statusMode: "soon",
+      gridTitle: "Grilla de guardias en definición",
+      gridDesc: "La Comisión Directiva de la Gestión OASIS aún no definió los turnos fijos de oficina porque todavía restan acordar criterios internos y confirmar los horarios de cursada del próximo ciclo lectivo. Cuando quede aprobada la cobertura por secretaría, se publicará aquí.",
+      locationText: "Debajo de las escaleras, en la esquina interior de la FTA (Av. Ramón J. Cárcano 3590, Campus Norte).",
+      locationNote: "Mientras se define la grilla del ciclo lectivo 2027, las consultas se canalizan por medios digitales.",
+      buzonUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
+      calendarUrl: "/calendario-2027",
+      notice: { active: false, text: "", link: "" },
+      shifts: [],
+      tramites: SEED_TRAMITES.slice(),
+      exceptions: []
+    };
+
+    let currentSession = null;
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function uid(prefix) {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    const toast = document.getElementById("oofi-toast");
+    let toastTimer;
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function getMemberId(session) {
+      if (!session) return NaN;
+      return Number(session.memberId ?? session.id ?? session.user?.id ?? session.member?.id);
+    }
+
+    function canEdit(session) {
+      return EXEC_IDS.has(getMemberId(session));
+    }
+
+    function detectExistingSession() {
+      const candidates = [window.oasisSession, window.oasisCD && window.oasisCD.session];
+      for (const s of candidates) {
+        if (s && !Number.isNaN(getMemberId(s))) return s;
+      }
+      for (const k of ["oasisSession", "oasis_session", "oasis_cd_session", "oasisUser"]) {
+        try {
+          const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && !Number.isNaN(getMemberId(parsed))) return parsed;
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function renderAll() {
+      // Aviso temporal
+      const banner = document.getElementById("oofi-notice-banner");
+      const nText = document.getElementById("oofi-notice-text");
+      const nLink = document.getElementById("oofi-notice-link");
+      if (state.notice && state.notice.active && state.notice.text) {
+        nText.textContent = state.notice.text;
+        if (state.notice.link && /^https?:\/\//i.test(state.notice.link)) {
+          nLink.href = state.notice.link;
+          nLink.style.display = "inline-flex";
+        } else {
+          nLink.style.display = "none";
+        }
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+
+      // Estado y ubicación
+      const st = STATUS_MAP[state.statusMode] || STATUS_MAP.soon;
+      const pill = document.getElementById("oofi-status-pill");
+      pill.className = "oasis-ofi-soon-pill" + (st.cls ? ` ${st.cls}` : "");
+      document.getElementById("oofi-status-label").textContent = st.label;
+
+      document.getElementById("oofi-grid-heading").textContent = state.gridTitle || "";
+      document.getElementById("oofi-grid-copy").textContent = state.gridDesc || "";
+      document.getElementById("oofi-location-text").textContent = state.locationText || "";
+      document.getElementById("oofi-location-note").textContent = state.locationNote || "";
+      document.getElementById("oofi-buzon-link").href = state.buzonUrl || "#";
+      document.getElementById("oofi-cal-link").href = state.calendarUrl || "/calendario-2027";
+
+      // Grilla semanal
+      const grid = document.getElementById("oofi-week-grid");
+      grid.replaceChildren();
+      DAYS.forEach(day => {
+        const dayShifts = (state.shifts || []).filter(s => s.day === day);
+        const card = document.createElement("article");
+        card.className = "oasis-ofi-card" + (dayShifts.length ? " has-shifts" : "");
+        const head = document.createElement("div");
+        head.className = "oasis-ofi-day-name";
+        head.textContent = day;
+        card.appendChild(head);
+
+        if (!dayShifts.length) {
+          const tbd = document.createElement("div");
+          tbd.className = "oasis-ofi-tbd";
+          tbd.textContent = "Próximamente";
+          const note = document.createElement("div");
+          note.className = "oasis-ofi-note";
+          note.textContent = "Sujeto a horarios de cursada 2027.";
+          card.append(tbd, note);
+        } else {
+          dayShifts.forEach(s => {
+            const box = document.createElement("div");
+            box.className = "oofi-shift";
+            box.innerHTML = `<div class="oofi-shift-time">${esc(s.time)}</div><div class="oofi-shift-area">${esc(s.area)}</div>${s.note ? `<div class="oasis-ofi-note">${esc(s.note)}</div>` : ""}`;
+            card.appendChild(box);
+          });
+        }
+        grid.appendChild(card);
+      });
+
+      // Excepciones
+      const excWrap = document.getElementById("oofi-exc-wrap");
+      const excList = document.getElementById("oofi-exc-list");
+      excList.replaceChildren();
+      if (state.exceptions && state.exceptions.length) {
+        excWrap.style.display = "block";
+        state.exceptions.forEach(ex => {
+          const chip = document.createElement("span");
+          chip.className = "oofi-exc-chip";
+          chip.textContent = `${ex.date} • ${ex.reason}`;
+          excList.appendChild(chip);
+        });
+      } else {
+        excWrap.style.display = "none";
+      }
+
+      // Trámites
+      const tasksGrid = document.getElementById("oofi-tasks-grid");
+      tasksGrid.replaceChildren();
+      (state.tramites || []).forEach(t => {
+        const card = document.createElement("article");
+        card.className = "oasis-ofi-task-card";
+        card.innerHTML = `<h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p>${t.req ? `<span class="oofi-req">${esc(t.req)}</span>` : ""}`;
+        tasksGrid.appendChild(card);
+      });
+    }
+
+    function renderAdminLists() {
+      if (!canEdit(currentSession)) return;
+
+      document.getElementById("oofi-status-mode").value = state.statusMode || "soon";
+      document.getElementById("oofi-grid-title").value = state.gridTitle || "";
+      document.getElementById("oofi-grid-desc").value = state.gridDesc || "";
+      document.getElementById("oofi-loc-text").value = state.locationText || "";
+      document.getElementById("oofi-loc-note").value = state.locationNote || "";
+      document.getElementById("oofi-buzon-url").value = state.buzonUrl || "";
+      document.getElementById("oofi-cal-url").value = state.calendarUrl || "";
+      document.getElementById("oofi-notice-active").checked = Boolean(state.notice && state.notice.active);
+      document.getElementById("oofi-notice-input").value = (state.notice && state.notice.text) || "";
+      document.getElementById("oofi-notice-url").value = (state.notice && state.notice.link) || "";
+
+      const tList = document.getElementById("oofi-admin-turnos");
+      tList.replaceChildren();
+      (state.shifts || []).forEach(s => {
+        const row = document.createElement("div");
+        row.className = "oofi-admin-row";
+        row.innerHTML = `<span><strong>${esc(s.day)}</strong> ${esc(s.time)} — ${esc(s.area)}</span>`;
+        const btns = document.createElement("div");
+        btns.style.display = "flex"; btns.style.gap = "6px";
+        const bEdit = document.createElement("button");
+        bEdit.type = "button"; bEdit.className = "oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm"; bEdit.textContent = "Editar";
+        bEdit.onclick = () => {
+          document.getElementById("oofi-turno-id").value = s.id;
+          document.getElementById("oofi-turno-dia").value = s.day;
+          document.getElementById("oofi-turno-hora").value = s.time;
+          document.getElementById("oofi-turno-area").value = s.area;
+          document.getElementById("oofi-turno-nota").value = s.note || "";
+        };
+        const bDel = document.createElement("button");
+        bDel.type = "button"; bDel.className = "oasis-ofi-btn oasis-ofi-btn-danger oasis-ofi-btn-sm"; bDel.textContent = "Borrar";
+        bDel.onclick = () => {
+          state.shifts = state.shifts.filter(x => x.id !== s.id);
+          renderAll(); renderAdminLists(); persistOffice("delete_office_shift", { id: s.id });
+        };
+        btns.append(bEdit, bDel);
+        row.appendChild(btns);
+        tList.appendChild(row);
+      });
+
+      const trList = document.getElementById("oofi-admin-tramites");
+      trList.replaceChildren();
+      (state.tramites || []).forEach(t => {
+        const row = document.createElement("div");
+        row.className = "oofi-admin-row";
+        row.innerHTML = `<span><strong>${esc(t.title)}</strong>${t.req ? ` (${esc(t.req)})` : ""}</span>`;
+        const btns = document.createElement("div");
+        btns.style.display = "flex"; btns.style.gap = "6px";
+        const bEdit = document.createElement("button");
+        bEdit.type = "button"; bEdit.className = "oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm"; bEdit.textContent = "Editar";
+        bEdit.onclick = () => {
+          document.getElementById("oofi-tramite-id").value = t.id;
+          document.getElementById("oofi-tramite-title").value = t.title;
+          document.getElementById("oofi-tramite-req").value = t.req || "";
+          document.getElementById("oofi-tramite-desc").value = t.desc;
+        };
+        const bDel = document.createElement("button");
+        bDel.type = "button"; bDel.className = "oasis-ofi-btn oasis-ofi-btn-danger oasis-ofi-btn-sm"; bDel.textContent = "Borrar";
+        bDel.onclick = () => {
+          state.tramites = state.tramites.filter(x => x.id !== t.id);
+          renderAll(); renderAdminLists(); persistOffice("save_office");
+        };
+        btns.append(bEdit, bDel);
+        row.appendChild(btns);
+        trList.appendChild(row);
+      });
+
+      const eList = document.getElementById("oofi-admin-exc");
+      eList.replaceChildren();
+      (state.exceptions || []).forEach(ex => {
+        const row = document.createElement("div");
+        row.className = "oofi-admin-row";
+        row.innerHTML = `<span><strong>${esc(ex.date)}</strong> — ${esc(ex.reason)}</span>`;
+        const bDel = document.createElement("button");
+        bDel.type = "button"; bDel.className = "oasis-ofi-btn oasis-ofi-btn-danger oasis-ofi-btn-sm"; bDel.textContent = "Borrar";
+        bDel.onclick = () => {
+          state.exceptions = state.exceptions.filter(x => x.id !== ex.id);
+          renderAll(); renderAdminLists(); persistOffice("save_office");
+        };
+        row.appendChild(bDel);
+        eList.appendChild(row);
+      });
+    }
+
+    const adminBox = document.getElementById("oofi-admin-box");
+    const adminUser = document.getElementById("oofi-admin-user");
+    const adminStatus = document.getElementById("oofi-admin-status");
+
+    function syncSessionUI(session) {
+      currentSession = session || null;
+      if (canEdit(currentSession)) {
+        adminBox.classList.add("show");
+        adminBox.style.display = "block";
+        adminUser.textContent = `${currentSession.name || "Conducción"} (${currentSession.role || "CD"})`;
+        renderAdminLists();
+      } else {
+        adminBox.classList.remove("show");
+        adminBox.style.display = "none";
+      }
+    }
+
+    window.addEventListener("oasis:session-change", (e) => syncSessionUI(e.detail || detectExistingSession()));
+    window.addEventListener("storage", () => syncSessionUI(detectExistingSession()));
+
+    document.querySelectorAll("#oofi-subtabs .oofi-subtab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#oofi-subtabs .oofi-subtab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const ed = btn.dataset.editor;
+        document.getElementById("oofi-form-estado").style.display = ed === "estado" ? "" : "none";
+        document.getElementById("oofi-form-turno").style.display = ed === "turnos" ? "" : "none";
+        document.getElementById("oofi-form-tramite").style.display = ed === "tramites" ? "" : "none";
+        document.getElementById("oofi-form-exc").style.display = ed === "excepciones" ? "" : "none";
+      });
+    });
+
+    async function persistOffice(action, extra) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      if (!canEdit(currentSession)) return;
+      if (adminStatus) adminStatus.textContent = "Guardando...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action,
+            module: "oficina",
+            memberId: getMemberId(currentSession),
+            pin: currentSession.pin || "",
+            data: state,
+            ...(extra || {})
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok !== false) {
+          if (adminStatus) adminStatus.textContent = "Guardado ✓";
+          showToast("Cambios guardados");
+        } else {
+          if (adminStatus) adminStatus.textContent = data.error || "Guardado local";
+          showToast("Guardado local en este navegador");
+        }
+      } catch (_) {
+        if (adminStatus) adminStatus.textContent = "Sin conexión API (local)";
+      }
+    }
+
+    document.getElementById("oofi-form-estado").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.statusMode = document.getElementById("oofi-status-mode").value;
+      state.gridTitle = document.getElementById("oofi-grid-title").value.trim();
+      state.gridDesc = document.getElementById("oofi-grid-desc").value.trim();
+      state.locationText = document.getElementById("oofi-loc-text").value.trim();
+      state.locationNote = document.getElementById("oofi-loc-note").value.trim();
+      state.buzonUrl = document.getElementById("oofi-buzon-url").value.trim();
+      state.calendarUrl = document.getElementById("oofi-cal-url").value.trim();
+      state.notice = {
+        active: document.getElementById("oofi-notice-active").checked,
+        text: document.getElementById("oofi-notice-input").value.trim(),
+        link: document.getElementById("oofi-notice-url").value.trim()
+      };
+      renderAll();
+      persistOffice("save_office");
+    });
+
+    document.getElementById("oofi-form-turno").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("oofi-turno-id").value || uid("sh");
+      const item = {
+        id,
+        day: document.getElementById("oofi-turno-dia").value,
+        time: document.getElementById("oofi-turno-hora").value.trim(),
+        area: document.getElementById("oofi-turno-area").value.trim(),
+        note: document.getElementById("oofi-turno-nota").value.trim()
+      };
+      const idx = state.shifts.findIndex(x => x.id === id);
+      if (idx >= 0) state.shifts[idx] = item; else state.shifts.push(item);
+      e.target.reset(); document.getElementById("oofi-turno-id").value = "";
+      renderAll(); renderAdminLists(); persistOffice("save_office");
+    });
+    document.getElementById("oofi-turno-cancel").addEventListener("click", () => {
+      document.getElementById("oofi-form-turno").reset(); document.getElementById("oofi-turno-id").value = "";
+    });
+
+    document.getElementById("oofi-form-tramite").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("oofi-tramite-id").value || uid("tr");
+      const item = {
+        id,
+        title: document.getElementById("oofi-tramite-title").value.trim(),
+        req: document.getElementById("oofi-tramite-req").value.trim(),
+        desc: document.getElementById("oofi-tramite-desc").value.trim()
+      };
+      const idx = state.tramites.findIndex(x => x.id === id);
+      if (idx >= 0) state.tramites[idx] = item; else state.tramites.push(item);
+      e.target.reset(); document.getElementById("oofi-tramite-id").value = "";
+      renderAll(); renderAdminLists(); persistOffice("save_office");
+    });
+    document.getElementById("oofi-tramite-cancel").addEventListener("click", () => {
+      document.getElementById("oofi-form-tramite").reset(); document.getElementById("oofi-tramite-id").value = "";
+    });
+
+    document.getElementById("oofi-form-exc").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.exceptions.push({
+        id: uid("ex"),
+        date: document.getElementById("oofi-exc-fecha").value.trim(),
+        reason: document.getElementById("oofi-exc-motivo").value.trim()
+      });
+      e.target.reset();
+      renderAll(); renderAdminLists(); persistOffice("save_office");
+    });
+
+    async function fetchOffice() {
+      try {
+        const res = await fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const json = await res.json();
+        const payload = json && (json.data || json);
+        if (json && json.ok !== false && payload && typeof payload === "object") {
+          state = {
+            ...state,
+            ...payload,
+            notice: payload.notice || state.notice,
+            shifts: Array.isArray(payload.shifts) ? payload.shifts : state.shifts,
+            tramites: Array.isArray(payload.tramites) && payload.tramites.length ? payload.tramites : SEED_TRAMITES.slice(),
+            exceptions: Array.isArray(payload.exceptions) ? payload.exceptions : state.exceptions
+          };
+          renderAll(); renderAdminLists();
+        }
+      } catch (_) {}
+    }
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (cached && typeof cached === "object") {
+        state = {
+          ...state,
+          ...cached,
+          notice: cached.notice || state.notice,
+          shifts: Array.isArray(cached.shifts) ? cached.shifts : state.shifts,
+          tramites: Array.isArray(cached.tramites) && cached.tramites.length ? cached.tramites : SEED_TRAMITES.slice(),
+          exceptions: Array.isArray(cached.exceptions) ? cached.exceptions : state.exceptions
+        };
+      }
+    } catch (_) {}
+
+    renderAll();
+    syncSessionUI(detectExistingSession());
+    fetchOffice();
+
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchOffice(); });
+    setInterval(() => { if (!document.hidden) fetchOffice(); }, POLL_MS);
+  })();
+</script>
