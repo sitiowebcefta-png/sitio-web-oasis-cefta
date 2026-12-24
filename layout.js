@@ -1500,6 +1500,7 @@
   const isAsambleaPage = currentSlug === "asamblea-general";
   const isNoticiasPage = currentSlug === "noticias-y-novedades" || currentSlug === "noticias";
   const isVotAsambleaPage = currentSlug === "votaciones-asambleas-generales";
+  const isVotCdPage = currentSlug === "votaciones-comision-directiva";
   const isActasPage = currentSlug === "actas";
 
   function updateEditPageButton(session) {
@@ -1508,6 +1509,7 @@
       (isAsambleaPage && canEdit(ASAMBLEA_EDITORS, session)) ||
       (isNoticiasPage && canEdit(NOTICIAS_EDITORS, session)) ||
       (isVotAsambleaPage && canEdit(EXEC_IDS, session)) ||
+      (isVotCdPage && canEdit(EXEC_IDS, session)) ||
       (isActasPage && canEdit(ACTAS_EDITORS, session));
     editPageBtn.style.display = allowed ? "inline-flex" : "none";
   }
@@ -1569,6 +1571,14 @@
           window.OASIS_VOT_ASAMBLEA_EDITOR.open();
         } else {
           window.dispatchEvent(new CustomEvent("oasis:open-vot-asamblea-editor"));
+        }
+        return;
+      }
+      if (isVotCdPage) {
+        if (window.OASIS_VOT_CD_EDITOR && typeof window.OASIS_VOT_CD_EDITOR.open === "function") {
+          window.OASIS_VOT_CD_EDITOR.open();
+        } else {
+          window.dispatchEvent(new CustomEvent("oasis:open-vot-cd-editor"));
         }
         return;
       }
