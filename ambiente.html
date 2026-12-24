@@ -397,9 +397,9 @@
         </div>
 
         <div class="oamb-kpi-strip" id="amb-kpi-strip">
-          <div class="oamb-kpi"><div class="oamb-kpi-label">Puntos Verdes</div><div class="oamb-kpi-val" id="amb-kpi-puntos">—</div></div>
-          <div class="oamb-kpi"><div class="oamb-kpi-label">Estado del campus</div><div class="oamb-kpi-val" id="amb-kpi-estado">—</div></div>
-          <div class="oamb-kpi"><div class="oamb-kpi-label">Aviso / Próximo retiro</div><div class="oamb-kpi-val" id="amb-kpi-nota">—</div></div>
+          <div class="oamb-kpi" id="amb-kpi-puntos-card"><div class="oamb-kpi-label">Puntos Verdes</div><div class="oamb-kpi-val" id="amb-kpi-puntos">—</div></div>
+          <div class="oamb-kpi" id="amb-kpi-estado-card"><div class="oamb-kpi-label">Estado del campus</div><div class="oamb-kpi-val" id="amb-kpi-estado">—</div></div>
+          <div class="oamb-kpi" id="amb-kpi-nota-card"><div class="oamb-kpi-label">Aviso / Próximo retiro</div><div class="oamb-kpi-val" id="amb-kpi-nota">—</div></div>
         </div>
 
         <div id="amb-camp-wrap" style="display:none; margin-bottom:28px;">
@@ -553,7 +553,10 @@
                 <input id="amb-kpi-puntos-inp" class="oamb-field" type="text" placeholder="Ej: 3 Puntos Verdes activos">
                 <input id="amb-kpi-estado-inp" class="oamb-field" type="text" placeholder="Ej: Separación operativa">
                 <input id="amb-kpi-nota-inp" class="oamb-field" type="text" placeholder="Ej: Próximo retiro miércoles">
-                <button type="button" class="oamb-btn oamb-btn-burgundy" id="amb-kpi-save">Actualizar métricas</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="oamb-btn oamb-btn-burgundy" id="amb-kpi-save" style="flex:1;">Actualizar métricas</button>
+                  <button type="button" class="oamb-btn oamb-btn-danger-out" id="amb-kpi-clear">Limpiar / Ocultar</button>
+                </div>
               </div>
 
               <hr style="border:0; border-top:1px solid var(--oasis-border); margin:16px 0;">
@@ -812,16 +815,31 @@
         const metrics = payload?.metricas || {};
         const extraFaqs = Array.isArray(payload?.faqs) ? payload.faqs : [];
 
+        const puntosVal = String(metrics.puntos || "").trim();
+        const estadoVal = String(metrics.estado || "").trim();
+        const notaVal = String(metrics.nota || "").trim();
+        const hasMetrics = Boolean(puntosVal || estadoVal || notaVal);
+
         const pubSec = document.getElementById("amb-live-pub");
-        const hasMetrics = Boolean(metrics.puntos || metrics.estado || metrics.nota);
         if (pubSec) pubSec.style.display = (camps.length || emps.length || hasMetrics) ? "block" : "none";
 
-        document.getElementById("amb-kpi-puntos").textContent = metrics.puntos || "—";
-        document.getElementById("amb-kpi-estado").textContent = metrics.estado || "—";
-        document.getElementById("amb-kpi-nota").textContent = metrics.nota || "—";
-        if (metrics.puntos) document.getElementById("amb-kpi-puntos-inp").value = metrics.puntos;
-        if (metrics.estado) document.getElementById("amb-kpi-estado-inp").value = metrics.estado;
-        if (metrics.nota) document.getElementById("amb-kpi-nota-inp").value = metrics.nota;
+        const kpiStrip = document.getElementById("amb-kpi-strip");
+        if (kpiStrip) kpiStrip.style.display = hasMetrics ? "grid" : "none";
+
+        const puntosCard = document.getElementById("amb-kpi-puntos-card");
+        const estadoCard = document.getElementById("amb-kpi-estado-card");
+        const notaCard = document.getElementById("amb-kpi-nota-card");
+        if (puntosCard) puntosCard.style.display = puntosVal ? "block" : "none";
+        if (estadoCard) estadoCard.style.display = estadoVal ? "block" : "none";
+        if (notaCard) notaCard.style.display = notaVal ? "block" : "none";
+
+        document.getElementById("amb-kpi-puntos").textContent = puntosVal;
+        document.getElementById("amb-kpi-estado").textContent = estadoVal;
+        document.getElementById("amb-kpi-nota").textContent = notaVal;
+
+        document.getElementById("amb-kpi-puntos-inp").value = puntosVal;
+        document.getElementById("amb-kpi-estado-inp").value = estadoVal;
+        document.getElementById("amb-kpi-nota-inp").value = notaVal;
 
         const campWrap = document.getElementById("amb-camp-wrap");
         const campList = document.getElementById("amb-camp-list");
@@ -996,6 +1014,18 @@
             nota: document.getElementById("amb-kpi-nota-inp").value.trim()
           }
         });
+      });
+
+      document.getElementById("amb-kpi-clear")?.addEventListener("click", async () => {
+        if (!confirm("¿Limpiar y ocultar las métricas de la bitácora?")) return;
+        const ok = await saveAmb("amb_set_metricas", {
+          metricas: { puntos: "", estado: "", nota: "" }
+        });
+        if (ok) {
+          document.getElementById("amb-kpi-puntos-inp").value = "";
+          document.getElementById("amb-kpi-estado-inp").value = "";
+          document.getElementById("amb-kpi-nota-inp").value = "";
+        }
       });
 
       document.getElementById("amb-emp-save")?.addEventListener("click", async () => {
