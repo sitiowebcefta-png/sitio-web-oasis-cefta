@@ -167,11 +167,71 @@
     padding: 0 20px; font-size: 0.92rem; color: var(--oasis-muted); line-height: 1.65; white-space: pre-line;
   }
   .oest-art-item.open .oest-art-body { max-height: 2200px; padding: 0 20px 18px 20px; }
+  .oest-art-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+    color: var(--oasis-green); font-weight: 700; text-decoration: none; font-size: 0.88rem;
+  }
+  .oest-art-link:hover { text-decoration: underline; }
 
   .oest-empty-msg {
     text-align: center; padding: 24px; color: var(--oasis-muted); font-size: 0.92rem;
     background: var(--oasis-soft); border-radius: 14px; border: 1px dashed var(--oasis-border);
   }
+
+  /* BALANCES DINÁMICOS */
+  .oest-bal-summary {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 18px 0;
+  }
+  .oest-bal-stat {
+    background: #fff; border: 1px solid var(--oasis-border); border-radius: 16px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;
+    border-left: 5px solid var(--oasis-green); text-align: left;
+  }
+  .oest-bal-stat.egreso { border-left-color: var(--oasis-burgundy); }
+  .oest-bal-stat.saldo { border-left-color: #1f2937; background: #16171b; color: #fff; border-color: #16171b; }
+  .oest-bal-stat span { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--oasis-muted); }
+  .oest-bal-stat.saldo span { color: #9eead9; }
+  .oest-bal-stat strong { font-family: "Outfit", sans-serif; font-size: 1.5rem; font-weight: 800; }
+
+  .oest-bal-toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    background: var(--oasis-soft); border: 1px solid var(--oasis-border);
+    padding: 12px 14px; border-radius: 14px;
+  }
+  .oest-bal-input, .oest-bal-select {
+    padding: 9px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+    font-family: inherit; font-size: 0.86rem; background: #fff; color: var(--oasis-text);
+    flex: 1 1 200px;
+  }
+  .oest-bal-table-wrap {
+    background: #fff; border: 1px solid var(--oasis-border); border-radius: 16px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.035);
+  }
+  .oest-bal-table {
+    width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; font-size: 0.86rem;
+  }
+  .oest-bal-table th {
+    background: #f8f9fa; color: #374151; font-size: 0.74rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.05em; padding: 12px 13px;
+    border-bottom: 1px solid var(--oasis-border); white-space: nowrap;
+  }
+  .oest-bal-table td {
+    padding: 12px 13px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+  }
+  .oest-bal-table tr:last-child td { border-bottom: 0; }
+  .oest-bal-amt-in { color: #0d6355; font-weight: 800; white-space: nowrap; }
+  .oest-bal-amt-out { color: #7a0e19; font-weight: 800; white-space: nowrap; }
+  .oest-bal-note { display: block; font-size: 0.76rem; color: #6b7280; margin-top: 3px; font-style: italic; }
+
+  /* AVISO DE PRÓXIMA SESIÓN */
+  .oest-session-banner {
+    display: none; margin: 0 auto 20px auto; max-width: 960px;
+    background: #eaf4f2; border: 1px solid #99d5ca; border-left: 5px solid var(--oasis-green);
+    border-radius: 14px; padding: 14px 18px; text-align: left; color: var(--oasis-green-dark);
+    font-size: 0.92rem;
+  }
+  .oest-session-banner.show { display: block; }
 
   /* PESTAÑAS TRANSPARENCIA */
   .oest-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
@@ -196,10 +256,10 @@
     .oest-hero, .oest-dark-grid { text-align: center !important; }
     .oest-hero-grid, .oest-dark-grid { grid-template-columns: 1fr; }
     .oest-badges, .oest-hero-btns, .oest-wa-strip { justify-content: center !important; }
-    .oest-grid-4, .oest-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .oest-grid-4, .oest-grid-3, .oest-bal-summary { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
-    .oest-grid-4, .oest-grid-3, .oest-grid-2 { grid-template-columns: 1fr; }
+    .oest-grid-4, .oest-grid-3, .oest-grid-2, .oest-bal-summary { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -303,9 +363,7 @@
         </div>
       </div>
 
-      <div class="oest-articles-list" id="oest-articles-list">
-        <!-- Inyectado por JS -->
-      </div>
+      <div class="oest-articles-list" id="oest-articles-list"></div>
     </div>
   </section>
 
@@ -323,6 +381,7 @@
         <button type="button" class="oest-tab" data-tab="actas">Actas y resoluciones (2024–2026)</button>
       </div>
 
+      <!-- PANEL BALANCES -->
       <div class="oest-panel active" id="panel-balances">
         <div class="oest-grid-2">
           <div class="oest-card">
@@ -334,21 +393,73 @@
             <p>Doble firma obligatoria (Finanzas + Presidencia o Secretaría General) y exigencia de comprobante fiscal formal a nombre del Centro.</p>
           </div>
         </div>
-        <div style="text-align:center; margin-top:24px;">
+
+        <!-- RESUMEN Y TABLA DE BALANCES -->
+        <div class="oest-bal-summary">
+          <div class="oest-bal-stat">
+            <span>Total Ingresos Aprobados</span>
+            <strong id="oest-sum-ingresos">$0,00</strong>
+          </div>
+          <div class="oest-bal-stat egreso">
+            <span>Total Egresos Aprobados</span>
+            <strong id="oest-sum-egresos">$0,00</strong>
+          </div>
+          <div class="oest-bal-stat saldo">
+            <span>Saldo Actual en Caja</span>
+            <strong id="oest-sum-saldo">$0,00</strong>
+          </div>
+        </div>
+
+        <div class="oest-bal-toolbar">
+          <input type="search" id="oest-bal-search" class="oest-bal-input" placeholder="Buscar movimiento por concepto, categoría o comprobante...">
+          <select id="oest-bal-tipo" class="oest-bal-select" style="max-width:220px;">
+            <option value="">Todos los tipos</option>
+            <option value="INGRESO">Solo Ingresos</option>
+            <option value="EGRESO">Solo Egresos</option>
+          </select>
+        </div>
+
+        <div class="oest-bal-table-wrap">
+          <table class="oest-bal-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Categoría</th>
+                <th>Concepto</th>
+                <th>Monto</th>
+                <th>Comprobante</th>
+              </tr>
+            </thead>
+            <tbody id="oest-bal-tbody">
+              <tr>
+                <td colspan="6" style="text-align:center; padding:24px; color:#6b7280;">Cargando balances aprobados...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="text-align:center; margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="secretaria-de-finanzas.html" class="oest-btn oest-btn-burgundy">Ir a Secretaría de Finanzas</a>
           <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-green">Abrir carpeta pública de Balances →</a>
         </div>
       </div>
 
+      <!-- PANEL ACTAS -->
       <div class="oest-panel" id="panel-actas">
-        <div class="oest-grid-2" style="margin-bottom:28px;">
+        <div class="oest-grid-2" style="margin-bottom:24px;">
           <div class="oest-card green">
             <h3>Libro de Actas digitalizado (Art. 31º)</h3>
             <p>Labradas, foliadas y firmadas por Presidencia, Secretaría General y Secretaría de Actas. Asentamiento dentro de las 48 hs.</p>
           </div>
           <div class="oest-card">
             <h3>Legajo consolidado 2024–2026</h3>
-            <p>22 registros cronológicos abiertos al estudiantado: gestión saliente Sacha Huasca, transición electoral y resoluciones OASIS.</p>
+            <p id="oest-actas-legajo-txt">22 registros cronológicos abiertos al estudiantado: gestión saliente Sacha Huasca, transición electoral y resoluciones OASIS.</p>
           </div>
+        </div>
+
+        <div class="oest-session-banner" id="oest-session-banner">
+          <strong>Próxima sesión orgánica:</strong> <span id="oest-session-fecha"></span> — <span id="oest-session-temario"></span>
         </div>
 
         <!-- BUSCADOR Y FILTRO DE ACTAS -->
@@ -365,9 +476,7 @@
           </div>
         </div>
 
-        <div class="oest-articles-list" id="oest-actas-list">
-          <!-- Inyectado por JS -->
-        </div>
+        <div class="oest-articles-list" id="oest-actas-list"></div>
 
         <div style="text-align:center; margin-top:28px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
           <a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-burgundy">Ver Libro de Actas digital</a>
@@ -407,9 +516,14 @@
   <div class="oest-toast" id="oest-toast">¡Copiado!</div>
 </div>
 
+<div id="oasis-footer-slot"></div>
+<script src="layout.js"></script>
 <script>
   (function () {
     const WHATSAPP_NUMBER = "+54 9 351 786-8570";
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const POLL_MS = 15000;
+
     const toast = document.getElementById("oest-toast");
     let toastTimer;
     function showToast(msg) {
@@ -494,199 +608,268 @@
       searchInput.addEventListener("input", () => renderArticles(currentTitulo, searchInput.value));
     }
 
-    // BASE DE DATOS COMPLETA DE ACTAS Y RESOLUCIONES (2024–2026)
-    const ACTAS = [
-      {
-        fecha: "09/12/2026",
-        folio: "Resolución 03/2026 (2 fojas)",
-        gestion: "OASIS",
-        title: "Creación de Subcomisión de Recreación y Cultura y designación de titular",
-        body: "En uso de las atribuciones del Art. 21º inc. f) del Estatuto del CEFTA:\n• Art. 1º: Se crea formalmente la Subcomisión de Recreación y Cultura, dependiente de la Secretaría homónima.\n• Art. 2º: Se designa a Chiara Di Forte Reusa (DNI N.º 49.687.346) como Coordinadora.\n• Art. 3º: La asignación es técnico-operativa y no implica integración como miembro electo de la Comisión Directiva ni voto resolutivo en ella.\n• Art. 4º: Vigencia hasta el fin del mandato actual o revocación fundada por la CD."
-      },
-      {
-        fecha: "09/12/2026",
-        folio: "Folio 22 / Res. 02/2026",
-        gestion: "OASIS",
-        title: "Encomienda transitoria de la Secretaría de Asuntos Estudiantiles",
-        body: "Ante la vacante producida por la renuncia de la titular:\n• Art. 1º: Se encomienda transitoriamente el despacho, firma, tramitación administrativa y representación de la Secretaría de Asuntos Estudiantiles a la Presidencia y Secretaría General del CEFTA.\n• Art. 2º: Vigencia hasta la cobertura definitiva por la CD al inicio del ciclo ordinario 2027.\n• Art. 3º: Registrar, comunicar al Decanato, a la SAEyG y archivar en el legajo de actas."
-      },
-      {
-        fecha: "06/12/2026",
-        folio: "Folios 21–22",
-        gestion: "OASIS",
-        title: "Constancia de renuncia voluntaria — Sec. de Asuntos Estudiantiles",
-        body: "Mediante comunicación oficial telemática asentada en el Libro de Actas, Kiara Estefanía Ibáñez presenta su renuncia voluntaria, expresa e indeclinable al cargo de Secretaria de Asuntos Estudiantiles.\n• Motivo: Razones estrictamente personales y de cuidado de su salud integral, con retorno a su localidad de origen.\n• Descargo: No mantiene activos físicos, documentación retenida ni pasivos pendientes.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero."
-      },
-      {
-        fecha: "01/12/2026",
-        folio: "Folios 20–21",
-        gestion: "OASIS",
-        title: "Recepción y control del correo institucional oficial",
-        body: "Reunión virtual formalizada vía mensajería digital. Presidencia y Secretaría General asumen el control pleno de la casilla centrodeestudiantes.fta@upc.edu.ar:\n• Cambio de contraseña de acceso.\n• Activación de verificación y autenticación en dos factores.\n• Desvinculación de teléfonos y correos secundarios de la gestión saliente.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero."
-      },
-      {
-        fecha: "25–26/11/2026",
-        folio: "Folios 16–19",
-        gestion: "OASIS",
-        title: "Reunión de Gabinete Ampliado Nº 2: pautas operativas y fondo solidario",
-        body: "Sesión virtual del 25/11 (10:40 a 12:28 hs.) y ratificación presencial el 26/11:\n1) Adhesión a Lineamientos Directivos (Res. 01/2026) por Actas (Melisa Robledo), Ambiente (Giselle Echegaray) y Recreación y Cultura (Guillermo Sosa).\n2) Finanzas: Se ratifica el inicio contable en $0,00 y operatoria en Naranja X ($616,57). Se crea un Fondo Solidario Voluntario de $5.000,00 por integrante (acreditados: Florencia Salguero y Giselle Echegaray).\n3) Comunicación: 7 votos a favor de lenguaje genérico e institucional inclusivo obligatorio en redes; 1 voto disidente (Prensa, Abigail Gómez).\n4) Planificación: Fecha tope 21/12/2026 para entregar planificación operativa 2027."
-      },
-      {
-        fecha: "25/11/2026",
-        folio: "Resolución Conjunta 01/2026",
-        gestion: "OASIS",
-        title: "Lineamientos Directivos y Compromisos de Gestión",
-        body: "Resolución ejecutiva conjunta de Presidencia y Secretaría General (Arts. 1º al 10º):\n• Art. 1º: Unidad de conducción y coordinación.\n• Art. 2º: Plan anual en 25 días y reportes quincenales.\n• Art. 3º: Asistencia obligatoria (3 faltas injustificadas habilitan apercibimiento).\n• Art. 4º: Remisión de notas/expedientes en 48 hs. a Secretaría de Actas.\n• Art. 5º: Control de fondos en cuenta oficial, autorización conjunta y comprobante fiscal.\n• Art. 6º: Centralización y resguardo de plataformas digitales.\n• Art. 7º: Ética y uso exclusivo institucional del inmueble.\n• Art. 8º: Régimen progresivo de sanciones (diálogo, apercibimiento, reorganización/remoción).\n• Firmas iniciales en planilla: Salguero, Ibáñez, Boissonnet Boscatto y Gómez."
-      },
-      {
-        fecha: "24/11/2026",
-        folio: "Folios 14–15",
-        gestion: "OASIS",
-        title: "Reunión Ordinaria de CD — 1ra Instancia",
-        body: "Horario: 16:10 a 18:40 hs. Presentes (5): Presidencia (Villarreal), Sec. General (Salguero), Finanzas (Boissonnet), Asuntos Estudiantiles (Ibáñez) y Prensa (Gómez).\n1) Repaso del Estatuto Marco y acuerdos programáticos 2026–2028.\n2) Balance inicial: 5 votos unánimes a favor de iniciar el libro contable en $0,00 (descartando reclamar los $9.000,00 informales sin rendición).\n3) Jornada de cine debate descartada provisoriamente por presupuesto y calendario de exámenes."
-      },
-      {
-        fecha: "24/11/2026",
-        folio: "Anexo Financiero (2 págs.)",
-        gestion: "OASIS",
-        title: "Informe Diagnóstico Financiero de Corte de Gestión",
-        body: "Presentado por Braian Ezequiel Boissonnet Boscatto (Sec. de Finanzas). Sin libros contables entregados por la gestión saliente.\n• Ingresos documentados (Folio 7): $68.166,00 (Festival Intercentros UPC) + $250.000,00 (66º Aniversario FTA) = $318.166,00.\n• Egresos documentados (Folio 10): $87.000,00 (3 pavas eléctricas, Factura B Ferrini).\n• Remanente declarado de palabra (no entregado ni rendido): $9.000,00.\n• Saldo contable no justificado ni entregado: $222.166,00.\n• Cuenta oficial OASIS (Naranja X): saldo al 24/11/2026 de $616,57 ($600,00 donación anónima + $16,57 rendimientos)."
-      },
-      {
-        fecha: "17/11/2026",
-        folio: "Folios 19–20",
-        gestion: "OASIS",
-        title: "Acta de recepción patrimonial: llave del armario principal",
-        body: "En la sede de Av. Ramón J. Cárcano N.º 3590 (Bº Chateau Carreras), Presidencia y Secretaría General reciben materialmente la llave de apertura del armario metálico esmaltado color blanco ubicado en el hall de planta baja.\n• Nota: El encabezado manuscrito consigna por error material '17 de noviembre 2027', correspondiendo al 17/11/2026.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero."
-      },
-      {
-        fecha: "17/11/2026",
-        folio: "Folio 12",
-        gestion: "Transición",
-        title: "Acta formal de traspaso de Comisión Directiva (Sacha Huasca → OASIS)",
-        body: "Cierre: 14:00 hs. Asume formalmente la Lista OASIS (8 miembros) en presencia de autoridades salientes y del Lic. Pablo Tomás Bedini (SAEyG):\n• Presidencia: Luciano José Villarreal (DNI 43.811.916)\n• Sec. General: Florencia Abigail Salguero (DNI 46.766.816)\n• Asuntos Estudiantiles: Kiara Estefanía Ibáñez (DNI 48.420.885)\n• Finanzas: Braian Ezequiel Boissonnet Boscatto (DNI 44.243.660)\n• Ambiente: Giselle Ivana Echegaray (DNI 36.147.161)\n• Prensa y Difusión: Débora Abigail Gómez (DNI 44.672.377)\n• Recreación y Cultura: Guillermo Ramiro Sosa Canseco (DNI 47.305.011)\n• Actas: Melisa Zoe Robledo (DNI 35.054.695) [enmienda salvada al margen]."
-      },
-      {
-        fecha: "12/11/2026",
-        folio: "Folio 13",
-        gestion: "Transición",
-        title: "Acta de Escrutinio Definitivo — Elecciones Generales 2026",
-        body: "Cómputo final realizado por la Junta Electoral y apoderados:\n• Total de votantes: 138 alumnos regulares.\n• Lista OASIS: 125 votos.\n• Votos en blanco: 11 votos.\n• Abstenciones / No emitidos: 2 votos.\n• Se declara formalmente ganadora a la Lista OASIS."
-      },
-      {
-        fecha: "18/09/2026",
-        folio: "Folio 10 y Factura B",
-        gestion: "Sacha Huasca",
-        title: "Adquisición de 3 pavas eléctricas (Factura Ferrini)",
-        body: "Constancia firmada por Flavia Anahí Solís y Camila Vercellino Allo:\n• Factura Electrónica B N.º 00008-00007243 de EQUIPAR S.R.L. ('FERRINI Equipamiento', CUIT 30-70888756-7).\n• Receptor: Camila Allo (Consumidor Final), con mención al CEFTA.\n• Detalle: 3 × Pava Eléctrica Ultracomb 4909 ($29.000,00 c/u) = $87.000,00.\n• Condición: Contado transferencia (Pagado y Entregado). CAE 86383693716199 (Vto. 28/09/2026). IVA contenido: $15.099,17."
-      },
-      {
-        fecha: "09/09/2026",
-        folio: "Folio 11 y anexo",
-        gestion: "Sacha Huasca",
-        title: "Asambleas electorales 2026 (ambos turnos) y Junta Electoral",
-        body: "• Turno Mañana (11:00 a 12:36 hs. — 18 asistentes): Rol de delegados de curso, acceso a la información, plazos de listas e incorporación de 3 estudiantes a la Junta Electoral.\n• Turno Tarde/Noche (17:00 a 18:13 hs. — ~50 asistentes): Funciones de Junta Electoral, 2 delegados por curso, contingencias por eventos en Estadio Kempes, fotocopiadora y pedido de espacio físico propio. Se incorporan 3 nuevos miembros completando la Junta. Próxima asamblea: 23/09/2026."
-      },
-      {
-        fecha: "16/03/2026",
-        folio: "Folios 8–9",
-        gestion: "Sacha Huasca",
-        title: "Prórroga de mandato ciclo 2026 ante SAEyG",
-        body: "Intercambio de correo institucional impreso el 30/04/2026.\n• Solicitud (09:16 hs.): Sacha Huasca pide continuidad operativa para el ciclo 2026.\n• Respuesta (13:41 hs.): Lic. Pablo Tomás Bedini otorga prórroga provisoria solicitando nómina actual de CD, cronograma de asambleas/elecciones 2026 y plan de trabajo con prioridades.\n• Nota: Imagen referenciada en Folio 9 (postimage) aparece inaccesible."
-      },
-      {
-        fecha: "03/09/2025",
-        folio: "Folio 7",
-        gestion: "Sacha Huasca",
-        title: "Asamblea estudiantil ordinaria: fondos, elecciones y repudio",
-        body: "Asiento de la asamblea del 02/09/2025 (16:00 hs.). Temario:\n• Organización de festejos del Día del Estudiante.\n• Destino prioritario de los fondos acumulados.\n• Calendarización del proceso electoral y conformación de nueva Junta Electoral.\n• Tratamiento y repudio institucional por inscripciones de corte fascista detectadas en los sanitarios de la Facultad."
-      },
-      {
-        fecha: "28/08/2025",
-        folio: "Folio 7",
-        gestion: "Sacha Huasca",
-        title: "Asiento de recaudaciones: Festival UPC y 66º Aniversario FTA",
-        body: "• Festival Intercentros UPC (11/04/2025 entre 7 centros: FTA, FES, FAD): $37.646,00 asignación directa + $30.520,00 puesto de feria = $68.166,00.\n• 66º Aniversario de la FTA (11/06/2025): $250.000,00.\n• Total consolidado ingresado asentado: $318.166,00."
-      },
-      {
-        fecha: "18/08/2025",
-        folio: "Folio 6",
-        gestion: "Sacha Huasca",
-        title: "Renuncia en Prensa y asunción de nuevos titulares de Secretaría",
-        body: "Se acepta la renuncia de Naim Ayala a la Secretaría de Prensa y Difusión y se formaliza la cobertura de vacantes:\n• Asuntos Estudiantiles: Rocío Oliva.\n• Secretaría de Actas: Christian Flores.\n• Secretaría de Ambiente: Micaela Boaglio.\n• Prensa y Difusión: A. Gabriel Ceballos."
-      },
-      {
-        fecha: "14/04/2025",
-        folio: "Folio 6",
-        gestion: "Sacha Huasca",
-        title: "Renuncias a cargos directivos (Ambiente, Asuntos Estudiantiles y Actas)",
-        body: "Horario: 16:10 a 18:00 hs. Se formalizan las dimisiones de:\n• María Candelaria Medrano (Secretaría de Ambiente).\n• Franco Saires (Secretaría de Asuntos Estudiantiles).\n• Macarena Juncos (Secretaría de Actas)."
-      },
-      {
-        fecha: "17/10/2024",
-        folio: "Folio 5",
-        gestion: "Sacha Huasca",
-        title: "Primera reunión institucional con autoridades de la FTA-UPC",
-        body: "Horario: 14:30 a 17:00 hs. Encuentro protocolar en Decanato con autoridades de la Facultad para fijar líneas de trabajo, cursadas y canal de diálogo:\n• Lic. Fernando Westergaard (Decano), Lic. Valeria Koeter, Lic. Horacio Vepa, Biól. Silvana Rafini, Mgtr. Laura Luna y Lic. Pablo Tomás Bedini (SAEyG)."
-      },
-      {
-        fecha: "16/10/2024",
-        folio: "Folio 4",
-        gestion: "Sacha Huasca",
-        title: "Asignación de cargos (D'Hondt) y proclamación de CD 2024",
-        body: "Aplicación de Estatuto Marco 101-14 y sistema D'Hondt:\n• Presidencia: Camila Allo (DNI 44.146.399)\n• Sec. General: Flavia Solís (DNI 35.578.677)\n• Asuntos Estudiantiles: Franco Saires (DNI 43.884.962)\n• Ambiente: María Candelaria Medrano (DNI 39.495.073)\n• Recreación y Cultura: Morena Rodríguez (DNI 42.699.186)\n• Prensa y Difusión: Naim Ayala (DNI 45.082.562)\n• Extensión: Amaru Lassa Aissa (DNI 44.439.232)\n• Finanzas: Benjamín Pasetti (DNI 46.034.435)\n• Actas: Macarena Juncos (DNI 28.969.228)\n• Se declara disuelta la Junta Electoral."
-      },
-      {
-        fecha: "10/10/2024",
-        folio: "Folio 2 / Acta Of. 1",
-        gestion: "Sacha Huasca",
-        title: "Acto comicial y escrutinio definitivo — Elecciones 2024",
-        body: "Votación: 09:00 a 21:00 hs. Escrutinio: 22:10 hs.\n• Total de sufragantes: 376 estudiantes.\n• Lista 8 ('Sacha Huasca'): 234 votos.\n• Lista 65 ('La Montes'): 142 votos.\n• Nulos, recurridos y en blanco: asentados con guiones en acta oficial."
-      },
-      {
-        fecha: "09/09/2024",
-        folio: "Sin folio visible",
-        gestion: "Sacha Huasca",
-        title: "Asamblea de convocatoria y conformación de Junta Electoral 2024",
-        body: "Horario: 14:15 a 14:54 hs. Coordinación mediante grupo WhatsApp 'Asamblea FTA'.\nJunta Electoral conformada por:\n• Analía Piovano (Guía de Turismo)\n• Joaquín González (Guardaparque)\n• Levi Gual (Gastronomía)\n• Agostina Celeste Yáñez (Guardaparque)\n• José David Fleita (Guía de Turismo)\n• Participación sincrónica de 4 integrantes vía Google Meet y firmas presenciales."
+    // ============================================================
+    // BALANCES (sincronizado con api/portal.js -> list_balances)
+    // ============================================================
+    let balancesList = [];
+    const balSearchEl = document.getElementById("oest-bal-search");
+    const balTipoEl = document.getElementById("oest-bal-tipo");
+    const balTbody = document.getElementById("oest-bal-tbody");
+
+    function roundCents(n) {
+      return Math.round((Number(n) || 0) * 100) / 100;
+    }
+    function fmtARS(n) {
+      return new Intl.NumberFormat("es-AR", {
+        style: "currency",
+        currency: "ARS",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(roundCents(n));
+    }
+
+    function renderBalances() {
+      if (!balTbody) return;
+      const aprobados = balancesList.filter(item => item.status === "APROBADO");
+
+      let ingresos = 0, egresos = 0;
+      aprobados.forEach(item => {
+        const m = roundCents(item.monto);
+        if (item.tipo === "INGRESO") ingresos = roundCents(ingresos + m);
+        else egresos = roundCents(egresos + m);
+      });
+      document.getElementById("oest-sum-ingresos").textContent = fmtARS(ingresos);
+      document.getElementById("oest-sum-egresos").textContent = fmtARS(egresos);
+      document.getElementById("oest-sum-saldo").textContent = fmtARS(roundCents(ingresos - egresos));
+
+      const q = (balSearchEl ? balSearchEl.value : "").trim().toLowerCase();
+      const tFilter = balTipoEl ? balTipoEl.value : "";
+
+      const filtered = aprobados
+        .filter(item => {
+          if (tFilter && item.tipo !== tFilter) return false;
+          if (q) {
+            const hay = `${item.concepto || ""} ${item.categoria || ""} ${item.comprobante || ""} ${item.nota || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")));
+
+      balTbody.replaceChildren();
+      if (filtered.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 6;
+        td.style.cssText = "text-align:center; padding:24px; color:#6b7280;";
+        td.textContent = "No hay movimientos aprobados para mostrar.";
+        tr.appendChild(td);
+        balTbody.appendChild(tr);
+        return;
       }
+
+      filtered.forEach(item => {
+        const tr = document.createElement("tr");
+
+        const tdFecha = document.createElement("td");
+        tdFecha.style.whiteSpace = "nowrap";
+        tdFecha.textContent = item.fecha || "—";
+
+        const tdTipo = document.createElement("td");
+        const stTipo = document.createElement("strong");
+        stTipo.textContent = item.tipo === "INGRESO" ? "Ingreso" : "Egreso";
+        tdTipo.appendChild(stTipo);
+
+        const tdCat = document.createElement("td");
+        tdCat.textContent = item.categoria || "—";
+
+        const tdConc = document.createElement("td");
+        const stConc = document.createElement("strong");
+        stConc.textContent = item.concepto || "";
+        tdConc.appendChild(stConc);
+        if (item.nota) {
+          const note = document.createElement("span");
+          note.className = "oest-bal-note";
+          note.textContent = `Nota: ${item.nota}`;
+          tdConc.appendChild(note);
+        }
+
+        const tdMonto = document.createElement("td");
+        tdMonto.className = item.tipo === "INGRESO" ? "oest-bal-amt-in" : "oest-bal-amt-out";
+        tdMonto.textContent = `${item.tipo === "INGRESO" ? "+" : "−"}${fmtARS(item.monto)}`;
+
+        const tdComp = document.createElement("td");
+        if (item.comprobante && /^https?:\/\//i.test(item.comprobante)) {
+          const a = document.createElement("a");
+          a.href = item.comprobante;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.style.cssText = "color:#0d6355; font-weight:700;";
+          a.textContent = "Ver archivo ↗";
+          tdComp.appendChild(a);
+        } else {
+          tdComp.textContent = item.comprobante || "—";
+        }
+
+        tr.append(tdFecha, tdTipo, tdCat, tdConc, tdMonto, tdComp);
+        balTbody.appendChild(tr);
+      });
+    }
+
+    async function fetchBalances() {
+      try {
+        const res = await fetch(`${API_URL}?_ts=${Date.now()}`, {
+          method: "POST",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "list_balances", memberId: 0, pin: "" })
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.items)) {
+          balancesList = data.items;
+          renderBalances();
+        }
+      } catch (_) {}
+    }
+
+    if (balSearchEl) balSearchEl.addEventListener("input", renderBalances);
+    if (balTipoEl) balTipoEl.addEventListener("change", renderBalances);
+
+    // ============================================================
+    // ACTAS Y RESOLUCIONES (2024–2026 + api/portal.js?module=actas)
+    // ============================================================
+    const BASE_ACTAS = [
+      { fecha: "09/12/2026", folio: "Resolución 03/2026 (2 fojas)", gestion: "OASIS", title: "Creación de Subcomisión de Recreación y Cultura y designación de titular", body: "En uso de las atribuciones del Art. 21º inc. f) del Estatuto del CEFTA:\n• Art. 1º: Se crea formalmente la Subcomisión de Recreación y Cultura, dependiente de la Secretaría homónima.\n• Art. 2º: Se designa a Chiara Di Forte Reusa (DNI N.º 49.687.346) como Coordinadora.\n• Art. 3º: La asignación es técnico-operativa y no implica integración como miembro electo de la Comisión Directiva ni voto resolutivo en ella.\n• Art. 4º: Vigencia hasta el fin del mandato actual o revocación fundada por la CD." },
+      { fecha: "09/12/2026", folio: "Folio 22 / Res. 02/2026", gestion: "OASIS", title: "Encomienda transitoria de la Secretaría de Asuntos Estudiantiles", body: "Ante la vacante producida por la renuncia de la titular:\n• Art. 1º: Se encomienda transitoriamente el despacho, firma, tramitación administrativa y representación de la Secretaría de Asuntos Estudiantiles a la Presidencia y Secretaría General del CEFTA.\n• Art. 2º: Vigencia hasta la cobertura definitiva por la CD al inicio del ciclo ordinario 2027.\n• Art. 3º: Registrar, comunicar al Decanato, a la SAEyG y archivar en el legajo de actas." },
+      { fecha: "06/12/2026", folio: "Folios 21–22", gestion: "OASIS", title: "Constancia de renuncia voluntaria — Sec. de Asuntos Estudiantiles", body: "Mediante comunicación oficial telemática asentada en el Libro de Actas, Kiara Estefanía Ibáñez presenta su renuncia voluntaria, expresa e indeclinable al cargo de Secretaria de Asuntos Estudiantiles.\n• Motivo: Razones estrictamente personales y de cuidado de su salud integral, con retorno a su localidad de origen.\n• Descargo: No mantiene activos físicos, documentación retenida ni pasivos pendientes.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero." },
+      { fecha: "01/12/2026", folio: "Folios 20–21", gestion: "OASIS", title: "Recepción y control del correo institucional oficial", body: "Reunión virtual formalizada vía mensajería digital. Presidencia y Secretaría General asumen el control pleno de la casilla centrodeestudiantes.fta@upc.edu.ar:\n• Cambio de contraseña de acceso.\n• Activación de verificación y autenticación en dos factores.\n• Desvinculación de teléfonos y correos secundarios de la gestión saliente.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero." },
+      { fecha: "25–26/11/2026", folio: "Folios 16–19", gestion: "OASIS", title: "Reunión de Gabinete Ampliado Nº 2: pautas operativas y fondo solidario", body: "Sesión virtual del 25/11 (10:40 a 12:28 hs.) y ratificación presencial el 26/11:\n1) Adhesión a Lineamientos Directivos (Res. 01/2026) por Actas (Melisa Robledo), Ambiente (Giselle Echegaray) y Recreación y Cultura (Guillermo Sosa).\n2) Finanzas: Se ratifica el inicio contable en $0,00 y operatoria en Naranja X ($616,57). Se crea un Fondo Solidario Voluntario de $5.000,00 por integrante (acreditados: Florencia Salguero y Giselle Echegaray).\n3) Comunicación: 7 votos a favor de lenguaje genérico e institucional inclusivo obligatorio en redes; 1 voto disidente (Prensa, Abigail Gómez).\n4) Planificación: Fecha tope 21/12/2026 para entregar planificación operativa 2027." },
+      { fecha: "25/11/2026", folio: "Resolución Conjunta 01/2026", gestion: "OASIS", title: "Lineamientos Directivos y Compromisos de Gestión", body: "Resolución ejecutiva conjunta de Presidencia y Secretaría General (Arts. 1º al 10º):\n• Art. 1º: Unidad de conducción y coordinación.\n• Art. 2º: Plan anual en 25 días y reportes quincenales.\n• Art. 3º: Asistencia obligatoria (3 faltas injustificadas habilitan apercibimiento).\n• Art. 4º: Remisión de notas/expedientes en 48 hs. a Secretaría de Actas.\n• Art. 5º: Control de fondos en cuenta oficial, autorización conjunta y comprobante fiscal.\n• Art. 6º: Centralización y resguardo de plataformas digitales.\n• Art. 7º: Ética y uso exclusivo institucional del inmueble.\n• Art. 8º: Régimen progresivo de sanciones (diálogo, apercibimiento, reorganización/remoción).\n• Firmas iniciales en planilla: Salguero, Ibáñez, Boissonnet Boscatto y Gómez." },
+      { fecha: "24/11/2026", folio: "Folios 14–15", gestion: "OASIS", title: "Reunión Ordinaria de CD — 1ra Instancia", body: "Horario: 16:10 a 18:40 hs. Presentes (5): Presidencia (Villarreal), Sec. General (Salguero), Finanzas (Boissonnet), Asuntos Estudiantiles (Ibáñez) y Prensa (Gómez).\n1) Repaso del Estatuto Marco y acuerdos programáticos 2026–2028.\n2) Balance inicial: 5 votos unánimes a favor de iniciar el libro contable en $0,00 (descartando reclamar los $9.000,00 informales sin rendición).\n3) Jornada de cine debate descartada provisoriamente por presupuesto y calendario de exámenes." },
+      { fecha: "24/11/2026", folio: "Anexo Financiero (2 págs.)", gestion: "OASIS", title: "Informe Diagnóstico Financiero de Corte de Gestión", body: "Presentado por Braian Ezequiel Boissonnet Boscatto (Sec. de Finanzas). Sin libros contables entregados por la gestión saliente.\n• Ingresos documentados (Folio 7): $68.166,00 (Festival Intercentros UPC) + $250.000,00 (66º Aniversario FTA) = $318.166,00.\n• Egresos documentados (Folio 10): $87.000,00 (3 pavas eléctricas, Factura B Ferrini).\n• Remanente declarado de palabra (no entregado ni rendido): $9.000,00.\n• Saldo contable no justificado ni entregado: $222.166,00.\n• Cuenta oficial OASIS (Naranja X): saldo al 24/11/2026 de $616,57 ($600,00 donación anónima + $16,57 rendimientos)." },
+      { fecha: "17/11/2026", folio: "Folios 19–20", gestion: "OASIS", title: "Acta de recepción patrimonial: llave del armario principal", body: "En la sede de Av. Ramón J. Cárcano N.º 3590 (Bº Chateau Carreras), Presidencia y Secretaría General reciben materialmente la llave de apertura del armario metálico esmaltado color blanco ubicado en el hall de planta baja.\n• Nota: El encabezado manuscrito consigna por error material '17 de noviembre 2027', correspondiendo al 17/11/2026.\n• Firman: Luciano José Villarreal y Florencia Abigail Salguero." },
+      { fecha: "17/11/2026", folio: "Folio 12", gestion: "Transición", title: "Acta formal de traspaso de Comisión Directiva (Sacha Huasca → OASIS)", body: "Cierre: 14:00 hs. Asume formalmente la Lista OASIS (8 miembros) en presencia de autoridades salientes y del Lic. Pablo Tomás Bedini (SAEyG):\n• Presidencia: Luciano José Villarreal (DNI 43.811.916)\n• Sec. General: Florencia Abigail Salguero (DNI 46.766.816)\n• Asuntos Estudiantiles: Kiara Estefanía Ibáñez (DNI 48.420.885)\n• Finanzas: Braian Ezequiel Boissonnet Boscatto (DNI 44.243.660)\n• Ambiente: Giselle Ivana Echegaray (DNI 36.147.161)\n• Prensa y Difusión: Débora Abigail Gómez (DNI 44.672.377)\n• Recreación y Cultura: Guillermo Ramiro Sosa Canseco (DNI 47.305.011)\n• Actas: Melisa Zoe Robledo (DNI 35.054.695) [enmienda salvada al margen]." },
+      { fecha: "12/11/2026", folio: "Folio 13", gestion: "Transición", title: "Acta de Escrutinio Definitivo — Elecciones Generales 2026", body: "Cómputo final realizado por la Junta Electoral y apoderados:\n• Total de votantes: 138 alumnos regulares.\n• Lista OASIS: 125 votos.\n• Votos en blanco: 11 votos.\n• Abstenciones / No emitidos: 2 votos.\n• Se declara formalmente ganadora a la Lista OASIS." },
+      { fecha: "18/09/2026", folio: "Folio 10 y Factura B", gestion: "Sacha Huasca", title: "Adquisición de 3 pavas eléctricas (Factura Ferrini)", body: "Constancia firmada por Flavia Anahí Solís y Camila Vercellino Allo:\n• Factura Electrónica B N.º 00008-00007243 de EQUIPAR S.R.L. ('FERRINI Equipamiento', CUIT 30-70888756-7).\n• Receptor: Camila Allo (Consumidor Final), con mención al CEFTA.\n• Detalle: 3 × Pava Eléctrica Ultracomb 4909 ($29.000,00 c/u) = $87.000,00.\n• Condición: Contado transferencia (Pagado y Entregado). CAE 86383693716199 (Vto. 28/09/2026). IVA contenido: $15.099,17." },
+      { fecha: "09/09/2026", folio: "Folio 11 y anexo", gestion: "Sacha Huasca", title: "Asambleas electorales 2026 (ambos turnos) y Junta Electoral", body: "• Turno Mañana (11:00 a 12:36 hs. — 18 asistentes): Rol de delegados de curso, acceso a la información, plazos de listas e incorporación de 3 estudiantes a la Junta Electoral.\n• Turno Tarde/Noche (17:00 a 18:13 hs. — ~50 asistentes): Funciones de Junta Electoral, 2 delegados por curso, contingencias por eventos en Estadio Kempes, fotocopiadora y pedido de espacio físico propio. Se incorporan 3 nuevos miembros completando la Junta. Próxima asamblea: 23/09/2026." },
+      { fecha: "16/03/2026", folio: "Folios 8–9", gestion: "Sacha Huasca", title: "Prórroga de mandato ciclo 2026 ante SAEyG", body: "Intercambio de correo institucional impreso el 30/04/2026.\n• Solicitud (09:16 hs.): Sacha Huasca pide continuidad operativa para el ciclo 2026.\n• Respuesta (13:41 hs.): Lic. Pablo Tomás Bedini otorga prórroga provisoria solicitando nómina actual de CD, cronograma de asambleas/elecciones 2026 y plan de trabajo con prioridades.\n• Nota: Imagen referenciada en Folio 9 (postimage) aparece inaccesible." },
+      { fecha: "03/09/2025", folio: "Folio 7", gestion: "Sacha Huasca", title: "Asamblea estudiantil ordinaria: fondos, elecciones y repudio", body: "Asiento de la asamblea del 02/09/2025 (16:00 hs.). Temario:\n• Organización de festejos del Día del Estudiante.\n• Destino prioritario de los fondos acumulados.\n• Calendarización del proceso electoral y conformación de nueva Junta Electoral.\n• Tratamiento y repudio institucional por inscripciones de corte fascista detectadas en los sanitarios de la Facultad." },
+      { fecha: "28/08/2025", folio: "Folio 7", gestion: "Sacha Huasca", title: "Asiento de recaudaciones: Festival UPC y 66º Aniversario FTA", body: "• Festival Intercentros UPC (11/04/2025 entre 7 centros: FTA, FES, FAD): $37.646,00 asignación directa + $30.520,00 puesto de feria = $68.166,00.\n• 66º Aniversario de la FTA (11/06/2025): $250.000,00.\n• Total consolidado ingresado asentado: $318.166,00." },
+      { fecha: "18/08/2025", folio: "Folio 6", gestion: "Sacha Huasca", title: "Renuncia en Prensa y asunción de nuevos titulares de Secretaría", body: "Se acepta la renuncia de Naim Ayala a la Secretaría de Prensa y Difusión y se formaliza la cobertura de vacantes:\n• Asuntos Estudiantiles: Rocío Oliva.\n• Secretaría de Actas: Christian Flores.\n• Secretaría de Ambiente: Micaela Boaglio.\n• Prensa y Difusión: A. Gabriel Ceballos." },
+      { fecha: "14/04/2025", folio: "Folio 6", gestion: "Sacha Huasca", title: "Renuncias a cargos directivos (Ambiente, Asuntos Estudiantiles y Actas)", body: "Horario: 16:10 a 18:00 hs. Se formalizan las dimisiones de:\n• María Candelaria Medrano (Secretaría de Ambiente).\n• Franco Saires (Secretaría de Asuntos Estudiantiles).\n• Macarena Juncos (Secretaría de Actas)." },
+      { fecha: "17/10/2024", folio: "Folio 5", gestion: "Sacha Huasca", title: "Primera reunión institucional con autoridades de la FTA-UPC", body: "Horario: 14:30 a 17:00 hs. Encuentro protocolar en Decanato con autoridades de la Facultad para fijar líneas de trabajo, cursadas y canal de diálogo:\n• Lic. Fernando Westergaard (Decano), Lic. Valeria Koeter, Lic. Horacio Vepa, Biól. Silvana Rafini, Mgtr. Laura Luna y Lic. Pablo Tomás Bedini (SAEyG)." },
+      { fecha: "16/10/2024", folio: "Folio 4", gestion: "Sacha Huasca", title: "Asignación de cargos (D'Hondt) y proclamación de CD 2024", body: "Aplicación de Estatuto Marco 101-14 y sistema D'Hondt:\n• Presidencia: Camila Allo (DNI 44.146.399)\n• Sec. General: Flavia Solís (DNI 35.578.677)\n• Asuntos Estudiantiles: Franco Saires (DNI 43.884.962)\n• Ambiente: María Candelaria Medrano (DNI 39.495.073)\n• Recreación y Cultura: Morena Rodríguez (DNI 42.699.186)\n• Prensa y Difusión: Naim Ayala (DNI 45.082.562)\n• Extensión: Amaru Lassa Aissa (DNI 44.439.232)\n• Finanzas: Benjamín Pasetti (DNI 46.034.435)\n• Actas: Macarena Juncos (DNI 28.969.228)\n• Se declara disuelta la Junta Electoral." },
+      { fecha: "10/10/2024", folio: "Folio 2 / Acta Of. 1", gestion: "Sacha Huasca", title: "Acto comicial y escrutinio definitivo — Elecciones 2024", body: "Votación: 09:00 a 21:00 hs. Escrutinio: 22:10 hs.\n• Total de sufragantes: 376 estudiantes.\n• Lista 8 ('Sacha Huasca'): 234 votos.\n• Lista 65 ('La Montes'): 142 votos.\n• Nulos, recurridos y en blanco: asentados con guiones en acta oficial." },
+      { fecha: "09/09/2024", folio: "Sin folio visible", gestion: "Sacha Huasca", title: "Asamblea de convocatoria y conformación de Junta Electoral 2024", body: "Horario: 14:15 a 14:54 hs. Coordinación mediante grupo WhatsApp 'Asamblea FTA'.\nJunta Electoral conformada por:\n• Analía Piovano (Guía de Turismo)\n• Joaquín González (Guardaparque)\n• Levi Gual (Gastronomía)\n• Agostina Celeste Yáñez (Guardaparque)\n• José David Fleita (Guía de Turismo)\n• Participación sincrónica de 4 integrantes vía Google Meet y firmas presenciales." }
     ];
 
+    let liveActas = [];
+    let currentGestion = "all";
     const actasListEl = document.getElementById("oest-actas-list");
-    function renderActas(filterGestion = "all", query = "") {
+    const actasSearchInput = document.getElementById("oest-actas-search");
+
+    function getAllActas() {
+      return [...liveActas, ...BASE_ACTAS];
+    }
+
+    function updateActasCounters() {
+      const all = getAllActas();
+      const legajoTxt = document.getElementById("oest-actas-legajo-txt");
+      if (legajoTxt) {
+        legajoTxt.textContent = `${all.length} registros cronológicos abiertos al estudiantado: gestión saliente Sacha Huasca, transición electoral y resoluciones OASIS.`;
+      }
+      const pillAll = document.querySelector('#oest-actas-filters [data-gestion="all"]');
+      if (pillAll) pillAll.textContent = `Todas (${all.length})`;
+    }
+
+    function renderActas(filterGestion = currentGestion, query = (actasSearchInput ? actasSearchInput.value : "")) {
+      updateActasCounters();
       if (!actasListEl) return;
       const q = query.trim().toLowerCase();
-      actasListEl.innerHTML = "";
+      actasListEl.replaceChildren();
       let count = 0;
-      ACTAS.forEach((a, idx) => {
+
+      getAllActas().forEach((a, idx) => {
         const matchG = filterGestion === "all" || a.gestion === filterGestion;
         const matchQ = !q || (a.fecha + " " + a.folio + " " + a.gestion + " " + a.title + " " + a.body).toLowerCase().includes(q);
         if (!matchG || !matchQ) return;
         count++;
+
         const colorClass = a.gestion === "Sacha Huasca" ? " acta-burgundy" : (a.gestion === "Transición" ? " acta-transicion" : "");
         const div = document.createElement("div");
         div.className = "oest-art-item" + colorClass + (q ? " open" : (idx === 0 && filterGestion === "all" ? " open" : ""));
-        div.innerHTML = `
-          <button type="button" class="oest-art-header">
-            <div>
-              <span class="oest-art-meta">${a.fecha} • ${a.folio} • Gestión ${a.gestion}</span>
-              <span class="oest-art-title">${a.title}</span>
-            </div>
-            <span class="oest-art-icon">+</span>
-          </button>
-          <div class="oest-art-body">${a.body}</div>
-        `;
-        div.querySelector(".oest-art-header").addEventListener("click", () => div.classList.toggle("open"));
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "oest-art-header";
+
+        const left = document.createElement("div");
+        const meta = document.createElement("span");
+        meta.className = "oest-art-meta";
+        meta.textContent = `${a.fecha || ""} • ${a.folio || ""} • Gestión ${a.gestion || "OASIS"}`;
+        const title = document.createElement("span");
+        title.className = "oest-art-title";
+        title.textContent = a.title || "";
+        left.append(meta, title);
+
+        const icon = document.createElement("span");
+        icon.className = "oest-art-icon";
+        icon.textContent = "+";
+
+        btn.append(left, icon);
+        btn.addEventListener("click", () => div.classList.toggle("open"));
+
+        const body = document.createElement("div");
+        body.className = "oest-art-body";
+        body.appendChild(document.createTextNode(a.body || ""));
+
+        if (a.link) {
+          const link = document.createElement("a");
+          link.href = a.link;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "oest-art-link";
+          link.textContent = "Abrir documento respaldatorio →";
+          body.appendChild(link);
+        }
+
+        div.append(btn, body);
         actasListEl.appendChild(div);
       });
+
       if (count === 0) {
-        actasListEl.innerHTML = `<div class="oest-empty-msg">No se encontraron actas que coincidan con tu búsqueda.</div>`;
+        const empty = document.createElement("div");
+        empty.className = "oest-empty-msg";
+        empty.textContent = "No se encontraron actas que coincidan con tu búsqueda.";
+        actasListEl.appendChild(empty);
       }
     }
-    renderActas();
 
-    let currentGestion = "all";
-    const actasSearchInput = document.getElementById("oest-actas-search");
+    async function fetchActas() {
+      try {
+        const res = await fetch(`${API_URL}?module=actas&_ts=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        const payload = data.data || {};
+        const libro = payload.libro || {};
+        const banner = document.getElementById("oest-session-banner");
+        const sFecha = document.getElementById("oest-session-fecha");
+        const sTemario = document.getElementById("oest-session-temario");
+        if (banner) {
+          const show = Boolean(libro.sesionActiva && (libro.sesionFecha || libro.sesionTemario));
+          banner.classList.toggle("show", show);
+          if (sFecha) sFecha.textContent = libro.sesionFecha || "A confirmar";
+          if (sTemario) sTemario.textContent = libro.sesionTemario || "";
+        }
+
+        liveActas = Array.isArray(payload.actas) ? payload.actas : [];
+        renderActas();
+      } catch (_) {}
+    }
+
     document.querySelectorAll("#oest-actas-filters .oest-pill-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#oest-actas-filters .oest-pill-btn").forEach(b => b.classList.remove("active"));
@@ -711,13 +894,26 @@
     });
 
     // Copiar WhatsApp y Dirección
-    const waTop = document.getElementById("oest-copy-wa-top");
-    const waBot = document.getElementById("oest-copy-wa-bot");
-    const copyAddr = document.getElementById("oest-copy-addr");
-    if (waTop) waTop.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    if (waBot) waBot.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    if (copyAddr) copyAddr.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+    document.getElementById("oest-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+    document.getElementById("oest-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
+    document.getElementById("oest-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+
+    // Carga inicial + actualización periódica silenciosa
+    renderActas();
+    fetchBalances();
+    fetchActas();
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        fetchBalances();
+        fetchActas();
+      }
+    });
+    setInterval(() => {
+      if (!document.hidden) {
+        fetchBalances();
+        fetchActas();
+      }
+    }, POLL_MS);
   })();
 </script>
-<div id="oasis-footer-slot"></div>
-<script src="layout.js"></script>
