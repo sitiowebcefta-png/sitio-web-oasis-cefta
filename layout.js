@@ -80,11 +80,11 @@
         max-width: 1360px;
         width: 100%;
         margin: 0 auto;
-        padding: 8px 14px;
+        padding: 8px 16px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 10px;
         min-width: 0;
       }
 
@@ -93,7 +93,7 @@
         align-items: center;
         gap: 7px;
         text-decoration: none;
-        flex-shrink: 1;
+        flex-shrink: 0;
         min-width: 0;
         border-radius: 10px;
         padding: 2px 4px;
@@ -120,8 +120,6 @@
         color: var(--oh-burgundy);
         letter-spacing: -0.01em;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
       .oasis-h-brand span {
         font-size: 0.64rem;
@@ -153,13 +151,13 @@
         display: inline-flex;
         align-items: center;
         gap: 3px;
-        padding: 6px 7px;
+        padding: 6px 8px;
         border-radius: 8px;
         border: 0;
         background: transparent;
         color: var(--oh-text);
         font-family: inherit;
-        font-size: 0.79rem;
+        font-size: 0.8rem;
         font-weight: 700;
         text-decoration: none;
         cursor: pointer;
@@ -340,7 +338,7 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        padding: 7px 10px;
+        padding: 7px 11px;
         border-radius: 8px;
         background: var(--oh-green);
         color: #fff;
@@ -357,9 +355,12 @@
         transform: translateY(-1px);
       }
 
-      @media (max-width: 1380px) {
+      @media (max-width: 1320px) {
         .oasis-h-brand span { display: none; }
-        .oasis-nav-link { padding: 6px 5px; font-size: 0.76rem; }
+        .oasis-nav-link { padding: 6px 6px; font-size: 0.76rem; }
+      }
+
+      @media (max-width: 1220px) {
         .oasis-cta-buzon .cta-txt { display: none; }
         .oasis-cta-buzon::after { content: "Buzón"; }
       }
@@ -619,7 +620,7 @@
         border: 0;
       }
 
-      @media (max-width: 1120px) {
+      @media (max-width: 1200px) {
         .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
         .oasis-h-brand span { display: none; }
         .oasis-cd-btn .cd-txt { display: none; }
