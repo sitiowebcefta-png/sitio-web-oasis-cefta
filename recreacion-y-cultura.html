@@ -199,7 +199,6 @@
       border-left: 5px solid var(--oasis-green);
       border-radius: 14px;
       padding: 16px 20px;
-      display: none;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
@@ -208,6 +207,29 @@
       color: var(--oasis-green-dark);
     }
     .orec-conv-banner.show { display: flex; }
+
+    /* ESTADO VACÍO / PRÓXIMAMENTE */
+    .orec-empty-agenda {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--oasis-soft);
+      border: 1.5px dashed #d1d5db;
+      border-radius: 18px;
+    }
+    .orec-empty-agenda h3 {
+      margin: 10px 0 6px 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--oasis-text);
+    }
+    .orec-empty-agenda p {
+      margin: 0 auto;
+      max-width: 520px;
+      font-size: 0.94rem;
+      color: var(--oasis-muted);
+      line-height: 1.55;
+    }
 
     /* AGENDA DE PRÓXIMOS ENCUENTROS */
     .orec-agenda-card {
@@ -428,26 +450,10 @@
         </div>
 
         <div class="orec-grid-3 orec-reveal" id="orec-agenda-grid">
-          <div class="orec-agenda-card orec-base-agenda">
-            <div>
-              <span class="orec-agenda-tag green">Comunidad</span>
-              <h3>🧉 Mateada de Integración</h3>
-              <p>Encuentro intercarreras en el patio para compartir mates, charlas y dar la bienvenida a ingresantes y cursantes.</p>
-            </div>
-          </div>
-          <div class="orec-agenda-card orec-base-agenda">
-            <div>
-              <span class="orec-agenda-tag">Deportes UPC</span>
-              <h3>⚽ Torneo relámpago FTA</h3>
-              <p>Convocatoria abierta para armar equipos y conformar los planteles representativos de fútbol y vóley.</p>
-            </div>
-          </div>
-          <div class="orec-agenda-card orec-base-agenda">
-            <div>
-              <span class="orec-agenda-tag green">Cultura</span>
-              <h3>🎸 Música en el recreo</h3>
-              <p>Espacio acústico abierto para estudiantes músicos, bandas y artistas en los pasillos y patios de la facultad.</p>
-            </div>
+          <div class="orec-empty-agenda" id="orec-empty-agenda">
+            <span class="orec-agenda-tag green">Próximamente</span>
+            <h3>Próximos encuentros en preparación</h3>
+            <p>Aún no hay actividades cargadas en la agenda. Apenas confirmemos nuevas fechas de mateadas, torneos deportivos o eventos culturales, aparecerán aquí.</p>
           </div>
         </div>
 
@@ -814,6 +820,7 @@
       const adminWho = document.getElementById("rec-admin-who");
       const adminMsg = document.getElementById("rec-admin-msg");
       const agendaGrid = document.getElementById("orec-agenda-grid");
+      const emptyAgenda = document.getElementById("orec-empty-agenda");
 
       function createAdminRow(title, subtitle, onEdit, onDelete) {
         const row = document.createElement("div");
@@ -881,6 +888,7 @@
         const agenda = Array.isArray(payload?.agenda) ? payload.agenda : [];
         if (agendaGrid) {
           agendaGrid.querySelectorAll(".orec-dyn-agenda").forEach(n => n.remove());
+          if (emptyAgenda) emptyAgenda.style.display = agenda.length === 0 ? "block" : "none";
           agenda.forEach(item => {
             const card = document.createElement("div");
             card.className = "orec-agenda-card orec-dyn-agenda";
