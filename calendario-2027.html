@@ -249,6 +249,125 @@
     color: #ffffff !important;
   }
 
+  /* Forzar estilos visibles dentro del modal aunque esté fuera de .oasis-cal-full */
+  #cal-editor-backdrop,
+  #cal-editor-backdrop * {
+    box-sizing: border-box;
+  }
+
+  #cal-editor-backdrop .oasis-cal-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-bottom: 16px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  #cal-editor-backdrop .oasis-tab-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  #cal-editor-backdrop .oasis-tab-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 9px 18px !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #1c1e21 !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    min-height: 38px !important;
+    width: auto !important;
+  }
+
+  #cal-editor-backdrop .oasis-tab-btn.active {
+    background: #7a0e19 !important;
+    border-color: #7a0e19 !important;
+    color: #ffffff !important;
+  }
+
+  #cal-editor-backdrop .oasis-tab-btn.green.active {
+    background: #0d6355 !important;
+    border-color: #0d6355 !important;
+    color: #ffffff !important;
+  }
+
+  #cal-editor-backdrop .oasis-cal-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 11px 18px !important;
+    border-radius: 10px !important;
+    border: 1.5px solid #7a0e19 !important;
+    background: #7a0e19 !important;
+    color: #ffffff !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    min-height: 42px !important;
+    margin-top: 0 !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  #cal-editor-backdrop .oasis-cal-btn:hover:not(:disabled) {
+    background: #5c0912 !important;
+    border-color: #5c0912 !important;
+    color: #ffffff !important;
+  }
+
+  #cal-editor-backdrop .oasis-cal-btn.secondary {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #1c1e21 !important;
+  }
+
+  #cal-editor-backdrop .oasis-cal-btn.secondary:hover:not(:disabled) {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+  }
+
+  #cal-editor-backdrop .oasis-cal-btn.green {
+    background: #0d6355 !important;
+    border-color: #0d6355 !important;
+    color: #ffffff !important;
+  }
+
+  #cal-editor-backdrop .oasis-cal-btn.green:hover:not(:disabled) {
+    background: #073b33 !important;
+    color: #ffffff !important;
+  }
+
+  #cal-editor-backdrop .oasis-cal-btn.danger {
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #991b1b !important;
+  }
+
+  #cal-editor-backdrop .oasis-cal-ed-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-top: 14px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid #e5e7eb !important;
+  }
+
   @media (max-width: 720px) {
     .oasis-cal-ed-row2, .oasis-cal-ed-row3 { grid-template-columns: 1fr; }
   }
@@ -264,7 +383,7 @@
       <span class="oasis-cal-badge" id="cal-hero-badge">OASIS • Agenda FTA + CEFTA 2027</span>
       <h1 id="cal-hero-title">Calendario 2027: Facultad y Centro</h1>
       <p id="cal-hero-desc">
-        Agenda integrada con el cronograma oficial de la FTA (Res. Decanal N.º 225/2026) y las actividades del Centro de Estudiantes: eventos culturales, jornadas de ambiente, asambleas y sesiones de Comisión Directiva.
+        Agenda integrada con el cronograma oficial de la FTA (Res. Decanal N.º 225/2026) y las actividades del Centro de Estudiantes: eventos culturales, talleres, jornadas de ambiente, asambleas y sesiones de Comisión Directiva.
       </p>
     </div>
   </section>
@@ -286,7 +405,7 @@
       <a class="oasis-centro-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer">Proponer actividad →</a>
     </div>
 
-    <div class="oasis-cal-tabs">
+    <div class="oasis-cal-tabs" id="oasis-main-tabs">
       <div class="oasis-tab-group">
         <button type="button" class="oasis-tab-btn active" data-tab="todo">Todo integrado (FTA + CEFTA)</button>
         <button type="button" class="oasis-tab-btn green" data-tab="centro">Solo Centro (Eventos / Talleres)</button>
@@ -359,7 +478,7 @@
     <span class="oasis-cal-ed-tag">Presidencia &amp; Sec. General</span>
     <h3 id="cal-ed-title" style="margin:0 0 12px 0; font-size:1.3rem; font-weight:800;">Editor — Calendario 2027</h3>
 
-    <div class="oasis-cal-tabs" style="margin-bottom:14px;">
+    <div class="oasis-cal-tabs" id="cal-ed-tabs-wrap" style="margin-bottom:14px;">
       <div class="oasis-tab-group" id="cal-ed-tabs">
         <button type="button" class="oasis-tab-btn active" data-edtab="general">Banner y Encabezado</button>
         <button type="button" class="oasis-tab-btn green" data-edtab="events">Eventos / Modificaciones</button>
@@ -396,7 +515,9 @@
         <label for="cal-ed-banner-desc">Texto del banner</label>
         <textarea id="cal-ed-banner-desc" rows="2"></textarea>
       </div>
-      <button type="button" class="oasis-cal-btn" id="cal-ed-save-general">Guardar encabezado y banner</button>
+      <div class="oasis-cal-ed-actions">
+        <button type="button" class="oasis-cal-btn" id="cal-ed-save-general">Guardar encabezado y banner</button>
+      </div>
     </div>
 
     <div id="cal-ed-pane-events" style="display:none;">
@@ -475,7 +596,7 @@
         </div>
       </div>
 
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+      <div class="oasis-cal-ed-actions" style="margin-bottom:14px;">
         <button type="button" class="oasis-cal-btn secondary" id="cal-add-event-btn">+ Agregar a la lista</button>
         <button type="button" class="oasis-cal-btn green" id="cal-save-events-btn">Guardar calendario en Redis</button>
       </div>
@@ -741,9 +862,9 @@
     }
 
     // --- TABS, CHIPS, BUSCADOR ---
-    document.querySelectorAll(".oasis-cal-tabs:not(#cal-ed-tabs-wrap) .oasis-tab-btn").forEach(btn => {
+    document.querySelectorAll("#oasis-main-tabs .oasis-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".oasis-cal-tabs:not(#cal-ed-tabs-wrap) .oasis-tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#oasis-main-tabs .oasis-tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         activeTab = btn.dataset.tab;
         const isCieu = activeTab === "cieu";
@@ -988,4 +1109,4 @@
   })();
 </script>
 <div id="oasis-footer-slot"></div>
-<script src="layout.js?v=3"></script>
+<script src="layout.js?v=4"></script>
