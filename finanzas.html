@@ -514,15 +514,15 @@
         <div class="ledger-summary">
           <div class="ledger-stat">
             <span>Total Ingresos Aprobados</span>
-            <strong id="sum-ingresos">$0</strong>
+            <strong id="sum-ingresos">$0,00</strong>
           </div>
           <div class="ledger-stat egreso">
             <span>Total Egresos Aprobados</span>
-            <strong id="sum-egresos">$0</strong>
+            <strong id="sum-egresos">$0,00</strong>
           </div>
           <div class="ledger-stat saldo">
             <span>Saldo Actual en Caja</span>
-            <strong id="sum-saldo">$0</strong>
+            <strong id="sum-saldo">$0,00</strong>
           </div>
         </div>
 
@@ -544,7 +544,7 @@
             </div>
             <div>
               <label for="lf-monto">Monto (ARS)</label>
-              <input type="number" id="lf-monto" min="0" step="0.01" placeholder="Ej: 15000">
+              <input type="number" id="lf-monto" min="0" step="0.01" placeholder="Ej: 15000.50">
             </div>
             <div>
               <label for="lf-cat">Categoría</label>
@@ -924,8 +924,16 @@
       function canApprove(session) {
         return CAN_APPROVE_IDS.includes(getMemberId(session));
       }
+      function roundCents(n) {
+        return Math.round((Number(n) || 0) * 100) / 100;
+      }
       function fmtARS(n) {
-        return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(Number(n) || 0);
+        return new Intl.NumberFormat("es-AR", {
+          style: "currency",
+          currency: "ARS",
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }).format(roundCents(n));
       }
       function statusLabel(st) {
         const map = {
@@ -1040,14 +1048,14 @@
         let ingresos = 0, egresos = 0;
         allEntries.forEach(item => {
           if (item.status === "APROBADO") {
-            const m = Number(item.monto) || 0;
-            if (item.tipo === "INGRESO") ingresos += m;
-            else egresos += m;
+            const m = roundCents(item.monto);
+            if (item.tipo === "INGRESO") ingresos = roundCents(ingresos + m);
+            else egresos = roundCents(egresos + m);
           }
         });
         document.getElementById("sum-ingresos").textContent = fmtARS(ingresos);
         document.getElementById("sum-egresos").textContent = fmtARS(egresos);
-        document.getElementById("sum-saldo").textContent = fmtARS(ingresos - egresos);
+        document.getElementById("sum-saldo").textContent = fmtARS(roundCents(ingresos - egresos));
 
         const q = (searchEl.value || "").trim().toLowerCase();
         const tFilter = filterTipo.value;
@@ -1160,7 +1168,7 @@
           lfId.value = item.id;
           lfFecha.value = item.fecha || "";
           lfTipo.value = item.tipo || "INGRESO";
-          lfMonto.value = item.monto || "";
+          lfMonto.value = item.monto ?? "";
           lfCat.value = item.categoria || "Eventos / Peñas";
           lfConcepto.value = item.concepto || "";
           lfComprobante.value = item.comprobante || "";
@@ -1184,7 +1192,7 @@
         const session = getSession();
         if (!canEdit(session)) return;
         const concepto = lfConcepto.value.trim();
-        const monto = Number(lfMonto.value);
+        const monto = roundCents(lfMonto.value);
         if (!lfFecha.value || !concepto || !(monto > 0)) {
           showToast("Completá fecha, concepto y un monto válido.");
           return;
