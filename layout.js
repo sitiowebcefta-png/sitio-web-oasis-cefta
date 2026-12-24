@@ -1921,7 +1921,8 @@
     const localOfi = readLocalOfficeData();
     const syncedMode = footerOfficeMode || localOfi.mode;
     const syncedShifts = footerOfficeShifts.length ? footerOfficeShifts : localOfi.shifts;
-    const mode = footerInicioOverride === "auto" ? (syncedMode || "clock") : footerInicioOverride;
+    const override = footerInicioOverride || "auto";
+    const mode = override === "auto" ? (syncedMode || "clock") : override;
 
     if (mode === "soon") {
       dot.classList.add("amber");
@@ -1943,7 +1944,9 @@
       return;
     }
 
-    const isOpen = syncedShifts.length ? isShiftOpenNow(syncedShifts) : isOpenByDefaultClock();
+    const isOpen = Array.isArray(syncedShifts) && syncedShifts.length
+      ? isShiftOpenNow(syncedShifts)
+      : isOpenByDefaultClock();
     if (isOpen) {
       dot.classList.add("open");
       statusTxt.textContent = "Oficina abierta ahora • Ver horarios";
@@ -1968,7 +1971,7 @@
       ]);
 
       if (rOfi.ok) {
-        const jOfi = await rOfi.json();
+        const jOfi = await rOfi.json().catch(() => null);
         const payload = jOfi && (jOfi.data || jOfi);
         const rawMode = payload?.statusMode || payload?.mode || payload?.status;
         const mapped = mapOfficeStatusMode(rawMode);
@@ -1986,15 +1989,24 @@
       }
 
       if (rIni.ok) {
-        const jIni = await rIni.json();
+        const jIni = await rIni.json().catch(() => null);
         const pIni = jIni && (jIni.data || jIni);
         if (pIni && typeof pIni.officeMode === "string") {
           footerInicioOverride = pIni.officeMode;
+          try {
+            const cachedIni = JSON.parse(localStorage.getItem(INICIO_STORAGE_KEY) || "{}");
+            localStorage.setItem(
+              INICIO_STORAGE_KEY,
+              JSON.stringify({ ...cachedIni, officeMode: pIni.officeMode })
+            );
+          } catch (_) {}
         }
       }
 
       renderFooterOfficeStatus();
-    } catch (_) {}
+    } catch (_) {
+      renderFooterOfficeStatus();
+    }
   }
 
   syncOfficeFromStorageAndRender();
