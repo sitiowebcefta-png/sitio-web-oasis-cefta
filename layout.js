@@ -2,7 +2,7 @@
   // ===== 0. ASEGURAR VIEWPORT MÓVIL EN TODAS LAS PÁGINAS =====
   (function ensureViewport() {
     let meta = document.querySelector('meta[name="viewport"]');
-    const desired = "width=device-width, initial-scale=1.0";
+    const desired = "width=device-width, initial-scale=1.0, viewport-fit=cover";
     if (!meta) {
       meta = document.createElement("meta");
       meta.name = "viewport";
@@ -34,7 +34,9 @@
     style.textContent = `
       html, body {
         max-width: 100%;
-        overflow-x: hidden;
+        overflow-x: clip;
+        margin: 0;
+        padding: 0;
         -webkit-text-size-adjust: 100%;
       }
 
@@ -48,17 +50,15 @@
         --oh-muted: #525860;
         --oh-border: #e5e7eb;
         --oh-soft: #f8f9fa;
-        --oh-surface: rgba(255, 255, 255, 0.98);
+        --oh-surface: #ffffff;
 
         position: sticky;
         top: 0;
         z-index: 1000;
         width: 100%;
         background: var(--oh-surface);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: none;
-        box-shadow: 0 6px 24px rgba(17, 19, 24, 0.08);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: none;
         font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
 
@@ -78,6 +78,7 @@
 
       .oasis-header-inner {
         max-width: 1360px;
+        width: 100%;
         margin: 0 auto;
         padding: 8px 14px;
         display: flex;
@@ -92,7 +93,8 @@
         align-items: center;
         gap: 7px;
         text-decoration: none;
-        flex-shrink: 0;
+        flex-shrink: 1;
+        min-width: 0;
         border-radius: 10px;
         padding: 2px 4px;
         transition: transform 0.18s ease;
@@ -103,11 +105,13 @@
         width: auto;
         display: block;
         border-radius: 8px;
+        flex-shrink: 0;
       }
       .oasis-h-brand {
         display: flex;
         flex-direction: column;
         line-height: 1.08;
+        min-width: 0;
       }
       .oasis-h-brand strong {
         font-family: "Outfit", "Inter", sans-serif;
@@ -116,6 +120,8 @@
         color: var(--oh-burgundy);
         letter-spacing: -0.01em;
         white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .oasis-h-brand span {
         font-size: 0.64rem;
@@ -267,12 +273,12 @@
       .oasis-h-actions {
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
         flex-shrink: 0;
       }
       .oasis-icon-btn {
-        width: 33px;
-        height: 33px;
+        width: 34px;
+        height: 34px;
         border-radius: 8px;
         border: 1px solid var(--oh-border);
         background: #fff;
@@ -285,6 +291,7 @@
         cursor: pointer;
         transition: all 0.16s ease;
         padding: 0;
+        flex-shrink: 0;
       }
       .oasis-icon-btn:hover {
         border-color: var(--oh-burgundy);
@@ -314,6 +321,7 @@
         white-space: nowrap;
         transition: all 0.18s ease;
         line-height: 1;
+        flex-shrink: 0;
       }
       .oasis-cd-btn:hover {
         background: #fdf2f3;
@@ -340,8 +348,8 @@
         font-weight: 700;
         text-decoration: none;
         white-space: nowrap;
-        box-shadow: 0 4px 12px rgba(13, 99, 85, 0.22);
         transition: background 0.18s ease, transform 0.18s ease;
+        flex-shrink: 0;
       }
       .oasis-cta-buzon:hover {
         background: var(--oh-green-dark);
@@ -597,6 +605,7 @@
         align-items: center;
         justify-content: center;
         padding: 0;
+        flex-shrink: 0;
       }
       .oasis-sr-only, .of-sr-only {
         position: absolute;
@@ -611,7 +620,7 @@
       }
 
       @media (max-width: 1120px) {
-        .oasis-menu-toggle { display: inline-flex !important; flex-shrink: 0; }
+        .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
         .oasis-h-brand span { display: none; }
         .oasis-cd-btn .cd-txt { display: none; }
         .oasis-nav {
@@ -671,30 +680,39 @@
 
       @media (max-width: 768px) {
         .oasis-header-inner { padding: 8px 10px; gap: 6px; }
-        .oasis-h-logo img { height: 32px; }
-        .oasis-h-brand strong { font-size: 0.84rem; }
+        .oasis-h-logo img { height: 30px; }
+        .oasis-h-brand strong { font-size: 0.82rem; }
         .oasis-h-actions { gap: 4px; }
-        .oasis-icon-btn { width: 32px; height: 32px; font-size: 0.8rem; }
+        .oasis-icon-btn { width: 30px; height: 30px; font-size: 0.78rem; }
         .oasis-cd-btn {
-          width: 32px;
-          height: 32px;
+          width: 30px;
+          height: 30px;
           padding: 0;
           border: 1px solid var(--oh-border);
           background: #fff;
           box-shadow: none;
         }
         .oasis-cd-btn .cd-txt { display: none; }
-        .oasis-cta-buzon { padding: 6px 9px; font-size: 0.75rem; }
+        .oasis-cta-buzon { padding: 6px 8px; font-size: 0.72rem; }
         .oasis-menu-toggle {
           display: inline-flex !important;
-          width: 34px;
-          height: 34px;
+          visibility: visible !important;
+          opacity: 1 !important;
+          width: 32px;
+          height: 32px;
+          font-size: 1.05rem;
         }
 
         main [style*="grid-template-columns"],
         section [style*="grid-template-columns"] {
           grid-template-columns: 1fr !important;
         }
+      }
+
+      @media (max-width: 400px) {
+        .oasis-h-brand strong { font-size: 0.74rem; }
+        .oasis-cta-buzon .cta-txt { display: none; }
+        .oasis-cta-buzon::after { content: "Buzón"; }
       }
 
       /* ===== FOOTER / PIE DE PÁGINA ===== */
@@ -716,7 +734,7 @@
         position: relative;
         margin: 0;
         border-top: 4px solid var(--of-burgundy);
-        overflow-x: hidden;
+        overflow-x: clip;
       }
 
       .oasis-footer *,
