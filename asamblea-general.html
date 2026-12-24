@@ -87,6 +87,7 @@
   .oasm-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
   .oasm-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
   .oasm-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: oasm-pulse 2s infinite; }
+  .oasm-dot.amber { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.28); }
   @keyframes oasm-pulse {
     0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
     70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
@@ -364,7 +365,7 @@
         <div>
           <div class="oasm-badges">
             <span class="oasm-badge">Órgano Supremo • CEFTA</span>
-            <a href="oficina.html" class="oasm-live-pill">
+            <a href="calendario-de-oficina.html" class="oasm-live-pill">
               <span class="oasm-dot" id="oasm-dot"></span>
               <span id="oasm-dot-txt">Ver horarios de oficina</span>
             </a>
@@ -688,9 +689,10 @@
   </div>
 </div>
 
+<script src="layout.js"></script>
 <script>
   (function () {
-    const API_URL = "https://sitio-web-oasis-cefta.vercel.app/api/portal";
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const WHATSAPP_NUMBER = "+54 9 351 786-8570";
     const DEFAULT_VOTE_URL = "https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/votaciones-asambleas-generales.html";
 
@@ -727,36 +729,60 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Lee la sesión ya autenticada desde el logueo superior del portal
+    // Lee la sesión ya autenticada desde el contrato unificado de layout.js / localStorage
     function getPortalSession() {
-      const candidates = [
-        window.OASIS_SESSION,
-        window.oasisSession,
-        window.oasisAuth
-      ];
-      for (const c of candidates) {
-        if (c && c.memberId && c.pin) return { memberId: Number(c.memberId), pin: String(c.pin), name: c.name || "" };
+      if (window.oasisCD && typeof window.oasisCD.getSession === "function") {
+        const s = window.oasisCD.getSession();
+        const memberId = Number(s?.member?.id);
+        const pin = String(s?.pin || "").trim();
+        if (Number.isFinite(memberId) && memberId > 0 && pin) {
+          return {
+            memberId,
+            pin,
+            name: String(s.member?.name || "").trim(),
+            area: String(s.member?.area || "").trim()
+          };
+        }
       }
-      const keys = ["oasis_session", "oasis:session", "oasis_auth", "oasis_portal_session", "oasisUser"];
-      for (const store of [sessionStorage, localStorage]) {
+
+      const candidates = [window.OASIS_SESSION, window.oasisSession, window.oasisAuth];
+      for (const c of candidates) {
+        const memberId = Number(c?.memberId ?? c?.member?.id);
+        const pin = String(c?.pin || "").trim();
+        if (Number.isFinite(memberId) && memberId > 0 && pin) {
+          return { memberId, pin, name: c.name || c.member?.name || "", area: c.area || "" };
+        }
+      }
+
+      const keys = ["oasis_cd_session", "oasis_session", "oasis:session", "oasis_auth", "oasis_portal_session", "oasisUser"];
+      for (const store of [localStorage, sessionStorage]) {
         for (const k of keys) {
           try {
             const raw = store.getItem(k);
             if (!raw) continue;
             const parsed = JSON.parse(raw);
-            const memberId = parsed?.memberId ?? parsed?.member?.id ?? parsed?.id;
-            const pin = parsed?.pin ?? parsed?.memberPin ?? "";
-            if (memberId && pin) {
+            const memberId = Number(parsed?.member?.id ?? parsed?.memberId ?? parsed?.id);
+            const pin = String(parsed?.pin ?? parsed?.member?.pin ?? parsed?.memberPin ?? "").trim();
+            if (Number.isFinite(memberId) && memberId > 0 && pin) {
               return {
-                memberId: Number(memberId),
-                pin: String(pin),
-                name: parsed?.member?.name || parsed?.name || ""
+                memberId,
+                pin,
+                name: parsed?.member?.name || parsed?.name || "",
+                area: parsed?.member?.area || parsed?.area || ""
               };
             }
           } catch (_) {}
         }
       }
       return null;
+    }
+
+    function canEditAsamblea() {
+      const sess = getPortalSession();
+      if (!sess) return false;
+      const allowed = window.oasisCD?.asambleaEditors || window.oasisCD?.execIds;
+      if (allowed instanceof Set) return allowed.has(Number(sess.memberId));
+      return [101, 102].includes(Number(sess.memberId));
     }
 
     function renderData(d) {
@@ -851,7 +877,7 @@
 
     async function loadRemote() {
       try {
-        const r = await fetch(`${API_URL}?module=asamblea`);
+        const r = await fetch(`${API_URL}?module=asamblea&_ts=${Date.now()}`, { cache: "no-store" });
         const j = await r.json();
         if (j && j.ok && j.data) renderData(j.data);
       } catch (_) {}
@@ -859,14 +885,19 @@
 
     async function loadOfficeDot() {
       try {
-        const r = await fetch(`${API_URL}?module=oficina`);
+        const r = await fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" });
         const j = await r.json();
         const dot = document.getElementById("oasm-dot");
         const txt = document.getElementById("oasm-dot-txt");
         if (!dot || !txt || !j?.ok || !j?.data) return;
-        if (j.data.statusMode === "active") {
+        const mode = String(j.data.statusMode || "").toLowerCase();
+        dot.className = "oasm-dot";
+        if (mode === "open" || mode === "active") {
           dot.classList.add("open");
-          txt.textContent = "Oficina con guardias activas • Ver horarios";
+          txt.textContent = "Oficina abierta ahora • Ver horarios";
+        } else if (mode === "soon" || mode === "recess") {
+          dot.classList.add("amber");
+          txt.textContent = "Grilla 2027 en definición • Ver horarios";
         } else {
           txt.textContent = "Ver horarios y estado de oficina";
         }
@@ -1006,11 +1037,21 @@
     function openAssemblyEditor() {
       const sess = getPortalSession();
       if (!sess) {
+        if (window.oasisCD && typeof window.oasisCD.openModal === "function") {
+          window.oasisCD.openModal();
+        }
         showToast("Iniciá sesión desde el menú superior para editar.");
         return;
       }
+      if (!canEditAsamblea()) {
+        showToast("Tu perfil no tiene permisos para editar Asamblea General.");
+        return;
+      }
+
       document.getElementById("oasm-session-label").textContent =
-        sess.name ? `Sesión activa: ${sess.name} (#${sess.memberId})` : `Sesión activa (#${sess.memberId})`;
+        sess.name
+          ? `Sesión activa: ${sess.name} (#${sess.memberId})${sess.area ? ` • ${sess.area}` : ""}`
+          : `Sesión activa (#${sess.memberId})`;
 
       document.getElementById("ed-alert-active").checked = Boolean(currentData.alert?.active);
       document.getElementById("ed-alert-text").value = currentData.alert?.text || "";
@@ -1027,6 +1068,11 @@
 
     window.OASIS_ASSEMBLY_EDITOR = { open: openAssemblyEditor };
     window.addEventListener("oasis:open-assembly-editor", openAssemblyEditor);
+    window.addEventListener("oasis:session-change", (e) => {
+      if (!e.detail && modalBg.classList.contains("open")) {
+        modalBg.classList.remove("open");
+      }
+    });
     document.querySelectorAll("[data-oasis-edit='asamblea']").forEach(el => {
       el.addEventListener("click", (e) => {
         e.preventDefault();
@@ -1049,6 +1095,7 @@
     document.getElementById("oasm-save-btn")?.addEventListener("click", async () => {
       const sess = getPortalSession();
       if (!sess) return showToast("Iniciá sesión desde el menú superior para guardar.");
+      if (!canEditAsamblea()) return showToast("Tu perfil no tiene permisos para guardar cambios.");
       syncEditorArrays();
       const payload = {
         alert: {
@@ -1085,4 +1132,3 @@
   })();
 </script>
 <div id="oasis-footer-slot"></div>
-<script src="layout.js"></script>
