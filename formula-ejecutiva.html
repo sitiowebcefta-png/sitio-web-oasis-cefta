@@ -671,33 +671,6 @@
         <div class="oqs-featured-banner" id="oqs-nov-featured"></div>
         <div id="oqs-nov-list"></div>
       </div>
-
-      <!-- ACCESO RÁPIDO DE CONDUCCIÓN -->
-      <div id="oqs-auth-bar" style="margin-top:22px; text-align:center;">
-        <button type="button" id="oqs-open-login" class="oqs-btn oqs-btn-out-b oqs-btn-sm">
-          🔐 Acceso conducción (Editar)
-        </button>
-        <div id="oqs-login-box" style="display:none; max-width:480px; margin:12px auto 0; background:#fff; border:1px solid var(--oasis-border); border-radius:14px; padding:16px; text-align:left; box-shadow:0 8px 24px rgba(0,0,0,0.06);">
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div class="oqs-field">
-              <label>Autoridad</label>
-              <select id="oqs-login-id" class="oqs-select">
-                <option value="101">101 — Luciano Villarreal</option>
-                <option value="102">102 — Florencia Salguero</option>
-              </select>
-            </div>
-            <div class="oqs-field">
-              <label>PIN</label>
-              <input type="password" id="oqs-login-pin" class="oqs-input" placeholder="Ingresá tu PIN">
-            </div>
-          </div>
-          <div style="display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap;">
-            <button type="button" id="oqs-login-submit" class="oqs-btn oqs-btn-burgundy oqs-btn-sm">Ingresar</button>
-            <button type="button" id="oqs-logout-btn" class="oqs-btn oqs-btn-out-g oqs-btn-sm" style="display:none;">Salir</button>
-            <span id="oqs-login-msg" style="font-size:0.8rem; color:var(--oasis-muted);"></span>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -753,7 +726,6 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const STORAGE_KEY = "oasis_formula_v1";
-    const SESSION_STORAGE_KEY = "oasis_formula_session_v1";
     const POLL_MS = 15000;
     const EXEC_IDS = new Set([101, 102]);
 
@@ -1142,8 +1114,6 @@
     const adminBox = document.getElementById("oqs-admin-box");
     const adminUser = document.getElementById("oqs-admin-user");
     const adminStatus = document.getElementById("oqs-admin-status");
-    const logoutBtn = document.getElementById("oqs-logout-btn");
-    const loginMsg = document.getElementById("oqs-login-msg");
 
     function getMemberId(session) {
       if (!session) return NaN;
@@ -1246,17 +1216,14 @@
 
     function syncSessionUI(session) {
       currentSession = session || null;
-      const valid = canEdit(currentSession);
-      if (valid) {
+      if (canEdit(currentSession)) {
         adminBox.classList.add("show");
         adminBox.style.display = "block";
         adminUser.textContent = `${currentSession.name || "Conducción"} (${currentSession.role || "CD"})`;
-        if (logoutBtn) logoutBtn.style.display = "inline-flex";
         renderAdminLists();
       } else {
         adminBox.classList.remove("show");
         adminBox.style.display = "none";
-        if (logoutBtn) logoutBtn.style.display = "none";
       }
     }
 
@@ -1268,7 +1235,7 @@
       for (const s of candidates) {
         if (s && !Number.isNaN(getMemberId(s))) return s;
       }
-      const keys = [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasis_cd_session", "oasisUser"];
+      const keys = ["oasisSession", "oasis_session", "oasis_cd_session", "oasisUser"];
       for (const k of keys) {
         try {
           const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
@@ -1283,59 +1250,9 @@
 
     window.addEventListener("oasis:session-change", (e) => {
       const incoming = e.detail || detectExistingSession();
-      if (incoming && !incoming.pin && currentSession && getMemberId(incoming) === getMemberId(currentSession)) {
-        incoming.pin = currentSession.pin;
-      }
       syncSessionUI(incoming);
     });
     window.addEventListener("storage", () => syncSessionUI(detectExistingSession()));
-
-    // Login rápido integrado
-    const loginBox = document.getElementById("oqs-login-box");
-    document.getElementById("oqs-open-login")?.addEventListener("click", () => {
-      loginBox.style.display = loginBox.style.display === "none" ? "block" : "none";
-    });
-    document.getElementById("oqs-login-submit")?.addEventListener("click", async () => {
-      const memberId = Number(document.getElementById("oqs-login-id").value);
-      const pin = document.getElementById("oqs-login-pin").value.trim();
-      if (!pin) {
-        loginMsg.textContent = "Ingresá tu PIN";
-        return;
-      }
-      loginMsg.textContent = "Verificando...";
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "login", memberId, pin })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok || !data.member) {
-          loginMsg.textContent = data.error || "PIN incorrecto";
-          return;
-        }
-        const session = {
-          id: data.member.id,
-          memberId: data.member.id,
-          name: data.member.name,
-          role: data.member.role,
-          pin
-        };
-        window.oasisSession = session;
-        try { sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session)); } catch (_) {}
-        syncSessionUI(session);
-        loginMsg.textContent = "Sesión activa ✓";
-      } catch (_) {
-        loginMsg.textContent = "Error de conexión con la API";
-      }
-    });
-    logoutBtn?.addEventListener("click", () => {
-      window.oasisSession = null;
-      try { sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
-      document.getElementById("oqs-login-pin").value = "";
-      syncSessionUI(null);
-      loginMsg.textContent = "Sesión cerrada";
-    });
 
     // Subpestañas del editor
     document.querySelectorAll("#oqs-admin-subtabs .oqs-subtab").forEach(btn => {
@@ -1372,7 +1289,7 @@
           if (adminStatus) adminStatus.textContent = "Guardado ✓";
           showToast("Cambios guardados");
         } else {
-          if (adminStatus) adminStatus.textContent = data.error || "Guardado local (revisar PIN/API)";
+          if (adminStatus) adminStatus.textContent = data.error || "Guardado local (revisar API)";
           showToast("Guardado local en este navegador");
         }
       } catch (_) {
