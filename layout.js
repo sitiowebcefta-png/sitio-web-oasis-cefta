@@ -25,6 +25,7 @@
   const EXEC_IDS = new Set([101, 102]);
   const ASAMBLEA_EDITORS = new Set([101, 102]); // Sumá 108 si Actas también edita Asamblea
   const NOTICIAS_EDITORS = new Set([101, 102]); // Sumá 107 si Prensa y Difusión también edita Noticias
+  const ACTAS_EDITORS = new Set([101, 102, 108]);
   const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
 
   if (!document.getElementById("oasis-google-fonts")) {
@@ -1065,7 +1066,19 @@
     document.head.appendChild(style);
   }
 
-  // ===== CONTRATO DE SESIÓN UNIFICADO (EVITA DESINCRONIZACIÓN ENTRE PÁGINAS) =====
+  // ===== NORMALIZACIÓN DE RUTA =====
+  function normalizePageSlug(rawPath) {
+    const clean = String(rawPath || "")
+      .split("?")[0]
+      .split("#")[0]
+      .replace(/\/+$/, "");
+    const last = (clean.split("/").pop() || "index.html").toLowerCase();
+    return last.endsWith(".html") ? last.slice(0, -5) : last;
+  }
+
+  const currentSlug = normalizePageSlug(window.location.pathname || "index.html");
+
+  // ===== CONTRATO DE SESIÓN UNIFICADO =====
   function normalizeSession(rawSession) {
     if (!rawSession || typeof rawSession !== "object") return null;
     const memberSrc =
@@ -1157,8 +1170,15 @@
     try {
       if (normalized) {
         localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(normalized));
+        if (normalized.pin) {
+          sessionStorage.setItem("oasis_cd_pin", normalized.pin);
+          localStorage.setItem("oasis_cd_pin", normalized.pin);
+        }
       } else {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
+        for (const key of [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasisUser", "oasis_cd_pin"]) {
+          localStorage.removeItem(key);
+          sessionStorage.removeItem(key);
+        }
       }
     } catch (_) {}
     updateCdUI();
@@ -1445,6 +1465,7 @@
     execIds: EXEC_IDS,
     asambleaEditors: ASAMBLEA_EDITORS,
     noticiasEditors: NOTICIAS_EDITORS,
+    actasEditors: ACTAS_EDITORS,
     email: CENTER_EMAIL,
     getSession,
     getMemberInfo,
@@ -1476,22 +1497,18 @@
   const cdProfName = document.getElementById("oasis-cd-prof-name");
   const cdProfArea = document.getElementById("oasis-cd-prof-area");
 
-  const currentFile = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
-  const isAsambleaPage = currentFile === "asamblea-general.html";
-  const isNoticiasPage =
-    currentFile === "noticias-y-novedades.html" ||
-    currentFile === "noticias.html" ||
-    currentFile === "noticias-y-novedades";
-  const isVotAsambleaPage =
-    currentFile === "votaciones-asambleas-generales.html" ||
-    currentFile === "votaciones-asambleas-generales";
+  const isAsambleaPage = currentSlug === "asamblea-general";
+  const isNoticiasPage = currentSlug === "noticias-y-novedades" || currentSlug === "noticias";
+  const isVotAsambleaPage = currentSlug === "votaciones-asambleas-generales";
+  const isActasPage = currentSlug === "actas";
 
   function updateEditPageButton(session) {
     if (!editPageBtn) return;
     const allowed =
       (isAsambleaPage && canEdit(ASAMBLEA_EDITORS, session)) ||
       (isNoticiasPage && canEdit(NOTICIAS_EDITORS, session)) ||
-      (isVotAsambleaPage && canEdit(EXEC_IDS, session));
+      (isVotAsambleaPage && canEdit(EXEC_IDS, session)) ||
+      (isActasPage && canEdit(ACTAS_EDITORS, session));
     editPageBtn.style.display = allowed ? "inline-flex" : "none";
   }
 
@@ -1553,6 +1570,14 @@
         } else {
           window.dispatchEvent(new CustomEvent("oasis:open-vot-asamblea-editor"));
         }
+        return;
+      }
+      if (isActasPage) {
+        if (window.OASIS_ACTAS_EDITOR && typeof window.OASIS_ACTAS_EDITOR.open === "function") {
+          window.OASIS_ACTAS_EDITOR.open();
+        } else {
+          window.dispatchEvent(new CustomEvent("oasis:open-actas-editor"));
+        }
       }
     });
   }
@@ -1565,8 +1590,8 @@
     );
 
     header.querySelectorAll(".oasis-nav a[href]").forEach((link) => {
-      const href = link.getAttribute("href").toLowerCase();
-      if (href === currentFile) {
+      const hrefSlug = normalizePageSlug(link.getAttribute("href"));
+      if (hrefSlug === currentSlug) {
         link.classList.add("is-active");
         link.setAttribute("aria-current", "page");
         const parentItem = link.closest(".oasis-nav-item");
@@ -1599,9 +1624,24 @@
       });
     });
 
+    const btnSearch = document.getElementById("oh-btn-search");
+    const panelSearch = document.getElementById("oh-panel-search");
+    const searchInput = document.getElementById("oh-search-input");
+    const searchResults = document.getElementById("oh-search-results");
+    const btnA11y = document.getElementById("oh-btn-a11y");
+    const panelA11y = document.getElementById("oh-panel-a11y");
+
+    function closeUtilityPanels() {
+      if (panelSearch) panelSearch.classList.remove("open");
+      if (btnSearch) btnSearch.setAttribute("aria-expanded", "false");
+      if (panelA11y) panelA11y.classList.remove("open");
+      if (btnA11y) btnA11y.setAttribute("aria-expanded", "false");
+    }
+
     if (menuToggle && nav) {
       menuToggle.addEventListener("click", () => {
         const isOpen = nav.classList.toggle("open");
+        if (isOpen) closeUtilityPanels();
         menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
         menuToggle.setAttribute(
           "aria-label",
@@ -1610,19 +1650,16 @@
       });
     }
 
-    const btnSearch = document.getElementById("oh-btn-search");
-    const panelSearch = document.getElementById("oh-panel-search");
-    const searchInput = document.getElementById("oh-search-input");
-    const searchResults = document.getElementById("oh-search-results");
-    const btnA11y = document.getElementById("oh-btn-a11y");
-    const panelA11y = document.getElementById("oh-panel-a11y");
-
     function toggleUtility(btn, panel, otherBtn, otherPanel) {
       const willOpen = !panel.classList.contains("open");
       if (otherPanel) otherPanel.classList.remove("open");
       if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
       panel.classList.toggle("open", willOpen);
       btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if (willOpen && nav && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+      }
       return willOpen;
     }
 
@@ -1700,11 +1737,11 @@
     });
 
     window.addEventListener("storage", (e) => {
-      if (!e.key || e.key === SESSION_STORAGE_KEY || e.key === "oasisSession") {
+      if (!e.key || [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasisUser"].includes(e.key)) {
         updateCdUI();
         emitSessionChange(getSession());
       }
-      if (e.key === OFFICE_STORAGE_KEY || e.key === INICIO_STORAGE_KEY) {
+      if (!e.key || e.key === OFFICE_STORAGE_KEY || e.key === INICIO_STORAGE_KEY) {
         syncOfficeFromStorageAndRender();
       }
     });
@@ -1737,9 +1774,10 @@
               pin,
             }),
           });
-          const data = await res.json();
-          if (!res.ok || !data.ok) {
-            if (cdError) cdError.textContent = data.error || "PIN o perfil incorrecto.";
+          let data = null;
+          try { data = await res.json(); } catch (_) {}
+          if (!res.ok || !data || !data.ok) {
+            if (cdError) cdError.textContent = (data && data.error) || "PIN o perfil incorrecto.";
             return;
           }
           setSession({ member: data.member, pin });
@@ -1775,10 +1813,7 @@
       if (e.key === "Escape") {
         closeAllDropdowns(null);
         closeCdModal();
-        if (panelSearch) panelSearch.classList.remove("open");
-        if (btnSearch) btnSearch.setAttribute("aria-expanded", "false");
-        if (panelA11y) panelA11y.classList.remove("open");
-        if (btnA11y) btnA11y.setAttribute("aria-expanded", "false");
+        closeUtilityPanels();
         if (nav && nav.classList.contains("open")) {
           nav.classList.remove("open");
           if (menuToggle) {
