@@ -1136,13 +1136,13 @@
       }
 
       async function loadActasLive() {
-        try {
-          const res = await fetch(`${apiUrl}?module=actas`);
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data && data.ok) renderActasLive(data.data || {});
-        } catch (_) {}
-      }
+  try {
+    const res = await fetch(`${apiUrl}?module=actas&_ts=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.ok) renderActasLive(data.data || {});
+  } catch (_) {}
+}
 
       function syncSession() {
         const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
