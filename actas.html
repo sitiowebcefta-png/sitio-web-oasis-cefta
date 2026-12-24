@@ -1060,66 +1060,74 @@
           if (sessionTemario) sessionTemario.textContent = liveLibro.sesionTemario || "";
         }
 
-        document.getElementById("actas-libro-folio").value = liveLibro.folio;
-        document.getElementById("actas-sesion-activa").checked = liveLibro.sesionActiva;
-        document.getElementById("actas-sesion-fecha").value = liveLibro.sesionFecha;
-        document.getElementById("actas-sesion-temario").value = liveLibro.sesionTemario;
+        const libroFolioEl = document.getElementById("actas-libro-folio");
+        const sesionActivaEl = document.getElementById("actas-sesion-activa");
+        const sesionFechaEl = document.getElementById("actas-sesion-fecha");
+        const sesionTemarioEl = document.getElementById("actas-sesion-temario");
+        if (libroFolioEl) libroFolioEl.value = liveLibro.folio;
+        if (sesionActivaEl) sesionActivaEl.checked = liveLibro.sesionActiva;
+        if (sesionFechaEl) sesionFechaEl.value = liveLibro.sesionFecha;
+        if (sesionTemarioEl) sesionTemarioEl.value = liveLibro.sesionTemario;
 
         const docs = Array.isArray(payload?.actas) ? payload.actas : [];
         liveActas = docs.map(d => ({ ...d, isLive: true }));
         renderActas();
 
         const docAdminList = document.getElementById("actas-doc-admin-list");
-        docAdminList.replaceChildren();
-        docs.forEach(d => {
-          docAdminList.appendChild(createAdminRow(
-            d.title,
-            `${d.fecha || ""} • ${d.folio || ""} • ${d.gestion || "OASIS"}`,
-            () => {
-              document.getElementById("actas-doc-id").value = d.id || "";
-              document.getElementById("actas-doc-fecha").value = d.fecha || "";
-              document.getElementById("actas-doc-folio").value = d.folio || "";
-              document.getElementById("actas-doc-gestion").value = d.gestion || "OASIS";
-              document.getElementById("actas-doc-title").value = d.title || "";
-              document.getElementById("actas-doc-body").value = d.body || "";
-              document.getElementById("actas-doc-link").value = d.link || "";
-              document.getElementById("actas-doc-pill").textContent = "Editando";
-              document.getElementById("actas-doc-heading").textContent = "Reeditar acta";
-              document.getElementById("actas-doc-save").textContent = "Guardar cambios";
-              document.getElementById("actas-doc-cancel").style.display = "inline-flex";
-            },
-            async () => {
-              if (!confirm(`¿Borrar acta "${d.title}"?`)) return;
-              const ok = await saveActas("actas_delete_doc", { id: d.id });
-              if (ok && document.getElementById("actas-doc-id").value === String(d.id)) resetDocForm();
-            }
-          ));
-        });
+        if (docAdminList) {
+          docAdminList.replaceChildren();
+          docs.forEach(d => {
+            docAdminList.appendChild(createAdminRow(
+              d.title,
+              `${d.fecha || ""} • ${d.folio || ""} • ${d.gestion || "OASIS"}`,
+              () => {
+                document.getElementById("actas-doc-id").value = d.id || "";
+                document.getElementById("actas-doc-fecha").value = d.fecha || "";
+                document.getElementById("actas-doc-folio").value = d.folio || "";
+                document.getElementById("actas-doc-gestion").value = d.gestion || "OASIS";
+                document.getElementById("actas-doc-title").value = d.title || "";
+                document.getElementById("actas-doc-body").value = d.body || "";
+                document.getElementById("actas-doc-link").value = d.link || "";
+                document.getElementById("actas-doc-pill").textContent = "Editando";
+                document.getElementById("actas-doc-heading").textContent = "Reeditar acta";
+                document.getElementById("actas-doc-save").textContent = "Guardar cambios";
+                document.getElementById("actas-doc-cancel").style.display = "inline-flex";
+              },
+              async () => {
+                if (!confirm(`¿Borrar acta "${d.title}"?`)) return;
+                const ok = await saveActas("actas_delete_doc", { id: d.id });
+                if (ok && document.getElementById("actas-doc-id").value === String(d.id)) resetDocForm();
+              }
+            ));
+          });
+        }
 
         const extraFaqs = Array.isArray(payload?.faqs) ? payload.faqs : [];
         liveFaqs = extraFaqs;
         const faqAdmin = document.getElementById("actas-faq-admin-list");
-        faqAdmin.replaceChildren();
-        extraFaqs.forEach(f => {
-          faqAdmin.appendChild(createAdminRow(
-            f.q,
-            "FAQ publicada",
-            () => {
-              document.getElementById("actas-faq-id").value = f.id || "";
-              document.getElementById("actas-faq-q").value = f.q || "";
-              document.getElementById("actas-faq-a").value = f.a || "";
-              document.getElementById("actas-faq-pill").textContent = "Editando";
-              document.getElementById("actas-faq-heading").textContent = "Reeditar FAQ";
-              document.getElementById("actas-faq-save").textContent = "Guardar cambios";
-              document.getElementById("actas-faq-cancel").style.display = "inline-flex";
-            },
-            async () => {
-              if (!confirm(`¿Borrar pregunta "${f.q}"?`)) return;
-              const ok = await saveActas("actas_delete_faq", { id: f.id });
-              if (ok && document.getElementById("actas-faq-id").value === String(f.id)) resetFaqForm();
-            }
-          ));
-        });
+        if (faqAdmin) {
+          faqAdmin.replaceChildren();
+          extraFaqs.forEach(f => {
+            faqAdmin.appendChild(createAdminRow(
+              f.q,
+              "FAQ publicada",
+              () => {
+                document.getElementById("actas-faq-id").value = f.id || "";
+                document.getElementById("actas-faq-q").value = f.q || "";
+                document.getElementById("actas-faq-a").value = f.a || "";
+                document.getElementById("actas-faq-pill").textContent = "Editando";
+                document.getElementById("actas-faq-heading").textContent = "Reeditar FAQ";
+                document.getElementById("actas-faq-save").textContent = "Guardar cambios";
+                document.getElementById("actas-faq-cancel").style.display = "inline-flex";
+              },
+              async () => {
+                if (!confirm(`¿Borrar pregunta "${f.q}"?`)) return;
+                const ok = await saveActas("actas_delete_faq", { id: f.id });
+                if (ok && document.getElementById("actas-faq-id").value === String(f.id)) resetFaqForm();
+              }
+            ));
+          });
+        }
 
         if (faqList) {
           faqList.querySelectorAll(".actas-dyn-faq").forEach(n => n.remove());
@@ -1136,13 +1144,13 @@
       }
 
       async function loadActasLive() {
-  try {
-    const res = await fetch(`${apiUrl}?module=actas&_ts=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (data && data.ok) renderActasLive(data.data || {});
-  } catch (_) {}
-}
+        try {
+          const res = await fetch(`${apiUrl}?module=actas&_ts=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.ok) renderActasLive(data.data || {});
+        } catch (_) {}
+      }
 
       function syncSession() {
         const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
@@ -1223,6 +1231,11 @@
       window.addEventListener("oasis:session-change", syncSession);
       syncSession();
       loadActasLive();
+
+      setInterval(loadActasLive, 30000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) loadActasLive();
+      });
     })();
   </script>
 </body>
