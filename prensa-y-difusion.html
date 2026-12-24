@@ -16,6 +16,52 @@
       background: #ffffff;
     }
 
+    /* BANNER URGENTE EN VIVO (fuera de .oasis-prensa-full, colores directos) */
+    .opre-alert-bar {
+      display: none;
+      background: #fef2f2;
+      border-bottom: 2px solid #7a0e19;
+      color: #450a0a;
+      padding: 12px 24px;
+    }
+    .opre-alert-bar.show { display: block; }
+    .opre-alert-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .opre-alert-tag {
+      background: #7a0e19;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-right: 10px;
+      display: inline-block;
+    }
+    #prensa-alert-link {
+      background: #7a0e19;
+      border: 1.5px solid #7a0e19;
+      color: #ffffff;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+    }
+    #prensa-alert-link:hover {
+      background: #5c0912;
+      border-color: #5c0912;
+    }
+
     .oasis-prensa-full {
       --oasis-burgundy: #7a0e19;
       --oasis-burgundy-dark: #5c0912;
@@ -45,37 +91,6 @@
     .opre-sec-white { background: #ffffff; }
     .opre-sec-soft { background: var(--oasis-soft); }
     .opre-sec-dark { background: var(--oasis-dark); color: #ffffff; }
-
-    /* BANNER URGENTE EN VIVO */
-    .opre-alert-bar {
-      display: none;
-      background: #fef2f2;
-      border-bottom: 2px solid var(--oasis-burgundy);
-      color: #450a0a;
-      padding: 12px 24px;
-    }
-    .opre-alert-bar.show { display: block; }
-    .opre-alert-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.92rem;
-    }
-    .opre-alert-tag {
-      background: var(--oasis-burgundy);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-right: 8px;
-    }
 
     /* SCROLL REVEAL */
     .opre-reveal {
@@ -370,7 +385,7 @@
         <span class="opre-alert-tag" id="prensa-alert-tag">Aviso oficial</span>
         <strong id="prensa-alert-text"></strong>
       </div>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-burgundy" id="prensa-alert-link" style="display:none; padding:6px 14px; font-size:0.82rem;">Ver detalle →</a>
+      <a href="#" target="_blank" rel="noopener noreferrer" id="prensa-alert-link" style="display:none;">Ver detalle →</a>
     </div>
   </div>
 
