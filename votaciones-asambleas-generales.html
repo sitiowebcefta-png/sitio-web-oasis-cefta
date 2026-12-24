@@ -13,17 +13,20 @@
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
     color: var(--oasis-text);
     background: var(--oasis-bg);
-    width: 100vw;
+    width: 100%;
     position: relative;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
-  .oasis-live-full * { box-sizing: border-box; }
-  .oasis-live-full h1, .oasis-live-full h2, .oasis-live-full h3 {
+  .oasis-live-full *,
+  .oasis-live-full *::before,
+  .oasis-live-full *::after {
+    box-sizing: border-box;
+  }
+
+  .oasis-live-full h1,
+  .oasis-live-full h2,
+  .oasis-live-full h3 {
     font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
   }
 
@@ -271,12 +274,13 @@
   .oasis-va-modal {
     width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; background: #ffffff;
     color: var(--oasis-text); border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
-    padding: 24px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+    padding: 24px 28px 24px 24px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
   .oasis-va-modal.green-top { border-top-color: var(--oasis-green); max-width: 540px; }
   .oasis-va-close {
-    position: sticky; top: 0; float: right; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid #e5e7eb; background: #f8f9fa; color: #374151; font-size: 1.1rem; font-weight: 800; cursor: pointer;
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #e5e7eb; background: #f8f9fa; color: #374151; font-size: 1.15rem; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; z-index: 2;
   }
   .oasis-va-close:hover { background: #fdf2f3; color: var(--oasis-burgundy); border-color: var(--oasis-burgundy); }
   .oasis-va-field { margin-bottom: 12px; }
@@ -290,10 +294,11 @@
   .oasis-va-btn {
     padding: 10px 16px; border-radius: 10px; border: 0; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer;
   }
+  .oasis-va-btn:disabled { opacity: 0.6; cursor: not-allowed; }
   .oasis-va-btn.primary { background: var(--oasis-burgundy); color: #ffffff; }
-  .oasis-va-btn.primary:hover { background: var(--oasis-burgundy-dark); }
+  .oasis-va-btn.primary:hover:not(:disabled) { background: var(--oasis-burgundy-dark); }
   .oasis-va-btn.green { background: var(--oasis-green); color: #ffffff; }
-  .oasis-va-btn.green:hover { background: var(--oasis-green-dark); }
+  .oasis-va-btn.green:hover:not(:disabled) { background: var(--oasis-green-dark); }
   .oasis-va-btn.ghost { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
   .oasis-va-btn.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
   .oasis-va-item-card {
@@ -326,7 +331,7 @@
         <a class="oasis-pill-btn outline" href="#composicion-carreras">Bancas por carrera</a>
         <a class="oasis-pill-btn outline" href="#asambleas-registro">Órdenes del día</a>
         <button type="button" class="oasis-pill-btn green-solid" id="va-open-proponer-hero">💡 Proponer tema a debatir</button>
-        <a class="oasis-pill-btn outline" href="https://asamblea-cefta.vercel.app/" target="_blank" rel="noopener">Abrir aparte ↗</a>
+        <a class="oasis-pill-btn outline" href="https://asamblea-cefta.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a>
       </div>
     </div>
   </section>
@@ -347,11 +352,11 @@
         <div class="oasis-screen-tools">
           <button type="button" class="oasis-tool-btn" id="oasis-btn-reload">↻ Recargar tablero</button>
           <button type="button" class="oasis-tool-btn" id="oasis-btn-fullscreen">Pantalla completa</button>
-          <a class="oasis-tool-btn" href="https://asamblea-cefta.vercel.app/" target="_blank" rel="noopener">Abrir aparte ↗</a>
+          <a class="oasis-tool-btn" href="https://asamblea-cefta.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a>
         </div>
       </div>
       <div class="oasis-iframe-wrap">
-        <iframe id="oasis-live-iframe" src="https://asamblea-cefta.vercel.app/" title="Tablero de votaciones en vivo — Asamblea general de estudiantes" allowfullscreen="" loading="lazy"></iframe>
+        <iframe id="oasis-live-iframe" src="https://asamblea-cefta.vercel.app/" title="Tablero de votaciones en vivo — Asamblea general de estudiantes" allowfullscreen loading="lazy"></iframe>
       </div>
     </div>
 
@@ -493,7 +498,7 @@
             <span class="oasis-actas-chip" id="va-libro-folio">Folio: —</span>
             <span class="oasis-actas-chip" id="va-libro-sesion">Sincronizando...</span>
             <button type="button" class="oasis-tool-btn" style="color:#1c1e21; background:#f1f5f9; border-color:#cbd5e1;" id="va-actas-retry">↻ Reintentar</button>
-            <a class="oasis-tool-btn" style="color:#1c1e21; background:#f1f5f9; border-color:#cbd5e1;" href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener">Abrir Libro externo ↗</a>
+            <a class="oasis-tool-btn" style="color:#1c1e21; background:#f1f5f9; border-color:#cbd5e1;" href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Abrir Libro externo ↗</a>
           </div>
         </div>
         <p id="va-libro-temario" style="margin:0 0 14px 0; font-size:0.88rem; color:var(--oasis-muted);">Consultando registro oficial...</p>
@@ -514,33 +519,35 @@
     <p style="margin:0 0 14px 0; font-size:0.86rem; color:var(--oasis-muted);">
       Tu propuesta queda registrada en el buzón interno para revisión de <strong>Presidencia</strong> y <strong>Secretaría General</strong> (no se publica abiertamente hasta ser incorporada al temario).
     </p>
-    <div class="oasis-va-field">
-      <label for="va-prop-tema">Título o eje del tema *</label>
-      <input id="va-prop-tema" type="text" maxlength="140" placeholder="Ej: Revisión de correlatividades en 2.º año">
-    </div>
-    <div class="oasis-va-field">
-      <label for="va-prop-desc">Fundamento / propuesta concreta *</label>
-      <textarea id="va-prop-desc" maxlength="1500" placeholder="Contá brevemente por qué conviene tratarlo en Asamblea General..."></textarea>
-    </div>
-    <div class="oasis-va-row2">
+    <form id="va-prop-form" novalidate>
       <div class="oasis-va-field">
-        <label for="va-prop-autor">Nombre y apellido (opcional)</label>
-        <input id="va-prop-autor" type="text" maxlength="80" placeholder="O dejalo anónimo">
+        <label for="va-prop-tema">Título o eje del tema *</label>
+        <input id="va-prop-tema" type="text" maxlength="140" placeholder="Ej: Revisión de correlatividades en 2.º año" required>
       </div>
       <div class="oasis-va-field">
-        <label for="va-prop-carrera">Carrera / comisión</label>
-        <input id="va-prop-carrera" type="text" maxlength="80" placeholder="Ej: TUGVyT 2°C1">
+        <label for="va-prop-desc">Fundamento / propuesta concreta *</label>
+        <textarea id="va-prop-desc" maxlength="1500" placeholder="Contá brevemente por qué conviene tratarlo en Asamblea General..." required></textarea>
       </div>
-    </div>
-    <div class="oasis-va-field">
-      <label for="va-prop-contacto">Correo o contacto (opcional)</label>
-      <input id="va-prop-contacto" type="text" maxlength="120" placeholder="Solo si querés devolución interna">
-    </div>
-    <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:14px;">
-      <button type="button" class="oasis-va-btn ghost" id="va-prop-cancel">Cancelar</button>
-      <button type="button" class="oasis-va-btn green" id="va-prop-submit">Enviar propuesta</button>
-    </div>
-    <div class="oasis-va-msg" id="va-prop-msg"></div>
+      <div class="oasis-va-row2">
+        <div class="oasis-va-field">
+          <label for="va-prop-autor">Nombre y apellido (opcional)</label>
+          <input id="va-prop-autor" type="text" maxlength="80" placeholder="O dejalo anónimo">
+        </div>
+        <div class="oasis-va-field">
+          <label for="va-prop-carrera">Carrera / comisión</label>
+          <input id="va-prop-carrera" type="text" maxlength="80" placeholder="Ej: TUGVyT 2°C1">
+        </div>
+      </div>
+      <div class="oasis-va-field">
+        <label for="va-prop-contacto">Correo o contacto (opcional)</label>
+        <input id="va-prop-contacto" type="text" maxlength="120" placeholder="Solo si querés devolución interna">
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:14px;">
+        <button type="button" class="oasis-va-btn ghost" id="va-prop-cancel">Cancelar</button>
+        <button type="submit" class="oasis-va-btn green" id="va-prop-submit">Enviar propuesta</button>
+      </div>
+      <div class="oasis-va-msg" id="va-prop-msg" role="status" aria-live="polite"></div>
+    </form>
   </div>
 </div>
 
@@ -628,14 +635,44 @@
       <div id="va-buzon-list">Cargando buzón interno...</div>
     </div>
 
-    <div class="oasis-va-msg" id="va-ed-msg"></div>
+    <div class="oasis-va-msg" id="va-ed-msg" role="status" aria-live="polite"></div>
   </div>
 </div>
 
 <script>
   (function () {
+    if (window.__OASIS_VOT_ASAMBLEA_INIT__) return;
+    window.__OASIS_VOT_ASAMBLEA_INIT__ = true;
+
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    function safeUrl(raw) {
+      const val = String(raw || "").trim();
+      if (!val) return "";
+      try {
+        const u = new URL(val, window.location.origin);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    async function parseJsonSafe(res) {
+      const text = await res.text().catch(() => "");
+      if (!text) return {};
+      try { return JSON.parse(text); } catch (_) { return { error: text.slice(0, 180) }; }
+    }
 
     const iframe = document.getElementById("oasis-live-iframe");
     const reloadBtn = document.getElementById("oasis-btn-reload");
@@ -643,13 +680,16 @@
     const box = document.getElementById("pantalla-vivo");
 
     if (reloadBtn && iframe) {
-      reloadBtn.addEventListener("click", () => { iframe.src = iframe.src; });
+      reloadBtn.addEventListener("click", () => {
+        const base = iframe.getAttribute("src") || "https://asamblea-cefta.vercel.app/";
+        iframe.src = base;
+      });
     }
     if (fsBtn && box) {
       fsBtn.addEventListener("click", () => {
-        if (document.fullscreenElement) document.exitFullscreen();
-        else if (box.requestFullscreen) box.requestFullscreen();
-        else window.open("https://asamblea-cefta.vercel.app/", "_blank", "noopener");
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        else if (box.requestFullscreen) box.requestFullscreen().catch(() => {});
+        else window.open("https://asamblea-cefta.vercel.app/", "_blank", "noopener,noreferrer");
       });
     }
 
@@ -707,7 +747,7 @@
         if (!c) return;
         const pct = ((c.seats.length / TOTAL_SEATS) * 100).toFixed(1);
         const missing = Math.max(0, 17 - c.seats.length);
-        blocDetail.innerHTML = `<strong>${c.key} — ${c.name}</strong><br>- Bancas: <strong>${c.seats.length} de 33</strong> (${pct}% del recinto) · ${c.range}<br>- Para mayoría propia (17 votos) necesita sumar <strong>${missing}</strong> banca(s) de otras carreras.<br>- Comisiones: ${c.seats.join(", ")}.`;
+        blocDetail.innerHTML = `<strong>${esc(c.key)} — ${esc(c.name)}</strong><br>- Bancas: <strong>${c.seats.length} de 33</strong> (${pct}% del recinto) · ${esc(c.range)}<br>- Para mayoría propia (17 votos) necesita sumar <strong>${missing}</strong> banca(s) de otras carreras.<br>- Comisiones: ${esc(c.seats.join(", "))}.`;
       }
 
       function selectCareer(key) {
@@ -765,13 +805,13 @@
       blocList.innerHTML = CAREERS.map(c => {
         const pct = ((c.seats.length / TOTAL_SEATS) * 100).toFixed(1);
         return `
-          <div class="oasis-bloc-item" data-career="${c.key}">
+          <div class="oasis-bloc-item" data-career="${esc(c.key)}">
             <div class="oasis-bloc-top">
-              <div class="oasis-bloc-name"><span class="oasis-bloc-dot" style="background:${c.color};"></span><span>${c.key} · ${c.name}</span></div>
+              <div class="oasis-bloc-name"><span class="oasis-bloc-dot" style="background:${esc(c.color)};"></span><span>${esc(c.key)} · ${esc(c.name)}</span></div>
               <span class="oasis-bloc-count">${c.seats.length} bancas (${pct}%)</span>
             </div>
-            <div class="oasis-bloc-bar"><div class="oasis-bloc-fill" style="width:${pct}%; background:${c.color};"></div></div>
-            <div class="oasis-bloc-meta"><span>${c.range}</span><span>Faltan ${Math.max(0, 17 - c.seats.length)} para mayoría</span></div>
+            <div class="oasis-bloc-bar"><div class="oasis-bloc-fill" style="width:${pct}%; background:${esc(c.color)};"></div></div>
+            <div class="oasis-bloc-meta"><span>${esc(c.range)}</span><span>Faltan ${Math.max(0, 17 - c.seats.length)} para mayoría</span></div>
           </div>`;
       }).join("");
       blocList.querySelectorAll(".oasis-bloc-item").forEach(el => {
@@ -816,7 +856,7 @@
         items: [
           "Se consigna fecha, hora, temario y resultado numérico de cada votación.",
           "Las resoluciones aprobadas pasan a seguimiento de la Comisión Directiva.",
-          "Podés consultar el historial en <a href='actas.html'>Secretaría de Actas</a> o en el <a href='https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing' target='_blank' rel='noopener'>Libro de Actas digital</a>."
+          "Podés consultar el historial en <a href='actas.html'>Secretaría de Actas</a> o en el <a href='https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing' target='_blank' rel='noopener noreferrer'>Libro de Actas digital</a>."
         ]
       }
     };
@@ -826,7 +866,9 @@
         document.querySelectorAll("#oasis-guide-tabs .oasis-tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const g = GUIDES[btn.dataset.tab];
-        gBox.innerHTML = `<h3>${g.title}</h3><p>${g.desc}</p><ol class="oasis-steps">${g.items.map(i => `<li>${i}</li>`).join("")}</ol>`;
+        if (g && gBox) {
+          gBox.innerHTML = `<h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p><ol class="oasis-steps">${g.items.map(i => `<li>${i}</li>`).join("")}</ol>`;
+        }
       });
     });
 
@@ -844,7 +886,7 @@
       if (rule === "dos-tercios") { needed = Math.ceil((total * 2) / 3); label = "Dos tercios"; }
       const passed = af >= needed;
       simOut.className = "oasis-sim-result" + (passed ? " ok" : "");
-      simOut.innerHTML = `<strong>${passed ? "✓ APROBARÍA" : "✕ NO ALCANZA"}</strong> (${label}): se requieren al menos <strong>${needed}</strong> votos afirmativos sobre ${total} presentes. Actuales: <strong>${af}</strong>.`;
+      simOut.innerHTML = `<strong>${passed ? "✓ APROBARÍA" : "✕ NO ALCANZA"}</strong> (${esc(label)}): se requieren al menos <strong>${needed}</strong> votos afirmativos sobre ${total} presentes. Actuales: <strong>${af}</strong>.`;
     }
     [simTotal, simAf, simRule].forEach(el => el && el.addEventListener("input", calcSim));
     calcSim();
@@ -883,10 +925,6 @@
     let activeAgendaTab = "aprobado";
     let draftCards = [];
 
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
     function renderVotPage() {
       const badgeEl = document.getElementById("va-hero-badge");
       if (badgeEl) badgeEl.textContent = votData.badge || "OASIS • Asamblea general en vivo";
@@ -905,14 +943,16 @@
         : DEFAULT_AGENDA[activeAgendaTab];
 
       const aGrid = document.getElementById("oasis-agenda-grid");
-      aGrid.innerHTML = list.map(item => `
-        <article class="oasis-agenda-card">
-          <span class="oasis-tag-soon">${esc(item.tag || "Oficial")}</span>
-          <h3>${esc(item.title)}</h3>
-          <p>${esc(item.text)}</p>
-          ${item.link ? `<a class="oasis-card-link" href="${esc(item.link)}" target="_blank" rel="noopener">Ver documento ↗</a>` : ""}
-        </article>
-      `).join("");
+      aGrid.innerHTML = list.map(item => {
+        const href = safeUrl(item.link);
+        return `
+          <article class="oasis-agenda-card">
+            <span class="oasis-tag-soon">${esc(item.tag || "Oficial")}</span>
+            <h3>${esc(item.title)}</h3>
+            <p>${esc(item.text)}</p>
+            ${href ? `<a class="oasis-card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Ver documento ↗</a>` : ""}
+          </article>`;
+      }).join("");
     }
 
     document.querySelectorAll("#oasis-agenda-tabs .oasis-tab").forEach(btn => {
@@ -927,9 +967,19 @@
     async function loadVotData() {
       try {
         const res = await fetch(`${API_URL}?module=vot_asamblea&_ts=${Date.now()}`, { cache: "no-store" });
-        const json = await res.json();
-        if (res.ok && json.ok && json.data) {
-          votData = { ...votData, ...json.data };
+        const json = await parseJsonSafe(res);
+        if (res.ok && json.ok && json.data && typeof json.data === "object") {
+          votData = {
+            ...votData,
+            ...json.data,
+            statusBanner: {
+              ...votData.statusBanner,
+              ...(json.data.statusBanner && typeof json.data.statusBanner === "object" ? json.data.statusBanner : {})
+            },
+            aprobado: Array.isArray(json.data.aprobado) ? json.data.aprobado : votData.aprobado,
+            orden: Array.isArray(json.data.orden) ? json.data.orden : votData.orden,
+            temas: Array.isArray(json.data.temas) ? json.data.temas : votData.temas
+          };
           renderVotPage();
         }
       } catch (_) {
@@ -946,7 +996,7 @@
       sesionEl.textContent = "Sincronizando...";
       try {
         const res = await fetch(`${API_URL}?module=actas&_ts=${Date.now()}`, { cache: "no-store" });
-        const json = await res.json();
+        const json = await parseJsonSafe(res);
         const data = json?.data || json || {};
         const libro = data.libro || {};
         const actas = Array.isArray(data.actas) ? data.actas : (Array.isArray(json?.actas) ? json.actas : []);
@@ -967,14 +1017,16 @@
           listEl.innerHTML = `<div class="oasis-acta-item"><strong>Sin actas cargadas aún</strong><p>Las actas publicadas en <a href="actas.html">Secretaría de Actas</a> aparecerán acá automáticamente.</p></div>`;
           return;
         }
-        listEl.innerHTML = actas.slice(0, 6).map(a => `
-          <article class="oasis-acta-item">
-            <small>${esc(a.fecha || "")} ${a.folio ? `· Folio ${esc(a.folio)}` : ""} · ${esc(a.gestion || "OASIS")}</small>
-            <strong>${esc(a.title || "Acta")}</strong>
-            <p>${esc((a.body || "").slice(0, 170))}${(a.body || "").length > 170 ? "…" : ""}</p>
-            ${a.link ? `<a class="oasis-card-link" href="${esc(a.link)}" target="_blank" rel="noopener">Abrir acta ↗</a>` : ""}
-          </article>
-        `).join("");
+        listEl.innerHTML = actas.slice(0, 6).map(a => {
+          const href = safeUrl(a.link);
+          return `
+            <article class="oasis-acta-item">
+              <small>${esc(a.fecha || "")} ${a.folio ? `· Folio ${esc(a.folio)}` : ""} · ${esc(a.gestion || "OASIS")}</small>
+              <strong>${esc(a.title || "Acta")}</strong>
+              <p>${esc((a.body || "").slice(0, 170))}${(a.body || "").length > 170 ? "…" : ""}</p>
+              ${href ? `<a class="oasis-card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Abrir acta ↗</a>` : ""}
+            </article>`;
+        }).join("");
       } catch (_) {
         sesionEl.textContent = "No disponible";
         temarioEl.textContent = "No se pudo sincronizar el Libro de Actas en este momento.";
@@ -985,32 +1037,45 @@
 
     // --- MODAL PÚBLICO: PROPONER TEMA ---
     const propBackdrop = document.getElementById("va-proponer-backdrop");
+    const propForm = document.getElementById("va-prop-form");
+    const propSubmitBtn = document.getElementById("va-prop-submit");
     const propMsg = document.getElementById("va-prop-msg");
+    let propCloseTimer = null;
+
     function openProponer() {
+      clearTimeout(propCloseTimer);
       propMsg.textContent = "";
       propBackdrop.classList.add("open");
       document.getElementById("va-prop-tema").focus();
     }
-    function closeProponer() { propBackdrop.classList.remove("open"); }
+    function closeProponer() {
+      clearTimeout(propCloseTimer);
+      propBackdrop.classList.remove("open");
+    }
     document.getElementById("va-open-proponer-hero").addEventListener("click", openProponer);
     document.getElementById("va-open-proponer-banner").addEventListener("click", openProponer);
     document.getElementById("va-prop-close").addEventListener("click", closeProponer);
     document.getElementById("va-prop-cancel").addEventListener("click", closeProponer);
     propBackdrop.addEventListener("click", e => { if (e.target === propBackdrop) closeProponer(); });
 
-    document.getElementById("va-prop-submit").addEventListener("click", async () => {
+    propForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
       const title = document.getElementById("va-prop-tema").value.trim();
       const desc = document.getElementById("va-prop-desc").value.trim();
       const author = document.getElementById("va-prop-autor").value.trim();
       const career = document.getElementById("va-prop-carrera").value.trim();
       const contact = document.getElementById("va-prop-contacto").value.trim();
+
       if (!title || !desc) {
         propMsg.style.color = "#b91c1c";
         propMsg.textContent = "Completá el título y el fundamento del tema.";
         return;
       }
+
+      propSubmitBtn.disabled = true;
       propMsg.style.color = "#374151";
       propMsg.textContent = "Enviando al buzón interno...";
+
       try {
         const res = await fetch(API_URL, {
           method: "POST",
@@ -1020,20 +1085,21 @@
             tema: { title, desc, author, career, contact }
           })
         });
-        const json = await res.json();
+        const json = await parseJsonSafe(res);
         if (!res.ok || !json.ok) {
           propMsg.style.color = "#b91c1c";
-          propMsg.textContent = json.error || "No se pudo enviar.";
+          propMsg.textContent = json.error || `No se pudo enviar (HTTP ${res.status}).`;
           return;
         }
         propMsg.style.color = "#0d6355";
         propMsg.textContent = "¡Listo! Tu propuesta quedó enviada al buzón interno de Presidencia y Secretaría General.";
-        document.getElementById("va-prop-tema").value = "";
-        document.getElementById("va-prop-desc").value = "";
-        setTimeout(closeProponer, 1300);
-      } catch (_) {
+        propForm.reset();
+        propCloseTimer = setTimeout(closeProponer, 1300);
+      } catch (err) {
         propMsg.style.color = "#b91c1c";
-        propMsg.textContent = "Error de red al enviar la propuesta.";
+        propMsg.textContent = `Error de red o CORS al enviar la propuesta (${err?.message || "sin detalle"}).`;
+      } finally {
+        propSubmitBtn.disabled = false;
       }
     });
 
@@ -1090,7 +1156,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action: "list_vot_temas", memberId: auth.memberId, pin: auth.pin })
         });
-        const json = await res.json();
+        const json = await parseJsonSafe(res);
         if (!res.ok || !json.ok) {
           listEl.textContent = json.error || "No autorizado.";
           return;
@@ -1121,34 +1187,60 @@
 
         listEl.querySelectorAll("[data-tema-status]").forEach(btn => {
           btn.addEventListener("click", async () => {
-            await fetch(API_URL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                action: "update_vot_tema",
-                memberId: auth.memberId,
-                pin: auth.pin,
-                id: btn.dataset.id,
-                status: btn.dataset.temaStatus
-              })
-            });
-            loadBuzonInterno();
+            btn.disabled = true;
+            try {
+              const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "update_vot_tema",
+                  memberId: auth.memberId,
+                  pin: auth.pin,
+                  id: btn.dataset.id,
+                  status: btn.dataset.temaStatus
+                })
+              });
+              const json = await parseJsonSafe(res);
+              if (!res.ok || !json.ok) {
+                edMsg.style.color = "#b91c1c";
+                edMsg.textContent = json.error || `Error al actualizar (HTTP ${res.status}).`;
+                return;
+              }
+              edMsg.style.color = "#0d6355";
+              edMsg.textContent = `Propuesta marcada como ${btn.dataset.temaStatus}.`;
+              loadBuzonInterno();
+            } finally {
+              btn.disabled = false;
+            }
           });
         });
 
         listEl.querySelectorAll("[data-tema-del]").forEach(btn => {
           btn.addEventListener("click", async () => {
-            await fetch(API_URL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                action: "delete_vot_tema",
-                memberId: auth.memberId,
-                pin: auth.pin,
-                id: btn.dataset.temaDel
-              })
-            });
-            loadBuzonInterno();
+            btn.disabled = true;
+            try {
+              const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "delete_vot_tema",
+                  memberId: auth.memberId,
+                  pin: auth.pin,
+                  id: btn.dataset.temaDel
+                })
+              });
+              const json = await parseJsonSafe(res);
+              if (!res.ok || !json.ok) {
+                edMsg.style.color = "#b91c1c";
+                edMsg.textContent = json.error || `Error al eliminar (HTTP ${res.status}).`;
+                return;
+              }
+              edMsg.style.color = "#0d6355";
+              edMsg.textContent = "Propuesta eliminada.";
+              loadBuzonInterno();
+            } finally {
+              btn.disabled = false;
+            }
           });
         });
       } catch (_) {
@@ -1193,9 +1285,16 @@
     document.getElementById("va-add-card-btn").addEventListener("click", () => {
       const title = document.getElementById("va-new-title").value.trim();
       const text = document.getElementById("va-new-text").value.trim();
+      const rawLink = document.getElementById("va-new-link").value.trim();
+      const link = rawLink ? safeUrl(rawLink) : "";
       if (!title || !text) {
         edMsg.style.color = "#b91c1c";
         edMsg.textContent = "Completá título y texto de la tarjeta.";
+        return;
+      }
+      if (rawLink && !link) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "El enlace debe comenzar con http:// o https://.";
         return;
       }
       draftCards.push({
@@ -1203,42 +1302,52 @@
         tag: document.getElementById("va-new-tag").value.trim() || "Oficial",
         title,
         text,
-        link: document.getElementById("va-new-link").value.trim()
+        link
       });
       document.getElementById("va-new-title").value = "";
       document.getElementById("va-new-text").value = "";
       document.getElementById("va-new-link").value = "";
+      edMsg.textContent = "";
       renderDraftCards();
     });
 
-    async function saveVotPayload(nextData) {
+    async function saveVotPayload(nextData, btnEl) {
       const auth = getAuth();
       if (!auth.ok) return;
+      if (btnEl) btnEl.disabled = true;
       edMsg.style.color = "#374151";
       edMsg.textContent = "Guardando en Redis...";
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "save_vot_asamblea",
-          memberId: auth.memberId,
-          pin: auth.pin,
-          data: nextData
-        })
-      });
-      const json = await res.json();
-      if (!res.ok || !json.ok) {
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_vot_asamblea",
+            memberId: auth.memberId,
+            pin: auth.pin,
+            data: nextData
+          })
+        });
+        const json = await parseJsonSafe(res);
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = json.error || `Error al guardar (HTTP ${res.status}).`;
+          return;
+        }
+        votData = { ...votData, ...(json.data || nextData) };
+        renderVotPage();
+        edMsg.style.color = "#0d6355";
+        edMsg.textContent = "¡Guardado y publicado en vivo!";
+      } catch (_) {
         edMsg.style.color = "#b91c1c";
-        edMsg.textContent = json.error || "Error al guardar.";
-        return;
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
       }
-      votData = json.data;
-      renderVotPage();
-      edMsg.style.color = "#0d6355";
-      edMsg.textContent = "¡Guardado y publicado en vivo!";
     }
 
-    document.getElementById("va-ed-save-general").addEventListener("click", () => {
+    const saveGenBtn = document.getElementById("va-ed-save-general");
+    saveGenBtn.addEventListener("click", () => {
       saveVotPayload({
         ...votData,
         badge: document.getElementById("va-ed-badge").value.trim(),
@@ -1248,14 +1357,22 @@
           title: document.getElementById("va-ed-banner-title").value.trim(),
           desc: document.getElementById("va-ed-banner-desc").value.trim()
         }
-      });
+      }, saveGenBtn);
     });
 
-    document.getElementById("va-save-cards-btn").addEventListener("click", () => {
+    const saveCardsBtn = document.getElementById("va-save-cards-btn");
+    saveCardsBtn.addEventListener("click", () => {
       saveVotPayload({
         ...votData,
         [edColSelect.value]: draftCards
-      });
+      }, saveCardsBtn);
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (propBackdrop.classList.contains("open")) closeProponer();
+        if (edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
+      }
     });
 
     window.OASIS_VOT_ASAMBLEA_EDITOR = { open: openEditor };
