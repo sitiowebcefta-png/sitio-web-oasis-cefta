@@ -305,14 +305,7 @@
   }
   .oasm-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* BOTÓN Y PANEL DE EDICIÓN */
-  .oasm-edit-fab {
-    position: fixed; right: 20px; bottom: 20px; z-index: 9990;
-    background: #1a1a1a; color: #fff; border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 999px; padding: 11px 18px; font-size: 0.85rem; font-weight: 700;
-    cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,0.28);
-  }
-  .oasm-edit-fab:hover { background: var(--oasis-burgundy); }
+  /* MODAL DE EDICIÓN (SIN LOGIN PROPIO) */
   .oasm-modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 9999;
     display: none; align-items: center; justify-content: center; padding: 16px;
@@ -323,6 +316,10 @@
     overflow-y: auto; border-radius: 18px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
   }
   .oasm-modal h3 { margin: 0 0 14px 0; font-size: 1.25rem; }
+  .oasm-session-pill {
+    font-size: 0.82rem; color: #0d6355; background: #ecfdf5; border: 1px solid #a7f3d0;
+    padding: 8px 12px; border-radius: 10px; margin-bottom: 12px; font-weight: 700;
+  }
   .oasm-field { margin-bottom: 12px; }
   .oasm-field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: #374151; }
   .oasm-field input, .oasm-field select, .oasm-field textarea {
@@ -407,7 +404,7 @@
     </svg>
   </div>
 
-  <!-- ORDEN DEL DÍA DINÁMICO (SOLO SE MUESTRA SI HAY PUNTOS CARGADOS) -->
+  <!-- ORDEN DEL DÍA DINÁMICO -->
   <section class="oasm-sec oasm-sec-soft" id="oasm-agenda-sec" style="display:none;">
     <div class="oasm-container">
       <div class="oasm-head oasm-reveal">
@@ -590,10 +587,10 @@
             Revisá el Estatuto, el Libro de Actas digital y los balances antes de cada sesión.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-            <a id="oasm-link-estatuto" href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-white-out">Estatuto</a>
-            <a id="oasm-link-actas" href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-white-out">Libro de Actas digital</a>
-            <a id="oasm-link-balances" href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-white-out">Balances</a>
-            <a id="oasm-link-solactas" href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-white-out">Solicitud de actas</a>
+            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-white-out">Estatuto</a>
+            <a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-white-out">Libro de Actas digital</a>
+            <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-white-out">Balances</a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-white-out">Solicitud de actas</a>
           </div>
           <p style="margin:0 0 6px 0; font-size:0.9rem; color:#fff;">
             📍 <strong>Oficina gremial:</strong> FTA (Av. Cárcano 3590).
@@ -606,7 +603,7 @@
         </div>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a id="oasm-buzon-bot" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-burgundy" style="padding:14px 20px;">Solicitar tema en orden del día (Buzón FTA)</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-burgundy" style="padding:14px 20px;">Solicitar tema en orden del día (Buzón FTA)</a>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a id="oasm-vote-bot" href="https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/votaciones-asambleas-generales.html" class="oasm-btn oasm-btn-green" style="flex:1;">Votaciones en vivo</a>
             <a href="cuerpo-de-delegados.html" class="oasm-btn oasm-btn-white-out" style="flex:1;">Cuerpo de Delegados</a>
@@ -619,96 +616,73 @@
   <!-- TOAST -->
   <div class="oasm-toast" id="oasm-toast">¡Copiado!</div>
 
-  <!-- BOTÓN EDITAR -->
-  <button type="button" class="oasm-edit-fab" id="oasm-edit-fab">✎ Editar</button>
-
-  <!-- MODAL EDICIÓN -->
+  <!-- MODAL DE EDICIÓN (USA LA SESIÓN DEL LOGUEO SUPERIOR) -->
   <div class="oasm-modal-bg" id="oasm-modal-bg">
     <div class="oasm-modal">
-      <h3>Panel de Asamblea General</h3>
+      <h3>Editar Asamblea General</h3>
+      <div class="oasm-session-pill" id="oasm-session-label">Sesión activa</div>
 
-      <div id="oasm-login-view">
+      <div class="oasm-admin-row">
         <div class="oasm-field">
-          <label>Perfil (CD)</label>
-          <select id="oasm-member-id">
-            <option value="101">Luciano Villarreal (Presidencia)</option>
-            <option value="102">Florencia Salguero (Secretaría General)</option>
-            <option value="108">Melisa Robledo (Actas)</option>
-          </select>
+          <label><input type="checkbox" id="ed-alert-active" style="width:auto;margin-right:6px;"> Mostrar aviso rápido arriba</label>
         </div>
         <div class="oasm-field">
-          <label>PIN</label>
-          <input type="password" id="oasm-member-pin" placeholder="Ingresá tu PIN">
+          <label>Texto del aviso</label>
+          <input type="text" id="ed-alert-text" placeholder="Ej: Pasamos a cuarto intermedio hasta las 18 hs.">
         </div>
-        <div class="oasm-admin-actions">
-          <button type="button" class="oasm-btn oasm-btn-out-b" id="oasm-close-modal-1">Cerrar</button>
-          <button type="button" class="oasm-btn oasm-btn-burgundy" id="oasm-login-btn">Ingresar</button>
+        <div class="oasm-field">
+          <label>Link opcional del aviso</label>
+          <input type="url" id="ed-alert-link" placeholder="https://...">
         </div>
       </div>
 
-      <div id="oasm-editor-view" style="display:none;">
-        <div class="oasm-admin-row">
-          <div class="oasm-field">
-            <label><input type="checkbox" id="ed-alert-active" style="width:auto;margin-right:6px;"> Mostrar aviso rápido arriba</label>
-          </div>
-          <div class="oasm-field">
-            <label>Texto del aviso</label>
-            <input type="text" id="ed-alert-text" placeholder="Ej: Pasamos a cuarto intermedio hasta las 18 hs.">
-          </div>
-          <div class="oasm-field">
-            <label>Link opcional del aviso</label>
-            <input type="url" id="ed-alert-link" placeholder="https://...">
-          </div>
+      <div class="oasm-admin-row">
+        <div class="oasm-field">
+          <label>Estado de la tarjeta principal</label>
+          <select id="ed-status">
+            <option value="normal">Participación bimodal (Normal)</option>
+            <option value="proxima">Próxima convocatoria</option>
+            <option value="live">En vivo ahora</option>
+            <option value="paused">Cuarto intermedio</option>
+          </select>
         </div>
+        <div class="oasm-field">
+          <label>Título de la tarjeta</label>
+          <input type="text" id="ed-card-title">
+        </div>
+        <div class="oasm-field">
+          <label>Descripción de la tarjeta</label>
+          <textarea id="ed-card-desc"></textarea>
+        </div>
+        <div class="oasm-field">
+          <label>Fecha, hora y lugar (opcional)</label>
+          <input type="text" id="ed-card-meta" placeholder="Ej: Jueves 20/03 - 17:00 hs - Aula Magna / Meet">
+        </div>
+        <div class="oasm-field">
+          <label>Link de votaciones en vivo</label>
+          <input type="url" id="ed-vote-url" placeholder="https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/votaciones-asambleas-generales.html">
+        </div>
+      </div>
 
-        <div class="oasm-admin-row">
-          <div class="oasm-field">
-            <label>Estado de la tarjeta principal</label>
-            <select id="ed-status">
-              <option value="normal">Participación bimodal (Normal)</option>
-              <option value="proxima">Próxima convocatoria</option>
-              <option value="live">En vivo ahora</option>
-              <option value="paused">Cuarto intermedio</option>
-            </select>
-          </div>
-          <div class="oasm-field">
-            <label>Título de la tarjeta</label>
-            <input type="text" id="ed-card-title">
-          </div>
-          <div class="oasm-field">
-            <label>Descripción de la tarjeta</label>
-            <textarea id="ed-card-desc"></textarea>
-          </div>
-          <div class="oasm-field">
-            <label>Fecha, hora y lugar (opcional)</label>
-            <input type="text" id="ed-card-meta" placeholder="Ej: Jueves 20/03 - 17:00 hs - Aula Magna / Meet">
-          </div>
-          <div class="oasm-field">
-            <label>Link de votaciones en vivo</label>
-            <input type="url" id="ed-vote-url" placeholder="https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/votaciones-asambleas-generales.html">
-          </div>
+      <div class="oasm-admin-row">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:0.9rem;">Orden del Día</strong>
+          <button type="button" class="oasm-mini-btn" id="ed-add-agenda">+ Agregar punto</button>
         </div>
+        <div id="ed-agenda-list"></div>
+      </div>
 
-        <div class="oasm-admin-row">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="font-size:0.9rem;">Orden del Día</strong>
-            <button type="button" class="oasm-mini-btn" id="ed-add-agenda">+ Agregar punto</button>
-          </div>
-          <div id="ed-agenda-list"></div>
+      <div class="oasm-admin-row">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:0.9rem;">Preguntas frecuentes (FAQs)</strong>
+          <button type="button" class="oasm-mini-btn" id="ed-add-faq">+ Agregar FAQ</button>
         </div>
+        <div id="ed-faq-list"></div>
+      </div>
 
-        <div class="oasm-admin-row">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="font-size:0.9rem;">Preguntas frecuentes (FAQs)</strong>
-            <button type="button" class="oasm-mini-btn" id="ed-add-faq">+ Agregar FAQ</button>
-          </div>
-          <div id="ed-faq-list"></div>
-        </div>
-
-        <div class="oasm-admin-actions">
-          <button type="button" class="oasm-btn oasm-btn-out-b" id="oasm-close-modal-2">Cancelar</button>
-          <button type="button" class="oasm-btn oasm-btn-green" id="oasm-save-btn">Guardar cambios</button>
-        </div>
+      <div class="oasm-admin-actions">
+        <button type="button" class="oasm-btn oasm-btn-out-b" id="oasm-close-modal">Cancelar</button>
+        <button type="button" class="oasm-btn oasm-btn-green" id="oasm-save-btn">Guardar cambios</button>
       </div>
     </div>
   </div>
@@ -720,7 +694,6 @@
     const WHATSAPP_NUMBER = "+54 9 351 786-8570";
     const DEFAULT_VOTE_URL = "https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/votaciones-asambleas-generales.html";
 
-    let session = null;
     let currentData = {
       alert: { active: false, text: "", link: "" },
       status: "normal",
@@ -746,7 +719,6 @@
         navigator.clipboard.writeText(text).then(() => showToast(msg));
       }
     }
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -755,7 +727,38 @@
         .replace(/"/g, "&quot;");
     }
 
-    // RENDER DE DATOS REMOTOS
+    // Lee la sesión ya autenticada desde el logueo superior del portal
+    function getPortalSession() {
+      const candidates = [
+        window.OASIS_SESSION,
+        window.oasisSession,
+        window.oasisAuth
+      ];
+      for (const c of candidates) {
+        if (c && c.memberId && c.pin) return { memberId: Number(c.memberId), pin: String(c.pin), name: c.name || "" };
+      }
+      const keys = ["oasis_session", "oasis:session", "oasis_auth", "oasis_portal_session", "oasisUser"];
+      for (const store of [sessionStorage, localStorage]) {
+        for (const k of keys) {
+          try {
+            const raw = store.getItem(k);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            const memberId = parsed?.memberId ?? parsed?.member?.id ?? parsed?.id;
+            const pin = parsed?.pin ?? parsed?.memberPin ?? "";
+            if (memberId && pin) {
+              return {
+                memberId: Number(memberId),
+                pin: String(pin),
+                name: parsed?.member?.name || parsed?.name || ""
+              };
+            }
+          } catch (_) {}
+        }
+      }
+      return null;
+    }
+
     function renderData(d) {
       if (!d) return;
       currentData = { ...currentData, ...d };
@@ -851,10 +854,9 @@
         const r = await fetch(`${API_URL}?module=asamblea`);
         const j = await r.json();
         if (j && j.ok && j.data) renderData(j.data);
-      } catch (e) { /* mantiene defaults */ }
+      } catch (_) {}
     }
 
-    // ESTADO DE OFICINA EN VIVO (REAL DESDE ?module=oficina)
     async function loadOfficeDot() {
       try {
         const r = await fetch(`${API_URL}?module=oficina`);
@@ -868,7 +870,7 @@
         } else {
           txt.textContent = "Ver horarios y estado de oficina";
         }
-      } catch (e) { /* silencio */ }
+      } catch (_) {}
     }
 
     // SCROLL REVEAL
@@ -905,22 +907,10 @@
 
     // STEPPER
     const stepData = {
-      "1": {
-        title: "1. Revisá y proponé temas en el Orden del Día",
-        desc: "Antes de cada convocatoria se difunden los puntos a tratar. Si querés sumar un reclamo o proyecto, enviá tu propuesta por el Buzón FTA."
-      },
-      "2": {
-        title: "2. Acreditación presencial o bimodal",
-        desc: "Presentá tu condición de estudiante matriculado en la mesa de acreditación o seguí el enlace oficial habilitado para participación sincrónica."
-      },
-      "3": {
-        title: "3. Pedí la palabra, debatí y presentá mociones",
-        desc: "Cada integrante tiene voz para argumentar, proponer modificaciones o solicitar un cuarto intermedio con respeto y orden."
-      },
-      "4": {
-        title: "4. Votación soberana y registro en el Acta",
-        desc: "Las resoluciones se aprueban por votación y quedan asentadas en el Libro de Actas digital para control público de toda la facultad."
-      }
+      "1": { title: "1. Revisá y proponé temas en el Orden del Día", desc: "Antes de cada convocatoria se difunden los puntos a tratar. Si querés sumar un reclamo o proyecto, enviá tu propuesta por el Buzón FTA." },
+      "2": { title: "2. Acreditación presencial o bimodal", desc: "Presentá tu condición de estudiante matriculado en la mesa de acreditación o seguí el enlace oficial habilitado para participación sincrónica." },
+      "3": { title: "3. Pedí la palabra, debatí y presentá mociones", desc: "Cada integrante tiene voz para argumentar, proponer modificaciones o solicitar un cuarto intermedio con respeto y orden." },
+      "4": { title: "4. Votación soberana y registro en el Acta", desc: "Las resoluciones se aprueban por votación y quedan asentadas en el Libro de Actas digital para control público de toda la facultad." }
     };
     const stepBtns = document.querySelectorAll("#oasm-step-btns .oasm-step-btn");
     const stepBox = document.getElementById("oasm-step-box");
@@ -929,9 +919,7 @@
         stepBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const item = stepData[btn.dataset.step];
-        if (item && stepBox) {
-          stepBox.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p>`;
-        }
+        if (item && stepBox) stepBox.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p>`;
       });
     });
 
@@ -962,10 +950,8 @@
     document.getElementById("oasm-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
     document.getElementById("oasm-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
 
-    // PANEL DE EDICIÓN
+    // EDITOR CONECTADO AL LOGUEO SUPERIOR
     const modalBg = document.getElementById("oasm-modal-bg");
-    const loginView = document.getElementById("oasm-login-view");
-    const editorView = document.getElementById("oasm-editor-view");
 
     function fillAgendaEditor() {
       const box = document.getElementById("ed-agenda-list");
@@ -1017,7 +1003,15 @@
       })).filter(x => x.q && x.a);
     }
 
-    function openEditor() {
+    function openAssemblyEditor() {
+      const sess = getPortalSession();
+      if (!sess) {
+        showToast("Iniciá sesión desde el menú superior para editar.");
+        return;
+      }
+      document.getElementById("oasm-session-label").textContent =
+        sess.name ? `Sesión activa: ${sess.name} (#${sess.memberId})` : `Sesión activa (#${sess.memberId})`;
+
       document.getElementById("ed-alert-active").checked = Boolean(currentData.alert?.active);
       document.getElementById("ed-alert-text").value = currentData.alert?.text || "";
       document.getElementById("ed-alert-link").value = currentData.alert?.link || "";
@@ -1028,49 +1022,33 @@
       document.getElementById("ed-vote-url").value = currentData.voteUrl || DEFAULT_VOTE_URL;
       fillAgendaEditor();
       fillFaqEditor();
-      loginView.style.display = "none";
-      editorView.style.display = "block";
+      modalBg.classList.add("open");
     }
 
-    document.getElementById("oasm-edit-fab").addEventListener("click", () => {
-      modalBg.classList.add("open");
-      if (session) openEditor();
-      else { loginView.style.display = "block"; editorView.style.display = "none"; }
+    window.OASIS_ASSEMBLY_EDITOR = { open: openAssemblyEditor };
+    window.addEventListener("oasis:open-assembly-editor", openAssemblyEditor);
+    document.querySelectorAll("[data-oasis-edit='asamblea']").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openAssemblyEditor();
+      });
     });
-    document.getElementById("oasm-close-modal-1").addEventListener("click", () => modalBg.classList.remove("open"));
-    document.getElementById("oasm-close-modal-2").addEventListener("click", () => modalBg.classList.remove("open"));
 
-    document.getElementById("ed-add-agenda").addEventListener("click", () => {
+    document.getElementById("oasm-close-modal")?.addEventListener("click", () => modalBg.classList.remove("open"));
+    document.getElementById("ed-add-agenda")?.addEventListener("click", () => {
       syncEditorArrays();
       currentData.agenda.push({ title: "", desc: "" });
       fillAgendaEditor();
     });
-    document.getElementById("ed-add-faq").addEventListener("click", () => {
+    document.getElementById("ed-add-faq")?.addEventListener("click", () => {
       syncEditorArrays();
       currentData.faqs.push({ q: "", a: "" });
       fillFaqEditor();
     });
 
-    document.getElementById("oasm-login-btn").addEventListener("click", async () => {
-      const memberId = Number(document.getElementById("oasm-member-id").value);
-      const pin = document.getElementById("oasm-member-pin").value.trim();
-      try {
-        const r = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "login", memberId, pin })
-        });
-        const j = await r.json();
-        if (!j.ok) return showToast(j.error || "PIN incorrecto");
-        session = { memberId, pin };
-        openEditor();
-      } catch (e) {
-        showToast("Error de conexión");
-      }
-    });
-
-    document.getElementById("oasm-save-btn").addEventListener("click", async () => {
-      if (!session) return;
+    document.getElementById("oasm-save-btn")?.addEventListener("click", async () => {
+      const sess = getPortalSession();
+      if (!sess) return showToast("Iniciá sesión desde el menú superior para guardar.");
       syncEditorArrays();
       const payload = {
         alert: {
@@ -1090,14 +1068,14 @@
         const r = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "save_asamblea", memberId: session.memberId, pin: session.pin, data: payload })
+          body: JSON.stringify({ action: "save_asamblea", memberId: sess.memberId, pin: sess.pin, data: payload })
         });
         const j = await r.json();
         if (!j.ok) return showToast(j.error || "No se pudo guardar");
         renderData(j.data);
         modalBg.classList.remove("open");
         showToast("¡Asamblea actualizada!");
-      } catch (e) {
+      } catch (_) {
         showToast("Error al guardar");
       }
     });
