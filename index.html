@@ -175,8 +175,33 @@
     }
     .ohf-textarea { min-height: 76px; resize: vertical; }
     .ohf-check-row { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 700; margin-top: 6px; }
-    .ohf-del-edit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .ohf-del-edit-card { border: 1px solid var(--oasis-border); border-radius: 12px; padding: 12px; background: #f8f9fa; }
+    .ohf-del-edit-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .ohf-del-edit-card { border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px; background: #f8f9fa; }
+    .ohf-del-levels-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .ohf-del-level-box { background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 10px; padding: 10px; }
+    .ohf-del-level-box h5 { margin: 0 0 8px 0; font-size: 0.82rem; color: var(--oasis-burgundy); font-weight: 800; }
+    .ohf-del-level-box .ohf-field { margin-bottom: 6px; }
+    .ohf-del-level-box .ohf-field:last-child { margin-bottom: 0; }
+    .ohf-del-public-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .ohf-del-public-item {
+      background: #f8f9fa;
+      border-left: 3px solid var(--oasis-green);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.81rem;
+      color: var(--oasis-text);
+    }
+    .ohf-del-public-item strong { color: var(--oasis-burgundy); }
+    .ohf-del-turno-tag {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--oasis-green);
+      background: #eaf4f2;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
 
     .ohf-head-center { text-align: center; max-width: 750px; margin: 0 auto 28px auto; }
     .ohf-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
@@ -311,9 +336,10 @@
     @media (max-width: 960px) {
       .ohf-grid-3 { grid-template-columns: repeat(2, 1fr); }
       .ohf-feria-box, .ohf-dark-grid { grid-template-columns: 1fr; }
+      .ohf-del-levels-wrap { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .ohf-grid-3, .ohf-grid-2, .ohf-form-grid, .ohf-del-edit-grid { grid-template-columns: 1fr; }
+      .ohf-grid-3, .ohf-grid-2, .ohf-form-grid { grid-template-columns: 1fr; }
       .ohf-grid-services .ohf-card { max-width: 100%; }
       .ohf-profile-top { flex-direction: column; text-align: center; }
     }
@@ -367,7 +393,7 @@
       </svg>
     </div>
 
-    <section class="ohf-sec ohf-sec-white ohf-reveal">
+    <section class="ohf-sec ohf-sec-white ohf-reveal in">
       <div class="ohf-container">
         <!-- PANEL DE EDICIÓN (CONDUCCIÓN 101 / 102) -->
         <div class="ohf-admin-box" id="ohf-admin-box">
@@ -396,7 +422,7 @@
               <div class="ohf-field">
                 <label>Estado de oficina (override)</label>
                 <select id="ohf-in-office-mode" class="ohf-select">
-                  <option value="auto">Automático (módulo oficina / horario)</option>
+                  <option value="auto">Automático (sincronizado con Calendario de oficina)</option>
                   <option value="soon">Próximamente • Ciclo 2027</option>
                   <option value="recess">Receso • Guardias suspendidas</option>
                   <option value="open">Abierta ahora</option>
@@ -467,7 +493,7 @@
           <!-- 3. DELEGADOS -->
           <form id="ohf-form-delegados" class="ohf-editor-form" style="display:none;">
             <div class="ohf-del-edit-grid" id="ohf-admin-delegados"></div>
-            <div style="margin-top:12px;">
+            <div style="margin-top:14px;">
               <button type="submit" class="ohf-btn ohf-btn-burgundy ohf-btn-sm">Guardar delegados</button>
             </div>
           </form>
@@ -648,7 +674,7 @@
           <div>
             <span class="ohf-eyebrow green">Representación de Base</span>
             <h2 class="ohf-title">Cuerpo de Delegados por carrera</h2>
-            <p class="ohf-subtitle">Hacé clic en tu carrera para ver el estado y detalles de renovación.</p>
+            <p class="ohf-subtitle">Hacé clic en tu carrera para ver el turno, delegado titular y suplente por año o cuatrimestre.</p>
           </div>
           <a href="cuerpo-de-delegados.html" class="ohf-btn ohf-btn-out-g">Portal del Cuerpo de Delegados →</a>
         </div>
@@ -855,17 +881,57 @@
     (function () {
       const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
       const STORAGE_KEY = "oasis_inicio_v1";
+      const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
       const POLL_MS = 15000;
       const EXEC_IDS = new Set([101, 102]);
 
+      function makeDefaultLevels(isCuatrimestre) {
+        if (isCuatrimestre) {
+          return [
+            { label: "1º Cuatrimestre", turno: "", titular: "", suplente: "" },
+            { label: "2º Cuatrimestre", turno: "", titular: "", suplente: "" },
+            { label: "3º Cuatrimestre", turno: "", titular: "", suplente: "" }
+          ];
+        }
+        return [
+          { label: "1º Año", turno: "", titular: "", suplente: "" },
+          { label: "2º Año", turno: "", titular: "", suplente: "" },
+          { label: "3º Año", turno: "", titular: "", suplente: "" }
+        ];
+      }
+
       const SEED_DELEGATES = [
-        { id: "guia", name: "Guía de Turismo", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria." },
-        { id: "hoteleria", name: "Hotelería", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria." },
-        { id: "guardaparque", name: "Guardaparque", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria." },
-        { id: "licenciatura", name: "Licenciatura en Turismo", years: "Ciclo de Grado", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria." },
-        { id: "gastronomia", name: "Gastronomía", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria." },
-        { id: "viajes", name: "Gestión de Viajes", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera. Próximamente se informarán las fechas de convocatoria." }
+        { id: "guia", name: "Guía de Turismo", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(false) },
+        { id: "hoteleria", name: "Hotelería", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(false) },
+        { id: "guardaparque", name: "Guardaparque", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(false) },
+        { id: "licenciatura", name: "Licenciatura en Turismo", years: "1º a 3º Cuatrimestre", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(true) },
+        { id: "gastronomia", name: "Gastronomía", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(false) },
+        { id: "viajes", name: "Gestión de Viajes", years: "1º a 3º Año", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: makeDefaultLevels(false) }
       ];
+
+      function normalizeDelegates(list) {
+        const src = Array.isArray(list) && list.length ? list : SEED_DELEGATES;
+        return SEED_DELEGATES.map((seed) => {
+          const found = src.find(d => d.id === seed.id) || {};
+          const isLic = seed.id === "licenciatura";
+          const defaults = makeDefaultLevels(isLic);
+          const mergedLevels = defaults.map((def, i) => {
+            const lf = Array.isArray(found.levels) ? (found.levels[i] || {}) : {};
+            return {
+              label: def.label,
+              turno: lf.turno || "",
+              titular: lf.titular || "",
+              suplente: lf.suplente || ""
+            };
+          });
+          return {
+            ...seed,
+            ...found,
+            years: seed.years,
+            levels: mergedLevels
+          };
+        });
+      }
 
       let state = {
         badge: "CEFTA • Gestión OASIS 2026-2027",
@@ -880,7 +946,7 @@
           sideText: "Convocatoria abierta para estudiantes de todas las carreras de la FTA. Asignación ordenada de tablones coordinada por las secretarías de Ambiente y Recreación.",
           place: "Patio central y pasillos de la FTA."
         },
-        delegates: SEED_DELEGATES.map(d => ({ ...d })),
+        delegates: normalizeDelegates(SEED_DELEGATES),
         contact: {
           campus: "Av. Cárcano 3590, Bº Chateau Carreras (debajo de las escaleras).",
           sede: "Av. Pablo Ricchieri 1955. Teléfono: (0351) 4430362.",
@@ -922,11 +988,15 @@
       }
 
       function detectExistingSession() {
-        const candidates = [window.oasisSession, window.oasisCD && window.oasisCD.session];
+        const candidates = [
+          window.oasisCD && typeof window.oasisCD.getSession === "function" ? window.oasisCD.getSession() : null,
+          window.oasisSession,
+          window.oasisCD && window.oasisCD.session
+        ];
         for (const s of candidates) {
           if (s && !Number.isNaN(getMemberId(s))) return s;
         }
-        for (const k of ["oasisSession", "oasis_session", "oasis_cd_session", "oasisUser"]) {
+        for (const k of ["oasis_cd_session", "oasisSession", "oasis_session", "oasisUser"]) {
           try {
             const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
             if (raw) {
@@ -938,13 +1008,34 @@
         return null;
       }
 
+      function mapOfficeStatusMode(statusMode) {
+        if (statusMode === "soon") return "soon";
+        if (statusMode === "recess") return "recess";
+        if (statusMode === "active" || statusMode === "special" || statusMode === "open") return "open";
+        if (statusMode === "closed") return "closed";
+        return null;
+      }
+
+      function readLocalOfficeMode() {
+        try {
+          const raw = localStorage.getItem(OFFICE_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return mapOfficeStatusMode(parsed?.statusMode);
+        } catch (_) {
+          return null;
+        }
+      }
+
       function computeOfficePill() {
         const dot = document.getElementById("ohf-office-dot");
         const text = document.getElementById("ohf-office-text");
         if (!dot || !text) return;
         dot.className = "ohf-dot";
 
-        const mode = state.officeMode === "auto" ? (officeRemoteMode || "clock") : state.officeMode;
+        const syncedMode = officeRemoteMode || readLocalOfficeMode();
+        const mode = state.officeMode === "auto" ? (syncedMode || "clock") : state.officeMode;
+
         if (mode === "soon") {
           dot.classList.add("amber");
           text.textContent = "Grilla 2027 en definición • Ver oficina";
@@ -1015,12 +1106,28 @@
         (state.delegates || []).forEach((d, idx) => {
           const card = document.createElement("div");
           card.className = "ohf-delegate-card" + (idx % 2 === 1 ? " green" : "");
+          const levels = Array.isArray(d.levels) ? d.levels : [];
+          const hasAnyAssigned = levels.some(lv => lv.titular || lv.suplente);
+          const levelsHtml = levels.map(lv => {
+            const titular = lv.titular ? esc(lv.titular) : "<em>Vacante</em>";
+            const suplente = lv.suplente ? esc(lv.suplente) : "<em>Vacante</em>";
+            const turnoBadge = lv.turno ? `<span class="ohf-del-turno-tag">${esc(lv.turno)}</span>` : "";
+            return `
+              <div class="ohf-del-public-item">
+                <div><strong>${esc(lv.label)}</strong>${turnoBadge}</div>
+                <div>Titular: ${titular}</div>
+                <div>Suplente: ${suplente}</div>
+              </div>
+            `;
+          }).join("");
+
           card.innerHTML = `
             <div class="ohf-delegate-top"><strong>${esc(d.name)}</strong><span class="ohf-tag">${esc(d.years)}</span></div>
-            <span class="ohf-delegate-status ${d.active ? "ok" : ""}">${esc(d.status)}</span>
+            <span class="ohf-delegate-status ${(d.active || hasAnyAssigned) ? "ok" : ""}">${esc(d.status)}</span>
             <div class="ohf-delegate-extra">
-              ${esc(d.detail)}<br>
-              <a href="cuerpo-de-delegados.html" class="ohf-sec-link ${idx % 2 === 1 ? "green" : ""}" style="display:inline-block; margin-top:6px;">Ir al portal de delegados →</a>
+              ${d.detail ? `<div style="margin-bottom:6px;">${esc(d.detail)}</div>` : ""}
+              <div class="ohf-del-public-list">${levelsHtml}</div>
+              <a href="cuerpo-de-delegados.html" class="ohf-sec-link ${idx % 2 === 1 ? "green" : ""}" style="display:inline-block; margin-top:8px;">Ir al portal de delegados →</a>
             </div>
           `;
           card.addEventListener("click", (e) => {
@@ -1060,22 +1167,46 @@
         const delBox = document.getElementById("ohf-admin-delegados");
         delBox.replaceChildren();
         (state.delegates || []).forEach((d, i) => {
+          const levels = Array.isArray(d.levels) ? d.levels : makeDefaultLevels(d.id === "licenciatura");
+          const levelsHtml = levels.map((lv, j) => `
+            <div class="ohf-del-level-box">
+              <h5>${esc(lv.label)}</h5>
+              <div class="ohf-field">
+                <label>Turno</label>
+                <input type="text" class="ohf-input ohf-del-lv-turno" data-idx="${i}" data-lv="${j}" placeholder="Mañana / Tarde / Noche" value="${esc(lv.turno)}">
+              </div>
+              <div class="ohf-field">
+                <label>Delegado/a Titular</label>
+                <input type="text" class="ohf-input ohf-del-lv-titular" data-idx="${i}" data-lv="${j}" placeholder="Nombre y apellido" value="${esc(lv.titular)}">
+              </div>
+              <div class="ohf-field">
+                <label>Delegado/a Suplente</label>
+                <input type="text" class="ohf-input ohf-del-lv-suplente" data-idx="${i}" data-lv="${j}" placeholder="Nombre y apellido" value="${esc(lv.suplente)}">
+              </div>
+            </div>
+          `).join("");
+
           const wrap = document.createElement("div");
           wrap.className = "ohf-del-edit-card";
           wrap.innerHTML = `
-            <strong style="display:block; margin-bottom:6px;">${esc(d.name)}</strong>
-            <div class="ohf-field" style="margin-bottom:6px;">
-              <label>Estado</label>
-              <input type="text" class="ohf-input ohf-del-status" data-idx="${i}" value="${esc(d.status)}">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <strong>${esc(d.name)} <span style="font-weight:600; color:var(--oasis-muted); font-size:0.82rem;">(${esc(d.years)})</span></strong>
+              <label class="ohf-check-row" style="margin-top:0;">
+                <input type="checkbox" class="ohf-del-active" data-idx="${i}" ${d.active ? "checked" : ""}>
+                Delegados en funciones (verde)
+              </label>
             </div>
-            <div class="ohf-field" style="margin-bottom:6px;">
-              <label>Detalle al expandir</label>
-              <input type="text" class="ohf-input ohf-del-detail" data-idx="${i}" value="${esc(d.detail)}">
+            <div class="ohf-form-grid">
+              <div class="ohf-field">
+                <label>Estado general</label>
+                <input type="text" class="ohf-input ohf-del-status" data-idx="${i}" value="${esc(d.status)}">
+              </div>
+              <div class="ohf-field">
+                <label>Nota breve (opcional)</label>
+                <input type="text" class="ohf-input ohf-del-detail" data-idx="${i}" value="${esc(d.detail)}">
+              </div>
             </div>
-            <label class="ohf-check-row">
-              <input type="checkbox" class="ohf-del-active" data-idx="${i}" ${d.active ? "checked" : ""}>
-              Delegados en funciones (verde)
-            </label>
+            <div class="ohf-del-levels-wrap">${levelsHtml}</div>
           `;
           delBox.appendChild(wrap);
         });
@@ -1095,9 +1226,10 @@
       function syncSessionUI(session) {
         currentSession = session || null;
         if (canEdit(currentSession)) {
+          const info = currentSession.member || currentSession;
           adminBox.classList.add("show");
           adminBox.style.display = "block";
-          adminUser.textContent = `${currentSession.name || "Conducción"} (${currentSession.role || "CD"})`;
+          adminUser.textContent = `${info.name || "Conducción"} (${info.area || info.role || "CD"})`;
           renderAdminForms();
         } else {
           adminBox.classList.remove("show");
@@ -1106,7 +1238,13 @@
       }
 
       window.addEventListener("oasis:session-change", (e) => syncSessionUI(e.detail || detectExistingSession()));
-      window.addEventListener("storage", () => syncSessionUI(detectExistingSession()));
+      window.addEventListener("storage", (e) => {
+        if (e.key === OFFICE_STORAGE_KEY) {
+          officeRemoteMode = readLocalOfficeMode();
+          computeOfficePill();
+        }
+        syncSessionUI(detectExistingSession());
+      });
 
       document.querySelectorAll("#ohf-subtabs .ohf-subtab").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1190,6 +1328,18 @@
           const i = Number(chk.dataset.idx);
           if (state.delegates[i]) state.delegates[i].active = chk.checked;
         });
+        document.querySelectorAll(".ohf-del-lv-turno").forEach(inp => {
+          const i = Number(inp.dataset.idx), j = Number(inp.dataset.lv);
+          if (state.delegates[i]?.levels?.[j]) state.delegates[i].levels[j].turno = inp.value.trim();
+        });
+        document.querySelectorAll(".ohf-del-lv-titular").forEach(inp => {
+          const i = Number(inp.dataset.idx), j = Number(inp.dataset.lv);
+          if (state.delegates[i]?.levels?.[j]) state.delegates[i].levels[j].titular = inp.value.trim();
+        });
+        document.querySelectorAll(".ohf-del-lv-suplente").forEach(inp => {
+          const i = Number(inp.dataset.idx), j = Number(inp.dataset.lv);
+          if (state.delegates[i]?.levels?.[j]) state.delegates[i].levels[j].suplente = inp.value.trim();
+        });
         renderAll(); persistInicio();
       });
 
@@ -1219,7 +1369,7 @@
                 alert: { ...state.alert, ...(p.alert || {}) },
                 feria: { ...state.feria, ...(p.feria || {}) },
                 contact: { ...state.contact, ...(p.contact || {}) },
-                delegates: Array.isArray(p.delegates) && p.delegates.length ? p.delegates : state.delegates
+                delegates: normalizeDelegates(p.delegates)
               };
               renderAll(); renderAdminForms();
             }
@@ -1230,11 +1380,16 @@
           const rOfi = await fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" });
           if (rOfi.ok) {
             const jOfi = await rOfi.json();
-            const mode = jOfi?.data?.statusMode;
-            if (mode === "soon") officeRemoteMode = "soon";
-            else if (mode === "recess") officeRemoteMode = "recess";
-            else if (mode === "active" || mode === "special") officeRemoteMode = "open";
-            computeOfficePill();
+            const payload = jOfi && (jOfi.data || jOfi);
+            const mapped = mapOfficeStatusMode(payload?.statusMode);
+            if (mapped) {
+              officeRemoteMode = mapped;
+              try {
+                const cachedOfi = JSON.parse(localStorage.getItem(OFFICE_STORAGE_KEY) || "{}");
+                localStorage.setItem(OFFICE_STORAGE_KEY, JSON.stringify({ ...cachedOfi, statusMode: payload.statusMode }));
+              } catch (_) {}
+              computeOfficePill();
+            }
           }
         } catch (_) {}
       }
@@ -1311,11 +1466,12 @@
             alert: { ...state.alert, ...(cached.alert || {}) },
             feria: { ...state.feria, ...(cached.feria || {}) },
             contact: { ...state.contact, ...(cached.contact || {}) },
-            delegates: Array.isArray(cached.delegates) && cached.delegates.length ? cached.delegates : state.delegates
+            delegates: normalizeDelegates(cached.delegates)
           };
         }
       } catch (_) {}
 
+      officeRemoteMode = readLocalOfficeMode();
       renderAll();
       syncSessionUI(detectExistingSession());
       fetchInicioAndOffice();
