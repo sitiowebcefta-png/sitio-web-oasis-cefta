@@ -908,7 +908,6 @@
           ];
         }
         if (careerId === "licenciatura") {
-          // Virtual: 1 solo turno por cuatrimestre (3 titulares y 3 suplentes en total)
           return [
             { label: "1º Cuatrimestre", turno: "Virtual", titular: "", suplente: "" },
             { label: "2º Cuatrimestre", turno: "Virtual", titular: "", suplente: "" },
@@ -984,9 +983,10 @@
       };
 
       let officeRemoteMode = null;
+      let officeRemoteShifts = [];
       let currentSession = null;
       let adminFormsRendered = false;
-      let adminDirty = false; // 🔒 Bloquea cualquier sobreescritura automática mientras el usuario edita
+      let adminDirty = false;
 
       function esc(str) {
         return String(str || "")
@@ -1046,15 +1046,51 @@
         return null;
       }
 
-      function readLocalOfficeMode() {
+      function readLocalOfficeData() {
         try {
           const raw = localStorage.getItem(OFFICE_STORAGE_KEY);
-          if (!raw) return null;
+          if (!raw) return { mode: null, shifts: [] };
           const parsed = JSON.parse(raw);
-          return mapOfficeStatusMode(parsed?.statusMode || parsed?.mode || parsed?.status);
+          return {
+            mode: mapOfficeStatusMode(parsed?.statusMode || parsed?.mode || parsed?.status),
+            shifts: Array.isArray(parsed?.shifts) ? parsed.shifts : []
+          };
         } catch (_) {
-          return null;
+          return { mode: null, shifts: [] };
         }
+      }
+
+      function getCordobaNowForPill() {
+        try {
+          const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Argentina/Cordoba",
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).formatToParts(new Date());
+          const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+          const dayMap = { Mon: "Lunes", Tue: "Martes", Wed: "Miércoles", Thu: "Jueves", Fri: "Viernes" };
+          const hour = parseInt(map.hour, 10) % 24;
+          return { day: dayMap[map.weekday] || "", mins: hour * 60 + parseInt(map.minute, 10) };
+        } catch (_) {
+          const now = new Date();
+          const dayMap = { 1: "Lunes", 2: "Martes", 3: "Miércoles", 4: "Jueves", 5: "Viernes" };
+          return { day: dayMap[now.getDay()] || "", mins: now.getHours() * 60 + now.getMinutes() };
+        }
+      }
+
+      function isShiftOpenNow(shifts) {
+        const now = getCordobaNowForPill();
+        if (!now.day || !Array.isArray(shifts) || !shifts.length) return false;
+        return shifts.some(s => {
+          if (s.day !== now.day) return false;
+          const m = String(s.time || "").match(/(\d{1,2}):(\d{2})\s*(?:a|-|–|—|al)\s*(\d{1,2}):(\d{2})/i);
+          if (!m) return false;
+          const start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+          const end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+          return now.mins >= start && now.mins <= end;
+        });
       }
 
       function isOpenByCordobaClock() {
@@ -1085,7 +1121,9 @@
         if (!dot || !text) return;
         dot.className = "ohf-dot";
 
-        const syncedMode = officeRemoteMode || readLocalOfficeMode();
+        const localOfi = readLocalOfficeData();
+        const syncedMode = officeRemoteMode || localOfi.mode;
+        const syncedShifts = officeRemoteShifts.length ? officeRemoteShifts : localOfi.shifts;
         const mode = state.officeMode === "auto" ? (syncedMode || "clock") : state.officeMode;
 
         if (mode === "soon") {
@@ -1108,7 +1146,8 @@
           return;
         }
 
-        if (isOpenByCordobaClock()) {
+        const isOpen = syncedShifts.length ? isShiftOpenNow(syncedShifts) : isOpenByCordobaClock();
+        if (isOpen) {
           dot.classList.add("open");
           text.textContent = "Oficina abierta ahora • Ver horarios";
         } else {
@@ -1193,7 +1232,6 @@
 
       function renderAdminForms(force = false) {
         if (!canEdit(currentSession)) return;
-        // Si el usuario ya empezó a escribir en el panel, NO pisar ningún campo
         if (!force && (adminDirty || adminFormsRendered)) return;
 
         document.getElementById("ohf-in-badge").value = state.badge || "";
@@ -1271,7 +1309,6 @@
       const adminUser = document.getElementById("ohf-admin-user");
       const adminStatus = document.getElementById("ohf-admin-status");
 
-      // 🔒 Marcar el panel como "en edición" ante cualquier cambio del usuario
       if (adminBox) {
         const markDirty = () => {
           adminDirty = true;
@@ -1300,7 +1337,9 @@
       window.addEventListener("oasis:session-change", (e) => syncSessionUI(e.detail || detectExistingSession()));
       window.addEventListener("storage", (e) => {
         if (e.key === OFFICE_STORAGE_KEY) {
-          officeRemoteMode = readLocalOfficeMode();
+          const localOfi = readLocalOfficeData();
+          officeRemoteMode = localOfi.mode;
+          officeRemoteShifts = localOfi.shifts;
           computeOfficePill();
         }
         syncSessionUI(detectExistingSession());
@@ -1420,7 +1459,6 @@
       });
 
       async function fetchInicioAndOffice() {
-        // 1. Siempre actualizar el estado del calendario de oficina (no afecta el formulario)
         try {
           const rOfi = await fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" });
           if (rOfi.ok) {
@@ -1430,16 +1468,20 @@
             const mapped = mapOfficeStatusMode(rawMode);
             if (mapped) {
               officeRemoteMode = mapped;
+              officeRemoteShifts = Array.isArray(payload?.shifts) ? payload.shifts : [];
               try {
                 const cachedOfi = JSON.parse(localStorage.getItem(OFFICE_STORAGE_KEY) || "{}");
-                localStorage.setItem(OFFICE_STORAGE_KEY, JSON.stringify({ ...cachedOfi, statusMode: rawMode }));
+                localStorage.setItem(OFFICE_STORAGE_KEY, JSON.stringify({
+                  ...cachedOfi,
+                  statusMode: rawMode,
+                  shifts: officeRemoteShifts
+                }));
               } catch (_) {}
               computeOfficePill();
             }
           }
         } catch (_) {}
 
-        // 2. Si el usuario está editando el panel, no sobreescribir el estado local
         if (adminDirty) return;
 
         try {
@@ -1536,7 +1578,9 @@
         }
       } catch (_) {}
 
-      officeRemoteMode = readLocalOfficeMode();
+      const initialLocalOfi = readLocalOfficeData();
+      officeRemoteMode = initialLocalOfi.mode;
+      officeRemoteShifts = initialLocalOfi.shifts;
       renderAll();
       syncSessionUI(detectExistingSession());
       fetchInicioAndOffice();
