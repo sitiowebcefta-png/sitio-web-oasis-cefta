@@ -2,20 +2,23 @@
   // ===== 0. ASEGURAR VIEWPORT MÓVIL EN TODAS LAS PÁGINAS =====
   (function ensureViewport() {
     let meta = document.querySelector('meta[name="viewport"]');
+    const desired = "width=device-width, initial-scale=1.0";
     if (!meta) {
       meta = document.createElement("meta");
       meta.name = "viewport";
-      meta.content = "width=device-width, initial-scale=1.0";
+      meta.content = desired;
       document.head.insertBefore(meta, document.head.firstChild);
-    } else if (!/width\s*=\s*device-width/i.test(meta.content)) {
-      meta.content = "width=device-width, initial-scale=1.0";
+    } else if (
+      !/width\s*=\s*device-width/i.test(meta.content) ||
+      /initial-scale\s*=\s*0\./i.test(meta.content)
+    ) {
+      meta.content = desired;
     }
   })();
 
   // ===== CONFIGURACIÓN DEL PORTAL CD =====
   const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
 
-  // 1. Inyectar fuentes de Google si no existen
   if (!document.getElementById("oasis-google-fonts")) {
     const fontLink = document.createElement("link");
     fontLink.id = "oasis-google-fonts";
@@ -25,7 +28,6 @@
     document.head.appendChild(fontLink);
   }
 
-  // 2. Evitar duplicar estilos si el script se carga más de una vez
   if (!document.getElementById("oasis-layout-styles")) {
     const style = document.createElement("style");
     style.id = "oasis-layout-styles";
@@ -33,6 +35,7 @@
       html, body {
         max-width: 100%;
         overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
       }
 
       /* ===== HEADER / MENÚ SUPERIOR ===== */
@@ -293,7 +296,6 @@
         color: #fff;
       }
 
-      /* BOTÓN ACCESO CD EN EL HEADER */
       .oasis-cd-btn {
         display: inline-flex;
         align-items: center;
@@ -607,6 +609,7 @@
       @media (max-width: 1120px) {
         .oasis-menu-toggle { display: inline-flex; flex-shrink: 0; }
         .oasis-h-brand span { display: none; }
+        .oasis-cd-btn .cd-txt { display: none; }
         .oasis-nav {
           display: none;
           position: absolute;
@@ -632,10 +635,7 @@
           gap: 4px;
           width: 100%;
         }
-        .oasis-nav-item {
-          width: 100%;
-          min-width: 0;
-        }
+        .oasis-nav-item { width: 100%; min-width: 0; }
         .oasis-nav-link {
           width: 100%;
           justify-content: space-between;
@@ -665,7 +665,7 @@
         .oasis-nav-item.open > .oasis-dropdown { display: grid; }
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 768px) {
         .oasis-header-inner { padding: 8px 10px; gap: 6px; }
         .oasis-h-logo img { height: 32px; }
         .oasis-h-brand strong { font-size: 0.84rem; }
@@ -675,6 +675,12 @@
         .oasis-cd-btn .cd-txt { display: none; }
         .oasis-cta-buzon { padding: 6px 8px; font-size: 0.74rem; }
         .oasis-menu-toggle { width: 34px; height: 34px; }
+
+        /* Salvavidas para grids de páginas secundarias sin media query móvil */
+        main [style*="grid-template-columns"],
+        section [style*="grid-template-columns"] {
+          grid-template-columns: 1fr !important;
+        }
       }
 
       /* ===== FOOTER / PIE DE PÁGINA ===== */
@@ -1000,7 +1006,7 @@
     document.head.appendChild(style);
   }
 
-  // 3. HTML del Header (con botón Acceso CD)
+  // 3. HTML del Header
   const headerHTML = `
     <header class="oasis-header-wrap" id="oasis-header">
       <div class="oasis-header-inner">
@@ -1014,10 +1020,7 @@
 
         <nav class="oasis-nav" id="oasis-nav" aria-label="Navegación principal del portal">
           <ul class="oasis-nav-list">
-            <li class="oasis-nav-item">
-              <a href="index.html" class="oasis-nav-link">Inicio</a>
-            </li>
-
+            <li class="oasis-nav-item"><a href="index.html" class="oasis-nav-link">Inicio</a></li>
             <li class="oasis-nav-item">
               <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-institucional">
                 Institucional <span class="oasis-caret" aria-hidden="true">▾</span>
@@ -1032,7 +1035,6 @@
                 <li><a href="archivo-historico.html"><span class="oasis-dd-ico" aria-hidden="true">🕰️</span><span class="oasis-dd-text"><strong>Archivo Histórico</strong><small>Hitos y memoria institucional</small></span></a></li>
               </ul>
             </li>
-
             <li class="oasis-nav-item">
               <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-secretarias">
                 Secretarías <span class="oasis-caret" aria-hidden="true">▾</span>
@@ -1046,11 +1048,7 @@
                 <li><a href="recreacion-y-cultura.html"><span class="oasis-dd-ico" aria-hidden="true">🎨</span><span class="oasis-dd-text"><strong>Recreación y Cultura</strong><small>Eventos, talleres y deporte</small></span></a></li>
               </ul>
             </li>
-
-            <li class="oasis-nav-item">
-              <a href="ingreso-2027.html" class="oasis-nav-link">Ingreso 2027</a>
-            </li>
-
+            <li class="oasis-nav-item"><a href="ingreso-2027.html" class="oasis-nav-link">Ingreso 2027</a></li>
             <li class="oasis-nav-item">
               <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-sesiones">
                 Sesiones en vivo <span class="oasis-caret" aria-hidden="true">▾</span>
@@ -1060,7 +1058,6 @@
                 <li><a href="votaciones-comision-directiva.html"><span class="oasis-dd-ico" aria-hidden="true">⚖️</span><span class="oasis-dd-text"><strong>Comisión Directiva</strong><small>Sesiones, quórum y mayoría</small></span></a></li>
               </ul>
             </li>
-
             <li class="oasis-nav-item">
               <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-vida">
                 Vida estudiantil <span class="oasis-caret" aria-hidden="true">▾</span>
@@ -1073,7 +1070,6 @@
                 <li><a href="feria-emprendedora.html"><span class="oasis-dd-ico" aria-hidden="true">🛍️</span><span class="oasis-dd-text"><strong>Feria Emprendedora</strong><small>Catálogo e inscripción</small></span></a></li>
               </ul>
             </li>
-
             <li class="oasis-nav-item">
               <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-herramientas">
                 Herramientas <span class="oasis-caret" aria-hidden="true">▾</span>
@@ -1134,16 +1130,13 @@
       </div>
     </header>
 
-    <!-- MODAL LOGIN COMISIÓN DIRECTIVA (DENTRO DE TU WEB) -->
     <div class="oasis-cd-backdrop" id="oasis-cd-backdrop" role="dialog" aria-modal="true" aria-labelledby="oasis-cd-title">
       <div class="oasis-cd-modal">
         <button type="button" class="oasis-cd-close" id="oasis-cd-close" aria-label="Cerrar ventana">×</button>
-
         <div id="oasis-cd-login-view">
           <span class="oasis-cd-eyebrow">Comisión Directiva</span>
           <h3 id="oasis-cd-title">Ingreso de perfil</h3>
           <p>Seleccioná tu cargo e ingresá tu PIN individual para habilitar la edición en la web.</p>
-
           <label class="oasis-cd-label" for="oasis-cd-select">Cargo / Secretaría</label>
           <select id="oasis-cd-select" class="oasis-cd-field">
             <option value="101">Presidencia — Luciano Villarreal</option>
@@ -1155,14 +1148,11 @@
             <option value="107">Prensa y Difusión — Abigail Gómez</option>
             <option value="108">Actas — Melisa Robledo</option>
           </select>
-
           <label class="oasis-cd-label" for="oasis-cd-pin">PIN individual</label>
           <input id="oasis-cd-pin" type="password" inputmode="numeric" class="oasis-cd-field" placeholder="Ingresá tu PIN">
-
           <button type="button" class="oasis-cd-submit" id="oasis-cd-submit">Ingresar</button>
           <div class="oasis-cd-error" id="oasis-cd-error"></div>
         </div>
-
         <div id="oasis-cd-session-view" style="display:none;">
           <span class="oasis-cd-eyebrow">Sesión activa</span>
           <h3>Perfil conectado</h3>
@@ -1193,7 +1183,6 @@
             <p class="oasis-f-desc">
               Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC). Representación gremial, transparencia y comunidad activa.
             </p>
-
             <div class="oasis-f-sede">
               <div class="oasis-f-live">
                 <span class="oasis-f-dot" id="of-office-dot" aria-hidden="true"></span>
@@ -1207,7 +1196,6 @@
                 <span aria-hidden="true">🕒 </span><strong>Oficina:</strong> <a href="calendario-de-oficina.html">Ver calendario de oficina <span aria-hidden="true">→</span></a>
               </p>
             </div>
-
             <div class="oasis-f-actions">
               <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oasis-f-pill burgundy">
                 <span aria-hidden="true">✉️</span> Buzón FTA <span class="of-sr-only">(abre en una nueva pestaña)</span>
@@ -1254,16 +1242,13 @@
         <div class="oasis-footer-bottom">
           <span>© 2026 Centro de Estudiantes de la Facultad de Turismo y Ambiente (CEFTA) – Universidad Provincial de Córdoba. Gestión OASIS.</span>
           <div class="oasis-f-bottom-right">
-            <div class="oasis-f-legal">
-              <a href="/privacy">Protección de Datos y Términos</a>
-            </div>
+            <div class="oasis-f-legal"><a href="/privacy">Protección de Datos y Términos</a></div>
             <button type="button" class="oasis-f-top-btn" id="of-scroll-top" aria-label="Volver al inicio de la página">
               <span aria-hidden="true">↑</span> Volver arriba
             </button>
           </div>
         </div>
       </div>
-
       <div class="oasis-f-toast" id="of-toast" role="status" aria-live="polite"></div>
     </footer>
   `;
