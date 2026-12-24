@@ -1482,12 +1482,16 @@
     currentFile === "noticias-y-novedades.html" ||
     currentFile === "noticias.html" ||
     currentFile === "noticias-y-novedades";
+  const isVotAsambleaPage =
+    currentFile === "votaciones-asambleas-generales.html" ||
+    currentFile === "votaciones-asambleas-generales";
 
   function updateEditPageButton(session) {
     if (!editPageBtn) return;
     const allowed =
       (isAsambleaPage && canEdit(ASAMBLEA_EDITORS, session)) ||
-      (isNoticiasPage && canEdit(NOTICIAS_EDITORS, session));
+      (isNoticiasPage && canEdit(NOTICIAS_EDITORS, session)) ||
+      (isVotAsambleaPage && canEdit(EXEC_IDS, session));
     editPageBtn.style.display = allowed ? "inline-flex" : "none";
   }
 
@@ -1540,6 +1544,14 @@
           window.OASIS_NOTICIAS_EDITOR.open();
         } else {
           window.dispatchEvent(new CustomEvent("oasis:open-noticias-editor"));
+        }
+        return;
+      }
+      if (isVotAsambleaPage) {
+        if (window.OASIS_VOT_ASAMBLEA_EDITOR && typeof window.OASIS_VOT_ASAMBLEA_EDITOR.open === "function") {
+          window.OASIS_VOT_ASAMBLEA_EDITOR.open();
+        } else {
+          window.dispatchEvent(new CustomEvent("oasis:open-vot-asamblea-editor"));
         }
       }
     });
