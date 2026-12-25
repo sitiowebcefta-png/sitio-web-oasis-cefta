@@ -2105,17 +2105,4 @@
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
-
-  // ===== 8. CARGAR ASISTENTE DE COMISIÓN DIRECTIVA =====
-  (function ensureAssistantScript() {
-    if (document.getElementById("oasis-assistant-script")) return;
-    const s = document.createElement("script");
-    s.id = "oasis-assistant-script";
-    s.src = "./assistant.js?v=4";
-    s.defer = true;
-    s.onload = () => {
-      emitSessionChange(getSession());
-    };
-    (document.body || document.documentElement).appendChild(s);
-  })();
 })();
