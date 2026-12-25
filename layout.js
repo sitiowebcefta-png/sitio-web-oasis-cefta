@@ -150,7 +150,7 @@
       .oasis-nav-list {
         display: flex;
         align-items: center;
-        gap: 0;
+        gap: 3px;
         list-style: none;
         margin: 0;
         padding: 0;
@@ -163,8 +163,8 @@
         gap: 3px;
         padding: 6px 8px;
         border-radius: 8px;
-        border: 0;
-        background: transparent;
+        border: 1px solid #eef0f2;
+        background: #f8f9fa;
         color: var(--oh-text);
         font-family: inherit;
         font-size: 0.8rem;
@@ -172,15 +172,17 @@
         text-decoration: none;
         cursor: pointer;
         white-space: nowrap;
-        transition: background 0.18s ease, color 0.18s ease;
+        transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
       }
       .oasis-nav-link:hover,
       .oasis-nav-item.open > .oasis-nav-link {
         background: #fdf2f3;
+        border-color: #f1c6cb;
         color: var(--oh-burgundy);
       }
       .oasis-nav-link.is-active {
         background: #fdf2f3;
+        border-color: #f1c6cb;
         color: var(--oh-burgundy);
         box-shadow: inset 0 -2px 0 var(--oh-burgundy);
       }
@@ -289,7 +291,7 @@
         height: 34px;
         border-radius: 8px;
         border: 1px solid var(--oh-border);
-        background: #fff;
+        background: #ffffff;
         color: var(--oh-text);
         display: inline-flex;
         align-items: center;
@@ -309,7 +311,7 @@
       .oasis-icon-btn[aria-expanded="true"] {
         background: var(--oh-burgundy);
         border-color: var(--oh-burgundy);
-        color: #fff;
+        color: #ffffff;
       }
 
       .oasis-cd-btn {
@@ -320,7 +322,7 @@
         padding: 6px 9px;
         border-radius: 8px;
         border: 1.5px solid var(--oh-burgundy);
-        background: #fff;
+        background: #ffffff;
         color: var(--oh-burgundy);
         font-family: inherit;
         font-size: 0.77rem;
@@ -337,7 +339,7 @@
       }
       .oasis-cd-btn.is-logged {
         background: var(--oh-burgundy);
-        color: #fff;
+        color: #ffffff;
         border-color: var(--oh-burgundy);
       }
       .oasis-cd-btn.is-logged:hover {
@@ -350,7 +352,7 @@
       }
       .oasis-edit-btn:hover {
         background: var(--oh-green);
-        color: #fff;
+        color: #ffffff;
       }
 
       .oasis-cta-buzon {
@@ -360,7 +362,7 @@
         padding: 7px 11px;
         border-radius: 8px;
         background: var(--oh-green);
-        color: #fff;
+        color: #ffffff;
         font-size: 0.77rem;
         font-weight: 700;
         text-decoration: none;
@@ -370,7 +372,7 @@
       }
       .oasis-cta-buzon:hover {
         background: var(--oh-green-dark);
-        color: #fff;
+        color: #ffffff;
         transform: translateY(-1px);
       }
 
@@ -405,7 +407,7 @@
         padding: 10px 16px 10px 40px;
         border-radius: 12px;
         border: 1.5px solid #cbd5e1;
-        background: #fff;
+        background: #ffffff;
         font-family: inherit;
         font-size: 0.92rem;
         color: var(--oh-text);
@@ -436,7 +438,7 @@
         align-items: center;
         gap: 8px;
         padding: 8px 12px;
-        background: #fff;
+        background: #ffffff;
         border: 1px solid var(--oh-border);
         border-radius: 10px;
         text-decoration: none;
@@ -461,7 +463,7 @@
         padding: 7px 14px;
         border-radius: 8px;
         border: 1px solid #cbd5e1;
-        background: #fff;
+        background: #ffffff;
         color: var(--oh-text);
         font-family: inherit;
         font-size: 0.84rem;
@@ -469,7 +471,7 @@
         cursor: pointer;
       }
       .oasis-a11y-btn:hover { border-color: var(--oh-burgundy); color: var(--oh-burgundy); }
-      .oasis-a11y-btn.active { background: var(--oh-burgundy); color: #fff; border-color: var(--oh-burgundy); }
+      .oasis-a11y-btn.active { background: var(--oh-burgundy); color: #ffffff; border-color: var(--oh-burgundy); }
 
       /* ===== MODAL LOGIN COMISIÓN DIRECTIVA ===== */
       .oasis-cd-backdrop {
@@ -561,7 +563,7 @@
       .oasis-cd-field:focus {
         outline: none;
         border-color: #7a0e19;
-        background: #fff;
+        background: #ffffff;
         box-shadow: 0 0 0 3px rgba(122, 14, 25, 0.12);
       }
       .oasis-cd-submit {
@@ -570,7 +572,7 @@
         border-radius: 10px;
         border: 0;
         background: #7a0e19;
-        color: #fff;
+        color: #ffffff;
         font-family: inherit;
         font-size: 0.92rem;
         font-weight: 800;
@@ -584,7 +586,7 @@
         padding: 11px;
         border-radius: 10px;
         border: 1.5px solid #d1d5db;
-        background: #fff;
+        background: #ffffff;
         color: #1c1e21;
         font-family: inherit;
         font-size: 0.9rem;
@@ -617,7 +619,7 @@
         height: 36px;
         border-radius: 8px;
         border: 1px solid var(--oh-border);
-        background: #fff;
+        background: #ffffff;
         color: var(--oh-burgundy);
         font-size: 1.15rem;
         font-weight: 800;
@@ -709,7 +711,7 @@
           height: 30px;
           padding: 0;
           border: 1px solid var(--oh-border);
-          background: #fff;
+          background: #ffffff;
           box-shadow: none;
         }
         .oasis-cd-btn.oasis-edit-btn {
@@ -849,8 +851,8 @@
       .oasis-f-sede a:hover { color: #ffffff !important; }
 
       .oasis-f-copy-btn {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: #2b3a3a;
+        border: 1px solid #4b6363;
         color: #9eead9 !important;
         font-family: inherit;
         font-size: 0.76rem;
@@ -1499,7 +1501,7 @@
   const cdProfName = document.getElementById("oasis-cd-prof-name");
   const cdProfArea = document.getElementById("oasis-cd-prof-area");
 
- const isInicioPage = currentSlug === "index" || currentSlug === "";
+  const isInicioPage = currentSlug === "index" || currentSlug === "";
   const isAsambleaPage = currentSlug === "asamblea-general";
   const isNoticiasPage = currentSlug === "noticias-y-novedades" || currentSlug === "noticias";
   const isVotAsambleaPage = currentSlug === "votaciones-asambleas-generales";
@@ -1512,6 +1514,7 @@
   function updateEditPageButton(session) {
     if (!editPageBtn) return;
     const allowed =
+      (isInicioPage && canEdit(EXEC_IDS, session)) ||
       (isAsambleaPage && canEdit(ASAMBLEA_EDITORS, session)) ||
       (isNoticiasPage && canEdit(NOTICIAS_EDITORS, session)) ||
       (isVotAsambleaPage && canEdit(EXEC_IDS, session)) ||
@@ -1557,6 +1560,14 @@
 
   if (editPageBtn) {
     editPageBtn.addEventListener("click", () => {
+      if (isInicioPage) {
+        if (window.OASIS_INICIO_EDITOR && typeof window.OASIS_INICIO_EDITOR.open === "function") {
+          window.OASIS_INICIO_EDITOR.open();
+        } else {
+          window.dispatchEvent(new CustomEvent("oasis:open-inicio-editor"));
+        }
+        return;
+      }
       if (isAsambleaPage) {
         if (window.OASIS_ASSEMBLY_EDITOR && typeof window.OASIS_ASSEMBLY_EDITOR.open === "function") {
           window.OASIS_ASSEMBLY_EDITOR.open();
