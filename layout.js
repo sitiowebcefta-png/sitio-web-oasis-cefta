@@ -2109,13 +2109,13 @@
   // ===== 8. CARGAR ASISTENTE DE COMISIÓN DIRECTIVA =====
   (function ensureAssistantScript() {
     if (document.getElementById("oasis-assistant-script")) return;
-    const base = document.currentScript && document.currentScript.src
-      ? new URL(".", document.currentScript.src)
-      : new URL("./", window.location.href);
     const s = document.createElement("script");
     s.id = "oasis-assistant-script";
-    s.src = new URL("assistant.js?v=1", base).href;
+    s.src = "./assistant.js?v=2";
     s.defer = true;
+    s.onload = () => {
+      emitSessionChange(getSession());
+    };
     (document.body || document.documentElement).appendChild(s);
   })();
 })();
