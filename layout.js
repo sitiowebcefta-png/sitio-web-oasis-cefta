@@ -2111,7 +2111,7 @@
     if (document.getElementById("oasis-assistant-script")) return;
     const s = document.createElement("script");
     s.id = "oasis-assistant-script";
-    s.src = "./assistant.js?v=2";
+    s.src = "./assistant.js?v=4";
     s.defer = true;
     s.onload = () => {
       emitSessionChange(getSession());
