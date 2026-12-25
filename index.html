@@ -226,6 +226,9 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--oasis-border);
     }
+    .ohf-admin-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
     .ohf-admin-tag {
       background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem; font-weight: 800;
       text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
@@ -498,7 +501,10 @@
               <span class="ohf-admin-tag">Panel de inicio</span>
               <strong style="margin-left:8px;" id="ohf-admin-user"></strong>
             </div>
-            <span style="font-size:0.82rem; color:var(--oasis-muted);" id="ohf-admin-status" aria-live="polite">Sincronizado</span>
+            <div class="ohf-admin-actions">
+              <span style="font-size:0.82rem; color:var(--oasis-muted);" id="ohf-admin-status" aria-live="polite">Sincronizado</span>
+              <button type="button" class="ohf-btn ohf-btn-out-b ohf-btn-sm" id="ohf-admin-close">Cerrar panel ✕</button>
+            </div>
           </div>
 
           <div class="ohf-subtabs" id="ohf-subtabs" role="tablist" aria-label="Secciones de edición">
@@ -1090,6 +1096,7 @@
       let currentSession = null;
       let adminFormsRendered = false;
       let adminDirty = false;
+      let editorOpen = false;
 
       function esc(str) {
         return String(str || "")
@@ -1427,6 +1434,7 @@
       const adminBox = document.getElementById("ohf-admin-box");
       const adminUser = document.getElementById("ohf-admin-user");
       const adminStatus = document.getElementById("ohf-admin-status");
+      const adminCloseBtn = document.getElementById("ohf-admin-close");
 
       if (adminBox) {
         const markDirty = () => {
@@ -1437,15 +1445,44 @@
         adminBox.addEventListener("change", markDirty);
       }
 
+      function setEditorOpen(open) {
+        editorOpen = Boolean(open && canEdit(currentSession));
+        if (!adminBox) return;
+        if (editorOpen) {
+          adminBox.classList.add("show");
+          adminBox.style.display = "block";
+          if (!adminFormsRendered) renderAdminForms(true);
+          adminBox.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          adminBox.classList.remove("show");
+          adminBox.style.display = "none";
+        }
+      }
+
+      if (adminCloseBtn) {
+        adminCloseBtn.addEventListener("click", () => setEditorOpen(false));
+      }
+
+      // Conexión con el botón "Editar" de layout.js
+      window.OASIS_INICIO_EDITOR = {
+        open: () => setEditorOpen(true),
+        close: () => setEditorOpen(false),
+        toggle: () => setEditorOpen(!editorOpen)
+      };
+
+      window.addEventListener("oasis:open-inicio-editor", () => {
+        setEditorOpen(!editorOpen);
+      });
+
       function syncSessionUI(session) {
         currentSession = session || null;
         if (canEdit(currentSession)) {
           const info = currentSession.member || currentSession;
-          adminBox.classList.add("show");
-          adminBox.style.display = "block";
           adminUser.textContent = `${info.name || "Conducción"} (${info.area || info.role || "CD"})`;
           if (!adminFormsRendered) renderAdminForms(true);
+          setEditorOpen(editorOpen);
         } else {
+          editorOpen = false;
           adminBox.classList.remove("show");
           adminBox.style.display = "none";
           adminFormsRendered = false;
