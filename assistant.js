@@ -1,60 +1,335 @@
 (function () {
+  const API_URL =
+    (window.oasisCD && window.oasisCD.apiUrl) ||
+    "https://oasis-portal-cd.vercel.app/api/portal";
+
+  const STORAGE_KEY = "oasis_assistant_prefs_v2";
+  const CACHE_TTL_MS = 30000;
+
   const ASSISTANT_CONFIG = {
     101: {
       name: "Luciano",
       roleLabel: "Asistente de Presidencia",
       avatar: "assets/avatars/101.jpg",
-      greeting: "Hola, soy Luciano. ¿Revisamos resoluciones, balances, actas o el seguimiento de las secretarías?",
-      tips: [
-        "Recordá que compras o gastos requieren aval de Presidencia o Secretaría General + Finanzas + comprobante.",
-        "La conducción transitoria de Asuntos Estudiantiles sigue bajo seguimiento conjunto con Secretaría General.",
-        "Chequeá que las actas se registren dentro de las 48 hs y que el Calendario 2027 mantenga el orden cronológico."
+      greeting:
+        "Hola, soy Luciano. Puedo ayudarte con la pestaña en la que estás, datos en vivo del portal, resoluciones, balances o actas.",
+      rules: [
+        "Toda compra o gasto requiere aval escrito de Presidencia o Secretaría General + autorización de Finanzas + comprobante.",
+        "Asuntos Estudiantiles (SAE) está en conducción transitoria conjunta de Presidencia y Secretaría General (Res. 02/2026).",
+        "Las actas deben registrarse dentro de las 48 hs y el Calendario 2027 debe mantener orden cronológico."
       ],
-      quickReplies: [
-        {
-          q: "¿Qué revisar en balances?",
-          a: "Controlá los movimientos EN_REVISION, verificá comprobantes y confirmá que todo egreso tenga aval antes de aprobar."
-        },
-        {
-          q: "Estado de SAE",
-          a: "Asuntos Estudiantiles está en conducción transitoria de Presidencia y Secretaría General (Res. 02/2026); conviene mantener al día convocatorias y delegados."
-        },
-        {
-          q: "Resoluciones y actas",
-          a: "Revisá folios, quórum y fechas de sesiones ordinarias para que lo votado en CD o Asamblea quede reflejado."
-        }
-      ],
-      actions: [
+      fallbackActions: [
         { label: "Fórmula", href: "formula-ejecutiva.html" },
-        { label: "Balances", href: "balances.html" },
+        { label: "Balances", href: "finanzas.html" },
         { label: "Actas", href: "actas.html" },
         { label: "Calendario 2027", href: "calendario-2027.html" }
       ]
     }
   };
 
-  const STORAGE_KEY = "oasis_assistant_prefs_v2";
-  let voiceEnabled = false;
-  let minimized = false;
+  // Mapa completo de pestañas del portal (alineado con layout.js)
+  const PAGE_CONTEXT = {
+    index: {
+      title: "Inicio",
+      area: "Portal general",
+      module: "inicio",
+      summary: "Portada del CEFTA OASIS: acceso al Buzón FTA, estado de oficina, feria, delegados y canales oficiales.",
+      checklist: "Revisá el banner de alerta, el modo de oficina (auto/abierta/cerrada) y los enlaces de contacto.",
+      actions: [
+        { label: "Fórmula", href: "formula-ejecutiva.html" },
+        { label: "Oficina", href: "calendario-de-oficina.html" },
+        { label: "Noticias", href: "noticias-y-novedades.html" },
+        { label: "Buzón", href: "buzon-fta.html" }
+      ]
+    },
+    "formula-ejecutiva": {
+      title: "Fórmula Ejecutiva",
+      area: "Presidencia y Sec. General",
+      module: "formula",
+      summary: "Resoluciones conjuntas y de CD (01/2026, 02/2026, 03/2026), proyectos, novedades y avisos ejecutivos.",
+      checklist: "Verificá vigencia de resoluciones, firmantes y que la conducción transitoria de SAE esté clara.",
+      actions: [
+        { label: "Actas", href: "actas.html" },
+        { label: "Votaciones CD", href: "votaciones-comision-directiva.html" },
+        { label: "SAE", href: "asuntos-estudiantiles.html" }
+      ]
+    },
+    "calendario-de-oficina": {
+      title: "Calendario de oficina",
+      area: "Atención presencial",
+      module: "oficina",
+      summary: "Grilla de guardias, ubicación interior bajo escaleras en FTA, trámites y excepciones.",
+      checklist: "Confirmá el modo actual (soon/recess/active/special), turnos por día y coherencia con el footer.",
+      actions: [
+        { label: "Calendario 2027", href: "calendario-2027.html" },
+        { label: "Inicio", href: "index.html" }
+      ]
+    },
+    "cuerpo-de-delegados": {
+      title: "Cuerpo de Delegados",
+      area: "Representación por curso",
+      module: "delegados",
+      summary: "Padrón de titulares y suplentes por carrera/comisión, plenarias y convocatorias electorales.",
+      checklist: "Chequeá turnos, comisiones vacantes y coordinación con SAE para convocatorias.",
+      actions: [
+        { label: "SAE", href: "asuntos-estudiantiles.html" },
+        { label: "Asamblea", href: "asamblea-general.html" }
+      ]
+    },
+    "asamblea-general": {
+      title: "Asamblea General",
+      area: "Órgano soberano",
+      module: "asamblea",
+      summary: "Convocatorias, temario, estado de sesión y enlace al tablero de votaciones.",
+      checklist: "Verificá orden del día publicado, quórum/difusión previa y enlace a votaciones en vivo.",
+      actions: [
+        { label: "Vot. Asamblea", href: "votaciones-asambleas-generales.html" },
+        { label: "Actas", href: "actas.html" }
+      ]
+    },
+    "estatuto-y-transparencia": {
+      title: "Estatuto y transparencia",
+      area: "Marco normativo",
+      summary: "Estatuto vigente, rendición de cuentas y accesos a documentos oficiales.",
+      checklist: "Recordá alinear cualquier reforma estatutaria (prevista para marzo 2027) con actas y secretarías.",
+      actions: [
+        { label: "Finanzas", href: "finanzas.html" },
+        { label: "Actas", href: "actas.html" }
+      ]
+    },
+    "noticias-y-novedades": {
+      title: "Noticias y novedades",
+      area: "Comunicación",
+      module: "noticias",
+      summary: "Comunicados, anuncios fijados y novedades del Centro.",
+      checklist: "Revisá fechas, categorías y que lo fijado coincida con Prensa y Difusión.",
+      actions: [
+        { label: "Prensa", href: "prensa-y-difusion.html" },
+        { label: "Fórmula", href: "formula-ejecutiva.html" }
+      ]
+    },
+    "archivo-historico": {
+      title: "Archivo Histórico",
+      area: "Memoria institucional",
+      summary: "Registro de hitos, gestiones anteriores y memoria del CEFTA.",
+      checklist: "Mantené referencias de gestiones (como Transición o Sacha Huasca) separadas de OASIS."
+    },
+    "asuntos-estudiantiles": {
+      title: "Asuntos Estudiantiles",
+      area: "Secretaría SAE",
+      module: "sae",
+      summary: "Becas, convocatorias, tutorías y defensa gremial. En conducción transitoria (Res. 02/2026).",
+      checklist: "Controlá convocatorias vigentes, estado de tutorías y preguntas frecuentes.",
+      actions: [
+        { label: "Delegados", href: "cuerpo-de-delegados.html" },
+        { label: "Bienestar", href: "bienestar-y-servicios.html" }
+      ]
+    },
+    ambiente: {
+      title: "Ambiente",
+      area: "Secretaría de Ambiente",
+      module: "amb",
+      summary: "Campañas ambientales, puntos verdes, métricas y emprendimientos sustentables.",
+      checklist: "Verificá campañas activas, nota de métricas y articulación con Feria Emprendedora.",
+      actions: [
+        { label: "Feria", href: "feria-emprendedora.html" },
+        { label: "Oficina", href: "calendario-de-oficina.html" }
+      ]
+    },
+    "prensa-y-difusion": {
+      title: "Prensa y Difusión",
+      area: "Comunicación oficial",
+      module: "prensa",
+      summary: "Alertas activas, avisos por categoría y FAQs de difusión.",
+      checklist: "Evitá alertas duplicadas o enlaces rotos; chequeá coherencia con Noticias.",
+      actions: [
+        { label: "Noticias", href: "noticias-y-novedades.html" },
+        { label: "Recreación", href: "recreacion-y-cultura.html" }
+      ]
+    },
+    finanzas: {
+      title: "Finanzas",
+      area: "Balances y patrimonio",
+      summary: "Libro de ingresos/egresos, movimientos EN_REVISION, comprobantes y aprobaciones.",
+      checklist: "No apruebes egresos sin comprobante ni aval de Presidencia/Sec. General + Finanzas.",
+      actions: [
+        { label: "Estatuto", href: "estatuto-y-transparencia.html" },
+        { label: "Actas", href: "actas.html" }
+      ]
+    },
+    balances: {
+      title: "Balances",
+      area: "Finanzas y transparencia",
+      summary: "Consulta de movimientos aprobados y control patrimonial.",
+      checklist: "Verificá que lo publicado coincida con el libro aprobado en Finanzas.",
+      actions: [{ label: "Finanzas", href: "finanzas.html" }]
+    },
+    actas: {
+      title: "Actas",
+      area: "Registro formal",
+      module: "actas",
+      summary: "Libro de actas, folios, sesiones activas y documentos por gestión.",
+      checklist: "Cargá actas dentro de las 48 hs, revisá folio y vinculá resoluciones aprobadas.",
+      actions: [
+        { label: "Vot. CD", href: "votaciones-comision-directiva.html" },
+        { label: "Fórmula", href: "formula-ejecutiva.html" }
+      ]
+    },
+    "recreacion-y-cultura": {
+      title: "Recreación y Cultura",
+      area: "Eventos y deporte",
+      module: "rec",
+      summary: "Agenda cultural/deportiva, convocatorias y subcomisión (Res. 03/2026).",
+      checklist: "Chequeá fechas, lugares y enlaces de inscripción antes de difundir.",
+      actions: [
+        { label: "Calendario 2027", href: "calendario-2027.html" },
+        { label: "Prensa", href: "prensa-y-difusion.html" }
+      ]
+    },
+    "ingreso-2027": {
+      title: "Ingreso 2027",
+      area: "Ingresantes",
+      summary: "Orientación para nuevos estudiantes de la FTA, trámites y cursillo.",
+      checklist: "Verificá que fechas y requisitos coincidan con Calendario 2027 y Carreras."
+    },
+    "votaciones-asambleas-generales": {
+      title: "Votaciones Asambleas Generales",
+      area: "Sesiones en vivo",
+      module: "vot_asamblea",
+      summary: "Estado de asamblea, orden del día, aprobados y propuestas de temas.",
+      checklist: "Revisá propuestas pendientes del buzón y lo aprobado antes de pasar a Actas.",
+      actions: [
+        { label: "Asamblea", href: "asamblea-general.html" },
+        { label: "Actas", href: "actas.html" }
+      ]
+    },
+    "votaciones-comision-directiva": {
+      title: "Votaciones Comisión Directiva",
+      area: "Sesiones en vivo",
+      module: "vot_cd",
+      summary: "Resoluciones, votaciones nominales, órdenes del día y sesiones de CD.",
+      checklist: "Confirmá quórum, mayorías y que cada votación tenga su respaldo en Actas.",
+      actions: [
+        { label: "Actas", href: "actas.html" },
+        { label: "Fórmula", href: "formula-ejecutiva.html" }
+      ]
+    },
+    "calendario-2027": {
+      title: "Calendario 2027",
+      area: "Cronograma integrado",
+      module: "calendario_2027",
+      summary: "Agenda FTA (Res. Decanal 225/2026) + CEFTA: mesas, cursado, asambleas y eventos.",
+      checklist: "Mantené autoSort activo, revisá overrides/ocultos y evitá choques con sesiones.",
+      actions: [
+        { label: "Oficina", href: "calendario-de-oficina.html" },
+        { label: "Ingreso 2027", href: "ingreso-2027.html" }
+      ]
+    },
+    carreras: {
+      title: "Carreras",
+      area: "Oferta académica",
+      summary: "Tecnicaturas y planes de estudio de la FTA (UPC).",
+      checklist: "Contrastá correlatividades con Reglamento de Cursado y Simulador."
+    },
+    "reglamento-general-de-cursado": {
+      title: "Reglamento de Cursado",
+      area: "Normativa académica",
+      summary: "Regularidad, promociones, asistencias y correlatividades.",
+      checklist: "Útil para responder consultas de SAE y validar cálculos de asistencia."
+    },
+    "bienestar-y-servicios": {
+      title: "Bienestar y servicios",
+      area: "Vida estudiantil",
+      summary: "Becas, Boleto Educativo Cordobés, protocolos y apoyos.",
+      checklist: "Verificá vigencias provinciales y enlaces oficiales antes de responder."
+    },
+    "feria-emprendedora": {
+      title: "Feria Emprendedora",
+      area: "Emprendimientos",
+      summary: "Inscripción de puestos, catálogo y articulación con Ambiente.",
+      checklist: "Coordiná espacios de patio/pasillos con Oficina y Ambiente."
+    },
+    "guia-de-idiomas": {
+      title: "Guía de idiomas",
+      area: "Herramientas",
+      summary: "Recursos y requisitos de acreditación para turismo."
+    },
+    "calculadora-de-asistencia": {
+      title: "Calculadora de asistencia",
+      area: "Herramientas",
+      summary: "Cálculo de porcentaje de asistencia y regularidad."
+    },
+    "simulador-avance-carrera": {
+      title: "Simulador de avance",
+      area: "Herramientas",
+      summary: "Seguimiento de materias aprobadas y avance del plan."
+    },
+    "portal-academico-y-apuntes": {
+      title: "Banco de apuntes",
+      area: "Herramientas",
+      summary: "Bibliografía, programas y carpetas compartidas."
+    },
+    "biblioteca-del-centro": {
+      title: "Biblioteca del Centro",
+      area: "Herramientas",
+      summary: "Préstamo y devolución de material físico."
+    },
+    colectivos: {
+      title: "Colectivos",
+      area: "Herramientas",
+      summary: "Líneas y accesos hacia Campus Norte / FTA."
+    },
+    "buzon-fta": {
+      title: "Buzón FTA",
+      area: "Canal de reclamos",
+      summary: "Recepción de consultas, reclamos y propuestas estudiantiles."
+    }
+  };
+
+  let prefs = { voiceEnabled: false, minimized: false };
   let currentMemberId = null;
-  let currentMessage = "";
+  let currentSession = null;
+  let messages = [];
+  let shellBuilt = false;
+  let speakingObserverAttached = false;
+  const apiCache = new Map();
+
+  function getCurrentSlug() {
+    const clean = String(window.location.pathname || "")
+      .split("?")[0]
+      .split("#")[0]
+      .replace(/\/+$/, "");
+    const last = (clean.split("/").pop() || "index.html").toLowerCase();
+    return last.endsWith(".html") ? last.slice(0, -5) : last || "index";
+  }
+
+  function getPageCtx() {
+    const slug = getCurrentSlug();
+    return PAGE_CONTEXT[slug] || {
+      title: document.title.split("|")[0].trim() || slug,
+      area: "Portal CEFTA",
+      summary: "Sección del portal estudiantil CEFTA OASIS.",
+      checklist: "Revisá enlaces, vigencia de fechas y coherencia con Secretaría General.",
+      actions: ASSISTANT_CONFIG[101].fallbackActions
+    };
+  }
 
   function loadPrefs() {
     try {
       const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      voiceEnabled = Boolean(p.voiceEnabled);
-      minimized = Boolean(p.minimized);
+      prefs.voiceEnabled = Boolean(p.voiceEnabled);
+      prefs.minimized = Boolean(p.minimized);
     } catch (_) {}
   }
 
   function savePrefs() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ voiceEnabled, minimized }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch (_) {}
   }
 
   function esc(s) {
-    return String(s || "").replace(/[&<>"']/g, m => ({
+    return String(s || "").replace(/[&<>"']/g, (m) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
   }
@@ -64,7 +339,7 @@
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
 
-    const utter = new SpeechSynthesisUtterance(text);
+    const utter = new SpeechSynthesisUtterance(String(text || "").slice(0, 500));
     utter.lang = "es-AR";
     utter.rate = 1.02;
 
@@ -75,23 +350,145 @@
     window.speechSynthesis.speak(utter);
   }
 
-  function answerQuestion(cfg, query) {
-    const q = String(query || "").trim().toLowerCase();
-    if (!q) return cfg.greeting;
+  async function fetchModuleData(mod) {
+    if (!mod) return null;
+    const cached = apiCache.get(mod);
+    if (cached && Date.now() - cached.ts < CACHE_TTL_MS) return cached.data;
 
-    if (q.includes("balance") || q.includes("plata") || q.includes("gasto") || q.includes("finanza")) {
-      return cfg.quickReplies[0].a;
+    try {
+      const res = await fetch(`${API_URL}?module=${encodeURIComponent(mod)}&_ts=${Date.now()}`, {
+        cache: "no-store"
+      });
+      if (!res.ok) return null;
+      const json = await res.json();
+      const data = json && (json.data || json.publicados || null);
+      apiCache.set(mod, { ts: Date.now(), data });
+      return data;
+    } catch (_) {
+      return null;
     }
-    if (q.includes("sae") || q.includes("estudiante") || q.includes("delegado") || q.includes("beca")) {
-      return cfg.quickReplies[1].a;
+  }
+
+  async function fetchBalancesSummary(session) {
+    const slug = getCurrentSlug();
+    if (slug !== "finanzas" && slug !== "balances") return null;
+    if (!session?.member?.id || !session?.pin) return null;
+
+    const key = `balances:${session.member.id}`;
+    const cached = apiCache.get(key);
+    if (cached && Date.now() - cached.ts < CACHE_TTL_MS) return cached.data;
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "list_balances",
+          memberId: Number(session.member.id),
+          pin: session.pin
+        })
+      });
+      if (!res.ok) return null;
+      const json = await res.json();
+      const items = Array.isArray(json?.items) ? json.items : [];
+      const summary = {
+        total: items.length,
+        enRevision: items.filter((x) => x.status === "EN_REVISION").length,
+        aprobados: items.filter((x) => x.status === "APROBADO").length
+      };
+      apiCache.set(key, { ts: Date.now(), data: summary });
+      return summary;
+    } catch (_) {
+      return null;
     }
-    if (q.includes("acta") || q.includes("resolu") || q.includes("vot") || q.includes("folio")) {
-      return cfg.quickReplies[2].a;
+  }
+
+  function summarizeLiveData(ctx, data, balSummary) {
+    const parts = [];
+    if (balSummary) {
+      parts.push(
+        `Balances: ${balSummary.total} visibles (${balSummary.enRevision} EN_REVISION, ${balSummary.aprobados} aprobados).`
+      );
     }
-    if (q.includes("calendario") || q.includes("2027") || q.includes("fecha") || q.includes("mesa")) {
-      return "En Calendario 2027 podés editar eventos base o agregados y mantener el orden cronológico por mes y día.";
+    if (data && typeof data === "object" && !Array.isArray(data)) {
+      if (data.updatedAt) {
+        const d = new Date(data.updatedAt);
+        if (!Number.isNaN(d.getTime())) {
+          parts.push(`Última actualización: ${d.toLocaleDateString("es-AR")}${data.updatedBy ? ` por ${data.updatedBy}` : ""}.`);
+        }
+      }
+      if (ctx.module === "actas" && Array.isArray(data.actas)) {
+        parts.push(`${data.actas.length} actas cargadas${data.libro?.folio ? ` • Folio ${data.libro.folio}` : ""}.`);
+      }
+      if (ctx.module === "oficina") {
+        parts.push(`Estado: ${data.statusMode || "sin definir"} • ${Array.isArray(data.shifts) ? data.shifts.length : 0} guardias.`);
+      }
+      if (ctx.module === "sae" && Array.isArray(data.convocatorias)) {
+        parts.push(`${data.convocatorias.length} convocatorias • Tutorías: ${data.tutorias?.status || "soon"}.`);
+      }
+      if (ctx.module === "calendario_2027") {
+        const extra = (data.centro?.length || 0) + (data.fta?.length || 0) + (data.cieu?.length || 0);
+        parts.push(`${extra} eventos agregados en API.`);
+      }
+      if (ctx.module === "noticias" && Array.isArray(data.items)) {
+        parts.push(`${data.items.length} noticias publicadas.`);
+      }
     }
-    return cfg.tips[Math.floor(Math.random() * cfg.tips.length)];
+    return parts.join(" ");
+  }
+
+  function findMatchingPages(query) {
+    const tokens = query.split(/\s+/).filter((t) => t.length >= 3);
+    if (!tokens.length) return [];
+    return Object.entries(PAGE_CONTEXT)
+      .map(([slug, p]) => {
+        const hay = `${slug} ${p.title} ${p.area} ${p.summary}`.toLowerCase();
+        const score = tokens.reduce((acc, t) => acc + (hay.includes(t) ? 1 : 0), 0);
+        return { slug, p, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+  }
+
+  async function buildReply(cfg, rawQuery) {
+    const q = String(rawQuery || "").trim().toLowerCase();
+    const ctx = getPageCtx();
+    const [modData, balSummary] = await Promise.all([
+      fetchModuleData(ctx.module),
+      fetchBalancesSummary(currentSession)
+    ]);
+    const liveNote = summarizeLiveData(ctx, modData, balSummary);
+
+    if (!q || q.includes("esta pestaña") || q.includes("resum") || q.includes("acá") || q.includes("aqui")) {
+      return `${ctx.title} (${ctx.area}): ${ctx.summary} ${liveNote ? liveNote + " " : ""}Checklist: ${ctx.checklist}`.trim();
+    }
+    if (q.includes("balance") || q.includes("plata") || q.includes("gasto") || q.includes("finanza") || q.includes("aval")) {
+      return `En Finanzas: ${cfg.rules[0]} ${balSummary ? liveNote : "Abrí finanzas.html con tu sesión para ver el conteo EN_REVISION."}`;
+    }
+    if (q.includes("sae") || q.includes("beca") || q.includes("tutoria") || q.includes("delegado")) {
+      return `SAE y representación: ${cfg.rules[1]} ${ctx.module === "sae" && liveNote ? liveNote : ""}`.trim();
+    }
+    if (q.includes("acta") || q.includes("resolu") || q.includes("folio") || q.includes("vot")) {
+      return `Actas y resoluciones: ${cfg.rules[2]} ${liveNote || ""}`.trim();
+    }
+    if (q.includes("oficina") || q.includes("guardia") || q.includes("horario")) {
+      const ofi = ctx.module === "oficina" ? modData : await fetchModuleData("oficina");
+      const mode = ofi?.statusMode || "sin definir";
+      return `Oficina FTA (esquina interior bajo escaleras): modo "${mode}". ${ofi?.gridTitle || ""}`.trim();
+    }
+    if (q.includes("calendario") || q.includes("2027") || q.includes("mesa")) {
+      return "Calendario 2027 integra Res. Decanal 225/2026 con eventos de CEFTA. Revisá orden cronológico y overrides antes de guardar.";
+    }
+
+    const matches = findMatchingPages(q);
+    if (matches.length) {
+      const list = matches.map((m) => `${m.p.title} (${m.slug}.html)`).join(", ");
+      const top = matches[0].p;
+      return `Sobre "${rawQuery.trim()}", la sección más relacionada es ${top.title}: ${top.summary} Otras pestañas afines: ${list}.`;
+    }
+
+    return `${cfg.rules[Math.floor(Math.random() * cfg.rules.length)]} Si querés, preguntame por esta pestaña ("${ctx.title}") o por otra secretaría.`;
   }
 
   function injectStyles() {
@@ -114,14 +511,14 @@
         display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
       }
       .oa-card {
-        width: 340px; max-width: calc(100vw - 32px);
+        width: 360px; max-width: calc(100vw - 32px);
         background: #fff; border: 1.5px solid #e5e7eb; border-top: 4px solid #7a0e19;
         border-radius: 18px; box-shadow: 0 18px 42px rgba(0,0,0,0.2); padding: 14px;
       }
       #oasis-member-assistant.is-minimized .oa-card { display: none; }
-      .oa-head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+      .oa-head { display: flex; align-items: center; gap: 11px; margin-bottom: 8px; }
       .oa-avatar-wrap {
-        width: 56px; height: 56px; border-radius: 14px; padding: 2px;
+        width: 52px; height: 52px; border-radius: 14px; padding: 2px;
         background: linear-gradient(135deg, #7a0e19, #0d6355);
         flex-shrink: 0; animation: oaFloat 3.4s ease-in-out infinite;
       }
@@ -134,39 +531,52 @@
         box-shadow: 0 0 0 5px rgba(122, 14, 25, 0.2);
       }
       .oa-title { font-weight: 800; font-size: 0.96rem; color: #1c1e21; margin: 0; }
-      .oa-sub { font-size: 0.74rem; color: #5a6069; margin: 2px 0 0 0; font-weight: 600; }
+      .oa-sub { font-size: 0.72rem; color: #5a6069; margin: 2px 0 0 0; font-weight: 600; }
       .oa-status {
-        margin-left: auto; font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+        margin-left: auto; font-size: 0.66rem; font-weight: 800; text-transform: uppercase;
         padding: 3px 8px; border-radius: 999px; background: #eaf4f2; color: #0d6355;
       }
-      #oasis-member-assistant.is-speaking .oa-status {
-        background: #fdf2f3; color: #7a0e19;
+      #oasis-member-assistant.is-speaking .oa-status { background: #fdf2f3; color: #7a0e19; }
+      .oa-ctx-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px;
+        background: #fdf2f3; border: 1px solid #f3d5d8; border-radius: 10px;
+        padding: 5px 9px; margin-bottom: 8px; font-size: 0.72rem; color: #7a0e19; font-weight: 700;
       }
-      .oa-bubble {
+      .oa-ctx-btn {
+        border: 0; background: #7a0e19; color: #fff; border-radius: 6px;
+        padding: 3px 8px; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+      }
+      .oa-thread {
+        max-height: 185px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
         background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px;
-        padding: 10px 12px; font-size: 0.84rem; line-height: 1.48; color: #1c1e21;
-        margin-bottom: 9px;
+        padding: 9px; margin-bottom: 8px;
       }
-      .oa-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+      .oa-msg {
+        font-size: 0.81rem; line-height: 1.44; padding: 7px 10px; border-radius: 10px;
+        word-break: break-word;
+      }
+      .oa-msg.bot { background: #fff; border: 1px solid #e5e7eb; color: #1c1e21; }
+      .oa-msg.user { background: #eaf4f2; color: #094a40; align-self: flex-end; max-width: 88%; font-weight: 600; }
+      .oa-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
       .oa-chip {
         border: 1px solid #d1d5db; background: #fff; color: #374151;
-        border-radius: 999px; padding: 4px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+        border-radius: 999px; padding: 4px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
       }
       .oa-chip:hover { border-color: #7a0e19; color: #7a0e19; }
-      .oa-ask-row { display: flex; gap: 6px; margin-bottom: 9px; }
+      .oa-ask-row { display: flex; gap: 6px; margin-bottom: 8px; }
       .oa-input {
         flex: 1; min-width: 0; border: 1px solid #cbd5e1; border-radius: 8px;
         padding: 6px 9px; font-size: 0.8rem; font-family: inherit;
       }
-      .oa-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+      .oa-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
       .oa-link {
-        font-size: 0.74rem; font-weight: 700; text-decoration: none;
-        padding: 4px 9px; border-radius: 8px; background: #eaf4f2; color: #0d6355;
+        font-size: 0.72rem; font-weight: 700; text-decoration: none;
+        padding: 4px 8px; border-radius: 8px; background: #eaf4f2; color: #0d6355;
       }
       .oa-footer { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
       .oa-btn {
         border: 1px solid #cbd5e1; background: #fff; color: #1c1e21;
-        border-radius: 8px; padding: 5px 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+        border-radius: 8px; padding: 5px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
       }
       .oa-btn.primary { background: #7a0e19; border-color: #7a0e19; color: #fff; }
       .oa-fab {
@@ -179,30 +589,48 @@
     document.head.appendChild(style);
   }
 
-  function renderForSession(session) {
-    const memberId = Number(session?.member?.id || 0);
-    const cfg = ASSISTANT_CONFIG[memberId];
-    const existing = document.getElementById("oasis-member-assistant");
+  function appendMessage(role, text) {
+    messages.push({ role, text });
+    if (messages.length > 14) messages = messages.slice(-14);
+  }
 
-    if (!cfg || !session?.pin) {
-      if (existing) existing.remove();
-      currentMemberId = null;
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      return;
+  function renderThread(host) {
+    const thread = host.querySelector("#oa-thread");
+    if (!thread) return;
+    thread.innerHTML = messages
+      .map((m) => `<div class="oa-msg ${m.role === "user" ? "user" : "bot"}">${esc(m.text)}</div>`)
+      .join("");
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function renderActions(host, cfg) {
+    const ctx = getPageCtx();
+    const list = (ctx.actions && ctx.actions.length ? ctx.actions : cfg.fallbackActions).slice(0, 4);
+    const box = host.querySelector("#oa-actions");
+    if (box) {
+      box.innerHTML = list
+        .map((a) => `<a class="oa-link" href="${esc(a.href)}">${esc(a.label)} →</a>`)
+        .join("");
     }
+    const ctxLabel = host.querySelector("#oa-ctx-label");
+    if (ctxLabel) ctxLabel.textContent = `Pestaña: ${ctx.title}`;
+  }
 
-    injectStyles();
-    const isNewLogin = currentMemberId !== memberId;
-    currentMemberId = memberId;
-
-    if (isNewLogin || !currentMessage) {
-      const tip = cfg.tips[Math.floor(Math.random() * cfg.tips.length)] || "";
-      currentMessage = `${cfg.greeting} ${tip}`.trim();
+  function buildShell(cfg) {
+    let host = document.getElementById("oasis-member-assistant");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "oasis-member-assistant";
+      document.body.appendChild(host);
     }
+    host.className = prefs.minimized ? "is-minimized" : "";
 
-    const host = existing || document.createElement("div");
-    host.id = "oasis-member-assistant";
-    host.className = minimized ? "is-minimized" : "";
+    const quickChips = [
+      "Resumir esta pestaña",
+      "¿Qué revisar en balances?",
+      "Estado de SAE",
+      "Actas y folios"
+    ];
 
     host.innerHTML = `
       <div class="oa-card" role="region" aria-label="${esc(cfg.roleLabel)}">
@@ -217,10 +645,15 @@
           <span class="oa-status" id="oa-status-pill">Listo</span>
         </div>
 
-        <div class="oa-bubble" id="oa-bubble-text">${esc(currentMessage)}</div>
+        <div class="oa-ctx-bar">
+          <span id="oa-ctx-label">Pestaña: —</span>
+          <button type="button" class="oa-ctx-btn" id="oa-ctx-summary-btn">Ver estado</button>
+        </div>
+
+        <div class="oa-thread" id="oa-thread" aria-live="polite"></div>
 
         <div class="oa-chips">
-          ${cfg.quickReplies.map((r, i) => `<button type="button" class="oa-chip" data-qr="${i}">${esc(r.q)}</button>`).join("")}
+          ${quickChips.map((q) => `<button type="button" class="oa-chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}
         </div>
 
         <form class="oa-ask-row" id="oa-ask-form">
@@ -228,15 +661,15 @@
           <button type="submit" class="oa-btn">Enviar</button>
         </form>
 
-        <div class="oa-actions">
-          ${cfg.actions.map(a => `<a class="oa-link" href="${esc(a.href)}">${esc(a.label)} →</a>`).join("")}
-        </div>
+        <div class="oa-actions" id="oa-actions"></div>
 
         <div class="oa-footer">
           <button type="button" class="oa-btn primary" id="oa-speak-btn">Hablar</button>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="oa-btn" id="oa-voice-toggle">${voiceEnabled ? "Voz: ON" : "Voz: OFF"}</button>
-            <button type="button" class="oa-btn" id="oa-min-btn">Minimizar</button>
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="oa-btn" id="oa-copy-btn" title="Copiar última respuesta">Copiar</button>
+            <button type="button" class="oa-btn" id="oa-clear-btn" title="Limpiar chat">Limpiar</button>
+            <button type="button" class="oa-btn" id="oa-voice-toggle">${prefs.voiceEnabled ? "Voz: ON" : "Voz: OFF"}</button>
+            <button type="button" class="oa-btn" id="oa-min-btn">Min</button>
           </div>
         </div>
       </div>
@@ -246,71 +679,128 @@
       </button>
     `;
 
-    if (!existing) document.body.appendChild(host);
+    if (!speakingObserverAttached) {
+      const statusPill = host.querySelector("#oa-status-pill");
+      const observer = new MutationObserver(() => {
+        const speaking = host.classList.contains("is-speaking");
+        if (statusPill) statusPill.textContent = speaking ? "Hablando" : "Listo";
+      });
+      observer.observe(host, { attributes: true, attributeFilter: ["class"] });
+      speakingObserverAttached = true;
+    }
 
-    const bubble = host.querySelector("#oa-bubble-text");
-    const statusPill = host.querySelector("#oa-status-pill");
-
-    const syncSpeakingState = () => {
-      const speaking = host.classList.contains("is-speaking");
-      if (statusPill) statusPill.textContent = speaking ? "Hablando" : "Listo";
+    const sendQuery = async (text) => {
+      const clean = String(text || "").trim();
+      if (!clean) return;
+      appendMessage("user", clean);
+      renderThread(host);
+      const reply = await buildReply(cfg, clean);
+      appendMessage("bot", reply);
+      renderThread(host);
+      if (prefs.voiceEnabled) speak(reply);
     };
 
-    const observer = new MutationObserver(syncSpeakingState);
-    observer.observe(host, { attributes: true, attributeFilter: ["class"] });
-
-    host.querySelectorAll("[data-qr]").forEach(btn => {
-      btn.onclick = () => {
-        const idx = Number(btn.dataset.qr);
-        const reply = cfg.quickReplies[idx]?.a || cfg.greeting;
-        currentMessage = reply;
-        bubble.textContent = reply;
-        if (voiceEnabled) speak(reply);
-      };
+    host.querySelectorAll("[data-q]").forEach((btn) => {
+      btn.onclick = () => sendQuery(btn.dataset.q);
     });
+
+    host.querySelector("#oa-ctx-summary-btn").onclick = () => sendQuery("Resumir esta pestaña");
 
     host.querySelector("#oa-ask-form").onsubmit = (e) => {
       e.preventDefault();
       const inp = host.querySelector("#oa-ask-input");
-      const reply = answerQuestion(cfg, inp.value);
+      const val = inp.value;
       inp.value = "";
-      currentMessage = reply;
-      bubble.textContent = reply;
-      if (voiceEnabled) speak(reply);
+      sendQuery(val);
+    };
+
+    host.querySelector("#oa-copy-btn").onclick = () => {
+      const lastBot = [...messages].reverse().find((m) => m.role === "bot");
+      if (!lastBot || !navigator.clipboard) return;
+      navigator.clipboard.writeText(lastBot.text).catch(() => {});
+    };
+
+    host.querySelector("#oa-clear-btn").onclick = () => {
+      messages = [];
+      appendMessage("bot", cfg.greeting);
+      renderThread(host);
     };
 
     host.querySelector("#oa-speak-btn").onclick = () => {
-      voiceEnabled = true;
+      prefs.voiceEnabled = true;
       savePrefs();
       host.querySelector("#oa-voice-toggle").textContent = "Voz: ON";
-      speak(currentMessage);
+      const lastBot = [...messages].reverse().find((m) => m.role === "bot");
+      if (lastBot) speak(lastBot.text);
     };
 
     host.querySelector("#oa-voice-toggle").onclick = () => {
-      voiceEnabled = !voiceEnabled;
+      prefs.voiceEnabled = !prefs.voiceEnabled;
       savePrefs();
-      host.querySelector("#oa-voice-toggle").textContent = voiceEnabled ? "Voz: ON" : "Voz: OFF";
-      if (!voiceEnabled && "speechSynthesis" in window) {
+      host.querySelector("#oa-voice-toggle").textContent = prefs.voiceEnabled ? "Voz: ON" : "Voz: OFF";
+      if (!prefs.voiceEnabled && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
         host.classList.remove("is-speaking");
       }
     };
 
     host.querySelector("#oa-min-btn").onclick = () => {
-      minimized = true;
+      prefs.minimized = true;
       savePrefs();
       host.classList.add("is-minimized");
     };
 
     host.querySelector("#oa-fab-btn").onclick = () => {
-      minimized = !minimized;
+      prefs.minimized = !prefs.minimized;
       savePrefs();
-      host.classList.toggle("is-minimized", minimized);
+      host.classList.toggle("is-minimized", prefs.minimized);
     };
 
-    if (isNewLogin && voiceEnabled) {
-      speak(cfg.greeting);
+    shellBuilt = true;
+  }
+
+  async function renderForSession(session) {
+    currentSession = session;
+    const memberId = Number(session?.member?.id || 0);
+    const cfg = ASSISTANT_CONFIG[memberId];
+    const existing = document.getElementById("oasis-member-assistant");
+
+    if (!cfg || !session?.pin) {
+      if (existing) existing.remove();
+      currentMemberId = null;
+      shellBuilt = false;
+      speakingObserverAttached = false;
+      messages = [];
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      return;
     }
+
+    injectStyles();
+    const isNewLogin = currentMemberId !== memberId;
+    currentMemberId = memberId;
+
+    if (!shellBuilt || !existing) {
+      buildShell(cfg);
+    }
+
+    renderActions(document.getElementById("oasis-member-assistant"), cfg);
+
+    if (isNewLogin || !messages.length) {
+      const ctx = getPageCtx();
+      const [modData, balSummary] = await Promise.all([
+        fetchModuleData(ctx.module),
+        fetchBalancesSummary(session)
+      ]);
+      const liveNote = summarizeLiveData(ctx, modData, balSummary);
+      messages = [];
+      appendMessage(
+        "bot",
+        `${cfg.greeting} Estás en ${ctx.title}: ${ctx.summary}${liveNote ? " " + liveNote : ""}`
+      );
+      if (isNewLogin && prefs.voiceEnabled) speak(cfg.greeting);
+    }
+
+    renderThread(document.getElementById("oasis-member-assistant"));
   }
 
   loadPrefs();
