@@ -264,6 +264,24 @@
       font-weight: 700;
       font-size: 0.75rem;
     }
+    .buzon-ticket-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .buzon-mini-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8f9fa;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .buzon-mini-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .buzon-mini-btn.danger:hover { border-color: var(--burgundy); color: var(--burgundy-dark); background: #fdf2f3; }
 
     /* FAQ */
     .oasis-faq {
@@ -523,8 +541,7 @@
   <script src="layout.js" defer></script>
   <script>
     (function () {
-      const BUZON_API = (window.oasisCD && window.oasisCD.buzonUrl) || "https://oasis-portal-cd.vercel.app/api/buzon";
-      const SHARED_DESTINATIONS = ["presidencia", "general", "asuntos"];
+      const PORTAL_API = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
       const SHARED_LABEL = "Presidencia, Secretaría General y Asuntos Estudiantiles";
       const BUZON_VIEWERS = new Set([101, 102, 103]);
 
@@ -560,17 +577,14 @@
         return { memberId, pin };
       }
 
-      form.querySelectorAll('input[name="mode"]').forEach(r => {
+      form.querySelectorAll('input[name="mode"]').forEach((r) => {
         r.addEventListener("change", () => {
-          const isId = r.value === "identified" && r.checked;
-          contactBox.hidden = !isId;
+          contactBox.hidden = !(r.value === "identified" && r.checked);
         });
       });
 
-      document.querySelectorAll("#buzon-faq .oasis-faq-q").forEach(btn => {
-        btn.addEventListener("click", () => {
-          btn.parentElement.classList.toggle("open");
-        });
+      document.querySelectorAll("#buzon-faq .oasis-faq-q").forEach((btn) => {
+        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
       });
 
       form.addEventListener("submit", async (e) => {
@@ -578,9 +592,12 @@
         feedback.className = "buzon-feedback";
 
         const mode = form.querySelector('input[name="mode"]:checked').value;
-        const motivos = [...form.querySelectorAll('input[name="motivos"]:checked')].map(c => c.value);
+        const motivos = [...form.querySelectorAll('input[name="motivos"]:checked')].map((c) => c.value);
         const nombre = document.getElementById("bz-nombre").value.trim();
         const contacto = document.getElementById("bz-contacto").value.trim();
+        const carrera = document.getElementById("bz-carrera").value;
+        const turno = document.getElementById("bz-turno").value;
+        const materia = document.getElementById("bz-materia").value.trim();
         const detalle = document.getElementById("bz-detalle").value.trim();
         const fileInput = document.getElementById("bz-archivo");
         const file = fileInput.files && fileInput.files[0];
@@ -606,35 +623,29 @@
           return;
         }
 
-        const fd = new FormData();
-        fd.append("mode", mode);
-        fd.append("sharedInbox", "true");
-        fd.append("destinations", JSON.stringify(SHARED_DESTINATIONS));
-        fd.append("motivos", JSON.stringify(motivos));
-        fd.append("turno", document.getElementById("bz-turno").value);
-        fd.append("materia", document.getElementById("bz-materia").value.trim());
-        fd.append("detalle", detalle);
-        if (mode === "identified") {
-          fd.append("nombre", nombre);
-          fd.append("contacto", contacto);
-          fd.append("carrera", document.getElementById("bz-carrera").value);
-        }
-        if (file) fd.append("archivo", file);
-
         const btn = document.getElementById("bz-submit");
         btn.disabled = true;
         btn.textContent = "Enviando...";
 
         try {
-          const res = await fetch(BUZON_API, { method: "POST", body: fd });
+          const res = await fetch(PORTAL_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "submit_buzon",
+              item: { mode, nombre, contacto, carrera, motivos, turno, materia, detalle }
+            })
+          });
           const data = await res.json().catch(() => ({}));
           if (!res.ok || data.ok === false) {
             throw new Error(data.error || `HTTP ${res.status}`);
           }
+
           feedback.className = "buzon-feedback ok";
           feedback.textContent =
             `¡Gracias! Tu envío fue registrado con el código ${data.ticketId || "FTA-OK"} ` +
-            `y ya está disponible en la bandeja compartida de ${SHARED_LABEL}.`;
+            `y ya está disponible en la bandeja compartida de ${SHARED_LABEL}.` +
+            (file ? " (Nota: el adjunto no se subió porque /api/portal solo guarda texto en JSON.)" : "");
           form.reset();
           contactBox.hidden = true;
 
@@ -642,36 +653,87 @@
           if (currentSession) tryLoadInbox(currentSession);
         } catch (err) {
           feedback.className = "buzon-feedback err";
-          feedback.textContent = `No se pudo enviar (${err.message || "error de conexión"}). Verificá /api/buzon y CORS.`;
+          feedback.textContent = `No se pudo enviar (${err.message || "error de conexión"}).`;
         } finally {
           btn.disabled = false;
           btn.textContent = "Enviar al Buzón FTA";
         }
       });
 
+      async function mutateTicket(action, id, extra = {}) {
+        const session = window.oasisCD?.getSession?.();
+        const { memberId, pin } = extractAuth(session);
+        if (!memberId || !pin) return;
+
+        try {
+          const res = await fetch(PORTAL_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action, memberId, pin, id, ...extra })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.error || `HTTP ${res.status}`);
+          }
+          await tryLoadInbox(session, { showErrors: true });
+        } catch (err) {
+          alert(`No se pudo actualizar el envío: ${err.message}`);
+        }
+      }
+
       function renderTickets(items) {
         if (!Array.isArray(items) || !items.length) {
           list.innerHTML = "<p style='color:var(--muted);'>No hay envíos pendientes en la bandeja compartida.</p>";
           return;
         }
-        list.innerHTML = items.map(t => `
-          <article class="buzon-ticket">
-            <div class="buzon-ticket-meta">
-              <span class="buzon-ticket-tag">${esc(t.ticketId || t.id || "SIN-ID")}</span>
-              <span>${esc(t.mode === "anon" ? "Anónimo" : (t.nombre || "Con datos"))}</span>
-              <span>${esc(t.turno || "General")}</span>
-            </div>
-            <p style="margin:0 0 6px;font-size:0.9rem;">${esc(t.detalle)}</p>
-            <div style="font-size:0.8rem;color:var(--muted);">${esc((t.motivos || []).join(" • "))}</div>
-          </article>
-        `).join("");
+        list.innerHTML = items.map((t) => {
+          const fecha = t.createdAt ? new Date(t.createdAt).toLocaleString("es-AR") : "";
+          const autor = t.mode === "anon"
+            ? "Anónimo"
+            : `${t.nombre || "Con datos"}${t.contacto ? ` (${t.contacto})` : ""}${t.carrera ? ` • ${t.carrera}` : ""}`;
+          return `
+            <article class="buzon-ticket" data-id="${esc(t.id)}">
+              <div class="buzon-ticket-meta">
+                <span class="buzon-ticket-tag">${esc(t.ticketId || t.id || "SIN-ID")}</span>
+                <span class="buzon-ticket-tag">${esc(t.status || "Pendiente")}</span>
+                <span><strong>${esc(autor)}</strong></span>
+                <span>${esc(t.turno || "General")}</span>
+                ${t.materia ? `<span>${esc(t.materia)}</span>` : ""}
+                ${fecha ? `<span>${esc(fecha)}</span>` : ""}
+              </div>
+              <p style="margin:0 0 6px;font-size:0.9rem;white-space:pre-wrap;">${esc(t.detalle)}</p>
+              <div style="font-size:0.8rem;color:var(--muted);">${esc((t.motivos || []).join(" • "))}</div>
+              <div class="buzon-ticket-actions">
+                <button type="button" class="buzon-mini-btn" data-act="status" data-status="En gestión">En gestión</button>
+                <button type="button" class="buzon-mini-btn" data-act="status" data-status="Resuelto">Resuelto</button>
+                <button type="button" class="buzon-mini-btn danger" data-act="delete">Eliminar</button>
+              </div>
+            </article>
+          `;
+        }).join("");
       }
+
+      list.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-act]");
+        if (!btn) return;
+        const card = btn.closest(".buzon-ticket");
+        const id = card?.dataset?.id;
+        if (!id) return;
+
+        if (btn.dataset.act === "status") {
+          mutateTicket("update_buzon_status", id, { status: btn.dataset.status });
+        } else if (btn.dataset.act === "delete") {
+          if (confirm("¿Eliminar este envío de la bandeja compartida?")) {
+            mutateTicket("delete_buzon", id);
+          }
+        }
+      });
 
       async function tryLoadInbox(session, { showErrors = false } = {}) {
         const { memberId, pin } = extractAuth(session);
         const allowedSet = window.oasisCD?.buzonViewers || BUZON_VIEWERS;
 
-        if (!memberId || !allowedSet.has(memberId)) {
+        if (!memberId || !pin || !allowedSet.has(memberId)) {
           inbox.classList.remove("show");
           return;
         }
@@ -680,25 +742,19 @@
         list.innerHTML = "<p style='color:var(--muted);'>Cargando bandeja compartida...</p>";
 
         try {
-          const url = new URL(BUZON_API);
-          url.searchParams.set("_ts", String(Date.now()));
-          url.searchParams.set("memberId", String(memberId));
-
-          const headers = { "X-Member-Id": String(memberId) };
-          if (pin) headers["X-Pin"] = pin;
-
-          const res = await fetch(url.toString(), { headers, cache: "no-store" });
+          const res = await fetch(PORTAL_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "list_buzon", memberId, pin })
+          });
           const data = await res.json().catch(() => ({}));
-
           if (!res.ok || data.ok === false) {
             if (showErrors) {
               list.innerHTML = `<p style='color:#7a0e19;font-weight:700;'>Error al leer la bandeja (${esc(data.error || `HTTP ${res.status}`)})</p>`;
             }
             return;
           }
-
-          const items = Array.isArray(data.items) ? data.items : (Array.isArray(data.tickets) ? data.tickets : []);
-          renderTickets(items);
+          renderTickets(data.items || []);
         } catch (err) {
           if (showErrors) {
             list.innerHTML = `<p style='color:#7a0e19;font-weight:700;'>No se pudo conectar con el Buzón (${esc(err.message)})</p>`;
@@ -708,8 +764,7 @@
 
       window.OASIS_BUZON_PANEL = {
         open() {
-          const session = window.oasisCD?.getSession?.();
-          tryLoadInbox(session, { showErrors: true });
+          tryLoadInbox(window.oasisCD?.getSession?.(), { showErrors: true });
           inbox.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       };
