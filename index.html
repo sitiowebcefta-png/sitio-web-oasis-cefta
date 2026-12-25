@@ -423,6 +423,7 @@
     }
     .ohf-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.08); }
     .ohf-card.green { border-top-color: var(--oasis-green); }
+    .ohf-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .ohf-icon {
       width: 48px; height: 48px; border-radius: 50%; background: #fdf2f3; color: var(--oasis-burgundy);
@@ -650,7 +651,7 @@
             </div>
             <div class="ohf-field">
               <label for="ohf-in-feria-link">Enlace inscripción de stand</label>
-              <input type="text" id="ohf-in-feria-link" class="ohf-input" required>
+              <input type="url" id="ohf-in-feria-link" class="ohf-input" required>
             </div>
             <div class="ohf-field ohf-form-full">
               <label for="ohf-in-feria-desc">Descripción</label>
@@ -782,7 +783,9 @@
               <h3>Buzón FTA — Mesa de Ayuda Virtual</h3>
               <p>Canal digital oficial de la Gestión OASIS para enviar reclamos académicos, consultas sobre el Boleto Educativo Cordobés (BEC), solicitudes de becas y sugerencias. Seguimiento en 24 a 48 hs hábiles.</p>
             </div>
-            <a href="buzon-fta.html" class="ohf-btn ohf-btn-out-b">Buzón FTA</a>
+            <div class="ohf-card-actions">
+              <a href="buzon-fta.html" class="ohf-btn ohf-btn-out-b">Buzón FTA</a>
+            </div>
           </article>
 
           <article class="ohf-card green" data-cat="academico">
@@ -791,7 +794,9 @@
               <h3>Banco Digital de Apuntes</h3>
               <p>Repositorio colaborativo en la nube organizado por carrera y año. Accedé a los planes de estudio oficiales, programas de cátedra, bibliografía obligatoria y resúmenes compartidos.</p>
             </div>
-            <a href="portal-academico-y-apuntes.html" class="ohf-btn ohf-btn-out-g">Abrir portal de apuntes</a>
+            <div class="ohf-card-actions">
+              <a href="portal-academico-y-apuntes.html" class="ohf-btn ohf-btn-out-g">Abrir portal de apuntes</a>
+            </div>
           </article>
 
           <article class="ohf-card" data-cat="academico">
@@ -800,7 +805,9 @@
               <h3>Biblioteca física (apuntes donados)</h3>
               <p>Espacio en la oficina del centro con apuntes impresos donados por estudiantes para consulta o préstamo. Si tenés apuntes que ya no usás, podés acercarlos para sumar al banco.</p>
             </div>
-            <a href="biblioteca-del-centro.html" class="ohf-btn ohf-btn-out-b">Ver apuntes disponibles</a>
+            <div class="ohf-card-actions">
+              <a href="biblioteca-del-centro.html" class="ohf-btn ohf-btn-out-b">Ver apuntes disponibles</a>
+            </div>
           </article>
 
           <article class="ohf-card green" data-cat="tramites">
@@ -809,7 +816,10 @@
               <h3>Boleto Educativo Cordobés (BEC)</h3>
               <p>Accedé a la guía de transporte y al sitio oficial del Gobierno de Córdoba para gestionar o renovar el boleto gratuito urbano e interurbano mediante CiDi Nivel 2.</p>
             </div>
-            <a href="colectivos.html" class="ohf-btn ohf-btn-out-g">Ir a Colectivos y BEC</a>
+            <div class="ohf-card-actions">
+              <a href="colectivos.html" class="ohf-btn ohf-btn-out-g">Ir a Colectivos</a>
+              <a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Boleto Educativo Cordobés ↗</a>
+            </div>
           </article>
 
           <article class="ohf-card" data-cat="tramites">
@@ -818,7 +828,9 @@
               <h3>Calendario de oficina</h3>
               <p>Consultá los días y horarios de atención semanal de la Comisión Directiva en la oficina ubicada debajo de las escaleras de la FTA.</p>
             </div>
-            <a href="calendario-de-oficina.html" class="ohf-btn ohf-btn-out-b">Ver horarios semanales</a>
+            <div class="ohf-card-actions">
+              <a href="calendario-de-oficina.html" class="ohf-btn ohf-btn-out-b">Ver horarios semanales</a>
+            </div>
           </article>
         </div>
       </div>
@@ -839,7 +851,7 @@
               <span class="ohf-tag">Comercio justo estudiantil</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a id="ohf-feria-link" href="feria-emprendedores.html" class="ohf-btn ohf-btn-burgundy">Inscribir mi stand gratuito</a>
+              <a id="ohf-feria-link" href="https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/feria-emprendedora.html" class="ohf-btn ohf-btn-burgundy">Inscribir mi stand gratuito</a>
               <a href="feria-emprendedora.html" class="ohf-btn ohf-btn-out-g">Ver catálogo de feriantes →</a>
             </div>
           </div>
@@ -1117,13 +1129,23 @@
       const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
       const POLL_MS = 60000;
       const EXEC_IDS = new Set([101, 102]);
+      const DEFAULT_FERIA_URL = "https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/feria-emprendedora.html";
+      const LEGACY_FERIA_FORMS = new Set([
+        "https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor",
+        "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header"
+      ]);
 
       function safeUrl(url, fallback = "#") {
         const val = String(url || "").trim();
-        if (/^https?:\/\//i.test(val) || /^[a-z0-9._-]+\.html(?:[?#].*)?$/i.test(val)) {
-          return val;
+        return /^https?:\/\//i.test(val) ? val : fallback;
+      }
+
+      function normalizeFeriaLink(url) {
+        const val = String(url || "").trim();
+        if (!val || LEGACY_FERIA_FORMS.has(val) || val === "feria-emprendedores.html") {
+          return DEFAULT_FERIA_URL;
         }
-        return fallback;
+        return safeUrl(val, DEFAULT_FERIA_URL);
       }
 
       function trapFocus(e, container) {
@@ -1247,7 +1269,7 @@
         feria: {
           title: "Feria de Emprendedores y Turismo Sustentable",
           desc: "Espacio ferial en los patios y pasillos de la facultad para que los estudiantes trabajadores expongan y vendan sus productos de gastronomía artesanal, diseño sustentable, indumentaria y servicios turísticos.",
-          link: "feria-emprendedores.html",
+          link: DEFAULT_FERIA_URL,
           sideTitle: "Próxima edición en la FTA",
           sideText: "Convocatoria abierta para estudiantes de todas las carreras de la FTA. Asignación ordenada de tablones coordinada por las secretarías de Ambiente y Recreación.",
           place: "Patio central y pasillos de la FTA."
@@ -1463,16 +1485,7 @@
 
         document.getElementById("ohf-feria-title").textContent = state.feria.title || "";
         document.getElementById("ohf-feria-desc").textContent = state.feria.desc || "";
-        const feriaLinkEl = document.getElementById("ohf-feria-link");
-        const feriaHref = safeUrl(state.feria.link, "feria-emprendedores.html");
-        feriaLinkEl.href = feriaHref;
-        if (/^https?:\/\//i.test(feriaHref)) {
-          feriaLinkEl.setAttribute("target", "_blank");
-          feriaLinkEl.setAttribute("rel", "noopener noreferrer");
-        } else {
-          feriaLinkEl.removeAttribute("target");
-          feriaLinkEl.removeAttribute("rel");
-        }
+        document.getElementById("ohf-feria-link").href = normalizeFeriaLink(state.feria.link);
         document.getElementById("ohf-feria-side-title").textContent = state.feria.sideTitle || "";
         document.getElementById("ohf-feria-side-text").textContent = state.feria.sideText || "";
         document.getElementById("ohf-feria-place").textContent = state.feria.place || "";
@@ -1534,7 +1547,7 @@
         document.getElementById("ohf-in-alert-text").value = (state.alert && state.alert.text) || "";
 
         document.getElementById("ohf-in-feria-title").value = state.feria.title || "";
-        document.getElementById("ohf-in-feria-link").value = state.feria.link || "";
+        document.getElementById("ohf-in-feria-link").value = normalizeFeriaLink(state.feria.link);
         document.getElementById("ohf-in-feria-desc").value = state.feria.desc || "";
         document.getElementById("ohf-in-feria-side-title").value = state.feria.sideTitle || "";
         document.getElementById("ohf-in-feria-place").value = state.feria.place || "";
@@ -1740,7 +1753,7 @@
         e.preventDefault();
         state.feria = {
           title: document.getElementById("ohf-in-feria-title").value.trim(),
-          link: document.getElementById("ohf-in-feria-link").value.trim(),
+          link: normalizeFeriaLink(document.getElementById("ohf-in-feria-link").value.trim()),
           desc: document.getElementById("ohf-in-feria-desc").value.trim(),
           sideTitle: document.getElementById("ohf-in-feria-side-title").value.trim(),
           place: document.getElementById("ohf-in-feria-place").value.trim(),
@@ -1823,11 +1836,13 @@
             const json = await res.json();
             const p = json && (json.data || json);
             if (json && json.ok !== false && p && typeof p === "object") {
+              const mergedFeria = { ...state.feria, ...(p.feria || {}) };
+              mergedFeria.link = normalizeFeriaLink(mergedFeria.link);
               state = {
                 ...state,
                 ...p,
                 alert: { ...state.alert, ...(p.alert || {}) },
-                feria: { ...state.feria, ...(p.feria || {}) },
+                feria: mergedFeria,
                 contact: { ...state.contact, ...(p.contact || {}) },
                 delegates: normalizeDelegates(p.delegates)
               };
@@ -1929,11 +1944,13 @@
       try {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (cached && typeof cached === "object") {
+          const mergedFeria = { ...state.feria, ...(cached.feria || {}) };
+          mergedFeria.link = normalizeFeriaLink(mergedFeria.link);
           state = {
             ...state,
             ...cached,
             alert: { ...state.alert, ...(cached.alert || {}) },
-            feria: { ...state.feria, ...(cached.feria || {}) },
+            feria: mergedFeria,
             contact: { ...state.contact, ...(cached.contact || {}) },
             delegates: normalizeDelegates(cached.delegates)
           };
