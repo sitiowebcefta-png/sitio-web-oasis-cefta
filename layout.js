@@ -1,2186 +1,1880 @@
-(function () {
-  // ===== 0. ASEGURAR VIEWPORT MÓVIL EN TODAS LAS PÁGINAS =====
-  (function ensureViewport() {
-    let meta = document.querySelector('meta[name="viewport"]');
-    const desired = "width=device-width, initial-scale=1.0, viewport-fit=cover";
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "viewport";
-      meta.content = desired;
-      document.head.insertBefore(meta, document.head.firstChild);
-    } else if (
-      !/width\s*=\s*device-width/i.test(meta.content) ||
-      /initial-scale\s*=\s*0\./i.test(meta.content)
-    ) {
-      meta.content = desired;
-    }
-  })();
+const MEMBERS = {
+  101: { id: 101, name: "Luciano Villarreal", role: "presidencia", area: "Presidencia" },
+  102: { id: 102, name: "Florencia Salguero", role: "secretaria_general", area: "Secretaría General" },
+  103: { id: 103, name: "Vacante / Asuntos Estudiantiles", role: "secretario", area: "Asuntos Estudiantiles" },
+  104: { id: 104, name: "Guillermo Sosa", role: "secretario", area: "Recreación y Cultura" },
+  105: { id: 105, name: "Giselle Echegaray", role: "secretario", area: "Ambiente" },
+  106: { id: 106, name: "Braian Boissonnet", role: "finanzas", area: "Finanzas" },
+  107: { id: 107, name: "Abigail Gómez", role: "secretario", area: "Prensa y Difusión" },
+  108: { id: 108, name: "Melisa Robledo", role: "secretario", area: "Actas" }
+};
 
-  // ===== CONFIGURACIÓN DEL PORTAL CD =====
-  const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
-  const PORTAL_BUZON_URL = "https://oasis-portal-cd.vercel.app/api/buzon";
-  const SESSION_STORAGE_KEY = "oasis_cd_session";
-  const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
-  const INICIO_STORAGE_KEY = "oasis_inicio_v1";
-  const OFFICE_POLL_MS = 60000;
-  const EXEC_IDS = new Set([101, 102]);
-  const BUZON_VIEWERS = new Set([101, 102, 103]); // Presidencia, Secretaría General y Asuntos Estudiantiles
-  const ASAMBLEA_EDITORS = new Set([101, 102]); // Sumá 108 si Actas también edita Asamblea
-  const NOTICIAS_EDITORS = new Set([101, 102]); // Sumá 107 si Prensa y Difusión también edita Noticias
-  const ACTAS_EDITORS = new Set([101, 102, 108]);
-  const CALENDARIO_EDITORS = new Set([101, 102]);
-  const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
+const KEY_LIBRO = "oasis:balances:libro";
+const KEY_PUBLICADOS = "oasis:balances:publicados";
+const KEY_SAE = "oasis:sae:data";
+const KEY_AMB = "oasis:amb:data";
+const KEY_PRENSA = "oasis:prensa:data";
+const KEY_ACTAS = "oasis:actas:data";
+const KEY_REC = "oasis:rec:data";
+const KEY_FORMULA = "oasis:formula:data";
+const KEY_OFICINA = "oasis:oficina:data";
+const KEY_INICIO = "oasis:inicio:data";
+const KEY_DELEGADOS = "oasis:delegados:data";
+const KEY_ASAMBLEA = "oasis:asamblea:data";
+const KEY_VOT_ASAMBLEA = "oasis:vot_asamblea:data";
+const KEY_VOT_TEMAS = "oasis:vot_asamblea:temas";
+const KEY_VOT_CD = "oasis:vot_cd:data";
+const KEY_NOTICIAS = "oasis:noticias:data";
+const KEY_CALENDARIO_2027 = "oasis:calendario_2027:data";
+const KEY_BUZON = "oasis:buzon:items";
 
-  if (!document.getElementById("oasis-google-fonts")) {
-    const fontLink = document.createElement("link");
-    fontLink.id = "oasis-google-fonts";
-    fontLink.rel = "stylesheet";
-    fontLink.href =
-      "https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
-    document.head.appendChild(fontLink);
+const SAE_EDITORS = new Set([101, 102, 103]);
+const DELEGADOS_EDITORS = new Set([101, 102, 103]);
+const BUZON_VIEWERS = new Set([101, 102, 103]); // Presidencia, Secretaría General y Asuntos Estudiantiles
+const REC_EDITORS = new Set([101, 102, 104]);
+const AMB_EDITORS = new Set([101, 102, 105]);
+const PRENSA_EDITORS = new Set([101, 102, 107]);
+const ACTAS_EDITORS = new Set([101, 102, 108]);
+const FINANCE_EDITORS = new Set([101, 102, 106]);
+const FINANCE_APPROVERS = new Set([101, 102]);
+const FORMULA_EDITORS = new Set([101, 102]);
+const OFICINA_EDITORS = new Set([101, 102]);
+const INICIO_EDITORS = new Set([101, 102]);
+const ASAMBLEA_EDITORS = new Set([101, 102]);
+const VOT_ASAMBLEA_EDITORS = new Set([101, 102]);
+const VOT_CD_EDITORS = new Set([101, 102]);
+const NOTICIAS_EDITORS = new Set([101, 102]);
+const CALENDARIO_2027_EDITORS = new Set([101, 102]);
+
+const ALLOWED_ACTAS_GESTIONES = new Set([
+  "OASIS",
+  "Comisión Directiva",
+  "Asamblea General",
+  "Transición",
+  "Sacha Huasca"
+]);
+
+const ALLOWED_BUZON_STATUS = new Set(["nuevo", "en_gestion", "resuelto", "archivado"]);
+
+const ALLOWED_ORIGINS = new Set([
+  "https://sitiowebcefta-png.github.io",
+  "http://localhost:3000",
+  "http://127.0.0.1:5500"
+]);
+
+function setCors(req, res) {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
   }
+  res.setHeader("Vary", "Origin");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+}
 
-  if (!document.getElementById("oasis-layout-styles")) {
-    const style = document.createElement("style");
-    style.id = "oasis-layout-styles";
-    style.textContent = `
-      html, body {
-        max-width: 100%;
-        overflow-x: clip;
-        margin: 0;
-        padding: 0;
-        -webkit-text-size-adjust: 100%;
-      }
+function getPinForMember(id) {
+  return process.env[`PIN_CD_${id}`] || "";
+}
 
-      /* ===== HEADER / MENÚ SUPERIOR ===== */
-      .oasis-header-wrap {
-        --oh-burgundy: #7a0e19;
-        --oh-burgundy-dark: #5c0912;
-        --oh-green: #0d6355;
-        --oh-green-dark: #094a40;
-        --oh-text: #1c1e21;
-        --oh-muted: #525860;
-        --oh-border: #e5e7eb;
-        --oh-soft: #f8f9fa;
-        --oh-surface: #ffffff;
-
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-        width: 100%;
-        background: var(--oh-surface);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-        box-shadow: none;
-        font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      }
-
-      .oasis-header-wrap *,
-      .oasis-header-wrap *::before,
-      .oasis-header-wrap *::after {
-        box-sizing: border-box;
-      }
-
-      .oasis-header-wrap a:focus-visible,
-      .oasis-header-wrap button:focus-visible,
-      .oasis-header-wrap input:focus-visible,
-      .oasis-header-wrap select:focus-visible {
-        outline: 3px solid #f59e0b;
-        outline-offset: 2px;
-      }
-
-      .oasis-header-inner {
-        max-width: 1360px;
-        width: 100%;
-        margin: 0 auto;
-        padding: 8px 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        min-width: 0;
-      }
-
-      .oasis-h-logo {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        text-decoration: none;
-        flex-shrink: 0;
-        min-width: 0;
-        border-radius: 10px;
-        padding: 2px 4px;
-        transition: transform 0.18s ease;
-      }
-      .oasis-h-logo:hover { transform: scale(1.02); }
-      .oasis-h-logo img {
-        height: 36px;
-        width: auto;
-        display: block;
-        border-radius: 8px;
-        flex-shrink: 0;
-      }
-      .oasis-h-brand {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.08;
-        min-width: 0;
-      }
-      .oasis-h-brand strong {
-        font-family: "Outfit", "Inter", sans-serif;
-        font-size: 0.92rem;
-        font-weight: 800;
-        color: var(--oh-burgundy);
-        letter-spacing: -0.01em;
-        white-space: nowrap;
-      }
-      .oasis-h-brand span {
-        font-size: 0.64rem;
-        font-weight: 700;
-        color: var(--oh-green);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        white-space: nowrap;
-      }
-
-      .oasis-nav {
-        display: flex;
-        align-items: center;
-        flex: 1 1 auto;
-        justify-content: center;
-        min-width: 0;
-      }
-      .oasis-nav-list {
-        display: flex;
-        align-items: center;
-        gap: 3px;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-      .oasis-nav-item { position: relative; }
-
-      .oasis-nav-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 3px;
-        padding: 6px 8px;
-        border-radius: 8px;
-        border: 1px solid #eef0f2;
-        background: #f8f9fa;
-        color: var(--oh-text);
-        font-family: inherit;
-        font-size: 0.8rem;
-        font-weight: 700;
-        text-decoration: none;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-      }
-      .oasis-nav-link:hover,
-      .oasis-nav-item.open > .oasis-nav-link {
-        background: #fdf2f3;
-        border-color: #f1c6cb;
-        color: var(--oh-burgundy);
-      }
-      .oasis-nav-link.is-active {
-        background: #fdf2f3;
-        border-color: #f1c6cb;
-        color: var(--oh-burgundy);
-        box-shadow: inset 0 -2px 0 var(--oh-burgundy);
-      }
-      .oasis-caret {
-        display: inline-block;
-        font-size: 0.68rem;
-        transition: transform 0.2s ease;
-      }
-      .oasis-nav-item.open > .oasis-nav-link .oasis-caret {
-        transform: rotate(180deg);
-      }
-
-      .oasis-dropdown {
-        position: absolute;
-        top: calc(100% + 10px);
-        left: 0;
-        min-width: 280px;
-        background: #ffffff;
-        border: 1px solid var(--oh-border);
-        border-top: 3px solid var(--oh-burgundy);
-        border-radius: 16px;
-        padding: 8px;
-        list-style: none;
-        margin: 0;
-        box-shadow: 0 18px 40px rgba(17, 19, 24, 0.12);
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(8px) scale(0.98);
-        transform-origin: top left;
-        transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s;
-        z-index: 1005;
-      }
-      .oasis-nav-item:last-child .oasis-dropdown {
-        left: auto;
-        right: 0;
-        transform-origin: top right;
-      }
-      .oasis-dropdown.cols-2 {
-        min-width: 460px;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 4px;
-      }
-      .oasis-nav-item.open > .oasis-dropdown {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0) scale(1);
-      }
-      .oasis-dropdown a {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 9px 11px;
-        border-radius: 10px;
-        text-decoration: none;
-        color: var(--oh-text);
-        transition: background 0.15s ease, transform 0.15s ease;
-      }
-      .oasis-dropdown a:hover {
-        background: var(--oh-soft);
-        transform: translateX(2px);
-      }
-      .oasis-dd-ico {
-        width: 30px;
-        height: 30px;
-        border-radius: 8px;
-        background: #fdf2f3;
-        color: var(--oh-burgundy);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.95rem;
-        flex-shrink: 0;
-        margin-top: 1px;
-      }
-      .oasis-dropdown.green-accent { border-top-color: var(--oh-green); }
-      .oasis-dropdown.green-accent .oasis-dd-ico {
-        background: #eaf4f2;
-        color: var(--oh-green);
-      }
-      .oasis-dd-text strong {
-        display: block;
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: var(--oh-text);
-        line-height: 1.25;
-      }
-      .oasis-dropdown a:hover .oasis-dd-text strong { color: var(--oh-burgundy); }
-      .oasis-dropdown.green-accent a:hover .oasis-dd-text strong { color: var(--oh-green); }
-      .oasis-dd-text small {
-        display: block;
-        font-size: 0.74rem;
-        color: var(--oh-muted);
-        margin-top: 2px;
-        line-height: 1.3;
-      }
-
-      .oasis-h-actions {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-shrink: 0;
-      }
-      .oasis-icon-btn {
-        width: 34px;
-        height: 34px;
-        border-radius: 8px;
-        border: 1px solid var(--oh-border);
-        background: #ffffff;
-        color: var(--oh-text);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.84rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.16s ease;
-        padding: 0;
-        flex-shrink: 0;
-      }
-      .oasis-icon-btn:hover {
-        border-color: var(--oh-burgundy);
-        color: var(--oh-burgundy);
-        background: #fdf2f3;
-      }
-      .oasis-icon-btn[aria-expanded="true"] {
-        background: var(--oh-burgundy);
-        border-color: var(--oh-burgundy);
-        color: #ffffff;
-      }
-
-      .oasis-cd-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        padding: 6px 9px;
-        border-radius: 8px;
-        border: 1.5px solid var(--oh-burgundy);
-        background: #ffffff;
-        color: var(--oh-burgundy);
-        font-family: inherit;
-        font-size: 0.77rem;
-        font-weight: 800;
-        cursor: pointer;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: all 0.18s ease;
-        line-height: 1;
-        flex-shrink: 0;
-      }
-      .oasis-cd-btn:hover {
-        background: #fdf2f3;
-        transform: translateY(-1px);
-      }
-      .oasis-cd-btn.is-logged {
-        background: var(--oh-burgundy);
-        color: #ffffff;
-        border-color: var(--oh-burgundy);
-      }
-      .oasis-cd-btn.is-logged:hover {
-        background: var(--oh-burgundy-dark);
-      }
-      .oasis-edit-btn {
-        border-color: var(--oh-green);
-        color: var(--oh-green);
-        background: #eaf4f2;
-      }
-      .oasis-edit-btn:hover {
-        background: var(--oh-green);
-        color: #ffffff;
-      }
-
-      .oasis-cta-buzon {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding: 7px 11px;
-        border-radius: 8px;
-        background: var(--oh-green);
-        color: #ffffff;
-        font-size: 0.77rem;
-        font-weight: 700;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: background 0.18s ease, transform 0.18s ease;
-        flex-shrink: 0;
-      }
-      .oasis-cta-buzon:hover {
-        background: var(--oh-green-dark);
-        color: #ffffff;
-        transform: translateY(-1px);
-      }
-
-      @media (max-width: 1320px) {
-        .oasis-h-brand span { display: none; }
-        .oasis-nav-link { padding: 6px 6px; font-size: 0.76rem; }
-      }
-
-      @media (max-width: 1220px) {
-        .oasis-cta-buzon .cta-txt { display: none; }
-        .oasis-cta-buzon::after { content: "Buzón"; }
-      }
-
-      .oasis-utility-bar {
-        display: none;
-        border-top: 1px solid var(--oh-border);
-        background: var(--oh-soft);
-        padding: 12px 20px;
-      }
-      .oasis-utility-bar.open {
-        display: block;
-        animation: oh-slide 0.2s ease;
-      }
-      @keyframes oh-slide {
-        from { opacity: 0; transform: translateY(-6px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .oasis-utility-inner { max-width: 900px; margin: 0 auto; }
-      .oasis-quick-search-box { position: relative; }
-      .oasis-quick-search-input {
-        width: 100%;
-        padding: 10px 16px 10px 40px;
-        border-radius: 12px;
-        border: 1.5px solid #cbd5e1;
-        background: #ffffff;
-        font-family: inherit;
-        font-size: 0.92rem;
-        color: var(--oh-text);
-      }
-      .oasis-quick-search-input:focus {
-        border-color: var(--oh-burgundy);
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(122, 14, 25, 0.12);
-      }
-      .oasis-quick-search-ico {
-        position: absolute;
-        left: 14px;
-        top: 50%;
-        transform: translateY(-50%);
-        pointer-events: none;
-        color: var(--oh-muted);
-      }
-      .oasis-search-results {
-        margin-top: 8px;
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 8px;
-        max-height: 240px;
-        overflow-y: auto;
-      }
-      .oasis-search-results a {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        background: #ffffff;
-        border: 1px solid var(--oh-border);
-        border-radius: 10px;
-        text-decoration: none;
-        color: var(--oh-text);
-        font-size: 0.84rem;
-        font-weight: 700;
-      }
-      .oasis-search-results a:hover {
-        border-color: var(--oh-burgundy);
-        color: var(--oh-burgundy);
-        background: #fdf2f3;
-      }
-      .oasis-a11y-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .oasis-a11y-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-      .oasis-a11y-btn {
-        padding: 7px 14px;
-        border-radius: 8px;
-        border: 1px solid #cbd5e1;
-        background: #ffffff;
-        color: var(--oh-text);
-        font-family: inherit;
-        font-size: 0.84rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      .oasis-a11y-btn:hover { border-color: var(--oh-burgundy); color: var(--oh-burgundy); }
-      .oasis-a11y-btn.active { background: var(--oh-burgundy); color: #ffffff; border-color: var(--oh-burgundy); }
-
-      /* ===== MODAL LOGIN COMISIÓN DIRECTIVA ===== */
-      .oasis-cd-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 17, 21, 0.65);
-        backdrop-filter: blur(4px);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        z-index: 9999;
-        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      }
-      .oasis-cd-backdrop.open { display: flex; }
-      .oasis-cd-modal {
-        width: 100%;
-        max-width: 420px;
-        background: #ffffff;
-        color: #1c1e21;
-        border-radius: 18px;
-        border-top: 5px solid #7a0e19;
-        padding: 24px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-        position: relative;
-        animation: oh-slide 0.2s ease;
-      }
-      .oasis-cd-modal * { box-sizing: border-box; }
-      .oasis-cd-close {
-        position: absolute;
-        top: 14px;
-        right: 14px;
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        border: 1px solid #e5e7eb;
-        background: #f8f9fa;
-        color: #525860;
-        font-size: 1rem;
-        font-weight: 800;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .oasis-cd-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
-      .oasis-cd-eyebrow {
-        display: inline-block;
-        font-size: 0.72rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: #0d6355;
-        background: #eaf4f2;
-        padding: 4px 10px;
-        border-radius: 999px;
-        margin-bottom: 10px;
-      }
-      .oasis-cd-modal h3 {
-        margin: 0 0 6px;
-        font-family: "Outfit", sans-serif;
-        font-size: 1.3rem;
-        color: #1c1e21;
-      }
-      .oasis-cd-modal p {
-        margin: 0 0 18px;
-        font-size: 0.88rem;
-        color: #525860;
-        line-height: 1.45;
-      }
-      .oasis-cd-label {
-        display: block;
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: #1c1e21;
-        margin-bottom: 6px;
-      }
-      .oasis-cd-field {
-        width: 100%;
-        padding: 11px 12px;
-        border-radius: 10px;
-        border: 1.5px solid #d1d5db;
-        background: #f9fafb;
-        color: #1c1e21;
-        font-family: inherit;
-        font-size: 0.92rem;
-        margin-bottom: 14px;
-      }
-      .oasis-cd-field:focus {
-        outline: none;
-        border-color: #7a0e19;
-        background: #ffffff;
-        box-shadow: 0 0 0 3px rgba(122, 14, 25, 0.12);
-      }
-      .oasis-cd-submit {
-        width: 100%;
-        padding: 12px;
-        border-radius: 10px;
-        border: 0;
-        background: #7a0e19;
-        color: #ffffff;
-        font-family: inherit;
-        font-size: 0.92rem;
-        font-weight: 800;
-        cursor: pointer;
-        transition: background 0.18s ease;
-      }
-      .oasis-cd-submit:hover { background: #5c0912; }
-      .oasis-cd-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-      .oasis-cd-logout {
-        width: 100%;
-        padding: 11px;
-        border-radius: 10px;
-        border: 1.5px solid #d1d5db;
-        background: #ffffff;
-        color: #1c1e21;
-        font-family: inherit;
-        font-size: 0.9rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      .oasis-cd-logout:hover { border-color: #7a0e19; color: #7a0e19; background: #fdf2f3; }
-      .oasis-cd-error {
-        margin-top: 10px;
-        font-size: 0.84rem;
-        font-weight: 700;
-        color: #b91c1c;
-        min-height: 18px;
-      }
-      .oasis-cd-profile-box {
-        background: #f8f9fa;
-        border: 1px solid #e5e7eb;
-        border-left: 4px solid #0d6355;
-        border-radius: 12px;
-        padding: 14px;
-        margin-bottom: 16px;
-        font-size: 0.88rem;
-      }
-      .oasis-cd-profile-box strong { display: block; font-size: 1rem; color: #1c1e21; margin-bottom: 2px; }
-      .oasis-cd-profile-box span { color: #525860; font-size: 0.82rem; }
-
-      .oasis-menu-toggle {
-        display: none;
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        border: 1px solid var(--oh-border);
-        background: #ffffff;
-        color: var(--oh-burgundy);
-        font-size: 1.15rem;
-        font-weight: 800;
-        cursor: pointer;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        flex-shrink: 0;
-      }
-      .oasis-sr-only, .of-sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-
-      @media (max-width: 1200px) {
-        .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
-        .oasis-h-brand span { display: none; }
-        .oasis-cd-btn .cd-txt { display: none; }
-        .oasis-nav {
-          display: none;
-          position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
-          width: 100%;
-          max-width: 100%;
-          background: #ffffff;
-          border-top: 1px solid var(--oh-border);
-          border-bottom: 2px solid var(--oh-burgundy);
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
-          padding: 12px 16px 22px;
-          max-height: calc(100vh - 68px);
-          overflow-y: auto;
-          overflow-x: hidden;
-          justify-content: flex-start;
-        }
-        .oasis-nav.open { display: block; animation: oh-slide 0.2s ease; }
-        .oasis-nav-list {
-          flex-direction: column;
-          align-items: stretch;
-          gap: 4px;
-          width: 100%;
-        }
-        .oasis-nav-item { width: 100%; min-width: 0; }
-        .oasis-nav-link {
-          width: 100%;
-          justify-content: space-between;
-          padding: 11px 10px;
-          font-size: 0.95rem;
-          white-space: normal;
-        }
-        .oasis-dropdown,
-        .oasis-dropdown.cols-2 {
-          position: static;
-          width: auto;
-          min-width: 0;
-          max-width: 100%;
-          display: none;
-          grid-template-columns: 1fr;
-          box-shadow: none;
-          border: 0;
-          border-left: 3px solid var(--oh-burgundy);
-          border-radius: 0;
-          margin: 4px 0 8px 10px;
-          padding: 4px 0 4px 10px;
-          opacity: 1;
-          visibility: visible;
-          transform: none;
-        }
-        .oasis-dropdown.green-accent { border-left-color: var(--oh-green); }
-        .oasis-nav-item.open > .oasis-dropdown { display: grid; }
-      }
-
-      @media (max-width: 768px) {
-        .oasis-header-inner { padding: 8px 10px; gap: 6px; }
-        .oasis-h-logo img { height: 30px; }
-        .oasis-h-brand strong { font-size: 0.82rem; }
-        .oasis-h-actions { gap: 4px; }
-        .oasis-icon-btn { width: 30px; height: 30px; font-size: 0.78rem; }
-        .oasis-cd-btn {
-          width: 30px;
-          height: 30px;
-          padding: 0;
-          border: 1px solid var(--oh-border);
-          background: #ffffff;
-          box-shadow: none;
-        }
-        .oasis-cd-btn.oasis-edit-btn {
-          background: #eaf4f2;
-          border-color: var(--oh-green);
-          color: var(--oh-green);
-        }
-        .oasis-cd-btn .cd-txt { display: none; }
-        .oasis-cta-buzon { padding: 6px 8px; font-size: 0.72rem; }
-        .oasis-menu-toggle {
-          display: inline-flex !important;
-          visibility: visible !important;
-          opacity: 1 !important;
-          width: 32px;
-          height: 32px;
-          font-size: 1.05rem;
-        }
-
-        main [style*="grid-template-columns"],
-        section [style*="grid-template-columns"] {
-          grid-template-columns: 1fr !important;
-        }
-      }
-
-      @media (max-width: 400px) {
-        .oasis-h-brand strong { font-size: 0.74rem; }
-        .oasis-cta-buzon .cta-txt { display: none; }
-        .oasis-cta-buzon::after { content: "Buzón"; }
-      }
-
-      /* ===== FOOTER / PIE DE PÁGINA ===== */
-      .oasis-footer {
-        --of-burgundy: #7a0e19;
-        --of-burgundy-hover: #991321;
-        --of-emerald: #0d6355;
-        --of-emerald-hover: #117a69;
-        --of-bg: #16171b;
-        --of-surface: #212228;
-        --of-border: rgba(255, 255, 255, 0.14);
-        --of-text: #ffffff;
-        --of-muted: #d1d5db;
-
-        font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: var(--of-bg) !important;
-        color: var(--of-text) !important;
-        width: 100%;
-        position: relative;
-        margin: 0;
-        border-top: 4px solid var(--of-burgundy);
-        overflow-x: clip;
-      }
-
-      .oasis-footer *,
-      .oasis-footer *::before,
-      .oasis-footer *::after {
-        box-sizing: border-box;
-      }
-
-      .oasis-footer h2,
-      .oasis-footer h3 {
-        font-family: "Outfit", "Inter", "Plus Jakarta Sans", sans-serif;
-        color: #ffffff !important;
-      }
-
-      .oasis-footer a:focus-visible,
-      .oasis-footer button:focus-visible {
-        outline: 3px solid #f59e0b;
-        outline-offset: 2px;
-        border-radius: 6px;
-      }
-
-      .oasis-footer-inner {
-        max-width: 1240px;
-        margin: 0 auto;
-        padding: 52px 24px 28px;
-      }
-
-      .oasis-footer-grid {
-        display: grid;
-        grid-template-columns: 1.35fr 1fr 1fr 1fr;
-        gap: 34px;
-        margin-bottom: 36px;
-      }
-
-      .oasis-f-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 14px;
-        text-decoration: none !important;
-      }
-      .oasis-f-brand img {
-        max-height: 46px;
-        width: auto;
-        border-radius: 10px;
-        display: block;
-      }
-      .oasis-f-brand-title {
-        margin: 0;
-        font-size: 1.1rem;
-        font-weight: 800;
-        color: #ffffff !important;
-        letter-spacing: 0.02em;
-        line-height: 1.15;
-      }
-      .oasis-f-brand-sub {
-        display: block;
-        font-size: 0.78rem;
-        color: #9eead9 !important;
-        font-weight: 700;
-      }
-      .oasis-f-desc {
-        font-size: 0.87rem;
-        line-height: 1.6;
-        color: var(--of-muted) !important;
-        margin: 0 0 16px;
-      }
-
-      .oasis-f-sede {
-        font-size: 0.84rem;
-        color: #f3f4f6 !important;
-        line-height: 1.55;
-        padding: 14px 16px;
-        background: var(--of-surface);
-        border: 1px solid var(--of-border);
-        border-left: 4px solid var(--of-emerald);
-        border-radius: 12px;
-      }
-      .oasis-f-sede-row { margin: 0 0 6px 0; }
-      .oasis-f-sede-row:last-child { margin-bottom: 0; }
-      .oasis-f-sede a {
-        color: #86efac !important;
-        text-decoration: underline !important;
-        text-underline-offset: 3px;
-        font-weight: 700;
-      }
-      .oasis-f-sede a:hover { color: #ffffff !important; }
-
-      .oasis-f-copy-btn {
-        background: #2b3a3a;
-        border: 1px solid #4b6363;
-        color: #9eead9 !important;
-        font-family: inherit;
-        font-size: 0.76rem;
-        font-weight: 700;
-        padding: 3px 9px;
-        border-radius: 6px;
-        cursor: pointer;
-        margin-left: 6px;
-        transition: background 0.16s ease, color 0.16s ease;
-      }
-      .oasis-f-copy-btn:hover {
-        background: var(--of-emerald);
-        border-color: var(--of-emerald);
-        color: #ffffff !important;
-      }
-
-      .oasis-f-live {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: #e5e7eb;
-        margin-bottom: 6px;
-      }
-      .oasis-f-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #ef4444;
-        display: inline-block;
-        flex-shrink: 0;
-      }
-      .oasis-f-dot.open {
-        background: #22c55e;
-        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
-      }
-      .oasis-f-dot.amber {
-        background: #f59e0b;
-        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
-      }
-
-      .oasis-f-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 16px;
-      }
-      .oasis-footer a.oasis-f-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 9px 17px;
-        border-radius: 999px;
-        font-size: 0.84rem;
-        font-weight: 700;
-        text-decoration: none !important;
-        color: #ffffff !important;
-        background: var(--of-emerald) !important;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        transition: background 0.18s ease, transform 0.18s ease;
-      }
-      .oasis-footer a.oasis-f-pill.burgundy { background: var(--of-burgundy) !important; }
-      .oasis-footer a.oasis-f-pill:hover {
-        background: var(--of-emerald-hover) !important;
-        transform: translateY(-2px);
-      }
-      .oasis-footer a.oasis-f-pill.burgundy:hover {
-        background: var(--of-burgundy-hover) !important;
-      }
-
-      .oasis-f-col h3 {
-        font-size: 0.8rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #ffffff !important;
-        margin: 0 0 14px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid var(--of-border);
-      }
-      .oasis-f-links {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: grid;
-        gap: 9px;
-      }
-      .oasis-f-links a {
-        color: #e5e7eb !important;
-        text-decoration: none !important;
-        font-size: 0.87rem;
-        font-weight: 500;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 3px 0;
-        transition: color 0.16s ease, transform 0.16s ease;
-      }
-      .oasis-f-links a .of-link-txt {
-        border-bottom: 1px solid transparent;
-        transition: border-color 0.16s ease;
-      }
-      .oasis-f-links a:hover {
-        color: #ffffff !important;
-        transform: translateX(4px);
-      }
-      .oasis-f-links a:hover .of-link-txt {
-        border-bottom-color: rgba(255, 255, 255, 0.5);
-      }
-
-      .oasis-footer-bottom {
-        border-top: 1px solid var(--of-border);
-        padding-top: 20px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        font-size: 0.82rem;
-        color: var(--of-muted) !important;
-      }
-      .oasis-f-bottom-right {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 16px;
-      }
-      .oasis-f-legal { display: flex; flex-wrap: wrap; gap: 16px; }
-      .oasis-f-legal a {
-        color: #e5e7eb !important;
-        text-decoration: underline !important;
-        text-underline-offset: 3px;
-        text-decoration-color: rgba(255, 255, 255, 0.35) !important;
-      }
-      .oasis-f-legal a:hover {
-        color: #ffffff !important;
-        text-decoration-color: #ffffff !important;
-      }
-
-      .oasis-f-top-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 7px 14px;
-        border-radius: 999px;
-        background: var(--of-surface);
-        border: 1px solid var(--of-border);
-        color: #ffffff !important;
-        font-family: inherit;
-        font-size: 0.8rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-      }
-      .oasis-f-top-btn:hover {
-        background: var(--of-burgundy);
-        border-color: var(--of-burgundy);
-        transform: translateY(-2px);
-      }
-
-      .oasis-f-toast {
-        position: fixed;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%) translateY(16px);
-        background: #111318;
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        padding: 10px 20px;
-        border-radius: 999px;
-        font-size: 0.85rem;
-        font-weight: 700;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease, transform 0.2s ease;
-        z-index: 10000;
-      }
-      .oasis-f-toast.show {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-      }
-
-      @media (max-width: 980px) {
-        .oasis-footer-grid { grid-template-columns: 1fr 1fr; }
-      }
-      @media (max-width: 600px) {
-        .oasis-footer-grid { grid-template-columns: 1fr; gap: 28px; }
-        .oasis-footer-inner { padding: 40px 20px 24px; }
-        .oasis-footer-bottom { flex-direction: column; align-items: flex-start; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .oasis-h-logo,
-        .oasis-nav-link,
-        .oasis-caret,
-        .oasis-dropdown,
-        .oasis-dropdown a,
-        .oasis-icon-btn,
-        .oasis-cd-btn,
-        .oasis-cta-buzon,
-        .oasis-f-links a,
-        .oasis-f-links a .of-link-txt,
-        .oasis-footer a.oasis-f-pill,
-        .oasis-f-copy-btn,
-        .oasis-f-top-btn,
-        .oasis-f-toast { transition: none; }
-        .oasis-utility-bar.open,
-        .oasis-nav.open,
-        .oasis-cd-modal { animation: none; }
-      }
-    `;
-    document.head.appendChild(style);
+function sanitizeUrl(raw) {
+  const val = String(raw || "").trim();
+  if (!val) return "";
+  try {
+    const u = new URL(val);
+    if (u.protocol === "https:" || u.protocol === "http:") return u.toString();
+    return "";
+  } catch {
+    return "";
   }
+}
 
-  // ===== NORMALIZACIÓN DE RUTA =====
-  function normalizePageSlug(rawPath) {
-    const clean = String(rawPath || "")
-      .split("?")[0]
-      .split("#")[0]
-      .replace(/\/+$/, "");
-    const last = (clean.split("/").pop() || "index.html").toLowerCase();
-    return last.endsWith(".html") ? last.slice(0, -5) : last;
+async function redisCommand(command) {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) throw new Error("Faltan variables de Upstash Redis en Vercel");
+
+  const res = await fetch(`${url}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(command)
+  });
+  const data = await res.json();
+  if (!res.ok || data.error) throw new Error(data.error || "Error en Upstash Redis");
+  return data.result;
+}
+
+function parseList(raw) {
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw;
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
   }
+}
 
-  const currentSlug = normalizePageSlug(window.location.pathname || "index.html");
+// --- BUZÓN FTA ---
+async function readBuzonItems() {
+  const raw = await redisCommand(["GET", KEY_BUZON]);
+  return parseList(raw);
+}
 
-  // ===== CONTRATO DE SESIÓN UNIFICADO =====
-  function normalizeSession(rawSession) {
-    if (!rawSession || typeof rawSession !== "object") return null;
-    const memberSrc =
-      rawSession.member && typeof rawSession.member === "object"
-        ? rawSession.member
-        : rawSession.user && typeof rawSession.user === "object"
-        ? rawSession.user
-        : rawSession;
+async function writeBuzonItems(items) {
+  await redisCommand(["SET", KEY_BUZON, JSON.stringify(items)]);
+  return items;
+}
 
-    const id = Number(memberSrc.id ?? memberSrc.memberId ?? rawSession.memberId);
-    if (!Number.isFinite(id) || id <= 0) return null;
+function defaultSaeData() {
+  return {
+    convocatorias: [],
+    tutorias: { status: "soon", note: "" },
+    faqs: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
 
-    const pin = String(
-      rawSession.pin ??
-        memberSrc.pin ??
-        sessionStorage.getItem("oasis_cd_pin") ??
-        localStorage.getItem("oasis_cd_pin") ??
-        ""
-    ).trim();
-
+async function readSaeData() {
+  const raw = await redisCommand(["GET", KEY_SAE]);
+  if (!raw) return defaultSaeData();
+  try {
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
     return {
-      member: {
-        id,
-        name: String(memberSrc.name || `Miembro ${id}`).trim(),
-        role: String(memberSrc.role || "cd").trim(),
-        area: String(memberSrc.area || "Comisión Directiva").trim(),
+      convocatorias: Array.isArray(parsed?.convocatorias) ? parsed.convocatorias : [],
+      tutorias: {
+        status: ["soon", "open", "closed"].includes(parsed?.tutorias?.status)
+          ? parsed.tutorias.status
+          : "soon",
+        note: String(parsed?.tutorias?.note || "")
       },
-      pin,
+      faqs: Array.isArray(parsed?.faqs) ? parsed.faqs : [],
+      updatedBy: parsed?.updatedBy || null,
+      updatedAt: parsed?.updatedAt || null
     };
+  } catch {
+    return defaultSaeData();
   }
+}
 
-  function readStoredSession() {
-    for (const store of [localStorage, sessionStorage]) {
-      for (const key of [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasisUser"]) {
-        try {
-          const raw = store.getItem(key);
-          if (!raw) continue;
-          const normalized = normalizeSession(JSON.parse(raw));
-          if (normalized) return normalized;
-        } catch (_) {}
+async function writeSaeData(data, member) {
+  const clean = {
+    convocatorias: Array.isArray(data.convocatorias) ? data.convocatorias : [],
+    tutorias: {
+      status: ["soon", "open", "closed"].includes(data.tutorias?.status)
+        ? data.tutorias.status
+        : "soon",
+      note: String(data.tutorias?.note || "").trim()
+    },
+    faqs: Array.isArray(data.faqs) ? data.faqs : [],
+    updatedBy: member.name,
+    updatedAt: new Date().toISOString()
+  };
+  await redisCommand(["SET", KEY_SAE, JSON.stringify(clean)]);
+  return clean;
+}
+
+function defaultAmbData() {
+  return {
+    campanias: [],
+    metricas: { puntos: "", estado: "", nota: "" },
+    emprendimientos: [],
+    faqs: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+async function readAmbData() {
+  const raw = await redisCommand(["GET", KEY_AMB]);
+  if (!raw) return defaultAmbData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return {
+      campanias: Array.isArray(p?.campanias) ? p.campanias : [],
+      metricas: {
+        puntos: String(p?.metricas?.puntos || ""),
+        estado: String(p?.metricas?.estado || ""),
+        nota: String(p?.metricas?.nota || "")
+      },
+      emprendimientos: Array.isArray(p?.emprendimientos) ? p.emprendimientos : [],
+      faqs: Array.isArray(p?.faqs) ? p.faqs : [],
+      updatedBy: p?.updatedBy || null,
+      updatedAt: p?.updatedAt || null
+    };
+  } catch {
+    return defaultAmbData();
+  }
+}
+
+async function writeAmbData(data, member) {
+  const clean = {
+    campanias: Array.isArray(data.campanias) ? data.campanias : [],
+    metricas: {
+      puntos: String(data.metricas?.puntos || "").trim(),
+      estado: String(data.metricas?.estado || "").trim(),
+      nota: String(data.metricas?.nota || "").trim()
+    },
+    emprendimientos: Array.isArray(data.emprendimientos) ? data.emprendimientos : [],
+    faqs: Array.isArray(data.faqs) ? data.faqs : [],
+    updatedBy: member.name,
+    updatedAt: new Date().toISOString()
+  };
+  await redisCommand(["SET", KEY_AMB, JSON.stringify(clean)]);
+  return clean;
+}
+
+function defaultPrensaData() {
+  return {
+    alerta: { active: false, tag: "", text: "", link: "" },
+    avisos: [],
+    faqs: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+async function readPrensaData() {
+  const raw = await redisCommand(["GET", KEY_PRENSA]);
+  if (!raw) return defaultPrensaData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return {
+      alerta: {
+        active: Boolean(p?.alerta?.active),
+        tag: String(p?.alerta?.tag || ""),
+        text: String(p?.alerta?.text || ""),
+        link: sanitizeUrl(p?.alerta?.link)
+      },
+      avisos: Array.isArray(p?.avisos) ? p.avisos : [],
+      faqs: Array.isArray(p?.faqs) ? p.faqs : [],
+      updatedBy: p?.updatedBy || null,
+      updatedAt: p?.updatedAt || null
+    };
+  } catch {
+    return defaultPrensaData();
+  }
+}
+
+async function writePrensaData(data, member) {
+  const clean = {
+    alerta: {
+      active: Boolean(data.alerta?.active),
+      tag: String(data.alerta?.tag || "").trim(),
+      text: String(data.alerta?.text || "").trim(),
+      link: sanitizeUrl(data.alerta?.link)
+    },
+    avisos: Array.isArray(data.avisos) ? data.avisos : [],
+    faqs: Array.isArray(data.faqs) ? data.faqs : [],
+    updatedBy: member.name,
+    updatedAt: new Date().toISOString()
+  };
+  await redisCommand(["SET", KEY_PRENSA, JSON.stringify(clean)]);
+  return clean;
+}
+
+function defaultActasData() {
+  return {
+    libro: { folio: "", sesionActiva: false, sesionFecha: "", sesionTemario: "" },
+    actas: [],
+    faqs: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+async function readActasData() {
+  const raw = await redisCommand(["GET", KEY_ACTAS]);
+  if (!raw) return defaultActasData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return {
+      libro: {
+        folio: String(p?.libro?.folio || ""),
+        sesionActiva: Boolean(p?.libro?.sesionActiva),
+        sesionFecha: String(p?.libro?.sesionFecha || ""),
+        sesionTemario: String(p?.libro?.sesionTemario || "")
+      },
+      actas: Array.isArray(p?.actas) ? p.actas : [],
+      faqs: Array.isArray(p?.faqs) ? p.faqs : [],
+      updatedBy: p?.updatedBy || null,
+      updatedAt: p?.updatedAt || null
+    };
+  } catch {
+    return defaultActasData();
+  }
+}
+
+async function writeActasData(data, member) {
+  const clean = {
+    libro: {
+      folio: String(data.libro?.folio || "").trim(),
+      sesionActiva: Boolean(data.libro?.sesionActiva),
+      sesionFecha: String(data.libro?.sesionFecha || "").trim(),
+      sesionTemario: String(data.libro?.sesionTemario || "").trim()
+    },
+    actas: Array.isArray(data.actas) ? data.actas : [],
+    faqs: Array.isArray(data.faqs) ? data.faqs : [],
+    updatedBy: member.name,
+    updatedAt: new Date().toISOString()
+  };
+  await redisCommand(["SET", KEY_ACTAS, JSON.stringify(clean)]);
+  return clean;
+}
+
+function defaultRecData() {
+  return {
+    agenda: [],
+    convocatoria: { active: false, tag: "", text: "", link: "" },
+    faqs: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+async function readRecData() {
+  const raw = await redisCommand(["GET", KEY_REC]);
+  if (!raw) return defaultRecData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return {
+      agenda: Array.isArray(p?.agenda) ? p.agenda : [],
+      convocatoria: {
+        active: Boolean(p?.convocatoria?.active),
+        tag: String(p?.convocatoria?.tag || ""),
+        text: String(p?.convocatoria?.text || ""),
+        link: sanitizeUrl(p?.convocatoria?.link)
+      },
+      faqs: Array.isArray(p?.faqs) ? p.faqs : [],
+      updatedBy: p?.updatedBy || null,
+      updatedAt: p?.updatedAt || null
+    };
+  } catch {
+    return defaultRecData();
+  }
+}
+
+async function writeRecData(data, member) {
+  const clean = {
+    agenda: Array.isArray(data.agenda) ? data.agenda : [],
+    convocatoria: {
+      active: Boolean(data.convocatoria?.active),
+      tag: String(data.convocatoria?.tag || "").trim(),
+      text: String(data.convocatoria?.text || "").trim(),
+      link: sanitizeUrl(data.convocatoria?.link)
+    },
+    faqs: Array.isArray(data.faqs) ? data.faqs : [],
+    updatedBy: member.name,
+    updatedAt: new Date().toISOString()
+  };
+  await redisCommand(["SET", KEY_REC, JSON.stringify(clean)]);
+  return clean;
+}
+
+// --- FÓRMULA EJECUTIVA ---
+function defaultFormulaData() {
+  return {
+    resoluciones: [
+      {
+        id: "res-01-2026",
+        title: "Resolución Conjunta N.º 01/2026",
+        fecha: "25 nov 2026",
+        tipo: "conjunta",
+        estado: "Vigente",
+        firmantes: "Luciano José Villarreal y Florencia Abigail Salguero",
+        resumen: "Lineamientos Directivos y Compromisos de Gestión para las Secretarías del CEFTA.",
+        texto:
+          "Art. 1º y 2º: Aprueba los lineamientos de cumplimiento obligatorio para todas las Secretarías de Área bajo coordinación de Presidencia y Secretaría General.\nArt. 3º: Plan Anual de Trabajo dentro de los primeros 25 días e Informe de Avance mensual o trimestral.\nArt. 4º: Asistencia y participación puntual en reuniones de gabinete.\nArt. 5º: Remisión a Secretaría de Actas dentro de las 48 hs.\nArt. 6º: Toda compra o gasto requiere aval escrito de Presidencia o Secretaría General + autorización de Finanzas + comprobante fiscal.\nArt. 7º y 8º: Cuentas digitales, carpetas y bienes son patrimonio inalienable del CEFTA.\nArt. 9º y 10º: Seguimiento periódico de metas y conformidad de cada titular.",
+        link: ""
+      },
+      {
+        id: "res-02-2026",
+        title: "Resolución Interna de Comisión Directiva N.º 02/2026",
+        fecha: "09 dic 2026",
+        tipo: "cd",
+        estado: "Vigente",
+        firmantes: "Luciano José Villarreal y Florencia Abigail Salguero",
+        resumen: "Conducción transitoria de la Secretaría de Asuntos Estudiantiles a cargo de Presidencia y Secretaría General.",
+        texto:
+          "Art. 1º: Encomendar de manera transitoria la conducción, gestión y despacho de los asuntos correspondientes a la Secretaría de Asuntos Estudiantiles a la Presidencia y a la Secretaría General del CEFTA.\nArt. 2º: Registrar la medida en el Libro de Actas de la Comisión Directiva y comunicar por vías oficiales.\nArt. 3º: Comuníquese, publíquese y archívese.",
+        link: ""
+      },
+      {
+        id: "res-03-2026",
+        title: "Resolución Conjunta N.º 03/2026",
+        fecha: "09 dic 2026",
+        tipo: "conjunta",
+        estado: "Vigente",
+        firmantes: "Luciano José Villarreal y Florencia Abigail Salguero",
+        resumen: "Creación de la Subcomisión de Recreación y Cultura y designación de Coordinadora (Chiara Di Forte Reusa).",
+        texto:
+          "Art. 1º y 2º: Crea la Subcomisión de Recreación y Cultura (Art. 21º inc. f del Estatuto), dependiente de la Secretaría de Recreación y Cultura.\nArt. 3º: Designa a Chiara Di Forte Reusa (DNI N.º 49.687.346) como Coordinadora, sin integración como miembro electo de CD.\nArt. 4º: Vigencia hasta el fin del mandato o disposición de CD.\nArt. 5º: Protocolícese, comuníquese a autoridades de la FTA y Bienestar Estudiantil UPC.",
+        link: ""
       }
-    }
-    return null;
-  }
+    ],
+    proyectos: [],
+    novedades: [],
+    aviso: { activo: false, texto: "", link: "" },
+    updatedBy: null,
+    updatedAt: null
+  };
+}
 
-  const sessionListeners = new Set();
+function normalizeFormulaData(p) {
+  const src = p && typeof p === "object" ? p : {};
+  const resoluciones = Array.isArray(src.resoluciones)
+    ? src.resoluciones.map((r) => ({
+        id: String(r.id || "").trim(),
+        title: String(r.title || "").trim(),
+        fecha: String(r.fecha || "").trim(),
+        tipo: r.tipo === "cd" ? "cd" : "conjunta",
+        estado: ["Vigente", "Modificada", "Derogada"].includes(r.estado) ? r.estado : "Vigente",
+        firmantes: String(r.firmantes || "").trim(),
+        resumen: String(r.resumen || "").trim(),
+        texto: String(r.texto || "").trim(),
+        link: sanitizeUrl(r.link)
+      }))
+    : defaultFormulaData().resoluciones;
 
-  function getSession() {
-    return readStoredSession();
-  }
+  const proyectos = Array.isArray(src.proyectos)
+    ? src.proyectos.map((x) => ({
+        id: String(x.id || "").trim(),
+        title: String(x.title || "").trim(),
+        estado: ["En idea", "En curso", "Finalizado"].includes(x.estado) ? x.estado : "En curso",
+        area: String(x.area || "").trim(),
+        desc: String(x.desc || "").trim(),
+        link: sanitizeUrl(x.link)
+      }))
+    : [];
 
-  function getMemberInfo(session = getSession()) {
-    const norm = normalizeSession(session);
-    return norm ? norm.member : null;
-  }
+  const novedades = Array.isArray(src.novedades)
+    ? src.novedades.map((n) => ({
+        id: String(n.id || "").trim(),
+        title: String(n.title || "").trim(),
+        fecha: String(n.fecha || "").trim(),
+        categoria: ["Comunicado", "Reunión", "Convocatoria", "Urgente"].includes(n.categoria)
+          ? n.categoria
+          : "Comunicado",
+        texto: String(n.texto || "").trim(),
+        link: sanitizeUrl(n.link),
+        destacada: Boolean(n.destacada)
+      }))
+    : [];
 
-  function getMemberId(session = getSession()) {
-    const info = getMemberInfo(session);
-    return info ? info.id : NaN;
-  }
-
-  function getPin(session = getSession()) {
-    const norm = normalizeSession(session);
-    return norm ? norm.pin : "";
-  }
-
-  function canEdit(allowedIds, session = getSession()) {
-    const id = getMemberId(session);
-    if (!Number.isFinite(id)) return false;
-    if (allowedIds instanceof Set) return allowedIds.has(id);
-    if (Array.isArray(allowedIds)) return allowedIds.map(Number).includes(id);
-    return EXEC_IDS.has(id);
-  }
-
-  function isExec(session = getSession()) {
-    return canEdit(EXEC_IDS, session);
-  }
-
-  function canViewBuzon(session = getSession()) {
-    return canEdit(BUZON_VIEWERS, session);
-  }
-
-  function emitSessionChange(session) {
-    const normalized = normalizeSession(session);
-    sessionListeners.forEach((fn) => {
-      try { fn(normalized); } catch (_) {}
-    });
-    window.dispatchEvent(new CustomEvent("oasis:session-change", { detail: normalized }));
-  }
-
-  function setSession(rawSession) {
-    const normalized = normalizeSession(rawSession);
-    try {
-      if (normalized) {
-        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(normalized));
-        if (normalized.pin) {
-          sessionStorage.setItem("oasis_cd_pin", normalized.pin);
-          localStorage.setItem("oasis_cd_pin", normalized.pin);
-        }
-      } else {
-        for (const key of [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasisUser", "oasis_cd_pin"]) {
-          localStorage.removeItem(key);
-          sessionStorage.removeItem(key);
-        }
-      }
-    } catch (_) {}
-    updateCdUI();
-    emitSessionChange(normalized);
-  }
-
-  function clearSession() {
-    setSession(null);
-  }
-
-  function onSessionChange(callback, { immediate = true } = {}) {
-    if (typeof callback !== "function") return () => {};
-    sessionListeners.add(callback);
-    if (immediate) {
-      try { callback(getSession()); } catch (_) {}
-    }
-    return () => sessionListeners.delete(callback);
-  }
-
-  function trapFocus(e, container) {
-    if (e.key !== "Tab" || !container) return;
-    const focusables = container.querySelectorAll(
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    );
-    const visible = Array.from(focusables).filter((el) => el.offsetParent !== null);
-    if (!visible.length) return;
-    const first = visible[0];
-    const last = visible[visible.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-
-  // 3. HTML del Header
-  const headerHTML = `
-    <header class="oasis-header-wrap" id="oasis-header">
-      <div class="oasis-header-inner">
-        <a href="index.html" class="oasis-h-logo" aria-label="CEFTA OASIS — Volver a la página de inicio">
-          <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="">
-          <div class="oasis-h-brand">
-            <strong>CEFTA OASIS</strong>
-            <span>FTA • UPC 2026–2027</span>
-          </div>
-        </a>
-
-        <nav class="oasis-nav" id="oasis-nav" aria-label="Navegación principal del portal">
-          <ul class="oasis-nav-list">
-            <li class="oasis-nav-item"><a href="index.html" class="oasis-nav-link">Inicio</a></li>
-            <li class="oasis-nav-item">
-              <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-institucional">
-                Institucional <span class="oasis-caret" aria-hidden="true">▾</span>
-              </button>
-              <ul class="oasis-dropdown cols-2" id="dd-institucional">
-                <li><a href="formula-ejecutiva.html"><span class="oasis-dd-ico" aria-hidden="true">🏛️</span><span class="oasis-dd-text"><strong>Fórmula Ejecutiva</strong><small>Presidencia, Sec. General y resoluciones</small></span></a></li>
-                <li><a href="calendario-de-oficina.html"><span class="oasis-dd-ico" aria-hidden="true">🗓️</span><span class="oasis-dd-text"><strong>Calendario de oficina</strong><small>Horarios de guardia y trámites</small></span></a></li>
-                <li><a href="cuerpo-de-delegados.html"><span class="oasis-dd-ico" aria-hidden="true">🤝</span><span class="oasis-dd-text"><strong>Cuerpo de Delegados</strong><small>Representación por carrera y curso</small></span></a></li>
-                <li><a href="asamblea-general.html"><span class="oasis-dd-ico" aria-hidden="true">📣</span><span class="oasis-dd-text"><strong>Asamblea General</strong><small>Órgano soberano de estudiantes</small></span></a></li>
-                <li><a href="estatuto-y-transparencia.html"><span class="oasis-dd-ico" aria-hidden="true">📜</span><span class="oasis-dd-text"><strong>Estatuto y transparencia</strong><small>Articulado oficial y descargas</small></span></a></li>
-                <li><a href="noticias-y-novedades.html"><span class="oasis-dd-ico" aria-hidden="true">📰</span><span class="oasis-dd-text"><strong>Noticias y novedades</strong><small>Comunicados y anuncios recientes</small></span></a></li>
-                <li><a href="archivo-historico.html"><span class="oasis-dd-ico" aria-hidden="true">🕰️</span><span class="oasis-dd-text"><strong>Archivo Histórico</strong><small>Hitos y memoria institucional</small></span></a></li>
-              </ul>
-            </li>
-            <li class="oasis-nav-item">
-              <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-secretarias">
-                Secretarías <span class="oasis-caret" aria-hidden="true">▾</span>
-              </button>
-              <ul class="oasis-dropdown cols-2 green-accent" id="dd-secretarias">
-                <li><a href="asuntos-estudiantiles.html"><span class="oasis-dd-ico" aria-hidden="true">🎓</span><span class="oasis-dd-text"><strong>Asuntos Estudiantiles</strong><small>Becas, cursado y defensa gremial</small></span></a></li>
-                <li><a href="ambiente.html"><span class="oasis-dd-ico" aria-hidden="true">🌿</span><span class="oasis-dd-text"><strong>Ambiente</strong><small>Sustentabilidad y territorio</small></span></a></li>
-                <li><a href="prensa-y-difusion.html"><span class="oasis-dd-ico" aria-hidden="true">📢</span><span class="oasis-dd-text"><strong>Prensa y Difusión</strong><small>Comunicación oficial y redes</small></span></a></li>
-                <li><a href="finanzas.html"><span class="oasis-dd-ico" aria-hidden="true">💼</span><span class="oasis-dd-text"><strong>Finanzas</strong><small>Balances y control patrimonial</small></span></a></li>
-                <li><a href="actas.html"><span class="oasis-dd-ico" aria-hidden="true">🗂️</span><span class="oasis-dd-text"><strong>Actas</strong><small>Registro formal y archivo</small></span></a></li>
-                <li><a href="recreacion-y-cultura.html"><span class="oasis-dd-ico" aria-hidden="true">🎨</span><span class="oasis-dd-text"><strong>Recreación y Cultura</strong><small>Eventos, talleres y deporte</small></span></a></li>
-              </ul>
-            </li>
-            <li class="oasis-nav-item"><a href="ingreso-2027.html" class="oasis-nav-link">Ingreso 2027</a></li>
-            <li class="oasis-nav-item">
-              <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-sesiones">
-                Sesiones en vivo <span class="oasis-caret" aria-hidden="true">▾</span>
-              </button>
-              <ul class="oasis-dropdown" id="dd-sesiones">
-                <li><a href="votaciones-asambleas-generales.html"><span class="oasis-dd-ico" aria-hidden="true">🗳️</span><span class="oasis-dd-text"><strong>Asambleas Generales</strong><small>Tablero de votaciones en vivo</small></span></a></li>
-                <li><a href="votaciones-comision-directiva.html"><span class="oasis-dd-ico" aria-hidden="true">⚖️</span><span class="oasis-dd-text"><strong>Comisión Directiva</strong><small>Sesiones, quórum y mayoría</small></span></a></li>
-              </ul>
-            </li>
-            <li class="oasis-nav-item">
-              <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-vida">
-                Vida estudiantil <span class="oasis-caret" aria-hidden="true">▾</span>
-              </button>
-              <ul class="oasis-dropdown green-accent" id="dd-vida">
-                <li><a href="calendario-2027.html"><span class="oasis-dd-ico" aria-hidden="true">📅</span><span class="oasis-dd-text"><strong>Calendario 2027</strong><small>Fechas académicas y mesas</small></span></a></li>
-                <li><a href="carreras.html"><span class="oasis-dd-ico" aria-hidden="true">🧭</span><span class="oasis-dd-text"><strong>Carreras</strong><small>Oferta académica y planes</small></span></a></li>
-                <li><a href="reglamento-general-de-cursado.html"><span class="oasis-dd-ico" aria-hidden="true">📘</span><span class="oasis-dd-text"><strong>Reglamento de Cursado</strong><small>Condiciones y correlatividades</small></span></a></li>
-                <li><a href="bienestar-y-servicios.html"><span class="oasis-dd-ico" aria-hidden="true">🚌</span><span class="oasis-dd-text"><strong>Bienestar y servicios</strong><small>Becas, boleto y protocolo UPC</small></span></a></li>
-                <li><a href="feria-emprendedora.html"><span class="oasis-dd-ico" aria-hidden="true">🛍️</span><span class="oasis-dd-text"><strong>Feria Emprendedora</strong><small>Catálogo e inscripción</small></span></a></li>
-              </ul>
-            </li>
-            <li class="oasis-nav-item">
-              <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-herramientas">
-                Herramientas <span class="oasis-caret" aria-hidden="true">▾</span>
-              </button>
-              <ul class="oasis-dropdown cols-2" id="dd-herramientas">
-                <li><a href="guia-de-idiomas.html"><span class="oasis-dd-ico" aria-hidden="true">🗣️</span><span class="oasis-dd-text"><strong>Guía de idiomas</strong><small>Recursos y acreditación</small></span></a></li>
-                <li><a href="calculadora-de-asistencia.html"><span class="oasis-dd-ico" aria-hidden="true">🧮</span><span class="oasis-dd-text"><strong>Calculadora de asistencia</strong><small>Calculá tu % de regularidad</small></span></a></li>
-                <li><a href="simulador-avance-carrera.html"><span class="oasis-dd-ico" aria-hidden="true">📈</span><span class="oasis-dd-text"><strong>Simulador de avance</strong><small>Seguimiento de materias aprobadas</small></span></a></li>
-                <li><a href="portal-academico-y-apuntes.html"><span class="oasis-dd-ico" aria-hidden="true">📂</span><span class="oasis-dd-text"><strong>Banco de apuntes</strong><small>Bibliografía y programas</small></span></a></li>
-                <li><a href="biblioteca-del-centro.html"><span class="oasis-dd-ico" aria-hidden="true">📚</span><span class="oasis-dd-text"><strong>Biblioteca del Centro</strong><small>Préstamo de material físico</small></span></a></li>
-                <li><a href="colectivos.html"><span class="oasis-dd-ico" aria-hidden="true">🚏</span><span class="oasis-dd-text"><strong>Colectivos</strong><small>Líneas hacia la FTA</small></span></a></li>
-              </ul>
-            </li>
-          </ul>
-        </nav>
-
-        <div class="oasis-h-actions">
-          <button type="button" class="oasis-icon-btn" id="oh-btn-search" aria-label="Buscar sección en el portal" aria-expanded="false" aria-controls="oh-panel-search" title="Buscar en el portal">
-            <span aria-hidden="true">🔍</span>
-          </button>
-          <button type="button" class="oasis-icon-btn" id="oh-btn-a11y" aria-label="Opciones de accesibilidad y tamaño de texto" aria-expanded="false" aria-controls="oh-panel-a11y" title="Accesibilidad">
-            <span aria-hidden="true">Aa</span>
-          </button>
-          <a href="buzon-fta.html#bz-inbox" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-buzon-inbox" style="display:none;" title="Bandeja compartida del Buzón FTA">
-            <span aria-hidden="true">📥</span>
-            <span class="cd-txt">Bandeja</span>
-          </a>
-          <button type="button" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-edit-page" style="display:none;" title="Editar esta página">
-            <span aria-hidden="true">✏️</span>
-            <span class="cd-txt">Editar</span>
-          </button>
-          <button type="button" class="oasis-cd-btn" id="oh-btn-cd" title="Acceso Comisión Directiva">
-            <span aria-hidden="true">🔐</span>
-            <span class="cd-txt" id="oh-cd-btn-txt">Acceso CD</span>
-          </button>
-          <a href="buzon-fta.html" class="oasis-cta-buzon">
-            <span aria-hidden="true">📩</span>
-            <span class="cta-txt">Buzón FTA</span>
-          </a>
-          <button type="button" class="oasis-menu-toggle" id="oh-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="oasis-nav">
-            <span aria-hidden="true">☰</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="oasis-utility-bar" id="oh-panel-search" role="region" aria-label="Buscador rápido del portal">
-        <div class="oasis-utility-inner">
-          <div class="oasis-quick-search-box">
-            <label for="oh-search-input" class="oasis-sr-only">Buscar sección o herramienta del portal</label>
-            <span class="oasis-quick-search-ico" aria-hidden="true">🔍</span>
-            <input type="search" id="oh-search-input" class="oasis-quick-search-input" placeholder="¿Qué estás buscando? (ej: apuntes, becas, estatuto, colectivos, simulador...)">
-          </div>
-          <div class="oasis-search-results" id="oh-search-results" aria-live="polite"></div>
-        </div>
-      </div>
-
-      <div class="oasis-utility-bar" id="oh-panel-a11y" role="region" aria-label="Herramientas de accesibilidad">
-        <div class="oasis-utility-inner oasis-a11y-row">
-          <strong style="font-size:0.88rem; color:var(--oh-text);">Tamaño de lectura en el portal:</strong>
-          <div class="oasis-a11y-btns">
-            <button type="button" class="oasis-a11y-btn" data-font="100">Normal (100%)</button>
-            <button type="button" class="oasis-a11y-btn" data-font="112">Grande (112%)</button>
-            <button type="button" class="oasis-a11y-btn" data-font="125">Muy grande (125%)</button>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div class="oasis-cd-backdrop" id="oasis-cd-backdrop" role="dialog" aria-modal="true" aria-labelledby="oasis-cd-title">
-      <div class="oasis-cd-modal">
-        <button type="button" class="oasis-cd-close" id="oasis-cd-close" aria-label="Cerrar ventana">×</button>
-        <div id="oasis-cd-login-view">
-          <span class="oasis-cd-eyebrow">Comisión Directiva</span>
-          <h3 id="oasis-cd-title">Ingreso de perfil</h3>
-          <p>Seleccioná tu cargo e ingresá tu PIN individual para habilitar la edición en la web.</p>
-          <label class="oasis-cd-label" for="oasis-cd-select">Cargo / Secretaría</label>
-          <select id="oasis-cd-select" class="oasis-cd-field">
-            <option value="101">Presidencia — Luciano Villarreal</option>
-            <option value="102">Secretaría General — Florencia Salguero</option>
-            <option value="103">Asuntos Estudiantiles — Vacante</option>
-            <option value="104">Recreación y Cultura — Guillermo Sosa</option>
-            <option value="105">Ambiente — Giselle Echegaray</option>
-            <option value="106">Finanzas — Braian Boissonnet</option>
-            <option value="107">Prensa y Difusión — Abigail Gómez</option>
-            <option value="108">Actas — Melisa Robledo</option>
-          </select>
-          <label class="oasis-cd-label" for="oasis-cd-pin">PIN individual</label>
-          <input id="oasis-cd-pin" type="password" inputmode="numeric" class="oasis-cd-field" placeholder="Ingresá tu PIN">
-          <button type="button" class="oasis-cd-submit" id="oasis-cd-submit">Ingresar</button>
-          <div class="oasis-cd-error" id="oasis-cd-error"></div>
-        </div>
-        <div id="oasis-cd-session-view" style="display:none;">
-          <span class="oasis-cd-eyebrow">Sesión activa</span>
-          <h3>Perfil conectado</h3>
-          <p>Ya estás logueado dentro del portal web de O.A.S.I.S.</p>
-          <div class="oasis-cd-profile-box">
-            <strong id="oasis-cd-prof-name">—</strong>
-            <span id="oasis-cd-prof-area">—</span>
-          </div>
-          <button type="button" class="oasis-cd-logout" id="oasis-cd-logout">Cerrar sesión</button>
-        </div>
-      </div>
-    </div>
-  `;
-
-  // 4. HTML del Footer
-  const footerHTML = `
-    <footer class="oasis-footer" aria-label="Pie de página del Portal Estudiantil CEFTA OASIS">
-      <div class="oasis-footer-inner">
-        <div class="oasis-footer-grid">
-          <div>
-            <a href="index.html" class="oasis-f-brand" aria-label="CEFTA OASIS — Ir a la página principal">
-              <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="" loading="lazy">
-              <div>
-                <h2 class="oasis-f-brand-title">CEFTA • OASIS</h2>
-                <span class="oasis-f-brand-sub">Gestión 2026–2027</span>
-              </div>
-            </a>
-            <p class="oasis-f-desc">
-              Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC). Representación gremial, transparencia y comunidad activa.
-            </p>
-            <div class="oasis-f-sede">
-              <div class="oasis-f-live">
-                <span class="oasis-f-dot" id="of-office-dot" aria-hidden="true"></span>
-                <span id="of-office-status">Atención L a V: 9–12 y 14–17 hs (Córdoba)</span>
-              </div>
-              <p class="oasis-f-sede-row">
-                <span aria-hidden="true">📍 </span><strong>Sede FTA:</strong> Av. Cárcano 3590, Bº Chateau Carreras, Córdoba.
-                <button type="button" class="oasis-f-copy-btn" id="of-copy-addr">Copiar dirección</button>
-              </p>
-              <p class="oasis-f-sede-row">
-                <span aria-hidden="true">✉️ </span><strong>Correo oficial:</strong> <a href="mailto:centrodeestudiantes.fta@upc.edu.ar">centrodeestudiantes.fta@upc.edu.ar</a>
-                <button type="button" class="oasis-f-copy-btn" id="of-copy-mail">Copiar correo</button>
-              </p>
-              <p class="oasis-f-sede-row">
-                <span aria-hidden="true">🕒 </span><strong>Oficina:</strong> <a href="calendario-de-oficina.html">Ver calendario de oficina <span aria-hidden="true">→</span></a>
-              </p>
-            </div>
-            <div class="oasis-f-actions">
-              <a href="buzon-fta.html" class="oasis-f-pill burgundy">
-                <span aria-hidden="true">✉️</span> Buzón FTA
-              </a>
-              <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="oasis-f-pill">
-                <span aria-hidden="true">💬</span> Escribinos por WhatsApp <span class="of-sr-only">(abre en una nueva pestaña)</span>
-              </a>
-            </div>
-          </div>
-
-          <nav class="oasis-f-col" aria-labelledby="of-col-recursos">
-            <h3 id="of-col-recursos">Recursos y Vida Estudiantil</h3>
-            <ul class="oasis-f-links">
-              <li><a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📂</span><span class="of-link-txt">Banco digital de apuntes</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📚</span><span class="of-link-txt">Biblioteca física</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🚌</span><span class="of-link-txt">Boleto Educativo</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🛍️</span><span class="of-link-txt">Stand en la Feria</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdiixcYeyiHQ8PVOHu0whdPCzYEK4VBvl89mFRxp2VG2kCjkg/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌱</span><span class="of-link-txt">Emprendimientos verdes</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-            </ul>
-          </nav>
-
-          <nav class="oasis-f-col" aria-labelledby="of-col-comunidad">
-            <h3 id="of-col-comunidad">Participación y Comunidad</h3>
-            <ul class="oasis-f-links">
-              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeDNJ_MoZ0krwWTx7dhHrlI0aPnS1-CMO3i1lKlJrBDSU7NWQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">♻️</span><span class="of-link-txt">Campañas ambientales</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💡</span><span class="of-link-txt">Proponer actividades</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdG0l9a3HFy0gaZEZxi44JBQEifYUAn_iuwB6t-EyL11ET8MA/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⚽</span><span class="of-link-txt">Equipos FTA</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📢</span><span class="of-link-txt">Canal de WhatsApp</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📷</span><span class="of-link-txt">Instagram @ce.oasis.fta</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-            </ul>
-          </nav>
-
-          <nav class="oasis-f-col" aria-labelledby="of-col-transparencia">
-            <h3 id="of-col-transparencia">Transparencia y Actas</h3>
-            <ul class="oasis-f-links">
-              <li><a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📜</span><span class="of-link-txt">Estatuto</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📊</span><span class="of-link-txt">Balances</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📖</span><span class="of-link-txt">Libro de Actas digital</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📝</span><span class="of-link-txt">Solicitud de actas</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-            </ul>
-          </nav>
-        </div>
-
-        <div class="oasis-footer-bottom">
-          <span>© 2026 Centro de Estudiantes de la Facultad de Turismo y Ambiente (CEFTA) – Universidad Provincial de Córdoba. Gestión OASIS.</span>
-          <div class="oasis-f-bottom-right">
-            <div class="oasis-f-legal"><a href="/privacy">Protección de Datos y Términos</a></div>
-            <button type="button" class="oasis-f-top-btn" id="of-scroll-top" aria-label="Volver al inicio de la página">
-              <span aria-hidden="true">↑</span> Volver arriba
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="oasis-f-toast" id="of-toast" role="status" aria-live="polite"></div>
-    </footer>
-  `;
-
-  // 5. Inyectar en los slots
-  const hSlot = document.getElementById("oasis-header-slot");
-  const fSlot = document.getElementById("oasis-footer-slot");
-  if (hSlot) hSlot.innerHTML = headerHTML;
-  if (fSlot) fSlot.innerHTML = footerHTML;
-
-  // Exponer contrato global antes de despachar eventos
-  window.oasisCD = {
-    apiUrl: PORTAL_API_URL,
-    buzonUrl: PORTAL_BUZON_URL,
-    execIds: EXEC_IDS,
-    buzonViewers: BUZON_VIEWERS,
-    asambleaEditors: ASAMBLEA_EDITORS,
-    noticiasEditors: NOTICIAS_EDITORS,
-    actasEditors: ACTAS_EDITORS,
-    calendarioEditors: CALENDARIO_EDITORS,
-    email: CENTER_EMAIL,
-    getSession,
-    getMemberInfo,
-    getMemberId,
-    getPin,
-    canEdit,
-    canViewBuzon,
-    isExec,
-    setSession,
-    clearSession,
-    onSessionChange,
-    openModal: () => openCdModal(),
-    closeModal: () => closeCdModal(),
+  const av = src.aviso && typeof src.aviso === "object" ? src.aviso : {};
+  const aviso = {
+    activo: Boolean(av.activo),
+    texto: String(av.texto || "").trim(),
+    link: sanitizeUrl(av.link)
   };
 
-  // 6. Lógica del Header
-  const header = document.getElementById("oasis-header");
-  const buzonInboxBtn = document.getElementById("oh-btn-buzon-inbox");
-  const editPageBtn = document.getElementById("oh-btn-edit-page");
-  const cdBtn = document.getElementById("oh-btn-cd");
-  const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
-  const cdBackdrop = document.getElementById("oasis-cd-backdrop");
-  const cdClose = document.getElementById("oasis-cd-close");
-  const cdLoginView = document.getElementById("oasis-cd-login-view");
-  const cdSessionView = document.getElementById("oasis-cd-session-view");
-  const cdSelect = document.getElementById("oasis-cd-select");
-  const cdPin = document.getElementById("oasis-cd-pin");
-  const cdSubmit = document.getElementById("oasis-cd-submit");
-  const cdLogout = document.getElementById("oasis-cd-logout");
-  const cdError = document.getElementById("oasis-cd-error");
-  const cdProfName = document.getElementById("oasis-cd-prof-name");
-  const cdProfArea = document.getElementById("oasis-cd-prof-area");
-  let lastCdFocusedEl = null;
+  return {
+    resoluciones,
+    proyectos,
+    novedades,
+    aviso,
+    updatedBy: src.updatedBy || null,
+    updatedAt: src.updatedAt || null
+  };
+}
 
-  const isInicioPage = currentSlug === "index" || currentSlug === "";
-  const isBuzonPage = currentSlug === "buzon-fta";
-  const isAsambleaPage = currentSlug === "asamblea-general";
-  const isNoticiasPage = currentSlug === "noticias-y-novedades" || currentSlug === "noticias";
-  const isVotAsambleaPage = currentSlug === "votaciones-asambleas-generales";
-  const isVotCdPage = currentSlug === "votaciones-comision-directiva";
-  const isActasPage = currentSlug === "actas";
-  const isCalendarioPage =
-    currentSlug === "calendario-2027" ||
-    Boolean(document.getElementById("cal-editor-backdrop") || window.OASIS_CAL_2027_EDITOR);
-
-  function updateEditPageButton(session) {
-    if (buzonInboxBtn) {
-      buzonInboxBtn.style.display = canViewBuzon(session) ? "inline-flex" : "none";
-    }
-    if (!editPageBtn) return;
-    const allowed =
-      (isInicioPage && canEdit(EXEC_IDS, session)) ||
-      (isBuzonPage && canViewBuzon(session)) ||
-      (isAsambleaPage && canEdit(ASAMBLEA_EDITORS, session)) ||
-      (isNoticiasPage && canEdit(NOTICIAS_EDITORS, session)) ||
-      (isVotAsambleaPage && canEdit(EXEC_IDS, session)) ||
-      (isVotCdPage && canEdit(EXEC_IDS, session)) ||
-      (isActasPage && canEdit(ACTAS_EDITORS, session)) ||
-      (isCalendarioPage && canEdit(CALENDARIO_EDITORS, session));
-    editPageBtn.style.display = allowed ? "inline-flex" : "none";
+async function readFormulaData() {
+  const raw = await redisCommand(["GET", KEY_FORMULA]);
+  if (!raw) return defaultFormulaData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return normalizeFormulaData(p);
+  } catch {
+    return defaultFormulaData();
   }
+}
 
-  function updateCdUI() {
-    const session = getSession();
-    const member = getMemberInfo(session);
-    if (cdBtn && cdBtnTxt && cdLoginView && cdSessionView) {
-      if (member) {
-        const firstName = String(member.name || "").split(" ")[0] || "CD";
-        cdBtn.classList.add("is-logged");
-        cdBtnTxt.textContent = firstName;
-        cdLoginView.style.display = "none";
-        cdSessionView.style.display = "block";
-        if (cdProfName) cdProfName.textContent = member.name;
-        if (cdProfArea) cdProfArea.textContent = `${member.area} • Rol: ${member.role}`;
-      } else {
-        cdBtn.classList.remove("is-logged");
-        cdBtnTxt.textContent = "Acceso CD";
-        cdLoginView.style.display = "block";
-        cdSessionView.style.display = "none";
-      }
-    }
-    updateEditPageButton(session);
+async function writeFormulaData(data, member) {
+  const clean = normalizeFormulaData(data);
+  clean.updatedBy = member.name;
+  clean.updatedAt = new Date().toISOString();
+  await redisCommand(["SET", KEY_FORMULA, JSON.stringify(clean)]);
+  return clean;
+}
+
+// --- OFICINA ---
+function defaultOficinaData() {
+  return {
+    statusMode: "soon",
+    gridTitle: "Grilla de guardias en definición",
+    gridDesc:
+      "La Comisión Directiva de la Gestión OASIS aún no definió los turnos fijos de oficina porque todavía restan acordar criterios internos y confirmar los horarios de cursada del próximo ciclo lectivo. Cuando quede aprobada la cobertura por secretaría, se publicará aquí.",
+    locationText:
+      "Debajo de las escaleras, en la esquina interior de la FTA (Av. Ramón J. Cárcano 3590, Campus Norte).",
+    locationNote:
+      "Mientras se define la grilla del ciclo lectivo 2027, las consultas se canalizan por medios digitales.",
+    buzonUrl:
+      "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
+    calendarUrl: "/calendario-2027",
+    notice: { active: false, text: "", link: "" },
+    shifts: [],
+    tramites: [
+      { id: "tr-1", title: "Biblioteca y materiales", desc: "Retiro, devolución y donación de apuntes impresos, libros, uniformes y calculadoras.", req: "" },
+      { id: "tr-2", title: "Asesoramiento estudiantil", desc: "Dudas sobre inscripciones, correlatividades, Boleto Educativo Cordobés y becas.", req: "" },
+      { id: "tr-3", title: "Reclamos y propuestas", desc: "Recepción de inquietudes edilicias o académicas para elevar ante las autoridades de la FTA.", req: "" },
+      { id: "tr-4", title: "Actividades y cultura", desc: "Información sobre eventos, jornadas, salidas, recreación y proyectos del Centro.", req: "" }
+    ],
+    exceptions: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+function normalizeOficinaData(p) {
+  const def = defaultOficinaData();
+  const src = p && typeof p === "object" ? p : {};
+  const validDays = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
+  const validModes = ["soon", "recess", "active", "special"];
+
+  const shifts = Array.isArray(src.shifts)
+    ? src.shifts
+        .map((s) => ({
+          id: String(s.id || `sh-${Date.now()}`).trim(),
+          day: validDays.includes(s.day) ? s.day : "Lunes",
+          time: String(s.time || "").trim(),
+          area: String(s.area || "").trim(),
+          note: String(s.note || "").trim()
+        }))
+        .filter((s) => s.time && s.area)
+    : [];
+
+  const tramites = Array.isArray(src.tramites) && src.tramites.length
+    ? src.tramites
+        .map((t) => ({
+          id: String(t.id || `tr-${Date.now()}`).trim(),
+          title: String(t.title || "").trim(),
+          desc: String(t.desc || "").trim(),
+          req: String(t.req || "").trim()
+        }))
+        .filter((t) => t.title && t.desc)
+    : def.tramites;
+
+  const exceptions = Array.isArray(src.exceptions)
+    ? src.exceptions
+        .map((ex) => ({
+          id: String(ex.id || `ex-${Date.now()}`).trim(),
+          date: String(ex.date || "").trim(),
+          reason: String(ex.reason || "").trim()
+        }))
+        .filter((ex) => ex.date && ex.reason)
+    : [];
+
+  const n = src.notice && typeof src.notice === "object" ? src.notice : {};
+  return {
+    statusMode: validModes.includes(src.statusMode) ? src.statusMode : def.statusMode,
+    gridTitle: String(src.gridTitle ?? def.gridTitle).trim(),
+    gridDesc: String(src.gridDesc ?? def.gridDesc).trim(),
+    locationText: String(src.locationText ?? def.locationText).trim(),
+    locationNote: String(src.locationNote ?? def.locationNote).trim(),
+    buzonUrl: sanitizeUrl(src.buzonUrl) || def.buzonUrl,
+    calendarUrl: String(src.calendarUrl || def.calendarUrl).trim(),
+    notice: {
+      active: Boolean(n.active),
+      text: String(n.text || "").trim(),
+      link: sanitizeUrl(n.link)
+    },
+    shifts,
+    tramites,
+    exceptions,
+    updatedBy: src.updatedBy || null,
+    updatedAt: src.updatedAt || null
+  };
+}
+
+async function readOficinaData() {
+  const raw = await redisCommand(["GET", KEY_OFICINA]);
+  if (!raw) return defaultOficinaData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return normalizeOficinaData(p);
+  } catch {
+    return defaultOficinaData();
   }
+}
 
-  function openCdModal() {
-    if (!cdBackdrop) return;
-    lastCdFocusedEl = document.activeElement;
-    if (cdError) cdError.textContent = "";
-    updateCdUI();
-    cdBackdrop.classList.add("open");
-    if (!getSession() && cdPin) cdPin.focus();
-    else if (cdClose) cdClose.focus();
+async function writeOficinaData(data, member) {
+  const clean = normalizeOficinaData(data);
+  clean.updatedBy = member.name;
+  clean.updatedAt = new Date().toISOString();
+  await redisCommand(["SET", KEY_OFICINA, JSON.stringify(clean)]);
+  return clean;
+}
+
+// --- INICIO ---
+function defaultInicioData() {
+  return {
+    badge: "CEFTA • Gestión OASIS 2026-2027",
+    lead: "Portal oficial para canalizar reclamos en el Buzón FTA, descargar apuntes, consultar becas y acceder a la rendición de cuentas del gremio.",
+    officeMode: "auto",
+    alert: { active: false, tag: "Aviso", text: "", link: "" },
+    feria: {
+      title: "Feria de Emprendedores y Turismo Sustentable",
+      desc: "Espacio ferial en los patios y pasillos de la facultad para que los estudiantes trabajadores expongan y vendan sus productos de gastronomía artesanal, diseño sustentable, indumentaria y servicios turísticos.",
+      link: "https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor",
+      sideTitle: "Próxima edición en la FTA",
+      sideText: "Convocatoria abierta para estudiantes de todas las carreras de la FTA. Asignación ordenada de tablones coordinada por las secretarías de Ambiente y Recreación.",
+      place: "Patio central y pasillos de la FTA."
+    },
+    delegates: [],
+    contact: {
+      campus: "Av. Cárcano 3590, Bº Chateau Carreras (debajo de las escaleras).",
+      sede: "Av. Pablo Ricchieri 1955. Teléfono: (0351) 4430362.",
+      whatsapp: "https://wa.me/message/JJN66WZN6Y5NL1",
+      channel: "https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f",
+      instagram: "https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3",
+      estatuto: "https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view"
+    },
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+function normalizeInicioData(p) {
+  const def = defaultInicioData();
+  const src = p && typeof p === "object" ? p : {};
+  const validModes = ["auto", "soon", "recess", "open", "closed"];
+  const al = src.alert && typeof src.alert === "object" ? src.alert : {};
+  const fe = src.feria && typeof src.feria === "object" ? src.feria : {};
+  const co = src.contact && typeof src.contact === "object" ? src.contact : {};
+
+  return {
+    badge: String(src.badge ?? def.badge).trim(),
+    lead: String(src.lead ?? def.lead).trim(),
+    officeMode: validModes.includes(src.officeMode) ? src.officeMode : "auto",
+    alert: {
+      active: Boolean(al.active),
+      tag: String(al.tag || "Aviso").trim(),
+      text: String(al.text || "").trim(),
+      link: sanitizeUrl(al.link)
+    },
+    feria: {
+      title: String(fe.title ?? def.feria.title).trim(),
+      desc: String(fe.desc ?? def.feria.desc).trim(),
+      link: sanitizeUrl(fe.link) || def.feria.link,
+      sideTitle: String(fe.sideTitle ?? def.feria.sideTitle).trim(),
+      sideText: String(fe.sideText ?? def.feria.sideText).trim(),
+      place: String(fe.place ?? def.feria.place).trim()
+    },
+    delegates: Array.isArray(src.delegates)
+      ? src.delegates.map((d) => ({
+          id: String(d.id || "").trim(),
+          name: String(d.name || "").trim(),
+          years: String(d.years || "").trim(),
+          status: String(d.status || "").trim(),
+          active: Boolean(d.active),
+          detail: String(d.detail || "").trim(),
+          levels: Array.isArray(d.levels)
+            ? d.levels.slice(0, 3).map((lv) => ({
+                label: String(lv?.label || "").trim(),
+                turno: String(lv?.turno || "").trim(),
+                titular: String(lv?.titular || "").trim(),
+                suplente: String(lv?.suplente || "").trim()
+              }))
+            : []
+        }))
+      : [],
+    contact: {
+      campus: String(co.campus ?? def.contact.campus).trim(),
+      sede: String(co.sede ?? def.contact.sede).trim(),
+      whatsapp: sanitizeUrl(co.whatsapp) || def.contact.whatsapp,
+      channel: sanitizeUrl(co.channel) || def.contact.channel,
+      instagram: sanitizeUrl(co.instagram) || def.contact.instagram,
+      estatuto: sanitizeUrl(co.estatuto) || def.contact.estatuto
+    },
+    updatedBy: src.updatedBy || null,
+    updatedAt: src.updatedAt || null
+  };
+}
+
+async function readInicioData() {
+  const raw = await redisCommand(["GET", KEY_INICIO]);
+  if (!raw) return defaultInicioData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return normalizeInicioData(p);
+  } catch {
+    return defaultInicioData();
   }
+}
 
-  function closeCdModal() {
-    if (!cdBackdrop || !cdBackdrop.classList.contains("open")) return;
-    cdBackdrop.classList.remove("open");
-    if (lastCdFocusedEl && typeof lastCdFocusedEl.focus === "function") {
-      lastCdFocusedEl.focus();
-    }
+async function writeInicioData(data, member) {
+  const clean = normalizeInicioData(data);
+  clean.updatedBy = member.name;
+  clean.updatedAt = new Date().toISOString();
+  await redisCommand(["SET", KEY_INICIO, JSON.stringify(clean)]);
+  return clean;
+}
+
+// --- DELEGADOS ---
+function defaultDelegadosData() {
+  return {
+    plenaria: { active: false, text: "", link: "" },
+    elecciones: {
+      status: "proximamente",
+      title: "Convocatoria a elección de delegados/as",
+      desc1: "Las elecciones de delegados/as se realizan próximamente al inicio del ciclo lectivo, coordinadas por la Secretaría de Asuntos Estudiantiles y la Secretaría General en las aulas de la FTA.",
+      desc2: "La votación es directa y secreta entre estudiantes regulares de cada curso. Quienes resulten electos asumen el compromiso de asistir a las plenarias y defender los reclamos de su comisión.",
+      link: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
+      steps: [
+        "Apertura de padrones y difusión de requisitos estatutarios en aulas.",
+        "Postulación voluntaria de estudiantes titulares y suplentes.",
+        "Votación de aula coordinada por integrantes de la conducción.",
+        "Firma del acta de proclamación y entrega de credenciales gremiales."
+      ]
+    },
+    padron: [],
+    faqs: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+function normalizeDelegadosData(p) {
+  const def = defaultDelegadosData();
+  const src = p && typeof p === "object" ? p : {};
+  const pl = src.plenaria && typeof src.plenaria === "object" ? src.plenaria : {};
+  const el = src.elecciones && typeof src.elecciones === "object" ? src.elecciones : {};
+  const validStatus = ["proximamente", "abierta", "votacion", "vigente"];
+
+  return {
+    plenaria: {
+      active: Boolean(pl.active),
+      text: String(pl.text || "").trim(),
+      link: sanitizeUrl(pl.link)
+    },
+    elecciones: {
+      status: validStatus.includes(el.status) ? el.status : "proximamente",
+      title: String(el.title ?? def.elecciones.title).trim(),
+      desc1: String(el.desc1 ?? def.elecciones.desc1).trim(),
+      desc2: String(el.desc2 ?? def.elecciones.desc2).trim(),
+      link: sanitizeUrl(el.link) || def.elecciones.link,
+      steps: Array.isArray(el.steps) && el.steps.length
+        ? el.steps.map((s) => String(s || "").trim()).filter(Boolean)
+        : def.elecciones.steps
+    },
+    padron: Array.isArray(src.padron)
+      ? src.padron
+          .map((d) => ({
+            career: String(d?.career || "").trim(),
+            comision: String(d?.comision || "").trim(),
+            turno: String(d?.turno || "Mañana").trim(),
+            titular: String(d?.titular || "").trim(),
+            suplente: String(d?.suplente || "").trim()
+          }))
+          .filter((d) => d.career || d.comision || d.titular || d.suplente)
+      : [],
+    faqs: Array.isArray(src.faqs)
+      ? src.faqs
+          .map((f) => ({
+            q: String(f?.q || "").trim(),
+            a: String(f?.a || "").trim()
+          }))
+          .filter((f) => f.q && f.a)
+      : [],
+    updatedBy: src.updatedBy || null,
+    updatedAt: src.updatedAt || null
+  };
+}
+
+async function readDelegadosData() {
+  const raw = await redisCommand(["GET", KEY_DELEGADOS]);
+  if (!raw) return defaultDelegadosData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return normalizeDelegadosData(p);
+  } catch {
+    return defaultDelegadosData();
   }
+}
 
-  if (editPageBtn) {
-    editPageBtn.addEventListener("click", () => {
-      if (isInicioPage) {
-        if (window.OASIS_INICIO_EDITOR && typeof window.OASIS_INICIO_EDITOR.open === "function") {
-          window.OASIS_INICIO_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-inicio-editor"));
-        }
-        return;
-      }
-      if (isBuzonPage) {
-        if (window.OASIS_BUZON_INBOX && typeof window.OASIS_BUZON_INBOX.open === "function") {
-          window.OASIS_BUZON_INBOX.open();
-        } else {
-          const inboxEl = document.getElementById("bz-inbox");
-          if (inboxEl) inboxEl.scrollIntoView({ behavior: "smooth" });
-          window.dispatchEvent(new CustomEvent("oasis:open-buzon-inbox"));
-        }
-        return;
-      }
-      if (isAsambleaPage) {
-        if (window.OASIS_ASSEMBLY_EDITOR && typeof window.OASIS_ASSEMBLY_EDITOR.open === "function") {
-          window.OASIS_ASSEMBLY_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-assembly-editor"));
-        }
-        return;
-      }
-      if (isNoticiasPage) {
-        if (window.OASIS_NOTICIAS_EDITOR && typeof window.OASIS_NOTICIAS_EDITOR.open === "function") {
-          window.OASIS_NOTICIAS_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-noticias-editor"));
-        }
-        return;
-      }
-      if (isVotAsambleaPage) {
-        if (window.OASIS_VOT_ASAMBLEA_EDITOR && typeof window.OASIS_VOT_ASAMBLEA_EDITOR.open === "function") {
-          window.OASIS_VOT_ASAMBLEA_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-vot-asamblea-editor"));
-        }
-        return;
-      }
-      if (isVotCdPage) {
-        if (window.OASIS_VOT_CD_EDITOR && typeof window.OASIS_VOT_CD_EDITOR.open === "function") {
-          window.OASIS_VOT_CD_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-vot-cd-editor"));
-        }
-        return;
-      }
-      if (isActasPage) {
-        if (window.OASIS_ACTAS_EDITOR && typeof window.OASIS_ACTAS_EDITOR.open === "function") {
-          window.OASIS_ACTAS_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-actas-editor"));
-        }
-        return;
-      }
-      if (isCalendarioPage) {
-        if (window.OASIS_CAL_2027_EDITOR && typeof window.OASIS_CAL_2027_EDITOR.open === "function") {
-          window.OASIS_CAL_2027_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-cal-2027-editor"));
-        }
-      }
-    });
+async function writeDelegadosData(data, member) {
+  const clean = normalizeDelegadosData(data);
+  clean.updatedBy = member.name;
+  clean.updatedAt = new Date().toISOString();
+  await redisCommand(["SET", KEY_DELEGADOS, JSON.stringify(clean)]);
+  return clean;
+}
+
+// --- ASAMBLEA GENERAL ---
+function defaultAsambleaData() {
+  return {
+    alert: { active: false, text: "", link: "" },
+    status: "normal",
+    cardTitle: "Sesiones y votaciones",
+    cardDesc: "Seguí el debate y accedé al tablero de votaciones de Asambleas Generales cuando haya sesión activa.",
+    cardMeta: "",
+    voteUrl: "https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/votaciones-asambleas-generales.html",
+    agenda: [],
+    faqs: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+function normalizeAsambleaData(p) {
+  const def = defaultAsambleaData();
+  const src = p && typeof p === "object" ? p : {};
+  const al = src.alert && typeof src.alert === "object" ? src.alert : {};
+  const validStatus = ["normal", "proxima", "live", "paused"];
+
+  return {
+    alert: {
+      active: Boolean(al.active),
+      text: String(al.text || "").trim(),
+      link: sanitizeUrl(al.link)
+    },
+    status: validStatus.includes(src.status) ? src.status : "normal",
+    cardTitle: String(src.cardTitle ?? def.cardTitle).trim(),
+    cardDesc: String(src.cardDesc ?? def.cardDesc).trim(),
+    cardMeta: String(src.cardMeta || "").trim(),
+    voteUrl: sanitizeUrl(src.voteUrl) || def.voteUrl,
+    agenda: Array.isArray(src.agenda)
+      ? src.agenda
+          .map((it) => ({
+            title: String(it?.title || "").trim(),
+            desc: String(it?.desc || "").trim()
+          }))
+          .filter((it) => it.title)
+      : [],
+    faqs: Array.isArray(src.faqs)
+      ? src.faqs
+          .map((f) => ({
+            q: String(f?.q || "").trim(),
+            a: String(f?.a || "").trim()
+          }))
+          .filter((f) => f.q && f.a)
+      : [],
+    updatedBy: src.updatedBy || null,
+    updatedAt: src.updatedAt || null
+  };
+}
+
+async function readAsambleaData() {
+  const raw = await redisCommand(["GET", KEY_ASAMBLEA]);
+  if (!raw) return defaultAsambleaData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return normalizeAsambleaData(p);
+  } catch {
+    return defaultAsambleaData();
   }
+}
 
-  if (header) {
-    const nav = document.getElementById("oasis-nav");
-    const menuToggle = document.getElementById("oh-menu-toggle");
-    const dropdownItems = Array.from(header.querySelectorAll(".oasis-nav-item")).filter(
-      (li) => li.querySelector(".oasis-dropdown")
-    );
+async function writeAsambleaData(data, member) {
+  const clean = normalizeAsambleaData(data);
+  clean.updatedBy = member.name;
+  clean.updatedAt = new Date().toISOString();
+  await redisCommand(["SET", KEY_ASAMBLEA, JSON.stringify(clean)]);
+  return clean;
+}
 
-    header.querySelectorAll(".oasis-nav a[href]").forEach((link) => {
-      const hrefSlug = normalizePageSlug(link.getAttribute("href"));
-      if (hrefSlug === currentSlug) {
-        link.classList.add("is-active");
-        link.setAttribute("aria-current", "page");
-        const parentItem = link.closest(".oasis-nav-item");
-        if (parentItem) {
-          const parentBtn = parentItem.querySelector("button.oasis-nav-link");
-          if (parentBtn) parentBtn.classList.add("is-active");
-        }
-      }
-    });
+// --- VOTACIONES ASAMBLEAS GENERALES ---
+function defaultVotAsambleaData() {
+  return {
+    badge: "OASIS • Asamblea general en vivo",
+    statusBanner: {
+      active: true,
+      pill: "Próximamente",
+      title: "Aún no se realizaron Asambleas Generales en esta gestión",
+      desc: "Cuando se convoque la primera Asamblea General, aquí se publicarán su orden del día, los temas a tratar y lo aprobado."
+    },
+    aprobado: [],
+    orden: [],
+    temas: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
 
-    function closeAllDropdowns(exceptItem) {
-      dropdownItems.forEach((item) => {
-        if (item !== exceptItem) {
-          item.classList.remove("open");
-          const btn = item.querySelector("button.oasis-nav-link");
-          if (btn) btn.setAttribute("aria-expanded", "false");
-        }
-      });
-    }
+function normalizeVotCards(arr) {
+  return Array.isArray(arr)
+    ? arr
+        .map((c) => ({
+          id: String(c?.id || `va-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`).trim(),
+          tag: String(c?.tag || "Oficial").trim(),
+          title: String(c?.title || "").trim(),
+          text: String(c?.text || "").trim(),
+          link: sanitizeUrl(c?.link)
+        }))
+        .filter((c) => c.title && c.text)
+    : [];
+}
 
-    dropdownItems.forEach((item) => {
-      const btn = item.querySelector("button.oasis-nav-link");
-      if (!btn) return;
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const willOpen = !item.classList.contains("open");
-        closeAllDropdowns(item);
-        item.classList.toggle("open", willOpen);
-        btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-      });
-    });
+function normalizeVotAsambleaData(p) {
+  const def = defaultVotAsambleaData();
+  const src = p && typeof p === "object" ? p : {};
+  const sb = src.statusBanner && typeof src.statusBanner === "object" ? src.statusBanner : {};
 
-    const btnSearch = document.getElementById("oh-btn-search");
-    const panelSearch = document.getElementById("oh-panel-search");
-    const searchInput = document.getElementById("oh-search-input");
-    const searchResults = document.getElementById("oh-search-results");
-    const btnA11y = document.getElementById("oh-btn-a11y");
-    const panelA11y = document.getElementById("oh-panel-a11y");
+  return {
+    badge: String(src.badge ?? def.badge).trim(),
+    statusBanner: {
+      active: sb.active !== false,
+      pill: String(sb.pill ?? def.statusBanner.pill).trim(),
+      title: String(sb.title ?? def.statusBanner.title).trim(),
+      desc: String(sb.desc ?? def.statusBanner.desc).trim()
+    },
+    aprobado: normalizeVotCards(src.aprobado),
+    orden: normalizeVotCards(src.orden),
+    temas: normalizeVotCards(src.temas),
+    updatedBy: src.updatedBy || null,
+    updatedAt: src.updatedAt || null
+  };
+}
 
-    function closeUtilityPanels() {
-      if (panelSearch) panelSearch.classList.remove("open");
-      if (btnSearch) btnSearch.setAttribute("aria-expanded", "false");
-      if (panelA11y) panelA11y.classList.remove("open");
-      if (btnA11y) btnA11y.setAttribute("aria-expanded", "false");
-    }
-
-    if (menuToggle && nav) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = nav.classList.toggle("open");
-        if (isOpen) closeUtilityPanels();
-        menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        menuToggle.setAttribute(
-          "aria-label",
-          isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"
-        );
-      });
-    }
-
-    function toggleUtility(btn, panel, otherBtn, otherPanel) {
-      const willOpen = !panel.classList.contains("open");
-      if (otherPanel) otherPanel.classList.remove("open");
-      if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
-      panel.classList.toggle("open", willOpen);
-      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-      if (willOpen && nav && nav.classList.contains("open")) {
-        nav.classList.remove("open");
-        if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
-      }
-      return willOpen;
-    }
-
-    if (btnSearch && panelSearch) {
-      btnSearch.addEventListener("click", () => {
-        const opened = toggleUtility(btnSearch, panelSearch, btnA11y, panelA11y);
-        if (opened && searchInput) searchInput.focus();
-      });
-    }
-
-    if (btnA11y && panelA11y) {
-      btnA11y.addEventListener("click", () => {
-        toggleUtility(btnA11y, panelA11y, btnSearch, panelSearch);
-      });
-    }
-
-    const navLinksData = Array.from(
-      header.querySelectorAll("#oasis-nav a[href], .oasis-cta-buzon")
-    ).map((a) => ({
-      title: (a.querySelector("strong") ? a.querySelector("strong").textContent : a.textContent).trim(),
-      desc: a.querySelector("small") ? a.querySelector("small").textContent.trim() : "Acceso directo",
-      href: a.getAttribute("href"),
-    }));
-
-    function renderSearchResults(query) {
-      if (!searchResults) return;
-      const q = query.trim().toLowerCase();
-      searchResults.replaceChildren();
-      if (!q) return;
-
-      const matches = navLinksData.filter(
-        (item) =>
-          item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
-      );
-
-      if (matches.length === 0) {
-        const emptyMsg = document.createElement("span");
-        emptyMsg.style.cssText = "font-size:0.84rem; color:#525860; padding:6px 0;";
-        emptyMsg.textContent =
-          'No encontramos esa sección. Probá con "apuntes", "becas", "estatuto" o "colectivos".';
-        searchResults.appendChild(emptyMsg);
-        return;
-      }
-
-      matches.slice(0, 8).forEach((m) => {
-        const link = document.createElement("a");
-        link.href = m.href;
-        const label = document.createElement("span");
-        label.textContent = m.title;
-        link.appendChild(label);
-        searchResults.appendChild(link);
-      });
-    }
-
-    if (searchInput) {
-      searchInput.addEventListener("input", (e) => renderSearchResults(e.target.value));
-    }
-
-    const a11yBtns = header.querySelectorAll(".oasis-a11y-btn");
-    function setFontSize(pct) {
-      const valid = ["100", "112", "125"].includes(String(pct)) ? String(pct) : "100";
-      document.documentElement.style.fontSize = valid + "%";
-      try { localStorage.setItem("oasis_font_pct", valid); } catch (e) {}
-      a11yBtns.forEach((b) => b.classList.toggle("active", b.dataset.font === valid));
-    }
-
-    const savedPct = (() => {
-      try { return localStorage.getItem("oasis_font_pct"); } catch (e) { return null; }
-    })() || "100";
-    setFontSize(savedPct);
-    a11yBtns.forEach((b) => b.addEventListener("click", () => setFontSize(b.dataset.font)));
-
-    document.addEventListener("click", (e) => {
-      if (!header.contains(e.target)) closeAllDropdowns(null);
-    });
-
-    window.addEventListener("storage", (e) => {
-      if (!e.key || [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasisUser"].includes(e.key)) {
-        updateCdUI();
-        emitSessionChange(getSession());
-      }
-      if (!e.key || e.key === OFFICE_STORAGE_KEY || e.key === INICIO_STORAGE_KEY) {
-        syncOfficeFromStorageAndRender();
-      }
-    });
-
-    if (cdBtn) cdBtn.addEventListener("click", openCdModal);
-    if (cdClose) cdClose.addEventListener("click", closeCdModal);
-    if (cdBackdrop) {
-      cdBackdrop.addEventListener("click", (e) => {
-        if (e.target === cdBackdrop) closeCdModal();
-      });
-    }
-
-    if (cdSubmit) {
-      cdSubmit.addEventListener("click", async () => {
-        if (cdError) cdError.textContent = "";
-        const pin = cdPin ? cdPin.value.trim() : "";
-        if (!pin) {
-          if (cdError) cdError.textContent = "Ingresá tu PIN individual.";
-          return;
-        }
-        cdSubmit.disabled = true;
-        cdSubmit.textContent = "Verificando...";
-        try {
-          const res = await fetch(PORTAL_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "login",
-              memberId: Number(cdSelect.value),
-              pin,
-            }),
-          });
-          let data = null;
-          try { data = await res.json(); } catch (_) {}
-          if (!res.ok || !data || !data.ok) {
-            if (cdError) cdError.textContent = (data && data.error) || "PIN o perfil incorrecto.";
-            return;
-          }
-          setSession({ member: data.member, pin });
-          if (cdPin) cdPin.value = "";
-          showToast(`¡Bienvenido/a, ${String(data.member.name || "").split(" ")[0]}!`);
-        } catch {
-          if (cdError) cdError.textContent = "Error de red o CORS. Revisá /api/portal en Vercel.";
-        } finally {
-          cdSubmit.disabled = false;
-          cdSubmit.textContent = "Ingresar";
-        }
-      });
-    }
-
-    if (cdPin) {
-      cdPin.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && cdSubmit) cdSubmit.click();
-      });
-    }
-
-    if (cdLogout) {
-      cdLogout.addEventListener("click", () => {
-        clearSession();
-        closeCdModal();
-        showToast("Sesión cerrada.");
-      });
-    }
-
-    updateCdUI();
-    emitSessionChange(getSession());
-
-    document.addEventListener("keydown", (e) => {
-      if (cdBackdrop && cdBackdrop.classList.contains("open")) {
-        if (e.key === "Escape") {
-          closeCdModal();
-        } else {
-          trapFocus(e, cdBackdrop);
-        }
-        return;
-      }
-      if (e.key === "Escape") {
-        closeAllDropdowns(null);
-        closeUtilityPanels();
-        if (nav && nav.classList.contains("open")) {
-          nav.classList.remove("open");
-          if (menuToggle) {
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.focus();
-          }
-        }
-      }
-    });
+async function readVotAsambleaData() {
+  const raw = await redisCommand(["GET", KEY_VOT_ASAMBLEA]);
+  if (!raw) return defaultVotAsambleaData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return normalizeVotAsambleaData(p);
+  } catch {
+    return defaultVotAsambleaData();
   }
+}
 
-  // 7. Lógica del Footer (estado de oficina sincronizado con API + turnos reales)
-  let footerOfficeMode = null;
-  let footerOfficeShifts = [];
-  let footerInicioOverride = "auto";
+async function writeVotAsambleaData(data, member) {
+  const clean = normalizeVotAsambleaData(data);
+  clean.updatedBy = member.name;
+  clean.updatedAt = new Date().toISOString();
+  await redisCommand(["SET", KEY_VOT_ASAMBLEA, JSON.stringify(clean)]);
+  return clean;
+}
 
-  function mapOfficeStatusMode(statusMode) {
-    const v = String(statusMode || "").trim().toLowerCase();
-    if (v === "soon" || v === "proximamente" || v === "próximamente") return "soon";
-    if (v === "recess" || v === "receso") return "recess";
-    if (v === "open" || v === "abierta" || v === "abierto") return "open";
-    if (v === "closed" || v === "cerrada" || v === "cerrado") return "closed";
-    if (v === "active" || v === "activo" || v === "special" || v === "auto" || v === "clock") return "clock";
-    return null;
+async function readVotTemas() {
+  const raw = await redisCommand(["GET", KEY_VOT_TEMAS]);
+  return parseList(raw);
+}
+
+async function writeVotTemas(items) {
+  await redisCommand(["SET", KEY_VOT_TEMAS, JSON.stringify(items)]);
+  return items;
+}
+
+// --- VOTACIONES COMISIÓN DIRECTIVA ---
+function defaultVotCdData() {
+  return {
+    badge: "OASIS • Comisión directiva en vivo",
+    statusBanner: {
+      active: true,
+      pill: "3 sesiones publicadas",
+      title: "Actas y votaciones oficiales disponibles",
+      desc: "Consultá las resoluciones, votaciones nominales, capturas oficiales y órdenes del día de las sesiones del 24/11, 25–26/11 y 22/12 de 2026. Próxima sesión ordinaria: miércoles 3 de febrero de 2027 (virtual)."
+    },
+    aprobado: [],
+    orden: [],
+    temas: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+function normalizeVotCdCards(arr) {
+  return Array.isArray(arr)
+    ? arr
+        .map((c) => ({
+          id: String(c?.id || `vcd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`).trim(),
+          tag: String(c?.tag || "Oficial").trim(),
+          title: String(c?.title || "").trim(),
+          meta: String(c?.meta || "").trim(),
+          text: String(c?.text || "").trim(),
+          link: sanitizeUrl(c?.link)
+        }))
+        .filter((c) => c.title && c.text)
+    : [];
+}
+
+function normalizeVotCdData(p) {
+  const def = defaultVotCdData();
+  const src = p && typeof p === "object" ? p : {};
+  const sb = src.statusBanner && typeof src.statusBanner === "object" ? src.statusBanner : {};
+
+  return {
+    badge: String(src.badge ?? def.badge).trim(),
+    statusBanner: {
+      active: sb.active !== false,
+      pill: String(sb.pill ?? def.statusBanner.pill).trim(),
+      title: String(sb.title ?? def.statusBanner.title).trim(),
+      desc: String(sb.desc ?? def.statusBanner.desc).trim()
+    },
+    aprobado: normalizeVotCdCards(src.aprobado),
+    orden: normalizeVotCdCards(src.orden),
+    temas: normalizeVotCdCards(src.temas),
+    updatedBy: src.updatedBy || null,
+    updatedAt: src.updatedAt || null
+  };
+}
+
+async function readVotCdData() {
+  const raw = await redisCommand(["GET", KEY_VOT_CD]);
+  if (!raw) return defaultVotCdData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return normalizeVotCdData(p);
+  } catch {
+    return defaultVotCdData();
   }
+}
 
-  function readLocalOfficeData() {
+async function writeVotCdData(data, member) {
+  const clean = normalizeVotCdData(data);
+  clean.updatedBy = member.name;
+  clean.updatedAt = new Date().toISOString();
+  await redisCommand(["SET", KEY_VOT_CD, JSON.stringify(clean)]);
+  return clean;
+}
+
+// --- NOTICIAS Y NOVEDADES ---
+function defaultNoticiasData() {
+  return {
+    items: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+function normalizeNoticiasData(p) {
+  const src = p && typeof p === "object" ? p : {};
+  const list = Array.isArray(src.items)
+    ? src.items
+        .map((n) => ({
+          id: String(n?.id || `not-${Date.now()}`).trim(),
+          title: String(n?.title || "").trim(),
+          date: String(n?.date || "").trim(),
+          category: String(n?.category || "Comunicado").trim(),
+          summary: String(n?.summary || "").trim(),
+          body: String(n?.body || "").trim(),
+          link: sanitizeUrl(n?.link),
+          pinned: Boolean(n?.pinned)
+        }))
+        .filter((n) => n.title)
+    : [];
+
+  return {
+    items: list,
+    updatedBy: src.updatedBy || null,
+    updatedAt: src.updatedAt || null
+  };
+}
+
+async function readNoticiasData() {
+  const raw = await redisCommand(["GET", KEY_NOTICIAS]);
+  if (!raw) return defaultNoticiasData();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return normalizeNoticiasData(p);
+  } catch {
+    return defaultNoticiasData();
+  }
+}
+
+async function writeNoticiasData(data, member) {
+  const clean = normalizeNoticiasData(data);
+  clean.updatedBy = member.name;
+  clean.updatedAt = new Date().toISOString();
+  await redisCommand(["SET", KEY_NOTICIAS, JSON.stringify(clean)]);
+  return clean;
+}
+
+// --- CALENDARIO 2027 ---
+function defaultCalendario2027Data() {
+  return {
+    badge: "OASIS • Agenda FTA + CEFTA 2027",
+    title: "Calendario 2027: Facultad y Centro",
+    desc: "Agenda integrada con el cronograma oficial de la FTA (Res. Decanal N.º 225/2026) y las actividades del Centro de Estudiantes: eventos culturales, talleres, jornadas de ambiente, novedades, asambleas y sesiones de Comisión Directiva.",
+    bannerVisible: true,
+    bannerTitle: "Agenda del Centro de Estudiantes (Gestión OASIS) — En línea",
+    bannerDesc: "Las fechas de jornadas ambientales, ciclos culturales, talleres, novedades, Asambleas Generales y sesiones de Comisión Directiva se actualizan en tiempo real.",
+    autoSort: true,
+    hideBase: { centro: false, fta: false, cieu: false },
+    hiddenKeys: [],
+    overrides: {},
+    centro: [],
+    fta: [],
+    cieu: [],
+    updatedBy: null,
+    updatedAt: null
+  };
+}
+
+function normalizeCalEvents(arr) {
+  return Array.isArray(arr)
+    ? arr
+        .map((ev) => ({
+          id: String(ev?.id || `cal-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`).trim(),
+          month: String(ev?.month || "Próximamente").trim(),
+          date: String(ev?.date || "").trim(),
+          cat: String(ev?.cat || "cultura").trim(),
+          title: String(ev?.title || "").trim(),
+          note: String(ev?.note || "").trim(),
+          link: sanitizeUrl(ev?.link)
+        }))
+        .filter((ev) => ev.date && ev.title)
+    : [];
+}
+
+function normalizeCalOverrides(raw) {
+  const src = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const out = {};
+  for (const [key, val] of Object.entries(src)) {
+    const cleanKey = String(key || "").trim();
+    if (!cleanKey || !val || typeof val !== "object") continue;
+    const date = String(val.date || "").trim();
+    const title = String(val.title || "").trim();
+    if (!date || !title) continue;
+    out[cleanKey] = {
+      month: String(val.month || "Próximamente").trim(),
+      date,
+      cat: String(val.cat || "tramite").trim(),
+      title,
+      note: String(val.note || "").trim(),
+      link: sanitizeUrl(val.link)
+    };
+  }
+  return out;
+}
+
+function normalizeCalendario2027Data(p) {
+  const def = defaultCalendario2027Data();
+  const src = p && typeof p === "object" ? p : {};
+  const hb = src.hideBase && typeof src.hideBase === "object" ? src.hideBase : {};
+
+  return {
+    badge: String(src.badge ?? def.badge).trim(),
+    title: String(src.title ?? def.title).trim(),
+    desc: String(src.desc ?? def.desc).trim(),
+    bannerVisible: src.bannerVisible !== false,
+    bannerTitle: String(src.bannerTitle ?? def.bannerTitle).trim(),
+    bannerDesc: String(src.bannerDesc ?? def.bannerDesc).trim(),
+    autoSort: src.autoSort !== false,
+    hideBase: {
+      centro: Boolean(hb.centro),
+      fta: Boolean(hb.fta),
+      cieu: Boolean(hb.cieu)
+    },
+    hiddenKeys: Array.isArray(src.hiddenKeys)
+      ? Array.from(new Set(src.hiddenKeys.map((k) => String(k || "").trim()).filter(Boolean)))
+      : [],
+    overrides: normalizeCalOverrides(src.overrides),
+    centro: normalizeCalEvents(src.centro),
+    fta: normalizeCalEvents(src.fta),
+    cieu: normalizeCalEvents(src.cieu),
+    updatedBy: src.updatedBy || null,
+    updatedAt: src.updatedAt || null
+  };
+}
+
+async function readCalendario2027Data() {
+  const raw = await redisCommand(["GET", KEY_CALENDARIO_2027]);
+  if (!raw) return defaultCalendario2027Data();
+  try {
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return normalizeCalendario2027Data(p);
+  } catch {
+    return defaultCalendario2027Data();
+  }
+}
+
+async function writeCalendario2027Data(data, member) {
+  const clean = normalizeCalendario2027Data(data);
+  clean.updatedBy = member.name;
+  clean.updatedAt = new Date().toISOString();
+  await redisCommand(["SET", KEY_CALENDARIO_2027, JSON.stringify(clean)]);
+  return clean;
+}
+
+async function readLibro() {
+  const raw = await redisCommand(["GET", KEY_LIBRO]);
+  const items = parseList(raw);
+  if (items.length > 0) return items;
+  const pubRaw = await redisCommand(["GET", KEY_PUBLICADOS]);
+  return parseList(pubRaw);
+}
+
+async function writeLibroAndPublicados(items) {
+  const publicados = items.filter((x) => x.status === "APROBADO");
+  await redisCommand(["SET", KEY_LIBRO, JSON.stringify(items)]);
+  await redisCommand(["SET", KEY_PUBLICADOS, JSON.stringify(publicados)]);
+  return publicados;
+}
+
+function authenticate(body) {
+  const memberId = Number(body?.memberId);
+  const pin = String(body?.pin || "").trim();
+  const member = MEMBERS[memberId];
+  if (!member || !pin || pin !== getPinForMember(memberId)) return null;
+  return member;
+}
+
+export default async function handler(req, res) {
+  setCors(req, res);
+  if (req.method === "OPTIONS") return res.status(200).end();
+
+  try {
+    if (req.method === "GET") {
+      const moduleName = String(req.query?.module || "").trim().toLowerCase();
+      if (moduleName === "sae") return res.status(200).json({ ok: true, data: await readSaeData(), serverTime: Date.now() });
+      if (moduleName === "amb") return res.status(200).json({ ok: true, data: await readAmbData(), serverTime: Date.now() });
+      if (moduleName === "prensa") return res.status(200).json({ ok: true, data: await readPrensaData(), serverTime: Date.now() });
+      if (moduleName === "actas") return res.status(200).json({ ok: true, data: await readActasData(), serverTime: Date.now() });
+      if (moduleName === "rec") return res.status(200).json({ ok: true, data: await readRecData(), serverTime: Date.now() });
+      if (moduleName === "formula") return res.status(200).json({ ok: true, data: await readFormulaData(), serverTime: Date.now() });
+      if (moduleName === "oficina") return res.status(200).json({ ok: true, data: await readOficinaData(), serverTime: Date.now() });
+      if (moduleName === "inicio") return res.status(200).json({ ok: true, data: await readInicioData(), serverTime: Date.now() });
+      if (moduleName === "delegados") return res.status(200).json({ ok: true, data: await readDelegadosData(), serverTime: Date.now() });
+      if (moduleName === "asamblea") return res.status(200).json({ ok: true, data: await readAsambleaData(), serverTime: Date.now() });
+      if (moduleName === "vot_asamblea") return res.status(200).json({ ok: true, data: await readVotAsambleaData(), serverTime: Date.now() });
+      if (moduleName === "vot_cd") return res.status(200).json({ ok: true, data: await readVotCdData(), serverTime: Date.now() });
+      if (moduleName === "noticias") return res.status(200).json({ ok: true, data: await readNoticiasData(), serverTime: Date.now() });
+      if (moduleName === "calendario_2027") return res.status(200).json({ ok: true, data: await readCalendario2027Data(), serverTime: Date.now() });
+      const raw = await redisCommand(["GET", KEY_PUBLICADOS]);
+      return res.status(200).json({ ok: true, publicados: parseList(raw) });
+    }
+
+    if (req.method !== "POST") {
+      return res.status(405).json({ ok: false, error: "Método no permitido" });
+    }
+
+    let body = {};
     try {
-      const raw = localStorage.getItem(OFFICE_STORAGE_KEY);
-      if (!raw) return { mode: null, shifts: [] };
-      const parsed = JSON.parse(raw);
-      return {
-        mode: mapOfficeStatusMode(parsed?.statusMode || parsed?.mode || parsed?.status),
-        shifts: Array.isArray(parsed?.shifts) ? parsed.shifts : [],
+      body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+    } catch {
+      return res.status(400).json({ ok: false, error: "JSON inválido" });
+    }
+
+    const action = String(body.action || "").trim();
+
+    if (action === "list_balances") {
+      const items = await readLibro();
+      const member = authenticate(body);
+      const isStaff = member && FINANCE_EDITORS.has(Number(member.id));
+      const visible = isStaff ? items : items.filter((x) => x.status === "APROBADO");
+      return res.status(200).json({ ok: true, items: visible, serverTime: Date.now() });
+    }
+
+    // --- BUZÓN PÚBLICO: PROPONER TEMA A DEBATIR (SIN PIN) ---
+    if (action === "submit_vot_tema") {
+      const src = body.tema || {};
+      const title = String(src.title || "").trim();
+      const desc = String(src.desc || "").trim();
+      if (!title || !desc) {
+        return res.status(400).json({ ok: false, error: "Completá el título y el fundamento del tema." });
+      }
+      const list = await readVotTemas();
+      const item = {
+        id: `tema-${Date.now()}`,
+        title: title.slice(0, 140),
+        desc: desc.slice(0, 1500),
+        author: String(src.author || "Anónimo").trim().slice(0, 80),
+        career: String(src.career || "").trim().slice(0, 80),
+        contact: String(src.contact || "").trim().slice(0, 120),
+        status: "Pendiente",
+        createdAt: new Date().toISOString()
       };
-    } catch (_) {
-      return { mode: null, shifts: [] };
-    }
-  }
-
-  function readLocalInicioOverride() {
-    try {
-      const raw = localStorage.getItem(INICIO_STORAGE_KEY);
-      if (!raw) return "auto";
-      const parsed = JSON.parse(raw);
-      return parsed?.officeMode || "auto";
-    } catch (_) {
-      return "auto";
-    }
-  }
-
-  function getCordobaNow() {
-    try {
-      const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/Argentina/Cordoba",
-        weekday: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }).formatToParts(new Date());
-      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-      const dayMap = { Mon: "Lunes", Tue: "Martes", Wed: "Miércoles", Thu: "Jueves", Fri: "Viernes" };
-      const hour = parseInt(map.hour, 10) % 24;
-      return {
-        isWeekday: ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(map.weekday),
-        day: dayMap[map.weekday] || "",
-        mins: hour * 60 + parseInt(map.minute, 10),
-      };
-    } catch (_) {
-      const now = new Date();
-      const dayMap = { 1: "Lunes", 2: "Martes", 3: "Miércoles", 4: "Jueves", 5: "Viernes" };
-      const d = now.getDay();
-      return {
-        isWeekday: d >= 1 && d <= 5,
-        day: dayMap[d] || "",
-        mins: now.getHours() * 60 + now.getMinutes(),
-      };
-    }
-  }
-
-  function isShiftOpenNow(shifts) {
-    const now = getCordobaNow();
-    if (!now.day || !Array.isArray(shifts) || !shifts.length) return false;
-    return shifts.some((s) => {
-      if (s.day !== now.day) return false;
-      const m = String(s.time || "").match(/(\d{1,2}):(\d{2})\s*(?:a|-|–|—|al)\s*(\d{1,2}):(\d{2})/i);
-      if (!m) return false;
-      const start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-      const end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
-      return now.mins >= start && now.mins <= end;
-    });
-  }
-
-  function isOpenByDefaultClock() {
-    const now = getCordobaNow();
-    return now.isWeekday && ((now.mins >= 540 && now.mins < 720) || (now.mins >= 840 && now.mins < 1020));
-  }
-
-  function renderFooterOfficeStatus() {
-    const dot = document.getElementById("of-office-dot");
-    const statusTxt = document.getElementById("of-office-status");
-    if (!dot || !statusTxt) return;
-
-    dot.className = "oasis-f-dot";
-    const localOfi = readLocalOfficeData();
-    const syncedMode = footerOfficeMode || localOfi.mode;
-    const syncedShifts = footerOfficeShifts.length ? footerOfficeShifts : localOfi.shifts;
-    const override = footerInicioOverride || "auto";
-    const mode = override === "auto" ? (syncedMode || "clock") : override;
-
-    if (mode === "soon") {
-      dot.classList.add("amber");
-      statusTxt.textContent = "Grilla 2027 en definición • Ver oficina";
-      return;
-    }
-    if (mode === "recess") {
-      dot.classList.add("amber");
-      statusTxt.textContent = "Receso • Sin guardias fijas";
-      return;
-    }
-    if (mode === "open") {
-      dot.classList.add("open");
-      statusTxt.textContent = "Oficina abierta ahora • Ver horarios";
-      return;
-    }
-    if (mode === "closed") {
-      statusTxt.textContent = "Oficina cerrada • Ver horarios";
-      return;
+      list.unshift(item);
+      await writeVotTemas(list);
+      return res.status(200).json({ ok: true, item });
     }
 
-    const isOpen = Array.isArray(syncedShifts) && syncedShifts.length
-      ? isShiftOpenNow(syncedShifts)
-      : isOpenByDefaultClock();
-    if (isOpen) {
-      dot.classList.add("open");
-      statusTxt.textContent = "Oficina abierta ahora • Ver horarios";
-    } else {
-      statusTxt.textContent = "Oficina cerrada ahora • Ver horarios";
-    }
-  }
+    // --- BUZÓN FTA PÚBLICO: ENVIAR RECLAMO/CONSULTA (SIN PIN) ---
+    if (action === "submit_buzon") {
+      const src = body.entry || {};
+      const message = String(src.message || "").trim();
+      const category = String(src.category || "General").trim().slice(0, 60);
+      const mode = src.mode === "anon" ? "anon" : "identified";
 
-  function syncOfficeFromStorageAndRender() {
-    const localOfi = readLocalOfficeData();
-    footerOfficeMode = localOfi.mode;
-    footerOfficeShifts = localOfi.shifts;
-    footerInicioOverride = readLocalInicioOverride();
-    renderFooterOfficeStatus();
-  }
-
-  async function fetchFooterOfficeStatus() {
-    if (isInicioPage) {
-      syncOfficeFromStorageAndRender();
-      return;
-    }
-    try {
-      const [rOfi, rIni] = await Promise.all([
-        fetch(`${PORTAL_API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" }),
-        fetch(`${PORTAL_API_URL}?module=inicio&_ts=${Date.now()}`, { cache: "no-store" }),
-      ]);
-
-      if (rOfi.ok) {
-        const jOfi = await rOfi.json().catch(() => null);
-        const payload = jOfi && (jOfi.data || jOfi);
-        const rawMode = payload?.statusMode || payload?.mode || payload?.status;
-        const mapped = mapOfficeStatusMode(rawMode);
-        if (mapped) {
-          footerOfficeMode = mapped;
-          footerOfficeShifts = Array.isArray(payload?.shifts) ? payload.shifts : [];
-          try {
-            const cachedOfi = JSON.parse(localStorage.getItem(OFFICE_STORAGE_KEY) || "{}");
-            localStorage.setItem(
-              OFFICE_STORAGE_KEY,
-              JSON.stringify({ ...cachedOfi, statusMode: rawMode, shifts: footerOfficeShifts })
-            );
-          } catch (_) {}
-        }
+      if (!message || message.length < 10) {
+        return res.status(400).json({ ok: false, error: "Escribí un mensaje de al menos 10 caracteres." });
       }
 
-      if (rIni.ok) {
-        const jIni = await rIni.json().catch(() => null);
-        const pIni = jIni && (jIni.data || jIni);
-        if (pIni && typeof pIni.officeMode === "string") {
-          footerInicioOverride = pIni.officeMode;
-          try {
-            const cachedIni = JSON.parse(localStorage.getItem(INICIO_STORAGE_KEY) || "{}");
-            localStorage.setItem(
-              INICIO_STORAGE_KEY,
-              JSON.stringify({ ...cachedIni, officeMode: pIni.officeMode })
-            );
-          } catch (_) {}
-        }
-      }
-
-      renderFooterOfficeStatus();
-    } catch (_) {
-      renderFooterOfficeStatus();
-    }
-  }
-
-  syncOfficeFromStorageAndRender();
-  fetchFooterOfficeStatus();
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) fetchFooterOfficeStatus();
-  });
-  setInterval(() => {
-    if (!document.hidden) fetchFooterOfficeStatus();
-  }, OFFICE_POLL_MS);
-
-  const toast = document.getElementById("of-toast");
-  let toastTimer;
-
-  function showToast(msg) {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
-  }
-
-  function bindCopyButton(btnId, textToCopy, buttonFeedback, toastMessage) {
-    const btn = document.getElementById(btnId);
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const onCopied = () => {
-        const prev = btn.dataset.prev || btn.textContent;
-        btn.dataset.prev = prev;
-        btn.textContent = buttonFeedback;
-        showToast(toastMessage);
-        clearTimeout(btn._timer);
-        btn._timer = setTimeout(() => { btn.textContent = prev; }, 2000);
+      const list = await readBuzonItems();
+      const code = `FTA-${Date.now().toString(36).toUpperCase().slice(-5)}`;
+      const item = {
+        id: `bz-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        code,
+        mode,
+        category,
+        subject: String(src.subject || category).trim().slice(0, 120),
+        message: message.slice(0, 3000),
+        name: mode === "anon" ? "Anónimo" : String(src.name || "").trim().slice(0, 100),
+        email: mode === "anon" ? "" : String(src.email || "").trim().slice(0, 120),
+        career: mode === "anon" ? "" : String(src.career || "").trim().slice(0, 80),
+        status: "nuevo",
+        internalNote: "",
+        assignedTo: "",
+        createdAt: new Date().toISOString(),
+        updatedAt: null,
+        updatedBy: null
       };
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard
-          .writeText(textToCopy)
-          .then(onCopied)
-          .catch(() => showToast("No se pudo copiar"));
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = textToCopy;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); onCopied(); } catch (e) {}
-        document.body.removeChild(ta);
+      list.unshift(item);
+      await writeBuzonItems(list.slice(0, 500));
+      return res.status(200).json({
+        ok: true,
+        code,
+        item: { id: item.id, code, status: item.status, createdAt: item.createdAt }
+      });
+    }
+
+    const member = authenticate(body);
+    if (!member) {
+      return res.status(401).json({ ok: false, error: "PIN o perfil incorrecto" });
+    }
+
+    if (action === "login") {
+      return res.status(200).json({ ok: true, member });
+    }
+
+    // --- BUZÓN FTA: BANDEJA COMPARTIDA (SOLO 101, 102, 103) ---
+    if (action === "list_buzon") {
+      if (!BUZON_VIEWERS.has(Number(member.id))) {
+        return res.status(403).json({
+          ok: false,
+          error: "Solo Presidencia, Secretaría General o Asuntos Estudiantiles pueden ver el Buzón FTA."
+        });
       }
-    });
-  }
+      const items = await readBuzonItems();
+      return res.status(200).json({ ok: true, items, serverTime: Date.now() });
+    }
 
-  bindCopyButton(
-    "of-copy-addr",
-    "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba",
-    "¡Copiada!",
-    "¡Dirección de la sede copiada!"
-  );
-  bindCopyButton(
-    "of-copy-mail",
-    CENTER_EMAIL,
-    "¡Copiado!",
-    "¡Correo del Centro copiado!"
-  );
+    if (action === "update_buzon") {
+      if (!BUZON_VIEWERS.has(Number(member.id))) {
+        return res.status(403).json({ ok: false, error: "Sin permisos para actualizar el Buzón FTA." });
+      }
+      const id = String(body.id || "").trim();
+      const list = await readBuzonItems();
+      const idx = list.findIndex((x) => String(x.id) === id);
+      if (idx < 0) return res.status(404).json({ ok: false, error: "Envío no encontrado." });
 
-  const topBtn = document.getElementById("of-scroll-top");
-  if (topBtn) {
-    topBtn.addEventListener("click", () => {
-      const reduceMotion =
-        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-    });
+      if (body.status && ALLOWED_BUZON_STATUS.has(body.status)) {
+        list[idx].status = body.status;
+      }
+      if (typeof body.internalNote === "string") {
+        list[idx].internalNote = body.internalNote.trim().slice(0, 1000);
+      }
+      if (typeof body.assignedTo === "string") {
+        list[idx].assignedTo = body.assignedTo.trim().slice(0, 80);
+      }
+      list[idx].updatedBy = member.name;
+      list[idx].updatedAt = new Date().toISOString();
+
+      await writeBuzonItems(list);
+      return res.status(200).json({ ok: true, item: list[idx] });
+    }
+
+    if (action === "delete_buzon") {
+      if (!BUZON_VIEWERS.has(Number(member.id))) {
+        return res.status(403).json({ ok: false, error: "Sin permisos para eliminar envíos del Buzón FTA." });
+      }
+      const id = String(body.id || "").trim();
+      const list = await readBuzonItems();
+      const filtered = list.filter((x) => String(x.id) !== id);
+      if (filtered.length === list.length) {
+        return res.status(404).json({ ok: false, error: "Envío no encontrado." });
+      }
+      await writeBuzonItems(filtered);
+      return res.status(200).json({ ok: true });
+    }
+
+    // --- CALENDARIO 2027 ---
+    if (action === "save_calendario_2027") {
+      if (!CALENDARIO_2027_EDITORS.has(Number(member.id))) {
+        return res.status(403).json({ ok: false, error: "Solo Presidencia o Secretaría General pueden editar el Calendario 2027" });
+      }
+      const current = await readCalendario2027Data();
+      const incoming = body.data && typeof body.data === "object" ? body.data : {};
+      const nextData = {
+        ...current,
+        ...incoming,
+        hideBase: {
+          ...(current.hideBase || {}),
+          ...(incoming.hideBase && typeof incoming.hideBase === "object" ? incoming.hideBase : {})
+        },
+        overrides: incoming.overrides && typeof incoming.overrides === "object"
+          ? incoming.overrides
+          : (current.overrides || {}),
+        hiddenKeys: Array.isArray(incoming.hiddenKeys)
+          ? incoming.hiddenKeys
+          : (current.hiddenKeys || [])
+      };
+      const saved = await writeCalendario2027Data(nextData, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    // --- VOTACIONES ASAMBLEAS GENERALES ---
+    if (action === "save_vot_asamblea") {
+      if (!VOT_ASAMBLEA_EDITORS.has(Number(member.id))) {
+        return res.status(403).json({ ok: false, error: "Solo Presidencia o Secretaría General pueden editar Votaciones de Asamblea" });
+      }
+      const current = await readVotAsambleaData();
+      const nextData = {
+        ...current,
+        ...(body.data && typeof body.data === "object" ? body.data : {})
+      };
+      const saved = await writeVotAsambleaData(nextData, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    // --- VOTACIONES COMISIÓN DIRECTIVA ---
+    if (action === "save_vot_cd") {
+      if (!VOT_CD_EDITORS.has(Number(member.id))) {
+        return res.status(403).json({ ok: false, error: "Solo Presidencia o Secretaría General pueden editar Votaciones de Comisión Directiva" });
+      }
+      const current = await readVotCdData();
+      const nextData = {
+        ...current,
+        ...(body.data && typeof body.data === "object" ? body.data : {})
+      };
+      const saved = await writeVotCdData(nextData, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    if (action === "list_vot_temas") {
+      if (!VOT_ASAMBLEA_EDITORS.has(Number(member.id))) {
+        return res.status(403).json({ ok: false, error: "Solo Presidencia o Secretaría General pueden ver el buzón interno" });
+      }
+      const items = await readVotTemas();
+      return res.status(200).json({ ok: true, items });
+    }
+
+    if (action === "update_vot_tema") {
+      if (!VOT_ASAMBLEA_EDITORS.has(Number(member.id))) {
+        return res.status(403).json({ ok: false, error: "Sin permisos" });
+      }
+      const id = String(body.id || "").trim();
+      const status = ["Pendiente", "Aceptado", "Descartado"].includes(body.status) ? body.status : "Pendiente";
+      const list = await readVotTemas();
+      const idx = list.findIndex((x) => String(x.id) === id);
+      if (idx < 0) return res.status(404).json({ ok: false, error: "Propuesta no encontrada" });
+      list[idx].status = status;
+      list[idx].updatedBy = member.name;
+      list[idx].updatedAt = new Date().toISOString();
+      await writeVotTemas(list);
+      return res.status(200).json({ ok: true, item: list[idx] });
+    }
+
+    if (action === "delete_vot_tema") {
+      if (!VOT_ASAMBLEA_EDITORS.has(Number(member.id))) {
+        return res.status(403).json({ ok: false, error: "Sin permisos" });
+      }
+      const id = String(body.id || "").trim();
+      const list = await readVotTemas();
+      const filtered = list.filter((x) => String(x.id) !== id);
+      await writeVotTemas(filtered);
+      return res.status(200).json({ ok: true });
+    }
+
+    // --- NOTICIAS Y NOVEDADES ---
+    if (action === "save_noticias") {
+      if (!NOTICIAS_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos para editar Noticias" });
+      const saved = await writeNoticiasData({ ...(await readNoticiasData()), ...(body.data || {}) }, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    // --- ASAMBLEA GENERAL ---
+    if (action === "save_asamblea") {
+      if (!ASAMBLEA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const saved = await writeAsambleaData({ ...(await readAsambleaData()), ...(body.data || {}) }, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    // --- INICIO ---
+    if (action === "save_inicio") {
+      if (!INICIO_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const saved = await writeInicioData({ ...(await readInicioData()), ...(body.data || {}) }, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    // --- DELEGADOS ---
+    if (action === "save_delegados") {
+      if (!DELEGADOS_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const saved = await writeDelegadosData({ ...(await readDelegadosData()), ...(body.data || {}) }, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    // --- OFICINA ---
+    if (action === "save_office") {
+      if (!OFICINA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const saved = await writeOficinaData({ ...(await readOficinaData()), ...(body.data || {}) }, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    if (action === "delete_office_shift") {
+      if (!OFICINA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const current = await readOficinaData();
+      const saved = await writeOficinaData({ ...current, shifts: current.shifts.filter((s) => String(s.id) !== String(body.id || "").trim()) }, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    // --- FÓRMULA EJECUTIVA ---
+    if (action === "save_formula_item") {
+      if (!FORMULA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const collection = String(body.collection || "").trim();
+      const item = body.item || {};
+      if (!["resoluciones", "proyectos", "novedades"].includes(collection) || !item.id) return res.status(400).json({ ok: false, error: "Colección o ítem inválido" });
+      const current = await readFormulaData();
+      const list = current[collection].slice();
+      if (collection === "novedades" && item.destacada) list.forEach((n) => { n.destacada = false; });
+      const idx = list.findIndex((x) => String(x.id) === String(item.id));
+      if (idx >= 0) list[idx] = item; else list.unshift(item);
+      const saved = await writeFormulaData({ ...current, [collection]: list }, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    if (action === "delete_formula_item") {
+      if (!FORMULA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const collection = String(body.collection || "").trim();
+      const id = String(body.id || "").trim();
+      if (!["resoluciones", "proyectos", "novedades"].includes(collection) || !id) return res.status(400).json({ ok: false, error: "Colección o ID inválido" });
+      const current = await readFormulaData();
+      const saved = await writeFormulaData({ ...current, [collection]: current[collection].filter((x) => String(x.id) !== id) }, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    if (action === "save_formula") {
+      if (!FORMULA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const current = await readFormulaData();
+      const saved = await writeFormulaData({ ...current, ...(body.data || {}), ...(body.aviso ? { aviso: body.aviso } : {}) }, member);
+      return res.status(200).json({ ok: true, data: saved });
+    }
+
+    // --- FINANZAS ---
+    if (action === "save_balance") {
+      if (!FINANCE_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.item || {};
+      const concepto = String(src.concepto || "").trim();
+      const monto = Number(src.monto);
+      if (!concepto || !(monto > 0)) return res.status(400).json({ ok: false, error: "Concepto y monto válido son obligatorios" });
+      const items = await readLibro();
+      const id = String(src.id || `mov-${Date.now()}`);
+      const existingIdx = items.findIndex((x) => String(x.id) === id);
+      const cleanItem = {
+        id,
+        fecha: String(src.fecha || new Date().toISOString().slice(0, 10)),
+        tipo: src.tipo === "EGRESO" ? "EGRESO" : "INGRESO",
+        categoria: String(src.categoria || "Otros"),
+        concepto,
+        monto,
+        comprobante: String(src.comprobante || "").trim(),
+        nota: String(src.nota || "").trim(),
+        status: "EN_REVISION",
+        updatedBy: member.name,
+        updatedAt: new Date().toISOString()
+      };
+      if (existingIdx >= 0) items[existingIdx] = { ...items[existingIdx], ...cleanItem };
+      else items.unshift(cleanItem);
+      await writeLibroAndPublicados(items);
+      return res.status(200).json({ ok: true, item: cleanItem });
+    }
+
+    if (action === "review_balance") {
+      if (!FINANCE_APPROVERS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const status = body.status;
+      if (!["APROBADO", "EN_REVISION", "DENEGADO"].includes(status)) return res.status(400).json({ ok: false, error: "Estado inválido" });
+      const items = await readLibro();
+      const target = items.find((x) => String(x.id) === String(body.id));
+      if (!target) return res.status(404).json({ ok: false, error: "Movimiento no encontrado" });
+      target.status = status;
+      if (typeof body.note === "string" && body.note.trim()) target.nota = body.note.trim();
+      target.reviewedBy = member.name;
+      target.reviewedAt = new Date().toISOString();
+      await writeLibroAndPublicados(items);
+      return res.status(200).json({ ok: true, item: target });
+    }
+
+    if (action === "delete_balance") {
+      if (!FINANCE_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const items = await readLibro();
+      const filtered = items.filter((x) => String(x.id) !== String(body.id));
+      if (filtered.length === items.length) return res.status(404).json({ ok: false, error: "Movimiento no encontrado" });
+      await writeLibroAndPublicados(filtered);
+      return res.status(200).json({ ok: true });
+    }
+
+    // --- SAE ---
+    if (action === "sae_add_convocatoria") {
+      if (!SAE_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.convocatoria || {};
+      const sae = await readSaeData();
+      const item = { id: `conv-${Date.now()}`, title: String(src.title || "").trim(), deadline: String(src.deadline || "Vigente").trim(), body: String(src.body || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      sae.convocatorias.unshift(item);
+      return res.status(200).json({ ok: true, item, data: await writeSaeData(sae, member) });
+    }
+    if (action === "sae_update_convocatoria") {
+      if (!SAE_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.convocatoria || {};
+      const sae = await readSaeData();
+      const idx = sae.convocatorias.findIndex((x) => String(x.id) === String(src.id || "").trim());
+      if (idx < 0) return res.status(404).json({ ok: false, error: "No encontrada" });
+      sae.convocatorias[idx] = { ...sae.convocatorias[idx], title: String(src.title || "").trim(), deadline: String(src.deadline || "Vigente").trim(), body: String(src.body || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      return res.status(200).json({ ok: true, item: sae.convocatorias[idx], data: await writeSaeData(sae, member) });
+    }
+    if (action === "sae_delete_convocatoria") {
+      if (!SAE_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const sae = await readSaeData();
+      sae.convocatorias = sae.convocatorias.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writeSaeData(sae, member) });
+    }
+    if (action === "sae_set_tutorias") {
+      if (!SAE_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const tut = body.tutorias || {};
+      const sae = await readSaeData();
+      sae.tutorias = { status: ["soon", "open", "closed"].includes(tut.status) ? tut.status : "soon", note: String(tut.note || "").trim() };
+      return res.status(200).json({ ok: true, tutorias: sae.tutorias, data: await writeSaeData(sae, member) });
+    }
+    if (action === "sae_add_faq") {
+      if (!SAE_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.faq || {};
+      const sae = await readSaeData();
+      const item = { id: `faq-${Date.now()}`, q: String(src.q || "").trim(), a: String(src.a || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      sae.faqs.push(item);
+      return res.status(200).json({ ok: true, item, data: await writeSaeData(sae, member) });
+    }
+    if (action === "sae_update_faq") {
+      if (!SAE_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.faq || {};
+      const sae = await readSaeData();
+      const idx = sae.faqs.findIndex((x) => String(x.id) === String(src.id || "").trim());
+      if (idx < 0) return res.status(404).json({ ok: false, error: "No encontrada" });
+      sae.faqs[idx] = { ...sae.faqs[idx], q: String(src.q || "").trim(), a: String(src.a || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      return res.status(200).json({ ok: true, item: sae.faqs[idx], data: await writeSaeData(sae, member) });
+    }
+    if (action === "sae_delete_faq") {
+      if (!SAE_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const sae = await readSaeData();
+      sae.faqs = sae.faqs.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writeSaeData(sae, member) });
+    }
+
+    // --- AMBIENTE ---
+    if (action === "amb_save_campania") {
+      if (!AMB_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.campania || {};
+      const amb = await readAmbData();
+      const id = String(src.id || "").trim() || `camp-${Date.now()}`;
+      const item = { id, title: String(src.title || "").trim(), status: ["Activa", "Próxima", "Finalizada"].includes(src.status) ? src.status : "Activa", meta: String(src.meta || "").trim(), desc: String(src.desc || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      const idx = amb.campanias.findIndex((x) => String(x.id) === id);
+      if (idx >= 0) amb.campanias[idx] = item; else amb.campanias.unshift(item);
+      return res.status(200).json({ ok: true, item, data: await writeAmbData(amb, member) });
+    }
+    if (action === "amb_delete_campania") {
+      if (!AMB_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const amb = await readAmbData();
+      amb.campanias = amb.campanias.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writeAmbData(amb, member) });
+    }
+    if (action === "amb_set_metricas") {
+      if (!AMB_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const m = body.metricas || {};
+      const amb = await readAmbData();
+      amb.metricas = { puntos: String(m.puntos || "").trim(), estado: String(m.estado || "").trim(), nota: String(m.nota || "").trim() };
+      return res.status(200).json({ ok: true, metricas: amb.metricas, data: await writeAmbData(amb, member) });
+    }
+    if (action === "amb_save_emprendimiento") {
+      if (!AMB_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.emprendimiento || {};
+      const amb = await readAmbData();
+      const id = String(src.id || "").trim() || `emp-${Date.now()}`;
+      const item = { id, name: String(src.name || "").trim(), rubro: String(src.rubro || "").trim(), link: sanitizeUrl(src.link), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      const idx = amb.emprendimientos.findIndex((x) => String(x.id) === id);
+      if (idx >= 0) amb.emprendimientos[idx] = item; else amb.emprendimientos.unshift(item);
+      return res.status(200).json({ ok: true, item, data: await writeAmbData(amb, member) });
+    }
+    if (action === "amb_delete_emprendimiento") {
+      if (!AMB_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const amb = await readAmbData();
+      amb.emprendimientos = amb.emprendimientos.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writeAmbData(amb, member) });
+    }
+    if (action === "amb_add_faq") {
+      if (!AMB_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.faq || {};
+      const amb = await readAmbData();
+      const item = { id: `amb-faq-${Date.now()}`, q: String(src.q || "").trim(), a: String(src.a || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      amb.faqs.push(item);
+      return res.status(200).json({ ok: true, item, data: await writeAmbData(amb, member) });
+    }
+    if (action === "amb_update_faq") {
+      if (!AMB_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.faq || {};
+      const amb = await readAmbData();
+      const idx = amb.faqs.findIndex((x) => String(x.id) === String(src.id || "").trim());
+      if (idx < 0) return res.status(404).json({ ok: false, error: "No encontrada" });
+      amb.faqs[idx] = { ...amb.faqs[idx], q: String(src.q || "").trim(), a: String(src.a || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      return res.status(200).json({ ok: true, item: amb.faqs[idx], data: await writeAmbData(amb, member) });
+    }
+    if (action === "amb_delete_faq") {
+      if (!AMB_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const amb = await readAmbData();
+      amb.faqs = amb.faqs.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writeAmbData(amb, member) });
+    }
+
+    // --- PRENSA ---
+    if (action === "prensa_save_aviso") {
+      if (!PRENSA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.aviso || {};
+      const prensa = await readPrensaData();
+      const id = String(src.id || "").trim() || `prensa-${Date.now()}`;
+      const item = { id, title: String(src.title || "").trim(), category: ["institucional", "resoluciones", "comunidad"].includes(src.category) ? src.category : "institucional", tag: String(src.tag || "").trim(), body: String(src.body || "").trim(), link: sanitizeUrl(src.link), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      const idx = prensa.avisos.findIndex((x) => String(x.id) === id);
+      if (idx >= 0) prensa.avisos[idx] = item; else prensa.avisos.unshift(item);
+      return res.status(200).json({ ok: true, item, data: await writePrensaData(prensa, member) });
+    }
+    if (action === "prensa_delete_aviso") {
+      if (!PRENSA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const prensa = await readPrensaData();
+      prensa.avisos = prensa.avisos.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writePrensaData(prensa, member) });
+    }
+    if (action === "prensa_set_alerta") {
+      if (!PRENSA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const a = body.alerta || {};
+      const prensa = await readPrensaData();
+      prensa.alerta = { active: Boolean(a.active), tag: String(a.tag || "").trim(), text: String(a.text || "").trim(), link: sanitizeUrl(a.link) };
+      return res.status(200).json({ ok: true, alerta: prensa.alerta, data: await writePrensaData(prensa, member) });
+    }
+    if (action === "prensa_add_faq") {
+      if (!PRENSA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.faq || {};
+      const prensa = await readPrensaData();
+      const item = { id: `prensa-faq-${Date.now()}`, q: String(src.q || "").trim(), a: String(src.a || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      prensa.faqs.push(item);
+      return res.status(200).json({ ok: true, item, data: await writePrensaData(prensa, member) });
+    }
+    if (action === "prensa_update_faq") {
+      if (!PRENSA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.faq || {};
+      const prensa = await readPrensaData();
+      const idx = prensa.faqs.findIndex((x) => String(x.id) === String(src.id || "").trim());
+      if (idx < 0) return res.status(404).json({ ok: false, error: "No encontrada" });
+      prensa.faqs[idx] = { ...prensa.faqs[idx], q: String(src.q || "").trim(), a: String(src.a || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      return res.status(200).json({ ok: true, item: prensa.faqs[idx], data: await writePrensaData(prensa, member) });
+    }
+    if (action === "prensa_delete_faq") {
+      if (!PRENSA_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const prensa = await readPrensaData();
+      prensa.faqs = prensa.faqs.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writePrensaData(prensa, member) });
+    }
+
+    // --- ACTAS ---
+    if (action === "actas_save_doc") {
+      if (!ACTAS_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.acta || {};
+      const actasData = await readActasData();
+      const id = String(src.id || "").trim() || `acta-${Date.now()}`;
+      const gestion = ALLOWED_ACTAS_GESTIONES.has(src.gestion) ? src.gestion : "OASIS";
+      const item = {
+        id,
+        fecha: String(src.fecha || "").trim(),
+        folio: String(src.folio || "").trim(),
+        gestion,
+        title: String(src.title || "").trim(),
+        body: String(src.body || "").trim(),
+        link: sanitizeUrl(src.link),
+        updatedBy: member.name,
+        updatedAt: new Date().toISOString()
+      };
+      const idx = actasData.actas.findIndex((x) => String(x.id) === id);
+      if (idx >= 0) actasData.actas[idx] = item; else actasData.actas.unshift(item);
+      return res.status(200).json({ ok: true, item, data: await writeActasData(actasData, member) });
+    }
+    if (action === "actas_delete_doc") {
+      if (!ACTAS_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const actasData = await readActasData();
+      actasData.actas = actasData.actas.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writeActasData(actasData, member) });
+    }
+    if (action === "actas_set_libro") {
+      if (!ACTAS_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const l = body.libro || {};
+      const actasData = await readActasData();
+      actasData.libro = { folio: String(l.folio || "").trim(), sesionActiva: Boolean(l.sesionActiva), sesionFecha: String(l.sesionFecha || "").trim(), sesionTemario: String(l.sesionTemario || "").trim() };
+      return res.status(200).json({ ok: true, libro: actasData.libro, data: await writeActasData(actasData, member) });
+    }
+    if (action === "actas_add_faq") {
+      if (!ACTAS_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.faq || {};
+      const actasData = await readActasData();
+      const item = { id: `actas-faq-${Date.now()}`, q: String(src.q || "").trim(), a: String(src.a || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      actasData.faqs.push(item);
+      return res.status(200).json({ ok: true, item, data: await writeActasData(actasData, member) });
+    }
+    if (action === "actas_update_faq") {
+      if (!ACTAS_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.faq || {};
+      const actasData = await readActasData();
+      const idx = actasData.faqs.findIndex((x) => String(x.id) === String(src.id || "").trim());
+      if (idx < 0) return res.status(404).json({ ok: false, error: "No encontrada" });
+      actasData.faqs[idx] = { ...actasData.faqs[idx], q: String(src.q || "").trim(), a: String(src.a || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      return res.status(200).json({ ok: true, item: actasData.faqs[idx], data: await writeActasData(actasData, member) });
+    }
+    if (action === "actas_delete_faq") {
+      if (!ACTAS_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const actasData = await readActasData();
+      actasData.faqs = actasData.faqs.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writeActasData(actasData, member) });
+    }
+
+    // --- RECREACIÓN ---
+    if (action === "rec_save_agenda") {
+      if (!REC_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.evento || {};
+      const rec = await readRecData();
+      const id = String(src.id || "").trim() || `rec-${Date.now()}`;
+      const item = { id, title: String(src.title || "").trim(), category: ["Comunidad", "Deportes UPC", "Cultura"].includes(src.category) ? src.category : "Comunidad", fecha: String(src.fecha || "").trim(), lugar: String(src.lugar || "").trim(), desc: String(src.desc || "").trim(), link: sanitizeUrl(src.link), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      const idx = rec.agenda.findIndex((x) => String(x.id) === id);
+      if (idx >= 0) rec.agenda[idx] = item; else rec.agenda.unshift(item);
+      return res.status(200).json({ ok: true, item, data: await writeRecData(rec, member) });
+    }
+    if (action === "rec_delete_agenda") {
+      if (!REC_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const rec = await readRecData();
+      rec.agenda = rec.agenda.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writeRecData(rec, member) });
+    }
+    if (action === "rec_set_convocatoria") {
+      if (!REC_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const c = body.convocatoria || {};
+      const rec = await readRecData();
+      rec.convocatoria = { active: Boolean(c.active), tag: String(c.tag || "").trim(), text: String(c.text || "").trim(), link: sanitizeUrl(c.link) };
+      return res.status(200).json({ ok: true, convocatoria: rec.convocatoria, data: await writeRecData(rec, member) });
+    }
+    if (action === "rec_add_faq") {
+      if (!REC_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.faq || {};
+      const rec = await readRecData();
+      const item = { id: `rec-faq-${Date.now()}`, q: String(src.q || "").trim(), a: String(src.a || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      rec.faqs.push(item);
+      return res.status(200).json({ ok: true, item, data: await writeRecData(rec, member) });
+    }
+    if (action === "rec_update_faq") {
+      if (!REC_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const src = body.faq || {};
+      const rec = await readRecData();
+      const idx = rec.faqs.findIndex((x) => String(x.id) === String(src.id || "").trim());
+      if (idx < 0) return res.status(404).json({ ok: false, error: "No encontrada" });
+      rec.faqs[idx] = { ...rec.faqs[idx], q: String(src.q || "").trim(), a: String(src.a || "").trim(), updatedBy: member.name, updatedAt: new Date().toISOString() };
+      return res.status(200).json({ ok: true, item: rec.faqs[idx], data: await writeRecData(rec, member) });
+    }
+    if (action === "rec_delete_faq") {
+      if (!REC_EDITORS.has(Number(member.id))) return res.status(403).json({ ok: false, error: "Sin permisos" });
+      const rec = await readRecData();
+      rec.faqs = rec.faqs.filter((x) => String(x.id) !== String(body.id));
+      return res.status(200).json({ ok: true, data: await writeRecData(rec, member) });
+    }
+
+    return res.status(400).json({ ok: false, error: "Acción no reconocida" });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
   }
-})();
+}
