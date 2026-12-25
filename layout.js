@@ -24,6 +24,7 @@
   const OFFICE_POLL_MS = 60000;
   const EXEC_IDS = new Set([101, 102]);
   const BUZON_VIEWERS = new Set([101, 102, 103]); // Presidencia, Secretaría General y Asuntos Estudiantiles
+  const FERIA_VIEWERS = new Set([101, 102, 104, 105]); // Presidencia, Sec. General, Recreación y Cultura, Ambiente
   const ASAMBLEA_EDITORS = new Set([101, 102]); // Sumá 108 si Actas también edita Asamblea
   const NOTICIAS_EDITORS = new Set([101, 102]); // Sumá 107 si Prensa y Difusión también edita Noticias
   const ACTAS_EDITORS = new Set([101, 102, 108]);
@@ -1434,7 +1435,7 @@
               <li><a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📂</span><span class="of-link-txt">Banco digital de apuntes</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
               <li><a href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📚</span><span class="of-link-txt">Biblioteca física</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
               <li><a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🚌</span><span class="of-link-txt">Boleto Educativo</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🛍️</span><span class="of-link-txt">Stand en la Feria</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
+              <li><a href="feria-emprendedores.html"><span aria-hidden="true">🛍️</span><span class="of-link-txt">Stand en la Feria</span></a></li>
               <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdiixcYeyiHQ8PVOHu0whdPCzYEK4VBvl89mFRxp2VG2kCjkg/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌱</span><span class="of-link-txt">Emprendimientos verdes</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
             </ul>
           </nav>
@@ -1486,6 +1487,7 @@
     apiUrl: PORTAL_API_URL,
     execIds: EXEC_IDS,
     buzonViewers: BUZON_VIEWERS,
+    feriaViewers: FERIA_VIEWERS,
     asambleaEditors: ASAMBLEA_EDITORS,
     noticiasEditors: NOTICIAS_EDITORS,
     actasEditors: ACTAS_EDITORS,
@@ -1529,6 +1531,7 @@
   const isVotCdPage = currentSlug === "votaciones-comision-directiva";
   const isActasPage = currentSlug === "actas";
   const isBuzonPage = currentSlug === "buzon-fta";
+  const isFeriaPage = currentSlug === "feria-emprendedores" || currentSlug === "feria-emprendedora";
   const isCalendarioPage =
     currentSlug === "calendario-2027" ||
     Boolean(document.getElementById("cal-editor-backdrop") || window.OASIS_CAL_2027_EDITOR);
@@ -1543,6 +1546,7 @@
       (isVotCdPage && canEdit(EXEC_IDS, session)) ||
       (isActasPage && canEdit(ACTAS_EDITORS, session)) ||
       (isBuzonPage && canEdit(BUZON_VIEWERS, session)) ||
+      (isFeriaPage && canEdit(FERIA_VIEWERS, session)) ||
       (isCalendarioPage && canEdit(CALENDARIO_EDITORS, session));
     editPageBtn.style.display = allowed ? "inline-flex" : "none";
   }
@@ -1642,6 +1646,14 @@
           window.OASIS_BUZON_PANEL.open();
         } else {
           window.dispatchEvent(new CustomEvent("oasis:open-buzon-panel"));
+        }
+        return;
+      }
+      if (isFeriaPage) {
+        if (window.OASIS_FERIA_PANEL && typeof window.OASIS_FERIA_PANEL.open === "function") {
+          window.OASIS_FERIA_PANEL.open();
+        } else {
+          window.dispatchEvent(new CustomEvent("oasis:open-feria-panel"));
         }
         return;
       }
