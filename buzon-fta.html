@@ -526,10 +526,13 @@
       const BUZON_API = (window.oasisCD && window.oasisCD.buzonUrl) || "https://oasis-portal-cd.vercel.app/api/buzon";
       const SHARED_DESTINATIONS = ["presidencia", "general", "asuntos"];
       const SHARED_LABEL = "Presidencia, Secretaría General y Asuntos Estudiantiles";
+      const BUZON_VIEWERS = new Set([101, 102, 103]);
 
       const form = document.getElementById("buzon-form");
       const contactBox = document.getElementById("buzon-contact-fields");
       const feedback = document.getElementById("bz-feedback");
+      const inbox = document.getElementById("bz-inbox");
+      const list = document.getElementById("bz-tickets-list");
 
       function esc(str) {
         return String(str || "")
@@ -537,6 +540,24 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
+      }
+
+      function extractAuth(session) {
+        const cd = window.oasisCD;
+        const memberId = Number(
+          (cd && typeof cd.getMemberId === "function" ? cd.getMemberId(session) : NaN) ||
+          session?.member?.id ||
+          session?.memberId ||
+          session?.id ||
+          0
+        );
+        const pin = String(
+          (cd && typeof cd.getPin === "function" ? cd.getPin(session) : "") ||
+          session?.pin ||
+          session?.member?.pin ||
+          ""
+        ).trim();
+        return { memberId, pin };
       }
 
       form.querySelectorAll('input[name="mode"]').forEach(r => {
@@ -607,25 +628,26 @@
         try {
           const res = await fetch(BUZON_API, { method: "POST", body: fd });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.ok === false) throw new Error(data.error || "Error al enviar");
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.error || `HTTP ${res.status}`);
+          }
           feedback.className = "buzon-feedback ok";
           feedback.textContent =
             `¡Gracias! Tu envío fue registrado con el código ${data.ticketId || "FTA-OK"} ` +
             `y ya está disponible en la bandeja compartida de ${SHARED_LABEL}.`;
           form.reset();
           contactBox.hidden = true;
-        } catch (_) {
+
+          const currentSession = window.oasisCD?.getSession?.();
+          if (currentSession) tryLoadInbox(currentSession);
+        } catch (err) {
           feedback.className = "buzon-feedback err";
-          feedback.textContent = "No se pudo enviar en este momento. Verificá la conexión o intentá más tarde.";
+          feedback.textContent = `No se pudo enviar (${err.message || "error de conexión"}). Verificá /api/buzon y CORS.`;
         } finally {
           btn.disabled = false;
           btn.textContent = "Enviar al Buzón FTA";
         }
       });
-
-      // Carga de bandeja compartida si hay sesión habilitada
-      const inbox = document.getElementById("bz-inbox");
-      const list = document.getElementById("bz-tickets-list");
 
       function renderTickets(items) {
         if (!Array.isArray(items) || !items.length) {
@@ -635,7 +657,7 @@
         list.innerHTML = items.map(t => `
           <article class="buzon-ticket">
             <div class="buzon-ticket-meta">
-              <span class="buzon-ticket-tag">${esc(t.ticketId || "SIN-ID")}</span>
+              <span class="buzon-ticket-tag">${esc(t.ticketId || t.id || "SIN-ID")}</span>
               <span>${esc(t.mode === "anon" ? "Anónimo" : (t.nombre || "Con datos"))}</span>
               <span>${esc(t.turno || "General")}</span>
             </div>
@@ -645,27 +667,65 @@
         `).join("");
       }
 
-      async function tryLoadInbox(session) {
-        if (!session) {
+      async function tryLoadInbox(session, { showErrors = false } = {}) {
+        const { memberId, pin } = extractAuth(session);
+        const allowedSet = window.oasisCD?.buzonViewers || BUZON_VIEWERS;
+
+        if (!memberId || !allowedSet.has(memberId)) {
           inbox.classList.remove("show");
           return;
         }
+
+        inbox.classList.add("show");
+        list.innerHTML = "<p style='color:var(--muted);'>Cargando bandeja compartida...</p>";
+
         try {
-          const res = await fetch(`${BUZON_API}?_ts=${Date.now()}`, {
-            headers: { "X-Member-Id": String(session.memberId || session.id || "") }
-          });
-          if (!res.ok) return;
+          const url = new URL(BUZON_API);
+          url.searchParams.set("_ts", String(Date.now()));
+          url.searchParams.set("memberId", String(memberId));
+
+          const headers = { "X-Member-Id": String(memberId) };
+          if (pin) headers["X-Pin"] = pin;
+
+          const res = await fetch(url.toString(), { headers, cache: "no-store" });
           const data = await res.json().catch(() => ({}));
-          if (data.ok !== false && Array.isArray(data.items)) {
-            inbox.classList.add("show");
-            renderTickets(data.items);
+
+          if (!res.ok || data.ok === false) {
+            if (showErrors) {
+              list.innerHTML = `<p style='color:#7a0e19;font-weight:700;'>Error al leer la bandeja (${esc(data.error || `HTTP ${res.status}`)})</p>`;
+            }
+            return;
           }
-        } catch (_) {}
+
+          const items = Array.isArray(data.items) ? data.items : (Array.isArray(data.tickets) ? data.tickets : []);
+          renderTickets(items);
+        } catch (err) {
+          if (showErrors) {
+            list.innerHTML = `<p style='color:#7a0e19;font-weight:700;'>No se pudo conectar con el Buzón (${esc(err.message)})</p>`;
+          }
+        }
       }
 
+      window.OASIS_BUZON_PANEL = {
+        open() {
+          const session = window.oasisCD?.getSession?.();
+          tryLoadInbox(session, { showErrors: true });
+          inbox.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+
+      window.addEventListener("oasis:open-buzon-panel", () => window.OASIS_BUZON_PANEL.open());
       window.addEventListener("oasis:session-change", (e) => tryLoadInbox(e.detail));
-      if (window.oasisCD && typeof window.oasisCD.getSession === "function") {
-        tryLoadInbox(window.oasisCD.getSession());
+
+      function bootInbox() {
+        if (window.oasisCD && typeof window.oasisCD.getSession === "function") {
+          tryLoadInbox(window.oasisCD.getSession());
+        }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootInbox, { once: true });
+      } else {
+        bootInbox();
       }
     })();
   </script>
