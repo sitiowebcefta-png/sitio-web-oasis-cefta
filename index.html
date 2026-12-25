@@ -67,7 +67,7 @@
       --oasis-green: #0d6355;
       --oasis-green-dark: #094a40;
       --oasis-text: #1c1e21;
-      --oasis-muted: #50565e; /* Contraste reforzado WCAG AA */
+      --oasis-muted: #50565e;
       --oasis-border: #e5e7eb;
       --oasis-bg: #ffffff;
       --oasis-soft: #f7f7f8;
@@ -90,7 +90,6 @@
       font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
     }
 
-    /* Foco visible global para navegación por teclado */
     .oasis-home-full a:focus-visible,
     .oasis-home-full button:focus-visible,
     .oasis-home-full input:focus-visible,
@@ -148,7 +147,6 @@
     .ohf-hero-lead { font-size: 1.02rem; line-height: 1.6; color: rgba(255,255,255,0.95); max-width: 65ch; margin: 0 auto 28px auto; }
     .ohf-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
-    /* AVISO SUPERIOR EDITABLE */
     .ohf-alert-banner {
       display: none;
       background: #fdf2f3;
@@ -182,7 +180,6 @@
     .ohf-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
     .ohf-wave svg { display: block; width: 100%; height: 64px; }
 
-    /* Botones con área táctil accesible (>= 44px) */
     .ohf-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 44px;
@@ -210,32 +207,83 @@
     .ohf-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.86rem; }
     .ohf-btn-out-g:hover { background: var(--oasis-green); color: #ffffff; }
 
-    /* PANEL DE EDICIÓN (CONDUCCIÓN 101 / 102) */
-    .ohf-admin-box {
+    /* ===== MODAL DE EDICIÓN (ESTILO NOTICIAS Y NOVEDADES) ===== */
+    .ohf-admin-backdrop {
       display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      z-index: 9998;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .ohf-admin-backdrop.show { display: flex; }
+
+    .ohf-admin-box {
       background: #ffffff;
-      border: 2px solid var(--oasis-burgundy);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 32px;
-      box-shadow: 0 12px 28px rgba(122, 14, 25, 0.08);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       text-align: left;
     }
-    .ohf-admin-box.show { display: block; }
     .ohf-admin-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--oasis-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--oasis-border);
+      background: #fdf2f3;
     }
-    .ohf-admin-actions {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    .ohf-admin-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--oasis-burgundy);
     }
-    .ohf-admin-tag {
-      background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+    .ohf-admin-close {
+      min-width: 40px;
+      min-height: 40px;
+      border: 0;
+      background: transparent;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--oasis-text);
+      cursor: pointer;
+      line-height: 1;
+      border-radius: 8px;
     }
+    .ohf-admin-close:hover { background: rgba(122, 14, 25, 0.08); }
+
+    .ohf-admin-session-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 20px;
+      background: #eaf4f2;
+      border-bottom: 1px solid #cce3de;
+      font-size: 0.86rem;
+      color: var(--oasis-green-dark);
+    }
+
+    .ohf-admin-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background: #ffffff;
+    }
+
     .ohf-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .ohf-subtab {
-      min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid #d1d5db;
+      min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid #d1d5db;
       background: #f8f9fa; color: var(--oasis-muted); font-size: 0.84rem; font-weight: 700; cursor: pointer;
     }
     .ohf-subtab.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
@@ -300,7 +348,6 @@
     }
     .ohf-search:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
 
-    /* Grids Mobile-First */
     .ohf-grid-3, .ohf-grid-2, .ohf-feria-box, .ohf-dark-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -413,7 +460,6 @@
     .ohf-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.45s ease; }
     .ohf-reveal.in { opacity: 1; transform: translateY(0); }
 
-    /* Breakpoints progresivos (Mobile-First) */
     @media (min-width: 641px) {
       .ohf-container { padding: 0 24px; }
       .ohf-sec { padding: 64px 0; }
@@ -431,7 +477,6 @@
       .ohf-del-levels-wrap { grid-template-columns: repeat(3, 1fr); }
     }
 
-    /* Accesibilidad: respetar preferencia de movimiento reducido */
     @media (prefers-reduced-motion: reduce) {
       html, body { scroll-behavior: auto; }
       .ohf-reveal { opacity: 1; transform: none; transition: none; }
@@ -448,6 +493,148 @@
 
   <!-- ===== HEADER DINÁMICO (layout.js) ===== -->
   <div id="oasis-header-slot"></div>
+
+  <!-- ===== MODAL DE EDICIÓN DE INICIO (CONDUCCIÓN 101 / 102) ===== -->
+  <div class="ohf-admin-backdrop" id="ohf-admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="ohf-admin-title">
+    <div class="ohf-admin-box" id="ohf-admin-box">
+      <div class="ohf-admin-head">
+        <h2 id="ohf-admin-title">Editar Inicio</h2>
+        <button type="button" class="ohf-admin-close" id="ohf-admin-close" aria-label="Cerrar panel de edición">×</button>
+      </div>
+      <div class="ohf-admin-session-bar">
+        <div><strong>Sesión activa:</strong> <span id="ohf-admin-user"></span></div>
+        <span id="ohf-admin-status" aria-live="polite">Sincronizado</span>
+      </div>
+
+      <div class="ohf-admin-body">
+        <div class="ohf-subtabs" id="ohf-subtabs" role="tablist" aria-label="Secciones de edición">
+          <button type="button" class="ohf-subtab active" role="tab" aria-selected="true" data-editor="aviso">Estado y aviso</button>
+          <button type="button" class="ohf-subtab" role="tab" aria-selected="false" data-editor="feria">Feria</button>
+          <button type="button" class="ohf-subtab" role="tab" aria-selected="false" data-editor="delegados">Delegados</button>
+          <button type="button" class="ohf-subtab" role="tab" aria-selected="false" data-editor="contacto">Contacto</button>
+        </div>
+
+        <!-- 1. ESTADO Y AVISO -->
+        <form id="ohf-form-aviso" class="ohf-editor-form">
+          <div class="ohf-form-grid">
+            <div class="ohf-field">
+              <label for="ohf-in-badge">Badge del hero</label>
+              <input type="text" id="ohf-in-badge" class="ohf-input" required>
+            </div>
+            <div class="ohf-field">
+              <label for="ohf-in-office-mode">Estado de oficina (override)</label>
+              <select id="ohf-in-office-mode" class="ohf-select">
+                <option value="auto">Automático (sincronizado con Calendario de oficina)</option>
+                <option value="soon">Próximamente • Ciclo 2027</option>
+                <option value="recess">Receso • Guardias suspendidas</option>
+                <option value="open">Abierta ahora</option>
+                <option value="closed">Cerrada por hoy</option>
+              </select>
+            </div>
+            <div class="ohf-field ohf-form-full">
+              <label for="ohf-in-lead">Bajada del hero</label>
+              <input type="text" id="ohf-in-lead" class="ohf-input" required>
+            </div>
+            <div class="ohf-field ohf-form-full">
+              <label class="ohf-check-row" for="ohf-in-alert-active">
+                <input type="checkbox" id="ohf-in-alert-active">
+                Mostrar aviso superior en Inicio
+              </label>
+            </div>
+            <div class="ohf-field">
+              <label for="ohf-in-alert-tag">Etiqueta del aviso</label>
+              <input type="text" id="ohf-in-alert-tag" class="ohf-input" placeholder="Ej: Urgente / Asamblea">
+            </div>
+            <div class="ohf-field">
+              <label for="ohf-in-alert-link">Enlace del aviso (opcional)</label>
+              <input type="url" id="ohf-in-alert-link" class="ohf-input" placeholder="https://...">
+            </div>
+            <div class="ohf-field ohf-form-full">
+              <label for="ohf-in-alert-text">Texto del aviso</label>
+              <input type="text" id="ohf-in-alert-text" class="ohf-input" placeholder="Ej: Inscripciones abiertas hasta el viernes">
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="ohf-btn ohf-btn-burgundy ohf-btn-sm">Guardar estado y aviso</button>
+          </div>
+        </form>
+
+        <!-- 2. FERIA -->
+        <form id="ohf-form-feria" class="ohf-editor-form" style="display:none;">
+          <div class="ohf-form-grid">
+            <div class="ohf-field">
+              <label for="ohf-in-feria-title">Título de la feria</label>
+              <input type="text" id="ohf-in-feria-title" class="ohf-input" required>
+            </div>
+            <div class="ohf-field">
+              <label for="ohf-in-feria-link">Enlace inscripción de stand</label>
+              <input type="url" id="ohf-in-feria-link" class="ohf-input" required>
+            </div>
+            <div class="ohf-field ohf-form-full">
+              <label for="ohf-in-feria-desc">Descripción</label>
+              <textarea id="ohf-in-feria-desc" class="ohf-textarea" required></textarea>
+            </div>
+            <div class="ohf-field">
+              <label for="ohf-in-feria-side-title">Título tarjeta lateral</label>
+              <input type="text" id="ohf-in-feria-side-title" class="ohf-input" required>
+            </div>
+            <div class="ohf-field">
+              <label for="ohf-in-feria-place">Lugar / referencia</label>
+              <input type="text" id="ohf-in-feria-place" class="ohf-input" required>
+            </div>
+            <div class="ohf-field ohf-form-full">
+              <label for="ohf-in-feria-side-text">Texto tarjeta lateral</label>
+              <textarea id="ohf-in-feria-side-text" class="ohf-textarea" required></textarea>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="ohf-btn ohf-btn-green ohf-btn-sm">Guardar feria</button>
+          </div>
+        </form>
+
+        <!-- 3. DELEGADOS -->
+        <form id="ohf-form-delegados" class="ohf-editor-form" style="display:none;">
+          <div class="ohf-del-edit-grid" id="ohf-admin-delegados"></div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="ohf-btn ohf-btn-burgundy ohf-btn-sm">Guardar delegados</button>
+          </div>
+        </form>
+
+        <!-- 4. CONTACTO -->
+        <form id="ohf-form-contacto" class="ohf-editor-form" style="display:none;">
+          <div class="ohf-form-grid">
+            <div class="ohf-field ohf-form-full">
+              <label for="ohf-in-campus">Campus Norte FTA</label>
+              <input type="text" id="ohf-in-campus" class="ohf-input" required>
+            </div>
+            <div class="ohf-field ohf-form-full">
+              <label for="ohf-in-sede">Sede Central UPC</label>
+              <input type="text" id="ohf-in-sede" class="ohf-input" required>
+            </div>
+            <div class="ohf-field">
+              <label for="ohf-in-wa">Link WhatsApp</label>
+              <input type="url" id="ohf-in-wa" class="ohf-input" required>
+            </div>
+            <div class="ohf-field">
+              <label for="ohf-in-canal">Link Canal WhatsApp</label>
+              <input type="url" id="ohf-in-canal" class="ohf-input" required>
+            </div>
+            <div class="ohf-field">
+              <label for="ohf-in-ig">Link Instagram</label>
+              <input type="url" id="ohf-in-ig" class="ohf-input" required>
+            </div>
+            <div class="ohf-field">
+              <label for="ohf-in-estatuto">PDF Estatuto (Drive)</label>
+              <input type="url" id="ohf-in-estatuto" class="ohf-input" required>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="ohf-btn ohf-btn-green ohf-btn-sm">Guardar contacto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== PÁGINA DE INICIO ===== -->
   <main id="main-content" class="oasis-home-full">
@@ -494,146 +681,6 @@
 
     <section class="ohf-sec ohf-sec-white ohf-reveal in">
       <div class="ohf-container">
-        <!-- PANEL DE EDICIÓN (CONDUCCIÓN 101 / 102) -->
-        <div class="ohf-admin-box" id="ohf-admin-box">
-          <div class="ohf-admin-head">
-            <div>
-              <span class="ohf-admin-tag">Panel de inicio</span>
-              <strong style="margin-left:8px;" id="ohf-admin-user"></strong>
-            </div>
-            <div class="ohf-admin-actions">
-              <span style="font-size:0.82rem; color:var(--oasis-muted);" id="ohf-admin-status" aria-live="polite">Sincronizado</span>
-              <button type="button" class="ohf-btn ohf-btn-out-b ohf-btn-sm" id="ohf-admin-close">Cerrar panel ✕</button>
-            </div>
-          </div>
-
-          <div class="ohf-subtabs" id="ohf-subtabs" role="tablist" aria-label="Secciones de edición">
-            <button type="button" class="ohf-subtab active" role="tab" aria-selected="true" data-editor="aviso">Estado y aviso</button>
-            <button type="button" class="ohf-subtab" role="tab" aria-selected="false" data-editor="feria">Feria</button>
-            <button type="button" class="ohf-subtab" role="tab" aria-selected="false" data-editor="delegados">Delegados</button>
-            <button type="button" class="ohf-subtab" role="tab" aria-selected="false" data-editor="contacto">Contacto</button>
-          </div>
-
-          <!-- 1. ESTADO Y AVISO -->
-          <form id="ohf-form-aviso" class="ohf-editor-form">
-            <div class="ohf-form-grid">
-              <div class="ohf-field">
-                <label for="ohf-in-badge">Badge del hero</label>
-                <input type="text" id="ohf-in-badge" class="ohf-input" required>
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-in-office-mode">Estado de oficina (override)</label>
-                <select id="ohf-in-office-mode" class="ohf-select">
-                  <option value="auto">Automático (sincronizado con Calendario de oficina)</option>
-                  <option value="soon">Próximamente • Ciclo 2027</option>
-                  <option value="recess">Receso • Guardias suspendidas</option>
-                  <option value="open">Abierta ahora</option>
-                  <option value="closed">Cerrada por hoy</option>
-                </select>
-              </div>
-              <div class="ohf-field ohf-form-full">
-                <label for="ohf-in-lead">Bajada del hero</label>
-                <input type="text" id="ohf-in-lead" class="ohf-input" required>
-              </div>
-              <div class="ohf-field ohf-form-full">
-                <label class="ohf-check-row" for="ohf-in-alert-active">
-                  <input type="checkbox" id="ohf-in-alert-active">
-                  Mostrar aviso superior en Inicio
-                </label>
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-in-alert-tag">Etiqueta del aviso</label>
-                <input type="text" id="ohf-in-alert-tag" class="ohf-input" placeholder="Ej: Urgente / Asamblea">
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-in-alert-link">Enlace del aviso (opcional)</label>
-                <input type="url" id="ohf-in-alert-link" class="ohf-input" placeholder="https://...">
-              </div>
-              <div class="ohf-field ohf-form-full">
-                <label for="ohf-in-alert-text">Texto del aviso</label>
-                <input type="text" id="ohf-in-alert-text" class="ohf-input" placeholder="Ej: Inscripciones abiertas hasta el viernes">
-              </div>
-            </div>
-            <div style="margin-top:12px;">
-              <button type="submit" class="ohf-btn ohf-btn-burgundy ohf-btn-sm">Guardar estado y aviso</button>
-            </div>
-          </form>
-
-          <!-- 2. FERIA -->
-          <form id="ohf-form-feria" class="ohf-editor-form" style="display:none;">
-            <div class="ohf-form-grid">
-              <div class="ohf-field">
-                <label for="ohf-in-feria-title">Título de la feria</label>
-                <input type="text" id="ohf-in-feria-title" class="ohf-input" required>
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-in-feria-link">Enlace inscripción de stand</label>
-                <input type="url" id="ohf-in-feria-link" class="ohf-input" required>
-              </div>
-              <div class="ohf-field ohf-form-full">
-                <label for="ohf-in-feria-desc">Descripción</label>
-                <textarea id="ohf-in-feria-desc" class="ohf-textarea" required></textarea>
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-in-feria-side-title">Título tarjeta lateral</label>
-                <input type="text" id="ohf-in-feria-side-title" class="ohf-input" required>
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-in-feria-place">Lugar / referencia</label>
-                <input type="text" id="ohf-in-feria-place" class="ohf-input" required>
-              </div>
-              <div class="ohf-field ohf-form-full">
-                <label for="ohf-in-feria-side-text">Texto tarjeta lateral</label>
-                <textarea id="ohf-in-feria-side-text" class="ohf-textarea" required></textarea>
-              </div>
-            </div>
-            <div style="margin-top:12px;">
-              <button type="submit" class="ohf-btn ohf-btn-green ohf-btn-sm">Guardar feria</button>
-            </div>
-          </form>
-
-          <!-- 3. DELEGADOS -->
-          <form id="ohf-form-delegados" class="ohf-editor-form" style="display:none;">
-            <div class="ohf-del-edit-grid" id="ohf-admin-delegados"></div>
-            <div style="margin-top:14px;">
-              <button type="submit" class="ohf-btn ohf-btn-burgundy ohf-btn-sm">Guardar delegados</button>
-            </div>
-          </form>
-
-          <!-- 4. CONTACTO -->
-          <form id="ohf-form-contacto" class="ohf-editor-form" style="display:none;">
-            <div class="ohf-form-grid">
-              <div class="ohf-field ohf-form-full">
-                <label for="ohf-in-campus">Campus Norte FTA</label>
-                <input type="text" id="ohf-in-campus" class="ohf-input" required>
-              </div>
-              <div class="ohf-field ohf-form-full">
-                <label for="ohf-in-sede">Sede Central UPC</label>
-                <input type="text" id="ohf-in-sede" class="ohf-input" required>
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-in-wa">Link WhatsApp</label>
-                <input type="url" id="ohf-in-wa" class="ohf-input" required>
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-in-canal">Link Canal WhatsApp</label>
-                <input type="url" id="ohf-in-canal" class="ohf-input" required>
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-in-ig">Link Instagram</label>
-                <input type="url" id="ohf-in-ig" class="ohf-input" required>
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-in-estatuto">PDF Estatuto (Drive)</label>
-                <input type="url" id="ohf-in-estatuto" class="ohf-input" required>
-              </div>
-            </div>
-            <div style="margin-top:12px;">
-              <button type="submit" class="ohf-btn ohf-btn-green ohf-btn-sm">Guardar contacto</button>
-            </div>
-          </form>
-        </div>
-
         <div class="ohf-head-center">
           <span class="ohf-eyebrow">Herramientas al servicio estudiantil</span>
           <h2 class="ohf-title">Servicios y herramientas cotidianas</h2>
@@ -994,7 +1041,6 @@
         return /^https?:\/\//i.test(val) ? val : fallback;
       }
 
-      // ===== ESQUEMA DE TURNOS POR CARRERA =====
       function getDelegateTemplate(careerId) {
         if (careerId === "guardaparque") {
           return [
@@ -1058,12 +1104,7 @@
               suplente: lf.suplente || ""
             };
           });
-          return {
-            ...seed,
-            ...found,
-            years: seed.years,
-            levels: mergedLevels
-          };
+          return { ...seed, ...found, years: seed.years, levels: mergedLevels };
         });
       }
 
@@ -1431,10 +1472,12 @@
         adminFormsRendered = true;
       }
 
+      const adminBackdrop = document.getElementById("ohf-admin-backdrop");
       const adminBox = document.getElementById("ohf-admin-box");
       const adminUser = document.getElementById("ohf-admin-user");
       const adminStatus = document.getElementById("ohf-admin-status");
       const adminCloseBtn = document.getElementById("ohf-admin-close");
+      let lastAdminFocusedEl = null;
 
       if (adminBox) {
         const markDirty = () => {
@@ -1447,23 +1490,29 @@
 
       function setEditorOpen(open) {
         editorOpen = Boolean(open && canEdit(currentSession));
-        if (!adminBox) return;
+        if (!adminBackdrop) return;
         if (editorOpen) {
-          adminBox.classList.add("show");
-          adminBox.style.display = "block";
+          lastAdminFocusedEl = document.activeElement;
           if (!adminFormsRendered) renderAdminForms(true);
-          adminBox.scrollIntoView({ behavior: "smooth", block: "start" });
+          adminBackdrop.classList.add("show");
+          if (adminCloseBtn) adminCloseBtn.focus();
         } else {
-          adminBox.classList.remove("show");
-          adminBox.style.display = "none";
+          adminBackdrop.classList.remove("show");
+          if (lastAdminFocusedEl && typeof lastAdminFocusedEl.focus === "function") {
+            lastAdminFocusedEl.focus();
+          }
         }
       }
 
       if (adminCloseBtn) {
         adminCloseBtn.addEventListener("click", () => setEditorOpen(false));
       }
+      if (adminBackdrop) {
+        adminBackdrop.addEventListener("click", (e) => {
+          if (e.target === adminBackdrop) setEditorOpen(false);
+        });
+      }
 
-      // Conexión con el botón "Editar" de layout.js
       window.OASIS_INICIO_EDITOR = {
         open: () => setEditorOpen(true),
         close: () => setEditorOpen(false),
@@ -1478,13 +1527,13 @@
         currentSession = session || null;
         if (canEdit(currentSession)) {
           const info = currentSession.member || currentSession;
-          adminUser.textContent = `${info.name || "Conducción"} (${info.area || info.role || "CD"})`;
+          const id = getMemberId(currentSession);
+          adminUser.textContent = `${info.name || "Conducción"} (#${id}) • ${info.area || info.role || "Presidencia"}`;
           if (!adminFormsRendered) renderAdminForms(true);
           setEditorOpen(editorOpen);
         } else {
           editorOpen = false;
-          adminBox.classList.remove("show");
-          adminBox.style.display = "none";
+          adminBackdrop.classList.remove("show");
           adminFormsRendered = false;
           adminDirty = false;
         }
@@ -1724,8 +1773,15 @@
       if (c1) c1.addEventListener("click", closeModal);
       if (c2) c2.addEventListener("click", closeModal);
       if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal && modal.classList.contains("show")) closeModal();
+        if (e.key === "Escape") {
+          if (adminBackdrop && adminBackdrop.classList.contains("show")) {
+            setEditorOpen(false);
+          } else if (modal && modal.classList.contains("show")) {
+            closeModal();
+          }
+        }
       });
 
       const reveals = document.querySelectorAll(".ohf-reveal");
