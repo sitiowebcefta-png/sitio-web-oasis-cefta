@@ -18,11 +18,13 @@
 
   // ===== CONFIGURACIÓN DEL PORTAL CD =====
   const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
+  const PORTAL_BUZON_URL = "https://oasis-portal-cd.vercel.app/api/buzon";
   const SESSION_STORAGE_KEY = "oasis_cd_session";
   const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
   const INICIO_STORAGE_KEY = "oasis_inicio_v1";
   const OFFICE_POLL_MS = 60000;
   const EXEC_IDS = new Set([101, 102]);
+  const BUZON_VIEWERS = new Set([101, 102, 103]); // Presidencia, Secretaría General y Asuntos Estudiantiles
   const ASAMBLEA_EDITORS = new Set([101, 102]); // Sumá 108 si Actas también edita Asamblea
   const NOTICIAS_EDITORS = new Set([101, 102]); // Sumá 107 si Prensa y Difusión también edita Noticias
   const ACTAS_EDITORS = new Set([101, 102, 108]);
@@ -328,6 +330,7 @@
         font-size: 0.77rem;
         font-weight: 800;
         cursor: pointer;
+        text-decoration: none;
         white-space: nowrap;
         transition: all 0.18s ease;
         line-height: 1;
@@ -1160,6 +1163,10 @@
     return canEdit(EXEC_IDS, session);
   }
 
+  function canViewBuzon(session = getSession()) {
+    return canEdit(BUZON_VIEWERS, session);
+  }
+
   function emitSessionChange(session) {
     const normalized = normalizeSession(session);
     sessionListeners.forEach((fn) => {
@@ -1306,6 +1313,10 @@
           <button type="button" class="oasis-icon-btn" id="oh-btn-a11y" aria-label="Opciones de accesibilidad y tamaño de texto" aria-expanded="false" aria-controls="oh-panel-a11y" title="Accesibilidad">
             <span aria-hidden="true">Aa</span>
           </button>
+          <a href="buzon-fta.html#bz-inbox" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-buzon-inbox" style="display:none;" title="Bandeja compartida del Buzón FTA">
+            <span aria-hidden="true">📥</span>
+            <span class="cd-txt">Bandeja</span>
+          </a>
           <button type="button" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-edit-page" style="display:none;" title="Editar esta página">
             <span aria-hidden="true">✏️</span>
             <span class="cd-txt">Editar</span>
@@ -1418,8 +1429,8 @@
               </p>
             </div>
             <div class="oasis-f-actions">
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oasis-f-pill burgundy">
-                <span aria-hidden="true">✉️</span> Buzón FTA <span class="of-sr-only">(abre en una nueva pestaña)</span>
+              <a href="buzon-fta.html" class="oasis-f-pill burgundy">
+                <span aria-hidden="true">✉️</span> Buzón FTA
               </a>
               <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="oasis-f-pill">
                 <span aria-hidden="true">💬</span> Escribinos por WhatsApp <span class="of-sr-only">(abre en una nueva pestaña)</span>
@@ -1483,7 +1494,9 @@
   // Exponer contrato global antes de despachar eventos
   window.oasisCD = {
     apiUrl: PORTAL_API_URL,
+    buzonUrl: PORTAL_BUZON_URL,
     execIds: EXEC_IDS,
+    buzonViewers: BUZON_VIEWERS,
     asambleaEditors: ASAMBLEA_EDITORS,
     noticiasEditors: NOTICIAS_EDITORS,
     actasEditors: ACTAS_EDITORS,
@@ -1494,6 +1507,7 @@
     getMemberId,
     getPin,
     canEdit,
+    canViewBuzon,
     isExec,
     setSession,
     clearSession,
@@ -1504,6 +1518,7 @@
 
   // 6. Lógica del Header
   const header = document.getElementById("oasis-header");
+  const buzonInboxBtn = document.getElementById("oh-btn-buzon-inbox");
   const editPageBtn = document.getElementById("oh-btn-edit-page");
   const cdBtn = document.getElementById("oh-btn-cd");
   const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
@@ -1521,6 +1536,7 @@
   let lastCdFocusedEl = null;
 
   const isInicioPage = currentSlug === "index" || currentSlug === "";
+  const isBuzonPage = currentSlug === "buzon-fta";
   const isAsambleaPage = currentSlug === "asamblea-general";
   const isNoticiasPage = currentSlug === "noticias-y-novedades" || currentSlug === "noticias";
   const isVotAsambleaPage = currentSlug === "votaciones-asambleas-generales";
@@ -1531,9 +1547,13 @@
     Boolean(document.getElementById("cal-editor-backdrop") || window.OASIS_CAL_2027_EDITOR);
 
   function updateEditPageButton(session) {
+    if (buzonInboxBtn) {
+      buzonInboxBtn.style.display = canViewBuzon(session) ? "inline-flex" : "none";
+    }
     if (!editPageBtn) return;
     const allowed =
       (isInicioPage && canEdit(EXEC_IDS, session)) ||
+      (isBuzonPage && canViewBuzon(session)) ||
       (isAsambleaPage && canEdit(ASAMBLEA_EDITORS, session)) ||
       (isNoticiasPage && canEdit(NOTICIAS_EDITORS, session)) ||
       (isVotAsambleaPage && canEdit(EXEC_IDS, session)) ||
@@ -1590,6 +1610,16 @@
           window.OASIS_INICIO_EDITOR.open();
         } else {
           window.dispatchEvent(new CustomEvent("oasis:open-inicio-editor"));
+        }
+        return;
+      }
+      if (isBuzonPage) {
+        if (window.OASIS_BUZON_INBOX && typeof window.OASIS_BUZON_INBOX.open === "function") {
+          window.OASIS_BUZON_INBOX.open();
+        } else {
+          const inboxEl = document.getElementById("bz-inbox");
+          if (inboxEl) inboxEl.scrollIntoView({ behavior: "smooth" });
+          window.dispatchEvent(new CustomEvent("oasis:open-buzon-inbox"));
         }
         return;
       }
@@ -2032,7 +2062,6 @@
   }
 
   async function fetchFooterOfficeStatus() {
-    // En index.html, el propio inicio ya consulta /api/portal?module=inicio y ofi; evitamos duplicar el tráfico
     if (isInicioPage) {
       syncOfficeFromStorageAndRender();
       return;
