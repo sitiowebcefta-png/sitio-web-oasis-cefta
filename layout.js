@@ -21,7 +21,7 @@
   const SESSION_STORAGE_KEY = "oasis_cd_session";
   const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
   const INICIO_STORAGE_KEY = "oasis_inicio_v1";
-  const OFFICE_POLL_MS = 15000;
+  const OFFICE_POLL_MS = 60000;
   const EXEC_IDS = new Set([101, 102]);
   const ASAMBLEA_EDITORS = new Set([101, 102]); // Sumá 108 si Actas también edita Asamblea
   const NOTICIAS_EDITORS = new Set([101, 102]); // Sumá 107 si Prensa y Difusión también edita Noticias
@@ -1201,6 +1201,24 @@
     return () => sessionListeners.delete(callback);
   }
 
+  function trapFocus(e, container) {
+    if (e.key !== "Tab" || !container) return;
+    const focusables = container.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    const visible = Array.from(focusables).filter((el) => el.offsetParent !== null);
+    if (!visible.length) return;
+    const first = visible[0];
+    const last = visible[visible.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   // 3. HTML del Header
   const headerHTML = `
     <header class="oasis-header-wrap" id="oasis-header">
@@ -1500,6 +1518,7 @@
   const cdError = document.getElementById("oasis-cd-error");
   const cdProfName = document.getElementById("oasis-cd-prof-name");
   const cdProfArea = document.getElementById("oasis-cd-prof-area");
+  let lastCdFocusedEl = null;
 
   const isInicioPage = currentSlug === "index" || currentSlug === "";
   const isAsambleaPage = currentSlug === "asamblea-general";
@@ -1548,14 +1567,20 @@
 
   function openCdModal() {
     if (!cdBackdrop) return;
+    lastCdFocusedEl = document.activeElement;
     if (cdError) cdError.textContent = "";
     updateCdUI();
     cdBackdrop.classList.add("open");
     if (!getSession() && cdPin) cdPin.focus();
+    else if (cdClose) cdClose.focus();
   }
 
   function closeCdModal() {
-    if (cdBackdrop) cdBackdrop.classList.remove("open");
+    if (!cdBackdrop || !cdBackdrop.classList.contains("open")) return;
+    cdBackdrop.classList.remove("open");
+    if (lastCdFocusedEl && typeof lastCdFocusedEl.focus === "function") {
+      lastCdFocusedEl.focus();
+    }
   }
 
   if (editPageBtn) {
@@ -1846,9 +1871,16 @@
     emitSessionChange(getSession());
 
     document.addEventListener("keydown", (e) => {
+      if (cdBackdrop && cdBackdrop.classList.contains("open")) {
+        if (e.key === "Escape") {
+          closeCdModal();
+        } else {
+          trapFocus(e, cdBackdrop);
+        }
+        return;
+      }
       if (e.key === "Escape") {
         closeAllDropdowns(null);
-        closeCdModal();
         closeUtilityPanels();
         if (nav && nav.classList.contains("open")) {
           nav.classList.remove("open");
@@ -2000,6 +2032,11 @@
   }
 
   async function fetchFooterOfficeStatus() {
+    // En index.html, el propio inicio ya consulta /api/portal?module=inicio y ofi; evitamos duplicar el tráfico
+    if (isInicioPage) {
+      syncOfficeFromStorageAndRender();
+      return;
+    }
     try {
       const [rOfi, rIni] = await Promise.all([
         fetch(`${PORTAL_API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" }),
