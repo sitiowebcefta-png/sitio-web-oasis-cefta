@@ -4,9 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CEFTA • OASIS — Centro de Estudiantes FTA (UPC)</title>
+  <meta name="description" content="Portal oficial del CEFTA Gestión OASIS (FTA - UPC): Buzón FTA, banco de apuntes, BEC, horarios de oficina, delegados y transparencia activa.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Datos estructurados (schema.org) para SEO y asistentes de IA -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "CEFTA — Centro de Estudiantes FTA (Gestión OASIS)",
+      "description": "Centro de Estudiantes de la Facultad de Turismo y Ambiente de la Universidad Provincial de Córdoba.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Cárcano 3590, Bº Chateau Carreras",
+        "addressLocality": "Córdoba",
+        "addressCountry": "AR"
+      },
+      "sameAs": [
+        "https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3",
+        "https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f"
+      ]
+    }
+  </script>
+
   <style>
     html, body {
       margin: 0;
@@ -14,6 +36,28 @@
       overflow-x: hidden;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    /* Enlace de salto para accesibilidad por teclado */
+    .ohf-skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 10001;
+      background: #1a1a1a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: top 0.15s ease;
+    }
+    .ohf-skip-link:focus {
+      top: 16px;
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
     }
 
     /* ===== PÁGINA DE INICIO ===== */
@@ -23,11 +67,12 @@
       --oasis-green: #0d6355;
       --oasis-green-dark: #094a40;
       --oasis-text: #1c1e21;
-      --oasis-muted: #5a6069;
+      --oasis-muted: #50565e; /* Contraste reforzado WCAG AA */
       --oasis-border: #e5e7eb;
       --oasis-bg: #ffffff;
       --oasis-soft: #f7f7f8;
       --oasis-dark: #1a1a1a;
+      --oasis-focus: #f59e0b;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--oasis-text);
       background: var(--oasis-bg);
@@ -45,8 +90,19 @@
       font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
     }
 
-    .ohf-container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
-    .ohf-sec { padding: 72px 0; }
+    /* Foco visible global para navegación por teclado */
+    .oasis-home-full a:focus-visible,
+    .oasis-home-full button:focus-visible,
+    .oasis-home-full input:focus-visible,
+    .oasis-home-full select:focus-visible,
+    .oasis-home-full textarea:focus-visible,
+    .oasis-home-full [tabindex]:focus-visible {
+      outline: 3px solid var(--oasis-focus);
+      outline-offset: 3px;
+    }
+
+    .ohf-container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    .ohf-sec { padding: 52px 0; }
     .ohf-sec-white { background: #ffffff; }
     .ohf-sec-soft { background: #f8f9fa; }
     .ohf-sec-dark { background: var(--oasis-dark); color: #ffffff; }
@@ -56,33 +112,40 @@
       background: var(--oasis-burgundy);
       color: #ffffff;
       text-align: center;
-      padding: 76px 24px 68px 24px;
+      padding: 56px 20px 48px 20px;
     }
     .ohf-hero-inner { max-width: 860px; margin: 0 auto; }
-    .ohf-logo { max-height: 112px; width: auto; margin: 0 auto 20px auto; display: block; transition: transform 0.25s ease; }
+    .ohf-logo {
+      max-height: 112px;
+      width: auto;
+      height: auto;
+      margin: 0 auto 20px auto;
+      display: block;
+      transition: transform 0.25s ease;
+    }
     .ohf-logo:hover { transform: scale(1.04); }
 
     .ohf-badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
     .ohf-badge {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      color: #ffffff; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
-      padding: 6px 15px; border-radius: 999px;
+      color: #ffffff; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      padding: 7px 15px; border-radius: 999px;
     }
     .ohf-live-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 0.78rem; font-weight: 700; color: #ffffff;
-      background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
-      padding: 6px 14px; border-radius: 999px; text-decoration: none; transition: background 0.15s ease;
+      display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+      font-size: 0.8rem; font-weight: 700; color: #ffffff;
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.3);
+      padding: 7px 15px; border-radius: 999px; text-decoration: none; transition: background 0.15s ease;
     }
-    .ohf-live-pill:hover { background: rgba(0,0,0,0.36); color: #ffffff; }
-    .ohf-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+    .ohf-live-pill:hover { background: rgba(0,0,0,0.42); color: #ffffff; }
+    .ohf-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; flex-shrink: 0; }
     .ohf-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); }
     .ohf-dot.amber { background: #f59e0b; }
 
-    .ohf-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px 0; color: #ffffff; letter-spacing: -0.02em; }
-    .ohf-hero-sub { font-size: 1.18rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
-    .ohf-hero-lead { font-size: 1.02rem; line-height: 1.55; color: rgba(255,255,255,0.9); max-width: 680px; margin: 0 auto 28px auto; }
+    .ohf-hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px 0; color: #ffffff; letter-spacing: -0.02em; }
+    .ohf-hero-sub { font-size: 1.15rem; font-weight: 600; color: #f8fafc; margin: 0 0 12px 0; }
+    .ohf-hero-lead { font-size: 1.02rem; line-height: 1.6; color: rgba(255,255,255,0.95); max-width: 65ch; margin: 0 auto 28px auto; }
     .ohf-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
     /* AVISO SUPERIOR EDITABLE */
@@ -102,7 +165,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
     .ohf-alert-tag {
       background: var(--oasis-burgundy);
@@ -117,27 +180,34 @@
     }
 
     .ohf-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
-    .ohf-wave svg { display: block; width: 100%; height: 76px; }
+    .ohf-wave svg { display: block; width: 100%; height: 64px; }
 
+    /* Botones con área táctil accesible (>= 44px) */
     .ohf-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px;
       border-radius: 10px; font-weight: 700; text-decoration: none;
-      padding: 11px 20px; font-size: 0.92rem; transition: all 0.18s ease;
+      padding: 11px 20px; font-size: 0.94rem; transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
       border: 1.5px solid transparent; cursor: pointer;
     }
     .ohf-btn:active { transform: scale(0.98); }
-    .ohf-btn-sm { padding: 7px 13px; font-size: 0.82rem; border-radius: 8px; }
+    .ohf-btn-sm { min-height: 40px; padding: 8px 14px; font-size: 0.84rem; border-radius: 8px; }
+    .ohf-btn-primary-hero {
+      background: var(--oasis-green); border-color: #ffffff; color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+    .ohf-btn-primary-hero:hover { background: var(--oasis-green-dark); color: #ffffff; }
     .ohf-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
     .ohf-btn-green:hover { background: var(--oasis-green-dark); color: #ffffff; }
     .ohf-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
     .ohf-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #ffffff; }
     .ohf-btn-white-out { background: transparent; border-color: #ffffff; color: #ffffff; }
-    .ohf-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #ffffff; }
-    .ohf-btn-white-soft { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); color: #ffffff; }
+    .ohf-btn-white-out:hover { background: rgba(255,255,255,0.16); color: #ffffff; }
+    .ohf-btn-white-soft { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.32); color: #ffffff; }
     .ohf-btn-white-soft:hover { background: rgba(255,255,255,0.24); color: #ffffff; }
-    .ohf-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 8px 14px; font-size: 0.84rem; }
+    .ohf-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 15px; font-size: 0.86rem; }
     .ohf-btn-out-b:hover { background: var(--oasis-burgundy); color: #ffffff; }
-    .ohf-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 8px 14px; font-size: 0.84rem; }
+    .ohf-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.86rem; }
     .ohf-btn-out-g:hover { background: var(--oasis-green); color: #ffffff; }
 
     /* PANEL DE EDICIÓN (CONDUCCIÓN 101 / 102) */
@@ -146,7 +216,7 @@
       background: #ffffff;
       border: 2px solid var(--oasis-burgundy);
       border-radius: 18px;
-      padding: 22px;
+      padding: 20px;
       margin-bottom: 32px;
       box-shadow: 0 12px 28px rgba(122, 14, 25, 0.08);
       text-align: left;
@@ -162,25 +232,26 @@
     }
     .ohf-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .ohf-subtab {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
-      background: #f8f9fa; color: var(--oasis-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid #d1d5db;
+      background: #f8f9fa; color: var(--oasis-muted); font-size: 0.84rem; font-weight: 700; cursor: pointer;
     }
     .ohf-subtab.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
-    .ohf-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .ohf-form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .ohf-form-full { grid-column: 1 / -1; }
-    .ohf-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--oasis-text); margin-bottom: 4px; }
+    .ohf-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--oasis-text); margin-bottom: 4px; }
     .ohf-input, .ohf-select, .ohf-textarea {
-      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
-      font-family: inherit; font-size: 0.88rem; color: var(--oasis-text); background: #fff;
+      width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      font-family: inherit; font-size: 0.9rem; color: var(--oasis-text); background: #fff;
     }
-    .ohf-textarea { min-height: 76px; resize: vertical; }
-    .ohf-check-row { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 700; margin-top: 6px; }
+    .ohf-textarea { min-height: 84px; resize: vertical; }
+    .ohf-check-row { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.88rem; font-weight: 700; margin-top: 4px; cursor: pointer; }
+    .ohf-check-row input { width: 18px; height: 18px; }
     .ohf-del-edit-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .ohf-del-edit-card { border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px; background: #f8f9fa; }
-    .ohf-del-levels-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .ohf-del-levels-wrap { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
     .ohf-del-level-box { background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 10px; padding: 10px; }
-    .ohf-del-level-box h5 { margin: 0 0 8px 0; font-size: 0.82rem; color: var(--oasis-burgundy); font-weight: 800; }
-    .ohf-del-level-box .ohf-field { margin-bottom: 6px; }
+    .ohf-del-level-box h4 { margin: 0 0 8px 0; font-size: 0.85rem; color: var(--oasis-burgundy); font-weight: 800; }
+    .ohf-del-level-box .ohf-field { margin-bottom: 8px; }
     .ohf-del-level-box .ohf-field:last-child { margin-bottom: 0; }
     .ohf-del-public-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
     .ohf-del-public-item {
@@ -188,18 +259,18 @@
       border-left: 3px solid var(--oasis-green);
       border-radius: 8px;
       padding: 8px 10px;
-      font-size: 0.81rem;
+      font-size: 0.84rem;
       color: var(--oasis-text);
     }
     .ohf-del-public-item strong { color: var(--oasis-burgundy); }
     .ohf-del-turno-tag {
       display: inline-block;
       margin-left: 6px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--oasis-green);
       background: #eaf4f2;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
@@ -207,28 +278,33 @@
     .ohf-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
     .ohf-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
     .ohf-eyebrow.green { color: var(--oasis-green); }
-    .ohf-title { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
-    .ohf-subtitle { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
+    .ohf-title { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
+    .ohf-subtitle { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.55; max-width: 65ch; }
+    .ohf-head-center .ohf-subtitle { margin-left: auto; margin-right: auto; }
 
     .ohf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
     .ohf-tab {
-      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
-      background: #ffffff; color: var(--oasis-muted); font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+      min-height: 44px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--oasis-border);
+      background: #ffffff; color: var(--oasis-muted); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
     }
     .ohf-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
     .ohf-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
 
-    .ohf-search-wrap { max-width: 420px; margin: 0 0 24px 0; }
+    .ohf-search-wrap { max-width: 440px; margin: 0 0 24px 0; }
     .ohf-search {
-      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #d1d5db;
-      font-size: 0.92rem; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 1px solid #d1d5db;
+      font-size: 0.94rem; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .ohf-search:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
 
-    .ohf-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    /* Grids Mobile-First */
+    .ohf-grid-3, .ohf-grid-2, .ohf-feria-box, .ohf-dark-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
     .ohf-grid-services { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-    .ohf-grid-services .ohf-card { flex: 1 1 320px; max-width: 390px; }
-    .ohf-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .ohf-grid-services .ohf-card { flex: 1 1 300px; max-width: 100%; }
 
     .ohf-card {
       background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
@@ -244,12 +320,12 @@
       display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 12px;
     }
     .ohf-card.green .ohf-icon { background: #eaf4f2; color: var(--oasis-green); }
-    .ohf-card h3 { font-size: 1.1rem; font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); }
-    .ohf-card p { font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.5; margin: 0; }
+    .ohf-card h3 { font-size: 1.12rem; font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); }
+    .ohf-card p { font-size: 0.92rem; color: var(--oasis-muted); line-height: 1.55; margin: 0; }
 
     .ohf-feria-box {
       background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 22px;
-      padding: 36px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;
+      padding: 24px; align-items: center;
     }
     .ohf-pill {
       display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 4px 12px;
@@ -258,16 +334,16 @@
     }
     .ohf-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px 0; }
     .ohf-tag { font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #ffffff; border: 1px solid var(--oasis-border); color: var(--oasis-text); }
-    .ohf-feria-side { background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 18px; padding: 24px; }
+    .ohf-feria-side { background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 18px; padding: 22px; }
 
     .ohf-profile {
       background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
-      border-radius: 20px; padding: 28px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+      border-radius: 20px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
       display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .ohf-profile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,0.07); }
     .ohf-profile.green { border-top-color: var(--oasis-green); }
-    .ohf-profile-top { display: flex; align-items: center; gap: 18px; }
+    .ohf-profile-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
     .ohf-avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 4px solid var(--oasis-burgundy); }
     .ohf-profile.green .ohf-avatar { border-color: var(--oasis-green); }
 
@@ -279,9 +355,9 @@
     .ohf-delegate-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
     .ohf-delegate-card.green { border-left-color: var(--oasis-green); }
     .ohf-delegate-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .ohf-delegate-status { font-size: 0.72rem; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 3px 8px; border-radius: 999px; display: inline-block; margin-top: 8px; }
+    .ohf-delegate-status { font-size: 0.74rem; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 999px; display: inline-block; margin-top: 8px; }
     .ohf-delegate-status.ok { color: var(--oasis-green); background: #eaf4f2; border-color: #b8ddd6; }
-    .ohf-delegate-extra { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--oasis-border); font-size: 0.84rem; color: var(--oasis-muted); line-height: 1.45; }
+    .ohf-delegate-extra { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--oasis-border); font-size: 0.86rem; color: var(--oasis-muted); line-height: 1.5; }
     .ohf-delegate-card.open .ohf-delegate-extra { display: block; }
 
     .ohf-sec-card {
@@ -289,14 +365,12 @@
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .ohf-sec-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
-    .ohf-sec-link { font-size: 0.85rem; font-weight: 700; color: var(--oasis-burgundy); text-decoration: none; }
+    .ohf-sec-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.88rem; font-weight: 700; color: var(--oasis-burgundy); text-decoration: none; }
     .ohf-sec-link.green { color: var(--oasis-green); }
-
-    .ohf-dark-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
 
     .ohf-modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
-      z-index: 9999; align-items: center; justify-content: center; padding: 20px;
+      z-index: 9999; align-items: center; justify-content: center; padding: 16px;
     }
     .ohf-modal-backdrop.show { display: flex; }
     .ohf-modal {
@@ -307,16 +381,19 @@
       display: flex; align-items: center; justify-content: space-between; padding: 16px 20px;
       border-bottom: 1px solid var(--oasis-border); background: #fdf2f3;
     }
-    .ohf-modal-head h3 { margin: 0; font-size: 1.08rem; color: var(--oasis-burgundy); }
-    .ohf-modal-close { border: 0; background: transparent; font-size: 1.5rem; font-weight: 800; color: var(--oasis-text); cursor: pointer; line-height: 1; }
+    .ohf-modal-head h2 { margin: 0; font-size: 1.08rem; color: var(--oasis-burgundy); }
+    .ohf-modal-close {
+      min-width: 44px; min-height: 44px; border: 0; background: transparent;
+      font-size: 1.6rem; font-weight: 800; color: var(--oasis-text); cursor: pointer; line-height: 1;
+    }
     .ohf-modal-tools { padding: 12px 20px; border-bottom: 1px solid var(--oasis-border); background: #fafafa; }
     .ohf-modal-body { flex: 1; overflow-y: auto; padding: 20px; background: #ffffff; text-align: left; }
     .ohf-statute-item {
       border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
       border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff;
     }
-    .ohf-statute-item h4 { margin: 0 0 6px 0; font-size: 0.98rem; color: var(--oasis-burgundy); }
-    .ohf-statute-item p { margin: 0; font-size: 0.88rem; color: var(--oasis-text); line-height: 1.5; }
+    .ohf-statute-item h3 { margin: 0 0 6px 0; font-size: 0.98rem; color: var(--oasis-burgundy); }
+    .ohf-statute-item p { margin: 0; font-size: 0.9rem; color: var(--oasis-text); line-height: 1.55; }
     .ohf-modal-foot {
       padding: 12px 20px; border-top: 1px solid var(--oasis-border);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #ffffff;
@@ -325,7 +402,7 @@
     .ohf-toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
-      font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 10000;
+      font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
     }
     .ohf-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -333,32 +410,51 @@
     .ohf-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.45s ease; }
     .ohf-reveal.in { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 960px) {
-      .ohf-grid-3 { grid-template-columns: repeat(2, 1fr); }
-      .ohf-feria-box, .ohf-dark-grid { grid-template-columns: 1fr; }
-      .ohf-del-levels-wrap { grid-template-columns: 1fr; }
+    /* Breakpoints progresivos (Mobile-First) */
+    @media (min-width: 641px) {
+      .ohf-container { padding: 0 24px; }
+      .ohf-sec { padding: 64px 0; }
+      .ohf-grid-services .ohf-card { max-width: 390px; }
+      .ohf-grid-3, .ohf-grid-2, .ohf-form-grid { grid-template-columns: repeat(2, 1fr); }
+      .ohf-profile-top { flex-direction: row; text-align: left; }
     }
-    @media (max-width: 640px) {
-      .ohf-grid-3, .ohf-grid-2, .ohf-form-grid { grid-template-columns: 1fr; }
-      .ohf-grid-services .ohf-card { max-width: 100%; }
-      .ohf-profile-top { flex-direction: column; text-align: center; }
+    @media (min-width: 961px) {
+      .ohf-sec { padding: 72px 0; }
+      .ohf-hero { padding: 76px 24px 68px 24px; }
+      .ohf-wave svg { height: 76px; }
+      .ohf-grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .ohf-feria-box { padding: 36px; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+      .ohf-dark-grid { grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
+      .ohf-del-levels-wrap { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Accesibilidad: respetar preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      html, body { scroll-behavior: auto; }
+      .ohf-reveal { opacity: 1; transform: none; transition: none; }
+      .ohf-logo, .ohf-card, .ohf-profile, .ohf-delegate-card, .ohf-sec-card, .ohf-btn, .ohf-toast {
+        transition: none !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
 <body>
 
+  <a href="#main-content" class="ohf-skip-link">Saltar al contenido principal</a>
+
   <!-- ===== HEADER DINÁMICO (layout.js) ===== -->
   <div id="oasis-header-slot"></div>
 
   <!-- ===== PÁGINA DE INICIO ===== -->
-  <div class="oasis-home-full">
+  <main id="main-content" class="oasis-home-full">
     <section class="ohf-hero">
       <div class="ohf-hero-inner">
-        <img class="ohf-logo" src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo OASIS CEFTA" loading="lazy">
+        <img class="ohf-logo" src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo oficial de OASIS CEFTA" width="112" height="112" fetchpriority="high">
         <div class="ohf-badges-row">
           <span class="ohf-badge" id="ohf-hero-badge">CEFTA • Gestión OASIS 2026-2027</span>
           <a href="calendario-de-oficina.html" class="ohf-live-pill" id="ohf-office-status">
-            <span class="ohf-dot" id="ohf-office-dot"></span>
+            <span class="ohf-dot" id="ohf-office-dot" aria-hidden="true"></span>
             <span id="ohf-office-text">Ver horarios de oficina</span>
           </a>
         </div>
@@ -368,7 +464,7 @@
           Portal oficial para canalizar reclamos en el Buzón FTA, descargar apuntes, consultar becas y acceder a la rendición de cuentas del gremio.
         </p>
         <div class="ohf-hero-btns">
-          <a href="buzon-fta.html" class="ohf-btn ohf-btn-green">Buzón FTA</a>
+          <a href="buzon-fta.html" class="ohf-btn ohf-btn-primary-hero">Ir al Buzón FTA</a>
           <a href="portal-academico-y-apuntes.html" class="ohf-btn ohf-btn-white-out">Banco digital de apuntes</a>
           <a href="#ohf-sec-grid" class="ohf-btn ohf-btn-white-soft">Secretarías de área</a>
           <button type="button" class="ohf-btn ohf-btn-white-soft" data-open-estatuto="">Estatuto del CEFTA</button>
@@ -377,7 +473,7 @@
     </section>
 
     <!-- AVISO SUPERIOR EDITABLE -->
-    <div class="ohf-alert-banner" id="ohf-alert-banner">
+    <div class="ohf-alert-banner" id="ohf-alert-banner" role="region" aria-label="Aviso importante">
       <div class="ohf-alert-inner">
         <div>
           <span class="ohf-alert-tag" id="ohf-alert-tag">Aviso</span>
@@ -402,25 +498,25 @@
               <span class="ohf-admin-tag">Panel de inicio</span>
               <strong style="margin-left:8px;" id="ohf-admin-user"></strong>
             </div>
-            <span style="font-size:0.8rem; color:var(--oasis-muted);" id="ohf-admin-status">Sincronizado</span>
+            <span style="font-size:0.82rem; color:var(--oasis-muted);" id="ohf-admin-status" aria-live="polite">Sincronizado</span>
           </div>
 
-          <div class="ohf-subtabs" id="ohf-subtabs">
-            <button type="button" class="ohf-subtab active" data-editor="aviso">Estado y aviso</button>
-            <button type="button" class="ohf-subtab" data-editor="feria">Feria</button>
-            <button type="button" class="ohf-subtab" data-editor="delegados">Delegados</button>
-            <button type="button" class="ohf-subtab" data-editor="contacto">Contacto</button>
+          <div class="ohf-subtabs" id="ohf-subtabs" role="tablist" aria-label="Secciones de edición">
+            <button type="button" class="ohf-subtab active" role="tab" aria-selected="true" data-editor="aviso">Estado y aviso</button>
+            <button type="button" class="ohf-subtab" role="tab" aria-selected="false" data-editor="feria">Feria</button>
+            <button type="button" class="ohf-subtab" role="tab" aria-selected="false" data-editor="delegados">Delegados</button>
+            <button type="button" class="ohf-subtab" role="tab" aria-selected="false" data-editor="contacto">Contacto</button>
           </div>
 
           <!-- 1. ESTADO Y AVISO -->
           <form id="ohf-form-aviso" class="ohf-editor-form">
             <div class="ohf-form-grid">
               <div class="ohf-field">
-                <label>Badge del hero</label>
+                <label for="ohf-in-badge">Badge del hero</label>
                 <input type="text" id="ohf-in-badge" class="ohf-input" required>
               </div>
               <div class="ohf-field">
-                <label>Estado de oficina (override)</label>
+                <label for="ohf-in-office-mode">Estado de oficina (override)</label>
                 <select id="ohf-in-office-mode" class="ohf-select">
                   <option value="auto">Automático (sincronizado con Calendario de oficina)</option>
                   <option value="soon">Próximamente • Ciclo 2027</option>
@@ -430,25 +526,25 @@
                 </select>
               </div>
               <div class="ohf-field ohf-form-full">
-                <label>Bajada del hero</label>
+                <label for="ohf-in-lead">Bajada del hero</label>
                 <input type="text" id="ohf-in-lead" class="ohf-input" required>
               </div>
               <div class="ohf-field ohf-form-full">
-                <label class="ohf-check-row">
+                <label class="ohf-check-row" for="ohf-in-alert-active">
                   <input type="checkbox" id="ohf-in-alert-active">
                   Mostrar aviso superior en Inicio
                 </label>
               </div>
               <div class="ohf-field">
-                <label>Etiqueta del aviso</label>
+                <label for="ohf-in-alert-tag">Etiqueta del aviso</label>
                 <input type="text" id="ohf-in-alert-tag" class="ohf-input" placeholder="Ej: Urgente / Asamblea">
               </div>
               <div class="ohf-field">
-                <label>Enlace del aviso (opcional)</label>
+                <label for="ohf-in-alert-link">Enlace del aviso (opcional)</label>
                 <input type="url" id="ohf-in-alert-link" class="ohf-input" placeholder="https://...">
               </div>
               <div class="ohf-field ohf-form-full">
-                <label>Texto del aviso</label>
+                <label for="ohf-in-alert-text">Texto del aviso</label>
                 <input type="text" id="ohf-in-alert-text" class="ohf-input" placeholder="Ej: Inscripciones abiertas hasta el viernes">
               </div>
             </div>
@@ -461,27 +557,27 @@
           <form id="ohf-form-feria" class="ohf-editor-form" style="display:none;">
             <div class="ohf-form-grid">
               <div class="ohf-field">
-                <label>Título de la feria</label>
+                <label for="ohf-in-feria-title">Título de la feria</label>
                 <input type="text" id="ohf-in-feria-title" class="ohf-input" required>
               </div>
               <div class="ohf-field">
-                <label>Enlace inscripción de stand</label>
+                <label for="ohf-in-feria-link">Enlace inscripción de stand</label>
                 <input type="url" id="ohf-in-feria-link" class="ohf-input" required>
               </div>
               <div class="ohf-field ohf-form-full">
-                <label>Descripción</label>
+                <label for="ohf-in-feria-desc">Descripción</label>
                 <textarea id="ohf-in-feria-desc" class="ohf-textarea" required></textarea>
               </div>
               <div class="ohf-field">
-                <label>Título tarjeta lateral</label>
+                <label for="ohf-in-feria-side-title">Título tarjeta lateral</label>
                 <input type="text" id="ohf-in-feria-side-title" class="ohf-input" required>
               </div>
               <div class="ohf-field">
-                <label>Lugar / referencia</label>
+                <label for="ohf-in-feria-place">Lugar / referencia</label>
                 <input type="text" id="ohf-in-feria-place" class="ohf-input" required>
               </div>
               <div class="ohf-field ohf-form-full">
-                <label>Texto tarjeta lateral</label>
+                <label for="ohf-in-feria-side-text">Texto tarjeta lateral</label>
                 <textarea id="ohf-in-feria-side-text" class="ohf-textarea" required></textarea>
               </div>
             </div>
@@ -502,27 +598,27 @@
           <form id="ohf-form-contacto" class="ohf-editor-form" style="display:none;">
             <div class="ohf-form-grid">
               <div class="ohf-field ohf-form-full">
-                <label>Campus Norte FTA</label>
+                <label for="ohf-in-campus">Campus Norte FTA</label>
                 <input type="text" id="ohf-in-campus" class="ohf-input" required>
               </div>
               <div class="ohf-field ohf-form-full">
-                <label>Sede Central UPC</label>
+                <label for="ohf-in-sede">Sede Central UPC</label>
                 <input type="text" id="ohf-in-sede" class="ohf-input" required>
               </div>
               <div class="ohf-field">
-                <label>Link WhatsApp</label>
+                <label for="ohf-in-wa">Link WhatsApp</label>
                 <input type="url" id="ohf-in-wa" class="ohf-input" required>
               </div>
               <div class="ohf-field">
-                <label>Link Canal WhatsApp</label>
+                <label for="ohf-in-canal">Link Canal WhatsApp</label>
                 <input type="url" id="ohf-in-canal" class="ohf-input" required>
               </div>
               <div class="ohf-field">
-                <label>Link Instagram</label>
+                <label for="ohf-in-ig">Link Instagram</label>
                 <input type="url" id="ohf-in-ig" class="ohf-input" required>
               </div>
               <div class="ohf-field">
-                <label>PDF Estatuto (Drive)</label>
+                <label for="ohf-in-estatuto">PDF Estatuto (Drive)</label>
                 <input type="url" id="ohf-in-estatuto" class="ohf-input" required>
               </div>
             </div>
@@ -538,16 +634,16 @@
           <p class="ohf-subtitle">Respuestas inmediatas para resolver gestiones académicas, transporte y vida universitaria en el campus.</p>
         </div>
 
-        <div class="ohf-tabs" id="ohf-service-tabs">
-          <button type="button" class="ohf-tab active" data-filter="todos">Todos (5)</button>
-          <button type="button" class="ohf-tab" data-filter="academico">Académico y apuntes</button>
-          <button type="button" class="ohf-tab" data-filter="tramites">Trámites y oficina</button>
+        <div class="ohf-tabs" id="ohf-service-tabs" role="tablist" aria-label="Filtrar servicios">
+          <button type="button" class="ohf-tab active" role="tab" aria-selected="true" data-filter="todos">Todos (5)</button>
+          <button type="button" class="ohf-tab" role="tab" aria-selected="false" data-filter="academico">Académico y apuntes</button>
+          <button type="button" class="ohf-tab" role="tab" aria-selected="false" data-filter="tramites">Trámites y oficina</button>
         </div>
 
         <div class="ohf-grid-services" id="ohf-services-grid">
           <article class="ohf-card" data-cat="tramites">
             <div>
-              <div class="ohf-icon">📩</div>
+              <div class="ohf-icon" aria-hidden="true">📩</div>
               <h3>Buzón FTA — Mesa de Ayuda Virtual</h3>
               <p>Canal digital oficial de la Gestión OASIS para enviar reclamos académicos, consultas sobre el Boleto Educativo Cordobés (BEC), solicitudes de becas y sugerencias. Seguimiento en 24 a 48 hs hábiles.</p>
             </div>
@@ -556,7 +652,7 @@
 
           <article class="ohf-card green" data-cat="academico">
             <div>
-              <div class="ohf-icon">📂</div>
+              <div class="ohf-icon" aria-hidden="true">📂</div>
               <h3>Banco Digital de Apuntes</h3>
               <p>Repositorio colaborativo en la nube organizado por carrera y año. Accedé a los planes de estudio oficiales, programas de cátedra, bibliografía obligatoria y resúmenes compartidos.</p>
             </div>
@@ -565,7 +661,7 @@
 
           <article class="ohf-card" data-cat="academico">
             <div>
-              <div class="ohf-icon">📚</div>
+              <div class="ohf-icon" aria-hidden="true">📚</div>
               <h3>Biblioteca física (apuntes donados)</h3>
               <p>Espacio en la oficina del centro con apuntes impresos donados por estudiantes para consulta o préstamo. Si tenés apuntes que ya no usás, podés acercarlos para sumar al banco.</p>
             </div>
@@ -574,7 +670,7 @@
 
           <article class="ohf-card green" data-cat="tramites">
             <div>
-              <div class="ohf-icon">🚌</div>
+              <div class="ohf-icon" aria-hidden="true">🚌</div>
               <h3>Boleto Educativo Cordobés (BEC)</h3>
               <p>Accedé a la guía de transporte y al sitio oficial del Gobierno de Córdoba para gestionar o renovar el boleto gratuito urbano e interurbano mediante CiDi Nivel 2.</p>
             </div>
@@ -583,7 +679,7 @@
 
           <article class="ohf-card" data-cat="tramites">
             <div>
-              <div class="ohf-icon">🗓️</div>
+              <div class="ohf-icon" aria-hidden="true">🗓️</div>
               <h3>Calendario de oficina</h3>
               <p>Consultá los días y horarios de atención semanal de la Comisión Directiva en la oficina ubicada debajo de las escaleras de la FTA.</p>
             </div>
@@ -612,15 +708,15 @@
               <a href="feria-emprendedora.html" class="ohf-btn ohf-btn-out-g">Ver catálogo de feriantes →</a>
             </div>
           </div>
-          <div class="ohf-feria-side">
+          <aside class="ohf-feria-side">
             <h3 id="ohf-feria-side-title" style="font-size:0.9rem; text-transform:uppercase; letter-spacing:0.05em; margin:0 0 8px 0;">Próxima edición en la FTA</h3>
-            <p id="ohf-feria-side-text" class="ohf-subtitle" style="font-size:0.88rem; margin-bottom:14px;">
+            <p id="ohf-feria-side-text" class="ohf-subtitle" style="font-size:0.9rem; margin-bottom:14px;">
               Convocatoria abierta para estudiantes de todas las carreras de la FTA. Asignación ordenada de tablones coordinada por las secretarías de Ambiente y Recreación.
             </p>
-            <div style="background:#f8f9fa; padding:12px 14px; border-radius:12px; font-size:0.86rem;">
-              <strong>📍 Lugar:</strong> <span id="ohf-feria-place">Patio central y pasillos de la FTA.</span>
+            <div style="background:#f8f9fa; padding:12px 14px; border-radius:12px; font-size:0.88rem;">
+              <strong><span aria-hidden="true">📍</span> Lugar:</strong> <span id="ohf-feria-place">Patio central y pasillos de la FTA.</span>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -639,28 +735,28 @@
         <div class="ohf-grid-2">
           <article class="ohf-profile">
             <div class="ohf-profile-top">
-              <img class="ohf-avatar" src="https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp" alt="Luciano Villarreal" loading="lazy">
+              <img class="ohf-avatar" src="https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp" alt="Luciano Villarreal, Presidente del CEFTA" width="112" height="112" loading="lazy">
               <div>
                 <span class="ohf-pill">Gestión OASIS • 2026-2027</span>
                 <h3 style="margin:0 0 4px 0; font-size:1.3rem;">Luciano Villarreal</h3>
-                <p style="margin:0; font-weight:700; color:var(--oasis-burgundy); font-size:0.92rem;">Presidencia del CEFTA</p>
+                <p style="margin:0; font-weight:700; color:var(--oasis-burgundy); font-size:0.94rem;">Presidencia del CEFTA</p>
               </div>
             </div>
-            <p class="ohf-subtitle" style="font-size:0.88rem;">
+            <p class="ohf-subtitle" style="font-size:0.9rem;">
               <strong>Rol principal:</strong> Conducción institucional, representación oficial ante las autoridades del Decanato, Rectorado y Consejo Directivo de la UPC, y defensa gremial estudiantil.
             </p>
           </article>
 
           <article class="ohf-profile green">
             <div class="ohf-profile-top">
-              <img class="ohf-avatar" src="https://oasiscefta.odoo.com/web/image/484-9d3f81be/foto%20flor%20camisa%20blanca.webp" alt="Florencia Salguero" loading="lazy">
+              <img class="ohf-avatar" src="https://oasiscefta.odoo.com/web/image/484-9d3f81be/foto%20flor%20camisa%20blanca.webp" alt="Florencia Salguero, Secretaria General del CEFTA" width="112" height="112" loading="lazy">
               <div>
                 <span class="ohf-pill" style="color:var(--oasis-green);">Gestión OASIS • 2026-2027</span>
                 <h3 style="margin:0 0 4px 0; font-size:1.3rem;">Florencia Salguero</h3>
-                <p style="margin:0; font-weight:700; color:var(--oasis-green); font-size:0.92rem;">Secretaría General del CEFTA</p>
+                <p style="margin:0; font-weight:700; color:var(--oasis-green); font-size:0.94rem;">Secretaría General del CEFTA</p>
               </div>
             </div>
-            <p class="ohf-subtitle" style="font-size:0.88rem;">
+            <p class="ohf-subtitle" style="font-size:0.9rem;">
               <strong>Rol principal:</strong> Coordinación general del gabinete ejecutivo, articulación cotidiana entre las secretarías temáticas y seguimiento operativo del plan de gobierno.
             </p>
           </article>
@@ -674,7 +770,7 @@
           <div>
             <span class="ohf-eyebrow green">Representación de Base</span>
             <h2 class="ohf-title">Cuerpo de Delegados por carrera</h2>
-            <p class="ohf-subtitle">Hacé clic en tu carrera para ver el turno, delegado titular y suplente por año o cuatrimestre.</p>
+            <p class="ohf-subtitle">Seleccioná tu carrera para ver el turno, delegado titular y suplente por año o cuatrimestre.</p>
           </div>
           <a href="cuerpo-de-delegados.html" class="ohf-btn ohf-btn-out-g">Portal del Cuerpo de Delegados →</a>
         </div>
@@ -695,54 +791,55 @@
         </div>
 
         <div class="ohf-search-wrap">
-          <input type="text" id="ohf-sec-search" class="ohf-search" placeholder="Buscar secretaría o tema (ej.: becas, residuos, actas, peñas)...">
+          <label for="ohf-sec-search" class="ohf-hidden">Buscar secretaría o tema</label>
+          <input type="search" id="ohf-sec-search" class="ohf-search" placeholder="Buscar secretaría o tema (ej.: becas, residuos, actas, peñas)...">
         </div>
 
         <div class="ohf-grid-3" id="ohf-sec-grid">
           <article class="ohf-sec-card">
             <div>
-              <h3 style="margin:0 0 8px 0; font-size:1rem;">🎓 1. Asuntos Estudiantiles</h3>
-              <p class="ohf-subtitle" style="font-size:0.86rem;">Orientación en trámites universitarios, inscripción a materias, BEC, becas de estudio y dudas de cursado.</p>
+              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">🎓</span> 1. Asuntos Estudiantiles</h3>
+              <p class="ohf-subtitle" style="font-size:0.88rem;">Orientación en trámites universitarios, inscripción a materias, BEC, becas de estudio y dudas de cursado.</p>
             </div>
             <a href="asuntos-estudiantiles.html" class="ohf-sec-link">Ver secretaría →</a>
           </article>
 
           <article class="ohf-sec-card">
             <div>
-              <h3 style="margin:0 0 8px 0; font-size:1rem;">🌿 2. Ambiente</h3>
-              <p class="ohf-subtitle" style="font-size:0.86rem;">Separación de residuos en la facultad, cuidado del campus, concientización ambiental y salidas sostenibles.</p>
+              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">🌿</span> 2. Ambiente</h3>
+              <p class="ohf-subtitle" style="font-size:0.88rem;">Separación de residuos en la facultad, cuidado del campus, concientización ambiental y salidas sostenibles.</p>
             </div>
             <a href="ambiente.html" class="ohf-sec-link green">Ver secretaría →</a>
           </article>
 
           <article class="ohf-sec-card">
             <div>
-              <h3 style="margin:0 0 8px 0; font-size:1rem;">📢 3. Prensa y Difusión</h3>
-              <p class="ohf-subtitle" style="font-size:0.86rem;">Canal de WhatsApp y redes oficiales al día con fechas clave, avisos del Decanato y comunicados del gremio.</p>
+              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">📢</span> 3. Prensa y Difusión</h3>
+              <p class="ohf-subtitle" style="font-size:0.88rem;">Canal de WhatsApp y redes oficiales al día con fechas clave, avisos del Decanato y comunicados del gremio.</p>
             </div>
             <a href="prensa-y-difusion.html" class="ohf-sec-link">Ver secretaría →</a>
           </article>
 
           <article class="ohf-sec-card">
             <div>
-              <h3 style="margin:0 0 8px 0; font-size:1rem;">💼 4. Finanzas</h3>
-              <p class="ohf-subtitle" style="font-size:0.86rem;">Administración transparente de los fondos del Centro de Estudiantes, garantizando rendición y publicación abierta.</p>
+              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">💼</span> 4. Finanzas</h3>
+              <p class="ohf-subtitle" style="font-size:0.88rem;">Administración transparente de los fondos del Centro de Estudiantes, garantizando rendición y publicación abierta.</p>
             </div>
             <a href="finanzas.html" class="ohf-sec-link green">Ver secretaría →</a>
           </article>
 
           <article class="ohf-sec-card">
             <div>
-              <h3 style="margin:0 0 8px 0; font-size:1rem;">📜 5. Actas</h3>
-              <p class="ohf-subtitle" style="font-size:0.86rem;">Registro de decisiones de reuniones de gabinete y asambleas, resguardando documentos oficiales y resoluciones.</p>
+              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">📜</span> 5. Actas</h3>
+              <p class="ohf-subtitle" style="font-size:0.88rem;">Registro de decisiones de reuniones de gabinete y asambleas, resguardando documentos oficiales y resoluciones.</p>
             </div>
             <a href="actas.html" class="ohf-sec-link">Ver secretaría →</a>
           </article>
 
           <article class="ohf-sec-card">
             <div>
-              <h3 style="margin:0 0 8px 0; font-size:1rem;">🎉 6. Recreación y Cultura</h3>
-              <p class="ohf-subtitle" style="font-size:0.86rem;">Peñas universitarias, torneos deportivos interfacultades, mateadas e iniciativas culturales para integrar a la FTA.</p>
+              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">🎉</span> 6. Recreación y Cultura</h3>
+              <p class="ohf-subtitle" style="font-size:0.88rem;">Peñas universitarias, torneos deportivos interfacultades, mateadas e iniciativas culturales para integrar a la FTA.</p>
             </div>
             <a href="recreacion-y-cultura.html" class="ohf-sec-link green">Ver secretaría →</a>
           </article>
@@ -776,7 +873,7 @@
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="ohf-btn ohf-btn-out-g" data-open-estatuto="">Leer acá</button>
-              <a id="ohf-estatuto-link" href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green" style="padding:8px 14px; font-size:0.84rem;">Abrir en Drive →</a>
+              <a id="ohf-estatuto-link" href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Abrir en Drive →</a>
             </div>
           </article>
 
@@ -796,14 +893,14 @@
       <div class="ohf-container">
         <div class="ohf-dark-grid">
           <div>
-            <span class="ohf-pill" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);">Atención y Sedes</span>
+            <span class="ohf-pill" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.25);">Atención y Sedes</span>
             <h2 class="ohf-title" style="color:#ffffff;">Cuadrante de atención presencial y guardia</h2>
-            <p class="ohf-subtitle" style="color:rgba(255,255,255,0.85); margin-bottom:16px;">
+            <p class="ohf-subtitle" style="color:rgba(255,255,255,0.9); margin-bottom:16px;">
               Encontrá al equipo de la conducción en el campus durante los turnos fijos de guardia presencial o comunicate por los canales digitales oficiales.
             </p>
-            <p style="margin:0 0 6px 0; font-size:0.9rem; color:#ffffff;">📍 <strong>Campus Norte FTA (Oficina CEFTA):</strong> <span id="ohf-campus-text">Av. Cárcano 3590, Bº Chateau Carreras (debajo de las escaleras).</span></p>
-            <p style="margin:0 0 6px 0; font-size:0.9rem; color:#ffffff;">🏛️ <strong>Sede Central UPC:</strong> <span id="ohf-sede-text">Av. Pablo Ricchieri 1955. Teléfono: (0351) 4430362.</span></p>
-            <p style="margin:0; font-size:0.9rem; color:#ffffff;">✉️ <strong>Mesa de entrada:</strong> En el espacio físico del Centro y recepción continua en el Buzón FTA.</p>
+            <p style="margin:0 0 8px 0; font-size:0.92rem; color:#ffffff;"><span aria-hidden="true">📍</span> <strong>Campus Norte FTA (Oficina CEFTA):</strong> <span id="ohf-campus-text">Av. Cárcano 3590, Bº Chateau Carreras (debajo de las escaleras).</span></p>
+            <p style="margin:0 0 8px 0; font-size:0.92rem; color:#ffffff;"><span aria-hidden="true">🏛️</span> <strong>Sede Central UPC:</strong> <span id="ohf-sede-text">Av. Pablo Ricchieri 1955. Teléfono: (0351) 4430362.</span></p>
+            <p style="margin:0; font-size:0.92rem; color:#ffffff;"><span aria-hidden="true">✉️</span> <strong>Mesa de entrada:</strong> En el espacio físico del Centro y recepción continua en el Buzón FTA.</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:12px;">
             <a href="buzon-fta.html" class="ohf-btn ohf-btn-burgundy" style="padding:14px 20px; font-size:1rem;">Buzón FTA</a>
@@ -820,48 +917,49 @@
     <div class="ohf-modal-backdrop" id="ohf-estatuto-modal" role="dialog" aria-modal="true" aria-labelledby="ohf-estatuto-title">
       <div class="ohf-modal">
         <div class="ohf-modal-head">
-          <h3 id="ohf-estatuto-title">Estatuto del CEFTA — Lectura rápida</h3>
-          <button type="button" class="ohf-modal-close" id="ohf-estatuto-close" aria-label="Cerrar">×</button>
+          <h2 id="ohf-estatuto-title">Estatuto del CEFTA — Lectura rápida</h2>
+          <button type="button" class="ohf-modal-close" id="ohf-estatuto-close" aria-label="Cerrar ventana del estatuto">×</button>
         </div>
         <div class="ohf-modal-tools">
-          <input type="text" id="ohf-statute-search" class="ohf-search" placeholder="Buscar en el estatuto (ej.: asamblea, delegados, elecciones, quórum, sanciones)...">
+          <label for="ohf-statute-search" class="ohf-hidden">Buscar en el estatuto</label>
+          <input type="search" id="ohf-statute-search" class="ohf-search" placeholder="Buscar en el estatuto (ej.: asamblea, delegados, elecciones, quórum, sanciones)...">
         </div>
         <div class="ohf-modal-body" id="ohf-statute-list">
           <article class="ohf-statute-item">
-            <h4>Título 1º — Constitución y Fines (Art. 1º al 3º)</h4>
+            <h3>Título 1º — Constitución y Fines (Art. 1º al 3º)</h3>
             <p>Constituye al CEFTA como único representante de todos los estudiantes de la FTA (UPC). Sus fines son promover el desarrollo integral, la unión estudiantil, actividades culturales/deportivas/académicas, defender derechos estudiantiles, bregar por el cogobierno participativo, la igualdad y equidad de género, y afrontar los retos ambientales. No adscribe a ideologías discriminatorias.</p>
           </article>
           <article class="ohf-statute-item">
-            <h4>Título 2º — Órganos: Asamblea General (Art. 4º al 12º)</h4>
+            <h3>Título 2º — Órganos: Asamblea General (Art. 4º al 12º)</h3>
             <p>La Asamblea General es la autoridad máxima (integrada por todos los estudiantes matriculados con voz y voto). Sesiona ordinariamente una vez por semestre (aviso con 10 días hábiles) y extraordinariamente con 5 días hábiles. Quórum inicial: 10% del alumnado; 15 minutos después sesiona con los presentes. Resoluciones por simple mayoría.</p>
           </article>
           <article class="ohf-statute-item">
-            <h4>Título 2º — Cuerpo de Delegados (Art. 13º al 19º)</h4>
+            <h3>Título 2º — Cuerpo de Delegados (Art. 13º al 19º)</h3>
             <p>Integrado por 1 delegado titular (y 1 suplente opcional) por curso. Atribuciones: convocar Asamblea, proponer reformas, asesorar a la Comisión Directiva y representar a su curso. Quórum: mínimo 10 miembros. Preside el/la Secretario/a General. Caducan en sus funciones a las 4 inasistencias o al culminar el mandato.</p>
           </article>
           <article class="ohf-statute-item">
-            <h4>Título 2º — Comisión Directiva (Art. 20º al 31º)</h4>
+            <h3>Título 2º — Comisión Directiva (Art. 20º al 31º)</h3>
             <p>Integrada por Presidencia, Secretaría General y 6 Secretarías: Asuntos Estudiantiles, Recreación y Cultura, Ambiente, Finanzas, Prensa y Difusión, y Actas. Sesiona ordinariamente una vez al mes con quórum de la mitad más uno.</p>
           </article>
           <article class="ohf-statute-item">
-            <h4>Título 3º — Elecciones, Mandato y Junta Electoral (Art. 32º al 44º)</h4>
+            <h3>Título 3º — Elecciones, Mandato y Junta Electoral (Art. 32º al 44º)</h3>
             <p>Mandatos de 1 año con reelección permitida. Voto directo, secreto y universal por lista completa. Las 6 secretarías se distribuyen por sistema D'Hondt. Requisitos de lista: cubrir todos los cargos y tener estudiantes de al menos 4 carreras (incluyendo obligatoriamente Licenciatura en Turismo). Listas oficializadas 15 días hábiles antes ante la Junta Electoral.</p>
           </article>
           <article class="ohf-statute-item">
-            <h4>Título 4º — Patrimonio (Art. 45º)</h4>
+            <h3>Título 4º — Patrimonio (Art. 45º)</h3>
             <p>Fondos recaudados mediante contribución mensual voluntaria, festivales/peñas/campeonatos, derechos de concesión de cantina, fotocopiadora y todo otro medio lícito.</p>
           </article>
           <article class="ohf-statute-item">
-            <h4>Título 5º — Reforma del Estatuto (Art. 46º al 48º)</h4>
+            <h3>Título 5º — Reforma del Estatuto (Art. 46º al 48º)</h3>
             <p>Puede reformarse total o parcialmente a solicitud de la Comisión Directiva o Cuerpo de Delegados (aprobado por simple mayoría del órgano solicitante), debiendo someterse a resolución definitiva de la Asamblea General.</p>
           </article>
           <article class="ohf-statute-item">
-            <h4>Título 6º — Parlamento Estudiantil y Sanciones (Art. 49º al 64º)</h4>
+            <h3>Título 6º — Parlamento Estudiantil y Sanciones (Art. 49º al 64º)</h3>
             <p>Integrado por estudiantes no pertenecientes al CEFTA y 1 delegado por curso o 3 en general. Puede iniciar procedimientos sancionatorios (separación temporal o definitiva) por incumplimiento del estatuto, por denuncia escrita de cualquier estudiante o de oficio, debiendo expedirse en un plazo máximo de 72 hs.</p>
           </article>
         </div>
         <div class="ohf-modal-foot">
-          <span style="font-size:0.8rem; color:var(--oasis-muted);">Resumen del Estatuto vigente</span>
+          <span style="font-size:0.82rem; color:var(--oasis-muted);">Resumen del Estatuto vigente</span>
           <div style="display:flex; gap:8px;">
             <button type="button" class="ohf-btn ohf-btn-out-b" id="ohf-estatuto-close-btn">Cerrar</button>
             <a id="ohf-estatuto-modal-link" href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Abrir PDF completo en Drive</a>
@@ -870,13 +968,13 @@
       </div>
     </div>
 
-    <div class="ohf-toast" id="ohf-toast">Guardado</div>
-  </div>
+    <div class="ohf-toast" id="ohf-toast" role="status" aria-live="polite">Guardado</div>
+  </main>
 
   <!-- ===== FOOTER DINÁMICO (layout.js) ===== -->
   <div id="oasis-footer-slot"></div>
 
-  <script src="layout.js"></script>
+  <script src="layout.js" defer></script>
   <script>
     (function () {
       const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
@@ -884,6 +982,11 @@
       const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
       const POLL_MS = 15000;
       const EXEC_IDS = new Set([101, 102]);
+
+      function safeUrl(url, fallback = "#") {
+        const val = String(url || "").trim();
+        return /^https?:\/\//i.test(val) ? val : fallback;
+      }
 
       // ===== ESQUEMA DE TURNOS POR CARRERA =====
       function getDelegateTemplate(careerId) {
@@ -1167,8 +1270,9 @@
         if (state.alert && state.alert.active && state.alert.text) {
           tag.textContent = state.alert.tag || "Aviso";
           txt.textContent = state.alert.text;
-          if (state.alert.link && /^https?:\/\//i.test(state.alert.link)) {
-            lnk.href = state.alert.link;
+          const validAlertLink = safeUrl(state.alert.link, "");
+          if (validAlertLink) {
+            lnk.href = validAlertLink;
             lnk.style.display = "inline-flex";
           } else {
             lnk.style.display = "none";
@@ -1180,7 +1284,7 @@
 
         document.getElementById("ohf-feria-title").textContent = state.feria.title || "";
         document.getElementById("ohf-feria-desc").textContent = state.feria.desc || "";
-        document.getElementById("ohf-feria-link").href = state.feria.link || "#";
+        document.getElementById("ohf-feria-link").href = safeUrl(state.feria.link);
         document.getElementById("ohf-feria-side-title").textContent = state.feria.sideTitle || "";
         document.getElementById("ohf-feria-side-text").textContent = state.feria.sideText || "";
         document.getElementById("ohf-feria-place").textContent = state.feria.place || "";
@@ -1190,6 +1294,10 @@
         (state.delegates || []).forEach((d, idx) => {
           const card = document.createElement("div");
           card.className = "ohf-delegate-card" + (idx % 2 === 1 ? " green" : "");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-expanded", "false");
+
           const levels = Array.isArray(d.levels) ? d.levels : [];
           const hasAnyAssigned = levels.some(lv => lv.titular || lv.suplente);
           const levelsHtml = levels.map(lv => {
@@ -1211,23 +1319,34 @@
             <div class="ohf-delegate-extra">
               ${d.detail ? `<div style="margin-bottom:6px;">${esc(d.detail)}</div>` : ""}
               <div class="ohf-del-public-list">${levelsHtml}</div>
-              <a href="cuerpo-de-delegados.html" class="ohf-sec-link ${idx % 2 === 1 ? "green" : ""}" style="display:inline-block; margin-top:8px;">Ir al portal de delegados →</a>
+              <a href="cuerpo-de-delegados.html" class="ohf-sec-link ${idx % 2 === 1 ? "green" : ""}" style="display:inline-flex; margin-top:8px;">Ir al portal de delegados →</a>
             </div>
           `;
+
+          const toggleCard = () => {
+            const isOpen = card.classList.toggle("open");
+            card.setAttribute("aria-expanded", String(isOpen));
+          };
           card.addEventListener("click", (e) => {
             if (e.target.tagName === "A") return;
-            card.classList.toggle("open");
+            toggleCard();
+          });
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleCard();
+            }
           });
           delGrid.appendChild(card);
         });
 
         document.getElementById("ohf-campus-text").textContent = state.contact.campus || "";
         document.getElementById("ohf-sede-text").textContent = state.contact.sede || "";
-        document.getElementById("ohf-wa-link").href = state.contact.whatsapp || "#";
-        document.getElementById("ohf-canal-link").href = state.contact.channel || "#";
-        document.getElementById("ohf-ig-link").href = state.contact.instagram || "#";
-        document.getElementById("ohf-estatuto-link").href = state.contact.estatuto || "#";
-        document.getElementById("ohf-estatuto-modal-link").href = state.contact.estatuto || "#";
+        document.getElementById("ohf-wa-link").href = safeUrl(state.contact.whatsapp);
+        document.getElementById("ohf-canal-link").href = safeUrl(state.contact.channel);
+        document.getElementById("ohf-ig-link").href = safeUrl(state.contact.instagram);
+        document.getElementById("ohf-estatuto-link").href = safeUrl(state.contact.estatuto);
+        document.getElementById("ohf-estatuto-modal-link").href = safeUrl(state.contact.estatuto);
       }
 
       function renderAdminForms(force = false) {
@@ -1255,18 +1374,18 @@
           const levels = Array.isArray(d.levels) ? d.levels : getDelegateTemplate(d.id);
           const levelsHtml = levels.map((lv, j) => `
             <div class="ohf-del-level-box">
-              <h5>${esc(lv.label)}</h5>
+              <h4>${esc(lv.label)}</h4>
               <div class="ohf-field">
-                <label>Turno</label>
-                <input type="text" class="ohf-input ohf-del-lv-turno" data-idx="${i}" data-lv="${j}" placeholder="Mañana / Tarde / Noche / Virtual" value="${esc(lv.turno)}">
+                <label for="ohf-del-turno-${i}-${j}">Turno</label>
+                <input id="ohf-del-turno-${i}-${j}" type="text" class="ohf-input ohf-del-lv-turno" data-idx="${i}" data-lv="${j}" placeholder="Mañana / Tarde / Noche / Virtual" value="${esc(lv.turno)}">
               </div>
               <div class="ohf-field">
-                <label>Delegado/a Titular</label>
-                <input type="text" class="ohf-input ohf-del-lv-titular" data-idx="${i}" data-lv="${j}" placeholder="Nombre y apellido" value="${esc(lv.titular)}">
+                <label for="ohf-del-titular-${i}-${j}">Delegado/a Titular</label>
+                <input id="ohf-del-titular-${i}-${j}" type="text" class="ohf-input ohf-del-lv-titular" data-idx="${i}" data-lv="${j}" placeholder="Nombre y apellido" value="${esc(lv.titular)}">
               </div>
               <div class="ohf-field">
-                <label>Delegado/a Suplente</label>
-                <input type="text" class="ohf-input ohf-del-lv-suplente" data-idx="${i}" data-lv="${j}" placeholder="Nombre y apellido" value="${esc(lv.suplente)}">
+                <label for="ohf-del-suplente-${i}-${j}">Delegado/a Suplente</label>
+                <input id="ohf-del-suplente-${i}-${j}" type="text" class="ohf-input ohf-del-lv-suplente" data-idx="${i}" data-lv="${j}" placeholder="Nombre y apellido" value="${esc(lv.suplente)}">
               </div>
             </div>
           `).join("");
@@ -1276,19 +1395,19 @@
           wrap.innerHTML = `
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
               <strong>${esc(d.name)} <span style="font-weight:600; color:var(--oasis-muted); font-size:0.82rem;">(${esc(d.years)})</span></strong>
-              <label class="ohf-check-row" style="margin-top:0;">
-                <input type="checkbox" class="ohf-del-active" data-idx="${i}" ${d.active ? "checked" : ""}>
+              <label class="ohf-check-row" for="ohf-del-active-${i}" style="margin-top:0;">
+                <input id="ohf-del-active-${i}" type="checkbox" class="ohf-del-active" data-idx="${i}" ${d.active ? "checked" : ""}>
                 Delegados en funciones (verde)
               </label>
             </div>
             <div class="ohf-form-grid">
               <div class="ohf-field">
-                <label>Estado general</label>
-                <input type="text" class="ohf-input ohf-del-status" data-idx="${i}" value="${esc(d.status)}">
+                <label for="ohf-del-status-${i}">Estado general</label>
+                <input id="ohf-del-status-${i}" type="text" class="ohf-input ohf-del-status" data-idx="${i}" value="${esc(d.status)}">
               </div>
               <div class="ohf-field">
-                <label>Nota breve (opcional)</label>
-                <input type="text" class="ohf-input ohf-del-detail" data-idx="${i}" value="${esc(d.detail)}">
+                <label for="ohf-del-detail-${i}">Nota breve (opcional)</label>
+                <input id="ohf-del-detail-${i}" type="text" class="ohf-input ohf-del-detail" data-idx="${i}" value="${esc(d.detail)}">
               </div>
             </div>
             <div class="ohf-del-levels-wrap">${levelsHtml}</div>
@@ -1347,8 +1466,12 @@
 
       document.querySelectorAll("#ohf-subtabs .ohf-subtab").forEach(btn => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll("#ohf-subtabs .ohf-subtab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll("#ohf-subtabs .ohf-subtab").forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
           btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
           const ed = btn.dataset.editor;
           document.getElementById("ohf-form-aviso").style.display = ed === "aviso" ? "" : "none";
           document.getElementById("ohf-form-feria").style.display = ed === "feria" ? "" : "none";
@@ -1509,8 +1632,12 @@
       const cards = document.querySelectorAll("#ohf-services-grid .ohf-card");
       tabs.forEach(tab => {
         tab.addEventListener("click", () => {
-          tabs.forEach(t => t.classList.remove("active"));
+          tabs.forEach(t => {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
           tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
           const filter = tab.dataset.filter;
           cards.forEach(card => {
             card.classList.toggle("ohf-hidden", !(filter === "todos" || card.dataset.cat === filter));
@@ -1532,6 +1659,8 @@
       const modal = document.getElementById("ohf-estatuto-modal");
       const stSearch = document.getElementById("ohf-statute-search");
       const stItems = document.querySelectorAll("#ohf-statute-list .ohf-statute-item");
+      let lastFocusedEl = null;
+
       if (stSearch) {
         stSearch.addEventListener("input", () => {
           const q = stSearch.value.trim().toLowerCase();
@@ -1540,14 +1669,27 @@
           });
         });
       }
-      function openModal() { if (modal) modal.classList.add("show"); }
-      function closeModal() { if (modal) modal.classList.remove("show"); }
+      function openModal() {
+        if (!modal) return;
+        lastFocusedEl = document.activeElement;
+        modal.classList.add("show");
+        const closeBtn = document.getElementById("ohf-estatuto-close");
+        if (closeBtn) closeBtn.focus();
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.remove("show");
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
+      }
       document.querySelectorAll("[data-open-estatuto]").forEach(btn => btn.addEventListener("click", openModal));
       const c1 = document.getElementById("ohf-estatuto-close");
       const c2 = document.getElementById("ohf-estatuto-close-btn");
       if (c1) c1.addEventListener("click", closeModal);
       if (c2) c2.addEventListener("click", closeModal);
       if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && modal.classList.contains("show")) closeModal();
+      });
 
       const reveals = document.querySelectorAll(".ohf-reveal");
       if ("IntersectionObserver" in window) {
