@@ -2,8 +2,9 @@
   const API_URL =
     (window.oasisCD && window.oasisCD.apiUrl) ||
     "https://oasis-portal-cd.vercel.app/api/portal";
+  const AI_API_URL = API_URL.replace(/\/api\/portal\/?$/, "/api/assistant");
 
-  const STORAGE_KEY = "oasis_assistant_prefs_v2";
+  const PREFS_STORAGE_KEY = "oasis_assistant_prefs_v2";
   const CACHE_TTL_MS = 30000;
 
   const ASSISTANT_CONFIG = {
@@ -289,9 +290,10 @@
   let prefs = { voiceEnabled: false, minimized: false };
   let currentMemberId = null;
   let currentSession = null;
-  let messages = [];
+  let chatState = { greeted: false, messages: [] };
   let shellBuilt = false;
   let speakingObserverAttached = false;
+  let isBusy = false;
   const apiCache = new Map();
 
   function getCurrentSlug() {
@@ -316,7 +318,7 @@
 
   function loadPrefs() {
     try {
-      const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      const p = JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY) || "{}");
       prefs.voiceEnabled = Boolean(p.voiceEnabled);
       prefs.minimized = Boolean(p.minimized);
     } catch (_) {}
@@ -324,7 +326,38 @@
 
   function savePrefs() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+    } catch (_) {}
+  }
+
+  function chatStorageKey(memberId) {
+    return `oasis_assistant_chat_${memberId}`;
+  }
+
+  function loadChatState(memberId) {
+    try {
+      const raw = sessionStorage.getItem(chatStorageKey(memberId));
+      if (!raw) return { greeted: false, messages: [] };
+      const parsed = JSON.parse(raw);
+      return {
+        greeted: Boolean(parsed.greeted),
+        messages: Array.isArray(parsed.messages) ? parsed.messages.slice(-14) : []
+      };
+    } catch (_) {
+      return { greeted: false, messages: [] };
+    }
+  }
+
+  function saveChatState(memberId, state) {
+    if (!memberId) return;
+    try {
+      sessionStorage.setItem(
+        chatStorageKey(memberId),
+        JSON.stringify({
+          greeted: Boolean(state.greeted),
+          messages: (state.messages || []).slice(-14)
+        })
+      );
     } catch (_) {}
   }
 
@@ -414,7 +447,9 @@
       if (data.updatedAt) {
         const d = new Date(data.updatedAt);
         if (!Number.isNaN(d.getTime())) {
-          parts.push(`Última actualización: ${d.toLocaleDateString("es-AR")}${data.updatedBy ? ` por ${data.updatedBy}` : ""}.`);
+          parts.push(
+            `Última actualización: ${d.toLocaleDateString("es-AR")}${data.updatedBy ? ` por ${data.updatedBy}` : ""}.`
+          );
         }
       }
       if (ctx.module === "actas" && Array.isArray(data.actas)) {
@@ -451,14 +486,38 @@
       .slice(0, 3);
   }
 
-  async function buildReply(cfg, rawQuery) {
-    const q = String(rawQuery || "").trim().toLowerCase();
+  async function askAI(rawQuery, history, liveSummary) {
     const ctx = getPageCtx();
-    const [modData, balSummary] = await Promise.all([
-      fetchModuleData(ctx.module),
-      fetchBalancesSummary(currentSession)
-    ]);
-    const liveNote = summarizeLiveData(ctx, modData, balSummary);
+    const session = currentSession;
+    if (!session?.member?.id || !session?.pin) return null;
+
+    try {
+      const res = await fetch(AI_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          memberId: Number(session.member.id),
+          pin: session.pin,
+          message: rawQuery,
+          history: history.slice(-8),
+          pageContext: {
+            title: ctx.title,
+            area: ctx.area,
+            summary: ctx.summary
+          },
+          liveSummary
+        })
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && data.ok && data.reply ? String(data.reply).trim() : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function buildLocalFallback(cfg, rawQuery, ctx, modData, balSummary, liveNote) {
+    const q = String(rawQuery || "").trim().toLowerCase();
 
     if (!q || q.includes("esta pestaña") || q.includes("resum") || q.includes("acá") || q.includes("aqui")) {
       return `${ctx.title} (${ctx.area}): ${ctx.summary} ${liveNote ? liveNote + " " : ""}Checklist: ${ctx.checklist}`.trim();
@@ -473,9 +532,8 @@
       return `Actas y resoluciones: ${cfg.rules[2]} ${liveNote || ""}`.trim();
     }
     if (q.includes("oficina") || q.includes("guardia") || q.includes("horario")) {
-      const ofi = ctx.module === "oficina" ? modData : await fetchModuleData("oficina");
-      const mode = ofi?.statusMode || "sin definir";
-      return `Oficina FTA (esquina interior bajo escaleras): modo "${mode}". ${ofi?.gridTitle || ""}`.trim();
+      const mode = modData?.statusMode || "sin definir";
+      return `Oficina FTA (esquina interior bajo escaleras): modo "${mode}". ${modData?.gridTitle || ""}`.trim();
     }
     if (q.includes("calendario") || q.includes("2027") || q.includes("mesa")) {
       return "Calendario 2027 integra Res. Decanal 225/2026 con eventos de CEFTA. Revisá orden cronológico y overrides antes de guardar.";
@@ -489,6 +547,20 @@
     }
 
     return `${cfg.rules[Math.floor(Math.random() * cfg.rules.length)]} Si querés, preguntame por esta pestaña ("${ctx.title}") o por otra secretaría.`;
+  }
+
+  async function buildReply(cfg, rawQuery) {
+    const ctx = getPageCtx();
+    const [modData, balSummary] = await Promise.all([
+      fetchModuleData(ctx.module),
+      fetchBalancesSummary(currentSession)
+    ]);
+    const liveNote = summarizeLiveData(ctx, modData, balSummary);
+
+    const aiReply = await askAI(rawQuery, chatState.messages, liveNote);
+    if (aiReply) return aiReply;
+
+    return buildLocalFallback(cfg, rawQuery, ctx, modData, balSummary, liveNote);
   }
 
   function injectStyles() {
@@ -553,7 +625,7 @@
       }
       .oa-msg {
         font-size: 0.81rem; line-height: 1.44; padding: 7px 10px; border-radius: 10px;
-        word-break: break-word;
+        word-break: break-word; white-space: pre-line;
       }
       .oa-msg.bot { background: #fff; border: 1px solid #e5e7eb; color: #1c1e21; }
       .oa-msg.user { background: #eaf4f2; color: #094a40; align-self: flex-end; max-width: 88%; font-weight: 600; }
@@ -590,14 +662,17 @@
   }
 
   function appendMessage(role, text) {
-    messages.push({ role, text });
-    if (messages.length > 14) messages = messages.slice(-14);
+    chatState.messages.push({ role, text });
+    if (chatState.messages.length > 14) {
+      chatState.messages = chatState.messages.slice(-14);
+    }
+    saveChatState(currentMemberId, chatState);
   }
 
   function renderThread(host) {
     const thread = host.querySelector("#oa-thread");
     if (!thread) return;
-    thread.innerHTML = messages
+    thread.innerHTML = chatState.messages
       .map((m) => `<div class="oa-msg ${m.role === "user" ? "user" : "bot"}">${esc(m.text)}</div>`)
       .join("");
     thread.scrollTop = thread.scrollHeight;
@@ -614,6 +689,11 @@
     }
     const ctxLabel = host.querySelector("#oa-ctx-label");
     if (ctxLabel) ctxLabel.textContent = `Pestaña: ${ctx.title}`;
+  }
+
+  function setStatus(host, label) {
+    const pill = host && host.querySelector("#oa-status-pill");
+    if (pill) pill.textContent = label;
   }
 
   function buildShell(cfg) {
@@ -658,7 +738,7 @@
 
         <form class="oa-ask-row" id="oa-ask-form">
           <input class="oa-input" id="oa-ask-input" type="text" placeholder="Preguntale a Luciano...">
-          <button type="submit" class="oa-btn">Enviar</button>
+          <button type="submit" class="oa-btn" id="oa-send-btn">Enviar</button>
         </form>
 
         <div class="oa-actions" id="oa-actions"></div>
@@ -680,10 +760,10 @@
     `;
 
     if (!speakingObserverAttached) {
-      const statusPill = host.querySelector("#oa-status-pill");
       const observer = new MutationObserver(() => {
+        if (isBusy) return;
         const speaking = host.classList.contains("is-speaking");
-        if (statusPill) statusPill.textContent = speaking ? "Hablando" : "Listo";
+        setStatus(host, speaking ? "Hablando" : "Listo");
       });
       observer.observe(host, { attributes: true, attributeFilter: ["class"] });
       speakingObserverAttached = true;
@@ -691,12 +771,17 @@
 
     const sendQuery = async (text) => {
       const clean = String(text || "").trim();
-      if (!clean) return;
+      if (!clean || isBusy) return;
+      isBusy = true;
+      setStatus(host, "Pensando");
       appendMessage("user", clean);
       renderThread(host);
+
       const reply = await buildReply(cfg, clean);
       appendMessage("bot", reply);
       renderThread(host);
+      isBusy = false;
+      setStatus(host, host.classList.contains("is-speaking") ? "Hablando" : "Listo");
       if (prefs.voiceEnabled) speak(reply);
     };
 
@@ -715,14 +800,14 @@
     };
 
     host.querySelector("#oa-copy-btn").onclick = () => {
-      const lastBot = [...messages].reverse().find((m) => m.role === "bot");
+      const lastBot = [...chatState.messages].reverse().find((m) => m.role === "bot");
       if (!lastBot || !navigator.clipboard) return;
       navigator.clipboard.writeText(lastBot.text).catch(() => {});
     };
 
     host.querySelector("#oa-clear-btn").onclick = () => {
-      messages = [];
-      appendMessage("bot", cfg.greeting);
+      chatState = { greeted: true, messages: [{ role: "bot", text: cfg.greeting }] };
+      saveChatState(currentMemberId, chatState);
       renderThread(host);
     };
 
@@ -730,7 +815,7 @@
       prefs.voiceEnabled = true;
       savePrefs();
       host.querySelector("#oa-voice-toggle").textContent = "Voz: ON";
-      const lastBot = [...messages].reverse().find((m) => m.role === "bot");
+      const lastBot = [...chatState.messages].reverse().find((m) => m.role === "bot");
       if (lastBot) speak(lastBot.text);
     };
 
@@ -770,7 +855,7 @@
       currentMemberId = null;
       shellBuilt = false;
       speakingObserverAttached = false;
-      messages = [];
+      chatState = { greeted: false, messages: [] };
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       return;
     }
@@ -783,24 +868,34 @@
       buildShell(cfg);
     }
 
-    renderActions(document.getElementById("oasis-member-assistant"), cfg);
+    const host = document.getElementById("oasis-member-assistant");
+    renderActions(host, cfg);
 
-    if (isNewLogin || !messages.length) {
+    if (isNewLogin) {
+      chatState = loadChatState(memberId);
+    }
+
+    if (!chatState.greeted || !chatState.messages.length) {
       const ctx = getPageCtx();
       const [modData, balSummary] = await Promise.all([
         fetchModuleData(ctx.module),
         fetchBalancesSummary(session)
       ]);
       const liveNote = summarizeLiveData(ctx, modData, balSummary);
-      messages = [];
-      appendMessage(
-        "bot",
-        `${cfg.greeting} Estás en ${ctx.title}: ${ctx.summary}${liveNote ? " " + liveNote : ""}`
-      );
+      chatState = {
+        greeted: true,
+        messages: [
+          {
+            role: "bot",
+            text: `${cfg.greeting} Estás en ${ctx.title}: ${ctx.summary}${liveNote ? " " + liveNote : ""}`
+          }
+        ]
+      };
+      saveChatState(memberId, chatState);
       if (isNewLogin && prefs.voiceEnabled) speak(cfg.greeting);
     }
 
-    renderThread(document.getElementById("oasis-member-assistant"));
+    renderThread(host);
   }
 
   loadPrefs();
