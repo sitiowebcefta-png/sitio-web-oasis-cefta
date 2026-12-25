@@ -1499,6 +1499,7 @@
   const cdProfName = document.getElementById("oasis-cd-prof-name");
   const cdProfArea = document.getElementById("oasis-cd-prof-area");
 
+ const isInicioPage = currentSlug === "index" || currentSlug === "";
   const isAsambleaPage = currentSlug === "asamblea-general";
   const isNoticiasPage = currentSlug === "noticias-y-novedades" || currentSlug === "noticias";
   const isVotAsambleaPage = currentSlug === "votaciones-asambleas-generales";
