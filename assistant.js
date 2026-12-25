@@ -14,11 +14,6 @@
       avatar: "assets/avatars/101.jpg",
       greeting:
         "Hola, soy Luciano. Puedo ayudarte con la pestaña en la que estás, datos en vivo del portal, resoluciones, balances o actas.",
-      rules: [
-        "Toda compra o gasto requiere aval escrito de Presidencia o Secretaría General + autorización de Finanzas + comprobante.",
-        "Asuntos Estudiantiles (SAE) está en conducción transitoria conjunta de Presidencia y Secretaría General (Res. 02/2026).",
-        "Las actas deben registrarse dentro de las 48 hs y el Calendario 2027 debe mantener orden cronológico."
-      ],
       fallbackActions: [
         { label: "Fórmula", href: "formula-ejecutiva.html" },
         { label: "Balances", href: "finanzas.html" },
@@ -35,7 +30,6 @@
       area: "Portal general",
       module: "inicio",
       summary: "Portada del CEFTA OASIS: acceso al Buzón FTA, estado de oficina, feria, delegados y canales oficiales.",
-      checklist: "Revisá el banner de alerta, el modo de oficina (auto/abierta/cerrada) y los enlaces de contacto.",
       actions: [
         { label: "Fórmula", href: "formula-ejecutiva.html" },
         { label: "Oficina", href: "calendario-de-oficina.html" },
@@ -48,7 +42,6 @@
       area: "Presidencia y Sec. General",
       module: "formula",
       summary: "Resoluciones conjuntas y de CD (01/2026, 02/2026, 03/2026), proyectos, novedades y avisos ejecutivos.",
-      checklist: "Verificá vigencia de resoluciones, firmantes y que la conducción transitoria de SAE esté clara.",
       actions: [
         { label: "Actas", href: "actas.html" },
         { label: "Votaciones CD", href: "votaciones-comision-directiva.html" },
@@ -60,7 +53,6 @@
       area: "Atención presencial",
       module: "oficina",
       summary: "Grilla de guardias, ubicación interior bajo escaleras en FTA, trámites y excepciones.",
-      checklist: "Confirmá el modo actual (soon/recess/active/special), turnos por día y coherencia con el footer.",
       actions: [
         { label: "Calendario 2027", href: "calendario-2027.html" },
         { label: "Inicio", href: "index.html" }
@@ -71,7 +63,6 @@
       area: "Representación por curso",
       module: "delegados",
       summary: "Padrón de titulares y suplentes por carrera/comisión, plenarias y convocatorias electorales.",
-      checklist: "Chequeá turnos, comisiones vacantes y coordinación con SAE para convocatorias.",
       actions: [
         { label: "SAE", href: "asuntos-estudiantiles.html" },
         { label: "Asamblea", href: "asamblea-general.html" }
@@ -82,7 +73,6 @@
       area: "Órgano soberano",
       module: "asamblea",
       summary: "Convocatorias, temario, estado de sesión y enlace al tablero de votaciones.",
-      checklist: "Verificá orden del día publicado, quórum/difusión previa y enlace a votaciones en vivo.",
       actions: [
         { label: "Vot. Asamblea", href: "votaciones-asambleas-generales.html" },
         { label: "Actas", href: "actas.html" }
@@ -92,7 +82,6 @@
       title: "Estatuto y transparencia",
       area: "Marco normativo",
       summary: "Estatuto vigente, rendición de cuentas y accesos a documentos oficiales.",
-      checklist: "Recordá alinear cualquier reforma estatutaria (prevista para marzo 2027) con actas y secretarías.",
       actions: [
         { label: "Finanzas", href: "finanzas.html" },
         { label: "Actas", href: "actas.html" }
@@ -103,7 +92,6 @@
       area: "Comunicación",
       module: "noticias",
       summary: "Comunicados, anuncios fijados y novedades del Centro.",
-      checklist: "Revisá fechas, categorías y que lo fijado coincida con Prensa y Difusión.",
       actions: [
         { label: "Prensa", href: "prensa-y-difusion.html" },
         { label: "Fórmula", href: "formula-ejecutiva.html" }
@@ -112,15 +100,13 @@
     "archivo-historico": {
       title: "Archivo Histórico",
       area: "Memoria institucional",
-      summary: "Registro de hitos, gestiones anteriores y memoria del CEFTA.",
-      checklist: "Mantené referencias de gestiones (como Transición o Sacha Huasca) separadas de OASIS."
+      summary: "Registro de hitos, gestiones anteriores y memoria del CEFTA."
     },
     "asuntos-estudiantiles": {
       title: "Asuntos Estudiantiles",
       area: "Secretaría SAE",
       module: "sae",
       summary: "Becas, convocatorias, tutorías y defensa gremial. En conducción transitoria (Res. 02/2026).",
-      checklist: "Controlá convocatorias vigentes, estado de tutorías y preguntas frecuentes.",
       actions: [
         { label: "Delegados", href: "cuerpo-de-delegados.html" },
         { label: "Bienestar", href: "bienestar-y-servicios.html" }
@@ -131,7 +117,6 @@
       area: "Secretaría de Ambiente",
       module: "amb",
       summary: "Campañas ambientales, puntos verdes, métricas y emprendimientos sustentables.",
-      checklist: "Verificá campañas activas, nota de métricas y articulación con Feria Emprendedora.",
       actions: [
         { label: "Feria", href: "feria-emprendedora.html" },
         { label: "Oficina", href: "calendario-de-oficina.html" }
@@ -142,7 +127,6 @@
       area: "Comunicación oficial",
       module: "prensa",
       summary: "Alertas activas, avisos por categoría y FAQs de difusión.",
-      checklist: "Evitá alertas duplicadas o enlaces rotos; chequeá coherencia con Noticias.",
       actions: [
         { label: "Noticias", href: "noticias-y-novedades.html" },
         { label: "Recreación", href: "recreacion-y-cultura.html" }
@@ -152,7 +136,6 @@
       title: "Finanzas",
       area: "Balances y patrimonio",
       summary: "Libro de ingresos/egresos, movimientos EN_REVISION, comprobantes y aprobaciones.",
-      checklist: "No apruebes egresos sin comprobante ni aval de Presidencia/Sec. General + Finanzas.",
       actions: [
         { label: "Estatuto", href: "estatuto-y-transparencia.html" },
         { label: "Actas", href: "actas.html" }
@@ -162,7 +145,6 @@
       title: "Balances",
       area: "Finanzas y transparencia",
       summary: "Consulta de movimientos aprobados y control patrimonial.",
-      checklist: "Verificá que lo publicado coincida con el libro aprobado en Finanzas.",
       actions: [{ label: "Finanzas", href: "finanzas.html" }]
     },
     actas: {
@@ -170,7 +152,6 @@
       area: "Registro formal",
       module: "actas",
       summary: "Libro de actas, folios, sesiones activas y documentos por gestión.",
-      checklist: "Cargá actas dentro de las 48 hs, revisá folio y vinculá resoluciones aprobadas.",
       actions: [
         { label: "Vot. CD", href: "votaciones-comision-directiva.html" },
         { label: "Fórmula", href: "formula-ejecutiva.html" }
@@ -181,7 +162,6 @@
       area: "Eventos y deporte",
       module: "rec",
       summary: "Agenda cultural/deportiva, convocatorias y subcomisión (Res. 03/2026).",
-      checklist: "Chequeá fechas, lugares y enlaces de inscripción antes de difundir.",
       actions: [
         { label: "Calendario 2027", href: "calendario-2027.html" },
         { label: "Prensa", href: "prensa-y-difusion.html" }
@@ -190,15 +170,13 @@
     "ingreso-2027": {
       title: "Ingreso 2027",
       area: "Ingresantes",
-      summary: "Orientación para nuevos estudiantes de la FTA, trámites y cursillo.",
-      checklist: "Verificá que fechas y requisitos coincidan con Calendario 2027 y Carreras."
+      summary: "Orientación para nuevos estudiantes de la FTA, trámites y cursillo."
     },
     "votaciones-asambleas-generales": {
       title: "Votaciones Asambleas Generales",
       area: "Sesiones en vivo",
       module: "vot_asamblea",
       summary: "Estado de asamblea, orden del día, aprobados y propuestas de temas.",
-      checklist: "Revisá propuestas pendientes del buzón y lo aprobado antes de pasar a Actas.",
       actions: [
         { label: "Asamblea", href: "asamblea-general.html" },
         { label: "Actas", href: "actas.html" }
@@ -209,7 +187,6 @@
       area: "Sesiones en vivo",
       module: "vot_cd",
       summary: "Resoluciones, votaciones nominales, órdenes del día y sesiones de CD.",
-      checklist: "Confirmá quórum, mayorías y que cada votación tenga su respaldo en Actas.",
       actions: [
         { label: "Actas", href: "actas.html" },
         { label: "Fórmula", href: "formula-ejecutiva.html" }
@@ -220,7 +197,6 @@
       area: "Cronograma integrado",
       module: "calendario_2027",
       summary: "Agenda FTA (Res. Decanal 225/2026) + CEFTA: mesas, cursado, asambleas y eventos.",
-      checklist: "Mantené autoSort activo, revisá overrides/ocultos y evitá choques con sesiones.",
       actions: [
         { label: "Oficina", href: "calendario-de-oficina.html" },
         { label: "Ingreso 2027", href: "ingreso-2027.html" }
@@ -229,26 +205,22 @@
     carreras: {
       title: "Carreras",
       area: "Oferta académica",
-      summary: "Tecnicaturas y planes de estudio de la FTA (UPC).",
-      checklist: "Contrastá correlatividades con Reglamento de Cursado y Simulador."
+      summary: "Tecnicaturas y planes de estudio de la FTA (UPC)."
     },
     "reglamento-general-de-cursado": {
       title: "Reglamento de Cursado",
       area: "Normativa académica",
-      summary: "Regularidad, promociones, asistencias y correlatividades.",
-      checklist: "Útil para responder consultas de SAE y validar cálculos de asistencia."
+      summary: "Regularidad, promociones, asistencias y correlatividades."
     },
     "bienestar-y-servicios": {
       title: "Bienestar y servicios",
       area: "Vida estudiantil",
-      summary: "Becas, Boleto Educativo Cordobés, protocolos y apoyos.",
-      checklist: "Verificá vigencias provinciales y enlaces oficiales antes de responder."
+      summary: "Becas, Boleto Educativo Cordobés, protocolos y apoyos."
     },
     "feria-emprendedora": {
       title: "Feria Emprendedora",
       area: "Emprendimientos",
-      summary: "Inscripción de puestos, catálogo y articulación con Ambiente.",
-      checklist: "Coordiná espacios de patio/pasillos con Oficina y Ambiente."
+      summary: "Inscripción de puestos, catálogo y articulación con Ambiente."
     },
     "guia-de-idiomas": {
       title: "Guía de idiomas",
@@ -311,7 +283,6 @@
       title: document.title.split("|")[0].trim() || slug,
       area: "Portal CEFTA",
       summary: "Sección del portal estudiantil CEFTA OASIS.",
-      checklist: "Revisá enlaces, vigencia de fechas y coherencia con Secretaría General.",
       actions: ASSISTANT_CONFIG[101].fallbackActions
     };
   }
@@ -403,8 +374,6 @@
   }
 
   async function fetchBalancesSummary(session) {
-    const slug = getCurrentSlug();
-    if (slug !== "finanzas" && slug !== "balances") return null;
     if (!session?.member?.id || !session?.pin) return null;
 
     const key = `balances:${session.member.id}`;
@@ -472,24 +441,12 @@
     return parts.join(" ");
   }
 
-  function findMatchingPages(query) {
-    const tokens = query.split(/\s+/).filter((t) => t.length >= 3);
-    if (!tokens.length) return [];
-    return Object.entries(PAGE_CONTEXT)
-      .map(([slug, p]) => {
-        const hay = `${slug} ${p.title} ${p.area} ${p.summary}`.toLowerCase();
-        const score = tokens.reduce((acc, t) => acc + (hay.includes(t) ? 1 : 0), 0);
-        return { slug, p, score };
-      })
-      .filter((x) => x.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 3);
-  }
-
   async function askAI(rawQuery, history, liveSummary) {
     const ctx = getPageCtx();
     const session = currentSession;
-    if (!session?.member?.id || !session?.pin) return null;
+    if (!session?.member?.id || !session?.pin) {
+      return { ok: false, error: "Iniciá sesión con tu PIN para usar la IA." };
+    }
 
     try {
       const res = await fetch(AI_API_URL, {
@@ -499,7 +456,7 @@
           memberId: Number(session.member.id),
           pin: session.pin,
           message: rawQuery,
-          history: history.slice(-8),
+          history: history.slice(-10),
           pageContext: {
             title: ctx.title,
             area: ctx.area,
@@ -508,59 +465,26 @@
           liveSummary
         })
       });
-      if (!res.ok) return null;
-      const data = await res.json();
-      return data && data.ok && data.reply ? String(data.reply).trim() : null;
-    } catch (_) {
-      return null;
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok || !data?.reply) {
+        return { ok: false, error: data?.error || `HTTP ${res.status} en /api/assistant` };
+      }
+      return { ok: true, reply: String(data.reply).trim() };
+    } catch (err) {
+      return { ok: false, error: err?.message || "Error de red con /api/assistant" };
     }
   }
 
-  function buildLocalFallback(cfg, rawQuery, ctx, modData, balSummary, liveNote) {
-    const q = String(rawQuery || "").trim().toLowerCase();
-
-    if (!q || q.includes("esta pestaña") || q.includes("resum") || q.includes("acá") || q.includes("aqui")) {
-      return `${ctx.title} (${ctx.area}): ${ctx.summary} ${liveNote ? liveNote + " " : ""}Checklist: ${ctx.checklist}`.trim();
-    }
-    if (q.includes("balance") || q.includes("plata") || q.includes("gasto") || q.includes("finanza") || q.includes("aval")) {
-      return `En Finanzas: ${cfg.rules[0]} ${balSummary ? liveNote : "Abrí finanzas.html con tu sesión para ver el conteo EN_REVISION."}`;
-    }
-    if (q.includes("sae") || q.includes("beca") || q.includes("tutoria") || q.includes("delegado")) {
-      return `SAE y representación: ${cfg.rules[1]} ${ctx.module === "sae" && liveNote ? liveNote : ""}`.trim();
-    }
-    if (q.includes("acta") || q.includes("resolu") || q.includes("folio") || q.includes("vot")) {
-      return `Actas y resoluciones: ${cfg.rules[2]} ${liveNote || ""}`.trim();
-    }
-    if (q.includes("oficina") || q.includes("guardia") || q.includes("horario")) {
-      const mode = modData?.statusMode || "sin definir";
-      return `Oficina FTA (esquina interior bajo escaleras): modo "${mode}". ${modData?.gridTitle || ""}`.trim();
-    }
-    if (q.includes("calendario") || q.includes("2027") || q.includes("mesa")) {
-      return "Calendario 2027 integra Res. Decanal 225/2026 con eventos de CEFTA. Revisá orden cronológico y overrides antes de guardar.";
-    }
-
-    const matches = findMatchingPages(q);
-    if (matches.length) {
-      const list = matches.map((m) => `${m.p.title} (${m.slug}.html)`).join(", ");
-      const top = matches[0].p;
-      return `Sobre "${rawQuery.trim()}", la sección más relacionada es ${top.title}: ${top.summary} Otras pestañas afines: ${list}.`;
-    }
-
-    return `${cfg.rules[Math.floor(Math.random() * cfg.rules.length)]} Si querés, preguntame por esta pestaña ("${ctx.title}") o por otra secretaría.`;
-  }
-
-  async function buildReply(cfg, rawQuery) {
+  async function buildReply(_cfg, rawQuery) {
     const ctx = getPageCtx();
     const [modData, balSummary] = await Promise.all([
       fetchModuleData(ctx.module),
       fetchBalancesSummary(currentSession)
     ]);
     const liveNote = summarizeLiveData(ctx, modData, balSummary);
-
-    const aiReply = await askAI(rawQuery, chatState.messages, liveNote);
-    if (aiReply) return aiReply;
-
-    return buildLocalFallback(cfg, rawQuery, ctx, modData, balSummary, liveNote);
+    const ai = await askAI(rawQuery, chatState.messages, liveNote);
+    if (ai.ok) return ai.reply;
+    return `La IA no respondió: ${ai.error}`;
   }
 
   function injectStyles() {
@@ -707,7 +631,7 @@
 
     const quickChips = [
       "Resumir esta pestaña",
-      "¿Qué revisar en balances?",
+      "¿Tengo finanzas que aprobar?",
       "Estado de SAE",
       "Actas y folios"
     ];
