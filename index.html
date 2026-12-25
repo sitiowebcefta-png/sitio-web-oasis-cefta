@@ -650,7 +650,7 @@
             </div>
             <div class="ohf-field">
               <label for="ohf-in-feria-link">Enlace inscripción de stand</label>
-              <input type="url" id="ohf-in-feria-link" class="ohf-input" required>
+              <input type="text" id="ohf-in-feria-link" class="ohf-input" required>
             </div>
             <div class="ohf-field ohf-form-full">
               <label for="ohf-in-feria-desc">Descripción</label>
@@ -839,7 +839,7 @@
               <span class="ohf-tag">Comercio justo estudiantil</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a id="ohf-feria-link" href="https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-burgundy">Inscribir mi stand gratuito</a>
+              <a id="ohf-feria-link" href="feria-emprendedores.html" class="ohf-btn ohf-btn-burgundy">Inscribir mi stand gratuito</a>
               <a href="feria-emprendedora.html" class="ohf-btn ohf-btn-out-g">Ver catálogo de feriantes →</a>
             </div>
           </div>
@@ -1120,7 +1120,10 @@
 
       function safeUrl(url, fallback = "#") {
         const val = String(url || "").trim();
-        return /^https?:\/\//i.test(val) ? val : fallback;
+        if (/^https?:\/\//i.test(val) || /^[a-z0-9._-]+\.html(?:[?#].*)?$/i.test(val)) {
+          return val;
+        }
+        return fallback;
       }
 
       function trapFocus(e, container) {
@@ -1244,7 +1247,7 @@
         feria: {
           title: "Feria de Emprendedores y Turismo Sustentable",
           desc: "Espacio ferial en los patios y pasillos de la facultad para que los estudiantes trabajadores expongan y vendan sus productos de gastronomía artesanal, diseño sustentable, indumentaria y servicios turísticos.",
-          link: "https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor",
+          link: "feria-emprendedores.html",
           sideTitle: "Próxima edición en la FTA",
           sideText: "Convocatoria abierta para estudiantes de todas las carreras de la FTA. Asignación ordenada de tablones coordinada por las secretarías de Ambiente y Recreación.",
           place: "Patio central y pasillos de la FTA."
@@ -1460,7 +1463,16 @@
 
         document.getElementById("ohf-feria-title").textContent = state.feria.title || "";
         document.getElementById("ohf-feria-desc").textContent = state.feria.desc || "";
-        document.getElementById("ohf-feria-link").href = safeUrl(state.feria.link);
+        const feriaLinkEl = document.getElementById("ohf-feria-link");
+        const feriaHref = safeUrl(state.feria.link, "feria-emprendedores.html");
+        feriaLinkEl.href = feriaHref;
+        if (/^https?:\/\//i.test(feriaHref)) {
+          feriaLinkEl.setAttribute("target", "_blank");
+          feriaLinkEl.setAttribute("rel", "noopener noreferrer");
+        } else {
+          feriaLinkEl.removeAttribute("target");
+          feriaLinkEl.removeAttribute("rel");
+        }
         document.getElementById("ohf-feria-side-title").textContent = state.feria.sideTitle || "";
         document.getElementById("ohf-feria-side-text").textContent = state.feria.sideText || "";
         document.getElementById("ohf-feria-place").textContent = state.feria.place || "";
