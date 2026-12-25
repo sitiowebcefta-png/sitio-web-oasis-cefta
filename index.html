@@ -411,6 +411,7 @@
       grid-template-columns: 1fr;
       gap: 20px;
     }
+    #ohf-delegates-grid { align-items: start; }
     .ohf-grid-services { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
     .ohf-grid-services .ohf-card { flex: 1 1 300px; max-width: 100%; }
 
@@ -464,10 +465,28 @@
     .ohf-delegate-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
     .ohf-delegate-card.green { border-left-color: var(--oasis-green); }
     .ohf-delegate-summary {
+      position: relative;
+      padding-right: 26px;
       list-style: none;
       cursor: pointer;
     }
     .ohf-delegate-summary::-webkit-details-marker { display: none; }
+    .ohf-delegate-summary::after {
+      content: "▾";
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      font-size: 1rem;
+      color: var(--oasis-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .ohf-delegate-card[open] .ohf-delegate-summary::after {
+      transform: rotate(180deg);
+      color: var(--oasis-burgundy);
+    }
+    .ohf-delegate-card.green[open] .ohf-delegate-summary::after {
+      color: var(--oasis-green);
+    }
     .ohf-delegate-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .ohf-delegate-status { font-size: 0.75rem; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 999px; display: inline-block; margin-top: 8px; }
     .ohf-delegate-status.ok { color: var(--oasis-green); background: #eaf4f2; border-color: #b8ddd6; }
@@ -543,7 +562,7 @@
     @media (prefers-reduced-motion: reduce) {
       html, body { scroll-behavior: auto; }
       .ohf-reveal { opacity: 1; transform: none; transition: none; }
-      .ohf-logo, .ohf-card, .ohf-profile, .ohf-delegate-card, .ohf-sec-card, .ohf-btn, .ohf-toast {
+      .ohf-logo, .ohf-card, .ohf-profile, .ohf-delegate-card, .ohf-delegate-summary::after, .ohf-sec-card, .ohf-btn, .ohf-toast {
         transition: none !important;
         transform: none !important;
       }
