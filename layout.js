@@ -1,4 +1,20 @@
 (function () {
+  // ===== APP INSTALABLE (PWA) =====
+  (function activarApp() {
+    function agregar(selector, etiqueta, atributos) {
+      if (document.querySelector(selector)) return;
+      const el = document.createElement(etiqueta);
+      Object.assign(el, atributos);
+      document.head.appendChild(el);
+    }
+    agregar('link[rel="manifest"]', "link", { rel: "manifest", href: "manifest.json" });
+    agregar('meta[name="theme-color"]', "meta", { name: "theme-color", content: "#7a0006" });
+    agregar('link[rel="apple-touch-icon"]', "link", { rel: "apple-touch-icon", href: "icon-192.png" });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  })();
+
   // ===== 0. ASEGURAR VIEWPORT MÓVIL EN TODAS LAS PÁGINAS =====
   (function ensureViewport() {
     let meta = document.querySelector('meta[name="viewport"]');
@@ -1546,7 +1562,7 @@
               <li><a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📂</span><span class="of-link-txt">Banco digital de apuntes</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
               <li><a href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📚</span><span class="of-link-txt">Biblioteca física</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
               <li><a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🚌</span><span class="of-link-txt">Boleto Educativo</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
-              <li><a href="feria-emprendedores.html"><span aria-hidden="true">🛍️</span><span class="of-link-txt">Stand en la Feria</span></a></li>
+              <li><a href="feria-emprendedora.html"><span aria-hidden="true">🛍️</span><span class="of-link-txt">Stand en la Feria</span></a></li>
               <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdiixcYeyiHQ8PVOHu0whdPCzYEK4VBvl89mFRxp2VG2kCjkg/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌱</span><span class="of-link-txt">Emprendimientos verdes</span><span class="of-sr-only">(abre en una nueva pestaña)</span></a></li>
             </ul>
           </nav>
