@@ -517,7 +517,7 @@
         </div>
 
         <div style="text-align:center; margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-          <a href="secretaria-de-finanzas.html" class="oest-btn oest-btn-burgundy">Ir a Secretaría de Finanzas</a>
+          <a href="finanzas.html" class="oest-btn oest-btn-burgundy">Ir a Secretaría de Finanzas</a>
           <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-green">Abrir carpeta pública de Balances →</a>
         </div>
       </div>
@@ -582,7 +582,7 @@
           </p>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-burgundy" style="padding:14px 20px;">Mesa virtual de consultas (Buzón FTA)</a>
+          <a href="buzon-fta.html" class="oest-btn oest-btn-burgundy" style="padding:14px 20px;">Mesa virtual de consultas (Buzón FTA)</a>
           <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view?usp=sharing" id="oest-pdf-bot" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-white-out">Descargar Estatuto completo (PDF)</a>
         </div>
       </div>
@@ -644,7 +644,7 @@
     const WHATSAPP_NUMBER = "+54 9 351 786-8570";
     const API_URL = cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
     const ESTATUTO_STORAGE_KEY = "oasis_estatuto_v1";
-    const ALLOWED_EDITORS = [101, 102, 103];
+    const ALLOWED_EDITORS = [101, 102, 103, 108];
     const POLL_MS = 15000;
 
     const DEFAULT_TITULOS = [
@@ -733,7 +733,7 @@
     }
 
     // ============================================================
-    // RENDER LIMPIO DE LA PÁGINA (SIN CONTROLES INLINE)
+    // RENDER LIMPIO DE LA PÁGINA
     // ============================================================
     function renderReformaBanner() {
       const banner = document.getElementById("oest-reforma-banner");
@@ -916,7 +916,7 @@
     }
 
     // ============================================================
-    // PANEL FLOTANTE ÚNICO (PORTAL A BODY PARA FLOTAR SIEMPRE)
+    // PANEL FLOTANTE ÚNICO (PORTAL A BODY + DELEGACIÓN DE EVENTOS)
     // ============================================================
     const cdBackdrop = document.getElementById("oest-cd-backdrop");
     const cdBody = document.getElementById("oest-cd-body");
@@ -955,14 +955,6 @@
             </div>
           `).join("")}
         `;
-        cdBody.querySelector("#ed-add-art")?.addEventListener("click", () => openArticleModal(-1));
-        cdBody.querySelectorAll("[data-ed-art]").forEach(b => b.addEventListener("click", () => openArticleModal(Number(b.dataset.edArt))));
-        cdBody.querySelectorAll("[data-rm-art]").forEach(b => b.addEventListener("click", () => {
-          state.articulos.splice(Number(b.dataset.rmArt), 1);
-          markDirty();
-          renderArticles();
-          renderEditorBody();
-        }));
       } else if (activeEditorTab === "titulos") {
         cdBody.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -982,14 +974,6 @@
             </div>
           `).join("")}
         `;
-        cdBody.querySelector("#ed-add-tit")?.addEventListener("click", () => openTituloModal(-1));
-        cdBody.querySelectorAll("[data-ed-tit]").forEach(b => b.addEventListener("click", () => openTituloModal(Number(b.dataset.edTit))));
-        cdBody.querySelectorAll("[data-rm-tit]").forEach(b => b.addEventListener("click", () => {
-          state.titulos.splice(Number(b.dataset.rmTit), 1);
-          markDirty();
-          renderTituloFilters();
-          renderEditorBody();
-        }));
       } else if (activeEditorTab === "claves") {
         cdBody.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1009,14 +993,6 @@
             </div>
           `).join("")}
         `;
-        cdBody.querySelector("#ed-add-clave")?.addEventListener("click", () => openClaveModal(-1));
-        cdBody.querySelectorAll("[data-ed-clave]").forEach(b => b.addEventListener("click", () => openClaveModal(Number(b.dataset.edClave))));
-        cdBody.querySelectorAll("[data-rm-clave]").forEach(b => b.addEventListener("click", () => {
-          state.claves.splice(Number(b.dataset.rmClave), 1);
-          markDirty();
-          renderClaves();
-          renderEditorBody();
-        }));
       } else {
         const r = state.reforma || DEFAULT_STATE.reforma;
         cdBody.innerHTML = `
@@ -1033,7 +1009,53 @@
             <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="ed-apply-ref">Aplicar aviso y PDF</button>
           </div>
         `;
-        cdBody.querySelector("#ed-apply-ref")?.addEventListener("click", () => {
+      }
+    }
+
+    // Delegación única de clicks dentro del panel flotante
+    if (cdBody) {
+      cdBody.addEventListener("click", (e) => {
+        const addArt = e.target.closest("#ed-add-art");
+        if (addArt) return openArticleModal(-1);
+        const edArt = e.target.closest("[data-ed-art]");
+        if (edArt) return openArticleModal(Number(edArt.dataset.edArt));
+        const rmArt = e.target.closest("[data-rm-art]");
+        if (rmArt) {
+          state.articulos.splice(Number(rmArt.dataset.rmArt), 1);
+          markDirty();
+          renderAllEstatuto();
+          renderEditorBody();
+          return;
+        }
+
+        const addTit = e.target.closest("#ed-add-tit");
+        if (addTit) return openTituloModal(-1);
+        const edTit = e.target.closest("[data-ed-tit]");
+        if (edTit) return openTituloModal(Number(edTit.dataset.edTit));
+        const rmTit = e.target.closest("[data-rm-tit]");
+        if (rmTit) {
+          state.titulos.splice(Number(rmTit.dataset.rmTit), 1);
+          markDirty();
+          renderAllEstatuto();
+          renderEditorBody();
+          return;
+        }
+
+        const addClave = e.target.closest("#ed-add-clave");
+        if (addClave) return openClaveModal(-1);
+        const edClave = e.target.closest("[data-ed-clave]");
+        if (edClave) return openClaveModal(Number(edClave.dataset.edClave));
+        const rmClave = e.target.closest("[data-rm-clave]");
+        if (rmClave) {
+          state.claves.splice(Number(rmClave.dataset.rmClave), 1);
+          markDirty();
+          renderAllEstatuto();
+          renderEditorBody();
+          return;
+        }
+
+        const applyRef = e.target.closest("#ed-apply-ref");
+        if (applyRef) {
           state.reforma = {
             active: document.getElementById("ed-ref-active").checked,
             text: document.getElementById("ed-ref-text").value.trim(),
@@ -1045,8 +1067,26 @@
           renderReformaBanner();
           renderPdfLinks();
           showToast("Aviso y PDF actualizados en borrador.");
-        });
+        }
+      });
+    }
+
+    function hasEstatutoPermission(currentCd) {
+      if (!currentCd) return false;
+      if (typeof currentCd.canEdit === "function") {
+        try {
+          if (currentCd.canEdit(ALLOWED_EDITORS)) return true;
+        } catch (_) {}
       }
+      const info = typeof currentCd.getMemberInfo === "function" ? currentCd.getMemberInfo() : null;
+      const memberId = Number(
+        (typeof currentCd.getMemberId === "function" && currentCd.getMemberId()) ||
+        (info && (info.memberId || info.id)) ||
+        NaN
+      );
+      if (ALLOWED_EDITORS.includes(memberId)) return true;
+      const role = String((info && (info.role || info.area)) || "").toLowerCase();
+      return role.includes("presidencia") || role.includes("secretaría general") || role.includes("secretaria general") || role.includes("actas");
     }
 
     function closeCdHub() {
@@ -1058,8 +1098,7 @@
 
     function openCdHub() {
       const currentCd = window.oasisCD || cd;
-      const allowed = Boolean(currentCd && typeof currentCd.canEdit === "function" && currentCd.canEdit(ALLOWED_EDITORS));
-      if (!allowed) {
+      if (!hasEstatutoPermission(currentCd)) {
         showToast("No tenés permisos para editar el Estatuto.");
         return;
       }
@@ -1103,9 +1142,10 @@
     document.getElementById("oest-modal-cancel").addEventListener("click", closeModal);
     modalBg.addEventListener("click", (e) => { if (e.target === modalBg) closeModal(); });
     document.getElementById("oest-modal-ok").addEventListener("click", () => {
-      if (modalSaveHandler) modalSaveHandler();
+      if (typeof modalSaveHandler === "function") modalSaveHandler();
       closeModal();
       markDirty();
+      renderAllEstatuto();
       renderEditorBody();
     });
     document.addEventListener("keydown", (e) => {
@@ -1134,8 +1174,6 @@
         } else {
           state.titulos.push({ id: nextId, label: nextLabel });
         }
-        renderTituloFilters();
-        renderArticles();
         showToast("Título actualizado en borrador.");
       });
     }
@@ -1154,7 +1192,6 @@
         };
         if (idx >= 0) state.claves[idx] = next;
         else state.claves.push(next);
-        renderClaves();
         showToast("Clave actualizada en borrador.");
       });
     }
@@ -1185,7 +1222,6 @@
         };
         if (idx >= 0) state.articulos[idx] = next;
         else state.articulos.push(next);
-        renderArticles();
         showToast("Artículo guardado en borrador. Tocá Guardar cambios.");
       });
     }
@@ -1201,19 +1237,18 @@
 
     window.addEventListener("oasis:open-estatuto-editor", openCdHub);
     window.addEventListener("oasis:open-page-editor", (e) => {
-      if (e.detail && e.detail.slug === "estatuto") openCdHub();
+      const slug = e && e.detail && e.detail.slug;
+      if (!slug || slug === "estatuto" || slug === "estatuto-y-transparencia") openCdHub();
     });
 
     function updateEditorState() {
       const currentCd = window.oasisCD || cd;
-      const allowed = Boolean(currentCd && typeof currentCd.canEdit === "function" && currentCd.canEdit(ALLOWED_EDITORS));
-      if (!allowed) closeCdHub();
+      if (!hasEstatutoPermission(currentCd)) closeCdHub();
     }
     if (window.oasisCD && window.oasisCD.onSessionChange) {
-      window.oasisCD.onSessionChange(updateEditorState, { immediate: true });
+      window.oasisCD.onSessionChange(updateEditorState, { immediate: false });
     } else {
       window.addEventListener("oasis:session-change", updateEditorState);
-      setTimeout(updateEditorState, 400);
     }
 
     if (searchInput) {
