@@ -80,6 +80,78 @@
   }
   .oasis-chip.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
 
+  /* CATÁLOGO DE APUNTES DIGITALES */
+  .oasis-cat-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); margin-bottom: 28px;
+  }
+  .oasis-cat-toolbar {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 10px; align-items: center;
+    margin-bottom: 18px;
+  }
+  .oasis-cat-input, .oasis-cat-select, .oasis-cat-textarea {
+    width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid #d1d5db; font-family: inherit; font-size: 0.9rem; color: var(--text); background: #fff;
+  }
+  .oasis-cat-textarea { min-height: 76px; resize: vertical; }
+  .oasis-cat-admin-bar {
+    display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fdf2f3; border: 1px solid #f1c6cb; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px;
+  }
+  .oasis-cat-admin-bar.show { display: flex; }
+  .oasis-cat-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;
+  }
+  .oasis-apunte-card {
+    border: 1px solid var(--border); border-left: 4px solid var(--emerald); border-radius: 14px;
+    padding: 16px; background: #fcfcfd; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .oasis-apunte-card.burgundy { border-left-color: var(--burgundy); }
+  .oasis-apunte-top { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .oasis-tag {
+    font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: #eaf4f2; color: var(--emerald-dark);
+  }
+  .oasis-tag.carrera { background: #fdf2f3; color: var(--burgundy); }
+  .oasis-apunte-card h3 { font-size: 1.02rem; margin: 0 0 4px; font-weight: 800; }
+  .oasis-apunte-materia { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .oasis-apunte-desc { font-size: 0.85rem; color: var(--muted); margin: 0; line-height: 1.45; }
+  .oasis-apunte-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .oasis-btn-dl {
+    flex: 1; text-align: center; text-decoration: none; padding: 9px 12px; border-radius: 10px;
+    background: var(--emerald); color: #fff; font-size: 0.84rem; font-weight: 700;
+  }
+  .oasis-btn-dl:hover { background: var(--emerald-dark); color: #fff; }
+  .oasis-btn-mini {
+    padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border); background: #fff;
+    color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .oasis-btn-mini:hover { border-color: var(--burgundy); color: var(--burgundy); }
+  .oasis-btn-mini.danger:hover { border-color: #991b1b; color: #991b1b; }
+
+  /* MODAL EDITOR APUNTES */
+  .oasis-ed-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+    z-index: 10050; align-items: center; justify-content: center; padding: 16px;
+  }
+  .oasis-ed-backdrop.show { display: flex; }
+  .oasis-ed-box {
+    background: #fff; border-radius: 20px; width: 100%; max-width: 680px; max-height: 90vh;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  }
+  .oasis-ed-head {
+    display: flex; align-items: center; justify-content: space-between; padding: 16px 20px;
+    background: #fdf2f3; border-bottom: 1px solid var(--border);
+  }
+  .oasis-ed-head h3 { margin: 0; color: var(--burgundy); font-size: 1.15rem; }
+  .oasis-ed-body { padding: 20px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .oasis-ed-full { grid-column: 1 / -1; }
+  .oasis-ed-field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+  .oasis-ed-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 14px 20px; border-top: 1px solid var(--border); background: #f8f9fa;
+  }
+
   /* GRILLAS */
   .oasis-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 18px; margin-bottom: 22px; }
   .oasis-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; margin-bottom: 28px; }
@@ -141,6 +213,10 @@
   .oasis-cta-meta { font-size: 0.84rem; color: rgba(255,255,255,0.78); line-height: 1.6; }
   .oasis-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
 
+  @media (max-width: 900px) {
+    .oasis-cat-toolbar { grid-template-columns: 1fr; }
+    .oasis-ed-body { grid-template-columns: 1fr; }
+  }
   @media (max-width: 720px) {
     .oasis-grid-2, .oasis-grid-3 { grid-template-columns: 1fr; }
     .oasis-cta-banner { padding: 26px 20px; }
@@ -152,11 +228,11 @@
     <span class="oasis-acad-badge">Gestión pedagógica y derechos estudiantiles • CEFTA</span>
     <h1>Portal académico y apoyo estudiantil</h1>
     <p class="lead">
-      Accedé al banco digital de apuntes, la biblioteca física, información sobre Becas Progresar y Boleto Educativo Cordobés, talleres formativos y canales directos de acompañamiento en la FTA (UPC).
+      Accedé al catálogo descargable de apuntes digitales por carrera y materia, la biblioteca física, información sobre Becas Progresar y Boleto Educativo Cordobés, talleres formativos y canales directos de acompañamiento en la FTA (UPC).
     </p>
     <div class="oasis-acad-cta">
-      <a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener" class="oasis-btn emerald">Banco digital de apuntes ↗</a>
-      <a href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener" class="oasis-btn white">Biblioteca física ↗</a>
+      <a href="#catalogo-apuntes" class="oasis-btn emerald">Catálogo de apuntes ↓</a>
+      <a href="https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing" target="_blank" rel="noopener" class="oasis-btn white">Carpeta Drive general ↗</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn ghost">Buzón FTA ↗</a>
     </div>
   </section>
@@ -168,6 +244,53 @@
   </div>
 
   <div class="oasis-acad-main">
+    <!-- CATÁLOGO DESCARGABLE DE APUNTES DIGITALES -->
+    <section id="catalogo-apuntes" class="oasis-cat-box" aria-labelledby="cat-apuntes-title">
+      <div class="oasis-sec-head" style="margin-bottom:14px;">
+        <div>
+          <span class="oasis-sec-kicker">Descarga directa por carrera y cátedra</span>
+          <h2 id="cat-apuntes-title" class="oasis-sec-title">Catálogo de Apuntes Digitales</h2>
+          <p class="oasis-sec-sub">Filtrá por carrera o año y descargá resúmenes, guías y bibliografía compartida.</p>
+        </div>
+        <span id="oasis-cat-count" class="oasis-tag">0 apuntes</span>
+      </div>
+
+      <div id="oasis-cat-admin-bar" class="oasis-cat-admin-bar">
+        <div>
+          <strong>Modo edición activo</strong> — <span id="oasis-cat-admin-user">Conducción</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="oasis-cat-add-btn" class="oasis-btn emerald" style="padding:8px 16px; font-size:0.84rem;">+ Agregar apunte</button>
+          <button type="button" id="oasis-cat-reset-btn" class="oasis-btn-mini">Restaurar base</button>
+        </div>
+      </div>
+
+      <div class="oasis-cat-toolbar">
+        <input type="search" id="oasis-cat-search" class="oasis-cat-input" placeholder="Buscar por materia, título o tema (ej.: Guiado, Costos, SIG, Inglés)...">
+        <select id="oasis-cat-carrera" class="oasis-cat-select" aria-label="Filtrar por carrera">
+          <option value="all">Todas las carreras</option>
+          <option value="Guía de Turismo">Guía de Turismo</option>
+          <option value="Gestión de Viajes">Gestión de Viajes</option>
+          <option value="Hotelería">Hotelería</option>
+          <option value="Gastronomía">Gastronomía</option>
+          <option value="Guardaparque">Guardaparque</option>
+          <option value="Licenciatura en Turismo">Licenciatura en Turismo</option>
+          <option value="Ingreso / General">Ingreso / General</option>
+        </select>
+        <select id="oasis-cat-anio" class="oasis-cat-select" aria-label="Filtrar por año o trayecto">
+          <option value="all">Todos los años</option>
+          <option value="1º Año">1º Año</option>
+          <option value="2º Año">2º Año</option>
+          <option value="3º Año">3º Año</option>
+          <option value="Ciclo CCC">Ciclo CCC</option>
+          <option value="General">General</option>
+        </select>
+        <button type="button" id="oasis-cat-clear" class="oasis-btn-mini" style="min-height:42px; padding:0 14px;">Limpiar</button>
+      </div>
+
+      <div id="oasis-cat-grid" class="oasis-cat-grid"></div>
+    </section>
+
     <!-- BIBLIOTECA Y APUNTES -->
     <div class="oasis-sec-head">
       <div>
@@ -347,8 +470,293 @@
   </div>
 </div>
 
+<!-- MODAL EDITOR DE APUNTES (PRESIDENCIA 101 / SECRETARÍA GENERAL 102) -->
+<div id="oasis-ed-backdrop" class="oasis-ed-backdrop" role="dialog" aria-modal="true" aria-labelledby="oasis-ed-title">
+  <form id="oasis-ed-form" class="oasis-ed-box">
+    <div class="oasis-ed-head">
+      <h3 id="oasis-ed-title">Nuevo apunte digital</h3>
+      <button type="button" id="oasis-ed-close" class="oasis-btn-mini" aria-label="Cerrar">×</button>
+    </div>
+    <div class="oasis-ed-body">
+      <input type="hidden" id="ed-id">
+      <div class="oasis-ed-field">
+        <label for="ed-carrera">Carrera</label>
+        <select id="ed-carrera" class="oasis-cat-select" required>
+          <option value="Guía de Turismo">Guía de Turismo</option>
+          <option value="Gestión de Viajes">Gestión de Viajes</option>
+          <option value="Hotelería">Hotelería</option>
+          <option value="Gastronomía">Gastronomía</option>
+          <option value="Guardaparque">Guardaparque</option>
+          <option value="Licenciatura en Turismo">Licenciatura en Turismo</option>
+          <option value="Ingreso / General">Ingreso / General</option>
+        </select>
+      </div>
+      <div class="oasis-ed-field">
+        <label for="ed-anio">Año / Trayecto</label>
+        <select id="ed-anio" class="oasis-cat-select" required>
+          <option value="1º Año">1º Año</option>
+          <option value="2º Año">2º Año</option>
+          <option value="3º Año">3º Año</option>
+          <option value="Ciclo CCC">Ciclo CCC</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+      <div class="oasis-ed-field">
+        <label for="ed-materia">Materia</label>
+        <input type="text" id="ed-materia" class="oasis-cat-input" required placeholder="Ej.: Técnicas de Guiado">
+      </div>
+      <div class="oasis-ed-field">
+        <label for="ed-formato">Formato / Tamaño</label>
+        <input type="text" id="ed-formato" class="oasis-cat-input" value="PDF" placeholder="Ej.: PDF • 2.4 MB">
+      </div>
+      <div class="oasis-ed-field oasis-ed-full">
+        <label for="ed-titulo">Título del apunte</label>
+        <input type="text" id="ed-titulo" class="oasis-cat-input" required placeholder="Ej.: Guía de interpretación patrimonial">
+      </div>
+      <div class="oasis-ed-field oasis-ed-full">
+        <label for="ed-url">Enlace de descarga (Google Drive / PDF)</label>
+        <input type="url" id="ed-url" class="oasis-cat-input" required placeholder="https://drive.google.com/...">
+      </div>
+      <div class="oasis-ed-field oasis-ed-full">
+        <label for="ed-desc">Descripción breve</label>
+        <textarea id="ed-desc" class="oasis-cat-textarea" placeholder="Resumen de unidades, cátedra o aclaraciones..."></textarea>
+      </div>
+    </div>
+    <div class="oasis-ed-foot">
+      <span id="oasis-ed-status" style="font-size:0.82rem; color:var(--muted);">Listo para guardar</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="oasis-ed-cancel" class="oasis-btn-mini">Cancelar</button>
+        <button type="submit" class="oasis-btn emerald" style="padding:9px 18px; font-size:0.86rem;">Guardar apunte</button>
+      </div>
+    </div>
+  </form>
+</div>
+
 <script>
   (function () {
+    const STORAGE_KEY = "oasis_apuntes_catalogo_v1";
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const EXEC_IDS = new Set([101, 102]);
+    const DRIVE_ROOT = "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing";
+
+    const SEED_APUNTES = [
+      { id: "ap-1", carrera: "Guía de Turismo", anio: "1º Año", materia: "Introducción al Turismo", titulo: "Conceptos base y sistema turístico", formato: "PDF", desc: "Síntesis de unidades iniciales y modelos de desarrollo.", url: DRIVE_ROOT },
+      { id: "ap-2", carrera: "Guía de Turismo", anio: "2º Año", materia: "Técnicas de Guiado", titulo: "Protocolos de conducción e interpretación", formato: "PDF", desc: "Guía de campo para recorridos urbanos y naturales.", url: DRIVE_ROOT },
+      { id: "ap-3", carrera: "Gestión de Viajes", anio: "2º Año", materia: "Sistemas de Distribución Global", titulo: "Glosario operativo GDS y tarifas", formato: "PDF", desc: "Apunte de referencia para reservas y emisión.", url: DRIVE_ROOT },
+      { id: "ap-4", carrera: "Hotelería", anio: "2º Año", materia: "Contabilidad de Costos", titulo: "Estructura de costos en alojamiento", formato: "PDF", desc: "Esquemas de food & beverage y tarifas promedio.", url: DRIVE_ROOT },
+      { id: "ap-5", carrera: "Gastronomía", anio: "1º Año", materia: "Seguridad e Inocuidad Alimentaria", titulo: "BPM y control de temperaturas", formato: "PDF", desc: "Resumen de buenas prácticas de manipulación.", url: DRIVE_ROOT },
+      { id: "ap-6", carrera: "Guardaparque", anio: "1º Año", materia: "Biodiversidad I", titulo: "Claves de observación y registro", formato: "PDF", desc: "Ficha de apoyo para salidas de campo.", url: DRIVE_ROOT },
+      { id: "ap-7", carrera: "Licenciatura en Turismo", anio: "Ciclo CCC", materia: "Metodología de la Investigación", titulo: "Diseño de problema y marco teórico", formato: "PDF", desc: "Guía para anteproyecto y TFL.", url: "https://drive.google.com/file/d/1EFCe-P9ipxsLivnIMdgSJFTJQnbcFp1A/view?usp=sharing" }
+    ];
+
+    let apuntes = [];
+    let currentSession = null;
+
+    const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const safeUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : DRIVE_ROOT;
+
+    function getMemberId(session) {
+      if (!session) return NaN;
+      return Number(session.memberId ?? session.id ?? session.user?.id ?? session.member?.id);
+    }
+    function canEdit(session) {
+      return EXEC_IDS.has(getMemberId(session));
+    }
+    function detectSession() {
+      const candidates = [
+        window.oasisCD && typeof window.oasisCD.getSession === "function" ? window.oasisCD.getSession() : null,
+        window.oasisSession
+      ];
+      for (const s of candidates) if (s && !Number.isNaN(getMemberId(s))) return s;
+      for (const k of ["oasis_cd_session", "oasisSession", "oasis_session", "oasisUser"]) {
+        try {
+          const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && !Number.isNaN(getMemberId(p))) return p;
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function loadInitial() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) {
+            apuntes = parsed;
+            return;
+          }
+        }
+      } catch (_) {}
+      apuntes = SEED_APUNTES.slice();
+    }
+
+    async function saveCatalog(statusEl) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(apuntes)); } catch (_) {}
+      if (!canEdit(currentSession)) return;
+      if (statusEl) statusEl.textContent = "Guardando...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_apuntes",
+            module: "apuntes",
+            memberId: getMemberId(currentSession),
+            pin: currentSession.pin || "",
+            data: apuntes
+          })
+        });
+        const j = await res.json().catch(() => ({}));
+        if (statusEl) statusEl.textContent = (res.ok && j.ok !== false) ? "Guardado ✓" : "Guardado local (sin API)";
+      } catch (_) {
+        if (statusEl) statusEl.textContent = "Guardado local (sin conexión)";
+      }
+    }
+
+    const grid = document.getElementById("oasis-cat-grid");
+    const countEl = document.getElementById("oasis-cat-count");
+    const searchInp = document.getElementById("oasis-cat-search");
+    const carreraSel = document.getElementById("oasis-cat-carrera");
+    const anioSel = document.getElementById("oasis-cat-anio");
+    const adminBar = document.getElementById("oasis-cat-admin-bar");
+    const adminUser = document.getElementById("oasis-cat-admin-user");
+
+    function syncAdminBar() {
+      currentSession = detectSession();
+      const ok = canEdit(currentSession);
+      adminBar.classList.toggle("show", ok);
+      if (ok) {
+        const info = currentSession.member || currentSession;
+        adminUser.textContent = `${info.name || "Conducción"} (#${getMemberId(currentSession)})`;
+      }
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = (searchInp.value || "").trim().toLowerCase();
+      const car = carreraSel.value;
+      const anio = anioSel.value;
+      const editable = canEdit(currentSession);
+
+      const list = apuntes.filter(item => {
+        const okCar = car === "all" || item.carrera === car;
+        const okAnio = anio === "all" || item.anio === anio;
+        const okQ = !q || [item.titulo, item.materia, item.carrera, item.desc].some(v => String(v || "").toLowerCase().includes(q));
+        return okCar && okAnio && okQ;
+      });
+
+      countEl.textContent = `${list.length} ${list.length === 1 ? "apunte" : "apuntes"}`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--muted); background:#f7f7f8; border-radius:14px;">No hay apuntes que coincidan con el filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((item, idx) => `
+        <article class="oasis-apunte-card ${idx % 2 === 1 ? "burgundy" : ""}">
+          <div>
+            <div class="oasis-apunte-top">
+              <span class="oasis-tag carrera">${esc(item.carrera)}</span>
+              <span class="oasis-tag">${esc(item.anio)}</span>
+              ${item.formato ? `<span class="oasis-tag">${esc(item.formato)}</span>` : ""}
+            </div>
+            <h3>${esc(item.titulo)}</h3>
+            <div class="oasis-apunte-materia">${esc(item.materia)}</div>
+            <p class="oasis-apunte-desc">${esc(item.desc)}</p>
+          </div>
+          <div class="oasis-apunte-actions">
+            <a class="oasis-btn-dl" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" download>Descargar ↗</a>
+            ${editable ? `
+              <button type="button" class="oasis-btn-mini" data-edit="${esc(item.id)}">Editar</button>
+              <button type="button" class="oasis-btn-mini danger" data-del="${esc(item.id)}">Borrar</button>
+            ` : ""}
+          </div>
+        </article>
+      `).join("");
+
+      if (editable) {
+        grid.querySelectorAll("[data-edit]").forEach(btn => {
+          btn.addEventListener("click", () => openEditor(apuntes.find(x => x.id === btn.dataset.edit)));
+        });
+        grid.querySelectorAll("[data-del]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            apuntes = apuntes.filter(x => x.id !== btn.dataset.del);
+            renderCatalog();
+            saveCatalog();
+          });
+        });
+      }
+    }
+
+    // Modal editor
+    const backdrop = document.getElementById("oasis-ed-backdrop");
+    const form = document.getElementById("oasis-ed-form");
+    const edTitle = document.getElementById("oasis-ed-title");
+    const edStatus = document.getElementById("oasis-ed-status");
+
+    function openEditor(item) {
+      if (!canEdit(currentSession)) return;
+      document.getElementById("ed-id").value = item ? item.id : "";
+      document.getElementById("ed-carrera").value = item ? item.carrera : "Guía de Turismo";
+      document.getElementById("ed-anio").value = item ? item.anio : "1º Año";
+      document.getElementById("ed-materia").value = item ? item.materia : "";
+      document.getElementById("ed-formato").value = item ? item.formato : "PDF";
+      document.getElementById("ed-titulo").value = item ? item.titulo : "";
+      document.getElementById("ed-url").value = item ? item.url : DRIVE_ROOT;
+      document.getElementById("ed-desc").value = item ? item.desc : "";
+      edTitle.textContent = item ? "Editar apunte digital" : "Nuevo apunte digital";
+      edStatus.textContent = "Listo para guardar";
+      backdrop.classList.add("show");
+    }
+    function closeEditor() { backdrop.classList.remove("show"); }
+
+    document.getElementById("oasis-cat-add-btn").addEventListener("click", () => openEditor(null));
+    document.getElementById("oasis-cat-reset-btn").addEventListener("click", () => {
+      apuntes = SEED_APUNTES.slice();
+      renderCatalog();
+      saveCatalog();
+    });
+    document.getElementById("oasis-ed-close").addEventListener("click", closeEditor);
+    document.getElementById("oasis-ed-cancel").addEventListener("click", closeEditor);
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) closeEditor(); });
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!canEdit(currentSession)) return;
+      const id = document.getElementById("ed-id").value || ("ap-" + Date.now());
+      const entry = {
+        id,
+        carrera: document.getElementById("ed-carrera").value,
+        anio: document.getElementById("ed-anio").value,
+        materia: document.getElementById("ed-materia").value.trim(),
+        formato: document.getElementById("ed-formato").value.trim() || "PDF",
+        titulo: document.getElementById("ed-titulo").value.trim(),
+        url: safeUrl(document.getElementById("ed-url").value.trim()),
+        desc: document.getElementById("ed-desc").value.trim()
+      };
+      const idx = apuntes.findIndex(x => x.id === id);
+      if (idx >= 0) apuntes[idx] = entry;
+      else apuntes.unshift(entry);
+      renderCatalog();
+      await saveCatalog(edStatus);
+      closeEditor();
+    });
+
+    searchInp.addEventListener("input", renderCatalog);
+    carreraSel.addEventListener("change", renderCatalog);
+    anioSel.addEventListener("change", renderCatalog);
+    document.getElementById("oasis-cat-clear").addEventListener("click", () => {
+      searchInp.value = "";
+      carreraSel.value = "all";
+      anioSel.value = "all";
+      renderCatalog();
+    });
+
+    // Filtros secundarios y FAQ
     const chips = [...document.querySelectorAll("#acad-filters .oasis-chip")];
     const cards = [...document.querySelectorAll("#acad-grid .oasis-card")];
     chips.forEach(ch => {
@@ -361,12 +769,31 @@
         });
       });
     });
-
     document.querySelectorAll("#acad-faq .oasis-faq-q").forEach(btn => {
-      btn.addEventListener("click", () => {
-        btn.parentElement.classList.toggle("open");
-      });
+      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
     });
+
+    // Carga remota opcional
+    (async () => {
+      try {
+        const r = await fetch(`${API_URL}?module=apuntes&_ts=${Date.now()}`, { cache: "no-store" });
+        if (r.ok) {
+          const j = await r.json();
+          const list = Array.isArray(j?.data) ? j.data : (Array.isArray(j) ? j : null);
+          if (list && list.length) {
+            apuntes = list;
+            renderCatalog();
+          }
+        }
+      } catch (_) {}
+    })();
+
+    window.addEventListener("oasis:session-change", syncAdminBar);
+    window.addEventListener("storage", syncAdminBar);
+
+    loadInitial();
+    syncAdminBar();
+    setTimeout(syncAdminBar, 250);
   })();
 </script>
 <div id="oasis-footer-slot"></div>
