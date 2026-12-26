@@ -268,7 +268,7 @@
   .oest-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
   .oest-copy-link { background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
 
-  /* PANEL FLOTANTE ÚNICO DE EDICIÓN (SE ABRE CON EL LAPICITO) */
+  /* PANEL FLOTANTE ÚNICO DE EDICIÓN */
   .oest-cd-backdrop {
     display: none; position: fixed; inset: 0;
     background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
@@ -311,6 +311,15 @@
     background: var(--oasis-soft); display: flex; flex-wrap: wrap; justify-content: space-between;
     align-items: center; gap: 12px;
   }
+  .oest-ed-group {
+    border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px 16px;
+    background: #f8f9fa; display: flex; flex-direction: column; gap: 6px;
+  }
+  .oest-ed-group h4 {
+    margin: 0 0 6px 0; font-size: 0.92rem; font-weight: 800; color: var(--oasis-burgundy);
+    border-bottom: 1px solid var(--oasis-border); padding-bottom: 6px;
+  }
+  .oest-ed-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .oest-cd-foot {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     padding: 14px 22px; border-top: 1px solid var(--oasis-border); background: #f8f9fa; flex-shrink: 0;
@@ -329,12 +338,12 @@
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   }
   .oest-modal h3 { margin: 0 0 14px 0; font-size: 1.25rem; color: var(--oasis-text); }
-  .oest-field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--oasis-text); margin: 10px 0 4px; }
+  .oest-field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--oasis-text); margin: 8px 0 3px; }
   .oest-field {
     width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
-    font-family: inherit; font-size: 0.9rem; background: #f9fafb;
+    font-family: inherit; font-size: 0.9rem; background: #fff;
   }
-  .oest-field:focus { outline: none; border-color: var(--oasis-burgundy); background: #fff; }
+  .oest-field:focus { outline: none; border-color: var(--oasis-burgundy); }
   .oest-modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
   .oest-toast {
@@ -351,7 +360,7 @@
     .oest-grid-4, .oest-grid-3, .oest-bal-summary { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
-    .oest-grid-4, .oest-grid-3, .oest-grid-2, .oest-bal-summary { grid-template-columns: 1fr; }
+    .oest-grid-4, .oest-grid-3, .oest-grid-2, .oest-bal-summary, .oest-ed-grid-2 { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -360,7 +369,7 @@
   <div class="oest-reforma-banner" id="oest-reforma-banner">
     <div class="oest-reforma-inner">
       <div>
-        <span class="oest-reforma-badge">Reforma en curso</span>
+        <span class="oest-reforma-badge" id="oest-reforma-badge">Reforma en curso</span>
         <strong id="oest-reforma-text"></strong>
       </div>
       <a href="#" id="oest-reforma-link" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-burgundy oest-btn-sm" style="display:none;">Ver proyecto / Aportar</a>
@@ -373,34 +382,34 @@
       <div class="oest-hero-grid">
         <div>
           <div class="oest-badges">
-            <span class="oest-badge">Transparencia activa • Gobierno abierto</span>
-            <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="oest-live-pill">
+            <span class="oest-badge" id="oest-hero-badge">Transparencia activa • Gobierno abierto</span>
+            <a href="https://oasiscefta.odoo.com/calendario-de-oficina" id="oest-office-link" class="oest-live-pill">
               <span class="oest-dot" id="oest-dot"></span>
               <span id="oest-dot-txt">Ver horarios de oficina</span>
             </a>
           </div>
-          <h1>Estatuto, transparencia y rendición de cuentas</h1>
-          <p class="oest-hero-sub">Carta magna del CEFTA, balances auditados y memoria documental abierta</p>
-          <p class="oest-hero-lead">
+          <h1 id="oest-hero-title">Estatuto, transparencia y rendición de cuentas</h1>
+          <p class="oest-hero-sub" id="oest-hero-sub">Carta magna del CEFTA, balances auditados y memoria documental abierta</p>
+          <p class="oest-hero-lead" id="oest-hero-lead">
             Accedé al texto completo del Estatuto Orgánico de forma interactiva, entendé tus derechos en lenguaje simple y auditá el manejo de fondos y actas de la Facultad de Turismo y Ambiente (UPC).
           </p>
 
           <div class="oest-wa-strip">
-            <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
+            <span>📱 <strong>WhatsApp:</strong> <span id="oest-wa-top-txt">+54 9 351 786-8570</span></span>
             <button type="button" class="oest-wa-copy" id="oest-copy-wa-top">Copiar número</button>
           </div>
 
           <div class="oest-hero-btns">
-            <a href="#lector-estatuto" class="oest-btn oest-btn-green">Leer Estatuto interactivo</a>
+            <a href="#lector-estatuto" id="oest-hero-btn1" class="oest-btn oest-btn-green">Leer Estatuto interactivo</a>
             <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view?usp=sharing" id="oest-pdf-top" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-white-out">Descargar PDF oficial</a>
           </div>
         </div>
 
         <div class="oest-hero-card">
-          <span class="oest-hero-card-tag">Control público</span>
-          <h3>Acceso inmediato</h3>
-          <p>Revisá balances, actas y resoluciones vigentes o pedí copias certificadas a la Secretaría de Actas.</p>
-          <a href="#panel-transparencia" class="oest-btn oest-btn-white-out" style="width:100%;">Ver Balances y Actas →</a>
+          <span class="oest-hero-card-tag" id="oest-card-tag">Control público</span>
+          <h3 id="oest-card-title">Acceso inmediato</h3>
+          <p id="oest-card-text">Revisá balances, actas y resoluciones vigentes o pedí copias certificadas a la Secretaría de Actas.</p>
+          <a href="#panel-transparencia" id="oest-card-btn" class="oest-btn oest-btn-white-out" style="width:100%;">Ver Balances y Actas →</a>
         </div>
       </div>
     </div>
@@ -416,9 +425,9 @@
   <section class="oest-sec oest-sec-white">
     <div class="oest-container">
       <div class="oest-head">
-        <span class="oest-eyebrow">En lenguaje simple</span>
-        <h2 class="oest-title">El Estatuto en claves</h2>
-        <p class="oest-sub">Lo más importante para entender cómo funciona el Centro sin rodeos legales.</p>
+        <span class="oest-eyebrow" id="oest-claves-eyebrow">En lenguaje simple</span>
+        <h2 class="oest-title" id="oest-claves-title">El Estatuto en claves</h2>
+        <p class="oest-sub" id="oest-claves-sub">Lo más importante para entender cómo funciona el Centro sin rodeos legales.</p>
       </div>
       <div class="oest-grid-4" id="oest-claves-grid"></div>
     </div>
@@ -428,9 +437,9 @@
   <section class="oest-sec oest-sec-soft" id="lector-estatuto">
     <div class="oest-container">
       <div class="oest-head">
-        <span class="oest-eyebrow green">Texto completo (Arts. 1º al 64º)</span>
-        <h2 class="oest-title">Lector interactivo del Estatuto</h2>
-        <p class="oest-sub">Buscá por palabra clave (ej: <em>quórum</em>, <em>D'Hondt</em>, <em>delegados</em>, <em>sanciones</em>) o filtrá por Título.</p>
+        <span class="oest-eyebrow green" id="oest-lector-eyebrow">Texto completo (Arts. 1º al 64º)</span>
+        <h2 class="oest-title" id="oest-lector-title">Lector interactivo del Estatuto</h2>
+        <p class="oest-sub" id="oest-lector-sub">Buscá por palabra clave (ej: quórum, D'Hondt, delegados, sanciones) o filtrá por Título.</p>
       </div>
 
       <div class="oest-reader-controls">
@@ -449,9 +458,9 @@
   <section class="oest-sec oest-sec-white" id="panel-transparencia">
     <div class="oest-container">
       <div class="oest-head">
-        <span class="oest-eyebrow">Rendición de cuentas</span>
-        <h2 class="oest-title">Balances, Actas y Resoluciones</h2>
-        <p class="oest-sub">Consultá el funcionamiento administrativo y financiero del CEFTA.</p>
+        <span class="oest-eyebrow" id="oest-transp-eyebrow">Rendición de cuentas</span>
+        <h2 class="oest-title" id="oest-transp-title">Balances, Actas y Resoluciones</h2>
+        <p class="oest-sub" id="oest-transp-sub">Consultá el funcionamiento administrativo y financiero del CEFTA.</p>
       </div>
 
       <div class="oest-tabs" id="oest-tabs">
@@ -463,12 +472,12 @@
       <div class="oest-panel active" id="panel-balances">
         <div class="oest-grid-2">
           <div class="oest-card">
-            <h3>Origen estatutario de los fondos (Art. 45º)</h3>
-            <p>Contribución mensual voluntaria, festivales, peñas, campeonatos, derechos de concesión de cantina, fotocopiadora y todo medio lícito.</p>
+            <h3 id="oest-bal-c1-title">Origen estatutario de los fondos (Art. 45º)</h3>
+            <p id="oest-bal-c1-text">Contribución mensual voluntaria, festivales, peñas, campeonatos, derechos de concesión de cantina, fotocopiadora y todo medio lícito.</p>
           </div>
           <div class="oest-card green">
-            <h3>Circuito del gasto y control</h3>
-            <p>Doble firma obligatoria (Finanzas + Presidencia o Secretaría General) y exigencia de comprobante fiscal formal a nombre del Centro.</p>
+            <h3 id="oest-bal-c2-title">Circuito del gasto y control</h3>
+            <p id="oest-bal-c2-text">Doble firma obligatoria (Finanzas + Presidencia o Secretaría General) y exigencia de comprobante fiscal formal a nombre del Centro.</p>
           </div>
         </div>
 
@@ -517,8 +526,8 @@
         </div>
 
         <div style="text-align:center; margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-          <a href="finanzas.html" class="oest-btn oest-btn-burgundy">Ir a Secretaría de Finanzas</a>
-          <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-green">Abrir carpeta pública de Balances →</a>
+          <a href="finanzas.html" id="oest-bal-btn1" class="oest-btn oest-btn-burgundy">Ir a Secretaría de Finanzas</a>
+          <a href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" id="oest-bal-btn2" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-green">Abrir carpeta pública de Balances →</a>
         </div>
       </div>
 
@@ -526,11 +535,11 @@
       <div class="oest-panel" id="panel-actas">
         <div class="oest-grid-2" style="margin-bottom:24px;">
           <div class="oest-card green">
-            <h3>Libro de Actas digitalizado (Art. 31º)</h3>
-            <p>Labradas, foliadas y firmadas por Presidencia, Secretaría General y Secretaría de Actas. Asentamiento dentro de las 48 hs.</p>
+            <h3 id="oest-act-c1-title">Libro de Actas digitalizado (Art. 31º)</h3>
+            <p id="oest-act-c1-text">Labradas, foliadas y firmadas por Presidencia, Secretaría General y Secretaría de Actas. Asentamiento dentro de las 48 hs.</p>
           </div>
           <div class="oest-card">
-            <h3>Legajo consolidado 2024–2026</h3>
+            <h3 id="oest-act-c2-title">Legajo consolidado 2024–2026</h3>
             <p id="oest-actas-legajo-txt">22 registros cronológicos abiertos al estudiantado: gestión saliente Sacha Huasca, transición electoral y resoluciones OASIS.</p>
           </div>
         </div>
@@ -555,8 +564,8 @@
         <div class="oest-articles-list" id="oest-actas-list"></div>
 
         <div style="text-align:center; margin-top:28px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-          <a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-burgundy">Ver Libro de Actas digital</a>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-green">Solicitar copia de acta</a>
+          <a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" id="oest-act-btn1" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-burgundy">Ver Libro de Actas digital</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" id="oest-act-btn2" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-green">Solicitar copia de acta</a>
         </div>
       </div>
     </div>
@@ -567,22 +576,22 @@
     <div class="oest-container">
       <div class="oest-dark-grid">
         <div>
-          <span class="oest-badge" style="margin-bottom:12px;">Acceso a la información pública</span>
-          <h2 class="oest-title" style="color:#fff;">Centro de descargas y transparencia</h2>
-          <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
+          <span class="oest-badge" id="oest-dark-badge" style="margin-bottom:12px;">Acceso a la información pública</span>
+          <h2 class="oest-title" id="oest-dark-title" style="color:#fff;">Centro de descargas y transparencia</h2>
+          <p id="oest-dark-text" style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
             Descargá el Estatuto en PDF o tramitá solicitudes de información ante la Secretaría de Actas.
           </p>
           <p style="margin:0 0 6px 0; font-size:0.9rem; color:#fff;">
-            📍 <strong>Sede:</strong> FTA (Av. Cárcano 3590, Bº Chateau Carreras, Córdoba).
+            📍 <strong>Sede:</strong> <span id="oest-addr-txt">FTA (Av. Cárcano 3590, Bº Chateau Carreras, Córdoba).</span>
             <button type="button" class="oest-copy-link" id="oest-copy-addr">Copiar dirección</button>
           </p>
           <p style="margin:0; font-size:0.9rem; color:#fff;">
-            📱 <strong>WhatsApp:</strong> +54 9 351 786-8570
+            📱 <strong>WhatsApp:</strong> <span id="oest-wa-bot-txt">+54 9 351 786-8570</span>
             <button type="button" class="oest-copy-link" id="oest-copy-wa-bot">Copiar número</button>
           </p>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a href="buzon-fta.html" class="oest-btn oest-btn-burgundy" style="padding:14px 20px;">Mesa virtual de consultas (Buzón FTA)</a>
+          <a href="buzon-fta.html" id="oest-dark-btn1" class="oest-btn oest-btn-burgundy" style="padding:14px 20px;">Mesa virtual de consultas (Buzón FTA)</a>
           <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view?usp=sharing" id="oest-pdf-bot" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-white-out">Descargar Estatuto completo (PDF)</a>
         </div>
       </div>
@@ -595,7 +604,7 @@
       <div class="oest-cd-head">
         <div>
           <span class="oest-cd-tag">Modo Edición CD</span>
-          <strong style="margin-left:8px;" id="oest-cd-title">Estatuto y Reforma</strong>
+          <strong style="margin-left:8px;" id="oest-cd-title">Estatuto y Transparencia (100% Editable)</strong>
           <div style="font-size:0.8rem; color:var(--oasis-muted); margin-top:2px;" id="oest-cd-user"></div>
         </div>
         <button type="button" class="oest-cd-close" id="oest-cd-close" aria-label="Cerrar panel de edición">×</button>
@@ -606,6 +615,7 @@
         <button type="button" class="oest-cd-tab" data-edtab="titulos">Títulos / Filtros</button>
         <button type="button" class="oest-cd-tab" data-edtab="claves">Claves</button>
         <button type="button" class="oest-cd-tab" data-edtab="reforma">Reforma &amp; PDF</button>
+        <button type="button" class="oest-cd-tab" data-edtab="pagina">Página y Textos</button>
       </div>
 
       <div class="oest-cd-body" id="oest-cd-body"></div>
@@ -641,7 +651,6 @@
 <script>
   (function () {
     const cd = window.oasisCD || {};
-    const WHATSAPP_NUMBER = "+54 9 351 786-8570";
     const API_URL = cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
     const ESTATUTO_STORAGE_KEY = "oasis_estatuto_v1";
     const ALLOWED_EDITORS = [101, 102, 103, 108];
@@ -678,6 +687,57 @@
       { title: "⚖️ ¿Quién controla?", text: "El Parlamento Estudiantil puede evaluar faltas y sanciones si un representante incumple el estatuto." }
     ];
 
+    const DEFAULT_PAGINA = {
+      whatsapp: "+54 9 351 786-8570",
+      direccionCopy: "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba",
+      direccionDisplay: "FTA (Av. Cárcano 3590, Bº Chateau Carreras, Córdoba).",
+      officeUrl: "https://oasiscefta.odoo.com/calendario-de-oficina",
+      reformaBadge: "Reforma en curso",
+      reformaBtnText: "Ver proyecto / Aportar",
+      heroBadge: "Transparencia activa • Gobierno abierto",
+      heroTitle: "Estatuto, transparencia y rendición de cuentas",
+      heroSub: "Carta magna del CEFTA, balances auditados y memoria documental abierta",
+      heroLead: "Accedé al texto completo del Estatuto Orgánico de forma interactiva, entendé tus derechos en lenguaje simple y auditá el manejo de fondos y actas de la Facultad de Turismo y Ambiente (UPC).",
+      heroBtn1Text: "Leer Estatuto interactivo",
+      heroBtn1Url: "#lector-estatuto",
+      heroBtn2Text: "Descargar PDF oficial",
+      cardTag: "Control público",
+      cardTitle: "Acceso inmediato",
+      cardText: "Revisá balances, actas y resoluciones vigentes o pedí copias certificadas a la Secretaría de Actas.",
+      cardBtnText: "Ver Balances y Actas →",
+      cardBtnUrl: "#panel-transparencia",
+      clavesEyebrow: "En lenguaje simple",
+      clavesTitle: "El Estatuto en claves",
+      clavesSub: "Lo más importante para entender cómo funciona el Centro sin rodeos legales.",
+      lectorEyebrow: "Texto completo (Arts. 1º al 64º)",
+      lectorTitle: "Lector interactivo del Estatuto",
+      lectorSub: "Buscá por palabra clave (ej: quórum, D'Hondt, delegados, sanciones) o filtrá por Título.",
+      transpEyebrow: "Rendición de cuentas",
+      transpTitle: "Balances, Actas y Resoluciones",
+      transpSub: "Consultá el funcionamiento administrativo y financiero del CEFTA.",
+      balC1Title: "Origen estatutario de los fondos (Art. 45º)",
+      balC1Text: "Contribución mensual voluntaria, festivales, peñas, campeonatos, derechos de concesión de cantina, fotocopiadora y todo medio lícito.",
+      balC2Title: "Circuito del gasto y control",
+      balC2Text: "Doble firma obligatoria (Finanzas + Presidencia o Secretaría General) y exigencia de comprobante fiscal formal a nombre del Centro.",
+      balBtn1Text: "Ir a Secretaría de Finanzas",
+      balBtn1Url: "finanzas.html",
+      balBtn2Text: "Abrir carpeta pública de Balances →",
+      balBtn2Url: "https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing",
+      actC1Title: "Libro de Actas digitalizado (Art. 31º)",
+      actC1Text: "Labradas, foliadas y firmadas por Presidencia, Secretaría General y Secretaría de Actas. Asentamiento dentro de las 48 hs.",
+      actC2Title: "Legajo consolidado 2024–2026",
+      actBtn1Text: "Ver Libro de Actas digital",
+      actBtn1Url: "https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing",
+      actBtn2Text: "Solicitar copia de acta",
+      actBtn2Url: "https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&ouid=114880313985043029218",
+      darkBadge: "Acceso a la información pública",
+      darkTitle: "Centro de descargas y transparencia",
+      darkText: "Descargá el Estatuto en PDF o tramitá solicitudes de información ante la Secretaría de Actas.",
+      darkBtn1Text: "Mesa virtual de consultas (Buzón FTA)",
+      darkBtn1Url: "buzon-fta.html",
+      darkBtn2Text: "Descargar Estatuto completo (PDF)"
+    };
+
     const DEFAULT_STATE = {
       pdfUrl: "https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view?usp=sharing",
       reforma: {
@@ -685,6 +745,7 @@
         text: "Estamos trabajando en el proyecto de reforma del Estatuto del CEFTA. ¡Enviá tus propuestas!",
         link: ""
       },
+      pagina: DEFAULT_PAGINA,
       titulos: DEFAULT_TITULOS,
       claves: DEFAULT_CLAVES,
       articulos: DEFAULT_ARTICULOS
@@ -715,6 +776,14 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el && val !== undefined && val !== null) el.textContent = val;
+    }
+    function setHref(id, val) {
+      const el = document.getElementById(id);
+      if (el && val) el.href = val;
+    }
     function markDirty() {
       const st = document.getElementById("oest-cd-status");
       if (st) st.textContent = "Cambios sin guardar";
@@ -733,8 +802,68 @@
     }
 
     // ============================================================
-    // RENDER LIMPIO DE LA PÁGINA
+    // RENDER 100% DINÁMICO DE LA PÁGINA
     // ============================================================
+    function renderPaginaTexts() {
+      const p = { ...DEFAULT_PAGINA, ...(state.pagina || {}) };
+      setText("oest-reforma-badge", p.reformaBadge);
+      setText("oest-reforma-link", p.reformaBtnText);
+
+      setText("oest-hero-badge", p.heroBadge);
+      setHref("oest-office-link", p.officeUrl);
+      setText("oest-hero-title", p.heroTitle);
+      setText("oest-hero-sub", p.heroSub);
+      setText("oest-hero-lead", p.heroLead);
+      setText("oest-wa-top-txt", p.whatsapp);
+      setText("oest-wa-bot-txt", p.whatsapp);
+      setText("oest-hero-btn1", p.heroBtn1Text);
+      setHref("oest-hero-btn1", p.heroBtn1Url);
+      setText("oest-pdf-top", p.heroBtn2Text);
+
+      setText("oest-card-tag", p.cardTag);
+      setText("oest-card-title", p.cardTitle);
+      setText("oest-card-text", p.cardText);
+      setText("oest-card-btn", p.cardBtnText);
+      setHref("oest-card-btn", p.cardBtnUrl);
+
+      setText("oest-claves-eyebrow", p.clavesEyebrow);
+      setText("oest-claves-title", p.clavesTitle);
+      setText("oest-claves-sub", p.clavesSub);
+
+      setText("oest-lector-eyebrow", p.lectorEyebrow);
+      setText("oest-lector-title", p.lectorTitle);
+      setText("oest-lector-sub", p.lectorSub);
+
+      setText("oest-transp-eyebrow", p.transpEyebrow);
+      setText("oest-transp-title", p.transpTitle);
+      setText("oest-transp-sub", p.transpSub);
+
+      setText("oest-bal-c1-title", p.balC1Title);
+      setText("oest-bal-c1-text", p.balC1Text);
+      setText("oest-bal-c2-title", p.balC2Title);
+      setText("oest-bal-c2-text", p.balC2Text);
+      setText("oest-bal-btn1", p.balBtn1Text);
+      setHref("oest-bal-btn1", p.balBtn1Url);
+      setText("oest-bal-btn2", p.balBtn2Text);
+      setHref("oest-bal-btn2", p.balBtn2Url);
+
+      setText("oest-act-c1-title", p.actC1Title);
+      setText("oest-act-c1-text", p.actC1Text);
+      setText("oest-act-c2-title", p.actC2Title);
+      setText("oest-act-btn1", p.actBtn1Text);
+      setHref("oest-act-btn1", p.actBtn1Url);
+      setText("oest-act-btn2", p.actBtn2Text);
+      setHref("oest-act-btn2", p.actBtn2Url);
+
+      setText("oest-dark-badge", p.darkBadge);
+      setText("oest-dark-title", p.darkTitle);
+      setText("oest-dark-text", p.darkText);
+      setText("oest-addr-txt", p.direccionDisplay);
+      setText("oest-dark-btn1", p.darkBtn1Text);
+      setHref("oest-dark-btn1", p.darkBtn1Url);
+      setText("oest-pdf-bot", p.darkBtn2Text);
+    }
+
     function renderReformaBanner() {
       const banner = document.getElementById("oest-reforma-banner");
       const rText = document.getElementById("oest-reforma-text");
@@ -756,10 +885,8 @@
 
     function renderPdfLinks() {
       const url = state.pdfUrl || DEFAULT_STATE.pdfUrl;
-      const top = document.getElementById("oest-pdf-top");
-      const bot = document.getElementById("oest-pdf-bot");
-      if (top) top.href = url;
-      if (bot) bot.href = url;
+      setHref("oest-pdf-top", url);
+      setHref("oest-pdf-bot", url);
     }
 
     let currentTitulo = "all";
@@ -837,6 +964,7 @@
     }
 
     function renderAllEstatuto() {
+      renderPaginaTexts();
       renderReformaBanner();
       renderPdfLinks();
       renderTituloFilters();
@@ -852,6 +980,7 @@
       state = {
         pdfUrl: typeof raw.pdfUrl === "string" && raw.pdfUrl.trim() ? raw.pdfUrl.trim() : DEFAULT_STATE.pdfUrl,
         reforma: { ...DEFAULT_STATE.reforma, ...(raw.reforma || {}) },
+        pagina: { ...DEFAULT_PAGINA, ...(raw.pagina || {}) },
         titulos: Array.isArray(raw.titulos) && raw.titulos.length ? raw.titulos : DEFAULT_TITULOS,
         claves: Array.isArray(raw.claves) ? raw.claves : DEFAULT_CLAVES,
         articulos: Array.isArray(raw.articulos) ? raw.articulos : DEFAULT_ARTICULOS
@@ -905,7 +1034,7 @@
           showToast(json.error || "Guardado localmente.");
         } else {
           if (statusEl) statusEl.textContent = "Guardado ✓";
-          showToast("¡Reforma guardada en la nube!");
+          showToast("¡Cambios guardados en la nube!");
         }
       } catch (_) {
         if (statusEl) statusEl.textContent = "Sin conexión API (local)";
@@ -993,12 +1122,23 @@
             </div>
           `).join("")}
         `;
-      } else {
+      } else if (activeEditorTab === "reforma") {
         const r = state.reforma || DEFAULT_STATE.reforma;
+        const p = { ...DEFAULT_PAGINA, ...(state.pagina || {}) };
         cdBody.innerHTML = `
           <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem;">
             <input type="checkbox" id="ed-ref-active" ${r.active ? "checked" : ""}> Mostrar banner de reforma en curso
           </label>
+          <div class="oest-ed-grid-2">
+            <div>
+              <label class="oest-field-label">Etiqueta del banner</label>
+              <input id="ed-ref-badge" class="oest-field" value="${esc(p.reformaBadge)}">
+            </div>
+            <div>
+              <label class="oest-field-label">Texto del botón del banner</label>
+              <input id="ed-ref-btntxt" class="oest-field" value="${esc(p.reformaBtnText)}">
+            </div>
+          </div>
           <label class="oest-field-label">Texto del aviso de reforma</label>
           <textarea id="ed-ref-text" class="oest-field" rows="3">${esc(r.text)}</textarea>
           <label class="oest-field-label">Link opcional (borrador / formulario de aportes)</label>
@@ -1007,6 +1147,109 @@
           <input id="ed-pdf-url" class="oest-field" value="${esc(state.pdfUrl)}" placeholder="https://drive.google.com/...">
           <div style="margin-top:8px;">
             <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="ed-apply-ref">Aplicar aviso y PDF</button>
+          </div>
+        `;
+      } else {
+        const p = { ...DEFAULT_PAGINA, ...(state.pagina || {}) };
+        cdBody.innerHTML = `
+          <div class="oest-ed-group">
+            <h4>Portada (Hero) y Tarjeta Derecha</h4>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Badge superior</label><input id="pg-heroBadge" class="oest-field" value="${esc(p.heroBadge)}"></div>
+              <div><label class="oest-field-label">Link horarios oficina</label><input id="pg-officeUrl" class="oest-field" value="${esc(p.officeUrl)}"></div>
+            </div>
+            <label class="oest-field-label">Título principal (H1)</label><input id="pg-heroTitle" class="oest-field" value="${esc(p.heroTitle)}">
+            <label class="oest-field-label">Subtítulo</label><input id="pg-heroSub" class="oest-field" value="${esc(p.heroSub)}">
+            <label class="oest-field-label">Párrafo descriptivo</label><textarea id="pg-heroLead" class="oest-field" rows="2">${esc(p.heroLead)}</textarea>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Botón 1 (texto)</label><input id="pg-heroBtn1Text" class="oest-field" value="${esc(p.heroBtn1Text)}"></div>
+              <div><label class="oest-field-label">Botón 1 (link)</label><input id="pg-heroBtn1Url" class="oest-field" value="${esc(p.heroBtn1Url)}"></div>
+            </div>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Botón 2 PDF (texto)</label><input id="pg-heroBtn2Text" class="oest-field" value="${esc(p.heroBtn2Text)}"></div>
+              <div><label class="oest-field-label">WhatsApp (visible y copiar)</label><input id="pg-whatsapp" class="oest-field" value="${esc(p.whatsapp)}"></div>
+            </div>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Tarjeta derecha: tag</label><input id="pg-cardTag" class="oest-field" value="${esc(p.cardTag)}"></div>
+              <div><label class="oest-field-label">Tarjeta derecha: título</label><input id="pg-cardTitle" class="oest-field" value="${esc(p.cardTitle)}"></div>
+            </div>
+            <label class="oest-field-label">Tarjeta derecha: texto</label><textarea id="pg-cardText" class="oest-field" rows="2">${esc(p.cardText)}</textarea>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Tarjeta derecha: botón</label><input id="pg-cardBtnText" class="oest-field" value="${esc(p.cardBtnText)}"></div>
+              <div><label class="oest-field-label">Tarjeta derecha: link</label><input id="pg-cardBtnUrl" class="oest-field" value="${esc(p.cardBtnUrl)}"></div>
+            </div>
+          </div>
+
+          <div class="oest-ed-group">
+            <h4>Encabezados de Secciones</h4>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Claves: eyebrow</label><input id="pg-clavesEyebrow" class="oest-field" value="${esc(p.clavesEyebrow)}"></div>
+              <div><label class="oest-field-label">Claves: título</label><input id="pg-clavesTitle" class="oest-field" value="${esc(p.clavesTitle)}"></div>
+            </div>
+            <label class="oest-field-label">Claves: subtítulo</label><input id="pg-clavesSub" class="oest-field" value="${esc(p.clavesSub)}">
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Lector: eyebrow</label><input id="pg-lectorEyebrow" class="oest-field" value="${esc(p.lectorEyebrow)}"></div>
+              <div><label class="oest-field-label">Lector: título</label><input id="pg-lectorTitle" class="oest-field" value="${esc(p.lectorTitle)}"></div>
+            </div>
+            <label class="oest-field-label">Lector: subtítulo</label><input id="pg-lectorSub" class="oest-field" value="${esc(p.lectorSub)}">
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Balances/Actas: eyebrow</label><input id="pg-transpEyebrow" class="oest-field" value="${esc(p.transpEyebrow)}"></div>
+              <div><label class="oest-field-label">Balances/Actas: título</label><input id="pg-transpTitle" class="oest-field" value="${esc(p.transpTitle)}"></div>
+            </div>
+            <label class="oest-field-label">Balances/Actas: subtítulo</label><input id="pg-transpSub" class="oest-field" value="${esc(p.transpSub)}">
+          </div>
+
+          <div class="oest-ed-group">
+            <h4>Sección Balances (tarjetas y botones)</h4>
+            <label class="oest-field-label">Tarjeta 1: título</label><input id="pg-balC1Title" class="oest-field" value="${esc(p.balC1Title)}">
+            <label class="oest-field-label">Tarjeta 1: texto</label><textarea id="pg-balC1Text" class="oest-field" rows="2">${esc(p.balC1Text)}</textarea>
+            <label class="oest-field-label">Tarjeta 2: título</label><input id="pg-balC2Title" class="oest-field" value="${esc(p.balC2Title)}">
+            <label class="oest-field-label">Tarjeta 2: texto</label><textarea id="pg-balC2Text" class="oest-field" rows="2">${esc(p.balC2Text)}</textarea>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Botón 1 (texto)</label><input id="pg-balBtn1Text" class="oest-field" value="${esc(p.balBtn1Text)}"></div>
+              <div><label class="oest-field-label">Botón 1 (link)</label><input id="pg-balBtn1Url" class="oest-field" value="${esc(p.balBtn1Url)}"></div>
+            </div>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Botón 2 (texto)</label><input id="pg-balBtn2Text" class="oest-field" value="${esc(p.balBtn2Text)}"></div>
+              <div><label class="oest-field-label">Botón 2 (link)</label><input id="pg-balBtn2Url" class="oest-field" value="${esc(p.balBtn2Url)}"></div>
+            </div>
+          </div>
+
+          <div class="oest-ed-group">
+            <h4>Sección Actas (tarjetas y botones)</h4>
+            <label class="oest-field-label">Tarjeta 1: título</label><input id="pg-actC1Title" class="oest-field" value="${esc(p.actC1Title)}">
+            <label class="oest-field-label">Tarjeta 1: texto</label><textarea id="pg-actC1Text" class="oest-field" rows="2">${esc(p.actC1Text)}</textarea>
+            <label class="oest-field-label">Tarjeta 2: título</label><input id="pg-actC2Title" class="oest-field" value="${esc(p.actC2Title)}">
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Botón 1 (texto)</label><input id="pg-actBtn1Text" class="oest-field" value="${esc(p.actBtn1Text)}"></div>
+              <div><label class="oest-field-label">Botón 1 (link)</label><input id="pg-actBtn1Url" class="oest-field" value="${esc(p.actBtn1Url)}"></div>
+            </div>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Botón 2 (texto)</label><input id="pg-actBtn2Text" class="oest-field" value="${esc(p.actBtn2Text)}"></div>
+              <div><label class="oest-field-label">Botón 2 (link)</label><input id="pg-actBtn2Url" class="oest-field" value="${esc(p.actBtn2Url)}"></div>
+            </div>
+          </div>
+
+          <div class="oest-ed-group">
+            <h4>Sección Oscura Final (Contacto y Descargas)</h4>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Badge</label><input id="pg-darkBadge" class="oest-field" value="${esc(p.darkBadge)}"></div>
+              <div><label class="oest-field-label">Título</label><input id="pg-darkTitle" class="oest-field" value="${esc(p.darkTitle)}"></div>
+            </div>
+            <label class="oest-field-label">Texto</label><textarea id="pg-darkText" class="oest-field" rows="2">${esc(p.darkText)}</textarea>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Dirección visible</label><input id="pg-direccionDisplay" class="oest-field" value="${esc(p.direccionDisplay)}"></div>
+              <div><label class="oest-field-label">Dirección al copiar</label><input id="pg-direccionCopy" class="oest-field" value="${esc(p.direccionCopy)}"></div>
+            </div>
+            <div class="oest-ed-grid-2">
+              <div><label class="oest-field-label">Botón 1 (texto)</label><input id="pg-darkBtn1Text" class="oest-field" value="${esc(p.darkBtn1Text)}"></div>
+              <div><label class="oest-field-label">Botón 1 (link)</label><input id="pg-darkBtn1Url" class="oest-field" value="${esc(p.darkBtn1Url)}"></div>
+            </div>
+            <label class="oest-field-label">Botón 2 PDF (texto)</label><input id="pg-darkBtn2Text" class="oest-field" value="${esc(p.darkBtn2Text)}">
+          </div>
+
+          <div>
+            <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="ed-apply-pagina">Aplicar todos los textos</button>
           </div>
         `;
       }
@@ -1061,12 +1304,33 @@
             text: document.getElementById("ed-ref-text").value.trim(),
             link: document.getElementById("ed-ref-link").value.trim()
           };
+          state.pagina = {
+            ...DEFAULT_PAGINA,
+            ...(state.pagina || {}),
+            reformaBadge: document.getElementById("ed-ref-badge").value.trim() || DEFAULT_PAGINA.reformaBadge,
+            reformaBtnText: document.getElementById("ed-ref-btntxt").value.trim() || DEFAULT_PAGINA.reformaBtnText
+          };
           const pdf = document.getElementById("ed-pdf-url").value.trim();
           if (pdf) state.pdfUrl = pdf;
           markDirty();
+          renderPaginaTexts();
           renderReformaBanner();
           renderPdfLinks();
           showToast("Aviso y PDF actualizados en borrador.");
+          return;
+        }
+
+        const applyPag = e.target.closest("#ed-apply-pagina");
+        if (applyPag) {
+          const next = { ...DEFAULT_PAGINA, ...(state.pagina || {}) };
+          Object.keys(DEFAULT_PAGINA).forEach((k) => {
+            const input = document.getElementById("pg-" + k);
+            if (input) next[k] = input.value;
+          });
+          state.pagina = next;
+          markDirty();
+          renderPaginaTexts();
+          showToast("Textos de la página aplicados en borrador.");
         }
       });
     }
@@ -1475,10 +1739,10 @@
       });
     });
 
-    // Copiar WhatsApp y Dirección
-    document.getElementById("oest-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    document.getElementById("oest-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    document.getElementById("oest-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+    // Copiar WhatsApp y Dirección (dinámicos desde state.pagina)
+    document.getElementById("oest-copy-wa-top")?.addEventListener("click", () => copyText((state.pagina && state.pagina.whatsapp) || DEFAULT_PAGINA.whatsapp, "¡Número de WhatsApp copiado!"));
+    document.getElementById("oest-copy-wa-bot")?.addEventListener("click", () => copyText((state.pagina && state.pagina.whatsapp) || DEFAULT_PAGINA.whatsapp, "¡Número de WhatsApp copiado!"));
+    document.getElementById("oest-copy-addr")?.addEventListener("click", () => copyText((state.pagina && state.pagina.direccionCopy) || DEFAULT_PAGINA.direccionCopy, "¡Dirección copiada!"));
 
     // Carga inicial + actualización periódica silenciosa
     loadEstatuto();
