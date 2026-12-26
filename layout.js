@@ -356,6 +356,11 @@
         background: var(--oh-green);
         color: #ffffff;
       }
+      #oh-btn-edit-page.is-allowed {
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
 
       .oasis-cta-buzon {
         display: inline-flex;
@@ -1524,32 +1529,61 @@
   const cdProfArea = document.getElementById("oasis-cd-prof-area");
   let lastCdFocusedEl = null;
 
-  const isInicioPage = currentSlug === "index" || currentSlug === "";
-  const isAsambleaPage = currentSlug === "asamblea-general";
-  const isNoticiasPage = currentSlug === "noticias-y-novedades" || currentSlug === "noticias";
-  const isVotAsambleaPage = currentSlug === "votaciones-asambleas-generales";
-  const isVotCdPage = currentSlug === "votaciones-comision-directiva";
-  const isActasPage = currentSlug === "actas";
-  const isBuzonPage = currentSlug === "buzon-fta";
-  const isFeriaPage = currentSlug === "feria-emprendedores" || currentSlug === "feria-emprendedora";
-  const isCalendarioPage =
-    currentSlug === "calendario-2027" ||
-    Boolean(document.getElementById("cal-editor-backdrop") || window.OASIS_CAL_2027_EDITOR);
+  function detectPageFlags() {
+    const slug = normalizePageSlug(window.location.pathname || "index.html");
+    return {
+      isInicio:
+        slug === "index" ||
+        slug === "" ||
+        Boolean(document.getElementById("ohf-admin-backdrop") || window.OASIS_INICIO_EDITOR),
+      isAsamblea:
+        slug === "asamblea-general" ||
+        Boolean(window.OASIS_ASSEMBLY_EDITOR),
+      isNoticias:
+        slug === "noticias-y-novedades" ||
+        slug === "noticias" ||
+        Boolean(window.OASIS_NOTICIAS_EDITOR),
+      isVotAsamblea:
+        slug === "votaciones-asambleas-generales" ||
+        Boolean(window.OASIS_VOT_ASAMBLEA_EDITOR),
+      isVotCd:
+        slug === "votaciones-comision-directiva" ||
+        Boolean(window.OASIS_VOT_CD_EDITOR),
+      isActas:
+        slug === "actas" ||
+        Boolean(window.OASIS_ACTAS_EDITOR),
+      isBuzon:
+        slug === "buzon-fta" ||
+        Boolean(window.OASIS_BUZON_PANEL),
+      isFeria:
+        slug === "feria-emprendedores" ||
+        slug === "feria-emprendedora" ||
+        Boolean(window.OASIS_FERIA_PANEL),
+      isCalendario:
+        slug === "calendario-2027" ||
+        Boolean(document.getElementById("cal-editor-backdrop") || window.OASIS_CAL_2027_EDITOR),
+    };
+  }
 
   function updateEditPageButton(session) {
     if (!editPageBtn) return;
+    const p = detectPageFlags();
     const allowed =
-      (isInicioPage && canEdit(EXEC_IDS, session)) ||
-      (isAsambleaPage && canEdit(ASAMBLEA_EDITORS, session)) ||
-      (isNoticiasPage && canEdit(NOTICIAS_EDITORS, session)) ||
-      (isVotAsambleaPage && canEdit(EXEC_IDS, session)) ||
-      (isVotCdPage && canEdit(EXEC_IDS, session)) ||
-      (isActasPage && canEdit(ACTAS_EDITORS, session)) ||
-      (isBuzonPage && canEdit(BUZON_VIEWERS, session)) ||
-      (isFeriaPage && canEdit(FERIA_VIEWERS, session)) ||
-      (isCalendarioPage && canEdit(CALENDARIO_EDITORS, session));
+      (p.isInicio && canEdit(EXEC_IDS, session)) ||
+      (p.isAsamblea && canEdit(ASAMBLEA_EDITORS, session)) ||
+      (p.isNoticias && canEdit(NOTICIAS_EDITORS, session)) ||
+      (p.isVotAsamblea && canEdit(EXEC_IDS, session)) ||
+      (p.isVotCd && canEdit(EXEC_IDS, session)) ||
+      (p.isActas && canEdit(ACTAS_EDITORS, session)) ||
+      (p.isBuzon && canEdit(BUZON_VIEWERS, session)) ||
+      (p.isFeria && canEdit(FERIA_VIEWERS, session)) ||
+      (p.isCalendario && canEdit(CALENDARIO_EDITORS, session));
+    editPageBtn.classList.toggle("is-allowed", allowed);
     editPageBtn.style.display = allowed ? "inline-flex" : "none";
   }
+
+  window.addEventListener("DOMContentLoaded", () => updateEditPageButton(getSession()));
+  window.addEventListener("load", () => updateEditPageButton(getSession()));
 
   function updateCdUI() {
     const session = getSession();
@@ -1593,7 +1627,8 @@
 
   if (editPageBtn) {
     editPageBtn.addEventListener("click", () => {
-      if (isInicioPage) {
+      const p = detectPageFlags();
+      if (p.isInicio) {
         if (window.OASIS_INICIO_EDITOR && typeof window.OASIS_INICIO_EDITOR.open === "function") {
           window.OASIS_INICIO_EDITOR.open();
         } else {
@@ -1601,7 +1636,7 @@
         }
         return;
       }
-      if (isAsambleaPage) {
+      if (p.isAsamblea) {
         if (window.OASIS_ASSEMBLY_EDITOR && typeof window.OASIS_ASSEMBLY_EDITOR.open === "function") {
           window.OASIS_ASSEMBLY_EDITOR.open();
         } else {
@@ -1609,7 +1644,7 @@
         }
         return;
       }
-      if (isNoticiasPage) {
+      if (p.isNoticias) {
         if (window.OASIS_NOTICIAS_EDITOR && typeof window.OASIS_NOTICIAS_EDITOR.open === "function") {
           window.OASIS_NOTICIAS_EDITOR.open();
         } else {
@@ -1617,7 +1652,7 @@
         }
         return;
       }
-      if (isVotAsambleaPage) {
+      if (p.isVotAsamblea) {
         if (window.OASIS_VOT_ASAMBLEA_EDITOR && typeof window.OASIS_VOT_ASAMBLEA_EDITOR.open === "function") {
           window.OASIS_VOT_ASAMBLEA_EDITOR.open();
         } else {
@@ -1625,7 +1660,7 @@
         }
         return;
       }
-      if (isVotCdPage) {
+      if (p.isVotCd) {
         if (window.OASIS_VOT_CD_EDITOR && typeof window.OASIS_VOT_CD_EDITOR.open === "function") {
           window.OASIS_VOT_CD_EDITOR.open();
         } else {
@@ -1633,7 +1668,7 @@
         }
         return;
       }
-      if (isActasPage) {
+      if (p.isActas) {
         if (window.OASIS_ACTAS_EDITOR && typeof window.OASIS_ACTAS_EDITOR.open === "function") {
           window.OASIS_ACTAS_EDITOR.open();
         } else {
@@ -1641,7 +1676,7 @@
         }
         return;
       }
-      if (isBuzonPage) {
+      if (p.isBuzon) {
         if (window.OASIS_BUZON_PANEL && typeof window.OASIS_BUZON_PANEL.open === "function") {
           window.OASIS_BUZON_PANEL.open();
         } else {
@@ -1649,7 +1684,7 @@
         }
         return;
       }
-      if (isFeriaPage) {
+      if (p.isFeria) {
         if (window.OASIS_FERIA_PANEL && typeof window.OASIS_FERIA_PANEL.open === "function") {
           window.OASIS_FERIA_PANEL.open();
         } else {
@@ -1657,7 +1692,7 @@
         }
         return;
       }
-      if (isCalendarioPage) {
+      if (p.isCalendario) {
         if (window.OASIS_CAL_2027_EDITOR && typeof window.OASIS_CAL_2027_EDITOR.open === "function") {
           window.OASIS_CAL_2027_EDITOR.open();
         } else {
@@ -2056,7 +2091,7 @@
   }
 
   async function fetchFooterOfficeStatus() {
-    if (isInicioPage) {
+    if (detectPageFlags().isInicio) {
       syncOfficeFromStorageAndRender();
       return;
     }
