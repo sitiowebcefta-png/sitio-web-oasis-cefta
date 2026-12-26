@@ -28,6 +28,7 @@
   const ASAMBLEA_EDITORS = new Set([101, 102]); // Sumá 108 si Actas también edita Asamblea
   const NOTICIAS_EDITORS = new Set([101, 102]); // Sumá 107 si Prensa y Difusión también edita Noticias
   const ACTAS_EDITORS = new Set([101, 102, 108]);
+  const ESTATUTO_EDITORS = new Set([101, 102, 108]); // Presidencia, Sec. General y Actas
   const CALENDARIO_EDITORS = new Set([101, 102]);
   const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
 
@@ -1601,6 +1602,7 @@
     asambleaEditors: ASAMBLEA_EDITORS,
     noticiasEditors: NOTICIAS_EDITORS,
     actasEditors: ACTAS_EDITORS,
+    estatutoEditors: ESTATUTO_EDITORS,
     calendarioEditors: CALENDARIO_EDITORS,
     email: CENTER_EMAIL,
     getSession,
@@ -1659,6 +1661,10 @@
       isActas:
         slug === "actas" ||
         Boolean(window.OASIS_ACTAS_EDITOR),
+      isEstatuto:
+        slug === "estatuto-y-transparencia" ||
+        slug === "estatuto" ||
+        Boolean(document.getElementById("oest-cd-backdrop") || window.OASIS_ESTATUTO_EDITOR),
       isBuzon:
         slug === "buzon-fta" ||
         Boolean(window.OASIS_BUZON_PANEL),
@@ -1748,6 +1754,7 @@
       else if (p.isVotAsamblea) handled = tryOpenEditor(window.OASIS_VOT_ASAMBLEA_EDITOR, "oasis:open-vot-asamblea-editor");
       else if (p.isVotCd) handled = tryOpenEditor(window.OASIS_VOT_CD_EDITOR, "oasis:open-vot-cd-editor");
       else if (p.isActas) handled = tryOpenEditor(window.OASIS_ACTAS_EDITOR, "oasis:open-actas-editor");
+      else if (p.isEstatuto) handled = tryOpenEditor(window.OASIS_ESTATUTO_EDITOR, "oasis:open-estatuto-editor");
       else if (p.isBuzon) handled = tryOpenEditor(window.OASIS_BUZON_PANEL, "oasis:open-buzon-panel");
       else if (p.isFeria) handled = tryOpenEditor(window.OASIS_FERIA_PANEL, "oasis:open-feria-panel");
       else if (p.isCalendario) handled = tryOpenEditor(window.OASIS_CAL_2027_EDITOR, "oasis:open-cal-2027-editor");
@@ -1758,7 +1765,7 @@
         })
       );
 
-      if (!handled && !p.isInicio && !p.isAsamblea && !p.isNoticias && !p.isVotAsamblea && !p.isVotCd && !p.isActas && !p.isBuzon && !p.isFeria && !p.isCalendario) {
+      if (!handled && !p.isInicio && !p.isAsamblea && !p.isNoticias && !p.isVotAsamblea && !p.isVotCd && !p.isActas && !p.isEstatuto && !p.isBuzon && !p.isFeria && !p.isCalendario) {
         showToast("Esta pestaña aún no tiene panel flotante migrado.");
       }
     });
