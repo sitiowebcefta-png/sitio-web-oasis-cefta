@@ -211,7 +211,7 @@
     border-top: 5px solid var(--oasis-burgundy);
     border-radius: 20px;
     width: 100%;
-    max-width: 880px;
+    max-width: 900px;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
@@ -435,9 +435,9 @@
 <div class="oasis-ofi-full">
   <section class="oasis-ofi-hero">
     <div class="oasis-ofi-hero-inner">
-      <span class="oasis-ofi-badge">OASIS • Atención presencial</span>
-      <h1>Calendario de oficina</h1>
-      <p>
+      <span class="oasis-ofi-badge" id="oofi-hero-badge">OASIS • Atención presencial</span>
+      <h1 id="oofi-hero-title">Calendario de oficina</h1>
+      <p id="oofi-hero-desc">
         Cronograma de días, horarios y secretarías de atención del Centro de Estudiantes en la Facultad de Turismo y Ambiente (UPC).
       </p>
     </div>
@@ -447,7 +447,7 @@
   <div class="oofi-notice-banner" id="oofi-notice-banner">
     <div class="oofi-notice-inner">
       <div>
-        <span class="oofi-notice-tag">Aviso de oficina</span>
+        <span class="oofi-notice-tag" id="oofi-notice-tag">Aviso de oficina</span>
         <span id="oofi-notice-text"></span>
       </div>
       <a id="oofi-notice-link" href="#" target="_blank" rel="noopener noreferrer" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm" style="display:none;">Ver detalle →</a>
@@ -463,7 +463,7 @@
   <section class="oasis-ofi-content">
     <div class="oasis-ofi-info">
       <div>
-        <h2>¿Dónde está la oficina?</h2>
+        <h2 id="oofi-loc-heading">¿Dónde está la oficina?</h2>
         <p id="oofi-location-text">
           Debajo de las escaleras, en la esquina interior de la FTA (Av. Ramón J. Cárcano 3590, Campus Norte).
         </p>
@@ -477,7 +477,7 @@
       </div>
     </div>
 
-    <h2 class="oasis-ofi-sec-title">Horarios de atención semanal</h2>
+    <h2 class="oasis-ofi-sec-title" id="oofi-week-heading">Horarios de atención semanal</h2>
 
     <div class="oasis-ofi-soon-box">
       <div class="oasis-ofi-soon-top">
@@ -495,11 +495,11 @@
     </div>
 
     <div id="oofi-exc-wrap" style="display:none;">
-      <h2 class="oasis-ofi-sec-title">Excepciones y cierres puntuales</h2>
+      <h2 class="oasis-ofi-sec-title" id="oofi-exc-heading">Excepciones y cierres puntuales</h2>
       <div class="oofi-exceptions" id="oofi-exc-list"></div>
     </div>
 
-    <h2 class="oasis-ofi-sec-title">¿Qué se podrá resolver cuando se habilite la grilla?</h2>
+    <h2 class="oasis-ofi-sec-title" id="oofi-tasks-heading">¿Qué se podrá resolver cuando se habilite la grilla?</h2>
     <div class="oasis-ofi-tasks" id="oofi-tasks-grid"></div>
   </section>
 
@@ -517,14 +517,60 @@
 
       <div class="oofi-admin-body">
         <div class="oofi-subtabs" id="oofi-subtabs">
-          <button type="button" class="oofi-subtab active" data-editor="estado">Estado y aviso</button>
+          <button type="button" class="oofi-subtab active" data-editor="hero">Hero y títulos</button>
+          <button type="button" class="oofi-subtab" data-editor="estado">Estado y aviso</button>
           <button type="button" class="oofi-subtab" data-editor="turnos">Turnos semanales</button>
           <button type="button" class="oofi-subtab" data-editor="tramites">Trámites</button>
           <button type="button" class="oofi-subtab" data-editor="excepciones">Excepciones</button>
         </div>
 
+        <!-- 0. HERO Y TÍTULOS -->
+        <form id="oofi-form-hero" class="oofi-editor-form">
+          <div class="oofi-form-grid">
+            <div class="oofi-field">
+              <label>Badge del Hero</label>
+              <input type="text" id="oofi-hero-badge-in" class="oofi-input" required>
+            </div>
+            <div class="oofi-field">
+              <label>Título principal (H1)</label>
+              <input type="text" id="oofi-hero-title-in" class="oofi-input" required>
+            </div>
+            <div class="oofi-field oofi-form-full">
+              <label>Bajada del Hero</label>
+              <textarea id="oofi-hero-desc-in" class="oofi-textarea" required></textarea>
+            </div>
+            <div class="oofi-field">
+              <label>Título bloque ubicación</label>
+              <input type="text" id="oofi-loc-heading-in" class="oofi-input" required>
+            </div>
+            <div class="oofi-field">
+              <label>Título sección grilla semanal</label>
+              <input type="text" id="oofi-week-heading-in" class="oofi-input" required>
+            </div>
+            <div class="oofi-field">
+              <label>Título sección excepciones</label>
+              <input type="text" id="oofi-exc-heading-in" class="oofi-input" required>
+            </div>
+            <div class="oofi-field">
+              <label>Título sección trámites</label>
+              <input type="text" id="oofi-tasks-heading-in" class="oofi-input" required>
+            </div>
+            <div class="oofi-field">
+              <label>Texto botón Buzón FTA</label>
+              <input type="text" id="oofi-buzon-label-in" class="oofi-input" required>
+            </div>
+            <div class="oofi-field">
+              <label>Texto botón Calendario 2027</label>
+              <input type="text" id="oofi-cal-label-in" class="oofi-input" required>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-sm">Guardar Hero y títulos</button>
+          </div>
+        </form>
+
         <!-- 1. ESTADO Y AVISO -->
-        <form id="oofi-form-estado" class="oofi-editor-form">
+        <form id="oofi-form-estado" class="oofi-editor-form" style="display:none;">
           <div class="oofi-form-grid">
             <div class="oofi-field">
               <label>Estado de la oficina</label>
@@ -555,7 +601,7 @@
             </div>
             <div class="oofi-field">
               <label>Enlace Buzón FTA</label>
-              <input type="url" id="oofi-buzon-url" class="oofi-input">
+              <input type="text" id="oofi-buzon-url" class="oofi-input">
             </div>
             <div class="oofi-field">
               <label>Enlace Calendario 2027</label>
@@ -568,12 +614,16 @@
               </label>
             </div>
             <div class="oofi-field">
+              <label>Etiqueta del aviso</label>
+              <input type="text" id="oofi-notice-tag-in" class="oofi-input" placeholder="Aviso de oficina">
+            </div>
+            <div class="oofi-field">
               <label>Texto del aviso</label>
               <input type="text" id="oofi-notice-input" class="oofi-input" placeholder="Ej: Guardia extraordinaria el jueves de 10 a 12 hs">
             </div>
-            <div class="oofi-field">
+            <div class="oofi-field oofi-form-full">
               <label>Enlace del aviso (opcional)</label>
-              <input type="url" id="oofi-notice-url" class="oofi-input" placeholder="https://...">
+              <input type="text" id="oofi-notice-url" class="oofi-input" placeholder="https://...">
             </div>
           </div>
           <div style="margin-top:12px;">
@@ -695,6 +745,19 @@
     ];
 
     let state = {
+      hero: {
+        badge: "OASIS • Atención presencial",
+        title: "Calendario de oficina",
+        desc: "Cronograma de días, horarios y secretarías de atención del Centro de Estudiantes en la Facultad de Turismo y Ambiente (UPC)."
+      },
+      headings: {
+        location: "¿Dónde está la oficina?",
+        week: "Horarios de atención semanal",
+        exceptions: "Excepciones y cierres puntuales",
+        tasks: "¿Qué se podrá resolver cuando se habilite la grilla?",
+        buzonLabel: "Ir al Buzón FTA",
+        calendarLabel: "Ver Calendario 2027"
+      },
       statusMode: "soon",
       gridTitle: "Grilla de guardias en definición",
       gridDesc: "La Comisión Directiva de la Gestión OASIS aún no definió los turnos fijos de oficina porque todavía restan acordar criterios internos y confirmar los horarios de cursada del próximo ciclo lectivo. Cuando quede aprobada la cobertura por secretaría, se publicará aquí.",
@@ -702,7 +765,7 @@
       locationNote: "Mientras se define la grilla del ciclo lectivo 2027, las consultas se canalizan por medios digitales.",
       buzonUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
       calendarUrl: "/calendario-2027",
-      notice: { active: false, text: "", link: "" },
+      notice: { active: false, tag: "Aviso de oficina", text: "", link: "" },
       shifts: [],
       tramites: SEED_TRAMITES.slice(),
       exceptions: []
@@ -797,10 +860,26 @@
     }
 
     function renderAll() {
+      const hero = state.hero || {};
+      const headings = state.headings || {};
+
+      document.getElementById("oofi-hero-badge").textContent = hero.badge || "OASIS • Atención presencial";
+      document.getElementById("oofi-hero-title").textContent = hero.title || "Calendario de oficina";
+      document.getElementById("oofi-hero-desc").textContent = hero.desc || "";
+
+      document.getElementById("oofi-loc-heading").textContent = headings.location || "¿Dónde está la oficina?";
+      document.getElementById("oofi-week-heading").textContent = headings.week || "Horarios de atención semanal";
+      document.getElementById("oofi-exc-heading").textContent = headings.exceptions || "Excepciones y cierres puntuales";
+      document.getElementById("oofi-tasks-heading").textContent = headings.tasks || "¿Qué se podrá resolver cuando se habilite la grilla?";
+      document.getElementById("oofi-buzon-link").textContent = headings.buzonLabel || "Ir al Buzón FTA";
+      document.getElementById("oofi-cal-link").textContent = headings.calendarLabel || "Ver Calendario 2027";
+
       const banner = document.getElementById("oofi-notice-banner");
+      const nTag = document.getElementById("oofi-notice-tag");
       const nText = document.getElementById("oofi-notice-text");
       const nLink = document.getElementById("oofi-notice-link");
       if (state.notice && state.notice.active && state.notice.text) {
+        nTag.textContent = state.notice.tag || "Aviso de oficina";
         nText.textContent = state.notice.text;
         if (state.notice.link && /^https?:\/\//i.test(state.notice.link)) {
           nLink.href = state.notice.link;
@@ -890,6 +969,19 @@
       if (!canEdit(currentSession)) return;
       if (!force && (adminDirty || adminFormsRendered)) return;
 
+      const hero = state.hero || {};
+      const headings = state.headings || {};
+
+      document.getElementById("oofi-hero-badge-in").value = hero.badge || "OASIS • Atención presencial";
+      document.getElementById("oofi-hero-title-in").value = hero.title || "Calendario de oficina";
+      document.getElementById("oofi-hero-desc-in").value = hero.desc || "";
+      document.getElementById("oofi-loc-heading-in").value = headings.location || "¿Dónde está la oficina?";
+      document.getElementById("oofi-week-heading-in").value = headings.week || "Horarios de atención semanal";
+      document.getElementById("oofi-exc-heading-in").value = headings.exceptions || "Excepciones y cierres puntuales";
+      document.getElementById("oofi-tasks-heading-in").value = headings.tasks || "¿Qué se podrá resolver cuando se habilite la grilla?";
+      document.getElementById("oofi-buzon-label-in").value = headings.buzonLabel || "Ir al Buzón FTA";
+      document.getElementById("oofi-cal-label-in").value = headings.calendarLabel || "Ver Calendario 2027";
+
       document.getElementById("oofi-status-mode").value = state.statusMode || "soon";
       document.getElementById("oofi-grid-title").value = state.gridTitle || "";
       document.getElementById("oofi-grid-desc").value = state.gridDesc || "";
@@ -898,6 +990,7 @@
       document.getElementById("oofi-buzon-url").value = state.buzonUrl || "";
       document.getElementById("oofi-cal-url").value = state.calendarUrl || "";
       document.getElementById("oofi-notice-active").checked = Boolean(state.notice && state.notice.active);
+      document.getElementById("oofi-notice-tag-in").value = (state.notice && state.notice.tag) || "Aviso de oficina";
       document.getElementById("oofi-notice-input").value = (state.notice && state.notice.text) || "";
       document.getElementById("oofi-notice-url").value = (state.notice && state.notice.link) || "";
 
@@ -1046,6 +1139,7 @@
         document.querySelectorAll("#oofi-subtabs .oofi-subtab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const ed = btn.dataset.editor;
+        document.getElementById("oofi-form-hero").style.display = ed === "hero" ? "" : "none";
         document.getElementById("oofi-form-estado").style.display = ed === "estado" ? "" : "none";
         document.getElementById("oofi-form-turno").style.display = ed === "turnos" ? "" : "none";
         document.getElementById("oofi-form-tramite").style.display = ed === "tramites" ? "" : "none";
@@ -1085,6 +1179,25 @@
       }
     }
 
+    document.getElementById("oofi-form-hero").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.hero = {
+        badge: document.getElementById("oofi-hero-badge-in").value.trim(),
+        title: document.getElementById("oofi-hero-title-in").value.trim(),
+        desc: document.getElementById("oofi-hero-desc-in").value.trim()
+      };
+      state.headings = {
+        location: document.getElementById("oofi-loc-heading-in").value.trim(),
+        week: document.getElementById("oofi-week-heading-in").value.trim(),
+        exceptions: document.getElementById("oofi-exc-heading-in").value.trim(),
+        tasks: document.getElementById("oofi-tasks-heading-in").value.trim(),
+        buzonLabel: document.getElementById("oofi-buzon-label-in").value.trim(),
+        calendarLabel: document.getElementById("oofi-cal-label-in").value.trim()
+      };
+      renderAll();
+      persistOffice("save_office");
+    });
+
     document.getElementById("oofi-form-estado").addEventListener("submit", (e) => {
       e.preventDefault();
       state.statusMode = document.getElementById("oofi-status-mode").value;
@@ -1096,6 +1209,7 @@
       state.calendarUrl = document.getElementById("oofi-cal-url").value.trim();
       state.notice = {
         active: document.getElementById("oofi-notice-active").checked,
+        tag: document.getElementById("oofi-notice-tag-in").value.trim() || "Aviso de oficina",
         text: document.getElementById("oofi-notice-input").value.trim(),
         link: document.getElementById("oofi-notice-url").value.trim()
       };
@@ -1162,6 +1276,8 @@
           state = {
             ...state,
             ...payload,
+            hero: payload.hero || state.hero,
+            headings: payload.headings || state.headings,
             notice: payload.notice || state.notice,
             shifts: Array.isArray(payload.shifts) ? payload.shifts : state.shifts,
             tramites: Array.isArray(payload.tramites) && payload.tramites.length ? payload.tramites : SEED_TRAMITES.slice(),
@@ -1179,6 +1295,8 @@
         state = {
           ...state,
           ...cached,
+          hero: cached.hero || state.hero,
+          headings: cached.headings || state.headings,
           notice: cached.notice || state.notice,
           shifts: Array.isArray(cached.shifts) ? cached.shifts : state.shifts,
           tramites: Array.isArray(cached.tramites) && cached.tramites.length ? cached.tramites : SEED_TRAMITES.slice(),
