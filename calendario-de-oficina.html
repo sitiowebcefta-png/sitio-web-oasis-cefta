@@ -192,25 +192,51 @@
     margin: 0 0 16px 0;
   }
 
-  /* PANEL DE EDICIÓN (SOLO CONDUCCIÓN 101 / 102) */
-  .oofi-admin-box {
+  /* MODAL FLOTANTE DE EDICIÓN (SOLO CONDUCCIÓN 101 / 102) */
+  .oofi-admin-backdrop {
     display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 17, 21, 0.68);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 9998;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .oofi-admin-backdrop.show { display: flex; }
+  .oofi-admin-modal {
     background: #fff;
-    border: 2px solid var(--oasis-burgundy);
-    border-radius: 18px;
-    padding: 22px;
-    margin-bottom: 26px;
-    box-shadow: 0 12px 28px rgba(122, 14, 25, 0.08);
+    border-top: 5px solid var(--oasis-burgundy);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 880px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     text-align: left;
   }
-  .oofi-admin-box.show { display: block; }
   .oofi-admin-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--oasis-border);
+    padding: 16px 22px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3; flex-shrink: 0;
   }
   .oofi-admin-tag {
     background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem; font-weight: 800;
     text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+  }
+  .oofi-admin-close {
+    border: 0; background: transparent; font-size: 1.5rem; font-weight: 800;
+    color: var(--oasis-text); cursor: pointer; line-height: 1; padding: 4px 8px;
+  }
+  .oofi-admin-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 20px 22px;
+  }
+  .oofi-admin-foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 22px; border-top: 1px solid var(--oasis-border); background: #f8f9fa; flex-shrink: 0;
   }
   .oofi-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .oofi-subtab {
@@ -451,158 +477,6 @@
       </div>
     </div>
 
-    <!-- PANEL DE EDICIÓN (SOLO CONDUCCIÓN 101 / 102) -->
-    <div class="oofi-admin-box" id="oofi-admin-box">
-      <div class="oofi-admin-head">
-        <div>
-          <span class="oofi-admin-tag">Panel de oficina</span>
-          <strong style="margin-left:8px;" id="oofi-admin-user"></strong>
-        </div>
-        <span style="font-size:0.8rem; color:var(--oasis-muted);" id="oofi-admin-status">Sincronizado</span>
-      </div>
-
-      <div class="oofi-subtabs" id="oofi-subtabs">
-        <button type="button" class="oofi-subtab active" data-editor="estado">Estado y aviso</button>
-        <button type="button" class="oofi-subtab" data-editor="turnos">Turnos semanales</button>
-        <button type="button" class="oofi-subtab" data-editor="tramites">Trámites</button>
-        <button type="button" class="oofi-subtab" data-editor="excepciones">Excepciones</button>
-      </div>
-
-      <!-- 1. ESTADO Y AVISO -->
-      <form id="oofi-form-estado" class="oofi-editor-form">
-        <div class="oofi-form-grid">
-          <div class="oofi-field">
-            <label>Estado de la oficina</label>
-            <select id="oofi-status-mode" class="oofi-select">
-              <option value="soon">Próximamente • Ciclo lectivo 2027</option>
-              <option value="recess">Receso / Guardias suspendidas</option>
-              <option value="active">Guardias activas (según turnos y hora)</option>
-              <option value="special">Guardia especial</option>
-              <option value="open">Abierta ahora (forzar abierta)</option>
-              <option value="closed">Cerrada por hoy (forzar cerrada)</option>
-            </select>
-          </div>
-          <div class="oofi-field">
-            <label>Título de la grilla</label>
-            <input type="text" id="oofi-grid-title" class="oofi-input" required>
-          </div>
-          <div class="oofi-field oofi-form-full">
-            <label>Descripción de la grilla</label>
-            <textarea id="oofi-grid-desc" class="oofi-textarea" required></textarea>
-          </div>
-          <div class="oofi-field oofi-form-full">
-            <label>Ubicación</label>
-            <input type="text" id="oofi-loc-text" class="oofi-input" required>
-          </div>
-          <div class="oofi-field oofi-form-full">
-            <label>Nota de ubicación</label>
-            <input type="text" id="oofi-loc-note" class="oofi-input">
-          </div>
-          <div class="oofi-field">
-            <label>Enlace Buzón FTA</label>
-            <input type="url" id="oofi-buzon-url" class="oofi-input">
-          </div>
-          <div class="oofi-field">
-            <label>Enlace Calendario 2027</label>
-            <input type="text" id="oofi-cal-url" class="oofi-input">
-          </div>
-          <div class="oofi-field oofi-form-full">
-            <label class="oofi-check-row">
-              <input type="checkbox" id="oofi-notice-active">
-              Mostrar aviso temporal arriba de la ola
-            </label>
-          </div>
-          <div class="oofi-field">
-            <label>Texto del aviso</label>
-            <input type="text" id="oofi-notice-input" class="oofi-input" placeholder="Ej: Guardia extraordinaria el jueves de 10 a 12 hs">
-          </div>
-          <div class="oofi-field">
-            <label>Enlace del aviso (opcional)</label>
-            <input type="url" id="oofi-notice-url" class="oofi-input" placeholder="https://...">
-          </div>
-        </div>
-        <div style="margin-top:12px;">
-          <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-sm">Guardar estado y aviso</button>
-        </div>
-      </form>
-
-      <!-- 2. TURNOS SEMANALES -->
-      <form id="oofi-form-turno" class="oofi-editor-form" style="display:none;">
-        <input type="hidden" id="oofi-turno-id">
-        <div class="oofi-form-grid">
-          <div class="oofi-field">
-            <label>Día</label>
-            <select id="oofi-turno-dia" class="oofi-select">
-              <option value="Lunes">Lunes</option>
-              <option value="Martes">Martes</option>
-              <option value="Miércoles">Miércoles</option>
-              <option value="Jueves">Jueves</option>
-              <option value="Viernes">Viernes</option>
-            </select>
-          </div>
-          <div class="oofi-field">
-            <label>Franja horaria</label>
-            <input type="text" id="oofi-turno-hora" class="oofi-input" required placeholder="Ej: 09:00 a 12:00">
-          </div>
-          <div class="oofi-field">
-            <label>Secretaría / Responsable</label>
-            <input type="text" id="oofi-turno-area" class="oofi-input" required placeholder="Ej: Asuntos Estudiantiles">
-          </div>
-          <div class="oofi-field">
-            <label>Aclaración (opcional)</label>
-            <input type="text" id="oofi-turno-nota" class="oofi-input" placeholder="Ej: Retiro de apuntes">
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-          <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm">Guardar turno</button>
-          <button type="button" id="oofi-turno-cancel" class="oasis-ofi-btn oasis-ofi-btn-sm">Limpiar</button>
-        </div>
-        <div class="oofi-admin-list" id="oofi-admin-turnos"></div>
-      </form>
-
-      <!-- 3. TRÁMITES -->
-      <form id="oofi-form-tramite" class="oofi-editor-form" style="display:none;">
-        <input type="hidden" id="oofi-tramite-id">
-        <div class="oofi-form-grid">
-          <div class="oofi-field">
-            <label>Título</label>
-            <input type="text" id="oofi-tramite-title" class="oofi-input" required placeholder="Ej: Biblioteca y materiales">
-          </div>
-          <div class="oofi-field">
-            <label>Requisito (opcional)</label>
-            <input type="text" id="oofi-tramite-req" class="oofi-input" placeholder="Ej: Traer DNI o libreta">
-          </div>
-          <div class="oofi-field oofi-form-full">
-            <label>Descripción</label>
-            <textarea id="oofi-tramite-desc" class="oofi-textarea" required></textarea>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-          <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-sm">Guardar trámite</button>
-          <button type="button" id="oofi-tramite-cancel" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm">Limpiar</button>
-        </div>
-        <div class="oofi-admin-list" id="oofi-admin-tramites"></div>
-      </form>
-
-      <!-- 4. EXCEPCIONES -->
-      <form id="oofi-form-exc" class="oofi-editor-form" style="display:none;">
-        <div class="oofi-form-grid">
-          <div class="oofi-field">
-            <label>Fecha</label>
-            <input type="text" id="oofi-exc-fecha" class="oofi-input" required placeholder="Ej: 25/12 o 02/03">
-          </div>
-          <div class="oofi-field">
-            <label>Motivo</label>
-            <input type="text" id="oofi-exc-motivo" class="oofi-input" required placeholder="Ej: Feriado, sin guardia">
-          </div>
-        </div>
-        <div style="margin-top:12px;">
-          <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm">Agregar excepción</button>
-        </div>
-        <div class="oofi-admin-list" id="oofi-admin-exc"></div>
-      </form>
-    </div>
-
     <h2 class="oasis-ofi-sec-title">Horarios de atención semanal</h2>
 
     <div class="oasis-ofi-soon-box">
@@ -629,16 +503,179 @@
     <div class="oasis-ofi-tasks" id="oofi-tasks-grid"></div>
   </section>
 
+  <!-- MODAL FLOTANTE DE EDICIÓN (SOLO CONDUCCIÓN 101 / 102) -->
+  <div class="oofi-admin-backdrop" id="oofi-admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="oofi-admin-title">
+    <div class="oofi-admin-modal">
+      <div class="oofi-admin-head">
+        <div>
+          <span class="oofi-admin-tag">Panel de oficina</span>
+          <strong style="margin-left:8px;" id="oofi-admin-title">Editar Calendario de Oficina</strong>
+          <div style="font-size:0.8rem; color:var(--oasis-muted); margin-top:2px;" id="oofi-admin-user"></div>
+        </div>
+        <button type="button" class="oofi-admin-close" id="oofi-admin-close" aria-label="Cerrar panel de edición">×</button>
+      </div>
+
+      <div class="oofi-admin-body">
+        <div class="oofi-subtabs" id="oofi-subtabs">
+          <button type="button" class="oofi-subtab active" data-editor="estado">Estado y aviso</button>
+          <button type="button" class="oofi-subtab" data-editor="turnos">Turnos semanales</button>
+          <button type="button" class="oofi-subtab" data-editor="tramites">Trámites</button>
+          <button type="button" class="oofi-subtab" data-editor="excepciones">Excepciones</button>
+        </div>
+
+        <!-- 1. ESTADO Y AVISO -->
+        <form id="oofi-form-estado" class="oofi-editor-form">
+          <div class="oofi-form-grid">
+            <div class="oofi-field">
+              <label>Estado de la oficina</label>
+              <select id="oofi-status-mode" class="oofi-select">
+                <option value="soon">Próximamente • Ciclo lectivo 2027</option>
+                <option value="recess">Receso / Guardias suspendidas</option>
+                <option value="active">Guardias activas (según turnos y hora)</option>
+                <option value="special">Guardia especial</option>
+                <option value="open">Abierta ahora (forzar abierta)</option>
+                <option value="closed">Cerrada por hoy (forzar cerrada)</option>
+              </select>
+            </div>
+            <div class="oofi-field">
+              <label>Título de la grilla</label>
+              <input type="text" id="oofi-grid-title" class="oofi-input" required>
+            </div>
+            <div class="oofi-field oofi-form-full">
+              <label>Descripción de la grilla</label>
+              <textarea id="oofi-grid-desc" class="oofi-textarea" required></textarea>
+            </div>
+            <div class="oofi-field oofi-form-full">
+              <label>Ubicación</label>
+              <input type="text" id="oofi-loc-text" class="oofi-input" required>
+            </div>
+            <div class="oofi-field oofi-form-full">
+              <label>Nota de ubicación</label>
+              <input type="text" id="oofi-loc-note" class="oofi-input">
+            </div>
+            <div class="oofi-field">
+              <label>Enlace Buzón FTA</label>
+              <input type="url" id="oofi-buzon-url" class="oofi-input">
+            </div>
+            <div class="oofi-field">
+              <label>Enlace Calendario 2027</label>
+              <input type="text" id="oofi-cal-url" class="oofi-input">
+            </div>
+            <div class="oofi-field oofi-form-full">
+              <label class="oofi-check-row">
+                <input type="checkbox" id="oofi-notice-active">
+                Mostrar aviso temporal arriba de la ola
+              </label>
+            </div>
+            <div class="oofi-field">
+              <label>Texto del aviso</label>
+              <input type="text" id="oofi-notice-input" class="oofi-input" placeholder="Ej: Guardia extraordinaria el jueves de 10 a 12 hs">
+            </div>
+            <div class="oofi-field">
+              <label>Enlace del aviso (opcional)</label>
+              <input type="url" id="oofi-notice-url" class="oofi-input" placeholder="https://...">
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-sm">Guardar estado y aviso</button>
+          </div>
+        </form>
+
+        <!-- 2. TURNOS SEMANALES -->
+        <form id="oofi-form-turno" class="oofi-editor-form" style="display:none;">
+          <input type="hidden" id="oofi-turno-id">
+          <div class="oofi-form-grid">
+            <div class="oofi-field">
+              <label>Día</label>
+              <select id="oofi-turno-dia" class="oofi-select">
+                <option value="Lunes">Lunes</option>
+                <option value="Martes">Martes</option>
+                <option value="Miércoles">Miércoles</option>
+                <option value="Jueves">Jueves</option>
+                <option value="Viernes">Viernes</option>
+              </select>
+            </div>
+            <div class="oofi-field">
+              <label>Franja horaria</label>
+              <input type="text" id="oofi-turno-hora" class="oofi-input" required placeholder="Ej: 09:00 a 12:00">
+            </div>
+            <div class="oofi-field">
+              <label>Secretaría / Responsable</label>
+              <input type="text" id="oofi-turno-area" class="oofi-input" required placeholder="Ej: Asuntos Estudiantiles">
+            </div>
+            <div class="oofi-field">
+              <label>Aclaración (opcional)</label>
+              <input type="text" id="oofi-turno-nota" class="oofi-input" placeholder="Ej: Retiro de apuntes">
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+            <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm">Guardar turno</button>
+            <button type="button" id="oofi-turno-cancel" class="oasis-ofi-btn oasis-ofi-btn-sm">Limpiar</button>
+          </div>
+          <div class="oofi-admin-list" id="oofi-admin-turnos"></div>
+        </form>
+
+        <!-- 3. TRÁMITES -->
+        <form id="oofi-form-tramite" class="oofi-editor-form" style="display:none;">
+          <input type="hidden" id="oofi-tramite-id">
+          <div class="oofi-form-grid">
+            <div class="oofi-field">
+              <label>Título</label>
+              <input type="text" id="oofi-tramite-title" class="oofi-input" required placeholder="Ej: Biblioteca y materiales">
+            </div>
+            <div class="oofi-field">
+              <label>Requisito (opcional)</label>
+              <input type="text" id="oofi-tramite-req" class="oofi-input" placeholder="Ej: Traer DNI o libreta">
+            </div>
+            <div class="oofi-field oofi-form-full">
+              <label>Descripción</label>
+              <textarea id="oofi-tramite-desc" class="oofi-textarea" required></textarea>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+            <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-sm">Guardar trámite</button>
+            <button type="button" id="oofi-tramite-cancel" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm">Limpiar</button>
+          </div>
+          <div class="oofi-admin-list" id="oofi-admin-tramites"></div>
+        </form>
+
+        <!-- 4. EXCEPCIONES -->
+        <form id="oofi-form-exc" class="oofi-editor-form" style="display:none;">
+          <div class="oofi-form-grid">
+            <div class="oofi-field">
+              <label>Fecha</label>
+              <input type="text" id="oofi-exc-fecha" class="oofi-input" required placeholder="Ej: 25/12 o 02/03">
+            </div>
+            <div class="oofi-field">
+              <label>Motivo</label>
+              <input type="text" id="oofi-exc-motivo" class="oofi-input" required placeholder="Ej: Feriado, sin guardia">
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm">Agregar excepción</button>
+          </div>
+          <div class="oofi-admin-list" id="oofi-admin-exc"></div>
+        </form>
+      </div>
+
+      <div class="oofi-admin-foot">
+        <span style="font-size:0.82rem; color:var(--oasis-muted);" id="oofi-admin-status">Sincronizado</span>
+        <button type="button" class="oasis-ofi-btn oasis-ofi-btn-out oasis-ofi-btn-sm" id="oofi-admin-close-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <div class="oofi-toast" id="oofi-toast">Guardado</div>
 </div>
 <div id="oasis-footer-slot"></div>
 <script src="layout.js"></script>
 <script>
   (function () {
-    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const cd = window.oasisCD || {};
+    const API_URL = cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
     const STORAGE_KEY = "oasis_oficina_v1";
     const POLL_MS = 15000;
-    const EXEC_IDS = new Set([101, 102]);
+    const EXEC_IDS = cd.execIds || new Set([101, 102]);
     const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
 
     const STATUS_MAP = {
@@ -698,33 +735,26 @@
     }
 
     function getMemberId(session) {
+      if (cd && typeof cd.getMemberId === "function") return cd.getMemberId(session);
       if (!session) return NaN;
-      return Number(session.memberId ?? session.id ?? session.user?.id ?? session.member?.id);
+      const m = session.member || session.user || session;
+      return Number(m.id ?? m.memberId ?? session.memberId);
+    }
+
+    function getMemberInfo(session) {
+      if (cd && typeof cd.getMemberInfo === "function") return cd.getMemberInfo(session);
+      if (!session) return null;
+      return session.member || session.user || session;
+    }
+
+    function getPin(session) {
+      if (cd && typeof cd.getPin === "function") return cd.getPin(session);
+      return String(session?.pin || "").trim();
     }
 
     function canEdit(session) {
+      if (cd && typeof cd.canEdit === "function") return cd.canEdit(EXEC_IDS, session);
       return EXEC_IDS.has(getMemberId(session));
-    }
-
-    function detectExistingSession() {
-      const candidates = [
-        window.oasisCD && typeof window.oasisCD.getSession === "function" ? window.oasisCD.getSession() : null,
-        window.oasisSession,
-        window.oasisCD && window.oasisCD.session
-      ];
-      for (const s of candidates) {
-        if (s && !Number.isNaN(getMemberId(s))) return s;
-      }
-      for (const k of ["oasisSession", "oasis_session", "oasis_cd_session", "oasisUser"]) {
-        try {
-          const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && !Number.isNaN(getMemberId(parsed))) return parsed;
-          }
-        } catch (_) {}
-      }
-      return null;
     }
 
     function getCordobaNow() {
@@ -767,7 +797,6 @@
     }
 
     function renderAll() {
-      // Aviso temporal
       const banner = document.getElementById("oofi-notice-banner");
       const nText = document.getElementById("oofi-notice-text");
       const nLink = document.getElementById("oofi-notice-link");
@@ -784,7 +813,6 @@
         banner.classList.remove("show");
       }
 
-      // Estado y ubicación
       const mode = state.statusMode || "soon";
       let st = STATUS_MAP[mode] || STATUS_MAP.soon;
       if (mode === "active") {
@@ -803,7 +831,6 @@
       document.getElementById("oofi-buzon-link").href = state.buzonUrl || "#";
       document.getElementById("oofi-cal-link").href = state.calendarUrl || "/calendario-2027";
 
-      // Grilla semanal
       const grid = document.getElementById("oofi-week-grid");
       grid.replaceChildren();
       DAYS.forEach(day => {
@@ -834,7 +861,6 @@
         grid.appendChild(card);
       });
 
-      // Excepciones
       const excWrap = document.getElementById("oofi-exc-wrap");
       const excList = document.getElementById("oofi-exc-list");
       excList.replaceChildren();
@@ -850,7 +876,6 @@
         excWrap.style.display = "none";
       }
 
-      // Trámites
       const tasksGrid = document.getElementById("oofi-tasks-grid");
       tasksGrid.replaceChildren();
       (state.tramites || []).forEach(t => {
@@ -952,37 +977,69 @@
       adminFormsRendered = true;
     }
 
-    const adminBox = document.getElementById("oofi-admin-box");
+    const adminBackdrop = document.getElementById("oofi-admin-backdrop");
     const adminUser = document.getElementById("oofi-admin-user");
     const adminStatus = document.getElementById("oofi-admin-status");
 
-    if (adminBox) {
+    function closeAdminModal() {
+      if (adminBackdrop) adminBackdrop.classList.remove("show");
+    }
+
+    function openAdminModal() {
+      const s = currentSession || (cd && typeof cd.getSession === "function" ? cd.getSession() : null);
+      if (!canEdit(s)) {
+        showToast("Solo Presidencia o Secretaría General pueden editar esta pestaña.");
+        return;
+      }
+      currentSession = s;
+      const info = getMemberInfo(s) || {};
+      if (adminUser) adminUser.textContent = `${info.name || "Conducción"} • ${info.area || info.role || "CD"}`;
+      renderAdminLists(true);
+      if (adminBackdrop) adminBackdrop.classList.add("show");
+    }
+
+    window.OASIS_OFICINA_EDITOR = {
+      open: openAdminModal,
+      close: closeAdminModal
+    };
+
+    if (adminBackdrop) {
       const markDirty = () => {
         adminDirty = true;
         if (adminStatus) adminStatus.textContent = "Cambios sin guardar";
       };
-      adminBox.addEventListener("input", markDirty);
-      adminBox.addEventListener("change", markDirty);
+      adminBackdrop.addEventListener("input", markDirty);
+      adminBackdrop.addEventListener("change", markDirty);
     }
 
     function syncSessionUI(session) {
       currentSession = session || null;
-      if (canEdit(currentSession)) {
-        const info = currentSession.member || currentSession;
-        adminBox.classList.add("show");
-        adminBox.style.display = "block";
-        adminUser.textContent = `${info.name || "Conducción"} (${info.area || info.role || "CD"})`;
-        if (!adminFormsRendered) renderAdminLists(true);
-      } else {
-        adminBox.classList.remove("show");
-        adminBox.style.display = "none";
+      if (!canEdit(currentSession)) {
+        closeAdminModal();
         adminFormsRendered = false;
         adminDirty = false;
+      } else if (adminBackdrop && adminBackdrop.classList.contains("show")) {
+        const info = getMemberInfo(currentSession) || {};
+        if (adminUser) adminUser.textContent = `${info.name || "Conducción"} • ${info.area || info.role || "CD"}`;
+        renderAdminLists(true);
       }
     }
 
-    window.addEventListener("oasis:session-change", (e) => syncSessionUI(e.detail || detectExistingSession()));
-    window.addEventListener("storage", () => syncSessionUI(detectExistingSession()));
+    if (cd && typeof cd.onSessionChange === "function") {
+      cd.onSessionChange((s) => syncSessionUI(s), { immediate: true });
+    } else {
+      syncSessionUI(null);
+    }
+
+    window.addEventListener("oasis:open-oficina-editor", openAdminModal);
+    window.addEventListener("oasis:open-page-editor", (e) => {
+      if (e.detail && e.detail.slug === "calendario-de-oficina") openAdminModal();
+    });
+
+    document.getElementById("oofi-admin-close")?.addEventListener("click", closeAdminModal);
+    document.getElementById("oofi-admin-close-btn")?.addEventListener("click", closeAdminModal);
+    adminBackdrop?.addEventListener("click", (e) => { if (e.target === adminBackdrop) closeAdminModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAdminModal(); });
 
     document.querySelectorAll("#oofi-subtabs .oofi-subtab").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1008,7 +1065,7 @@
             action,
             module: "oficina",
             memberId: getMemberId(currentSession),
-            pin: currentSession.pin || "",
+            pin: getPin(currentSession),
             data: state,
             ...(extra || {})
           })
@@ -1131,7 +1188,6 @@
     } catch (_) {}
 
     renderAll();
-    syncSessionUI(detectExistingSession());
     fetchOffice();
 
     document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchOffice(); });
