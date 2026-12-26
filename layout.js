@@ -480,6 +480,107 @@
       .oasis-a11y-btn:hover { border-color: var(--oh-burgundy); color: var(--oh-burgundy); }
       .oasis-a11y-btn.active { background: var(--oh-burgundy); color: #ffffff; border-color: var(--oh-burgundy); }
 
+      /* ===== MODAL GENÉRICO FLOTANTE DE EDICIÓN (TODAS LAS PESTAÑAS) ===== */
+      .oasis-modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.68);
+        z-index: 9998;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .oasis-modal-backdrop.show { display: flex; }
+      .oasis-modal-box {
+        background: #ffffff;
+        border-radius: 20px;
+        width: 100%;
+        max-width: 880px;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        text-align: left;
+      }
+      .oasis-modal-box * { box-sizing: border-box; }
+      .oasis-modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        background: #fdf2f3;
+        flex-shrink: 0;
+      }
+      .oasis-modal-head h2 {
+        margin: 0;
+        font-family: "Outfit", sans-serif;
+        font-size: 1.12rem;
+        font-weight: 800;
+        color: #7a0e19;
+      }
+      .oasis-modal-close {
+        min-width: 40px;
+        min-height: 40px;
+        border: 0;
+        background: transparent;
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #1c1e21;
+        cursor: pointer;
+        line-height: 1;
+        border-radius: 8px;
+      }
+      .oasis-modal-close:hover { background: rgba(122, 14, 25, 0.08); }
+      .oasis-modal-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 20px;
+        background: #ffffff;
+      }
+      .oasis-modal-foot {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 20px;
+        border-top: 1px solid #e5e7eb;
+        background: #f8f9fa;
+        flex-shrink: 0;
+        min-width: 0;
+      }
+      .oasis-modal-save-btn {
+        position: relative;
+        z-index: 3;
+        flex: 0 0 auto;
+        display: inline-flex !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.86rem;
+        cursor: pointer;
+        background: #7a0e19;
+        color: #ffffff;
+        border: 1.5px solid #7a0e19;
+      }
+      .oasis-modal-save-btn.is-green {
+        background: #0d6355;
+        border-color: #0d6355;
+        color: #ffffff;
+      }
+
       /* ===== MODAL LOGIN COMISIÓN DIRECTIVA ===== */
       .oasis-cd-backdrop {
         position: fixed;
@@ -1167,6 +1268,10 @@
     return canEdit(EXEC_IDS, session);
   }
 
+  function hasAnyCdSession(session = getSession()) {
+    return Number.isFinite(getMemberId(session));
+  }
+
   function emitSessionChange(session) {
     const normalized = normalizeSession(session);
     sessionListeners.forEach((fn) => {
@@ -1504,6 +1609,7 @@
     getPin,
     canEdit,
     isExec,
+    hasAnyCdSession,
     setSession,
     clearSession,
     onSessionChange,
@@ -1532,6 +1638,7 @@
   function detectPageFlags() {
     const slug = normalizePageSlug(window.location.pathname || "index.html");
     return {
+      slug,
       isInicio:
         slug === "index" ||
         slug === "" ||
@@ -1567,17 +1674,9 @@
 
   function updateEditPageButton(session) {
     if (!editPageBtn) return;
-    const p = detectPageFlags();
-    const allowed =
-      (p.isInicio && canEdit(EXEC_IDS, session)) ||
-      (p.isAsamblea && canEdit(ASAMBLEA_EDITORS, session)) ||
-      (p.isNoticias && canEdit(NOTICIAS_EDITORS, session)) ||
-      (p.isVotAsamblea && canEdit(EXEC_IDS, session)) ||
-      (p.isVotCd && canEdit(EXEC_IDS, session)) ||
-      (p.isActas && canEdit(ACTAS_EDITORS, session)) ||
-      (p.isBuzon && canEdit(BUZON_VIEWERS, session)) ||
-      (p.isFeria && canEdit(FERIA_VIEWERS, session)) ||
-      (p.isCalendario && canEdit(CALENDARIO_EDITORS, session));
+    // El lápiz aparece en todas las pestañas cuando hay sesión activa de CD.
+    // Los permisos finos por módulo se validan al guardar o dentro de cada editor.
+    const allowed = hasAnyCdSession(session);
     editPageBtn.classList.toggle("is-allowed", allowed);
     editPageBtn.style.display = allowed ? "inline-flex" : "none";
   }
@@ -1625,79 +1724,42 @@
     }
   }
 
+  function tryOpenEditor(editorObj, eventName) {
+    if (editorObj && typeof editorObj.open === "function") {
+      editorObj.open();
+      return true;
+    }
+    window.dispatchEvent(new CustomEvent(eventName, { detail: { session: getSession() } }));
+    return false;
+  }
+
   if (editPageBtn) {
     editPageBtn.addEventListener("click", () => {
+      const session = getSession();
+      if (!hasAnyCdSession(session)) {
+        openCdModal();
+        return;
+      }
       const p = detectPageFlags();
-      if (p.isInicio) {
-        if (window.OASIS_INICIO_EDITOR && typeof window.OASIS_INICIO_EDITOR.open === "function") {
-          window.OASIS_INICIO_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-inicio-editor"));
-        }
-        return;
-      }
-      if (p.isAsamblea) {
-        if (window.OASIS_ASSEMBLY_EDITOR && typeof window.OASIS_ASSEMBLY_EDITOR.open === "function") {
-          window.OASIS_ASSEMBLY_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-assembly-editor"));
-        }
-        return;
-      }
-      if (p.isNoticias) {
-        if (window.OASIS_NOTICIAS_EDITOR && typeof window.OASIS_NOTICIAS_EDITOR.open === "function") {
-          window.OASIS_NOTICIAS_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-noticias-editor"));
-        }
-        return;
-      }
-      if (p.isVotAsamblea) {
-        if (window.OASIS_VOT_ASAMBLEA_EDITOR && typeof window.OASIS_VOT_ASAMBLEA_EDITOR.open === "function") {
-          window.OASIS_VOT_ASAMBLEA_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-vot-asamblea-editor"));
-        }
-        return;
-      }
-      if (p.isVotCd) {
-        if (window.OASIS_VOT_CD_EDITOR && typeof window.OASIS_VOT_CD_EDITOR.open === "function") {
-          window.OASIS_VOT_CD_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-vot-cd-editor"));
-        }
-        return;
-      }
-      if (p.isActas) {
-        if (window.OASIS_ACTAS_EDITOR && typeof window.OASIS_ACTAS_EDITOR.open === "function") {
-          window.OASIS_ACTAS_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-actas-editor"));
-        }
-        return;
-      }
-      if (p.isBuzon) {
-        if (window.OASIS_BUZON_PANEL && typeof window.OASIS_BUZON_PANEL.open === "function") {
-          window.OASIS_BUZON_PANEL.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-buzon-panel"));
-        }
-        return;
-      }
-      if (p.isFeria) {
-        if (window.OASIS_FERIA_PANEL && typeof window.OASIS_FERIA_PANEL.open === "function") {
-          window.OASIS_FERIA_PANEL.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-feria-panel"));
-        }
-        return;
-      }
-      if (p.isCalendario) {
-        if (window.OASIS_CAL_2027_EDITOR && typeof window.OASIS_CAL_2027_EDITOR.open === "function") {
-          window.OASIS_CAL_2027_EDITOR.open();
-        } else {
-          window.dispatchEvent(new CustomEvent("oasis:open-cal-2027-editor"));
-        }
+      let handled = false;
+      if (p.isInicio) handled = tryOpenEditor(window.OASIS_INICIO_EDITOR, "oasis:open-inicio-editor");
+      else if (p.isAsamblea) handled = tryOpenEditor(window.OASIS_ASSEMBLY_EDITOR, "oasis:open-assembly-editor");
+      else if (p.isNoticias) handled = tryOpenEditor(window.OASIS_NOTICIAS_EDITOR, "oasis:open-noticias-editor");
+      else if (p.isVotAsamblea) handled = tryOpenEditor(window.OASIS_VOT_ASAMBLEA_EDITOR, "oasis:open-vot-asamblea-editor");
+      else if (p.isVotCd) handled = tryOpenEditor(window.OASIS_VOT_CD_EDITOR, "oasis:open-vot-cd-editor");
+      else if (p.isActas) handled = tryOpenEditor(window.OASIS_ACTAS_EDITOR, "oasis:open-actas-editor");
+      else if (p.isBuzon) handled = tryOpenEditor(window.OASIS_BUZON_PANEL, "oasis:open-buzon-panel");
+      else if (p.isFeria) handled = tryOpenEditor(window.OASIS_FERIA_PANEL, "oasis:open-feria-panel");
+      else if (p.isCalendario) handled = tryOpenEditor(window.OASIS_CAL_2027_EDITOR, "oasis:open-cal-2027-editor");
+
+      window.dispatchEvent(
+        new CustomEvent("oasis:open-page-editor", {
+          detail: { slug: p.slug, session, member: getMemberInfo(session), handled },
+        })
+      );
+
+      if (!handled && !p.isInicio && !p.isAsamblea && !p.isNoticias && !p.isVotAsamblea && !p.isVotCd && !p.isActas && !p.isBuzon && !p.isFeria && !p.isCalendario) {
+        showToast("Esta pestaña aún no tiene panel flotante migrado.");
       }
     });
   }
