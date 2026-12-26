@@ -34,6 +34,25 @@
   .oest-sec-soft { background: var(--oasis-soft); }
   .oest-sec-dark { background: var(--oasis-dark); color: #ffffff; }
 
+  /* BANNER REFORMA ESTATUTARIA */
+  .oest-reforma-banner {
+    display: none;
+    background: #fef3c7;
+    border-bottom: 1px solid #fcd34d;
+    color: #78350f;
+    padding: 14px 24px;
+  }
+  .oest-reforma-banner.show { display: block; }
+  .oest-reforma-inner {
+    max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 12px; font-size: 0.92rem;
+  }
+  .oest-reforma-badge {
+    display: inline-block; background: #b45309; color: #fff; font-size: 0.72rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 10px; border-radius: 999px; margin-right: 8px;
+  }
+
   /* HERO */
   .oest-hero {
     width: 100%;
@@ -96,7 +115,7 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     border-radius: 10px; font-weight: 700; text-decoration: none;
     padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
-    border: 1.5px solid transparent; cursor: pointer;
+    border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
   }
   .oest-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
   .oest-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
@@ -104,6 +123,9 @@
   .oest-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
   .oest-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
   .oest-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
+  .oest-btn-sm { padding: 6px 12px; font-size: 0.78rem; border-radius: 8px; }
+  .oest-btn-danger { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+  .oest-btn-danger:hover { background: #fecaca; }
 
   /* ENCABEZADOS */
   .oest-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
@@ -121,11 +143,15 @@
   .oest-card {
     background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
     border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
-    text-align: left;
+    text-align: left; position: relative;
   }
   .oest-card.green { border-top-color: var(--oasis-green); }
   .oest-card h3 { margin: 0 0 8px 0; font-size: 1.12rem; font-weight: 800; color: var(--oasis-text); }
   .oest-card p { margin: 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
+  .oest-clave-edit {
+    position: absolute; top: 12px; right: 12px; background: #f3f4f6; border: 1px solid #e5e7eb;
+    border-radius: 8px; padding: 4px 8px; font-size: 0.78rem; cursor: pointer;
+  }
 
   /* LECTOR INTERACTIVO (ESTATUTO Y ACTAS) */
   .oest-reader-controls {
@@ -156,11 +182,12 @@
   .oest-art-item.hidden { display: none; }
   .oest-art-header {
     width: 100%; background: transparent; border: 0; padding: 16px 20px; text-align: left;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; font-family: inherit;
   }
   .oest-art-meta { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--oasis-burgundy); display: block; margin-bottom: 2px; }
   .oest-art-title { font-family: "Outfit", sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--oasis-text); }
-  .oest-art-icon { font-size: 1.25rem; color: var(--oasis-green); font-weight: 800; transition: transform 0.2s ease; flex-shrink: 0; }
+  .oest-art-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .oest-art-icon { font-size: 1.25rem; color: var(--oasis-green); font-weight: 800; transition: transform 0.2s ease; flex-shrink: 0; margin-left: 4px; }
   .oest-art-item.open .oest-art-icon { transform: rotate(45deg); }
   .oest-art-body {
     max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
@@ -245,6 +272,68 @@
 
   .oest-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
   .oest-copy-link { background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
+
+  /* MODAL HUB DE EDICIÓN CD */
+  .oest-cd-backdrop {
+    display: none; position: fixed; inset: 0;
+    background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    z-index: 9997; align-items: center; justify-content: center; padding: 18px;
+  }
+  .oest-cd-backdrop.open { display: flex; }
+  .oest-cd-modal {
+    background: #fff; border-top: 5px solid var(--oasis-burgundy); border-radius: 20px;
+    width: 100%; max-width: 720px; max-height: 90vh; display: flex; flex-direction: column;
+    overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: left;
+  }
+  .oest-cd-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 16px 22px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3; flex-shrink: 0;
+  }
+  .oest-cd-tag {
+    background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+  }
+  .oest-cd-close {
+    border: 0; background: transparent; font-size: 1.5rem; font-weight: 800;
+    color: var(--oasis-text); cursor: pointer; line-height: 1; padding: 4px 8px;
+  }
+  .oest-cd-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 22px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  }
+  .oest-cd-action-card {
+    background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 14px;
+    padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    text-align: left; cursor: pointer; font-family: inherit; transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .oest-cd-action-card:hover { border-color: var(--oasis-burgundy); transform: translateY(-2px); }
+  .oest-cd-action-card strong { font-size: 0.96rem; color: var(--oasis-text); }
+  .oest-cd-action-card span { font-size: 0.82rem; color: var(--oasis-muted); line-height: 1.4; }
+  .oest-cd-foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 14px 22px; border-top: 1px solid var(--oasis-border); background: #f8f9fa; flex-shrink: 0;
+  }
+
+  /* MODAL FORMULARIO */
+  .oest-modal-bg {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9998;
+  }
+  .oest-modal-bg.open { display: flex; }
+  .oest-modal {
+    width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+    background: #fff; border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
+    padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: left;
+  }
+  .oest-modal h3 { margin: 0 0 14px 0; font-size: 1.25rem; color: var(--oasis-text); }
+  .oest-field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--oasis-text); margin: 10px 0 4px; }
+  .oest-field {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+    font-family: inherit; font-size: 0.9rem; background: #f9fafb;
+  }
+  .oest-field:focus { outline: none; border-color: var(--oasis-burgundy); background: #fff; }
+  .oest-modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
   .oest-toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
@@ -259,11 +348,22 @@
     .oest-grid-4, .oest-grid-3, .oest-bal-summary { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
-    .oest-grid-4, .oest-grid-3, .oest-grid-2, .oest-bal-summary { grid-template-columns: 1fr; }
+    .oest-grid-4, .oest-grid-3, .oest-grid-2, .oest-bal-summary, .oest-cd-body { grid-template-columns: 1fr; }
   }
 </style>
 
 <div class="oasis-est-full">
+  <!-- BANNER REFORMA ESTATUTARIA -->
+  <div class="oest-reforma-banner" id="oest-reforma-banner">
+    <div class="oest-reforma-inner">
+      <div>
+        <span class="oest-reforma-badge">Reforma en curso</span>
+        <strong id="oest-reforma-text"></strong>
+      </div>
+      <a href="#" id="oest-reforma-link" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-burgundy oest-btn-sm" style="display:none;">Ver proyecto / Aportar</a>
+    </div>
+  </div>
+
   <!-- HERO -->
   <section class="oest-hero">
     <div class="oest-container">
@@ -289,7 +389,7 @@
 
           <div class="oest-hero-btns">
             <a href="#lector-estatuto" class="oest-btn oest-btn-green">Leer Estatuto interactivo</a>
-            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-white-out">Descargar PDF oficial</a>
+            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view?usp=sharing" id="oest-pdf-top" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-white-out">Descargar PDF oficial</a>
           </div>
         </div>
 
@@ -317,24 +417,7 @@
         <h2 class="oest-title">El Estatuto en 4 claves</h2>
         <p class="oest-sub">Lo más importante para entender cómo funciona el Centro sin rodeos legales.</p>
       </div>
-      <div class="oest-grid-4">
-        <div class="oest-card">
-          <h3>👑 ¿Quién manda?</h3>
-          <p>La <strong>Asamblea General</strong> es la autoridad máxima: todos los estudiantes matriculados con voz y voto.</p>
-        </div>
-        <div class="oest-card green">
-          <h3>🗳️ ¿Cómo se vota?</h3>
-          <p>Delegados por voto directo de curso. Comisión Directiva por voto secreto, universal y sistema <strong>D'Hondt</strong>.</p>
-        </div>
-        <div class="oest-card">
-          <h3>💰 ¿De dónde sale la plata?</h3>
-          <p>Contribución voluntaria, eventos culturales/deportivos y concesiones de cantina y fotocopiadora (Art. 45º).</p>
-        </div>
-        <div class="oest-card green">
-          <h3>⚖️ ¿Quién controla?</h3>
-          <p>El <strong>Parlamento Estudiantil</strong> puede evaluar faltas y sanciones si un representante incumple el estatuto.</p>
-        </div>
-      </div>
+      <div class="oest-grid-4" id="oest-claves-grid"></div>
     </div>
   </section>
 
@@ -394,7 +477,6 @@
           </div>
         </div>
 
-        <!-- RESUMEN Y TABLA DE BALANCES -->
         <div class="oest-bal-summary">
           <div class="oest-bal-stat">
             <span>Total Ingresos Aprobados</span>
@@ -462,7 +544,6 @@
           <strong>Próxima sesión orgánica:</strong> <span id="oest-session-fecha"></span> — <span id="oest-session-temario"></span>
         </div>
 
-        <!-- BUSCADOR Y FILTRO DE ACTAS -->
         <div class="oest-reader-controls">
           <div class="oest-search-wrap">
             <span class="oest-search-icon">🔍</span>
@@ -507,11 +588,64 @@
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-burgundy" style="padding:14px 20px;">Mesa virtual de consultas (Buzón FTA)</a>
-          <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-white-out">Descargar Estatuto completo (PDF)</a>
+          <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view?usp=sharing" id="oest-pdf-bot" target="_blank" rel="noopener noreferrer" class="oest-btn oest-btn-white-out">Descargar Estatuto completo (PDF)</a>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- MODAL HUB DE EDICIÓN CD (ABIERTO DESDE EL LÁPIZ DEL HEADER) -->
+  <div class="oest-cd-backdrop" id="oest-cd-backdrop" role="dialog" aria-modal="true" aria-labelledby="oest-cd-title">
+    <div class="oest-cd-modal">
+      <div class="oest-cd-head">
+        <div>
+          <span class="oest-cd-tag">Modo Edición CD</span>
+          <strong style="margin-left:8px;" id="oest-cd-title">Estatuto y Transparencia</strong>
+          <div style="font-size:0.8rem; color:var(--oasis-muted); margin-top:2px;" id="oest-cd-user"></div>
+        </div>
+        <button type="button" class="oest-cd-close" id="oest-cd-close" aria-label="Cerrar panel de edición">×</button>
+      </div>
+
+      <div class="oest-cd-body">
+        <button type="button" class="oest-cd-action-card" id="oest-edit-reforma">
+          <strong>📣 Aviso de Reforma</strong>
+          <span>Activá o editá el banner de reforma estatutaria y su enlace.</span>
+        </button>
+        <button type="button" class="oest-cd-action-card" id="oest-add-art">
+          <strong>+ Agregar artículo</strong>
+          <span>Sumá un nuevo artículo o sección al lector interactivo.</span>
+        </button>
+        <button type="button" class="oest-cd-action-card" id="oest-edit-pdf">
+          <strong>📄 Link al PDF oficial</strong>
+          <span>Actualizá el enlace de descarga del Estatuto en PDF.</span>
+        </button>
+        <button type="button" class="oest-cd-action-card" id="oest-reset-default">
+          <strong>↺ Restaurar texto base</strong>
+          <span>Volvé al texto original de los Arts. 1º al 64º si querés empezar de cero.</span>
+        </button>
+      </div>
+
+      <div class="oest-cd-foot">
+        <span style="font-size:0.82rem; color:var(--oasis-muted);" id="oest-cd-status">Sincronizado</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="oest-btn oest-btn-sm" id="oest-cd-close-btn" style="background:#f3f4f6; color:#374151;">Cerrar</button>
+          <button type="button" class="oest-btn oest-btn-green oest-btn-sm" id="oest-save-all">💾 Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GENÉRICO DE EDICIÓN -->
+  <div class="oest-modal-bg" id="oest-modal-bg" role="dialog" aria-modal="true">
+    <div class="oest-modal">
+      <h3 id="oest-modal-title">Editar</h3>
+      <div id="oest-modal-body"></div>
+      <div class="oest-modal-footer">
+        <button type="button" class="oest-btn oest-btn-sm" id="oest-modal-cancel" style="background:#f3f4f6; color:#374151;">Cancelar</button>
+        <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="oest-modal-ok">Aplicar</button>
+      </div>
+    </div>
+  </div>
 
   <div class="oest-toast" id="oest-toast">¡Copiado!</div>
 </div>
@@ -520,9 +654,49 @@
 <script src="layout.js"></script>
 <script>
   (function () {
+    const cd = window.oasisCD || {};
     const WHATSAPP_NUMBER = "+54 9 351 786-8570";
-    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const API_URL = cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
+    const ESTATUTO_STORAGE_KEY = "oasis_estatuto_v1";
+    const ALLOWED_EDITORS = [101, 102, 103];
     const POLL_MS = 15000;
+
+    const DEFAULT_ARTICULOS = [
+      { t: "1", cap: "Título 1º • Cap. Primero y Segundo", num: "Arts. 1º al 3º", title: "Constitución, Fines y Limitaciones", body: "Art. 1º: Constitúyese el CEFTA de la UPC, único representante de todos los estudiantes de la FTA.\nArt. 2º: Fines: desarrollo integral, unión y convivencia democrática, actividades culturales/deportivas/académicas, defensa de derechos, cogobierno participativo, igualdad de oportunidades, diversidades y equidad de género, y formación ambiental.\nArt. 3º: Limitaciones: no puede adscribirse a ideologías que impliquen discriminación o afecten la pluralidad, igualdad ante la ley o derecho al disenso." },
+      { t: "2", cap: "Título 2º • Cap. Tercero", num: "Art. 4º", title: "Órganos de gobierno del CEFTA", body: "Regirán al CEFTA:\na) La Asamblea General.\nb) Cuerpo de Delegados.\nc) Comisión Directiva." },
+      { t: "2", cap: "Título 2º • Cap. Cuarto", num: "Arts. 5º al 12º", title: "Asamblea General (Ordinaria y Extraordinaria)", body: "Art. 5º-6º: Compuesta por todos los estudiantes matriculados con voz y voto. Es la autoridad máxima. Preside Presidencia (o Secretaría General).\nArt. 7º-9º (Ordinaria): Una vez por semestre, aviso con 10 días hábiles. Quórum: 10% del alumnado (15 min después, con presentes). Mayoría simple.\nArt. 10º-12º (Extraordinaria): Convocada por mitad+1 del Cuerpo de Delegados, Comisión Directiva o autoridad institucional (5 días hábiles antes). Quórum: 10% + 1 delegado por curso en primera convocatoria; presentes en segunda." },
+      { t: "2", cap: "Título 2º • Cap. Quinto", num: "Arts. 13º al 19º", title: "Cuerpo de Delegados", body: "Art. 13º: 1 delegado titular y 1 suplente por curso.\nArt. 14º: Convocar Asamblea, proponer reformas estatutarias, asesorar a CD, revocar delegados (2/3 del curso), convocar Parlamento Estudiantil.\nArt. 15º-17º: Quórum mínimo de 10 delegados. Preside Sec. General (luego Presidencia, luego Asuntos Estudiantiles). Mayoría simple.\nArt. 18º-19º: Representar al curso y ser nexo con el CEFTA. Caduca a las 4 inasistencias o al fin del mandato." },
+      { t: "2", cap: "Título 2º • Cap. Sexto", num: "Arts. 20º al 31º", title: "Comisión Directiva y Secretarías", body: "Art. 20º: Presidente/a, Sec. General, Asuntos Estudiantiles, Recreación y Cultura, Ambiente, Finanzas, Prensa y Difusión, y Actas.\nArt. 21º-23º: Sesiona ordinariamente 1 vez al mes. Quórum: mitad más uno.\nArt. 24º-31º: Define funciones específicas de Presidencia, Sec. General, Asuntos Estudiantiles, Recreación y Cultura, Ambiente, Finanzas (administración y balance), Prensa y Difusión, y Actas (labrar y firmar actas, orden de la palabra y cómputo de votos)." },
+      { t: "3", cap: "Título 3º • Cap. Séptimo", num: "Arts. 32º al 38º", title: "Elecciones (Delegados y Comisión Directiva)", body: "Art. 32º: Delegados elegidos por voto directo y simple mayoría (convocatoria dentro de los 10 días hábiles del inicio de clases).\nArt. 33º: Comisión Directiva elegida por voto directo, secreto y universal. Lista completa. Presidencia y Sec. General para mayoría simple; 6 secretarías por sistema D'Hondt.\nArt. 34º-35º: Oficialización ante Junta Electoral 15 días hábiles antes. Requisitos: ser estudiante matriculado, presentar todos los cargos con al menos 1 subsecretario por secretaría, y 4 carreras mínimo (obligatoriamente Lic. en Turismo).\nArt. 36º-38º: Voto individual y secreto, 1 día continuo. Propaganda hasta 24 hs antes. Escrutinio público." },
+      { t: "3", cap: "Título 3º • Cap. Octavo", num: "Arts. 39º al 40º", title: "Duración de mandatos y requisitos", body: "Art. 39º: Comisión Directiva y Cuerpo de Delegados duran 1 año, permitiéndose reelección.\nArt. 40º: Ser estudiante matriculado (CD y Asamblea) o regular del curso (Delegados)." },
+      { t: "3", cap: "Título 3º • Cap. Noveno", num: "Arts. 41º al 44º", title: "Junta Electoral", body: "Organiza, fiscaliza comicios, oficializa listas y proclama autoridades. Integrada por 1 miembro de CD (preside), 3 del Cuerpo de Delegados y 1 por cada lista. Puede convocar docentes veedores." },
+      { t: "4", cap: "Título 4º", num: "Art. 45º", title: "Patrimonio y Constitución de Fondos", body: "Los fondos se recaudan por: a) contribución mensual voluntaria, b) festivales, peñas, campeonatos y actividades, c) concesión de cantina, d) fotocopiadora, e) todo medio lícito." },
+      { t: "5", cap: "Título 5º", num: "Arts. 46º al 48º", title: "Reforma del Estatuto", body: "Se puede reformar total o parcialmente a solicitud de CD o Cuerpo de Delegados (aprobado por simple mayoría del cuerpo solicitante). La resolución definitiva corresponde a la Asamblea General." },
+      { t: "6", cap: "Título 6º • Cap. Décimo", num: "Arts. 49º al 57º", title: "Parlamento Estudiantil", body: "Integrado por estudiantes no pertenecientes al CEFTA y 1 delegado por curso o 3 en general. Sesiones públicas salvo mayoría simple. Quórum: 40% en 1ra convocatoria, 20% a los 20 min, y presentes a los 15 min." },
+      { t: "6", cap: "Título 6º • Cap. Décimo Primero", num: "Arts. 58º al 64º", title: "Sanciones y Procedimiento", body: "Cualquier miembro que incumpla el estatuto puede ser sancionado con separación temporal o definitiva. Puede iniciarse por denuncia escrita de un estudiante o de oficio. Plazo máximo de pronunciamiento: 72 hs." }
+    ];
+
+    const DEFAULT_CLAVES = [
+      { title: "👑 ¿Quién manda?", text: "La Asamblea General es la autoridad máxima: todos los estudiantes matriculados con voz y voto." },
+      { title: "🗳️ ¿Cómo se vota?", text: "Delegados por voto directo de curso. Comisión Directiva por voto secreto, universal y sistema D'Hondt." },
+      { title: "💰 ¿De dónde sale la plata?", text: "Contribución voluntaria, eventos culturales/deportivos y concesiones de cantina y fotocopiadora (Art. 45º)." },
+      { title: "⚖️ ¿Quién controla?", text: "El Parlamento Estudiantil puede evaluar faltas y sanciones si un representante incumple el estatuto." }
+    ];
+
+    const DEFAULT_STATE = {
+      pdfUrl: "https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view?usp=sharing",
+      reforma: {
+        active: false,
+        text: "Estamos trabajando en el proyecto de reforma del Estatuto del CEFTA. ¡Enviá tus propuestas!",
+        link: ""
+      },
+      claves: DEFAULT_CLAVES,
+      articulos: DEFAULT_ARTICULOS
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let isEditor = false;
+    let modalSaveHandler = null;
 
     const toast = document.getElementById("oest-toast");
     let toastTimer;
@@ -538,6 +712,13 @@
         navigator.clipboard.writeText(text).then(() => showToast(msg));
       }
     }
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     // Estado de oficina
     const now = new Date();
@@ -551,51 +732,375 @@
       else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
     }
 
-    // Base de datos del Estatuto Completo (Títulos 1º al 6º)
-    const ARTICULOS = [
-      { t: "1", cap: "Título 1º • Cap. Primero y Segundo", num: "Arts. 1º al 3º", title: "Constitución, Fines y Limitaciones", body: "Art. 1º: Constitúyese el CEFTA de la UPC, único representante de todos los estudiantes de la FTA.\nArt. 2º: Fines: desarrollo integral, unión y convivencia democrática, actividades culturales/deportivas/académicas, defensa de derechos, cogobierno participativo, igualdad de oportunidades, diversidades y equidad de género, y formación ambiental.\nArt. 3º: Limitaciones: no puede adscribirse a ideologías que impliquen discriminación o afecten la pluralidad, igualdad ante la ley o derecho al disenso." },
-      { t: "2", cap: "Título 2º • Cap. Tercero", num: "Art. 4º", title: "Órganos de gobierno del CEFTA", body: "Regirán al CEFTA:\na) La Asamblea General.\nb) Cuerpo de Delegados.\nc) Comisión Directiva." },
-      { t: "2", cap: "Título 2º • Cap. Cuarto", num: "Arts. 5º al 12º", title: "Asamblea General (Ordinaria y Extraordinaria)", body: "Art. 5º-6º: Compuesta por todos los estudiantes matriculados con voz y voto. Es la autoridad máxima. Preside Presidencia (o Secretaría General).\nArt. 7º-9º (Ordinaria): Una vez por semestre, aviso con 10 días hábiles. Quórum: 10% del alumnado (15 min después, con presentes). Mayoría simple.\nArt. 10º-12º (Extraordinaria): Convocada por mitad+1 del Cuerpo de Delegados, Comisión Directiva o autoridad institucional (5 días hábiles antes). Quórum: 10% + 1 delegado por curso en primera convocatoria; presentes en segunda." },
-      { t: "2", cap: "Título 2º • Cap. Quinto", num: "Arts. 13º al 19º", title: "Cuerpo de Delegados", body: "Art. 13º: 1 delegado titular y 1 suplente por curso.\nArt. 14º: Convocar Asamblea, proponer reformas estatutarias, asesorar a CD, revocar delegados (2/3 del curso), convocar Parlamento Estudiantil.\nArt. 15º-17º: Quórum mínimo de 10 delegados. Preside Sec. General (luego Presidencia, luego Asuntos Estudiantiles). Mayoría simple.\nArt. 18º-19º: Representar al curso y ser nexo con el CEFTA. Caduca a las 4 inasistencias o al fin del mandato." },
-      { t: "2", cap: "Título 2º • Cap. Sexto", num: "Arts. 20º al 31º", title: "Comisión Directiva y Secretarías", body: "Art. 20º: Presidente/a, Sec. General, Asuntos Estudiantiles, Recreación y Cultura, Ambiente, Finanzas, Prensa y Difusión, y Actas.\nArt. 21º-23º: Sesiona ordinariamente 1 vez al mes. Quórum: mitad más uno.\nArt. 24º-31º: Define funciones específicas de Presidencia, Sec. General, Asuntos Estudiantiles, Recreación y Cultura, Ambiente, Finanzas (administración y balance), Prensa y Difusión, y Actas (labrar y firmar actas, orden de la palabra y cómputo de votos)." },
-      { t: "3", cap: "Título 3º • Cap. Séptimo", num: "Arts. 32º al 38º", title: "Elecciones (Delegados y Comisión Directiva)", body: "Art. 32º: Delegados elegidos por voto directo y simple mayoría (convocatoria dentro de los 10 días hábiles del inicio de clases).\nArt. 33º: Comisión Directiva elegida por voto directo, secreto y universal. Lista completa. Presidencia y Sec. General para mayoría simple; 6 secretarías por sistema D'Hondt.\nArt. 34º-35º: Oficialización ante Junta Electoral 15 días hábiles antes. Requisitos: ser estudiante matriculado, presentar todos los cargos con al menos 1 subsecretario por secretaría, y 4 carreras mínimo (obligatoriamente Lic. en Turismo).\nArt. 36º-38º: Voto individual y secreto, 1 día continuo. Propaganda hasta 24 hs antes. Escrutinio público." },
-      { t: "3", cap: "Título 3º • Cap. Octavo", num: "Arts. 39º al 40º", title: "Duración de mandatos y requisitos", body: "Art. 39º: Comisión Directiva y Cuerpo de Delegados duran 1 año, permitiéndose reelección.\nArt. 40º: Ser estudiante matriculado (CD y Asamblea) o regular del curso (Delegados)." },
-      { t: "3", cap: "Título 3º • Cap. Noveno", num: "Arts. 41º al 44º", title: "Junta Electoral", body: "Organiza, fiscaliza comicios, oficializa listas y proclama autoridades. Integrada por 1 miembro de CD (preside), 3 del Cuerpo de Delegados y 1 por cada lista. Puede convocar docentes veedores." },
-      { t: "4", cap: "Título 4º", num: "Art. 45º", title: "Patrimonio y Constitución de Fondos", body: "Los fondos se recaudan por: a) contribución mensual voluntaria, b) festivales, peñas, campeonatos y actividades, c) concesión de cantina, d) fotocopiadora, e) todo medio lícito." },
-      { t: "5", cap: "Título 5º", num: "Arts. 46º al 48º", title: "Reforma del Estatuto", body: "Se puede reformar total o parcialmente a solicitud de CD o Cuerpo de Delegados (aprobado por simple mayoría del cuerpo solicitante). La resolución definitiva corresponde a la Asamblea General." },
-      { t: "6", cap: "Título 6º • Cap. Décimo", num: "Arts. 49º al 57º", title: "Parlamento Estudiantil", body: "Integrado por estudiantes no pertenecientes al CEFTA y 1 delegado por curso o 3 en general. Sesiones públicas salvo mayoría simple. Quórum: 40% en 1ra convocatoria, 20% a los 20 min, y presentes a los 15 min." },
-      { t: "6", cap: "Título 6º • Cap. Décimo Primero", num: "Arts. 58º al 64º", title: "Sanciones y Procedimiento", body: "Cualquier miembro que incumpla el estatuto puede ser sancionado con separación temporal o definitiva. Puede iniciarse por denuncia escrita de un estudiante o de oficio. Plazo máximo de pronunciamiento: 72 hs." }
-    ];
+    // ============================================================
+    // RENDER DEL ESTATUTO, CLAVES Y BANNER DE REFORMA
+    // ============================================================
+    function renderReformaBanner() {
+      const banner = document.getElementById("oest-reforma-banner");
+      const rText = document.getElementById("oest-reforma-text");
+      const rLink = document.getElementById("oest-reforma-link");
+      if (!banner || !rText) return;
+      if (state.reforma?.active && state.reforma.text) {
+        banner.classList.add("show");
+        rText.textContent = state.reforma.text;
+        if (state.reforma.link) {
+          rLink.href = state.reforma.link;
+          rLink.style.display = "inline-flex";
+        } else {
+          rLink.style.display = "none";
+        }
+      } else {
+        banner.classList.remove("show");
+      }
+    }
+
+    function renderPdfLinks() {
+      const url = state.pdfUrl || DEFAULT_STATE.pdfUrl;
+      const top = document.getElementById("oest-pdf-top");
+      const bot = document.getElementById("oest-pdf-bot");
+      if (top) top.href = url;
+      if (bot) bot.href = url;
+    }
+
+    function renderClaves() {
+      const grid = document.getElementById("oest-claves-grid");
+      if (!grid) return;
+      grid.innerHTML = (state.claves || DEFAULT_CLAVES).map((c, idx) => `
+        <div class="oest-card ${idx % 2 === 1 ? "green" : ""}">
+          ${isEditor ? `<button type="button" class="oest-clave-edit" data-edit-clave="${idx}" title="Editar clave">✏️</button>` : ""}
+          <h3>${esc(c.title)}</h3>
+          <p>${esc(c.text)}</p>
+        </div>
+      `).join("");
+      if (isEditor) {
+        grid.querySelectorAll("[data-edit-clave]").forEach(btn => {
+          btn.addEventListener("click", () => openClaveModal(Number(btn.dataset.editClave)));
+        });
+      }
+    }
 
     const listEl = document.getElementById("oest-articles-list");
-    function renderArticles(filterTitulo = "all", query = "") {
+    let currentTitulo = "all";
+    const searchInput = document.getElementById("oest-search");
+
+    function renderArticles(filterTitulo = currentTitulo, query = (searchInput ? searchInput.value : "")) {
       if (!listEl) return;
       const q = query.trim().toLowerCase();
       listEl.innerHTML = "";
-      ARTICULOS.forEach((a, idx) => {
+      let count = 0;
+
+      (state.articulos || []).forEach((a, idx) => {
         const matchT = filterTitulo === "all" || a.t === filterTitulo;
         const matchQ = !q || (a.title + " " + a.num + " " + a.cap + " " + a.body).toLowerCase().includes(q);
         if (!matchT || !matchQ) return;
+        count++;
+
         const div = document.createElement("div");
-        div.className = "oest-art-item" + (q ? " open" : (idx === 0 ? " open" : ""));
+        div.className = "oest-art-item" + (q ? " open" : (idx === 0 && filterTitulo === "all" ? " open" : ""));
         div.innerHTML = `
           <button type="button" class="oest-art-header">
             <div>
-              <span class="oest-art-meta">${a.cap} • ${a.num}</span>
-              <span class="oest-art-title">${a.title}</span>
+              <span class="oest-art-meta">${esc(a.cap)} • ${esc(a.num)}</span>
+              <span class="oest-art-title">${esc(a.title)}</span>
             </div>
-            <span class="oest-art-icon">+</span>
+            <div class="oest-art-actions">
+              ${isEditor ? `
+                <span class="oest-btn oest-btn-sm" data-edit-art="${idx}" style="background:#f3f4f6; color:#1c1e21;">✏️</span>
+                <span class="oest-btn oest-btn-danger oest-btn-sm" data-del-art="${idx}">🗑️</span>
+              ` : ""}
+              <span class="oest-art-icon">+</span>
+            </div>
           </button>
-          <div class="oest-art-body">${a.body}</div>
+          <div class="oest-art-body">${esc(a.body)}</div>
         `;
-        div.querySelector(".oest-art-header").addEventListener("click", () => div.classList.toggle("open"));
+        div.querySelector(".oest-art-header").addEventListener("click", (e) => {
+          if (e.target.closest("[data-edit-art]") || e.target.closest("[data-del-art]")) return;
+          div.classList.toggle("open");
+        });
+        if (isEditor) {
+          div.querySelector("[data-edit-art]")?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openArticleModal(idx);
+          });
+          div.querySelector("[data-del-art]")?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.articulos.splice(idx, 1);
+            renderArticles();
+            const st = document.getElementById("oest-cd-status");
+            if (st) st.textContent = "Cambios sin guardar";
+            showToast("Artículo eliminado. Guardá desde el lápiz.");
+          });
+        }
         listEl.appendChild(div);
       });
-    }
-    renderArticles();
 
-    let currentTitulo = "all";
-    const searchInput = document.getElementById("oest-search");
+      if (count === 0) {
+        const empty = document.createElement("div");
+        empty.className = "oest-empty-msg";
+        empty.textContent = "No se encontraron artículos que coincidan con tu búsqueda.";
+        listEl.appendChild(empty);
+      }
+    }
+
+    function renderAllEstatuto() {
+      renderReformaBanner();
+      renderPdfLinks();
+      renderClaves();
+      renderArticles();
+    }
+
+    // ============================================================
+    // CARGA Y GUARDADO DE ESTATUTO
+    // ============================================================
+    function mergeState(raw) {
+      if (!raw || typeof raw !== "object") return;
+      state = {
+        pdfUrl: typeof raw.pdfUrl === "string" && raw.pdfUrl.trim() ? raw.pdfUrl.trim() : DEFAULT_STATE.pdfUrl,
+        reforma: { ...DEFAULT_STATE.reforma, ...(raw.reforma || {}) },
+        claves: Array.isArray(raw.claves) && raw.claves.length ? raw.claves : DEFAULT_CLAVES,
+        articulos: Array.isArray(raw.articulos) && raw.articulos.length ? raw.articulos : DEFAULT_ARTICULOS
+      };
+    }
+
+    async function loadEstatuto() {
+      try {
+        const cached = localStorage.getItem(ESTATUTO_STORAGE_KEY);
+        if (cached) mergeState(JSON.parse(cached));
+      } catch (_) {}
+      renderAllEstatuto();
+
+      try {
+        const res = await fetch(`${API_URL}?module=estatuto&_ts=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          const payload = json && (json.data || json);
+          if (payload && typeof payload === "object") {
+            mergeState(payload);
+            try { localStorage.setItem(ESTATUTO_STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+            renderAllEstatuto();
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function saveAll() {
+      try { localStorage.setItem(ESTATUTO_STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      const btn = document.getElementById("oest-save-all");
+      const statusEl = document.getElementById("oest-cd-status");
+      if (btn) { btn.disabled = true; btn.textContent = "Guardando..."; }
+      if (statusEl) statusEl.textContent = "Guardando...";
+      try {
+        const currentCd = window.oasisCD || cd;
+        const memberId = typeof currentCd.getMemberId === "function" ? currentCd.getMemberId() : NaN;
+        const pin = typeof currentCd.getPin === "function" ? currentCd.getPin() : "";
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_estatuto",
+            memberId,
+            pin,
+            data: state
+          })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.ok === false) {
+          if (statusEl) statusEl.textContent = "Guardado local";
+          showToast(json.error || "Guardado localmente.");
+        } else {
+          if (statusEl) statusEl.textContent = "Guardado ✓";
+          showToast("¡Reforma guardada en la nube!");
+        }
+      } catch (_) {
+        if (statusEl) statusEl.textContent = "Sin conexión API (local)";
+        showToast("Guardado localmente en este navegador.");
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "💾 Guardar cambios"; }
+      }
+    }
+
+    // ============================================================
+    // MODALES HUB + FORMULARIOS
+    // ============================================================
+    const cdBackdrop = document.getElementById("oest-cd-backdrop");
+    const cdUser = document.getElementById("oest-cd-user");
+
+    function closeCdHub() {
+      if (cdBackdrop) cdBackdrop.classList.remove("open");
+    }
+
+    function openCdHub() {
+      const currentCd = window.oasisCD || cd;
+      const allowed = Boolean(currentCd && typeof currentCd.canEdit === "function" && currentCd.canEdit(ALLOWED_EDITORS));
+      if (!allowed) {
+        showToast("No tenés permisos para editar el Estatuto.");
+        return;
+      }
+      isEditor = true;
+      const info = typeof currentCd.getMemberInfo === "function" ? currentCd.getMemberInfo() : null;
+      if (cdUser) cdUser.textContent = info ? `${info.name || "CD"} • ${info.area || info.role || ""}` : "";
+      renderClaves();
+      renderArticles();
+      if (cdBackdrop) cdBackdrop.classList.add("open");
+    }
+
+    window.OASIS_ESTATUTO_EDITOR = {
+      open: openCdHub,
+      close: closeCdHub
+    };
+
+    const modalBg = document.getElementById("oest-modal-bg");
+    const modalTitle = document.getElementById("oest-modal-title");
+    const modalBody = document.getElementById("oest-modal-body");
+
+    function openModal(title, html, onSave) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modalSaveHandler = onSave;
+      modalBg.classList.add("open");
+    }
+    function closeModal() {
+      modalBg.classList.remove("open");
+      modalSaveHandler = null;
+    }
+
+    document.getElementById("oest-cd-close")?.addEventListener("click", closeCdHub);
+    document.getElementById("oest-cd-close-btn")?.addEventListener("click", closeCdHub);
+    cdBackdrop?.addEventListener("click", (e) => { if (e.target === cdBackdrop) closeCdHub(); });
+
+    document.getElementById("oest-modal-cancel").addEventListener("click", closeModal);
+    modalBg.addEventListener("click", (e) => { if (e.target === modalBg) closeModal(); });
+    document.getElementById("oest-modal-ok").addEventListener("click", () => {
+      if (modalSaveHandler) modalSaveHandler();
+      closeModal();
+      const st = document.getElementById("oest-cd-status");
+      if (st) st.textContent = "Cambios sin guardar";
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (modalBg.classList.contains("open")) closeModal();
+        else closeCdHub();
+      }
+    });
+
+    function openReformaModal() {
+      const r = state.reforma || DEFAULT_STATE.reforma;
+      openModal("Editar aviso de reforma estatutaria", `
+        <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem; margin-bottom:8px;">
+          <input type="checkbox" id="m-ref-active" ${r.active ? "checked" : ""}> Mostrar banner arriba de la página
+        </label>
+        <label class="oest-field-label">Texto del aviso</label>
+        <textarea id="m-ref-text" class="oest-field" rows="3">${esc(r.text)}</textarea>
+        <label class="oest-field-label">Link opcional (proyecto de reforma / formulario)</label>
+        <input id="m-ref-link" class="oest-field" value="${esc(r.link)}" placeholder="https://...">
+      `, () => {
+        state.reforma = {
+          active: document.getElementById("m-ref-active").checked,
+          text: document.getElementById("m-ref-text").value.trim(),
+          link: document.getElementById("m-ref-link").value.trim()
+        };
+        renderReformaBanner();
+        showToast("Aviso actualizado. Guardá desde el panel.");
+      });
+    }
+
+    function openPdfModal() {
+      openModal("Actualizar link del PDF oficial", `
+        <label class="oest-field-label">URL del Estatuto en PDF (Drive u otro)</label>
+        <input id="m-pdf-url" class="oest-field" value="${esc(state.pdfUrl)}" placeholder="https://drive.google.com/...">
+      `, () => {
+        const v = document.getElementById("m-pdf-url").value.trim();
+        if (v) state.pdfUrl = v;
+        renderPdfLinks();
+        showToast("Link de PDF actualizado.");
+      });
+    }
+
+    function openClaveModal(idx) {
+      const c = state.claves[idx] || { title: "", text: "" };
+      openModal(`Editar clave #${idx + 1}`, `
+        <label class="oest-field-label">Título (podés usar emoji)</label>
+        <input id="m-cl-title" class="oest-field" value="${esc(c.title)}">
+        <label class="oest-field-label">Descripción breve</label>
+        <textarea id="m-cl-text" class="oest-field" rows="3">${esc(c.text)}</textarea>
+      `, () => {
+        state.claves[idx] = {
+          title: document.getElementById("m-cl-title").value.trim(),
+          text: document.getElementById("m-cl-text").value.trim()
+        };
+        renderClaves();
+        showToast("Clave actualizada.");
+      });
+    }
+
+    function openArticleModal(idx = -1) {
+      const a = idx >= 0 ? state.articulos[idx] : { t: "1", cap: "Título 1º", num: "Art. nuevo", title: "", body: "" };
+      openModal(idx >= 0 ? "Editar artículo del Estatuto" : "Agregar artículo al Estatuto", `
+        <label class="oest-field-label">Título al que pertenece (para el filtro)</label>
+        <select id="m-art-t" class="oest-field">
+          <option value="1" ${a.t === "1" ? "selected" : ""}>Título 1º: Constitución y Fines</option>
+          <option value="2" ${a.t === "2" ? "selected" : ""}>Título 2º: Cuerpos Orgánicos</option>
+          <option value="3" ${a.t === "3" ? "selected" : ""}>Título 3º: Elecciones y Junta</option>
+          <option value="4" ${a.t === "4" ? "selected" : ""}>Título 4º: Patrimonio</option>
+          <option value="5" ${a.t === "5" ? "selected" : ""}>Título 5º: Reforma</option>
+          <option value="6" ${a.t === "6" ? "selected" : ""}>Título 6º: Parlamento y Sanciones</option>
+        </select>
+        <label class="oest-field-label">Capítulo / Sección</label>
+        <input id="m-art-cap" class="oest-field" value="${esc(a.cap)}" placeholder="Ej: Título 2º • Cap. Quinto">
+        <label class="oest-field-label">Numeración</label>
+        <input id="m-art-num" class="oest-field" value="${esc(a.num)}" placeholder="Ej: Arts. 13º al 19º">
+        <label class="oest-field-label">Título del bloque</label>
+        <input id="m-art-title" class="oest-field" value="${esc(a.title)}">
+        <label class="oest-field-label">Texto completo</label>
+        <textarea id="m-art-body" class="oest-field" rows="8">${esc(a.body)}</textarea>
+      `, () => {
+        const next = {
+          t: document.getElementById("m-art-t").value,
+          cap: document.getElementById("m-art-cap").value.trim() || "Estatuto",
+          num: document.getElementById("m-art-num").value.trim() || "Art.",
+          title: document.getElementById("m-art-title").value.trim() || "Sin título",
+          body: document.getElementById("m-art-body").value.trim()
+        };
+        if (idx >= 0) state.articulos[idx] = next;
+        else state.articulos.push(next);
+        renderArticles();
+        showToast("Artículo guardado en borrador. Tocá Guardar cambios.");
+      });
+    }
+
+    document.getElementById("oest-edit-reforma").addEventListener("click", openReformaModal);
+    document.getElementById("oest-add-art").addEventListener("click", () => openArticleModal(-1));
+    document.getElementById("oest-edit-pdf").addEventListener("click", openPdfModal);
+    document.getElementById("oest-reset-default").addEventListener("click", () => {
+      state.articulos = JSON.parse(JSON.stringify(DEFAULT_ARTICULOS));
+      state.claves = JSON.parse(JSON.stringify(DEFAULT_CLAVES));
+      renderAllEstatuto();
+      const st = document.getElementById("oest-cd-status");
+      if (st) st.textContent = "Cambios sin guardar";
+      showToast("Texto base restaurado en borrador.");
+    });
+    document.getElementById("oest-save-all").addEventListener("click", saveAll);
+
+    window.addEventListener("oasis:open-estatuto-editor", openCdHub);
+    window.addEventListener("oasis:open-page-editor", (e) => {
+      if (e.detail && e.detail.slug === "estatuto") openCdHub();
+    });
+
+    function updateEditorState() {
+      const currentCd = window.oasisCD || cd;
+      isEditor = Boolean(currentCd && typeof currentCd.canEdit === "function" && currentCd.canEdit(ALLOWED_EDITORS));
+      if (!isEditor) closeCdHub();
+      renderClaves();
+      renderArticles();
+    }
+    if (window.oasisCD && window.oasisCD.onSessionChange) {
+      window.oasisCD.onSessionChange(updateEditorState, { immediate: true });
+    } else {
+      window.addEventListener("oasis:session-change", updateEditorState);
+      setTimeout(updateEditorState, 400);
+    }
+
+    // Filtros del lector
     document.querySelectorAll("#oest-filters .oest-pill-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#oest-filters .oest-pill-btn").forEach(b => b.classList.remove("active"));
@@ -616,15 +1121,10 @@
     const balTipoEl = document.getElementById("oest-bal-tipo");
     const balTbody = document.getElementById("oest-bal-tbody");
 
-    function roundCents(n) {
-      return Math.round((Number(n) || 0) * 100) / 100;
-    }
+    function roundCents(n) { return Math.round((Number(n) || 0) * 100) / 100; }
     function fmtARS(n) {
       return new Intl.NumberFormat("es-AR", {
-        style: "currency",
-        currency: "ARS",
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+        style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2
       }).format(roundCents(n));
     }
 
@@ -670,47 +1170,16 @@
 
       filtered.forEach(item => {
         const tr = document.createElement("tr");
-
-        const tdFecha = document.createElement("td");
-        tdFecha.style.whiteSpace = "nowrap";
-        tdFecha.textContent = item.fecha || "—";
-
-        const tdTipo = document.createElement("td");
-        const stTipo = document.createElement("strong");
-        stTipo.textContent = item.tipo === "INGRESO" ? "Ingreso" : "Egreso";
-        tdTipo.appendChild(stTipo);
-
-        const tdCat = document.createElement("td");
-        tdCat.textContent = item.categoria || "—";
-
-        const tdConc = document.createElement("td");
-        const stConc = document.createElement("strong");
-        stConc.textContent = item.concepto || "";
-        tdConc.appendChild(stConc);
-        if (item.nota) {
-          const note = document.createElement("span");
-          note.className = "oest-bal-note";
-          note.textContent = `Nota: ${item.nota}`;
-          tdConc.appendChild(note);
-        }
-
-        const tdMonto = document.createElement("td");
-        tdMonto.className = item.tipo === "INGRESO" ? "oest-bal-amt-in" : "oest-bal-amt-out";
-        tdMonto.textContent = `${item.tipo === "INGRESO" ? "+" : "−"}${fmtARS(item.monto)}`;
-
+        const tdFecha = document.createElement("td"); tdFecha.style.whiteSpace = "nowrap"; tdFecha.textContent = item.fecha || "—";
+        const tdTipo = document.createElement("td"); const stTipo = document.createElement("strong"); stTipo.textContent = item.tipo === "INGRESO" ? "Ingreso" : "Egreso"; tdTipo.appendChild(stTipo);
+        const tdCat = document.createElement("td"); tdCat.textContent = item.categoria || "—";
+        const tdConc = document.createElement("td"); const stConc = document.createElement("strong"); stConc.textContent = item.concepto || ""; tdConc.appendChild(stConc);
+        if (item.nota) { const note = document.createElement("span"); note.className = "oest-bal-note"; note.textContent = `Nota: ${item.nota}`; tdConc.appendChild(note); }
+        const tdMonto = document.createElement("td"); tdMonto.className = item.tipo === "INGRESO" ? "oest-bal-amt-in" : "oest-bal-amt-out"; tdMonto.textContent = `${item.tipo === "INGRESO" ? "+" : "−"}${fmtARS(item.monto)}`;
         const tdComp = document.createElement("td");
         if (item.comprobante && /^https?:\/\//i.test(item.comprobante)) {
-          const a = document.createElement("a");
-          a.href = item.comprobante;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.style.cssText = "color:#0d6355; font-weight:700;";
-          a.textContent = "Ver archivo ↗";
-          tdComp.appendChild(a);
-        } else {
-          tdComp.textContent = item.comprobante || "—";
-        }
-
+          const a = document.createElement("a"); a.href = item.comprobante; a.target = "_blank"; a.rel = "noopener noreferrer"; a.style.cssText = "color:#0d6355; font-weight:700;"; a.textContent = "Ver archivo ↗"; tdComp.appendChild(a);
+        } else { tdComp.textContent = item.comprobante || "—"; }
         tr.append(tdFecha, tdTipo, tdCat, tdConc, tdMonto, tdComp);
         balTbody.appendChild(tr);
       });
@@ -719,9 +1188,7 @@
     async function fetchBalances() {
       try {
         const res = await fetch(`${API_URL}?_ts=${Date.now()}`, {
-          method: "POST",
-          cache: "no-store",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action: "list_balances", memberId: 0, pin: "" })
         });
         if (!res.ok) return;
@@ -732,7 +1199,6 @@
         }
       } catch (_) {}
     }
-
     if (balSearchEl) balSearchEl.addEventListener("input", renderBalances);
     if (balTipoEl) balTipoEl.addEventListener("change", renderBalances);
 
@@ -769,16 +1235,11 @@
     const actasListEl = document.getElementById("oest-actas-list");
     const actasSearchInput = document.getElementById("oest-actas-search");
 
-    function getAllActas() {
-      return [...liveActas, ...BASE_ACTAS];
-    }
-
+    function getAllActas() { return [...liveActas, ...BASE_ACTAS]; }
     function updateActasCounters() {
       const all = getAllActas();
       const legajoTxt = document.getElementById("oest-actas-legajo-txt");
-      if (legajoTxt) {
-        legajoTxt.textContent = `${all.length} registros cronológicos abiertos al estudiantado: gestión saliente Sacha Huasca, transición electoral y resoluciones OASIS.`;
-      }
+      if (legajoTxt) legajoTxt.textContent = `${all.length} registros cronológicos abiertos al estudiantado: gestión saliente Sacha Huasca, transición electoral y resoluciones OASIS.`;
       const pillAll = document.querySelector('#oest-actas-filters [data-gestion="all"]');
       if (pillAll) pillAll.textContent = `Todas (${all.length})`;
     }
@@ -800,40 +1261,20 @@
         const div = document.createElement("div");
         div.className = "oest-art-item" + colorClass + (q ? " open" : (idx === 0 && filterGestion === "all" ? " open" : ""));
 
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "oest-art-header";
-
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "oest-art-header";
         const left = document.createElement("div");
-        const meta = document.createElement("span");
-        meta.className = "oest-art-meta";
-        meta.textContent = `${a.fecha || ""} • ${a.folio || ""} • Gestión ${a.gestion || "OASIS"}`;
-        const title = document.createElement("span");
-        title.className = "oest-art-title";
-        title.textContent = a.title || "";
+        const meta = document.createElement("span"); meta.className = "oest-art-meta"; meta.textContent = `${a.fecha || ""} • ${a.folio || ""} • Gestión ${a.gestion || "OASIS"}`;
+        const title = document.createElement("span"); title.className = "oest-art-title"; title.textContent = a.title || "";
         left.append(meta, title);
-
-        const icon = document.createElement("span");
-        icon.className = "oest-art-icon";
-        icon.textContent = "+";
-
+        const icon = document.createElement("span"); icon.className = "oest-art-icon"; icon.textContent = "+";
         btn.append(left, icon);
         btn.addEventListener("click", () => div.classList.toggle("open"));
 
-        const body = document.createElement("div");
-        body.className = "oest-art-body";
-        body.appendChild(document.createTextNode(a.body || ""));
-
+        const body = document.createElement("div"); body.className = "oest-art-body"; body.appendChild(document.createTextNode(a.body || ""));
         if (a.link) {
-          const link = document.createElement("a");
-          link.href = a.link;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.className = "oest-art-link";
-          link.textContent = "Abrir documento respaldatorio →";
+          const link = document.createElement("a"); link.href = a.link; link.target = "_blank"; link.rel = "noopener noreferrer"; link.className = "oest-art-link"; link.textContent = "Abrir documento respaldatorio →";
           body.appendChild(link);
         }
-
         div.append(btn, body);
         actasListEl.appendChild(div);
       });
@@ -864,7 +1305,6 @@
           if (sFecha) sFecha.textContent = libro.sesionFecha || "A confirmar";
           if (sTemario) sTemario.textContent = libro.sesionTemario || "";
         }
-
         liveActas = Array.isArray(payload.actas) ? payload.actas : [];
         renderActas();
       } catch (_) {}
@@ -899,6 +1339,7 @@
     document.getElementById("oest-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
 
     // Carga inicial + actualización periódica silenciosa
+    loadEstatuto();
     renderActas();
     fetchBalances();
     fetchActas();
