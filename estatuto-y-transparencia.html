@@ -273,17 +273,18 @@
   .oest-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
   .oest-copy-link { background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
 
-  /* MODAL HUB DE EDICIÓN CD */
+  /* MODAL HUB DE EDICIÓN CD (FLOTANTE SOBRE TODA LA PANTALLA) */
   .oest-cd-backdrop {
     display: none; position: fixed; inset: 0;
     background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
-    z-index: 9997; align-items: center; justify-content: center; padding: 18px;
+    z-index: 2147483000; align-items: center; justify-content: center; padding: 18px;
   }
   .oest-cd-backdrop.open { display: flex; }
   .oest-cd-modal {
     background: #fff; border-top: 5px solid var(--oasis-burgundy); border-radius: 20px;
     width: 100%; max-width: 720px; max-height: 90vh; display: flex; flex-direction: column;
     overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: left;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   }
   .oest-cd-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
@@ -317,13 +318,14 @@
   /* MODAL FORMULARIO */
   .oest-modal-bg {
     position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
-    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9998;
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2147483010;
   }
   .oest-modal-bg.open { display: flex; }
   .oest-modal {
     width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
     background: #fff; border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
     padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: left;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   }
   .oest-modal h3 { margin: 0 0 14px 0; font-size: 1.25rem; color: var(--oasis-text); }
   .oest-field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--oasis-text); margin: 10px 0 4px; }
@@ -337,7 +339,7 @@
   .oest-toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
-    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 10000;
+    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 2147483020;
   }
   .oest-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -594,7 +596,7 @@
     </div>
   </section>
 
-  <!-- MODAL HUB DE EDICIÓN CD (ABIERTO DESDE EL LÁPIZ DEL HEADER) -->
+  <!-- MODAL HUB DE EDICIÓN CD (FLOTANTE SOBRE TODA LA PANTALLA) -->
   <div class="oest-cd-backdrop" id="oest-cd-backdrop" role="dialog" aria-modal="true" aria-labelledby="oest-cd-title">
     <div class="oest-cd-modal">
       <div class="oest-cd-head">
@@ -920,13 +922,28 @@
     }
 
     // ============================================================
-    // MODALES HUB + FORMULARIOS
+    // MODALES HUB + FORMULARIOS (PORTAL A BODY PARA FLOTAR)
     // ============================================================
     const cdBackdrop = document.getElementById("oest-cd-backdrop");
     const cdUser = document.getElementById("oest-cd-user");
+    const modalBg = document.getElementById("oest-modal-bg");
+    const modalTitle = document.getElementById("oest-modal-title");
+    const modalBody = document.getElementById("oest-modal-body");
+
+    [cdBackdrop, modalBg, toast].forEach((el) => {
+      if (el && el.parentElement !== document.body) {
+        document.body.appendChild(el);
+      }
+    });
+    if (cdBackdrop) cdBackdrop.style.zIndex = "2147483000";
+    if (modalBg) modalBg.style.zIndex = "2147483010";
+    if (toast) toast.style.zIndex = "2147483020";
 
     function closeCdHub() {
-      if (cdBackdrop) cdBackdrop.classList.remove("open");
+      if (cdBackdrop) {
+        cdBackdrop.classList.remove("open");
+        cdBackdrop.style.display = "none";
+      }
     }
 
     function openCdHub() {
@@ -941,7 +958,10 @@
       if (cdUser) cdUser.textContent = info ? `${info.name || "CD"} • ${info.area || info.role || ""}` : "";
       renderClaves();
       renderArticles();
-      if (cdBackdrop) cdBackdrop.classList.add("open");
+      if (cdBackdrop) {
+        cdBackdrop.classList.add("open");
+        cdBackdrop.style.display = "flex";
+      }
     }
 
     window.OASIS_ESTATUTO_EDITOR = {
@@ -949,18 +969,16 @@
       close: closeCdHub
     };
 
-    const modalBg = document.getElementById("oest-modal-bg");
-    const modalTitle = document.getElementById("oest-modal-title");
-    const modalBody = document.getElementById("oest-modal-body");
-
     function openModal(title, html, onSave) {
       modalTitle.textContent = title;
       modalBody.innerHTML = html;
       modalSaveHandler = onSave;
       modalBg.classList.add("open");
+      modalBg.style.display = "flex";
     }
     function closeModal() {
       modalBg.classList.remove("open");
+      modalBg.style.display = "none";
       modalSaveHandler = null;
     }
 
