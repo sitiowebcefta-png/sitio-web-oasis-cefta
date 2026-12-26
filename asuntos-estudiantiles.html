@@ -34,7 +34,6 @@
   .osae-sec-soft { background: var(--oasis-soft); }
   .osae-sec-dark { background: var(--oasis-dark); color: #ffffff; }
 
-  /* SCROLL REVEAL */
   .osae-reveal {
     opacity: 0; transform: translateY(22px);
     transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -89,12 +88,10 @@
     justify-content: flex-start !important;
   }
   .osae-wa-copy {
-    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
     color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
-    border-radius: 8px; cursor: pointer; transition: background 0.2s ease;
+    border-radius: 8px; cursor: pointer;
   }
-  .osae-wa-copy:hover { background: rgba(255,255,255,0.3); }
-
   .osae-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start !important; }
 
   .osae-poster-btn {
@@ -104,21 +101,13 @@
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     border: 0; padding: 0; cursor: pointer; text-align: left;
   }
-  .osae-poster-btn::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-    background: var(--oasis-green); transform: scaleX(0); transform-origin: left;
-    transition: transform 0.32s ease; z-index: 3;
-  }
   .osae-poster-btn:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42); }
-  .osae-poster-btn:hover::after { transform: scaleX(1); }
-
   .osae-split-img { display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 100%; gap: 2px; background: #ffffff; }
   .osae-split-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-
   .osae-badge-interina {
     position: absolute; top: 16px; left: 16px; background: var(--oasis-burgundy);
     color: #ffffff; font-size: 0.72rem; font-weight: 700; padding: 6px 12px;
-    border-radius: 999px; letter-spacing: 0.03em; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32); z-index: 3;
+    border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32); z-index: 3;
   }
   .osae-poster-overlay {
     position: absolute; inset: 0;
@@ -147,12 +136,10 @@
   .osae-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
   .osae-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
   .osae-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
-  .osae-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 7px 13px; font-size: 0.82rem; }
+  .osae-btn-out-b { background: #ffffff; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 7px 13px; font-size: 0.82rem; }
   .osae-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
-  .osae-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 7px 13px; font-size: 0.82rem; }
+  .osae-btn-out-g { background: #ffffff; border-color: var(--oasis-green); color: var(--oasis-green); padding: 7px 13px; font-size: 0.82rem; }
   .osae-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
-  .osae-btn-danger-out { background: transparent; border-color: #b91c1c; color: #b91c1c; padding: 7px 13px; font-size: 0.82rem; }
-  .osae-btn-danger-out:hover { background: #b91c1c; color: #fff; }
   .osae-btn-disabled { background: #eef0f2; border-color: #d1d5db; color: #6b7280; padding: 8px 15px; font-size: 0.85rem; cursor: not-allowed; }
 
   .osae-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
@@ -198,13 +185,6 @@
   .osae-pill.green { background: #eaf4f2; color: var(--oasis-green); }
   .osae-pill.soon { background: #fef3c7; color: #92400e; margin-left: 6px; }
 
-  .sae-admin-list { margin-top: 16px; display: grid; gap: 10px; }
-  .sae-admin-row {
-    background: #fff; border: 1px solid var(--oasis-border); border-radius: 12px;
-    padding: 14px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;
-  }
-  .sae-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
   .osae-faq-search { max-width: 820px; margin: 0 auto 18px auto; position: relative; }
   .osae-faq-input { width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px; border: 1px solid #d1d5db; font-size: 0.92rem; }
   .osae-faq-search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; color: var(--oasis-muted); }
@@ -220,7 +200,20 @@
   .osae-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-burgundy); transition: transform 0.2s ease; }
   .osae-faq-item.open .osae-faq-q span.icon { transform: rotate(45deg); }
   .osae-faq-a { max-height: 0; overflow: hidden; transition: max-height 0.28s ease; padding: 0 20px; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
-  .osae-faq-item.open .osae-faq-a { max-height: 220px; padding: 0 20px 18px 20px; }
+  .osae-faq-item.open .osae-faq-a { max-height: 260px; padding: 0 20px 18px 20px; }
+
+  /* BLOQUES EXTRA / NUEVOS DISEÑOS */
+  .osae-custom-blocks { display: flex; flex-direction: column; gap: 18px; }
+  .osae-blk-callout { background: #fdf2f3; border-left: 5px solid #7a0e19; border-radius: 14px; padding: 20px 22px; text-align: left; }
+  .osae-blk-callout h3 { margin: 0 0 6px; color: #7a0e19; font-size: 1.1rem; }
+  .osae-blk-callout p { margin: 0; color: #374151; line-height: 1.55; }
+  .osae-blk-card { background: #ffffff; border: 1px solid #e5e7eb; border-top: 4px solid #0d6355; border-radius: 16px; padding: 22px; text-align: left; }
+  .osae-blk-card h3 { margin: 0 0 6px; color: #111827; font-size: 1.1rem; }
+  .osae-blk-card p { margin: 0; color: #4b5563; line-height: 1.55; }
+  .osae-blk-cols2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; text-align: left; }
+  .osae-blk-cta { background: #16171b; color: #ffffff; border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; text-align: left; }
+  .osae-blk-cta h3 { margin: 0 0 4px; color: #ffffff; }
+  .osae-blk-cta p { margin: 0; color: #d1d5db; font-size: 0.92rem; }
 
   .osae-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
   .osae-copy-link { background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
@@ -230,16 +223,102 @@
   .osae-modal { background: #fff; border-radius: 20px; width: 100%; max-width: 680px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; }
   .osae-modal-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: #fdf2f3; border-bottom: 1px solid var(--oasis-border); }
   .osae-modal-head h3 { margin: 0; font-size: 1.05rem; color: var(--oasis-burgundy); }
-  .osae-modal-close { border: 0; background: transparent; font-size: 1.5rem; font-weight: 800; cursor: pointer; }
+  .osae-modal-close { border: 0; background: transparent; font-size: 1.5rem; font-weight: 800; cursor: pointer; color: #111827; }
   .osae-modal-body { padding: 22px; overflow-y: auto; text-align: left; font-size: 0.92rem; line-height: 1.55; }
   .osae-modal-foot { padding: 12px 20px; border-top: 1px solid var(--oasis-border); display: flex; justify-content: flex-end; gap: 10px; }
 
   .osae-toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
-    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
+    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 2147483030;
   }
   .osae-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== EDITOR FLOTANTE UNIVERSAL (ALTO CONTRASTE, CERO BOTONES INVISIBLES) ===== */
+  .ofe-backdrop,
+  .ofe-modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 17, 21, 0.78);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .ofe-backdrop.open,
+  .ofe-modal-bg.open { display: flex; }
+  .ofe-backdrop { z-index: 2147483000; }
+  .ofe-modal-bg { z-index: 2147483020; }
+
+  .ofe-dialog {
+    width: 100%; max-width: 980px; max-height: 92vh;
+    background: #ffffff; color: #111827;
+    border-radius: 18px; border-top: 6px solid #7a0e19;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+    display: flex; flex-direction: column; overflow: hidden; text-align: left;
+  }
+  .ofe-dialog * { box-sizing: border-box; }
+  .ofe-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 20px; background: #fdf2f3; border-bottom: 1px solid #e5e7eb; flex-shrink: 0;
+  }
+  .ofe-badge {
+    background: #7a0e19; color: #ffffff; font-size: 0.72rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+  }
+  .ofe-title { font-weight: 800; font-size: 1.05rem; color: #111827; margin-left: 8px; }
+  .ofe-sub { font-size: 0.8rem; color: #4b5563; margin-top: 2px; }
+  .ofe-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px;
+    background: #ffffff; border-bottom: 1px solid #e5e7eb; flex-shrink: 0;
+  }
+  .ofe-tab {
+    background: #f3f4f6 !important; color: #111827 !important; border: 1.5px solid #9ca3af !important;
+    border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  }
+  .ofe-tab.active {
+    background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important;
+  }
+  .ofe-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 12px; background: #ffffff;
+  }
+  .ofe-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 12px; background: #f8f9fa; border: 1px solid #e5e7eb;
+  }
+  .ofe-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 20px; background: #f3f4f6; border-top: 1px solid #d1d5db; flex-shrink: 0;
+  }
+  .ofe-btn {
+    display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+    line-height: 1; cursor: pointer; border: 1.5px solid transparent; text-decoration: none;
+    opacity: 1 !important; visibility: visible !important;
+  }
+  .ofe-btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 8px; }
+  .ofe-btn-save { background: #0d6355 !important; color: #ffffff !important; border-color: #094a40 !important; }
+  .ofe-btn-save:hover { background: #094a40 !important; }
+  .ofe-btn-primary { background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important; }
+  .ofe-btn-primary:hover { background: #5c0912 !important; }
+  .ofe-btn-sec { background: #e5e7eb !important; color: #111827 !important; border-color: #9ca3af !important; }
+  .ofe-btn-sec:hover { background: #d1d5db !important; }
+  .ofe-btn-del { background: #fee2e2 !important; color: #7f1d1d !important; border-color: #f87171 !important; }
+  .ofe-btn-del:hover { background: #fecaca !important; }
+
+  .ofe-label { display: block; font-size: 0.8rem; font-weight: 800; color: #111827; margin: 10px 0 4px; }
+  .ofe-input, .ofe-select, .ofe-textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #9ca3af;
+    background: #ffffff; color: #111827; font-family: inherit; font-size: 0.9rem;
+  }
+  .ofe-modal-card {
+    width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+    background: #ffffff; color: #111827; border-radius: 16px; border-top: 6px solid #0d6355;
+    padding: 22px; box-shadow: 0 24px 64px rgba(0,0,0,0.45); text-align: left;
+  }
 
   @media (max-width: 960px) {
     .osae-hero, .osae-hero-grid > div:first-child, .osae-dark-grid { text-align: center !important; }
@@ -248,7 +327,7 @@
     .osae-grid-3 { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
-    .osae-grid-3, .osae-grid-2 { grid-template-columns: 1fr; }
+    .osae-grid-3, .osae-grid-2, .osae-blk-cols2 { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -259,41 +338,41 @@
       <div class="osae-hero-grid">
         <div>
           <div class="osae-badges">
-            <span class="osae-badge">Secretaría de Área • CEFTA</span>
-            <span class="osae-badge osae-badge-warn">A cargo interinamente</span>
-            <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="osae-live-pill">
+            <span class="osae-badge" id="sae-h-badge1">Secretaría de Área • CEFTA</span>
+            <span class="osae-badge osae-badge-warn" id="sae-h-badge2">A cargo interinamente</span>
+            <a href="calendario-de-oficina.html" class="osae-live-pill">
               <span class="osae-dot" id="osae-dot"></span>
               <span id="osae-dot-txt">Ver horarios de oficina</span>
             </a>
           </div>
-          <h1>Secretaría de Asuntos Estudiantiles</h1>
-          <p class="osae-hero-sub">Defensa integral de derechos, representación académica y acompañamiento socioeconómico</p>
-          <p class="osae-hero-lead">
+          <h1 id="sae-h-title">Secretaría de Asuntos Estudiantiles</h1>
+          <p class="osae-hero-sub" id="sae-h-sub">Defensa integral de derechos, representación académica y acompañamiento socioeconómico</p>
+          <p class="osae-hero-lead" id="sae-h-lead">
             Espacio gremial dedicado a la atención e intervención en todos los asuntos que afecten o interesen a la comunidad estudiantil o a cada estudiante en particular de la Facultad de Turismo y Ambiente.
           </p>
 
           <div class="osae-wa-strip">
-            <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
+            <span>📱 <strong>WhatsApp:</strong> <span id="sae-h-wa">+54 9 351 786-8570</span></span>
             <button type="button" class="osae-wa-copy" id="osae-copy-wa-top">Copiar número</button>
           </div>
 
           <div class="osae-hero-btns">
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-green">Buzón FTA</a>
-            <a href="https://wa.me/5493517868570" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-white-out">Escribir por WhatsApp</a>
+            <a href="buzon-fta.html" id="sae-h-btn1" class="osae-btn osae-btn-green">Buzón FTA</a>
+            <a href="https://wa.me/5493517868570" id="sae-h-btn2" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-white-out">Escribir por WhatsApp</a>
           </div>
         </div>
 
         <div>
           <button type="button" class="osae-poster-btn" id="osae-poster-modal" title="Ver Resolución Interna N.º 02/2026">
-            <span class="osae-badge-interina">A cargo interinamente</span>
+            <span class="osae-badge-interina" id="sae-p-badge">A cargo interinamente</span>
             <div class="osae-split-img">
               <img src="https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp" alt="Presidencia - Luciano Villarreal" loading="lazy">
               <img src="https://oasiscefta.odoo.com/web/image/484-9d3f81be/foto%20flor%20camisa%20blanca.webp" alt="Secretaría General - Florencia Salguero" loading="lazy">
             </div>
             <div class="osae-poster-overlay">
-              <span class="osae-poster-role">Conducción transitoria • Res. 02/2026</span>
-              <h3 class="osae-poster-name">Luciano Villarreal y Florencia Salguero</h3>
-              <p class="osae-poster-desc">Presidencia y Secretaría General a cargo interinamente de Asuntos Estudiantiles.</p>
+              <span class="osae-poster-role" id="sae-p-role">Conducción transitoria • Res. 02/2026</span>
+              <h3 class="osae-poster-name" id="sae-p-name">Luciano Villarreal y Florencia Salguero</h3>
+              <p class="osae-poster-desc" id="sae-p-desc">Presidencia y Secretaría General a cargo interinamente de Asuntos Estudiantiles.</p>
               <span class="osae-poster-cta">Ver resolución →</span>
             </div>
           </button>
@@ -352,28 +431,7 @@
         <h2 class="osae-title">Servicios y proyectos operativos</h2>
         <p class="osae-sub">Herramientas concretas diseñadas para dar respuesta y acompañamiento continuo a la comunidad estudiantil.</p>
       </div>
-
-      <div class="osae-grid-2 osae-reveal">
-        <div class="osae-card">
-          <div><span class="osae-pill">Módulo A • Virtual</span><h3>Tutela Académica y Atención Virtual («Buzón FTA»)</h3><p>Dispositivo digital de recepción continua (con opción de anonimato) para registrar reclamos sobre cursado, evaluaciones, trámites o necesidades edilicias, canalizándolos ante la Secretaría Académica.</p></div>
-          <div><a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-burgundy" style="padding:9px 16px; font-size:0.86rem;">Cargar reclamo en el Buzón FTA</a></div>
-        </div>
-
-        <div class="osae-card green" id="beg-becas">
-          <div><span class="osae-pill green">Módulo B • Transporte y Becas</span><h3>Asesoramiento en Becas y Transporte (BEC)</h3><p>Orientación presencial e informativa para la postulación a becas de estudio, material didáctico y el beneficio del <strong>Boleto Educativo Cordobés (BEC)</strong> urbano e interurbano provincial.</p></div>
-          <div><a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-out-g">Consultar requisitos BEC →</a></div>
-        </div>
-
-        <div class="osae-card" id="tutorias-pares">
-          <div><span class="osae-pill">Módulo C • Académico</span><span class="osae-pill soon">Próximamente</span><h3>Apoyo pedagógico horizontal (Tutorías entre Pares)</h3><p>Coordinación de grupos de estudio liderados por estudiantes avanzados para acompañar a ingresantes en asignaturas de alta vulnerabilidad académica y prevenir la deserción.</p></div>
-          <div><button type="button" class="osae-btn osae-btn-disabled" disabled="">Próximamente</button></div>
-        </div>
-
-        <div class="osae-card green">
-          <div><span class="osae-pill green">Módulo D • Gestión directa</span><h3>Trámites, notas y acompañamiento presencial</h3><p>Orientación en la redacción de notas formales, pedidos de mesas especiales, equivalencias y seguimiento de expedientes en las oficinas de la Facultad.</p></div>
-          <div><a href="https://wa.me/5493517868570" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-out-g">Consultar por WhatsApp</a></div>
-        </div>
-      </div>
+      <div class="osae-grid-2 osae-reveal" id="sae-servicios-grid"></div>
     </div>
   </section>
 
@@ -385,6 +443,13 @@
         <h2 class="osae-title">Convocatorias y avisos vigentes</h2>
       </div>
       <div class="osae-grid-3" id="sae-conv-list"></div>
+    </div>
+  </section>
+
+  <!-- BLOQUES / DISEÑOS EXTRA -->
+  <section class="osae-sec osae-sec-white" id="sae-custom-sec" style="display:none;">
+    <div class="osae-container">
+      <div class="osae-custom-blocks" id="sae-custom-blocks"></div>
     </div>
   </section>
 
@@ -400,68 +465,7 @@
         <span class="osae-faq-search-icon">🔍</span>
         <input type="text" id="osae-faq-input" class="osae-faq-input" placeholder="Buscar pregunta (ej: anónimo, BEC, tutorías)...">
       </div>
-      <div class="osae-faq-list osae-reveal" id="osae-faq-list">
-        <div class="osae-faq-item"><button type="button" class="osae-faq-q">¿Puedo hacer un reclamo anónimo en el Buzón FTA? <span class="icon">+</span></button><div class="osae-faq-a">Sí. El formulario del Buzón FTA permite cargar tu consulta o reclamo de forma anónima si así lo preferís, para que podamos elevar el planteo sin exponer tus datos.</div></div>
-        <div class="osae-faq-item"><button type="button" class="osae-faq-q">¿Quién está a cargo actualmente de la Secretaría? <span class="icon">+</span></button><div class="osae-faq-a">Por la Resolución Interna de Comisión Directiva N.º 02/2026, la conducción transitoria y el despacho de la Secretaría de Asuntos Estudiantiles están a cargo de la Presidencia (Luciano Villarreal) y la Secretaría General (Florencia Salguero).</div></div>
-        <div class="osae-faq-item"><button type="button" class="osae-faq-q">¿Dónde y cuándo me asesoran para el BEC? <span class="icon">+</span></button><div class="osae-faq-a">Podés acercarte a la oficina del CEFTA (debajo de las escaleras de la FTA) en nuestros horarios de atención presencial o escribirnos directo al WhatsApp +54 9 351 786-8570.</div></div>
-        <div class="osae-faq-item"><button type="button" class="osae-faq-q">¿Cuándo abren las Tutorías entre Pares? <span class="icon">+</span></button><div class="osae-faq-a">El programa se encuentra en etapa de preparación y abrirá próximamente. Avisaremos por Instagram (@ce.oasis.fta) y nuestro Canal de WhatsApp apenas se habiliten las inscripciones.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PANEL EDITABLE EN VIVO -->
-  <section class="osae-sec osae-sec-soft" id="sae-live-admin" style="display:none; border-top: 2px dashed var(--oasis-burgundy);">
-    <div class="osae-container">
-      <div class="osae-head">
-        <span class="osae-eyebrow">Gestión en vivo • Comisión Directiva</span>
-        <h2 class="osae-title">Panel editable de Asuntos Estudiantiles</h2>
-        <p class="osae-sub" id="sae-admin-who">Sesión activa</p>
-      </div>
-
-      <div class="osae-grid-2">
-        <!-- 1. Crear / Editar / Borrar Convocatorias -->
-        <div class="osae-card">
-          <div>
-            <span class="osae-pill" id="sae-conv-mode-pill">Nueva convocatoria</span>
-            <h3 id="sae-conv-form-title">Publicar convocatoria o aviso</h3>
-            <input type="hidden" id="sae-conv-id">
-            <div style="display:grid; gap:10px; margin-top:10px;">
-              <input id="sae-conv-title" type="text" placeholder="Título (ej: Inscripción BEC 2027)" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
-              <input id="sae-conv-deadline" type="text" placeholder="Plazo / Vigencia (ej: Hasta 28/02)" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
-              <textarea id="sae-conv-body" rows="3" placeholder="Requisitos o resumen breve" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;"></textarea>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="osae-btn osae-btn-burgundy" id="sae-conv-save" style="flex:1;">Guardar convocatoria</button>
-                <button type="button" class="osae-btn osae-btn-out-b" id="sae-conv-cancel" style="display:none;">Cancelar edición</button>
-              </div>
-            </div>
-            <div class="sae-admin-list" id="sae-conv-admin-list"></div>
-          </div>
-        </div>
-
-        <!-- 2. Tutorías + FAQ -->
-        <div class="osae-card green">
-          <div>
-            <span class="osae-pill green">Tutorías y FAQ</span>
-            <h3>Estado de Tutorías entre Pares</h3>
-            <div style="display:grid; gap:10px; margin-top:10px;">
-              <select id="sae-tut-status" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
-                <option value="soon">Próximamente (bloqueado)</option>
-                <option value="open">Inscripciones abiertas</option>
-                <option value="closed">Cupos completos</option>
-              </select>
-              <input id="sae-tut-note" type="text" placeholder="Detalle (ej: Contabilidad, Turismo I, cupo 25)" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
-              <button type="button" class="osae-btn osae-btn-green" id="sae-tut-save">Actualizar tutorías</button>
-
-              <hr style="border:0; border-top:1px solid var(--oasis-border); margin:6px 0;">
-              <input id="sae-faq-q" type="text" placeholder="Nueva pregunta frecuente" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;">
-              <textarea id="sae-faq-a" rows="2" placeholder="Respuesta oficial" style="padding:10px; border:1px solid #d1d5db; border-radius:10px;"></textarea>
-              <button type="button" class="osae-btn osae-btn-out-g" id="sae-faq-add">Agregar a FAQ</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="sae-admin-msg" style="margin-top:14px; font-weight:700; color:var(--oasis-green); text-align:center;"></div>
+      <div class="osae-faq-list osae-reveal" id="osae-faq-list"></div>
     </div>
   </section>
 
@@ -473,14 +477,14 @@
           <span class="osae-badge" style="margin-bottom:12px;">Atención Gremial</span>
           <h2 class="osae-title" style="color:#fff;">Canales de contacto y atención</h2>
           <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">Escribinos o acercate a la oficina del Centro de Estudiantes ante cualquier inquietud académica o socioeconómica.</p>
-          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">📍 <strong>Atención presencial:</strong> Oficina del CEFTA (Av. Cárcano 3590, FTA). <button type="button" class="osae-copy-link" id="osae-copy-addr">Copiar dirección</button></p>
-          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">📱 <strong>WhatsApp:</strong> +54 9 351 786-8570 <button type="button" class="osae-copy-link" id="osae-copy-wa-bot">Copiar número</button></p>
-          <p style="margin:0; font-size:0.9rem; color:#fff;">✉️ <strong>Mesa de entrada digital:</strong> Formulario del Buzón FTA.</p>
+          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">📍 <strong>Atención presencial:</strong> <span id="sae-c-addr">Oficina del CEFTA (Av. Cárcano 3590, FTA).</span> <button type="button" class="osae-copy-link" id="osae-copy-addr">Copiar dirección</button></p>
+          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">📱 <strong>WhatsApp:</strong> <span id="sae-c-wa">+54 9 351 786-8570</span> <button type="button" class="osae-copy-link" id="osae-copy-wa-bot">Copiar número</button></p>
+          <p style="margin:0; font-size:0.9rem; color:#fff;">✉️ <strong>Mesa de entrada digital:</strong> Buzón FTA.</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
+          <a href="buzon-fta.html" id="sae-c-btn1" class="osae-btn osae-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="https://wa.me/5493517868570" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-green" style="flex:1;">Escribir por WhatsApp</a>
+            <a href="https://wa.me/5493517868570" id="sae-c-btn2" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-green" style="flex:1;">Escribir por WhatsApp</a>
             <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="osae-btn osae-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
           </div>
         </div>
@@ -491,29 +495,114 @@
   <!-- MODAL NORMATIVA -->
   <div class="osae-modal-backdrop" id="osae-modal" role="dialog" aria-modal="true">
     <div class="osae-modal">
-      <div class="osae-modal-head"><h3>Resolución Interna de Comisión Directiva N.º 02/2026</h3><button type="button" class="osae-modal-close" id="osae-modal-close">×</button></div>
-      <div class="osae-modal-body">
-        <p><strong>Fecha:</strong> 09 de diciembre de 2026</p>
-        <p><strong>Asunto:</strong> Continuidad operativa de la Secretaría de Asuntos Estudiantiles ante ausencia en el cargo de su titular.</p>
-        <ul>
-          <li><strong>Art. 1º:</strong> Encomendar de manera transitoria la conducción, gestión y despacho de los asuntos correspondientes a la Secretaría de Asuntos Estudiantiles a la Presidencia y a la Secretaría General del CEFTA.</li>
-          <li><strong>Art. 2º:</strong> Registrar la medida en el Libro de Actas de la Comisión Directiva y comunicar a la comunidad estudiantil por vías oficiales.</li>
-          <li><strong>Art. 3º:</strong> Comuníquese, publíquese y archívese.</li>
-        </ul>
-      </div>
+      <div class="osae-modal-head"><h3 id="sae-m-title">Resolución Interna de Comisión Directiva N.º 02/2026</h3><button type="button" class="osae-modal-close" id="osae-modal-close">×</button></div>
+      <div class="osae-modal-body" id="sae-m-body"></div>
       <div class="osae-modal-foot"><button type="button" class="osae-btn osae-btn-out-b" id="osae-modal-close-btn">Cerrar</button></div>
+    </div>
+  </div>
+
+  <!-- EDITOR FLOTANTE UNIVERSAL -->
+  <div class="ofe-backdrop" id="ofe-backdrop" role="dialog" aria-modal="true">
+    <div class="ofe-dialog">
+      <div class="ofe-head">
+        <div>
+          <span class="ofe-badge">Editor Flotante</span>
+          <span class="ofe-title">Secretaría de Asuntos Estudiantiles</span>
+          <div class="ofe-sub" id="ofe-user"></div>
+        </div>
+        <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-close-x">✕ Cerrar</button>
+      </div>
+
+      <div class="ofe-tabs" id="ofe-tabs">
+        <button type="button" class="ofe-tab active" data-tab="hero">Hero y Contacto</button>
+        <button type="button" class="ofe-tab" data-tab="servicios">Servicios y Tutorías</button>
+        <button type="button" class="ofe-tab" data-tab="convocatorias">Convocatorias</button>
+        <button type="button" class="ofe-tab" data-tab="faq">FAQ</button>
+        <button type="button" class="ofe-tab" data-tab="disenos">Bloques / Diseños</button>
+      </div>
+
+      <div class="ofe-body" id="ofe-body"></div>
+
+      <div class="ofe-foot">
+        <span id="ofe-status" style="font-size:0.84rem; font-weight:700; color:#374151;">Sincronizado</span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-reset">↺ Base</button>
+          <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-close-btn">Cerrar</button>
+          <button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" id="ofe-save">💾 Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE EDICIÓN DE ÍTEM -->
+  <div class="ofe-modal-bg" id="ofe-modal-bg" role="dialog" aria-modal="true">
+    <div class="ofe-modal-card">
+      <h3 id="ofe-m-title" style="margin:0 0 10px; font-size:1.2rem; color:#111827;">Editar</h3>
+      <div id="ofe-m-body"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+        <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-m-cancel">Cancelar</button>
+        <button type="button" class="ofe-btn ofe-btn-primary ofe-btn-sm" id="ofe-m-ok">Aplicar</button>
+      </div>
     </div>
   </div>
 
   <div class="osae-toast" id="osae-toast">¡Copiado!</div>
 </div>
 
+<div id="oasis-footer-slot"></div>
+<script src="layout.js"></script>
 <script>
   (function () {
-    const WHATSAPP_NUMBER = "+54 9 351 786-8570";
     const ALLOWED_IDS = [101, 102, 103];
-    let currentConvs = [];
+    const STORAGE_KEY = "oasis_sae_page_v2";
+    const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
 
+    const DEFAULT_STATE = {
+      hero: {
+        badge1: "Secretaría de Área • CEFTA",
+        badge2: "A cargo interinamente",
+        title: "Secretaría de Asuntos Estudiantiles",
+        sub: "Defensa integral de derechos, representación académica y acompañamiento socioeconómico",
+        lead: "Espacio gremial dedicado a la atención e intervención en todos los asuntos que afecten o interesen a la comunidad estudiantil o a cada estudiante en particular de la Facultad de Turismo y Ambiente.",
+        whatsapp: "+54 9 351 786-8570",
+        btn1Text: "Buzón FTA",
+        btn1Url: "buzon-fta.html",
+        btn2Text: "Escribir por WhatsApp",
+        btn2Url: "https://wa.me/5493517868570",
+        posterBadge: "A cargo interinamente",
+        posterRole: "Conducción transitoria • Res. 02/2026",
+        posterName: "Luciano Villarreal y Florencia Salguero",
+        posterDesc: "Presidencia y Secretaría General a cargo interinamente de Asuntos Estudiantiles.",
+        address: "Oficina del CEFTA (Av. Cárcano 3590, FTA)."
+      },
+      resolucion: {
+        title: "Resolución Interna de Comisión Directiva N.º 02/2026",
+        body: "Fecha: 09 de diciembre de 2026\nAsunto: Continuidad operativa de la Secretaría de Asuntos Estudiantiles ante ausencia en el cargo de su titular.\n\n• Art. 1º: Encomendar de manera transitoria la conducción, gestión y despacho de los asuntos correspondientes a la Secretaría de Asuntos Estudiantiles a la Presidencia y a la Secretaría General del CEFTA.\n• Art. 2º: Registrar la medida en el Libro de Actas de la Comisión Directiva y comunicar a la comunidad estudiantil por vías oficiales.\n• Art. 3º: Comuníquese, publíquese y archívese."
+      },
+      servicios: [
+        { pill: "Módulo A • Virtual", color: "burgundy", title: "Tutela Académica y Atención Virtual («Buzón FTA»)", text: "Dispositivo digital de recepción continua (con opción de anonimato) para registrar reclamos sobre cursado, evaluaciones, trámites o necesidades edilicias.", btnText: "Cargar reclamo en el Buzón FTA", btnUrl: "buzon-fta.html", disabled: false },
+        { pill: "Módulo B • Transporte y Becas", color: "green", title: "Asesoramiento en Becas y Transporte (BEC)", text: "Orientación presencial e informativa para la postulación a becas de estudio, material didáctico y el beneficio del Boleto Educativo Cordobés (BEC).", btnText: "Consultar requisitos BEC →", btnUrl: "https://www.cba.gov.ar/boleto-cordobes/", disabled: false },
+        { pill: "Módulo C • Académico", color: "burgundy", title: "Apoyo pedagógico horizontal (Tutorías entre Pares)", text: "Coordinación de grupos de estudio liderados por estudiantes avanzados para acompañar a ingresantes en asignaturas de alta vulnerabilidad académica.", btnText: "Próximamente", btnUrl: "", disabled: true },
+        { pill: "Módulo D • Gestión directa", color: "green", title: "Trámites, notas y acompañamiento presencial", text: "Orientación en la redacción de notas formales, pedidos de mesas especiales, equivalencias y seguimiento de expedientes en las oficinas de la Facultad.", btnText: "Consultar por WhatsApp", btnUrl: "https://wa.me/5493517868570", disabled: false }
+      ],
+      tutorias: { status: "soon", note: "" },
+      convocatorias: [],
+      faqs: [
+        { q: "¿Puedo hacer un reclamo anónimo en el Buzón FTA?", a: "Sí. El formulario del Buzón FTA permite cargar tu consulta o reclamo de forma anónima si así lo preferís, para que podamos elevar el planteo sin exponer tus datos." },
+        { q: "¿Quién está a cargo actualmente de la Secretaría?", a: "Por la Resolución Interna de Comisión Directiva N.º 02/2026, la conducción transitoria y el despacho de la Secretaría de Asuntos Estudiantiles están a cargo de la Presidencia (Luciano Villarreal) y la Secretaría General (Florencia Salguero)." },
+        { q: "¿Dónde y cuándo me asesoran para el BEC?", a: "Podés acercarte a la oficina del CEFTA (debajo de las escaleras de la FTA) en nuestros horarios de atención presencial o escribirnos directo al WhatsApp +54 9 351 786-8570." },
+        { q: "¿Cuándo abren las Tutorías entre Pares?", a: "El programa se encuentra en etapa de preparación y abrirá próximamente. Avisaremos por Instagram (@ce.oasis.fta) y nuestro Canal de WhatsApp apenas se habiliten las inscripciones." }
+      ],
+      blocks: []
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let activeTab = "hero";
+    let modalSaveFn = null;
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
     const toast = document.getElementById("osae-toast");
     let toastTimer;
     function showToast(msg) {
@@ -527,6 +616,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(msg));
     }
 
+    // Reloj de oficina
     const now = new Date();
     const day = now.getDay();
     const mins = now.getHours() * 60 + now.getMinutes();
@@ -538,269 +628,524 @@
       else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
     }
 
+    // Render público
+    function renderAll() {
+      const h = state.hero || DEFAULT_STATE.hero;
+      document.getElementById("sae-h-badge1").textContent = h.badge1 || "";
+      document.getElementById("sae-h-badge2").textContent = h.badge2 || "";
+      document.getElementById("sae-h-title").textContent = h.title || "";
+      document.getElementById("sae-h-sub").textContent = h.sub || "";
+      document.getElementById("sae-h-lead").textContent = h.lead || "";
+      document.getElementById("sae-h-wa").textContent = h.whatsapp || "";
+      document.getElementById("sae-c-wa").textContent = h.whatsapp || "";
+      document.getElementById("sae-c-addr").textContent = h.address || "";
+      document.getElementById("sae-p-badge").textContent = h.posterBadge || "";
+      document.getElementById("sae-p-role").textContent = h.posterRole || "";
+      document.getElementById("sae-p-name").textContent = h.posterName || "";
+      document.getElementById("sae-p-desc").textContent = h.posterDesc || "";
+
+      const b1 = document.getElementById("sae-h-btn1");
+      const b2 = document.getElementById("sae-h-btn2");
+      const cb1 = document.getElementById("sae-c-btn1");
+      const cb2 = document.getElementById("sae-c-btn2");
+      if (b1) { b1.textContent = h.btn1Text || "Buzón FTA"; b1.href = h.btn1Url || "buzon-fta.html"; }
+      if (cb1) { cb1.textContent = h.btn1Text || "Buzón FTA"; cb1.href = h.btn1Url || "buzon-fta.html"; }
+      if (b2) { b2.textContent = h.btn2Text || "WhatsApp"; b2.href = h.btn2Url || "https://wa.me/5493517868570"; }
+      if (cb2) { cb2.textContent = h.btn2Text || "WhatsApp"; cb2.href = h.btn2Url || "https://wa.me/5493517868570"; }
+
+      // Resolución modal
+      document.getElementById("sae-m-title").textContent = (state.resolucion && state.resolucion.title) || DEFAULT_STATE.resolucion.title;
+      document.getElementById("sae-m-body").innerHTML = esc((state.resolucion && state.resolucion.body) || DEFAULT_STATE.resolucion.body).replace(/\n/g, "<br>");
+
+      // Servicios
+      const sGrid = document.getElementById("sae-servicios-grid");
+      if (sGrid) {
+        sGrid.innerHTML = (state.servicios || []).map(s => {
+          const isG = s.color === "green";
+          const isTut = /tutor[ií]as/i.test(s.title || "");
+          const tut = state.tutorias || { status: "soon", note: "" };
+          const isDis = isTut ? tut.status !== "open" : Boolean(s.disabled);
+          const btnTxt = isTut
+            ? (tut.status === "open" ? "Consultar inscripción" : tut.status === "closed" ? "Cupos completos" : "Próximamente")
+            : (s.btnText || "Ver más");
+          const btnHref = isTut ? (h.btn2Url || "https://wa.me/5493517868570") : (s.btnUrl || "#");
+          const extraNote = isTut && tut.note ? `<p style="margin-top:8px; font-weight:700; color:#0d6355;">${esc(tut.note)}</p>` : "";
+          const badgeSoon = isTut ? `<span class="osae-pill soon">${tut.status === "open" ? "Abierta" : tut.status === "closed" ? "Cupos completos" : "Próximamente"}</span>` : "";
+          return `
+            <div class="osae-card ${isG ? "green" : ""}">
+              <div>
+                <span class="osae-pill ${isG ? "green" : ""}">${esc(s.pill)}</span>${badgeSoon}
+                <h3>${esc(s.title)}</h3>
+                <p>${esc(s.text)}</p>
+                ${extraNote}
+              </div>
+              <div>
+                ${isDis
+                  ? `<button type="button" class="osae-btn osae-btn-disabled" disabled>${esc(btnTxt)}</button>`
+                  : `<a href="${esc(btnHref)}" ${/^https?:/.test(btnHref) ? 'target="_blank" rel="noopener noreferrer"' : ""} class="osae-btn ${isG ? "osae-btn-out-g" : "osae-btn-burgundy"}" style="padding:9px 16px; font-size:0.86rem;">${esc(btnTxt)}</a>`}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Convocatorias
+      const cSec = document.getElementById("sae-convocatorias-pub");
+      const cList = document.getElementById("sae-conv-list");
+      const convs = state.convocatorias || [];
+      if (cSec && cList) {
+        cList.innerHTML = convs.map(c => `
+          <article class="osae-card">
+            <div>
+              <span class="osae-pill">${esc(c.deadline || "Vigente")}</span>
+              <h3>${esc(c.title)}</h3>
+              <p>${esc(c.body)}</p>
+            </div>
+          </article>
+        `).join("");
+        cSec.style.display = convs.length ? "block" : "none";
+      }
+
+      // Bloques / Diseños extra
+      const bSec = document.getElementById("sae-custom-sec");
+      const bWrap = document.getElementById("sae-custom-blocks");
+      const blocks = state.blocks || [];
+      if (bSec && bWrap) {
+        bWrap.innerHTML = blocks.map(b => {
+          if (b.type === "callout") {
+            return `<div class="osae-blk-callout"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>`;
+          }
+          if (b.type === "columns2") {
+            return `<div class="osae-blk-cols2">
+              <div class="osae-blk-card"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>
+              <div class="osae-blk-card" style="border-top-color:#7a0e19;"><h3>${esc(b.title2)}</h3><p>${esc(b.text2)}</p></div>
+            </div>`;
+          }
+          if (b.type === "cta") {
+            return `<div class="osae-blk-cta">
+              <div><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>
+              ${b.btnText ? `<a href="${esc(b.btnUrl || "#")}" class="osae-btn osae-btn-green">${esc(b.btnText)}</a>` : ""}
+            </div>`;
+          }
+          return `<div class="osae-blk-card"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>`;
+        }).join("");
+        bSec.style.display = blocks.length ? "block" : "none";
+      }
+
+      // FAQ
+      const fList = document.getElementById("osae-faq-list");
+      if (fList) {
+        fList.innerHTML = (state.faqs || []).map(f => `
+          <div class="osae-faq-item">
+            <button type="button" class="osae-faq-q">${esc(f.q)} <span class="icon">+</span></button>
+            <div class="osae-faq-a">${esc(f.a)}</div>
+          </div>
+        `).join("");
+        fList.querySelectorAll(".osae-faq-item").forEach(item => {
+          item.querySelector(".osae-faq-q").addEventListener("click", () => item.classList.toggle("open"));
+        });
+      }
+    }
+
+    function mergeState(raw) {
+      if (!raw || typeof raw !== "object") return;
+      state = {
+        hero: { ...DEFAULT_STATE.hero, ...(raw.hero || {}) },
+        resolucion: { ...DEFAULT_STATE.resolucion, ...(raw.resolucion || {}) },
+        servicios: Array.isArray(raw.servicios) && raw.servicios.length ? raw.servicios : DEFAULT_STATE.servicios,
+        tutorias: { ...DEFAULT_STATE.tutorias, ...(raw.tutorias || {}) },
+        convocatorias: Array.isArray(raw.convocatorias) ? raw.convocatorias : [],
+        faqs: Array.isArray(raw.faqs) && raw.faqs.length ? raw.faqs : DEFAULT_STATE.faqs,
+        blocks: Array.isArray(raw.blocks) ? raw.blocks : []
+      };
+    }
+
+    async function loadState() {
+      try {
+        const cached = localStorage.getItem(STORAGE_KEY);
+        if (cached) mergeState(JSON.parse(cached));
+      } catch (_) {}
+      renderAll();
+      try {
+        const res = await fetch(`${apiUrl}?module=sae&_ts=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const j = await res.json();
+          if (j && j.ok && j.data) {
+            mergeState(j.data);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+            renderAll();
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function saveAll() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      const btn = document.getElementById("ofe-save");
+      const st = document.getElementById("ofe-status");
+      btn.disabled = true; btn.textContent = "Guardando...";
+      st.textContent = "Guardando...";
+      try {
+        const cd = window.oasisCD;
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_sae",
+            module: "sae",
+            memberId: cd && cd.getMemberId ? cd.getMemberId() : NaN,
+            pin: cd && cd.getPin ? cd.getPin() : "",
+            data: state
+          })
+        });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok || j.ok === false) {
+          st.textContent = "Guardado local";
+          showToast(j.error || "Guardado en este navegador.");
+        } else {
+          st.textContent = "Guardado ✓";
+          showToast("¡Cambios guardados en vivo!");
+        }
+      } catch (_) {
+        st.textContent = "Guardado local";
+        showToast("Guardado localmente.");
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 Guardar cambios";
+      }
+    }
+
+    // ===== EDITOR FLOTANTE =====
+    const backdrop = document.getElementById("ofe-backdrop");
+    const bodyEl = document.getElementById("ofe-body");
+    const userEl = document.getElementById("ofe-user");
+    const mBg = document.getElementById("ofe-modal-bg");
+    const mTitle = document.getElementById("ofe-m-title");
+    const mBody = document.getElementById("ofe-m-body");
+    [backdrop, mBg, toast].forEach(el => { if (el && el.parentElement !== document.body) document.body.appendChild(el); });
+
+    function markDirty() {
+      document.getElementById("ofe-status").textContent = "Cambios sin guardar";
+    }
+    function openSubModal(title, html, onSave) {
+      mTitle.textContent = title;
+      mBody.innerHTML = html;
+      modalSaveFn = onSave;
+      mBg.classList.add("open");
+    }
+    function closeSubModal() {
+      mBg.classList.remove("open");
+      modalSaveFn = null;
+    }
+
+    function renderEditor() {
+      if (activeTab === "hero") {
+        const h = state.hero;
+        bodyEl.innerHTML = `
+          <label class="ofe-label">Título principal (Hero)</label>
+          <input id="ed-h-title" class="ofe-input" value="${esc(h.title)}">
+          <label class="ofe-label">Subtítulo</label>
+          <input id="ed-h-sub" class="ofe-input" value="${esc(h.sub)}">
+          <label class="ofe-label">Bajada / Descripción</label>
+          <textarea id="ed-h-lead" class="ofe-textarea" rows="3">${esc(h.lead)}</textarea>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div><label class="ofe-label">Etiqueta 1</label><input id="ed-h-b1" class="ofe-input" value="${esc(h.badge1)}"></div>
+            <div><label class="ofe-label">Etiqueta 2</label><input id="ed-h-b2" class="ofe-input" value="${esc(h.badge2)}"></div>
+            <div><label class="ofe-label">WhatsApp visible</label><input id="ed-h-wa" class="ofe-input" value="${esc(h.whatsapp)}"></div>
+            <div><label class="ofe-label">Dirección sede</label><input id="ed-h-addr" class="ofe-input" value="${esc(h.address)}"></div>
+            <div><label class="ofe-label">Botón principal (texto)</label><input id="ed-h-btn1t" class="ofe-input" value="${esc(h.btn1Text)}"></div>
+            <div><label class="ofe-label">Botón principal (link)</label><input id="ed-h-btn1u" class="ofe-input" value="${esc(h.btn1Url)}"></div>
+          </div>
+          <label class="ofe-label">Título Resolución (modal)</label>
+          <input id="ed-r-title" class="ofe-input" value="${esc(state.resolucion.title)}">
+          <label class="ofe-label">Texto Resolución</label>
+          <textarea id="ed-r-body" class="ofe-textarea" rows="4">${esc(state.resolucion.body)}</textarea>
+          <div style="margin-top:8px;">
+            <button type="button" class="ofe-btn ofe-btn-primary ofe-btn-sm" id="ed-apply-hero">Aplicar Hero y Contacto</button>
+          </div>
+        `;
+      } else if (activeTab === "servicios") {
+        const tut = state.tutorias || { status: "soon", note: "" };
+        bodyEl.innerHTML = `
+          <div class="ofe-row">
+            <div style="flex:1; min-width:220px;">
+              <strong>Estado de Tutorías entre Pares</strong>
+              <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                <select id="ed-tut-status" class="ofe-select" style="max-width:220px;">
+                  <option value="soon" ${tut.status === "soon" ? "selected" : ""}>Próximamente</option>
+                  <option value="open" ${tut.status === "open" ? "selected" : ""}>Inscripciones abiertas</option>
+                  <option value="closed" ${tut.status === "closed" ? "selected" : ""}>Cupos completos</option>
+                </select>
+                <input id="ed-tut-note" class="ofe-input" style="flex:1; min-width:180px;" placeholder="Nota opcional..." value="${esc(tut.note)}">
+                <button type="button" class="ofe-btn ofe-btn-primary ofe-btn-sm" id="ed-tut-apply">Aplicar</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Servicios (${state.servicios.length})</strong>
+            <button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" id="ed-add-srv">+ Agregar servicio</button>
+          </div>
+          ${state.servicios.map((s, i) => `
+            <div class="ofe-row">
+              <div style="flex:1; min-width:220px;"><strong>${esc(s.title)}</strong><div style="font-size:0.8rem; color:#4b5563;">${esc(s.pill)}</div></div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" data-ed-srv="${i}">Editar</button>
+                <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm-srv="${i}">Borrar</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      } else if (activeTab === "convocatorias") {
+        bodyEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Convocatorias vigentes (${state.convocatorias.length})</strong>
+            <button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" id="ed-add-conv">+ Nueva convocatoria</button>
+          </div>
+          ${state.convocatorias.map((c, i) => `
+            <div class="ofe-row">
+              <div style="flex:1; min-width:220px;"><strong>${esc(c.title)}</strong><div style="font-size:0.8rem; color:#4b5563;">${esc(c.deadline || "Vigente")}</div></div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" data-ed-conv="${i}">Editar</button>
+                <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm-conv="${i}">Borrar</button>
+              </div>
+            </div>
+          `).join("") || `<div style="padding:16px; color:#6b7280; font-size:0.9rem;">No hay convocatorias cargadas.</div>`}
+        `;
+      } else if (activeTab === "faq") {
+        bodyEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Preguntas frecuentes (${state.faqs.length})</strong>
+            <button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" id="ed-add-faq">+ Agregar pregunta</button>
+          </div>
+          ${state.faqs.map((f, i) => `
+            <div class="ofe-row">
+              <div style="flex:1; min-width:220px;"><strong>${esc(f.q)}</strong></div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" data-ed-faq="${i}">Editar</button>
+                <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm-faq="${i}">Borrar</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      } else {
+        bodyEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong>Bloques / Diseños extra (${state.blocks.length})</strong>
+            <button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" id="ed-add-blk">+ Agregar diseño</button>
+          </div>
+          ${state.blocks.map((b, i) => `
+            <div class="ofe-row">
+              <div style="flex:1; min-width:220px;"><strong>${esc(b.title || "Bloque")}</strong><div style="font-size:0.8rem; color:#4b5563;">Diseño: ${esc(b.type)}</div></div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" data-ed-blk="${i}">Editar</button>
+                <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm-blk="${i}">Borrar</button>
+              </div>
+            </div>
+          `).join("") || `<div style="padding:16px; color:#6b7280; font-size:0.9rem;">Agregá tarjetas, avisos destacados, 2 columnas o bloques con botón.</div>`}
+        `;
+      }
+    }
+
+    bodyEl.addEventListener("click", (e) => {
+      if (e.target.closest("#ed-apply-hero")) {
+        Object.assign(state.hero, {
+          title: document.getElementById("ed-h-title").value.trim(),
+          sub: document.getElementById("ed-h-sub").value.trim(),
+          lead: document.getElementById("ed-h-lead").value.trim(),
+          badge1: document.getElementById("ed-h-b1").value.trim(),
+          badge2: document.getElementById("ed-h-b2").value.trim(),
+          whatsapp: document.getElementById("ed-h-wa").value.trim(),
+          address: document.getElementById("ed-h-addr").value.trim(),
+          btn1Text: document.getElementById("ed-h-btn1t").value.trim(),
+          btn1Url: document.getElementById("ed-h-btn1u").value.trim()
+        });
+        state.resolucion = {
+          title: document.getElementById("ed-r-title").value.trim(),
+          body: document.getElementById("ed-r-body").value.trim()
+        };
+        markDirty(); renderAll(); showToast("Hero y contacto actualizados.");
+        return;
+      }
+      if (e.target.closest("#ed-tut-apply")) {
+        state.tutorias = {
+          status: document.getElementById("ed-tut-status").value,
+          note: document.getElementById("ed-tut-note").value.trim()
+        };
+        markDirty(); renderAll(); showToast("Estado de tutorías actualizado.");
+        return;
+      }
+      if (e.target.closest("#ed-add-srv")) return editService(-1);
+      const edSrv = e.target.closest("[data-ed-srv]"); if (edSrv) return editService(Number(edSrv.dataset.edSrv));
+      const rmSrv = e.target.closest("[data-rm-srv]"); if (rmSrv) { state.servicios.splice(Number(rmSrv.dataset.rmSrv), 1); markDirty(); renderAll(); renderEditor(); return; }
+
+      if (e.target.closest("#ed-add-conv")) return editConv(-1);
+      const edConv = e.target.closest("[data-ed-conv]"); if (edConv) return editConv(Number(edConv.dataset.edConv));
+      const rmConv = e.target.closest("[data-rm-conv]"); if (rmConv) { state.convocatorias.splice(Number(rmConv.dataset.rmConv), 1); markDirty(); renderAll(); renderEditor(); return; }
+
+      if (e.target.closest("#ed-add-faq")) return editFaq(-1);
+      const edFaq = e.target.closest("[data-ed-faq]"); if (edFaq) return editFaq(Number(edFaq.dataset.edFaq));
+      const rmFaq = e.target.closest("[data-rm-faq]"); if (rmFaq) { state.faqs.splice(Number(rmFaq.dataset.rmFaq), 1); markDirty(); renderAll(); renderEditor(); return; }
+
+      if (e.target.closest("#ed-add-blk")) return editBlock(-1);
+      const edBlk = e.target.closest("[data-ed-blk]"); if (edBlk) return editBlock(Number(edBlk.dataset.edBlk));
+      const rmBlk = e.target.closest("[data-rm-blk]"); if (rmBlk) { state.blocks.splice(Number(rmBlk.dataset.rmBlk), 1); markDirty(); renderAll(); renderEditor(); return; }
+    });
+
+    function editService(idx) {
+      const s = idx >= 0 ? state.servicios[idx] : { pill: "Módulo", color: "burgundy", title: "", text: "", btnText: "Ver más", btnUrl: "", disabled: false };
+      openSubModal(idx >= 0 ? "Editar servicio" : "Agregar servicio", `
+        <label class="ofe-label">Etiqueta (pill)</label><input id="m-s-pill" class="ofe-input" value="${esc(s.pill)}">
+        <label class="ofe-label">Color</label>
+        <select id="m-s-color" class="ofe-select"><option value="burgundy" ${s.color !== "green" ? "selected" : ""}>Bordo</option><option value="green" ${s.color === "green" ? "selected" : ""}>Verde</option></select>
+        <label class="ofe-label">Título</label><input id="m-s-title" class="ofe-input" value="${esc(s.title)}">
+        <label class="ofe-label">Descripción</label><textarea id="m-s-text" class="ofe-textarea" rows="3">${esc(s.text)}</textarea>
+        <label class="ofe-label">Texto del botón</label><input id="m-s-bt" class="ofe-input" value="${esc(s.btnText)}">
+        <label class="ofe-label">URL del botón</label><input id="m-s-bu" class="ofe-input" value="${esc(s.btnUrl)}">
+      `, () => {
+        const next = {
+          pill: document.getElementById("m-s-pill").value.trim(),
+          color: document.getElementById("m-s-color").value,
+          title: document.getElementById("m-s-title").value.trim(),
+          text: document.getElementById("m-s-text").value.trim(),
+          btnText: document.getElementById("m-s-bt").value.trim(),
+          btnUrl: document.getElementById("m-s-bu").value.trim(),
+          disabled: false
+        };
+        if (idx >= 0) state.servicios[idx] = next; else state.servicios.push(next);
+      });
+    }
+
+    function editConv(idx) {
+      const c = idx >= 0 ? state.convocatorias[idx] : { id: String(Date.now()), title: "", deadline: "", body: "" };
+      openSubModal(idx >= 0 ? "Editar convocatoria" : "Nueva convocatoria", `
+        <label class="ofe-label">Título</label><input id="m-c-title" class="ofe-input" value="${esc(c.title)}">
+        <label class="ofe-label">Vigencia / Plazo</label><input id="m-c-dl" class="ofe-input" value="${esc(c.deadline)}">
+        <label class="ofe-label">Detalle</label><textarea id="m-c-body" class="ofe-textarea" rows="4">${esc(c.body)}</textarea>
+      `, () => {
+        const next = { id: c.id || String(Date.now()), title: document.getElementById("m-c-title").value.trim(), deadline: document.getElementById("m-c-dl").value.trim(), body: document.getElementById("m-c-body").value.trim() };
+        if (idx >= 0) state.convocatorias[idx] = next; else state.convocatorias.push(next);
+      });
+    }
+
+    function editFaq(idx) {
+      const f = idx >= 0 ? state.faqs[idx] : { q: "", a: "" };
+      openSubModal(idx >= 0 ? "Editar pregunta" : "Agregar pregunta", `
+        <label class="ofe-label">Pregunta</label><input id="m-f-q" class="ofe-input" value="${esc(f.q)}">
+        <label class="ofe-label">Respuesta</label><textarea id="m-f-a" class="ofe-textarea" rows="4">${esc(f.a)}</textarea>
+      `, () => {
+        const next = { q: document.getElementById("m-f-q").value.trim(), a: document.getElementById("m-f-a").value.trim() };
+        if (idx >= 0) state.faqs[idx] = next; else state.faqs.push(next);
+      });
+    }
+
+    function editBlock(idx) {
+      const b = idx >= 0 ? state.blocks[idx] : { type: "card", title: "", text: "", title2: "", text2: "", btnText: "", btnUrl: "" };
+      openSubModal(idx >= 0 ? "Editar diseño" : "Agregar nuevo diseño", `
+        <label class="ofe-label">Tipo de diseño</label>
+        <select id="m-b-type" class="ofe-select">
+          <option value="card" ${b.type === "card" ? "selected" : ""}>Tarjeta destacada</option>
+          <option value="callout" ${b.type === "callout" ? "selected" : ""}>Aviso / Banner borde bordo</option>
+          <option value="columns2" ${b.type === "columns2" ? "selected" : ""}>2 columnas de texto</option>
+          <option value="cta" ${b.type === "cta" ? "selected" : ""}>Bloque oscuro con botón (CTA)</option>
+        </select>
+        <label class="ofe-label">Título principal</label><input id="m-b-t1" class="ofe-input" value="${esc(b.title)}">
+        <label class="ofe-label">Texto principal</label><textarea id="m-b-tx1" class="ofe-textarea" rows="3">${esc(b.text)}</textarea>
+        <label class="ofe-label">Título columna 2 (solo 2 columnas)</label><input id="m-b-t2" class="ofe-input" value="${esc(b.title2)}">
+        <label class="ofe-label">Texto columna 2 (solo 2 columnas)</label><textarea id="m-b-tx2" class="ofe-textarea" rows="2">${esc(b.text2)}</textarea>
+        <label class="ofe-label">Texto botón (solo CTA)</label><input id="m-b-bt" class="ofe-input" value="${esc(b.btnText)}">
+        <label class="ofe-label">URL botón (solo CTA)</label><input id="m-b-bu" class="ofe-input" value="${esc(b.btnUrl)}">
+      `, () => {
+        const next = {
+          type: document.getElementById("m-b-type").value,
+          title: document.getElementById("m-b-t1").value.trim(),
+          text: document.getElementById("m-b-tx1").value.trim(),
+          title2: document.getElementById("m-b-t2").value.trim(),
+          text2: document.getElementById("m-b-tx2").value.trim(),
+          btnText: document.getElementById("m-b-bt").value.trim(),
+          btnUrl: document.getElementById("m-b-bu").value.trim()
+        };
+        if (idx >= 0) state.blocks[idx] = next; else state.blocks.push(next);
+      });
+    }
+
+    document.querySelectorAll("#ofe-tabs .ofe-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ofe-tabs .ofe-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderEditor();
+      });
+    });
+
+    function openEditor() {
+      const cd = window.oasisCD;
+      const id = cd && cd.getMemberId ? cd.getMemberId() : NaN;
+      if (!ALLOWED_IDS.includes(Number(id))) {
+        showToast("No tenés permisos para editar Asuntos Estudiantiles.");
+        return;
+      }
+      const info = cd && cd.getMemberInfo ? cd.getMemberInfo() : null;
+      userEl.textContent = info ? `${info.name || "CD"} • ${info.area || ""}` : "";
+      renderEditor();
+      backdrop.classList.add("open");
+    }
+    function closeEditor() { backdrop.classList.remove("open"); }
+
+    window.OASIS_PAGE_EDITOR = { open: openEditor, close: closeEditor };
+    window.addEventListener("oasis:open-page-editor", (e) => {
+      const slug = e && e.detail && e.detail.slug;
+      if (!slug || slug === "asuntos-estudiantiles") openEditor();
+    });
+
+    document.getElementById("ofe-close-x").addEventListener("click", closeEditor);
+    document.getElementById("ofe-close-btn").addEventListener("click", closeEditor);
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeEditor(); });
+    document.getElementById("ofe-m-cancel").addEventListener("click", closeSubModal);
+    mBg.addEventListener("click", (e) => { if (e.target === mBg) closeSubModal(); });
+    document.getElementById("ofe-m-ok").addEventListener("click", () => {
+      if (typeof modalSaveFn === "function") modalSaveFn();
+      closeSubModal(); markDirty(); renderAll(); renderEditor();
+    });
+    document.getElementById("ofe-reset").addEventListener("click", () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      markDirty(); renderAll(); renderEditor(); showToast("Contenido base restaurado en borrador.");
+    });
+    document.getElementById("ofe-save").addEventListener("click", saveAll);
+
+    // Interacciones generales
     const reveals = document.querySelectorAll(".osae-reveal");
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver((entries) => {
         entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); } });
       }, { threshold: 0.1 });
       reveals.forEach(el => obs.observe(el));
-    } else {
-      reveals.forEach(el => el.classList.add("visible"));
-    }
+    } else { reveals.forEach(el => el.classList.add("visible")); }
 
-    const tabs = document.querySelectorAll("#osae-tabs .osae-tab");
-    const panels = { estatuto: document.getElementById("panel-estatuto"), lineamientos: document.getElementById("panel-lineamientos") };
-    tabs.forEach(tab => {
+    document.querySelectorAll("#osae-tabs .osae-tab").forEach(tab => {
       tab.addEventListener("click", () => {
-        tabs.forEach(t => t.classList.remove("active"));
+        document.querySelectorAll("#osae-tabs .osae-tab").forEach(t => t.classList.remove("active"));
         tab.classList.add("active");
-        Object.values(panels).forEach(p => p && p.classList.remove("active"));
-        if (panels[tab.dataset.tab]) panels[tab.dataset.tab].classList.add("active");
+        document.querySelectorAll(".osae-panel").forEach(p => p.classList.remove("active"));
+        document.getElementById("panel-" + tab.dataset.tab)?.classList.add("active");
       });
     });
 
-    const faqList = document.getElementById("osae-faq-list");
-    function bindFaq(item) { const btn = item.querySelector(".osae-faq-q"); if (btn) btn.addEventListener("click", () => item.classList.toggle("open")); }
-    document.querySelectorAll("#osae-faq-list .osae-faq-item").forEach(bindFaq);
-
-    const faqInput = document.getElementById("osae-faq-input");
-    if (faqInput && faqList) {
-      faqInput.addEventListener("input", () => {
-        const q = faqInput.value.trim().toLowerCase();
-        faqList.querySelectorAll(".osae-faq-item").forEach(item => item.classList.toggle("hidden", Boolean(q) && !item.textContent.toLowerCase().includes(q)));
+    document.getElementById("osae-faq-input")?.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll("#osae-faq-list .osae-faq-item").forEach(item => {
+        item.classList.toggle("hidden", Boolean(q) && !item.textContent.toLowerCase().includes(q));
       });
-    }
+    });
 
-    document.getElementById("osae-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    document.getElementById("osae-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    document.getElementById("osae-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+    document.getElementById("osae-copy-wa-top")?.addEventListener("click", () => copyText(state.hero.whatsapp, "¡Número de WhatsApp copiado!"));
+    document.getElementById("osae-copy-wa-bot")?.addEventListener("click", () => copyText(state.hero.whatsapp, "¡Número de WhatsApp copiado!"));
+    document.getElementById("osae-copy-addr")?.addEventListener("click", () => copyText(state.hero.address, "¡Dirección copiada!"));
 
     const modal = document.getElementById("osae-modal");
-    const openBtns = [document.getElementById("osae-open-normativa"), document.getElementById("osae-poster-modal")];
-    const closeBtns = [document.getElementById("osae-modal-close"), document.getElementById("osae-modal-close-btn")];
-    function closeModal() { if (modal) modal.classList.remove("show"); }
-    openBtns.forEach(b => b && b.addEventListener("click", () => modal && modal.classList.add("show")));
-    closeBtns.forEach(b => b && b.addEventListener("click", closeModal));
-    if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+    const closeModal = () => modal?.classList.remove("show");
+    [document.getElementById("osae-open-normativa"), document.getElementById("osae-poster-modal")].forEach(b => b?.addEventListener("click", () => modal?.classList.add("show")));
+    [document.getElementById("osae-modal-close"), document.getElementById("osae-modal-close-btn")].forEach(b => b?.addEventListener("click", closeModal));
+    modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
-    const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
-    const adminSec = document.getElementById("sae-live-admin");
-    const adminWho = document.getElementById("sae-admin-who");
-    const adminMsg = document.getElementById("sae-admin-msg");
-
-    function resetConvForm() {
-      document.getElementById("sae-conv-id").value = "";
-      document.getElementById("sae-conv-title").value = "";
-      document.getElementById("sae-conv-deadline").value = "";
-      document.getElementById("sae-conv-body").value = "";
-      document.getElementById("sae-conv-mode-pill").textContent = "Nueva convocatoria";
-      document.getElementById("sae-conv-form-title").textContent = "Publicar convocatoria o aviso";
-      document.getElementById("sae-conv-save").textContent = "Guardar convocatoria";
-      document.getElementById("sae-conv-cancel").style.display = "none";
-    }
-
-    function startEditConv(conv) {
-      document.getElementById("sae-conv-id").value = conv.id || "";
-      document.getElementById("sae-conv-title").value = conv.title || "";
-      document.getElementById("sae-conv-deadline").value = conv.deadline || "";
-      document.getElementById("sae-conv-body").value = conv.body || "";
-      document.getElementById("sae-conv-mode-pill").textContent = "Editando convocatoria";
-      document.getElementById("sae-conv-form-title").textContent = "Reeditar convocatoria";
-      document.getElementById("sae-conv-save").textContent = "Guardar cambios";
-      document.getElementById("sae-conv-cancel").style.display = "inline-flex";
-      document.getElementById("sae-conv-title").focus();
-    }
-
-    function renderAdminConvs(convs) {
-      const box = document.getElementById("sae-conv-admin-list");
-      if (!box) return;
-      box.replaceChildren();
-      if (!convs.length) {
-        const p = document.createElement("p");
-        p.style.cssText = "font-size:0.84rem; color:var(--oasis-muted);";
-        p.textContent = "No hay convocatorias cargadas.";
-        box.appendChild(p);
-        return;
-      }
-      convs.forEach(c => {
-        const row = document.createElement("div");
-        row.className = "sae-admin-row";
-        const info = document.createElement("div");
-        const strong = document.createElement("strong");
-        strong.textContent = c.title || "";
-        const meta = document.createElement("div");
-        meta.style.cssText = "font-size:0.8rem; color:var(--oasis-muted);";
-        meta.textContent = c.deadline || "Vigente";
-        info.append(strong, meta);
-
-        const actions = document.createElement("div");
-        actions.className = "sae-admin-actions";
-        const btnEdit = document.createElement("button");
-        btnEdit.type = "button";
-        btnEdit.className = "osae-btn osae-btn-out-b";
-        btnEdit.textContent = "Editar";
-        btnEdit.addEventListener("click", () => startEditConv(c));
-
-        const btnDel = document.createElement("button");
-        btnDel.type = "button";
-        btnDel.className = "osae-btn osae-btn-danger-out";
-        btnDel.textContent = "Borrar";
-        btnDel.addEventListener("click", async () => {
-          if (!confirm(`¿Borrar "${c.title}"?`)) return;
-          const ok = await saveSAE("sae_delete_convocatoria", { id: c.id });
-          if (ok && document.getElementById("sae-conv-id").value === String(c.id)) resetConvForm();
-        });
-
-        actions.append(btnEdit, btnDel);
-        row.append(info, actions);
-        box.appendChild(row);
-      });
-    }
-
-    function applyTutoriasUI(tut) {
-      const card = document.getElementById("tutorias-pares");
-      if (!card || !tut) return;
-      const btn = card.querySelector("button.osae-btn");
-      const soonPill = card.querySelector(".osae-pill.soon");
-      if (soonPill) soonPill.textContent = tut.status === "open" ? "Abierta" : tut.status === "closed" ? "Cupos completos" : "Próximamente";
-      if (btn) {
-        if (tut.status === "open") {
-          btn.disabled = false; btn.className = "osae-btn osae-btn-burgundy"; btn.textContent = "Consultar inscripción";
-          btn.onclick = () => window.open("https://wa.me/5493517868570", "_blank", "noopener");
-        } else {
-          btn.disabled = true; btn.className = "osae-btn osae-btn-disabled";
-          btn.textContent = tut.status === "closed" ? "Cupos completos" : "Próximamente";
-        }
-      }
-      if (tut.note) {
-        let noteEl = card.querySelector(".sae-tut-note");
-        if (!noteEl) {
-          noteEl = document.createElement("p");
-          noteEl.className = "sae-tut-note";
-          noteEl.style.cssText = "margin-top:8px; font-weight:700; color:var(--oasis-green);";
-          card.querySelector("div").appendChild(noteEl);
-        }
-        noteEl.textContent = tut.note;
-      }
-    }
-
-    function renderPublicData(payload) {
-      currentConvs = Array.isArray(payload?.convocatorias) ? payload.convocatorias : [];
-      const convSec = document.getElementById("sae-convocatorias-pub");
-      const convList = document.getElementById("sae-conv-list");
-      if (convSec && convList) {
-        convList.replaceChildren();
-        currentConvs.forEach(c => {
-          const el = document.createElement("article");
-          el.className = "osae-card";
-          const pill = document.createElement("span"); pill.className = "osae-pill"; pill.textContent = c.deadline || "Vigente";
-          const h3 = document.createElement("h3"); h3.textContent = c.title || "";
-          const p = document.createElement("p"); p.textContent = c.body || "";
-          const wrap = document.createElement("div"); wrap.append(pill, h3, p);
-          el.appendChild(wrap);
-          convList.appendChild(el);
-        });
-        convSec.style.display = currentConvs.length ? "block" : "none";
-      }
-      renderAdminConvs(currentConvs);
-
-      if (payload?.tutorias) {
-        applyTutoriasUI(payload.tutorias);
-        const sel = document.getElementById("sae-tut-status");
-        const noteInp = document.getElementById("sae-tut-note");
-        if (sel && payload.tutorias.status) sel.value = payload.tutorias.status;
-        if (noteInp && payload.tutorias.note) noteInp.value = payload.tutorias.note;
-      }
-
-      const extraFaqs = Array.isArray(payload?.faqs) ? payload.faqs : [];
-      if (faqList) {
-        faqList.querySelectorAll(".sae-dyn-faq").forEach(n => n.remove());
-        extraFaqs.forEach(f => {
-          const item = document.createElement("div"); item.className = "osae-faq-item sae-dyn-faq";
-          const btn = document.createElement("button"); btn.type = "button"; btn.className = "osae-faq-q";
-          btn.append(document.createTextNode((f.q || "") + " "));
-          const icon = document.createElement("span"); icon.className = "icon"; icon.textContent = "+";
-          btn.appendChild(icon);
-          const ans = document.createElement("div"); ans.className = "osae-faq-a"; ans.textContent = f.a || "";
-          item.append(btn, ans); bindFaq(item); faqList.appendChild(item);
-        });
-      }
-    }
-
-    async function loadSAE() {
-      try {
-        const res = await fetch(`${apiUrl}?module=sae`);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && data.ok) renderPublicData(data.data || {});
-      } catch (_) {}
-    }
-
-    function syncSession() {
-      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-      const canEdit = Boolean(s && s.member && ALLOWED_IDS.includes(Number(s.member.id)));
-      if (adminSec) adminSec.style.display = canEdit ? "block" : "none";
-      if (adminWho && canEdit) adminWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
-    }
-
-    async function saveSAE(action, extra) {
-      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-      if (!s || !s.member) return false;
-      if (adminMsg) adminMsg.textContent = "Guardando...";
-      try {
-        const res = await fetch(apiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action, module: "sae", memberId: s.member.id, pin: s.pin, ...extra })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          if (adminMsg) adminMsg.textContent = data.error || "No se pudo guardar.";
-          return false;
-        }
-        if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
-        showToast("Cambios guardados en vivo.");
-        await loadSAE();
-        return true;
-      } catch (_) {
-        if (adminMsg) adminMsg.textContent = "Error de red al guardar.";
-        return false;
-      }
-    }
-
-    document.getElementById("sae-conv-save")?.addEventListener("click", async () => {
-      const id = document.getElementById("sae-conv-id").value.trim();
-      const title = document.getElementById("sae-conv-title").value.trim();
-      const deadline = document.getElementById("sae-conv-deadline").value.trim();
-      const body = document.getElementById("sae-conv-body").value.trim();
-      if (!title || !body) return;
-      const action = id ? "sae_update_convocatoria" : "sae_add_convocatoria";
-      const ok = await saveSAE(action, { convocatoria: { id, title, deadline, body } });
-      if (ok) resetConvForm();
-    });
-
-    document.getElementById("sae-conv-cancel")?.addEventListener("click", resetConvForm);
-
-    document.getElementById("sae-tut-save")?.addEventListener("click", async () => {
-      await saveSAE("sae_set_tutorias", {
-        tutorias: { status: document.getElementById("sae-tut-status").value, note: document.getElementById("sae-tut-note").value.trim() }
-      });
-    });
-
-    document.getElementById("sae-faq-add")?.addEventListener("click", async () => {
-      const qEl = document.getElementById("sae-faq-q");
-      const aEl = document.getElementById("sae-faq-a");
-      const q = qEl.value.trim(); const a = aEl.value.trim();
-      if (!q || !a) return;
-      const ok = await saveSAE("sae_add_faq", { faq: { q, a } });
-      if (ok) { qEl.value = ""; aEl.value = ""; }
-    });
-
-    window.addEventListener("oasis:session-change", syncSession);
-    syncSession();
-    loadSAE();
+    loadState();
   })();
 </script>
-<div id="oasis-footer-slot"></div>
-<script src="layout.js"></script>
