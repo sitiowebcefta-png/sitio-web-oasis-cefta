@@ -217,6 +217,55 @@
     .ohf-sec-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.88rem; font-weight: 700; color: var(--oasis-burgundy); text-decoration: none; }
     .ohf-sec-link.green { color: var(--oasis-green); }
 
+    /* ===== PANEL FLOTANTE DE LECTURA DEL ESTATUTO ===== */
+    .ohf-modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
+      z-index: 2147482900; align-items: center; justify-content: center; padding: 16px;
+    }
+    .ohf-modal-backdrop.show { display: flex; }
+    .ohf-modal {
+      background: #ffffff; border-radius: 20px; width: 100%; max-width: 880px; max-height: 90vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+      border-top: 6px solid var(--oasis-burgundy);
+    }
+    .ohf-modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 22px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3;
+    }
+    .ohf-modal-head h2 { margin: 0; font-size: 1.12rem; color: var(--oasis-burgundy); font-family: "Outfit", sans-serif; }
+    .ohf-modal-sub { font-size: 0.8rem; color: var(--oasis-muted); margin-top: 2px; }
+    .ohf-modal-close {
+      min-width: 40px; min-height: 40px; border-radius: 10px; border: 1px solid #d1d5db;
+      background: #ffffff; font-size: 1.35rem; font-weight: 800; color: var(--oasis-text); cursor: pointer;
+    }
+    .ohf-modal-tools {
+      padding: 12px 22px; border-bottom: 1px solid var(--oasis-border); background: #fafafa;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .ohf-modal-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ohf-filter-chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid #d1d5db;
+      background: #ffffff; color: #374151; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .ohf-filter-chip.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
+    .ohf-modal-body { flex: 1; overflow-y: auto; padding: 20px 22px; background: #ffffff; text-align: left; }
+    .ohf-statute-cap {
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--oasis-green); margin: 18px 0 8px 0; padding-bottom: 4px; border-bottom: 1px solid #e5e7eb;
+    }
+    .ohf-statute-cap:first-child { margin-top: 0; }
+    .ohf-statute-item {
+      border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
+      border-radius: 12px; padding: 13px 16px; margin-bottom: 10px; background: #fff;
+    }
+    .ohf-statute-item h3 { margin: 0 0 5px 0; font-size: 0.96rem; color: var(--oasis-burgundy); }
+    .ohf-statute-item p { margin: 0; font-size: 0.9rem; color: var(--oasis-text); line-height: 1.58; white-space: pre-line; }
+    .ohf-modal-foot {
+      padding: 12px 22px; border-top: 1px solid var(--oasis-border); background: #f8f9fa;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+
     /* Animación al hacer scroll */
     .ohf-reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease; }
     .ohf-reveal.in { opacity: 1; transform: translateY(0); }
@@ -240,7 +289,7 @@
     .ohf-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .ohf-hidden { display: none !important; }
 
-    /* ===== PANEL FLOTANTE ===== */
+    /* ===== PANEL FLOTANTE DE EDICIÓN ===== */
     .ofe-backdrop {
       display: none; position: fixed; inset: 0;
       background: rgba(15, 17, 21, 0.78); backdrop-filter: blur(4px);
@@ -376,6 +425,39 @@
           <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-reset">↺ Restaurar base</button>
           <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-close-btn">Cerrar</button>
           <button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" id="ofe-save">💾 Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PANEL FLOTANTE DE LECTURA DEL ESTATUTO VIGENTE ===== -->
+  <div class="ohf-modal-backdrop" id="ohf-estatuto-modal" role="dialog" aria-modal="true" aria-labelledby="ohf-estatuto-title">
+    <div class="ohf-modal">
+      <div class="ohf-modal-head">
+        <div>
+          <h2 id="ohf-estatuto-title">Estatuto del CEFTA — Texto vigente</h2>
+          <div class="ohf-modal-sub">Facultad de Turismo y Ambiente (UPC) • Arts. 1º al 64º</div>
+        </div>
+        <button type="button" class="ohf-modal-close" id="ohf-estatuto-close" aria-label="Cerrar estatuto">×</button>
+      </div>
+      <div class="ohf-modal-tools">
+        <input type="search" id="ohf-statute-search" class="ohf-search" placeholder="Buscar por artículo, palabra o tema (ej: quórum, D'Hondt, asamblea, sanción)...">
+        <div class="ohf-modal-filters" id="ohf-statute-filters">
+          <button type="button" class="ohf-filter-chip active" data-titulo="todos">Todos (64 arts.)</button>
+          <button type="button" class="ohf-filter-chip" data-titulo="T1">Título 1°</button>
+          <button type="button" class="ohf-filter-chip" data-titulo="T2">Título 2°</button>
+          <button type="button" class="ohf-filter-chip" data-titulo="T3">Título 3°</button>
+          <button type="button" class="ohf-filter-chip" data-titulo="T4">Título 4°</button>
+          <button type="button" class="ohf-filter-chip" data-titulo="T5">Título 5°</button>
+          <button type="button" class="ohf-filter-chip" data-titulo="T6">Título 6°</button>
+        </div>
+      </div>
+      <div class="ohf-modal-body" id="ohf-statute-list"></div>
+      <div class="ohf-modal-foot">
+        <span id="ohf-statute-count" style="font-size:0.82rem; color:var(--oasis-muted); font-weight:700;"></span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="ohf-btn ohf-btn-out-b ohf-btn-sm" id="ohf-estatuto-close-btn">Cerrar</button>
+          <a href="estatuto-y-transparencia.html" class="ohf-btn ohf-btn-green ohf-btn-sm">Abrir Estatuto y Transparencia →</a>
         </div>
       </div>
     </div>
@@ -545,6 +627,79 @@
       const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
       const STORAGE_KEY = "oasis_inicio_v3";
 
+      const ESTATUTO_ARTS = [
+        { t: "T1", cap: "Título 1° • Capítulo Primero: Constitución", num: "Art. 1º", body: "Constitúyese el Centro de Estudiantes de la Facultad de Turismo y Ambiente (CEFTA) de la Universidad Provincial de Córdoba, con sede donde ésta establezca su domicilio. El CEFTA es único y representa a todos los estudiantes del establecimiento." },
+        { t: "T1", cap: "Título 1° • Capítulo Segundo: Fines", num: "Art. 2º", body: "Son fines del CEFTA: a) Promover el desarrollo integral de los estudiantes, para con la Institución, la Universidad y la sociedad. b) Fomentar la unión de los estudiantes, sobre la base del respeto, la armonía, la tolerancia y la convivencia democrática. c) Promover la ejecución de actividades culturales, sociales, deportivas, recreacionales, de apoyo académico y de cualquier otra índole. d) Defender los derechos e intereses, individuales y colectivos, de todos los estudiantes de la Facultad de Turismo y Ambiente (FTA), con el objetivo de alcanzar una educación de calidad. e) Bregar por el establecimiento de un sistema de cogobierno participativo y democrático. f) Bregar por la igualdad de oportunidades para todos los estudiantes, garantizando el reconocimiento de las diversidades y la equidad de género; haciendo respetar la sexualidad como una construcción social, y apostando a una transformación de índole cultural e institucional. g) Apoyar el desarrollo de capacidad y conocimiento para afrontar los retos ambientales a través de la formación de estudiantes, profesionales y de la sociedad en general." },
+        { t: "T1", cap: "Título 1° • Capítulo Segundo: Fines", num: "Art. 3º — Limitaciones", body: "El CEFTA no podrá sustentar ni adscribirse a ideologías o sistemas que importen discriminación o afecten a la pluralidad de opiniones, la igualdad ante la Ley o el derecho al disenso." },
+
+        { t: "T2", cap: "Título 2° • Capítulo Tercero: Órganos", num: "Art. 4º", body: "Regirán al CEFTA los siguientes órganos: a) La Asamblea General. b) Cuerpo de Delegados. c) Comisión Directiva." },
+        { t: "T2", cap: "Título 2° • Capítulo Cuarto: Asamblea General", num: "Art. 5º — Composición", body: "La Asamblea General estará compuesta por todos los estudiantes matriculados del establecimiento que tendrán voz y voto. Será presidida por el/la presidente/a, y en caso de ausencia presidirá el/la secretario/a general, teniendo voz siempre y voto en caso de empate." },
+        { t: "T2", cap: "Título 2° • Capítulo Cuarto: Asamblea General", num: "Art. 6º — Funciones y Atribuciones", body: "La Asamblea General constituye la autoridad máxima del CEFTA. Son sus atribuciones y funciones: a) Aprobar y rechazar los estatutos, sus modificaciones o sustitución. b) Conocer y/o resolver todos los asuntos que por su naturaleza, gravedad o trascendencia, puedan afectar a los alumnos y todo otro asunto extraordinario cuyas consecuencias recaigan sobre el alumnado en general." },
+        { t: "T2", cap: "Título 2° • Asamblea General • Sesión Ordinaria", num: "Art. 7º — Convocatoria", body: "Sesionará una vez por semestre, con fecha y hora a definir por la Comisión Directiva, informando a la comunidad educativa con 10 (diez) días hábiles de antelación, debiendo ser notificada mediante la fijación de avisos en lugares visibles del establecimiento y por medios de comunicación alternativos." },
+        { t: "T2", cap: "Título 2° • Asamblea General • Sesión Ordinaria", num: "Art. 8º — Quórum", body: "Para sesionar válidamente en la Asamblea General deberán estar presentes en la convocatoria el 10% (diez por ciento) del total del alumnado. De no llegar a dicho porcentaje, 15 (quince) minutos después del horario prefijado, se sesionará con los estudiantes que estén presentes." },
+        { t: "T2", cap: "Título 2° • Asamblea General • Sesión Ordinaria", num: "Art. 9º — Mayorías", body: "Todas las resoluciones de la Asamblea General deberán ser adoptadas por simple mayoría de votos de los estudiantes presentes." },
+        { t: "T2", cap: "Título 2° • Asamblea General • Sesión Extraordinaria", num: "Art. 10º — Convocatoria", body: "Para sancionar válidamente, la Asamblea General podrá ser convocada: a) Por el Cuerpo de delegados cuando reúna el voto afirmativo de la mitad más uno de sus integrantes. b) Por Comisión Directiva cuando reúna el voto afirmativo de la mitad más uno de sus integrantes. c) Por cualquier autoridad de la Institución a solicitud escrita y firmada por la misma y dirigida a la Comisión Directiva. d) La convocatoria se hará fijando día, hora y fecha de realización y temario a tratar, con no menos de 5 (cinco) días hábiles de antelación." },
+        { t: "T2", cap: "Título 2° • Asamblea General • Sesión Extraordinaria", num: "Art. 11º — Quórum", body: "Para sesionar válidamente en la Asamblea General: a) En la primer convocatoria, deberá estar presente el 10% (diez por ciento) del total del alumnado del establecimiento, y un delegado por curso obligatoriamente. b) En la segunda convocatoria, los estudiantes que estén presentes al iniciar la sesión." },
+        { t: "T2", cap: "Título 2° • Asamblea General • Sesión Extraordinaria", num: "Art. 12º — Mayorías", body: "Todas las resoluciones de la Asamblea General deberán ser adoptadas por simple mayoría de votos de los estudiantes presentes." },
+        { t: "T2", cap: "Título 2° • Capítulo Quinto: Cuerpo de Delegados", num: "Art. 13º — Composición", body: "El Cuerpo de Delegados estará integrado por 1 (un) delegado titular y en caso que se solicitara, 1 (un) delegado suplente por curso, no pudiendo representar a más de un curso. Dicho cuerpo comenzará sus funciones con cada nuevo mandato, siendo reelegido en cada período." },
+        { t: "T2", cap: "Título 2° • Capítulo Quinto: Cuerpo de Delegados", num: "Art. 14º — Atribuciones y Funciones", body: "a) Convocar a Asamblea General y al/la Presidente/a y/o Secretario/a General de la Comisión Directiva, en los casos previstos en este estatuto. b) Proponer y/o participar, junto con la Comisión Directiva, en la modificación o sustitución de este estatuto. c) Asesorar a la Comisión Directiva en los asuntos relativos a las actividades del CEFTA. d) Revocar el mandato de los delegados de Curso a solicitud expresa de las dos terceras partes de los alumnos del respectivo curso. e) Convocar al Parlamento Estudiantil para tratar cualquier falta que pudiese cometer algún miembro de la comisión directiva. f) Podrá dictar su propio reglamento interno, sujeto a aprobación de la Comisión Directiva." },
+        { t: "T2", cap: "Título 2° • Capítulo Quinto: Cuerpo de Delegados", num: "Art. 15º — Sesiones", body: "El Cuerpo de delegados se reunirá convocados por sus integrantes cuando se requiera, y por la Comisión Directiva cuando lo considere pertinente. En cada sesión se labrará un acta con el orden del día, firmada por todos los presentes." },
+        { t: "T2", cap: "Título 2° • Capítulo Quinto: Cuerpo de Delegados", num: "Art. 16º — Quórum", body: "Para sesionar válidamente deberán estar presentes en la primera convocatoria como mínimo 10 (diez) miembros del cuerpo de delegados, previa notificación del temario." },
+        { t: "T2", cap: "Título 2° • Capítulo Quinto: Cuerpo de Delegados", num: "Art. 17º — Presidencia y Mayoría", body: "Presidirá la sesión el/la Secretario/a General de la Comisión Directiva; en ausencia, el/la Presidente/a; y en tercer término un miembro de Asuntos Estudiantiles. Toda resolución se adopta por más de la mitad de presentes; en empate, el voto de quien preside es doble." },
+        { t: "T2", cap: "Título 2° • Capítulo Quinto: Cuerpo de Delegados", num: "Art. 18º — Delegados de Curso", body: "a) Representar el curso ante el CEFTA. b) Actuar como nexo entre el curso y los cuerpos orgánicos del CEFTA, canalizando información y requerimientos." },
+        { t: "T2", cap: "Título 2° • Capítulo Quinto: Cuerpo de Delegados", num: "Art. 19º — Caducidad", body: "Delegados de cada curso caducarán: a) A las 4 (cuatro) inasistencias (procediendo a reelección). b) Al culminar el mandato." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 20º — Composición", body: "Integrada por: a) Presidente/a. b) Secretario/a General. c) Secretaría de Asuntos Estudiantiles. d) Secretaría de Recreación y Cultura. e) Secretaría de Ambiente. f) Secretaría de Finanzas. g) Secretaría de Prensa y Difusión. h) Secretaría de Actas." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 21º — Atribuciones y Funciones", body: "a) Representar y administrar el CEFTA. b) Conducir y orientar actividades. c) Cumplir y hacer cumplir el estatuto y resoluciones. d) Convocar sesiones de Asamblea General y Cuerpo de Delegados. e) Convocar a elecciones anuales. f) Crear subcomisiones de trabajo. g) Dictar reglamento interno sujeto a aprobación del Cuerpo de Delegados." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 22º — Funcionamiento", body: "Sesión ordinaria una vez al mes, o extraordinaria cuando la convoque el Presidente o el Cuerpo de Delegados." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 23º — Quórum y Mayoría", body: "Mitad más uno de los miembros, incluyendo Presidente/a o Secretario/a General. Mayoría simple; empate: voto doble del/la Presidente/a. Con acuerdo de la comisión puede establecerse sesión a puerta cerrada." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 24º — Presidencia", body: "a) Firmar todas las resoluciones de la Comisión Directiva. b) Coordinar la actividad de todos los cuerpos orgánicos. c) Presidir reuniones o sesiones conjuntas de CD y Asamblea General." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 25º — Secretaría General", body: "a) Revisar resoluciones firmadas por Presidencia. b) Coordinar secretarías. c) Reemplazar a Presidencia por ausencia temporal o completar mandato por ausencia definitiva. d) Presidir sesiones del Cuerpo de Delegados." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 26º — Asuntos Estudiantiles", body: "Atender asuntos que afecten o interesen a la comunidad estudiantil o a cada estudiante en particular, interviniendo ante autoridades u organismos." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 27º — Recreación y Cultura", body: "Proponer actividades de participación estudiantil para promover la unión y el sentido de pertenencia." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 28º — Ambiente", body: "a) Educar y concientizar sobre el ambiente. b) Impulsar acciones y proyectos con compromiso social, ambiental y económico." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 29º — Finanzas", body: "a) Administrar fondos del CEFTA. b) Autorizar utilización de fondos mediante firma. c) Llevar contabilidad y confeccionar balance al concluir el mandato o cuando lo requieran CD o Delegados." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 30º — Prensa y Difusión", body: "a) Difundir comunicados pertinentes. b) Comunicar actividades con transparencia y de manera fehaciente." },
+        { t: "T2", cap: "Título 2° • Capítulo Sexto: Comisión Directiva", num: "Art. 31º — Actas", body: "a) Labrar actas de resoluciones. b) Firmar conjuntamente con Presidencia y Secretaría General. c) Llevar orden de la palabra, cómputo de votos y faltas." },
+
+        { t: "T3", cap: "Título 3° • Capítulo Séptimo: Elecciones", num: "Art. 32º — Delegados", body: "a) Voto directo y simple mayoría por curso. b) Convocatoria dentro de los 10 días hábiles de iniciado el ciclo lectivo, realizándose dentro de los 5 días hábiles siguientes." },
+        { t: "T3", cap: "Título 3° • Capítulo Séptimo: Elecciones", num: "Art. 33º — Comisión Directiva", body: "a) Convocatoria a los 20 días hábiles. b) Voto directo, secreto y universal. c) Lista completa; sistema D'Hondt. d) Presidencia y Secretaría General: mayoría simple. e) Las 6 secretarías: coeficiente repartidor (votos válidos / 6). f) Cargos restantes por minorías (prioridad primera minoría)." },
+        { t: "T3", cap: "Título 3° • Capítulo Séptimo: Elecciones", num: "Art. 34º — Oficialización", body: "Presentación ante Junta Electoral con 15 días hábiles de anticipación; impugnaciones notificadas 12 días antes; subsanación hasta 7 días antes." },
+        { t: "T3", cap: "Título 3° • Capítulo Séptimo: Elecciones", num: "Art. 35º — Requisitos CD", body: "a) Estudiante matriculado. b) Identidad acreditada. c) Lista completa con al menos un subsecretario por secretaría. d) Mínimo 4 carreras, incluyendo obligatoriamente Licenciatura en Turismo." },
+        { t: "T3", cap: "Título 3° • Capítulo Séptimo: Elecciones", num: "Art. 36º — Votaciones", body: "a) Individual y secreto. b) Actas de apertura/clausura y urnas selladas. c) 1 día seguido sin interrupción en horarios fijados." },
+        { t: "T3", cap: "Título 3° • Capítulo Séptimo: Elecciones", num: "Art. 37º — Propaganda", body: "Libre hasta 24 horas antes del acto eleccionario, respetando a las demás listas." },
+        { t: "T3", cap: "Título 3° • Capítulo Séptimo: Elecciones", num: "Art. 38º — Escrutinios", body: "Apertura inmediata y pública, conteo de sobres, votos en blanco separados, impugnaciones y acta firmada por la Junta Electoral." },
+        { t: "T3", cap: "Título 3° • Capítulo Octavo: Del Mandato", num: "Art. 39º — Duración", body: "1 (un) año para Comisión Directiva y Cuerpo de Delegados; reelección permitida." },
+        { t: "T3", cap: "Título 3° • Capítulo Octavo: Del Mandato", num: "Art. 40º — Requisitos", body: "a) CD y Asamblea: estudiante matriculado. b) Delegados: estudiante regular del curso; vacantes cubiertas por suplente." },
+        { t: "T3", cap: "Título 3° • Capítulo Noveno: Junta Electoral", num: "Art. 41º — Atribuciones", body: "Resolver impugnaciones, oficializar listas, padrones y urnas, veedores, acta, citación en 10 días hábiles y proclamación." },
+        { t: "T3", cap: "Título 3° • Capítulo Noveno: Junta Electoral", num: "Art. 42º — Integración", body: "1 miembro de CD (preside), 3 miembros del Cuerpo de Delegados y 1 representante por lista." },
+        { t: "T3", cap: "Título 3° • Capítulo Noveno: Junta Electoral", num: "Art. 43º — Mandato", body: "Desde la convocatoria hasta la proclamación de nuevas autoridades." },
+        { t: "T3", cap: "Título 3° • Capítulo Noveno: Junta Electoral", num: "Art. 44º — Veedores docentes", body: "Podrán convocarse docentes veedores elegidos por la Junta Electoral para el escrutinio." },
+
+        { t: "T4", cap: "Título 4° • Patrimonio", num: "Art. 45º — Recursos", body: "a) Contribución mensual voluntaria. b) Festivales, peñas, campeonatos y actividades. c) Concesión de cantina. d) Fotocopiadora. e) Todo medio lícito." },
+
+        { t: "T5", cap: "Título 5° • Reforma del Estatuto", num: "Art. 46º", body: "Reforma total o parcial a solicitud de miembros de CD y/o Cuerpo de Delegados." },
+        { t: "T5", cap: "Título 5° • Reforma del Estatuto", num: "Art. 47º", body: "Aprobación de la solicitud por simple mayoría del órgano solicitante." },
+        { t: "T5", cap: "Título 5° • Reforma del Estatuto", num: "Art. 48º", body: "Justificación y elevación a Asamblea General convocada al efecto para resolución definitiva." },
+
+        { t: "T6", cap: "Título 6° • Capítulo Décimo: Parlamento Estudiantil", num: "Art. 49º", body: "a) Estudiantes no pertenecientes al CEFTA. b) Un delegado por curso o 3 delegados en general." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo: Parlamento Estudiantil", num: "Art. 50º", body: "Convocatoria a solicitud en 3 días académicos. Miembros de CEFTA, delegados y estudiantes pueden asistir con voz." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo: Parlamento Estudiantil", num: "Art. 51º", body: "Asambleas públicas salvo decisión contraria de simple mayoría." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo: Parlamento Estudiantil", num: "Art. 52º — Quórum", body: "1ª convocatoria: 40%. 2ª convocatoria (20 min): 20%. Última convocatoria (15 min): presentes." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo: Parlamento Estudiantil", num: "Art. 53º", body: "Elección de Presidencia y Secretaría en la primera asamblea ordinaria del año." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo: Parlamento Estudiantil", num: "Art. 54º", body: "Elección de representante para informe mensual o por asamblea." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo: Parlamento Estudiantil", num: "Art. 55º — Presidencia", body: "Iniciar/culminar asambleas, moderar, invitar expositores y presentar temario." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo: Parlamento Estudiantil", num: "Art. 56º — Secretaría", body: "Convocar, contar votos, archivar documentación, registro de asistencia y difundir decisiones." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo: Parlamento Estudiantil", num: "Art. 57º — Quórum sancionatorio", body: "Reitera esquema 40% / 20% / presentes." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo Primero: Sanciones", num: "Art. 58º", body: "Separación temporal o definitiva ante incumplimientos graves." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo Primero: Sanciones", num: "Art. 59º", body: "Independiente de expedientes de la FTA o UPC." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo Primero: Sanciones", num: "Art. 60º", body: "Inicio por solicitud estudiantil o de oficio." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo Primero: Sanciones", num: "Art. 61º", body: "Denuncia escrita con datos, DNI, hechos, fundamentos y firmas." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo Primero: Sanciones", num: "Art. 62º", body: "Evaluación de admisibilidad y notificación por escrito." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo Primero: Sanciones", num: "Art. 63º", body: "Remoción temporal preventiva si el denunciado integra el Parlamento." },
+        { t: "T6", cap: "Título 6° • Capítulo Décimo Primero: Sanciones", num: "Art. 64º", body: "Pronunciamiento en un plazo máximo de 72 hs y comunicación comunitaria." },
+        { t: "T6", cap: "Consideraciones generales", num: "Disposición final", body: "Todas las consideraciones específicas de cada artículo de este estatuto se considerarán a través de los respectivos reglamentos internos." }
+      ];
+
       const DEFAULT_STATE = {
         hero: {
           logo: "https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png",
@@ -556,7 +711,7 @@
             { text: "Ir al Buzón FTA", url: "buzon-fta.html", style: "primary" },
             { text: "Banco digital de apuntes", url: "portal-academico-y-apuntes.html", style: "outline" },
             { text: "Secretarías de área", url: "#ohf-sec-grid", style: "soft" },
-            { text: "Estatuto del CEFTA", url: "estatuto-y-transparencia.html", style: "soft" }
+            { text: "Estatuto del CEFTA", url: "#estatuto", style: "soft" }
           ]
         },
         alert: { active: false, tag: "Aviso", text: "", link: "" },
@@ -599,7 +754,7 @@
         ],
         transparencia: [
           { pill: "Sesiones Oficiales", color: "burgundy", title: "Resoluciones de la Comisión Directiva", desc: "Acceso público a las decisiones, actas y disposiciones aprobadas en las sesiones de la Comisión Directiva.", btnText: "Consultar resoluciones →", btnUrl: "votaciones-comision-directiva.html" },
-          { pill: "Carta Magna", color: "green", title: "Estatuto del CEFTA", desc: "Consultá el Estatuto completo del CEFTA con todos sus títulos, artículos y acceso directo al PDF oficial.", btnText: "Ver estatuto completo →", btnUrl: "estatuto-y-transparencia.html" },
+          { pill: "Carta Magna", color: "green", title: "Estatuto del CEFTA", desc: "Abrí el panel de lectura del Estatuto vigente con buscador por artículo o accedé al portal completo.", btnText: "Ver estatuto completo →", btnUrl: "#estatuto" },
           { pill: "Rendición contable", color: "burgundy", title: "Balances financieros trimestrales", desc: "Publicación periódica de ingresos por eventos y egresos respaldados con comprobantes fiscales formales.", btnText: "Ver balances públicos →", btnUrl: "finanzas.html" }
         ],
         contact: {
@@ -613,6 +768,7 @@
 
       let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       let activeTab = "hero";
+      let statuteTitulo = "todos";
 
       const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       const toast = document.getElementById("ohf-toast");
@@ -620,6 +776,41 @@
       function showToast(msg) {
         toast.textContent = msg; toast.classList.add("show");
         clearTimeout(tTimer); tTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      const estatutoModal = document.getElementById("ohf-estatuto-modal");
+      function openEstatutoModal() {
+        estatutoModal.classList.add("show");
+        renderEstatutoModal();
+        setTimeout(() => document.getElementById("ohf-statute-search").focus(), 60);
+      }
+      function closeEstatutoModal() { estatutoModal.classList.remove("show"); }
+
+      function renderEstatutoModal() {
+        const q = (document.getElementById("ohf-statute-search").value || "").trim().toLowerCase();
+        const list = ESTATUTO_ARTS.filter(a => {
+          const okT = statuteTitulo === "todos" || a.t === statuteTitulo;
+          const okQ = !q || `${a.num} ${a.cap} ${a.body}`.toLowerCase().includes(q);
+          return okT && okQ;
+        });
+
+        let lastCap = "";
+        let html = "";
+        list.forEach(a => {
+          if (a.cap !== lastCap) {
+            lastCap = a.cap;
+            html += `<div class="ohf-statute-cap">${esc(a.cap)}</div>`;
+          }
+          html += `<article class="ohf-statute-item"><h3>${esc(a.num)}</h3><p>${esc(a.body)}</p></article>`;
+        });
+
+        document.getElementById("ohf-statute-list").innerHTML = html || `<p style="color:var(--oasis-muted);">No se encontraron artículos con ese criterio.</p>`;
+        document.getElementById("ohf-statute-count").textContent = `${list.length} de ${ESTATUTO_ARTS.length} artículos`;
+      }
+
+      function isEstatutoUrl(url) {
+        const u = String(url || "").trim().toLowerCase();
+        return u === "#estatuto" || u.includes("drive.google.com/file/d/1bw9anisu8ppgtxgnbölxstrmbijb85dj") || u.includes("1bw9anisu8ppgtxgnbolxstrmbijb85dj");
       }
 
       const io = "IntersectionObserver" in window
@@ -639,14 +830,11 @@
 
       function updateServiceTabCounts() {
         const list = state.services || [];
-        const nAll = list.length;
-        const nAcad = list.filter(s => s.cat === "academico").length;
-        const nTram = list.filter(s => s.cat === "tramites").length;
         document.querySelectorAll("#ohf-service-tabs .ohf-tab").forEach(tab => {
           const f = tab.dataset.filter;
-          if (f === "todos") tab.textContent = `Todos (${nAll})`;
-          if (f === "academico") tab.textContent = `Académico y apuntes (${nAcad})`;
-          if (f === "tramites") tab.textContent = `Trámites y oficina (${nTram})`;
+          if (f === "todos") tab.textContent = `Todos (${list.length})`;
+          if (f === "academico") tab.textContent = `Académico y apuntes (${list.filter(s => s.cat === "academico").length})`;
+          if (f === "tramites") tab.textContent = `Trámites y oficina (${list.filter(s => s.cat === "tramites").length})`;
         });
       }
 
@@ -659,6 +847,7 @@
         document.getElementById("ohf-hero-lead").textContent = h.lead;
         document.getElementById("ohf-hero-btns").innerHTML = (h.btns || []).map(b => {
           const cls = b.style === "primary" ? "ohf-btn-primary-hero" : b.style === "outline" ? "ohf-btn-white-out" : "ohf-btn-white-soft";
+          if (isEstatutoUrl(b.url)) return `<button type="button" class="ohf-btn ${cls}" data-open-estatuto="">${esc(b.text)}</button>`;
           return `<a href="${esc(b.url)}" class="ohf-btn ${cls}">${esc(b.text)}</a>`;
         }).join("");
 
@@ -677,13 +866,13 @@
           const btn2 = s.btnText2 && s.btnUrl2
             ? `<a href="${esc(s.btnUrl2)}" ${isExt2 ? 'target="_blank" rel="noopener noreferrer"' : ""} class="ohf-btn ohf-btn-out-b">${esc(s.btnText2)}</a>`
             : "";
+          const btn1 = isEstatutoUrl(s.btnUrl)
+            ? `<button type="button" class="ohf-btn ${s.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}" data-open-estatuto="">${esc(s.btnText)}</button>`
+            : `<a href="${esc(s.btnUrl)}" class="ohf-btn ${s.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}">${esc(s.btnText)}</a>`;
           return `
             <article class="ohf-card ohf-reveal ${s.color === "green" ? "green" : ""}" data-cat="${esc(s.cat)}">
               <div><div class="ohf-icon">${esc(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
-              <div class="ohf-card-actions">
-                <a href="${esc(s.btnUrl)}" class="ohf-btn ${s.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}">${esc(s.btnText)}</a>
-                ${btn2}
-              </div>
+              <div class="ohf-card-actions">${btn1}${btn2}</div>
             </article>`;
         }).join("");
         updateServiceTabCounts();
@@ -722,17 +911,26 @@
             <a href="${esc(s.url)}" class="ohf-sec-link ${s.color === "green" ? "green" : ""}">Ver secretaría →</a>
           </article>`).join("");
 
-        document.getElementById("ohf-transp-grid").innerHTML = (state.transparencia || []).map(t => `
-          <article class="ohf-card ohf-reveal ${t.color === "green" ? "green" : ""}">
-            <div><span class="ohf-pill">${esc(t.pill)}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></div>
-            <a href="${esc(t.btnUrl)}" class="ohf-btn ${t.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}">${esc(t.btnText)}</a>
-          </article>`).join("");
+        document.getElementById("ohf-transp-grid").innerHTML = (state.transparencia || []).map(t => {
+          const btn = isEstatutoUrl(t.btnUrl)
+            ? `<button type="button" class="ohf-btn ${t.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}" data-open-estatuto="">${esc(t.btnText)}</button>`
+            : `<a href="${esc(t.btnUrl)}" class="ohf-btn ${t.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}">${esc(t.btnText)}</a>`;
+          return `
+            <article class="ohf-card ohf-reveal ${t.color === "green" ? "green" : ""}">
+              <div><span class="ohf-pill">${esc(t.pill)}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></div>
+              ${btn}
+            </article>`;
+        }).join("");
 
         document.getElementById("ohf-campus-text").textContent = state.contact.campus;
         document.getElementById("ohf-sede-text").textContent = state.contact.sede;
         document.getElementById("ohf-wa-link").href = state.contact.whatsapp;
         document.getElementById("ohf-canal-link").href = state.contact.channel;
         document.getElementById("ohf-ig-link").href = state.contact.instagram;
+
+        document.querySelectorAll("[data-open-estatuto]").forEach(btn => {
+          btn.onclick = openEstatutoModal;
+        });
 
         observeReveals();
       }
@@ -762,7 +960,7 @@
               ${(h.btns || []).map((b, i) => `
                 <div class="ofe-grid-3" style="align-items:end; border-bottom:1px solid #f3f4f6; padding-bottom:10px;">
                   <div class="ofe-field"><label class="ofe-label">Texto</label><input class="ofe-input" data-arr="hero.btns" data-i="${i}" data-k="text" value="${esc(b.text)}"></div>
-                  <div class="ofe-field"><label class="ofe-label">Enlace (URL)</label><input class="ofe-input" data-arr="hero.btns" data-i="${i}" data-k="url" value="${esc(b.url)}"></div>
+                  <div class="ofe-field"><label class="ofe-label">Enlace (URL o #estatuto)</label><input class="ofe-input" data-arr="hero.btns" data-i="${i}" data-k="url" value="${esc(b.url)}"></div>
                   <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm="hero.btns" data-i="${i}">Borrar</button>
                 </div>`).join("")}
             </div>
@@ -847,7 +1045,7 @@
                 <div class="ofe-field"><label class="ofe-label">Etiqueta</label><input class="ofe-input" data-arr="transparencia" data-i="${i}" data-k="pill" value="${esc(t.pill)}"></div>
                 <div class="ofe-field"><label class="ofe-label">Título</label><input class="ofe-input" data-arr="transparencia" data-i="${i}" data-k="title" value="${esc(t.title)}"></div>
                 <div class="ofe-field"><label class="ofe-label">Texto botón</label><input class="ofe-input" data-arr="transparencia" data-i="${i}" data-k="btnText" value="${esc(t.btnText)}"></div>
-                <div class="ofe-field"><label class="ofe-label">URL botón</label><input class="ofe-input" data-arr="transparencia" data-i="${i}" data-k="btnUrl" value="${esc(t.btnUrl)}"></div>
+                <div class="ofe-field"><label class="ofe-label">URL botón (#estatuto abre modal)</label><input class="ofe-input" data-arr="transparencia" data-i="${i}" data-k="btnUrl" value="${esc(t.btnUrl)}"></div>
                 <div class="ofe-field ofe-full"><label class="ofe-label">Descripción</label><textarea class="ofe-textarea" data-arr="transparencia" data-i="${i}" data-k="desc">${esc(t.desc)}</textarea></div>
               </div>
             </div>`).join("");
@@ -961,6 +1159,21 @@
         const q = e.target.value.trim().toLowerCase();
         document.querySelectorAll("#ohf-sec-grid .ohf-sec-card").forEach(c => c.classList.toggle("ohf-hidden", q && !c.textContent.toLowerCase().includes(q)));
       });
+
+      // Modal Estatuto eventos
+      document.getElementById("ohf-statute-search").addEventListener("input", renderEstatutoModal);
+      document.querySelectorAll("#ohf-statute-filters .ohf-filter-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll("#ohf-statute-filters .ohf-filter-chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          statuteTitulo = chip.dataset.titulo;
+          renderEstatutoModal();
+        });
+      });
+      document.getElementById("ohf-estatuto-close").addEventListener("click", closeEstatutoModal);
+      document.getElementById("ohf-estatuto-close-btn").addEventListener("click", closeEstatutoModal);
+      estatutoModal.addEventListener("click", (e) => { if (e.target === estatutoModal) closeEstatutoModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeEstatutoModal(); });
 
       // Botón volver arriba
       const topBtn = document.getElementById("ohf-top-btn");
