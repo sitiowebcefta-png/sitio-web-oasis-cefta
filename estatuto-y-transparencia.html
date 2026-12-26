@@ -143,20 +143,11 @@
   .oest-card {
     background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
     border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
-    text-align: left; position: relative;
+    text-align: left;
   }
   .oest-card.green { border-top-color: var(--oasis-green); }
   .oest-card h3 { margin: 0 0 8px 0; font-size: 1.12rem; font-weight: 800; color: var(--oasis-text); }
   .oest-card p { margin: 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
-  .oest-clave-actions {
-    position: absolute; top: 12px; right: 12px; display: flex; gap: 4px;
-  }
-
-  .oest-inline-bar {
-    display: none; flex-wrap: wrap; justify-content: center; gap: 10px;
-    margin: 0 auto 18px auto; max-width: 960px;
-  }
-  .oest-inline-bar.show { display: flex; }
 
   /* LECTOR INTERACTIVO (ESTATUTO Y ACTAS) */
   .oest-reader-controls {
@@ -191,8 +182,7 @@
   }
   .oest-art-meta { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--oasis-burgundy); display: block; margin-bottom: 2px; }
   .oest-art-title { font-family: "Outfit", sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--oasis-text); }
-  .oest-art-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .oest-art-icon { font-size: 1.25rem; color: var(--oasis-green); font-weight: 800; transition: transform 0.2s ease; flex-shrink: 0; margin-left: 4px; }
+  .oest-art-icon { font-size: 1.25rem; color: var(--oasis-green); font-weight: 800; transition: transform 0.2s ease; flex-shrink: 0; }
   .oest-art-item.open .oest-art-icon { transform: rotate(45deg); }
   .oest-art-body {
     max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
@@ -278,7 +268,7 @@
   .oest-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
   .oest-copy-link { background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
 
-  /* MODAL EDITOR DE REFORMA (FLOTANTE SOBRE TODA LA PANTALLA) */
+  /* PANEL FLOTANTE ÚNICO DE EDICIÓN (SE ABRE CON EL LAPICITO) */
   .oest-cd-backdrop {
     display: none; position: fixed; inset: 0;
     background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
@@ -326,7 +316,7 @@
     padding: 14px 22px; border-top: 1px solid var(--oasis-border); background: #f8f9fa; flex-shrink: 0;
   }
 
-  /* MODAL FORMULARIO */
+  /* MODAL FORMULARIO (DENTRO DEL PANEL FLOTANTE) */
   .oest-modal-bg {
     position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2147483010;
@@ -430,9 +420,6 @@
         <h2 class="oest-title">El Estatuto en claves</h2>
         <p class="oest-sub">Lo más importante para entender cómo funciona el Centro sin rodeos legales.</p>
       </div>
-      <div class="oest-inline-bar" id="oest-claves-bar">
-        <button type="button" class="oest-btn oest-btn-green oest-btn-sm" id="oest-inline-add-clave">+ Agregar clave</button>
-      </div>
       <div class="oest-grid-4" id="oest-claves-grid"></div>
     </div>
   </section>
@@ -444,12 +431,6 @@
         <span class="oest-eyebrow green">Texto completo (Arts. 1º al 64º)</span>
         <h2 class="oest-title">Lector interactivo del Estatuto</h2>
         <p class="oest-sub">Buscá por palabra clave (ej: <em>quórum</em>, <em>D'Hondt</em>, <em>delegados</em>, <em>sanciones</em>) o filtrá por Título.</p>
-      </div>
-
-      <div class="oest-inline-bar" id="oest-arts-bar">
-        <button type="button" class="oest-btn oest-btn-green oest-btn-sm" id="oest-inline-add-art">+ Agregar artículo</button>
-        <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="oest-inline-add-titulo">+ Agregar título/filtro</button>
-        <button type="button" class="oest-btn oest-btn-sm" id="oest-inline-open-editor" style="background:#e5e7eb; color:#1c1e21;">Abrir editor de reforma</button>
       </div>
 
       <div class="oest-reader-controls">
@@ -608,16 +589,16 @@
     </div>
   </section>
 
-  <!-- MODAL EDITOR DE REFORMA (FLOTANTE SOBRE TODA LA PANTALLA) -->
+  <!-- PANEL FLOTANTE ÚNICO DE EDICIÓN (SE ABRE CON EL LAPICITO) -->
   <div class="oest-cd-backdrop" id="oest-cd-backdrop" role="dialog" aria-modal="true" aria-labelledby="oest-cd-title">
     <div class="oest-cd-modal">
       <div class="oest-cd-head">
         <div>
-          <span class="oest-cd-tag">Reforma del Estatuto</span>
-          <strong style="margin-left:8px;" id="oest-cd-title">Editor detallado</strong>
+          <span class="oest-cd-tag">Modo Edición CD</span>
+          <strong style="margin-left:8px;" id="oest-cd-title">Estatuto y Reforma</strong>
           <div style="font-size:0.8rem; color:var(--oasis-muted); margin-top:2px;" id="oest-cd-user"></div>
         </div>
-        <button type="button" class="oest-cd-close" id="oest-cd-close" aria-label="Cerrar editor de reforma">×</button>
+        <button type="button" class="oest-cd-close" id="oest-cd-close" aria-label="Cerrar panel de edición">×</button>
       </div>
 
       <div class="oest-cd-nav" id="oest-cd-nav">
@@ -640,7 +621,7 @@
     </div>
   </div>
 
-  <!-- MODAL FORMULARIO -->
+  <!-- MODAL FORMULARIO (SOBRE EL PANEL FLOTANTE) -->
   <div class="oest-modal-bg" id="oest-modal-bg" role="dialog" aria-modal="true">
     <div class="oest-modal">
       <h3 id="oest-modal-title">Editar</h3>
@@ -710,7 +691,6 @@
     };
 
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-    let isEditor = false;
     let activeEditorTab = "articulos";
     let modalSaveHandler = null;
 
@@ -753,7 +733,7 @@
     }
 
     // ============================================================
-    // RENDER DEL ESTATUTO, TÍTULOS, CLAVES Y BANNER
+    // RENDER LIMPIO DE LA PÁGINA (SIN CONTROLES INLINE)
     // ============================================================
     function renderReformaBanner() {
       const banner = document.getElementById("oest-reforma-banner");
@@ -809,46 +789,19 @@
 
     function renderClaves() {
       const grid = document.getElementById("oest-claves-grid");
-      const bar = document.getElementById("oest-claves-bar");
-      if (bar) bar.classList.toggle("show", isEditor);
       if (!grid) return;
-
       grid.innerHTML = (state.claves || []).map((c, idx) => `
         <div class="oest-card ${idx % 2 === 1 ? "green" : ""}">
-          ${isEditor ? `
-            <div class="oest-clave-actions">
-              <button type="button" class="oest-btn oest-btn-sm" data-edit-clave="${idx}" style="background:#f3f4f6; color:#1c1e21;">✏️</button>
-              <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-del-clave="${idx}">🗑️</button>
-            </div>
-          ` : ""}
           <h3>${esc(c.title)}</h3>
           <p>${esc(c.text)}</p>
         </div>
       `).join("");
-
-      if (isEditor) {
-        grid.querySelectorAll("[data-edit-clave]").forEach(btn => {
-          btn.addEventListener("click", () => openClaveModal(Number(btn.dataset.editClave)));
-        });
-        grid.querySelectorAll("[data-del-clave]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            state.claves.splice(Number(btn.dataset.delClave), 1);
-            markDirty();
-            renderClaves();
-            renderEditorBody();
-            showToast("Clave quitada. Tocá Guardar cambios.");
-          });
-        });
-      }
     }
 
     const listEl = document.getElementById("oest-articles-list");
 
     function renderArticles(filterTitulo = currentTitulo, query = (searchInput ? searchInput.value : "")) {
-      const bar = document.getElementById("oest-arts-bar");
-      if (bar) bar.classList.toggle("show", isEditor);
       if (!listEl) return;
-
       const q = query.trim().toLowerCase();
       listEl.innerHTML = "";
       let count = 0;
@@ -867,34 +820,11 @@
               <span class="oest-art-meta">${esc(a.cap)} • ${esc(a.num)}</span>
               <span class="oest-art-title">${esc(a.title)}</span>
             </div>
-            <div class="oest-art-actions">
-              ${isEditor ? `
-                <span class="oest-btn oest-btn-sm" data-edit-art="${idx}" style="background:#f3f4f6; color:#1c1e21;">✏️</span>
-                <span class="oest-btn oest-btn-danger oest-btn-sm" data-del-art="${idx}">🗑️</span>
-              ` : ""}
-              <span class="oest-art-icon">+</span>
-            </div>
+            <span class="oest-art-icon">+</span>
           </button>
           <div class="oest-art-body">${esc(a.body)}</div>
         `;
-        div.querySelector(".oest-art-header").addEventListener("click", (e) => {
-          if (e.target.closest("[data-edit-art]") || e.target.closest("[data-del-art]")) return;
-          div.classList.toggle("open");
-        });
-        if (isEditor) {
-          div.querySelector("[data-edit-art]")?.addEventListener("click", (e) => {
-            e.stopPropagation();
-            openArticleModal(idx);
-          });
-          div.querySelector("[data-del-art]")?.addEventListener("click", (e) => {
-            e.stopPropagation();
-            state.articulos.splice(idx, 1);
-            markDirty();
-            renderArticles();
-            renderEditorBody();
-            showToast("Artículo quitado. Tocá Guardar cambios.");
-          });
-        }
+        div.querySelector(".oest-art-header").addEventListener("click", () => div.classList.toggle("open"));
         listEl.appendChild(div);
       });
 
@@ -986,7 +916,7 @@
     }
 
     // ============================================================
-    // MODAL EDITOR DE REFORMA (PORTAL A BODY PARA FLOTAR)
+    // PANEL FLOTANTE ÚNICO (PORTAL A BODY PARA FLOTAR SIEMPRE)
     // ============================================================
     const cdBackdrop = document.getElementById("oest-cd-backdrop");
     const cdBody = document.getElementById("oest-cd-body");
@@ -1133,11 +1063,8 @@
         showToast("No tenés permisos para editar el Estatuto.");
         return;
       }
-      isEditor = true;
       const info = typeof currentCd.getMemberInfo === "function" ? currentCd.getMemberInfo() : null;
       if (cdUser) cdUser.textContent = info ? `${info.name || "CD"} • ${info.area || info.role || ""}` : "";
-      renderClaves();
-      renderArticles();
       renderEditorBody();
       if (cdBackdrop) {
         cdBackdrop.classList.add("open");
@@ -1263,11 +1190,6 @@
       });
     }
 
-    document.getElementById("oest-inline-add-clave")?.addEventListener("click", () => openClaveModal(-1));
-    document.getElementById("oest-inline-add-art")?.addEventListener("click", () => openArticleModal(-1));
-    document.getElementById("oest-inline-add-titulo")?.addEventListener("click", () => openTituloModal(-1));
-    document.getElementById("oest-inline-open-editor")?.addEventListener("click", openCdHub);
-
     document.getElementById("oest-reset-default")?.addEventListener("click", () => {
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       markDirty();
@@ -1284,10 +1206,8 @@
 
     function updateEditorState() {
       const currentCd = window.oasisCD || cd;
-      isEditor = Boolean(currentCd && typeof currentCd.canEdit === "function" && currentCd.canEdit(ALLOWED_EDITORS));
-      if (!isEditor) closeCdHub();
-      renderClaves();
-      renderArticles();
+      const allowed = Boolean(currentCd && typeof currentCd.canEdit === "function" && currentCd.canEdit(ALLOWED_EDITORS));
+      if (!allowed) closeCdHub();
     }
     if (window.oasisCD && window.oasisCD.onSessionChange) {
       window.oasisCD.onSessionChange(updateEditorState, { immediate: true });
