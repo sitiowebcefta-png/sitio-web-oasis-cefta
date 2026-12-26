@@ -210,25 +210,47 @@
   .oqs-commit-item:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.06); border-color: var(--oasis-burgundy); }
   .oqs-commit-item.green:hover { border-color: var(--oasis-green); }
 
-  /* PANEL DE EDICIÓN (SOLO PRESIDENCIA / SEC. GENERAL) */
-  .oqs-admin-box {
+  /* MODAL FLOTANTE DE EDICIÓN (SOLO PRESIDENCIA / SEC. GENERAL) */
+  .oqs-admin-backdrop {
     display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 17, 21, 0.68);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 9998;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .oqs-admin-backdrop.show { display: flex; }
+  .oqs-admin-modal {
     background: #fff;
-    border: 2px solid var(--oasis-burgundy);
-    border-radius: 18px;
-    padding: 22px;
-    margin-bottom: 26px;
-    box-shadow: 0 12px 28px rgba(122, 14, 25, 0.08);
+    border-top: 5px solid var(--oasis-burgundy);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 880px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     text-align: left;
   }
-  .oqs-admin-box.show { display: block; }
   .oqs-admin-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--oasis-border);
+    padding: 16px 22px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3; flex-shrink: 0;
   }
   .oqs-admin-tag {
     background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem; font-weight: 800;
     text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+  }
+  .oqs-admin-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 20px 22px;
+  }
+  .oqs-admin-foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 22px; border-top: 1px solid var(--oasis-border); background: #f8f9fa; flex-shrink: 0;
   }
   .oqs-admin-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .oqs-subtab {
@@ -467,16 +489,55 @@
         <p class="oqs-subtitle">Consultá las resoluciones firmadas, proyectos en marcha y novedades oficiales de la conducción.</p>
       </div>
 
-      <!-- PANEL DE EDICIÓN (SOLO PRESIDENCIA 101 Y SEC. GENERAL 102) -->
-      <div class="oqs-admin-box" id="oqs-admin-box">
-        <div class="oqs-admin-head">
-          <div>
-            <span class="oqs-admin-tag">Panel de conducción</span>
-            <strong style="margin-left:8px;" id="oqs-admin-user"></strong>
-          </div>
-          <span style="font-size:0.8rem; color:var(--oasis-muted);" id="oqs-admin-status">Sincronizado</span>
-        </div>
+      <div class="oqs-tabs oqs-reveal" id="oqs-tabs">
+        <button type="button" class="oqs-tab active" data-tab="resoluciones" id="oqs-tab-res">Resoluciones (3)</button>
+        <button type="button" class="oqs-tab" data-tab="proyectos" id="oqs-tab-proy">Proyectos (0)</button>
+        <button type="button" class="oqs-tab" data-tab="novedades" id="oqs-tab-nov">Novedades (0)</button>
+      </div>
 
+      <!-- PANEL RESOLUCIONES -->
+      <div class="oqs-panel active oqs-reveal" id="panel-resoluciones">
+        <div class="oqs-res-toolbar">
+          <div class="oqs-search-wrap">
+            <span class="oqs-search-icon">🔍</span>
+            <input type="text" id="oqs-res-search" class="oqs-search-input" placeholder="Buscar resolución (ej: 01/2026, recreación, asuntos)...">
+          </div>
+          <div class="oqs-filter-chips" id="oqs-res-filters">
+            <button type="button" class="oqs-chip active" data-filter="all">Todas</button>
+            <button type="button" class="oqs-chip" data-filter="conjunta">Conjuntas</button>
+            <button type="button" class="oqs-chip" data-filter="cd">Comisión Directiva</button>
+          </div>
+        </div>
+        <div id="oqs-res-list"></div>
+        <div class="oqs-empty-msg" id="oqs-res-empty" style="display:none;">No se encontraron resoluciones que coincidan con tu búsqueda.</div>
+      </div>
+
+      <!-- PANEL PROYECTOS -->
+      <div class="oqs-panel" id="panel-proyectos">
+        <div id="oqs-proy-list"></div>
+      </div>
+
+      <!-- PANEL NOVEDADES -->
+      <div class="oqs-panel" id="panel-novedades">
+        <div class="oqs-featured-banner" id="oqs-nov-featured"></div>
+        <div id="oqs-nov-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL FLOTANTE DE EDICIÓN (SOLO PRESIDENCIA 101 Y SEC. GENERAL 102) -->
+  <div class="oqs-admin-backdrop" id="oqs-admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="oqs-admin-title">
+    <div class="oqs-admin-modal">
+      <div class="oqs-admin-head">
+        <div>
+          <span class="oqs-admin-tag">Panel de conducción</span>
+          <strong style="margin-left:8px;" id="oqs-admin-title">Editar Fórmula Ejecutiva</strong>
+          <div style="font-size:0.8rem; color:var(--oasis-muted); margin-top:2px;" id="oqs-admin-user"></div>
+        </div>
+        <button type="button" class="oqs-modal-close" id="oqs-admin-close" aria-label="Cerrar panel de edición">×</button>
+      </div>
+
+      <div class="oqs-admin-body">
         <div class="oqs-admin-subtabs" id="oqs-admin-subtabs">
           <button type="button" class="oqs-subtab active" data-editor="resoluciones">Resoluciones</button>
           <button type="button" class="oqs-subtab" data-editor="proyectos">Proyectos</button>
@@ -638,41 +699,12 @@
         </form>
       </div>
 
-      <div class="oqs-tabs oqs-reveal" id="oqs-tabs">
-        <button type="button" class="oqs-tab active" data-tab="resoluciones" id="oqs-tab-res">Resoluciones (3)</button>
-        <button type="button" class="oqs-tab" data-tab="proyectos" id="oqs-tab-proy">Proyectos (0)</button>
-        <button type="button" class="oqs-tab" data-tab="novedades" id="oqs-tab-nov">Novedades (0)</button>
-      </div>
-
-      <!-- PANEL RESOLUCIONES -->
-      <div class="oqs-panel active oqs-reveal" id="panel-resoluciones">
-        <div class="oqs-res-toolbar">
-          <div class="oqs-search-wrap">
-            <span class="oqs-search-icon">🔍</span>
-            <input type="text" id="oqs-res-search" class="oqs-search-input" placeholder="Buscar resolución (ej: 01/2026, recreación, asuntos)...">
-          </div>
-          <div class="oqs-filter-chips" id="oqs-res-filters">
-            <button type="button" class="oqs-chip active" data-filter="all">Todas</button>
-            <button type="button" class="oqs-chip" data-filter="conjunta">Conjuntas</button>
-            <button type="button" class="oqs-chip" data-filter="cd">Comisión Directiva</button>
-          </div>
-        </div>
-        <div id="oqs-res-list"></div>
-        <div class="oqs-empty-msg" id="oqs-res-empty" style="display:none;">No se encontraron resoluciones que coincidan con tu búsqueda.</div>
-      </div>
-
-      <!-- PANEL PROYECTOS -->
-      <div class="oqs-panel" id="panel-proyectos">
-        <div id="oqs-proy-list"></div>
-      </div>
-
-      <!-- PANEL NOVEDADES -->
-      <div class="oqs-panel" id="panel-novedades">
-        <div class="oqs-featured-banner" id="oqs-nov-featured"></div>
-        <div id="oqs-nov-list"></div>
+      <div class="oqs-admin-foot">
+        <span style="font-size:0.82rem; color:var(--oasis-muted);" id="oqs-admin-status">Sincronizado</span>
+        <button type="button" class="oqs-btn oqs-btn-out-b oqs-btn-sm" id="oqs-admin-close-btn">Cerrar</button>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- CONTACTO Y CANALES -->
   <section class="oqs-sec oqs-sec-dark">
@@ -724,10 +756,11 @@
 <script src="layout.js"></script>
 <script>
   (function () {
-    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const cd = window.oasisCD || {};
+    const API_URL = cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
     const STORAGE_KEY = "oasis_formula_v1";
     const POLL_MS = 15000;
-    const EXEC_IDS = new Set([101, 102]);
+    const EXEC_IDS = cd.execIds || new Set([101, 102]);
 
     const SEED_RESOLUCIONES = [
       {
@@ -841,7 +874,7 @@
       });
     });
 
-    // Modal
+    // Modal detalle
     const modal = document.getElementById("oqs-modal");
     const mTitle = document.getElementById("oqs-modal-title");
     const mBody = document.getElementById("oqs-modal-body");
@@ -900,7 +933,6 @@
     document.getElementById("oqs-modal-close")?.addEventListener("click", closeModal);
     document.getElementById("oqs-modal-close-btn")?.addEventListener("click", closeModal);
     modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
     document.getElementById("oqs-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
 
     // Render Aviso
@@ -1110,19 +1142,55 @@
       wrap.appendChild(grid);
     }
 
-    // Panel de edición (solo Presidencia 101 y Secretaría General 102)
-    const adminBox = document.getElementById("oqs-admin-box");
+    // Modal flotante de edición (solo Presidencia 101 y Secretaría General 102)
+    const adminBackdrop = document.getElementById("oqs-admin-backdrop");
     const adminUser = document.getElementById("oqs-admin-user");
     const adminStatus = document.getElementById("oqs-admin-status");
 
     function getMemberId(session) {
+      if (cd && typeof cd.getMemberId === "function") return cd.getMemberId(session);
       if (!session) return NaN;
-      return Number(session.memberId ?? session.id ?? session.user?.id ?? session.member?.id);
+      const m = session.member || session.user || session;
+      return Number(m.id ?? m.memberId ?? session.memberId);
+    }
+
+    function getMemberInfo(session) {
+      if (cd && typeof cd.getMemberInfo === "function") return cd.getMemberInfo(session);
+      if (!session) return null;
+      return session.member || session.user || session;
+    }
+
+    function getPin(session) {
+      if (cd && typeof cd.getPin === "function") return cd.getPin(session);
+      return String(session?.pin || "").trim();
     }
 
     function canEdit(session) {
+      if (cd && typeof cd.canEdit === "function") return cd.canEdit(EXEC_IDS, session);
       return EXEC_IDS.has(getMemberId(session));
     }
+
+    function closeAdminModal() {
+      if (adminBackdrop) adminBackdrop.classList.remove("show");
+    }
+
+    function openAdminModal() {
+      const s = currentSession || (cd && typeof cd.getSession === "function" ? cd.getSession() : null);
+      if (!canEdit(s)) {
+        showToast("Solo Presidencia o Secretaría General pueden editar esta pestaña.");
+        return;
+      }
+      currentSession = s;
+      const info = getMemberInfo(s) || {};
+      if (adminUser) adminUser.textContent = `${info.name || "Conducción"} • ${info.area || "Comisión Directiva"}`;
+      renderAdminLists();
+      if (adminBackdrop) adminBackdrop.classList.add("show");
+    }
+
+    window.OASIS_FORMULA_EDITOR = {
+      open: openAdminModal,
+      close: closeAdminModal
+    };
 
     function renderAdminLists() {
       if (!canEdit(currentSession)) return;
@@ -1216,43 +1284,33 @@
 
     function syncSessionUI(session) {
       currentSession = session || null;
-      if (canEdit(currentSession)) {
-        adminBox.classList.add("show");
-        adminBox.style.display = "block";
-        adminUser.textContent = `${currentSession.name || "Conducción"} (${currentSession.role || "CD"})`;
+      if (!canEdit(currentSession)) {
+        closeAdminModal();
+      } else if (adminBackdrop && adminBackdrop.classList.contains("show")) {
         renderAdminLists();
-      } else {
-        adminBox.classList.remove("show");
-        adminBox.style.display = "none";
       }
     }
 
-    function detectExistingSession() {
-      const candidates = [
-        window.oasisSession,
-        window.oasisCD && window.oasisCD.session
-      ];
-      for (const s of candidates) {
-        if (s && !Number.isNaN(getMemberId(s))) return s;
-      }
-      const keys = ["oasisSession", "oasis_session", "oasis_cd_session", "oasisUser"];
-      for (const k of keys) {
-        try {
-          const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && !Number.isNaN(getMemberId(parsed))) return parsed;
-          }
-        } catch (_) {}
-      }
-      return null;
+    if (cd && typeof cd.onSessionChange === "function") {
+      cd.onSessionChange((s) => syncSessionUI(s), { immediate: true });
+    } else {
+      syncSessionUI(null);
     }
 
-    window.addEventListener("oasis:session-change", (e) => {
-      const incoming = e.detail || detectExistingSession();
-      syncSessionUI(incoming);
+    window.addEventListener("oasis:open-formula-editor", openAdminModal);
+    window.addEventListener("oasis:open-page-editor", (e) => {
+      if (e.detail && e.detail.slug === "formula-ejecutiva") openAdminModal();
     });
-    window.addEventListener("storage", () => syncSessionUI(detectExistingSession()));
+
+    document.getElementById("oqs-admin-close")?.addEventListener("click", closeAdminModal);
+    document.getElementById("oqs-admin-close-btn")?.addEventListener("click", closeAdminModal);
+    adminBackdrop?.addEventListener("click", (e) => { if (e.target === adminBackdrop) closeAdminModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAdminModal();
+        closeModal();
+      }
+    });
 
     // Subpestañas del editor
     document.querySelectorAll("#oqs-admin-subtabs .oqs-subtab").forEach(btn => {
@@ -1279,7 +1337,7 @@
             action,
             module: "formula",
             memberId: getMemberId(currentSession),
-            pin: currentSession.pin || "",
+            pin: getPin(currentSession),
             data: state,
             ...(extraPayload || {})
           })
@@ -1425,7 +1483,7 @@
       } catch (_) {}
     }
 
-    // Carga local inicial + sesión + fetch API
+    // Carga local inicial + fetch API
     try {
       const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (cached && typeof cached === "object") {
@@ -1439,7 +1497,6 @@
     } catch (_) {}
 
     renderAll();
-    syncSessionUI(detectExistingSession());
     fetchFormula();
 
     document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchFormula(); });
