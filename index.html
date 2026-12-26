@@ -7,7 +7,6 @@
   <meta name="description" content="Portal oficial del CEFTA Gestión OASIS (FTA - UPC): Buzón FTA, banco de apuntes, BEC, horarios de oficina, delegados y transparencia activa.">
   <link rel="canonical" href="https://oasiscefta.odoo.com/">
 
-  <!-- Open Graph / WhatsApp / Redes sociales -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="CEFTA • OASIS">
@@ -16,7 +15,6 @@
   <meta property="og:url" content="https://oasiscefta.odoo.com/">
   <meta property="og:image" content="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png">
 
-  <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="CEFTA • OASIS — Centro de Estudiantes FTA (UPC)">
   <meta name="twitter:description" content="Portal oficial del CEFTA Gestión OASIS (FTA - UPC): Buzón FTA, banco de apuntes, BEC, horarios de oficina, delegados y transparencia activa.">
@@ -25,38 +23,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-
-  <!-- Datos estructurados (schema.org) para SEO y asistentes de IA -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "name": "CEFTA — Centro de Estudiantes FTA (Gestión OASIS)",
-          "url": "https://oasiscefta.odoo.com/",
-          "logo": "https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png",
-          "description": "Centro de Estudiantes de la Facultad de Turismo y Ambiente de la Universidad Provincial de Córdoba.",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Av. Cárcano 3590, Bº Chateau Carreras",
-            "addressLocality": "Córdoba",
-            "addressCountry": "AR"
-          },
-          "sameAs": [
-            "https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3",
-            "https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "name": "CEFTA • OASIS",
-          "url": "https://oasiscefta.odoo.com/",
-          "inLanguage": "es-AR"
-        }
-      ]
-    }
-  </script>
 
   <style>
     html, body {
@@ -68,39 +34,17 @@
       scroll-behavior: smooth;
     }
 
-    /* Solo visible para lectores de pantalla */
     .ohf-sr-only {
-      position: absolute !important;
-      width: 1px !important;
-      height: 1px !important;
-      padding: 0 !important;
-      margin: -1px !important;
-      overflow: hidden !important;
-      clip: rect(0, 0, 0, 0) !important;
-      white-space: nowrap !important;
-      border: 0 !important;
+      position: absolute !important; width: 1px !important; height: 1px !important;
+      padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
     }
-
-    /* Enlace de salto para accesibilidad por teclado */
     .ohf-skip-link {
-      position: absolute;
-      top: -100px;
-      left: 16px;
-      z-index: 10001;
-      background: #1a1a1a;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: top 0.15s ease;
+      position: absolute; top: -100px; left: 16px; z-index: 10001;
+      background: #1a1a1a; color: #ffffff; padding: 10px 16px;
+      border-radius: 8px; font-weight: 700; font-size: 0.9rem; text-decoration: none;
     }
-    .ohf-skip-link:focus {
-      top: 16px;
-      outline: 3px solid #f59e0b;
-      outline-offset: 2px;
-    }
+    .ohf-skip-link:focus { top: 16px; outline: 3px solid #f59e0b; outline-offset: 2px; }
 
     /* ===== PÁGINA DE INICIO ===== */
     .oasis-home-full {
@@ -114,33 +58,15 @@
       --oasis-bg: #ffffff;
       --oasis-soft: #f7f7f8;
       --oasis-dark: #1a1a1a;
-      --oasis-focus: #f59e0b;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--oasis-text);
       background: var(--oasis-bg);
       width: 100%;
       position: relative;
       overflow-x: hidden;
     }
-
     .oasis-home-full * { box-sizing: border-box; }
-
-    .oasis-home-full h1,
-    .oasis-home-full h2,
-    .oasis-home-full h3,
-    .oasis-home-full h4 {
+    .oasis-home-full h1, .oasis-home-full h2, .oasis-home-full h3, .oasis-home-full h4 {
       font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
-    }
-
-    .oasis-home-full a:focus-visible,
-    .oasis-home-full button:focus-visible,
-    .oasis-home-full input:focus-visible,
-    .oasis-home-full select:focus-visible,
-    .oasis-home-full textarea:focus-visible,
-    .oasis-home-full summary:focus-visible,
-    .oasis-home-full [tabindex]:focus-visible {
-      outline: 3px solid var(--oasis-focus);
-      outline-offset: 3px;
     }
 
     .ohf-container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
@@ -150,23 +76,11 @@
     .ohf-sec-dark { background: var(--oasis-dark); color: #ffffff; }
 
     .ohf-hero {
-      width: 100%;
-      background: var(--oasis-burgundy);
-      color: #ffffff;
-      text-align: center;
-      padding: 56px 20px 48px 20px;
+      width: 100%; background: var(--oasis-burgundy); color: #ffffff;
+      text-align: center; padding: 56px 20px 48px 20px;
     }
     .ohf-hero-inner { max-width: 860px; margin: 0 auto; }
-    .ohf-logo {
-      max-height: 112px;
-      width: auto;
-      height: auto;
-      margin: 0 auto 20px auto;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-    .ohf-logo:hover { transform: scale(1.04); }
-
+    .ohf-logo { max-height: 112px; width: auto; height: auto; margin: 0 auto 20px auto; display: block; }
     .ohf-badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
     .ohf-badge {
       display: inline-flex; align-items: center; gap: 6px;
@@ -178,46 +92,29 @@
       display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
       font-size: 0.8rem; font-weight: 700; color: #ffffff;
       background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.3);
-      padding: 7px 15px; border-radius: 999px; text-decoration: none; transition: background 0.15s ease;
+      padding: 7px 15px; border-radius: 999px; text-decoration: none;
     }
-    .ohf-live-pill:hover { background: rgba(0,0,0,0.42); color: #ffffff; }
     .ohf-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; flex-shrink: 0; }
     .ohf-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); }
     .ohf-dot.amber { background: #f59e0b; }
 
-    .ohf-hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px 0; color: #ffffff; letter-spacing: -0.02em; }
+    .ohf-hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px 0; color: #ffffff; }
     .ohf-hero-sub { font-size: 1.15rem; font-weight: 600; color: #f8fafc; margin: 0 0 12px 0; }
     .ohf-hero-lead { font-size: 1.02rem; line-height: 1.6; color: rgba(255,255,255,0.95); max-width: 65ch; margin: 0 auto 28px auto; }
     .ohf-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
     .ohf-alert-banner {
-      display: none;
-      background: #fdf2f3;
-      border-bottom: 1px solid #f1c6cb;
-      border-top: 3px solid var(--oasis-burgundy);
-      padding: 13px 20px;
+      display: none; background: #fdf2f3; border-bottom: 1px solid #f1c6cb;
+      border-top: 3px solid var(--oasis-burgundy); padding: 13px 20px;
     }
     .ohf-alert-banner.show { display: block; }
     .ohf-alert-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.92rem;
+      max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px; font-size: 0.92rem;
     }
     .ohf-alert-tag {
-      background: var(--oasis-burgundy);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-right: 8px;
+      background: var(--oasis-burgundy); color: #fff; font-size: 0.75rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; margin-right: 8px;
     }
 
     .ohf-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
@@ -225,204 +122,17 @@
 
     .ohf-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 44px;
-      border-radius: 10px; font-weight: 700; text-decoration: none;
-      padding: 11px 20px; font-size: 0.94rem; transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-      border: 1.5px solid transparent; cursor: pointer;
+      min-height: 44px; border-radius: 10px; font-weight: 700; text-decoration: none;
+      padding: 11px 20px; font-size: 0.94rem; border: 1.5px solid transparent; cursor: pointer;
     }
-    .ohf-btn:active { transform: scale(0.98); }
-    .ohf-btn-sm { min-height: 40px; padding: 8px 14px; font-size: 0.84rem; border-radius: 8px; }
-    .ohf-btn-primary-hero {
-      background: var(--oasis-green); border-color: #ffffff; color: #ffffff;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
-    }
-    .ohf-btn-primary-hero:hover { background: var(--oasis-green-dark); color: #ffffff; }
+    .ohf-btn-sm { min-height: 38px; padding: 7px 13px; font-size: 0.82rem; border-radius: 8px; }
+    .ohf-btn-primary-hero { background: var(--oasis-green); border-color: #ffffff; color: #ffffff; }
     .ohf-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
-    .ohf-btn-green:hover { background: var(--oasis-green-dark); color: #ffffff; }
     .ohf-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
-    .ohf-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #ffffff; }
     .ohf-btn-white-out { background: transparent; border-color: #ffffff; color: #ffffff; }
-    .ohf-btn-white-out:hover { background: rgba(255,255,255,0.16); color: #ffffff; }
     .ohf-btn-white-soft { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.32); color: #ffffff; }
-    .ohf-btn-white-soft:hover { background: rgba(255,255,255,0.24); color: #ffffff; }
-    .ohf-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 15px; font-size: 0.86rem; }
-    .ohf-btn-out-b:hover { background: var(--oasis-burgundy); color: #ffffff; }
-    .ohf-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.86rem; }
-    .ohf-btn-out-g:hover { background: var(--oasis-green); color: #ffffff; }
-
-    /* ===== MODAL DE EDICIÓN (CON FOOTER FIJO) ===== */
-    .ohf-admin-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      z-index: 9998;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .ohf-admin-backdrop.show { display: flex; }
-
-    .ohf-admin-box {
-      background: #ffffff;
-      border-radius: 20px;
-      width: 100%;
-      max-width: 880px;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      text-align: left;
-    }
-    .ohf-admin-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 20px;
-      border-bottom: 1px solid #e5e7eb;
-      background: #fdf2f3;
-      flex-shrink: 0;
-    }
-    .ohf-admin-head h2 {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #7a0e19;
-    }
-    .ohf-admin-close {
-      min-width: 40px;
-      min-height: 40px;
-      border: 0;
-      background: transparent;
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #1c1e21;
-      cursor: pointer;
-      line-height: 1;
-      border-radius: 8px;
-    }
-    .ohf-admin-close:hover { background: rgba(122, 14, 25, 0.08); }
-
-    .ohf-admin-session-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 20px;
-      background: #eaf4f2;
-      border-bottom: 1px solid #cce3de;
-      font-size: 0.86rem;
-      color: #094a40;
-      flex-shrink: 0;
-    }
-    .ohf-status-pill {
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: rgba(13, 99, 85, 0.1);
-      color: #094a40;
-    }
-    .ohf-status-pill.is-warn {
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .ohf-status-pill.is-error {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .ohf-admin-body {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-x: hidden;
-      overflow-y: auto;
-      padding: 20px;
-      background: #ffffff;
-    }
-    .ohf-admin-body > * { min-width: 0; }
-
-    .ohf-admin-foot {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 20px;
-      border-top: 1px solid #e5e7eb;
-      background: #f8f9fa;
-      flex-shrink: 0;
-      min-width: 0;
-    }
-
-    #ohf-admin-save-btn {
-      position: relative;
-      z-index: 3;
-      flex: 0 0 auto;
-      display: inline-flex !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      min-height: 40px;
-      padding: 8px 16px;
-      background: #7a0e19;
-      color: #ffffff;
-      border: 1.5px solid #7a0e19;
-    }
-    #ohf-admin-save-btn.ohf-btn-green {
-      background: #0d6355;
-      border-color: #0d6355;
-      color: #ffffff;
-    }
-
-    .ohf-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .ohf-subtab {
-      min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid #d1d5db;
-      background: #f8f9fa; color: var(--oasis-muted); font-size: 0.84rem; font-weight: 700; cursor: pointer;
-    }
-    .ohf-subtab.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
-    .ohf-form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .ohf-form-grid > * { min-width: 0; }
-    .ohf-form-full { grid-column: 1 / -1; }
-    .ohf-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--oasis-text); margin-bottom: 4px; }
-    .ohf-input, .ohf-select, .ohf-textarea {
-      width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
-      font-family: inherit; font-size: 0.9rem; color: var(--oasis-text); background: #fff;
-    }
-    .ohf-textarea { min-height: 84px; resize: vertical; }
-    .ohf-check-row { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.88rem; font-weight: 700; margin-top: 4px; cursor: pointer; }
-    .ohf-check-row input { width: 18px; height: 18px; }
-    .ohf-del-edit-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .ohf-del-edit-card { border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px; background: #f8f9fa; min-width: 0; }
-    .ohf-del-levels-wrap { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
-    .ohf-del-levels-wrap > * { min-width: 0; }
-    .ohf-del-level-box { background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 10px; padding: 12px; }
-    .ohf-del-level-box h4 { margin: 0 0 8px 0; font-size: 0.85rem; color: var(--oasis-burgundy); font-weight: 800; }
-    .ohf-del-level-box .ohf-field { margin-bottom: 8px; }
-    .ohf-del-level-box .ohf-field:last-child { margin-bottom: 0; }
-    .ohf-del-public-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-    .ohf-del-public-item {
-      background: #f8f9fa;
-      border-left: 3px solid var(--oasis-green);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
-      color: var(--oasis-text);
-    }
-    .ohf-del-public-item strong { color: var(--oasis-burgundy); }
-    .ohf-del-turno-tag {
-      display: inline-block;
-      margin-left: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--oasis-green);
-      background: #eaf4f2;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .ohf-btn-out-b { background: #ffffff; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 15px; font-size: 0.86rem; }
+    .ohf-btn-out-g { background: #ffffff; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.86rem; }
 
     .ohf-head-center { text-align: center; max-width: 750px; margin: 0 auto 28px auto; }
     .ohf-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
@@ -435,23 +145,14 @@
     .ohf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
     .ohf-tab {
       min-height: 44px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--oasis-border);
-      background: #ffffff; color: var(--oasis-muted); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+      background: #ffffff; color: var(--oasis-muted); font-size: 0.88rem; font-weight: 700; cursor: pointer;
     }
-    .ohf-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
     .ohf-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
 
     .ohf-search-wrap { max-width: 440px; margin: 0 0 24px 0; }
-    .ohf-search {
-      width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 1px solid #d1d5db;
-      font-size: 0.94rem; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .ohf-search:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
+    .ohf-search { width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 1px solid #d1d5db; font-size: 0.94rem; }
 
-    .ohf-grid-3, .ohf-grid-2, .ohf-feria-box, .ohf-dark-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
+    .ohf-grid-3, .ohf-grid-2, .ohf-feria-box, .ohf-dark-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
     #ohf-delegates-grid { align-items: start; }
     .ohf-grid-services { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
     .ohf-grid-services .ohf-card { flex: 1 1 300px; max-width: 100%; }
@@ -459,13 +160,10 @@
     .ohf-card {
       background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
       border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-      text-align: left; transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-align: left;
     }
-    .ohf-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.08); }
     .ohf-card.green { border-top-color: var(--oasis-green); }
     .ohf-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
     .ohf-icon {
       width: 48px; height: 48px; border-radius: 50%; background: #fdf2f3; color: var(--oasis-burgundy);
       display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 12px;
@@ -474,10 +172,7 @@
     .ohf-card h3 { font-size: 1.12rem; font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); }
     .ohf-card p { font-size: 0.92rem; color: var(--oasis-muted); line-height: 1.55; margin: 0; }
 
-    .ohf-feria-box {
-      background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 22px;
-      padding: 24px; align-items: center;
-    }
+    .ohf-feria-box { background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 22px; padding: 24px; align-items: center; }
     .ohf-pill {
       display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 4px 12px;
       border-radius: 999px; background: #ffffff; border: 1px solid var(--oasis-border);
@@ -490,55 +185,32 @@
     .ohf-profile {
       background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
       border-radius: 20px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
-      display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex; flex-direction: column; gap: 16px;
     }
-    .ohf-profile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,0.07); }
     .ohf-profile.green { border-top-color: var(--oasis-green); }
     .ohf-profile-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
     .ohf-avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 4px solid var(--oasis-burgundy); }
     .ohf-profile.green .ohf-avatar { border-color: var(--oasis-green); }
 
-    /* Delegados usando details/summary nativo */
     .ohf-delegate-card {
       background: #ffffff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
       border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.025);
-      transition: box-shadow 0.15s ease, transform 0.15s ease;
     }
-    .ohf-delegate-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
     .ohf-delegate-card.green { border-left-color: var(--oasis-green); }
-    .ohf-delegate-summary {
-      position: relative;
-      padding-right: 26px;
-      list-style: none;
-      cursor: pointer;
-    }
+    .ohf-delegate-summary { position: relative; padding-right: 26px; list-style: none; cursor: pointer; }
     .ohf-delegate-summary::-webkit-details-marker { display: none; }
-    .ohf-delegate-summary::after {
-      content: "▾";
-      position: absolute;
-      right: 2px;
-      top: 2px;
-      font-size: 1rem;
-      color: var(--oasis-muted);
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-    .ohf-delegate-card[open] .ohf-delegate-summary::after {
-      transform: rotate(180deg);
-      color: var(--oasis-burgundy);
-    }
-    .ohf-delegate-card.green[open] .ohf-delegate-summary::after {
-      color: var(--oasis-green);
-    }
-    .ohf-delegate-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ohf-delegate-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .ohf-delegate-status { font-size: 0.75rem; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 999px; display: inline-block; margin-top: 8px; }
     .ohf-delegate-status.ok { color: var(--oasis-green); background: #eaf4f2; border-color: #b8ddd6; }
     .ohf-delegate-extra { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--oasis-border); font-size: 0.86rem; color: var(--oasis-muted); line-height: 1.5; }
+    .ohf-del-public-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .ohf-del-public-item { background: #f8f9fa; border-left: 3px solid var(--oasis-green); border-radius: 8px; padding: 8px 10px; font-size: 0.84rem; color: var(--oasis-text); }
+    .ohf-del-turno-tag { display: inline-block; margin-left: 6px; font-size: 0.75rem; font-weight: 700; color: var(--oasis-green); background: #eaf4f2; padding: 2px 8px; border-radius: 999px; }
 
     .ohf-sec-card {
       background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 16px; padding: 20px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
-    .ohf-sec-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
     .ohf-sec-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.88rem; font-weight: 700; color: var(--oasis-burgundy); text-decoration: none; }
     .ohf-sec-link.green { color: var(--oasis-green); }
 
@@ -551,45 +223,111 @@
       background: #ffffff; border-radius: 20px; width: 100%; max-width: 820px; max-height: 88vh;
       display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
     }
-    .ohf-modal-head {
-      display: flex; align-items: center; justify-content: space-between; padding: 16px 20px;
-      border-bottom: 1px solid var(--oasis-border); background: #fdf2f3;
-    }
+    .ohf-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3; }
     .ohf-modal-head h2 { margin: 0; font-size: 1.08rem; color: var(--oasis-burgundy); }
-    .ohf-modal-close {
-      min-width: 44px; min-height: 44px; border: 0; background: transparent;
-      font-size: 1.6rem; font-weight: 800; color: var(--oasis-text); cursor: pointer; line-height: 1;
-    }
+    .ohf-modal-close { min-width: 40px; min-height: 40px; border: 0; background: transparent; font-size: 1.6rem; font-weight: 800; color: var(--oasis-text); cursor: pointer; }
     .ohf-modal-tools { padding: 12px 20px; border-bottom: 1px solid var(--oasis-border); background: #fafafa; }
     .ohf-modal-body { flex: 1; overflow-y: auto; padding: 20px; background: #ffffff; text-align: left; }
-    .ohf-statute-item {
-      border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
-      border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff;
-    }
+    .ohf-statute-item { border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
     .ohf-statute-item h3 { margin: 0 0 6px 0; font-size: 0.98rem; color: var(--oasis-burgundy); }
     .ohf-statute-item p { margin: 0; font-size: 0.9rem; color: var(--oasis-text); line-height: 1.55; }
-    .ohf-modal-foot {
-      padding: 12px 20px; border-top: 1px solid var(--oasis-border);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #ffffff;
-    }
+    .ohf-modal-foot { padding: 12px 20px; border-top: 1px solid var(--oasis-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
     .ohf-toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
-      font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
+      font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 2147483050;
     }
     .ohf-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
     .ohf-hidden { display: none !important; }
-    .ohf-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.45s ease; }
-    .ohf-reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ===== PANEL FLOTANTE REDISEÑADO (PROLIJO, PROPORCIONADO, ALTO CONTRASTE) ===== */
+    .ofe-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 17, 21, 0.78); backdrop-filter: blur(4px);
+      z-index: 2147483000; align-items: center; justify-content: center; padding: 16px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .ofe-backdrop.show { display: flex; }
+    .ofe-dialog {
+      width: 100%; max-width: 1020px; max-height: 92vh;
+      background: #ffffff; color: #111827; border-radius: 18px; border-top: 6px solid #7a0e19;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      display: flex; flex-direction: column; overflow: hidden; text-align: left;
+    }
+    .ofe-dialog * { box-sizing: border-box; min-width: 0; }
+    .ofe-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px; background: #fdf2f3; border-bottom: 1px solid #e5e7eb; flex-shrink: 0;
+    }
+    .ofe-head-left { display: flex; flex-direction: column; gap: 2px; }
+    .ofe-head-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ofe-badge {
+      background: #7a0e19; color: #ffffff; font-size: 0.7rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+    }
+    .ofe-title { font-size: 1.08rem; font-weight: 800; color: #111827; margin: 0; }
+    .ofe-sub { font-size: 0.8rem; color: #4b5563; }
+    .ofe-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px;
+      background: #ffffff; border-bottom: 1px solid #e5e7eb; flex-shrink: 0;
+    }
+    .ofe-tab {
+      background: #f3f4f6 !important; color: #111827 !important; border: 1.5px solid #d1d5db !important;
+      border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .ofe-tab.active {
+      background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important;
+    }
+    .ofe-body {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      padding: 20px; background: #f8f9fa; display: flex; flex-direction: column; gap: 16px;
+    }
+    .ofe-card {
+      background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .ofe-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      border-bottom: 1px solid #f3f4f6; padding-bottom: 10px;
+    }
+    .ofe-card-title { font-size: 0.94rem; font-weight: 800; color: #111827; margin: 0; }
+    .ofe-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .ofe-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .ofe-field { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+    .ofe-full { grid-column: 1 / -1; }
+    .ofe-label { font-size: 0.78rem; font-weight: 800; color: #374151; }
+    .ofe-input, .ofe-select, .ofe-textarea {
+      width: 100%; min-height: 40px; padding: 8px 11px; border-radius: 9px;
+      border: 1.5px solid #9ca3af; background: #ffffff; color: #111827;
+      font-family: inherit; font-size: 0.88rem; line-height: 1.4; display: block;
+    }
+    .ofe-textarea { min-height: 76px; resize: vertical; }
+    .ofe-check { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; color: #111827; cursor: pointer; }
+    .ofe-check input { width: 17px; height: 17px; margin: 0; }
+    .ofe-foot {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 14px 20px; background: #ffffff; border-top: 1px solid #d1d5db; flex-shrink: 0;
+    }
+    .ofe-status { font-size: 0.84rem; font-weight: 700; color: #374151; }
+    .ofe-btn {
+      display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 9px; font-size: 0.84rem; font-weight: 800;
+      line-height: 1; cursor: pointer; border: 1.5px solid transparent; text-decoration: none;
+      opacity: 1 !important; visibility: visible !important;
+    }
+    .ofe-btn-sm { padding: 7px 12px; font-size: 0.78rem; }
+    .ofe-btn-save { background: #0d6355 !important; color: #ffffff !important; border-color: #094a40 !important; }
+    .ofe-btn-save:hover { background: #094a40 !important; }
+    .ofe-btn-primary { background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important; }
+    .ofe-btn-sec { background: #e5e7eb !important; color: #111827 !important; border-color: #9ca3af !important; }
+    .ofe-btn-del { background: #fee2e2 !important; color: #7f1d1d !important; border-color: #f87171 !important; }
 
     @media (min-width: 641px) {
       .ohf-container { padding: 0 24px; }
       .ohf-sec { padding: 64px 0; }
       .ohf-grid-services .ohf-card { max-width: 390px; }
-      .ohf-grid-3, .ohf-grid-2, .ohf-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ohf-del-levels-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ohf-grid-3, .ohf-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ohf-profile-top { flex-direction: row; text-align: left; }
     }
     @media (min-width: 961px) {
@@ -600,155 +338,50 @@
       .ohf-feria-box { padding: 36px; grid-template-columns: 1.4fr 1fr; gap: 28px; }
       .ohf-dark-grid { grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      html, body { scroll-behavior: auto; }
-      .ohf-reveal { opacity: 1; transform: none; transition: none; }
-      .ohf-logo, .ohf-card, .ohf-profile, .ohf-delegate-card, .ohf-delegate-summary::after, .ohf-sec-card, .ohf-btn, .ohf-toast {
-        transition: none !important;
-        transform: none !important;
-      }
+    @media (max-width: 720px) {
+      .ofe-grid-2, .ofe-grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <a href="#main-content" class="ohf-skip-link">Saltar al contenido principal</a>
-
-  <!-- ===== HEADER DINÁMICO (layout.js) ===== -->
   <div id="oasis-header-slot"></div>
 
-  <!-- ===== MODAL DE EDICIÓN DE INICIO (CONDUCCIÓN 101 / 102) ===== -->
-  <div class="ohf-admin-backdrop" id="ohf-admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="ohf-admin-title">
-    <div class="ohf-admin-box" id="ohf-admin-box">
-      <div class="ohf-admin-head">
-        <h2 id="ohf-admin-title">Editar Inicio</h2>
-        <button type="button" class="ohf-admin-close" id="ohf-admin-close" aria-label="Cerrar panel de edición">×</button>
-      </div>
-      <div class="ohf-admin-session-bar">
-        <div><strong>Sesión activa:</strong> <span id="ohf-admin-user"></span></div>
-        <span id="ohf-admin-status" class="ohf-status-pill" aria-live="polite">Sincronizado</span>
-      </div>
-
-      <div class="ohf-admin-body">
-        <div class="ohf-subtabs" id="ohf-subtabs" role="tablist" aria-label="Secciones de edición">
-          <button type="button" id="ohf-subtab-aviso" class="ohf-subtab active" role="tab" aria-selected="true" aria-controls="ohf-form-aviso" data-editor="aviso">Estado y aviso</button>
-          <button type="button" id="ohf-subtab-feria" class="ohf-subtab" role="tab" aria-selected="false" aria-controls="ohf-form-feria" data-editor="feria">Feria</button>
-          <button type="button" id="ohf-subtab-delegados" class="ohf-subtab" role="tab" aria-selected="false" aria-controls="ohf-form-delegados" data-editor="delegados">Delegados</button>
-          <button type="button" id="ohf-subtab-contacto" class="ohf-subtab" role="tab" aria-selected="false" aria-controls="ohf-form-contacto" data-editor="contacto">Contacto</button>
+  <!-- ===== PANEL FLOTANTE DE EDICIÓN TOTAL ===== -->
+  <div class="ofe-backdrop" id="ofe-backdrop" role="dialog" aria-modal="true" aria-labelledby="ofe-title">
+    <div class="ofe-dialog">
+      <div class="ofe-head">
+        <div class="ofe-head-left">
+          <div class="ofe-head-row">
+            <span class="ofe-badge">Editor Total • Inicio</span>
+            <h2 class="ofe-title" id="ofe-title">Editar toda la página</h2>
+          </div>
+          <div class="ofe-sub" id="ofe-user">Sesión activa</div>
         </div>
-
-        <!-- 1. ESTADO Y AVISO -->
-        <form id="ohf-form-aviso" class="ohf-editor-form" role="tabpanel" aria-labelledby="ohf-subtab-aviso">
-          <div class="ohf-form-grid">
-            <div class="ohf-field">
-              <label for="ohf-in-badge">Badge del hero</label>
-              <input type="text" id="ohf-in-badge" class="ohf-input" required>
-            </div>
-            <div class="ohf-field">
-              <label for="ohf-in-office-mode">Estado de oficina (override)</label>
-              <select id="ohf-in-office-mode" class="ohf-select">
-                <option value="auto">Automático (sincronizado con Calendario de oficina)</option>
-                <option value="soon">Próximamente • Ciclo 2027</option>
-                <option value="recess">Receso • Guardias suspendidas</option>
-                <option value="open">Abierta ahora</option>
-                <option value="closed">Cerrada por hoy</option>
-              </select>
-            </div>
-            <div class="ohf-field ohf-form-full">
-              <label for="ohf-in-lead">Bajada del hero</label>
-              <input type="text" id="ohf-in-lead" class="ohf-input" required>
-            </div>
-            <div class="ohf-field ohf-form-full">
-              <label class="ohf-check-row" for="ohf-in-alert-active">
-                <input type="checkbox" id="ohf-in-alert-active">
-                Mostrar aviso superior en Inicio
-              </label>
-            </div>
-            <div class="ohf-field">
-              <label for="ohf-in-alert-tag">Etiqueta del aviso</label>
-              <input type="text" id="ohf-in-alert-tag" class="ohf-input" placeholder="Ej: Urgente / Asamblea">
-            </div>
-            <div class="ohf-field">
-              <label for="ohf-in-alert-link">Enlace del aviso (opcional)</label>
-              <input type="url" id="ohf-in-alert-link" class="ohf-input" placeholder="https://...">
-            </div>
-            <div class="ohf-field ohf-form-full">
-              <label for="ohf-in-alert-text">Texto del aviso</label>
-              <input type="text" id="ohf-in-alert-text" class="ohf-input" placeholder="Ej: Inscripciones abiertas hasta el viernes">
-            </div>
-          </div>
-        </form>
-
-        <!-- 2. FERIA -->
-        <form id="ohf-form-feria" class="ohf-editor-form" role="tabpanel" aria-labelledby="ohf-subtab-feria" style="display:none;">
-          <div class="ohf-form-grid">
-            <div class="ohf-field">
-              <label for="ohf-in-feria-title">Título de la feria</label>
-              <input type="text" id="ohf-in-feria-title" class="ohf-input" required>
-            </div>
-            <div class="ohf-field">
-              <label for="ohf-in-feria-link">Enlace inscripción de stand</label>
-              <input type="url" id="ohf-in-feria-link" class="ohf-input" required>
-            </div>
-            <div class="ohf-field ohf-form-full">
-              <label for="ohf-in-feria-desc">Descripción</label>
-              <textarea id="ohf-in-feria-desc" class="ohf-textarea" required></textarea>
-            </div>
-            <div class="ohf-field">
-              <label for="ohf-in-feria-side-title">Título tarjeta lateral</label>
-              <input type="text" id="ohf-in-feria-side-title" class="ohf-input" required>
-            </div>
-            <div class="ohf-field">
-              <label for="ohf-in-feria-place">Lugar / referencia</label>
-              <input type="text" id="ohf-in-feria-place" class="ohf-input" required>
-            </div>
-            <div class="ohf-field ohf-form-full">
-              <label for="ohf-in-feria-side-text">Texto tarjeta lateral</label>
-              <textarea id="ohf-in-feria-side-text" class="ohf-textarea" required></textarea>
-            </div>
-          </div>
-        </form>
-
-        <!-- 3. DELEGADOS -->
-        <form id="ohf-form-delegados" class="ohf-editor-form" role="tabpanel" aria-labelledby="ohf-subtab-delegados" style="display:none;">
-          <div class="ohf-del-edit-grid" id="ohf-admin-delegados"></div>
-        </form>
-
-        <!-- 4. CONTACTO -->
-        <form id="ohf-form-contacto" class="ohf-editor-form" role="tabpanel" aria-labelledby="ohf-subtab-contacto" style="display:none;">
-          <div class="ohf-form-grid">
-            <div class="ohf-field ohf-form-full">
-              <label for="ohf-in-campus">Campus Norte FTA</label>
-              <input type="text" id="ohf-in-campus" class="ohf-input" required>
-            </div>
-            <div class="ohf-field ohf-form-full">
-              <label for="ohf-in-sede">Sede Central UPC</label>
-              <input type="text" id="ohf-in-sede" class="ohf-input" required>
-            </div>
-            <div class="ohf-field">
-              <label for="ohf-in-wa">Link WhatsApp</label>
-              <input type="url" id="ohf-in-wa" class="ohf-input" required>
-            </div>
-            <div class="ohf-field">
-              <label for="ohf-in-canal">Link Canal WhatsApp</label>
-              <input type="url" id="ohf-in-canal" class="ohf-input" required>
-            </div>
-            <div class="ohf-field">
-              <label for="ohf-in-ig">Link Instagram</label>
-              <input type="url" id="ohf-in-ig" class="ohf-input" required>
-            </div>
-            <div class="ohf-field">
-              <label for="ohf-in-estatuto">PDF Estatuto (Drive)</label>
-              <input type="url" id="ohf-in-estatuto" class="ohf-input" required>
-            </div>
-          </div>
-        </form>
+        <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-close-x">✕ Cerrar</button>
       </div>
 
-      <div class="ohf-admin-foot">
-        <span id="ohf-admin-hint" style="font-size:0.82rem; color:#50565e;">Guardás la pestaña activa: Estado y aviso</span>
-        <button type="button" id="ohf-admin-save-btn" class="ohf-btn ohf-btn-burgundy ohf-btn-sm">Guardar estado y aviso</button>
+      <div class="ofe-tabs" id="ofe-tabs">
+        <button type="button" class="ofe-tab active" data-tab="hero">Hero y Aviso</button>
+        <button type="button" class="ofe-tab" data-tab="servicios">Servicios</button>
+        <button type="button" class="ofe-tab" data-tab="feria">Feria</button>
+        <button type="button" class="ofe-tab" data-tab="formula">Fórmula Ejecutiva</button>
+        <button type="button" class="ofe-tab" data-tab="delegados">Delegados</button>
+        <button type="button" class="ofe-tab" data-tab="secretarias">6 Secretarías</button>
+        <button type="button" class="ofe-tab" data-tab="transparencia">Transparencia y Estatuto</button>
+        <button type="button" class="ofe-tab" data-tab="contacto">Contacto</button>
+      </div>
+
+      <div class="ofe-body" id="ofe-body"></div>
+
+      <div class="ofe-foot">
+        <span class="ofe-status" id="ofe-status">Sincronizado</span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-reset">↺ Restaurar base</button>
+          <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-close-btn">Cerrar</button>
+          <button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" id="ofe-save">💾 Guardar cambios</button>
+        </div>
       </div>
     </div>
   </div>
@@ -757,29 +390,21 @@
   <main id="main-content" class="oasis-home-full">
     <section class="ohf-hero">
       <div class="ohf-hero-inner">
-        <img class="ohf-logo" src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo oficial de OASIS CEFTA" width="112" height="112" fetchpriority="high">
+        <img id="ohf-hero-logo" class="ohf-logo" src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo oficial de OASIS CEFTA" width="112" height="112">
         <div class="ohf-badges-row">
-          <span class="ohf-badge" id="ohf-hero-badge">CEFTA • Gestión OASIS 2026-2027</span>
+          <span class="ohf-badge" id="ohf-hero-badge"></span>
           <a href="calendario-de-oficina.html" class="ohf-live-pill" id="ohf-office-status">
             <span class="ohf-dot" id="ohf-office-dot" aria-hidden="true"></span>
             <span id="ohf-office-text">Ver horarios de oficina</span>
           </a>
         </div>
-        <h1>Centro de Estudiantes FTA</h1>
-        <p class="ohf-hero-sub">Representación, compromiso y comunidad activa</p>
-        <p class="ohf-hero-lead" id="ohf-hero-lead">
-          Portal oficial para canalizar reclamos en el Buzón FTA, descargar apuntes, consultar becas y acceder a la rendición de cuentas del gremio.
-        </p>
-        <div class="ohf-hero-btns">
-          <a href="buzon-fta.html" class="ohf-btn ohf-btn-primary-hero">Ir al Buzón FTA</a>
-          <a href="portal-academico-y-apuntes.html" class="ohf-btn ohf-btn-white-out">Banco digital de apuntes</a>
-          <a href="#ohf-sec-grid" class="ohf-btn ohf-btn-white-soft">Secretarías de área</a>
-          <button type="button" class="ohf-btn ohf-btn-white-soft" data-open-estatuto="">Estatuto del CEFTA</button>
-        </div>
+        <h1 id="ohf-hero-title"></h1>
+        <p class="ohf-hero-sub" id="ohf-hero-sub"></p>
+        <p class="ohf-hero-lead" id="ohf-hero-lead"></p>
+        <div class="ohf-hero-btns" id="ohf-hero-btns"></div>
       </div>
     </section>
 
-    <!-- AVISO SUPERIOR EDITABLE -->
     <div class="ohf-alert-banner" id="ohf-alert-banner" role="region" aria-label="Aviso importante">
       <div class="ohf-alert-inner">
         <div>
@@ -796,7 +421,7 @@
       </svg>
     </div>
 
-    <section class="ohf-sec ohf-sec-white ohf-reveal in">
+    <section class="ohf-sec ohf-sec-white">
       <div class="ohf-container">
         <div class="ohf-head-center">
           <span class="ohf-eyebrow">Herramientas al servicio estudiantil</span>
@@ -804,105 +429,41 @@
           <p class="ohf-subtitle">Respuestas inmediatas para resolver gestiones académicas, transporte y vida universitaria en el campus.</p>
         </div>
 
-        <div class="ohf-tabs" id="ohf-service-tabs" role="tablist" aria-label="Filtrar servicios">
-          <button type="button" class="ohf-tab active" role="tab" aria-selected="true" aria-controls="ohf-services-grid" data-filter="todos">Todos (5)</button>
-          <button type="button" class="ohf-tab" role="tab" aria-selected="false" aria-controls="ohf-services-grid" data-filter="academico">Académico y apuntes</button>
-          <button type="button" class="ohf-tab" role="tab" aria-selected="false" aria-controls="ohf-services-grid" data-filter="tramites">Trámites y oficina</button>
+        <div class="ohf-tabs" id="ohf-service-tabs">
+          <button type="button" class="ohf-tab active" data-filter="todos">Todos</button>
+          <button type="button" class="ohf-tab" data-filter="academico">Académico y apuntes</button>
+          <button type="button" class="ohf-tab" data-filter="tramites">Trámites y oficina</button>
         </div>
 
-        <div class="ohf-grid-services" id="ohf-services-grid" role="tabpanel" aria-label="Lista de servicios">
-          <article class="ohf-card" data-cat="tramites">
-            <div>
-              <div class="ohf-icon" aria-hidden="true">📩</div>
-              <h3>Buzón FTA — Mesa de Ayuda Virtual</h3>
-              <p>Canal digital oficial de la Gestión OASIS para enviar reclamos académicos, consultas sobre el Boleto Educativo Cordobés (BEC), solicitudes de becas y sugerencias. Seguimiento en 24 a 48 hs hábiles.</p>
-            </div>
-            <div class="ohf-card-actions">
-              <a href="buzon-fta.html" class="ohf-btn ohf-btn-out-b">Buzón FTA</a>
-            </div>
-          </article>
-
-          <article class="ohf-card green" data-cat="academico">
-            <div>
-              <div class="ohf-icon" aria-hidden="true">📂</div>
-              <h3>Banco Digital de Apuntes</h3>
-              <p>Repositorio colaborativo en la nube organizado por carrera y año. Accedé a los planes de estudio oficiales, programas de cátedra, bibliografía obligatoria y resúmenes compartidos.</p>
-            </div>
-            <div class="ohf-card-actions">
-              <a href="portal-academico-y-apuntes.html" class="ohf-btn ohf-btn-out-g">Abrir portal de apuntes</a>
-            </div>
-          </article>
-
-          <article class="ohf-card" data-cat="academico">
-            <div>
-              <div class="ohf-icon" aria-hidden="true">📚</div>
-              <h3>Biblioteca física (apuntes donados)</h3>
-              <p>Espacio en la oficina del centro con apuntes impresos donados por estudiantes para consulta o préstamo. Si tenés apuntes que ya no usás, podés acercarlos para sumar al banco.</p>
-            </div>
-            <div class="ohf-card-actions">
-              <a href="biblioteca-del-centro.html" class="ohf-btn ohf-btn-out-b">Ver apuntes disponibles</a>
-            </div>
-          </article>
-
-          <article class="ohf-card green" data-cat="tramites">
-            <div>
-              <div class="ohf-icon" aria-hidden="true">🚌</div>
-              <h3>Boleto Educativo Cordobés (BEC)</h3>
-              <p>Accedé a la guía de transporte y al sitio oficial del Gobierno de Córdoba para gestionar o renovar el boleto gratuito urbano e interurbano mediante CiDi Nivel 2.</p>
-            </div>
-            <div class="ohf-card-actions">
-              <a href="colectivos.html" class="ohf-btn ohf-btn-out-g">Ir a Colectivos</a>
-              <a href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Boleto Educativo Cordobés ↗</a>
-            </div>
-          </article>
-
-          <article class="ohf-card" data-cat="tramites">
-            <div>
-              <div class="ohf-icon" aria-hidden="true">🗓️</div>
-              <h3>Calendario de oficina</h3>
-              <p>Consultá los días y horarios de atención semanal de la Comisión Directiva en la oficina ubicada debajo de las escaleras de la FTA.</p>
-            </div>
-            <div class="ohf-card-actions">
-              <a href="calendario-de-oficina.html" class="ohf-btn ohf-btn-out-b">Ver horarios semanales</a>
-            </div>
-          </article>
-        </div>
+        <div class="ohf-grid-services" id="ohf-services-grid"></div>
       </div>
     </section>
 
-    <section class="ohf-sec ohf-sec-white ohf-reveal" style="padding-top: 0;">
+    <section class="ohf-sec ohf-sec-white" style="padding-top:0;">
       <div class="ohf-container">
         <div class="ohf-feria-box">
           <div>
             <span class="ohf-pill">Economía estudiantil</span>
-            <h2 class="ohf-title" id="ohf-feria-title">Feria de Emprendedores y Turismo Sustentable</h2>
-            <p class="ohf-subtitle" id="ohf-feria-desc">
-              Espacio ferial en los patios y pasillos de la facultad para que los estudiantes trabajadores expongan y vendan sus productos de gastronomía artesanal, diseño sustentable, indumentaria y servicios turísticos.
-            </p>
-            <div class="ohf-tags">
-              <span class="ohf-tag">Stands 100% gratuitos</span>
-              <span class="ohf-tag">Sin plásticos de un solo uso</span>
-              <span class="ohf-tag">Comercio justo estudiantil</span>
-            </div>
+            <h2 class="ohf-title" id="ohf-feria-title"></h2>
+            <p class="ohf-subtitle" id="ohf-feria-desc"></p>
+            <div class="ohf-tags" id="ohf-feria-tags"></div>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a id="ohf-feria-link" href="https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/feria-emprendedora.html" class="ohf-btn ohf-btn-burgundy">Inscribir mi stand gratuito</a>
-              <a href="feria-emprendedora.html" class="ohf-btn ohf-btn-out-g">Ver catálogo de feriantes →</a>
+              <a id="ohf-feria-link" href="#" class="ohf-btn ohf-btn-burgundy"></a>
+              <a id="ohf-feria-cat-link" href="feria-emprendedora.html" class="ohf-btn ohf-btn-out-g">Ver catálogo de feriantes →</a>
             </div>
           </div>
           <aside class="ohf-feria-side">
-            <h3 id="ohf-feria-side-title" style="font-size:0.9rem; text-transform:uppercase; letter-spacing:0.05em; margin:0 0 8px 0;">Próxima edición en la FTA</h3>
-            <p id="ohf-feria-side-text" class="ohf-subtitle" style="font-size:0.9rem; margin-bottom:14px;">
-              Convocatoria abierta para estudiantes de todas las carreras de la FTA. Asignación ordenada de tablones coordinada por las secretarías de Ambiente y Recreación.
-            </p>
+            <h3 id="ohf-feria-side-title" style="font-size:0.9rem; text-transform:uppercase; letter-spacing:0.05em; margin:0 0 8px 0;"></h3>
+            <p id="ohf-feria-side-text" class="ohf-subtitle" style="font-size:0.9rem; margin-bottom:14px;"></p>
             <div style="background:#f8f9fa; padding:12px 14px; border-radius:12px; font-size:0.88rem;">
-              <strong><span aria-hidden="true">📍</span> Lugar:</strong> <span id="ohf-feria-place">Patio central y pasillos de la FTA.</span>
+              <strong>📍 Lugar:</strong> <span id="ohf-feria-place"></span>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <section class="ohf-sec ohf-sec-soft ohf-reveal">
+    <section class="ohf-sec ohf-sec-soft">
       <div class="ohf-container">
         <div class="ohf-head-row">
           <div>
@@ -912,40 +473,11 @@
           </div>
           <a href="formula-ejecutiva.html" class="ohf-btn ohf-btn-burgundy">Ver perfil institucional completo →</a>
         </div>
-
-        <div class="ohf-grid-2">
-          <article class="ohf-profile">
-            <div class="ohf-profile-top">
-              <img class="ohf-avatar" src="https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp" alt="Luciano Villarreal, Presidente del CEFTA" width="112" height="112" loading="lazy" decoding="async">
-              <div>
-                <span class="ohf-pill">Gestión OASIS • 2026-2027</span>
-                <h3 style="margin:0 0 4px 0; font-size:1.3rem;">Luciano Villarreal</h3>
-                <p style="margin:0; font-weight:700; color:var(--oasis-burgundy); font-size:0.94rem;">Presidencia del CEFTA</p>
-              </div>
-            </div>
-            <p class="ohf-subtitle" style="font-size:0.9rem;">
-              <strong>Rol principal:</strong> Conducción institucional, representación oficial ante las autoridades del Decanato, Rectorado y Consejo Directivo de la UPC, y defensa gremial estudiantil.
-            </p>
-          </article>
-
-          <article class="ohf-profile green">
-            <div class="ohf-profile-top">
-              <img class="ohf-avatar" src="https://oasiscefta.odoo.com/web/image/484-9d3f81be/foto%20flor%20camisa%20blanca.webp" alt="Florencia Salguero, Secretaria General del CEFTA" width="112" height="112" loading="lazy" decoding="async">
-              <div>
-                <span class="ohf-pill" style="color:var(--oasis-green);">Gestión OASIS • 2026-2027</span>
-                <h3 style="margin:0 0 4px 0; font-size:1.3rem;">Florencia Salguero</h3>
-                <p style="margin:0; font-weight:700; color:var(--oasis-green); font-size:0.94rem;">Secretaría General del CEFTA</p>
-              </div>
-            </div>
-            <p class="ohf-subtitle" style="font-size:0.9rem;">
-              <strong>Rol principal:</strong> Coordinación general del gabinete ejecutivo, articulación cotidiana entre las secretarías temáticas y seguimiento operativo del plan de gobierno.
-            </p>
-          </article>
-        </div>
+        <div class="ohf-grid-2" id="ohf-formula-grid"></div>
       </div>
     </section>
 
-    <section class="ohf-sec ohf-sec-soft ohf-reveal" style="padding-top: 0;">
+    <section class="ohf-sec ohf-sec-soft" style="padding-top:0;">
       <div class="ohf-container">
         <div class="ohf-head-row">
           <div>
@@ -955,12 +487,11 @@
           </div>
           <a href="cuerpo-de-delegados.html" class="ohf-btn ohf-btn-out-g">Portal del Cuerpo de Delegados →</a>
         </div>
-
         <div class="ohf-grid-3" id="ohf-delegates-grid"></div>
       </div>
     </section>
 
-    <section class="ohf-sec ohf-sec-white ohf-reveal">
+    <section class="ohf-sec ohf-sec-white">
       <div class="ohf-container">
         <div class="ohf-head-row">
           <div>
@@ -970,103 +501,22 @@
           </div>
           <a href="buzon-fta.html" class="ohf-btn ohf-btn-green">Consultar al gabinete →</a>
         </div>
-
         <div class="ohf-search-wrap">
           <label for="ohf-sec-search" class="ohf-sr-only">Buscar secretaría o tema</label>
-          <input type="search" id="ohf-sec-search" class="ohf-search" placeholder="Buscar secretaría o tema (ej.: becas, residuos, actas, peñas)...">
+          <input type="search" id="ohf-sec-search" class="ohf-search" placeholder="Buscar secretaría o tema...">
         </div>
-
-        <div class="ohf-grid-3" id="ohf-sec-grid">
-          <article class="ohf-sec-card">
-            <div>
-              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">🎓</span> 1. Asuntos Estudiantiles</h3>
-              <p class="ohf-subtitle" style="font-size:0.88rem;">Orientación en trámites universitarios, inscripción a materias, BEC, becas de estudio y dudas de cursado.</p>
-            </div>
-            <a href="asuntos-estudiantiles.html" class="ohf-sec-link">Ver secretaría →</a>
-          </article>
-
-          <article class="ohf-sec-card">
-            <div>
-              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">🌿</span> 2. Ambiente</h3>
-              <p class="ohf-subtitle" style="font-size:0.88rem;">Separación de residuos en la facultad, cuidado del campus, concientización ambiental y salidas sostenibles.</p>
-            </div>
-            <a href="ambiente.html" class="ohf-sec-link green">Ver secretaría →</a>
-          </article>
-
-          <article class="ohf-sec-card">
-            <div>
-              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">📢</span> 3. Prensa y Difusión</h3>
-              <p class="ohf-subtitle" style="font-size:0.88rem;">Canal de WhatsApp y redes oficiales al día con fechas clave, avisos del Decanato y comunicados del gremio.</p>
-            </div>
-            <a href="prensa-y-difusion.html" class="ohf-sec-link">Ver secretaría →</a>
-          </article>
-
-          <article class="ohf-sec-card">
-            <div>
-              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">💼</span> 4. Finanzas</h3>
-              <p class="ohf-subtitle" style="font-size:0.88rem;">Administración transparente de los fondos del Centro de Estudiantes, garantizando rendición y publicación abierta.</p>
-            </div>
-            <a href="finanzas.html" class="ohf-sec-link green">Ver secretaría →</a>
-          </article>
-
-          <article class="ohf-sec-card">
-            <div>
-              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">📜</span> 5. Actas</h3>
-              <p class="ohf-subtitle" style="font-size:0.88rem;">Registro de decisiones de reuniones de gabinete y asambleas, resguardando documentos oficiales y resoluciones.</p>
-            </div>
-            <a href="actas.html" class="ohf-sec-link">Ver secretaría →</a>
-          </article>
-
-          <article class="ohf-sec-card">
-            <div>
-              <h3 style="margin:0 0 8px 0; font-size:1.05rem;"><span aria-hidden="true">🎉</span> 6. Recreación y Cultura</h3>
-              <p class="ohf-subtitle" style="font-size:0.88rem;">Peñas universitarias, torneos deportivos interfacultades, mateadas e iniciativas culturales para integrar a la FTA.</p>
-            </div>
-            <a href="recreacion-y-cultura.html" class="ohf-sec-link green">Ver secretaría →</a>
-          </article>
-        </div>
+        <div class="ohf-grid-3" id="ohf-sec-grid"></div>
       </div>
     </section>
 
-    <section class="ohf-sec ohf-sec-soft ohf-reveal">
+    <section class="ohf-sec ohf-sec-soft">
       <div class="ohf-container">
         <div class="ohf-head-center">
           <span class="ohf-eyebrow green">Gobierno Abierto • Transparencia Activa</span>
           <h2 class="ohf-title">Portal de transparencia activa y resoluciones</h2>
           <p class="ohf-subtitle">Publicación accesible de resoluciones de la Comisión Directiva, balances financieros y memoria documental del gremio.</p>
         </div>
-
-        <div class="ohf-grid-3">
-          <article class="ohf-card">
-            <div>
-              <span class="ohf-pill">Sesiones Oficiales</span>
-              <h3>Resoluciones de la Comisión Directiva</h3>
-              <p>Acceso público a las decisiones, actas y disposiciones aprobadas en las sesiones de la Comisión Directiva del Centro de Estudiantes.</p>
-            </div>
-            <a href="estatuto-y-transparencia.html" class="ohf-btn ohf-btn-out-b">Consultar resoluciones →</a>
-          </article>
-
-          <article class="ohf-card green">
-            <div>
-              <span class="ohf-pill" style="color:var(--oasis-green);">Carta Magna</span>
-              <h3>Estatuto del CEFTA</h3>
-              <p>Consultá el resumen interactivo de los títulos y artículos acá mismo o abrí el documento completo en Google Drive.</p>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" class="ohf-btn ohf-btn-out-g" data-open-estatuto="">Leer acá</button>
-              <a id="ohf-estatuto-link" href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Abrir en Drive →</a>
-            </div>
-          </article>
-
-          <article class="ohf-card">
-            <div>
-              <span class="ohf-pill">Rendición contable</span>
-              <h3>Balances financieros trimestrales</h3>
-              <p>Publicación periódica de ingresos por eventos y egresos respaldados con comprobantes fiscales formales.</p>
-            </div>
-            <a href="estatuto-y-transparencia.html#tab_balances_link" class="ohf-btn ohf-btn-out-b">Ver balances públicos →</a>
-          </article>
-        </div>
+        <div class="ohf-grid-3" id="ohf-transp-grid"></div>
       </div>
     </section>
 
@@ -1076,74 +526,38 @@
           <div>
             <span class="ohf-pill" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.25);">Atención y Sedes</span>
             <h2 class="ohf-title" style="color:#ffffff;">Cuadrante de atención presencial y guardia</h2>
-            <p class="ohf-subtitle" style="color:rgba(255,255,255,0.9); margin-bottom:16px;">
-              Encontrá al equipo de la conducción en el campus durante los turnos fijos de guardia presencial o comunicate por los canales digitales oficiales.
-            </p>
-            <p style="margin:0 0 8px 0; font-size:0.92rem; color:#ffffff;"><span aria-hidden="true">📍</span> <strong>Campus Norte FTA (Oficina CEFTA):</strong> <span id="ohf-campus-text">Av. Cárcano 3590, Bº Chateau Carreras (debajo de las escaleras).</span></p>
-            <p style="margin:0 0 8px 0; font-size:0.92rem; color:#ffffff;"><span aria-hidden="true">🏛️</span> <strong>Sede Central UPC:</strong> <span id="ohf-sede-text">Av. Pablo Ricchieri 1955. Teléfono: (0351) 4430362.</span></p>
-            <p style="margin:0; font-size:0.92rem; color:#ffffff;"><span aria-hidden="true">✉️</span> <strong>Mesa de entrada:</strong> En el espacio físico del Centro y recepción continua en el Buzón FTA.</p>
+            <p class="ohf-subtitle" style="color:rgba(255,255,255,0.9); margin-bottom:16px;">Encontrá al equipo de la conducción en el campus durante los turnos fijos de guardia presencial o comunicate por los canales digitales oficiales.</p>
+            <p style="margin:0 0 8px 0; font-size:0.92rem; color:#fff;">📍 <strong>Campus Norte FTA:</strong> <span id="ohf-campus-text"></span></p>
+            <p style="margin:0 0 8px 0; font-size:0.92rem; color:#fff;">🏛️ <strong>Sede Central UPC:</strong> <span id="ohf-sede-text"></span></p>
+            <p style="margin:0; font-size:0.92rem; color:#fff;">✉️ <strong>Mesa de entrada:</strong> Buzón FTA.</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:12px;">
             <a href="buzon-fta.html" class="ohf-btn ohf-btn-burgundy" style="padding:14px 20px; font-size:1rem;">Buzón FTA</a>
-            <a id="ohf-wa-link" href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green" style="padding:12px 20px;">Escribirnos por WhatsApp</a>
+            <a id="ohf-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green" style="padding:12px 20px;">Escribirnos por WhatsApp</a>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a id="ohf-canal-link" href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-white-soft" style="flex:1;">Canal de WhatsApp</a>
-              <a id="ohf-ig-link" href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
+              <a id="ohf-canal-link" href="#" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-white-soft" style="flex:1;">Canal de WhatsApp</a>
+              <a id="ohf-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="ohf-modal-backdrop" id="ohf-estatuto-modal" role="dialog" aria-modal="true" aria-labelledby="ohf-estatuto-title">
+    <div class="ohf-modal-backdrop" id="ohf-estatuto-modal" role="dialog" aria-modal="true">
       <div class="ohf-modal">
         <div class="ohf-modal-head">
-          <h2 id="ohf-estatuto-title">Estatuto del CEFTA — Lectura rápida</h2>
-          <button type="button" class="ohf-modal-close" id="ohf-estatuto-close" aria-label="Cerrar ventana del estatuto">×</button>
+          <h2>Estatuto del CEFTA — Lectura rápida</h2>
+          <button type="button" class="ohf-modal-close" id="ohf-estatuto-close">×</button>
         </div>
         <div class="ohf-modal-tools">
-          <label for="ohf-statute-search" class="ohf-sr-only">Buscar en el estatuto</label>
-          <input type="search" id="ohf-statute-search" class="ohf-search" placeholder="Buscar en el estatuto (ej.: asamblea, delegados, elecciones, quórum, sanciones)...">
+          <input type="search" id="ohf-statute-search" class="ohf-search" placeholder="Buscar en el estatuto...">
         </div>
-        <div class="ohf-modal-body" id="ohf-statute-list">
-          <article class="ohf-statute-item">
-            <h3>Título 1º — Constitución y Fines (Art. 1º al 3º)</h3>
-            <p>Constituye al CEFTA como único representante de todos los estudiantes de la FTA (UPC). Sus fines son promover el desarrollo integral, la unión estudiantil, actividades culturales/deportivas/académicas, defender derechos estudiantiles, bregar por el cogobierno participativo, la igualdad y equidad de género, y afrontar los retos ambientales. No adscribe a ideologías discriminatorias.</p>
-          </article>
-          <article class="ohf-statute-item">
-            <h3>Título 2º — Órganos: Asamblea General (Art. 4º al 12º)</h3>
-            <p>La Asamblea General es la autoridad máxima (integrada por todos los estudiantes matriculados con voz y voto). Sesiona ordinariamente una vez por semestre (aviso con 10 días hábiles) y extraordinariamente con 5 días hábiles. Quórum inicial: 10% del alumnado; 15 minutos después sesiona con los presentes. Resoluciones por simple mayoría.</p>
-          </article>
-          <article class="ohf-statute-item">
-            <h3>Título 2º — Cuerpo de Delegados (Art. 13º al 19º)</h3>
-            <p>Integrado por 1 delegado titular (y 1 suplente opcional) por curso. Atribuciones: convocar Asamblea, proponer reformas, asesorar a la Comisión Directiva y representar a su curso. Quórum: mínimo 10 miembros. Preside el/la Secretario/a General. Caducan en sus funciones a las 4 inasistencias o al culminar el mandato.</p>
-          </article>
-          <article class="ohf-statute-item">
-            <h3>Título 2º — Comisión Directiva (Art. 20º al 31º)</h3>
-            <p>Integrada por Presidencia, Secretaría General y 6 Secretarías: Asuntos Estudiantiles, Recreación y Cultura, Ambiente, Finanzas, Prensa y Difusión, y Actas. Sesiona ordinariamente una vez al mes con quórum de la mitad más uno.</p>
-          </article>
-          <article class="ohf-statute-item">
-            <h3>Título 3º — Elecciones, Mandato y Junta Electoral (Art. 32º al 44º)</h3>
-            <p>Mandatos de 1 año con reelección permitida. Voto directo, secreto y universal por lista completa. Las 6 secretarías se distribuyen por sistema D'Hondt. Requisitos de lista: cubrir todos los cargos y tener estudiantes de al menos 4 carreras (incluyendo obligatoriamente Licenciatura en Turismo). Listas oficializadas 15 días hábiles antes ante la Junta Electoral.</p>
-          </article>
-          <article class="ohf-statute-item">
-            <h3>Título 4º — Patrimonio (Art. 45º)</h3>
-            <p>Fondos recaudados mediante contribución mensual voluntaria, festivales/peñas/campeonatos, derechos de concesión de cantina, fotocopiadora y todo otro medio lícito.</p>
-          </article>
-          <article class="ohf-statute-item">
-            <h3>Título 5º — Reforma del Estatuto (Art. 46º al 48º)</h3>
-            <p>Puede reformarse total o parcialmente a solicitud de la Comisión Directiva o Cuerpo de Delegados (aprobado por simple mayoría del órgano solicitante), debiendo someterse a resolución definitiva de la Asamblea General.</p>
-          </article>
-          <article class="ohf-statute-item">
-            <h3>Título 6º — Parlamento Estudiantil y Sanciones (Art. 49º al 64º)</h3>
-            <p>Integrado por estudiantes no pertenecientes al CEFTA y 1 delegado por curso o 3 en general. Puede iniciar procedimientos sancionatorios (separación temporal o definitiva) por incumplimiento del estatuto, por denuncia escrita de cualquier estudiante o de oficio, debiendo expedirse en un plazo máximo de 72 hs.</p>
-          </article>
-        </div>
+        <div class="ohf-modal-body" id="ohf-statute-list"></div>
         <div class="ohf-modal-foot">
           <span style="font-size:0.82rem; color:var(--oasis-muted);">Resumen del Estatuto vigente</span>
           <div style="display:flex; gap:8px;">
             <button type="button" class="ohf-btn ohf-btn-out-b" id="ohf-estatuto-close-btn">Cerrar</button>
-            <a id="ohf-estatuto-modal-link" href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Abrir PDF completo en Drive</a>
+            <a id="ohf-estatuto-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green">Abrir PDF completo en Drive</a>
           </div>
         </div>
       </div>
@@ -1152,163 +566,78 @@
     <div class="ohf-toast" id="ohf-toast" role="status" aria-live="polite">Guardado</div>
   </main>
 
-  <!-- ===== FOOTER DINÁMICO (layout.js) ===== -->
   <div id="oasis-footer-slot"></div>
-
   <script src="layout.js" defer></script>
   <script>
     (function () {
       const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
-      const STORAGE_KEY = "oasis_inicio_v1";
-      const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
-      const POLL_MS = 60000;
+      const STORAGE_KEY = "oasis_inicio_v2";
       const EXEC_IDS = new Set([101, 102]);
-      const DEFAULT_FERIA_URL = "https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/feria-emprendedora.html";
-      const LEGACY_FERIA_FORMS = new Set([
-        "https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor",
-        "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header"
-      ]);
 
-      function safeUrl(url, fallback = "#") {
-        const val = String(url || "").trim();
-        return /^https?:\/\//i.test(val) ? val : fallback;
-      }
-
-      function normalizeFeriaLink(url) {
-        const val = String(url || "").trim();
-        if (!val || LEGACY_FERIA_FORMS.has(val) || val === "feria-emprendedores.html") {
-          return DEFAULT_FERIA_URL;
-        }
-        return safeUrl(val, DEFAULT_FERIA_URL);
-      }
-
-      function trapFocus(e, container) {
-        if (e.key !== "Tab" || !container) return;
-        const focusables = container.querySelectorAll(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-        const visible = Array.from(focusables).filter(el => el.offsetParent !== null);
-        if (!visible.length) return;
-        const first = visible[0];
-        const last = visible[visible.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-
-      function enableTabArrowNav(containerSelector) {
-        const list = Array.from(document.querySelectorAll(containerSelector));
-        if (!list.length) return;
-        list.forEach((tab, idx) => {
-          tab.addEventListener("keydown", (e) => {
-            let nextIdx = -1;
-            if (e.key === "ArrowRight") nextIdx = (idx + 1) % list.length;
-            else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + list.length) % list.length;
-            else if (e.key === "Home") nextIdx = 0;
-            else if (e.key === "End") nextIdx = list.length - 1;
-            if (nextIdx !== -1) {
-              e.preventDefault();
-              list[nextIdx].focus();
-              list[nextIdx].click();
-            }
-          });
-        });
-      }
-
-      function setAdminStatus(text, type = "ok") {
-        const el = document.getElementById("ohf-admin-status");
-        if (!el) return;
-        el.textContent = text;
-        el.className = "ohf-status-pill";
-        if (type === "warn") el.classList.add("is-warn");
-        if (type === "error") el.classList.add("is-error");
-      }
-
-      function getDelegateTemplate(careerId) {
-        if (careerId === "guardaparque") {
-          return [
-            { label: "1º Año — Turno Tarde", turno: "Tarde", titular: "", suplente: "" },
-            { label: "1º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" },
-            { label: "2º Año — Turno Tarde", turno: "Tarde", titular: "", suplente: "" },
-            { label: "2º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" },
-            { label: "3º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" }
-          ];
-        }
-        if (careerId === "viajes") {
-          return [
-            { label: "1º Año — Turno Mañana", turno: "Mañana", titular: "", suplente: "" },
-            { label: "1º Año — Turno Tarde", turno: "Tarde", titular: "", suplente: "" },
-            { label: "1º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" },
-            { label: "2º Año — Turno Mañana", turno: "Mañana", titular: "", suplente: "" },
-            { label: "2º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" },
-            { label: "3º Año — Turno Mañana", turno: "Mañana", titular: "", suplente: "" },
-            { label: "3º Año — Turno Noche", turno: "Noche", titular: "", suplente: "" }
-          ];
-        }
-        if (careerId === "licenciatura") {
-          return [
-            { label: "1º Cuatrimestre", turno: "Virtual", titular: "", suplente: "" },
-            { label: "2º Cuatrimestre", turno: "Virtual", titular: "", suplente: "" },
-            { label: "3º Cuatrimestre", turno: "Virtual", titular: "", suplente: "" }
-          ];
-        }
-        return [
-          { label: "1º Año — Turno 1", turno: "", titular: "", suplente: "" },
-          { label: "1º Año — Turno 2", turno: "", titular: "", suplente: "" },
-          { label: "2º Año — Turno 1", turno: "", titular: "", suplente: "" },
-          { label: "2º Año — Turno 2", turno: "", titular: "", suplente: "" },
-          { label: "3º Año — Turno 1", turno: "", titular: "", suplente: "" },
-          { label: "3º Año — Turno 2", turno: "", titular: "", suplente: "" }
-        ];
-      }
-
-      const SEED_DELEGATES = [
-        { id: "guia", name: "Guía de Turismo", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("guia") },
-        { id: "hoteleria", name: "Hotelería", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("hoteleria") },
-        { id: "guardaparque", name: "Guardaparque", years: "1º y 2º (T/N) • 3º (N)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("guardaparque") },
-        { id: "licenciatura", name: "Licenciatura en Turismo", years: "1º a 3º Cuatr. (Virtual • turno único)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("licenciatura") },
-        { id: "gastronomia", name: "Gastronomía", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("gastronomia") },
-        { id: "viajes", name: "Gestión de Viajes", years: "1º (M/T/N) • 2º y 3º (M/N)", status: "En proceso de renovación de cargos", active: false, detail: "Aún no hay delegados en funciones para esta carrera.", levels: getDelegateTemplate("viajes") }
-      ];
-
-      function normalizeDelegates(list) {
-        const src = Array.isArray(list) && list.length ? list : SEED_DELEGATES;
-        return SEED_DELEGATES.map((seed) => {
-          const found = src.find(d => d.id === seed.id) || {};
-          const defaults = getDelegateTemplate(seed.id);
-          const oldLevels = Array.isArray(found.levels) ? found.levels : [];
-          const mergedLevels = defaults.map((def, i) => {
-            const byLabel = oldLevels.find(lv => lv && lv.label === def.label);
-            const lf = byLabel || oldLevels[i] || {};
-            return {
-              label: def.label,
-              turno: lf.turno || def.turno || "",
-              titular: lf.titular || "",
-              suplente: lf.suplente || ""
-            };
-          });
-          return { ...seed, ...found, years: seed.years, levels: mergedLevels };
-        });
-      }
-
-      let state = {
-        badge: "CEFTA • Gestión OASIS 2026-2027",
-        lead: "Portal oficial para canalizar reclamos en el Buzón FTA, descargar apuntes, consultar becas y acceder a la rendición de cuentas del gremio.",
-        officeMode: "auto",
+      const DEFAULT_STATE = {
+        hero: {
+          logo: "https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png",
+          badge: "CEFTA • Gestión OASIS 2026-2027",
+          officeMode: "auto",
+          title: "Centro de Estudiantes FTA",
+          sub: "Representación, compromiso y comunidad activa",
+          lead: "Portal oficial para canalizar reclamos en el Buzón FTA, descargar apuntes, consultar becas y acceder a la rendición de cuentas del gremio.",
+          btns: [
+            { text: "Ir al Buzón FTA", url: "buzon-fta.html", style: "primary" },
+            { text: "Banco digital de apuntes", url: "portal-academico-y-apuntes.html", style: "outline" },
+            { text: "Secretarías de área", url: "#ohf-sec-grid", style: "soft" },
+            { text: "Estatuto del CEFTA", url: "#estatuto", style: "estatuto" }
+          ]
+        },
         alert: { active: false, tag: "Aviso", text: "", link: "" },
+        services: [
+          { icon: "📩", color: "burgundy", cat: "tramites", title: "Buzón FTA — Mesa de Ayuda Virtual", text: "Canal digital oficial de la Gestión OASIS para enviar reclamos académicos, consultas sobre el BEC, solicitudes de becas y sugerencias.", btnText: "Buzón FTA", btnUrl: "buzon-fta.html" },
+          { icon: "📂", color: "green", cat: "academico", title: "Banco Digital de Apuntes", text: "Repositorio colaborativo en la nube organizado por carrera y año con programas de cátedra, bibliografía y resúmenes.", btnText: "Abrir portal de apuntes", btnUrl: "portal-academico-y-apuntes.html" },
+          { icon: "📚", color: "burgundy", cat: "academico", title: "Biblioteca física (apuntes donados)", text: "Espacio en la oficina del centro con apuntes impresos donados por estudiantes para consulta o préstamo.", btnText: "Ver apuntes disponibles", btnUrl: "biblioteca-del-centro.html" },
+          { icon: "🚌", color: "green", cat: "tramites", title: "Boleto Educativo Cordobés (BEC)", text: "Guía de transporte y acceso al sitio oficial del Gobierno de Córdoba para gestionar o renovar el boleto gratuito.", btnText: "Ir a Colectivos", btnUrl: "colectivos.html" },
+          { icon: "🗓️", color: "burgundy", cat: "tramites", title: "Calendario de oficina", text: "Consultá los días y horarios de atención semanal de la Comisión Directiva en la oficina ubicada debajo de las escaleras de la FTA.", btnText: "Ver horarios semanales", btnUrl: "calendario-de-oficina.html" }
+        ],
         feria: {
           title: "Feria de Emprendedores y Turismo Sustentable",
           desc: "Espacio ferial en los patios y pasillos de la facultad para que los estudiantes trabajadores expongan y vendan sus productos de gastronomía artesanal, diseño sustentable, indumentaria y servicios turísticos.",
-          link: DEFAULT_FERIA_URL,
+          tags: "Stands 100% gratuitos, Sin plásticos de un solo uso, Comercio justo estudiantil",
+          btnText: "Inscribir mi stand gratuito",
+          link: "https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/feria-emprendedora.html",
           sideTitle: "Próxima edición en la FTA",
           sideText: "Convocatoria abierta para estudiantes de todas las carreras de la FTA. Asignación ordenada de tablones coordinada por las secretarías de Ambiente y Recreación.",
           place: "Patio central y pasillos de la FTA."
         },
-        delegates: normalizeDelegates(SEED_DELEGATES),
+        formula: [
+          { name: "Luciano Villarreal", role: "Presidencia del CEFTA", pill: "Gestión OASIS • 2026-2027", color: "burgundy", img: "https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp", desc: "Conducción institucional, representación oficial ante las autoridades del Decanato, Rectorado y Consejo Directivo de la UPC, y defensa gremial estudiantil." },
+          { name: "Florencia Salguero", role: "Secretaría General del CEFTA", pill: "Gestión OASIS • 2026-2027", color: "green", img: "https://oasiscefta.odoo.com/web/image/484-9d3f81be/foto%20flor%20camisa%20blanca.webp", desc: "Coordinación general del gabinete ejecutivo, articulación cotidiana entre las secretarías temáticas y seguimiento operativo del plan de gobierno." }
+        ],
+        delegates: [
+          { id: "guia", name: "Guía de Turismo", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación", active: false, detail: "" },
+          { id: "hoteleria", name: "Hotelería", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación", active: false, detail: "" },
+          { id: "guardaparque", name: "Guardaparque", years: "1º y 2º (T/N) • 3º (N)", status: "En proceso de renovación", active: false, detail: "" },
+          { id: "licenciatura", name: "Licenciatura en Turismo", years: "1º a 3º Cuatr. (Virtual)", status: "En proceso de renovación", active: false, detail: "" },
+          { id: "gastronomia", name: "Gastronomía", years: "1º a 3º Año (2 turnos c/u)", status: "En proceso de renovación", active: false, detail: "" },
+          { id: "viajes", name: "Gestión de Viajes", years: "1º (M/T/N) • 2º y 3º (M/N)", status: "En proceso de renovación", active: false, detail: "" }
+        ],
+        secretarias: [
+          { title: "🎓 1. Asuntos Estudiantiles", desc: "Orientación en trámites universitarios, inscripción a materias, BEC, becas de estudio y dudas de cursado.", url: "asuntos-estudiantiles.html", color: "burgundy" },
+          { title: "🌿 2. Ambiente", desc: "Separación de residuos en la facultad, cuidado del campus, concientización ambiental y salidas sostenibles.", url: "ambiente.html", color: "green" },
+          { title: "📢 3. Prensa y Difusión", desc: "Canal de WhatsApp y redes oficiales al día con fechas clave, avisos del Decanato y comunicados del gremio.", url: "prensa-y-difusion.html", color: "burgundy" },
+          { title: "💼 4. Finanzas", desc: "Administración transparente de los fondos del Centro de Estudiantes, garantizando rendición y publicación abierta.", url: "finanzas.html", color: "green" },
+          { title: "📜 5. Actas", desc: "Registro de decisiones de reuniones de gabinete y asambleas, resguardando documentos oficiales y resoluciones.", url: "actas.html", color: "burgundy" },
+          { title: "🎉 6. Recreación y Cultura", desc: "Peñas universitarias, torneos deportivos interfacultades, mateadas e iniciativas culturales para integrar a la FTA.", url: "recreacion-y-cultura.html", color: "green" }
+        ],
+        transparencia: [
+          { pill: "Sesiones Oficiales", color: "burgundy", title: "Resoluciones de la Comisión Directiva", desc: "Acceso público a las decisiones, actas y disposiciones aprobadas en las sesiones de la Comisión Directiva.", btnText: "Consultar resoluciones →", btnUrl: "estatuto-y-transparencia.html" },
+          { pill: "Carta Magna", color: "green", title: "Estatuto del CEFTA", desc: "Consultá el resumen interactivo de los títulos y artículos acá mismo o abrí el documento completo en Drive.", btnText: "Ver estatuto", btnUrl: "#estatuto" },
+          { pill: "Rendición contable", color: "burgundy", title: "Balances financieros trimestrales", desc: "Publicación periódica de ingresos por eventos y egresos respaldados con comprobantes fiscales formales.", btnText: "Ver balances públicos →", btnUrl: "finanzas.html" }
+        ],
+        estatutoItems: [
+          { title: "Título 1º — Constitución y Fines (Art. 1º al 3º)", text: "Constituye al CEFTA como único representante de todos los estudiantes de la FTA (UPC)." },
+          { title: "Título 2º — Órganos: Asamblea General (Art. 4º al 12º)", text: "La Asamblea General es la autoridad máxima (integrada por todos los estudiantes matriculados con voz y voto)." },
+          { title: "Título 2º — Cuerpo de Delegados (Art. 13º al 19º)", text: "Integrado por 1 delegado titular (y 1 suplente opcional) por curso. Preside el/la Secretario/a General." },
+          { title: "Título 2º — Comisión Directiva (Art. 20º al 31º)", text: "Integrada por Presidencia, Secretaría General y 6 Secretarías." }
+        ],
         contact: {
           campus: "Av. Cárcano 3590, Bº Chateau Carreras (debajo de las escaleras).",
           sede: "Av. Pablo Ricchieri 1955. Teléfono: (0351) 4430362.",
@@ -1319,721 +648,352 @@
         }
       };
 
-      let officeRemoteMode = null;
-      let officeRemoteShifts = [];
-      let currentSession = null;
-      let adminFormsRendered = false;
-      let adminDirty = false;
-      let editorOpen = false;
-      let activeEditorTab = "aviso";
+      let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      let activeTab = "hero";
 
-      function esc(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
+      const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       const toast = document.getElementById("ohf-toast");
-      let toastTimer;
+      let tTimer;
       function showToast(msg) {
-        if (!toast) return;
-        toast.textContent = msg;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+        toast.textContent = msg; toast.classList.add("show");
+        clearTimeout(tTimer); tTimer = setTimeout(() => toast.classList.remove("show"), 2200);
       }
 
-      function getMemberId(session) {
-        if (!session) return NaN;
-        return Number(session.memberId ?? session.id ?? session.user?.id ?? session.member?.id);
-      }
+      function renderPublic() {
+        const h = state.hero;
+        document.getElementById("ohf-hero-logo").src = h.logo;
+        document.getElementById("ohf-hero-badge").textContent = h.badge;
+        document.getElementById("ohf-hero-title").textContent = h.title;
+        document.getElementById("ohf-hero-sub").textContent = h.sub;
+        document.getElementById("ohf-hero-lead").textContent = h.lead;
+        document.getElementById("ohf-hero-btns").innerHTML = (h.btns || []).map(b => {
+          if (b.style === "estatuto") return `<button type="button" class="ohf-btn ohf-btn-white-soft" data-open-estatuto="">${esc(b.text)}</button>`;
+          const cls = b.style === "primary" ? "ohf-btn-primary-hero" : b.style === "outline" ? "ohf-btn-white-out" : "ohf-btn-white-soft";
+          return `<a href="${esc(b.url)}" class="ohf-btn ${cls}">${esc(b.text)}</a>`;
+        }).join("");
 
-      function canEdit(session) {
-        return EXEC_IDS.has(getMemberId(session));
-      }
+        const b = document.getElementById("ohf-alert-banner");
+        if (state.alert.active && state.alert.text) {
+          document.getElementById("ohf-alert-tag").textContent = state.alert.tag || "Aviso";
+          document.getElementById("ohf-alert-text").textContent = state.alert.text;
+          const al = document.getElementById("ohf-alert-link");
+          al.href = state.alert.link || "#";
+          al.style.display = state.alert.link ? "inline-flex" : "none";
+          b.classList.add("show");
+        } else { b.classList.remove("show"); }
 
-      function detectExistingSession() {
-        const candidates = [
-          window.oasisCD && typeof window.oasisCD.getSession === "function" ? window.oasisCD.getSession() : null,
-          window.oasisSession,
-          window.oasisCD && window.oasisCD.session
-        ];
-        for (const s of candidates) {
-          if (s && !Number.isNaN(getMemberId(s))) return s;
-        }
-        for (const k of ["oasis_cd_session", "oasisSession", "oasis_session", "oasisUser"]) {
-          try {
-            const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
-            if (raw) {
-              const parsed = JSON.parse(raw);
-              if (parsed && !Number.isNaN(getMemberId(parsed))) return parsed;
-            }
-          } catch (_) {}
-        }
-        return null;
-      }
+        document.getElementById("ohf-services-grid").innerHTML = (state.services || []).map(s => `
+          <article class="ohf-card ${s.color === "green" ? "green" : ""}" data-cat="${esc(s.cat)}">
+            <div><div class="ohf-icon">${esc(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
+            <div class="ohf-card-actions"><a href="${esc(s.btnUrl)}" class="ohf-btn ${s.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}">${esc(s.btnText)}</a></div>
+          </article>`).join("");
 
-      function mapOfficeStatusMode(statusMode) {
-        const v = String(statusMode || "").trim().toLowerCase();
-        if (v === "soon" || v === "proximamente" || v === "próximamente") return "soon";
-        if (v === "recess" || v === "receso") return "recess";
-        if (v === "open" || v === "abierta" || v === "abierto") return "open";
-        if (v === "closed" || v === "cerrada" || v === "cerrado") return "closed";
-        if (v === "active" || v === "activo" || v === "special" || v === "auto" || v === "clock") return "clock";
-        return null;
-      }
+        const f = state.feria;
+        document.getElementById("ohf-feria-title").textContent = f.title;
+        document.getElementById("ohf-feria-desc").textContent = f.desc;
+        document.getElementById("ohf-feria-tags").innerHTML = String(f.tags || "").split(",").map(t => t.trim()).filter(Boolean).map(t => `<span class="ohf-tag">${esc(t)}</span>`).join("");
+        document.getElementById("ohf-feria-link").textContent = f.btnText;
+        document.getElementById("ohf-feria-link").href = f.link;
+        document.getElementById("ohf-feria-side-title").textContent = f.sideTitle;
+        document.getElementById("ohf-feria-side-text").textContent = f.sideText;
+        document.getElementById("ohf-feria-place").textContent = f.place;
 
-      function readLocalOfficeData() {
-        try {
-          const raw = localStorage.getItem(OFFICE_STORAGE_KEY);
-          if (!raw) return { mode: null, shifts: [] };
-          const parsed = JSON.parse(raw);
-          return {
-            mode: mapOfficeStatusMode(parsed?.statusMode || parsed?.mode || parsed?.status),
-            shifts: Array.isArray(parsed?.shifts) ? parsed.shifts : []
-          };
-        } catch (_) {
-          return { mode: null, shifts: [] };
-        }
-      }
+        document.getElementById("ohf-formula-grid").innerHTML = (state.formula || []).map(p => `
+          <article class="ohf-profile ${p.color === "green" ? "green" : ""}">
+            <div class="ohf-profile-top">
+              <img class="ohf-avatar" src="${esc(p.img)}" alt="${esc(p.name)}" width="112" height="112" loading="lazy">
+              <div><span class="ohf-pill">${esc(p.pill)}</span><h3 style="margin:0 0 4px 0; font-size:1.3rem;">${esc(p.name)}</h3><p style="margin:0; font-weight:700; color:${p.color === "green" ? "var(--oasis-green)" : "var(--oasis-burgundy)"}; font-size:0.94rem;">${esc(p.role)}</p></div>
+            </div>
+            <p class="ohf-subtitle" style="font-size:0.9rem;">${esc(p.desc)}</p>
+          </article>`).join("");
 
-      function getCordobaNowForPill() {
-        try {
-          const parts = new Intl.DateTimeFormat("en-US", {
-            timeZone: "America/Argentina/Cordoba",
-            weekday: "short",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false
-          }).formatToParts(new Date());
-          const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
-          const dayMap = { Mon: "Lunes", Tue: "Martes", Wed: "Miércoles", Thu: "Jueves", Fri: "Viernes" };
-          const hour = parseInt(map.hour, 10) % 24;
-          return { day: dayMap[map.weekday] || "", mins: hour * 60 + parseInt(map.minute, 10) };
-        } catch (_) {
-          const now = new Date();
-          const dayMap = { 1: "Lunes", 2: "Martes", 3: "Miércoles", 4: "Jueves", 5: "Viernes" };
-          return { day: dayMap[now.getDay()] || "", mins: now.getHours() * 60 + now.getMinutes() };
-        }
-      }
-
-      function isShiftOpenNow(shifts) {
-        const now = getCordobaNowForPill();
-        if (!now.day || !Array.isArray(shifts) || !shifts.length) return false;
-        return shifts.some(s => {
-          if (s.day !== now.day) return false;
-          const m = String(s.time || "").match(/(\d{1,2}):(\d{2})\s*(?:a|-|–|—|al)\s*(\d{1,2}):(\d{2})/i);
-          if (!m) return false;
-          const start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-          const end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
-          return now.mins >= start && now.mins <= end;
-        });
-      }
-
-      function isOpenByCordobaClock() {
-        try {
-          const parts = new Intl.DateTimeFormat("en-US", {
-            timeZone: "America/Argentina/Cordoba",
-            weekday: "short",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false
-          }).formatToParts(new Date());
-          const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-          const isWeekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(map.weekday);
-          const hour = parseInt(map.hour, 10) % 24;
-          const mins = hour * 60 + parseInt(map.minute, 10);
-          return isWeekday && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-        } catch (_) {
-          const now = new Date();
-          const day = now.getDay();
-          const mins = now.getHours() * 60 + now.getMinutes();
-          return day >= 1 && day <= 5 && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-        }
-      }
-
-      function computeOfficePill() {
-        const dot = document.getElementById("ohf-office-dot");
-        const text = document.getElementById("ohf-office-text");
-        if (!dot || !text) return;
-        dot.className = "ohf-dot";
-
-        const localOfi = readLocalOfficeData();
-        const syncedMode = officeRemoteMode || localOfi.mode;
-        const syncedShifts = officeRemoteShifts.length ? officeRemoteShifts : localOfi.shifts;
-        const mode = state.officeMode === "auto" ? (syncedMode || "clock") : state.officeMode;
-
-        if (mode === "soon") {
-          dot.classList.add("amber");
-          text.textContent = "Grilla 2027 en definición • Ver oficina";
-          return;
-        }
-        if (mode === "recess") {
-          dot.classList.add("amber");
-          text.textContent = "Receso • Sin guardias fijas";
-          return;
-        }
-        if (mode === "open") {
-          dot.classList.add("open");
-          text.textContent = "Oficina abierta ahora • Ver horarios";
-          return;
-        }
-        if (mode === "closed") {
-          text.textContent = "Oficina cerrada • Ver horarios";
-          return;
-        }
-
-        const isOpen = syncedShifts.length ? isShiftOpenNow(syncedShifts) : isOpenByCordobaClock();
-        if (isOpen) {
-          dot.classList.add("open");
-          text.textContent = "Oficina abierta ahora • Ver horarios";
-        } else {
-          text.textContent = "Oficina cerrada ahora • Ver horarios";
-        }
-      }
-
-      function renderAll() {
-        document.getElementById("ohf-hero-badge").textContent = state.badge || "";
-        document.getElementById("ohf-hero-lead").textContent = state.lead || "";
-        computeOfficePill();
-
-        const banner = document.getElementById("ohf-alert-banner");
-        const tag = document.getElementById("ohf-alert-tag");
-        const txt = document.getElementById("ohf-alert-text");
-        const lnk = document.getElementById("ohf-alert-link");
-        if (state.alert && state.alert.active && state.alert.text) {
-          tag.textContent = state.alert.tag || "Aviso";
-          txt.textContent = state.alert.text;
-          const validAlertLink = safeUrl(state.alert.link, "");
-          if (validAlertLink) {
-            lnk.href = validAlertLink;
-            lnk.style.display = "inline-flex";
-          } else {
-            lnk.style.display = "none";
-          }
-          banner.classList.add("show");
-        } else {
-          banner.classList.remove("show");
-        }
-
-        document.getElementById("ohf-feria-title").textContent = state.feria.title || "";
-        document.getElementById("ohf-feria-desc").textContent = state.feria.desc || "";
-        document.getElementById("ohf-feria-link").href = normalizeFeriaLink(state.feria.link);
-        document.getElementById("ohf-feria-side-title").textContent = state.feria.sideTitle || "";
-        document.getElementById("ohf-feria-side-text").textContent = state.feria.sideText || "";
-        document.getElementById("ohf-feria-place").textContent = state.feria.place || "";
-
-        const delGrid = document.getElementById("ohf-delegates-grid");
-        delGrid.replaceChildren();
-        (state.delegates || []).forEach((d, idx) => {
-          const card = document.createElement("details");
-          card.className = "ohf-delegate-card" + (idx % 2 === 1 ? " green" : "");
-
-          const levels = Array.isArray(d.levels) ? d.levels : [];
-          const hasAnyAssigned = levels.some(lv => lv.titular || lv.suplente);
-          const levelsHtml = levels.map(lv => {
-            const titular = lv.titular ? esc(lv.titular) : "<em>Vacante</em>";
-            const suplente = lv.suplente ? esc(lv.suplente) : "<em>Vacante</em>";
-            const turnoBadge = lv.turno ? `<span class="ohf-del-turno-tag">${esc(lv.turno)}</span>` : "";
-            return `
-              <div class="ohf-del-public-item">
-                <div><strong>${esc(lv.label)}</strong>${turnoBadge}</div>
-                <div>Titular: ${titular}</div>
-                <div>Suplente: ${suplente}</div>
-              </div>
-            `;
-          }).join("");
-
-          card.innerHTML = `
+        document.getElementById("ohf-delegates-grid").innerHTML = (state.delegates || []).map((d, i) => `
+          <details class="ohf-delegate-card ${i % 2 === 1 ? "green" : ""}">
             <summary class="ohf-delegate-summary">
               <div class="ohf-delegate-top"><strong>${esc(d.name)}</strong><span class="ohf-tag">${esc(d.years)}</span></div>
-              <span class="ohf-delegate-status ${(d.active || hasAnyAssigned) ? "ok" : ""}">${esc(d.status)}</span>
+              <span class="ohf-delegate-status ${d.active ? "ok" : ""}">${esc(d.status)}</span>
             </summary>
-            <div class="ohf-delegate-extra">
-              ${d.detail ? `<div style="margin-bottom:6px;">${esc(d.detail)}</div>` : ""}
-              <div class="ohf-del-public-list">${levelsHtml}</div>
-              <a href="cuerpo-de-delegados.html" class="ohf-sec-link ${idx % 2 === 1 ? "green" : ""}" style="display:inline-flex; margin-top:8px;">Ir al portal de delegados →</a>
-            </div>
-          `;
-          delGrid.appendChild(card);
-        });
+            <div class="ohf-delegate-extra">${esc(d.detail || "Sin novedades cargadas.")}</div>
+          </details>`).join("");
 
-        document.getElementById("ohf-campus-text").textContent = state.contact.campus || "";
-        document.getElementById("ohf-sede-text").textContent = state.contact.sede || "";
-        document.getElementById("ohf-wa-link").href = safeUrl(state.contact.whatsapp);
-        document.getElementById("ohf-canal-link").href = safeUrl(state.contact.channel);
-        document.getElementById("ohf-ig-link").href = safeUrl(state.contact.instagram);
-        document.getElementById("ohf-estatuto-link").href = safeUrl(state.contact.estatuto);
-        document.getElementById("ohf-estatuto-modal-link").href = safeUrl(state.contact.estatuto);
-      }
+        document.getElementById("ohf-sec-grid").innerHTML = (state.secretarias || []).map(s => `
+          <article class="ohf-sec-card">
+            <div><h3 style="margin:0 0 8px 0; font-size:1.05rem;">${esc(s.title)}</h3><p class="ohf-subtitle" style="font-size:0.88rem;">${esc(s.desc)}</p></div>
+            <a href="${esc(s.url)}" class="ohf-sec-link ${s.color === "green" ? "green" : ""}">Ver secretaría →</a>
+          </article>`).join("");
 
-      function renderAdminForms(force = false) {
-        if (!canEdit(currentSession)) return;
-        if (!force && (adminDirty || adminFormsRendered)) return;
+        document.getElementById("ohf-transp-grid").innerHTML = (state.transparencia || []).map(t => `
+          <article class="ohf-card ${t.color === "green" ? "green" : ""}">
+            <div><span class="ohf-pill">${esc(t.pill)}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></div>
+            ${t.btnUrl === "#estatuto"
+              ? `<button type="button" class="ohf-btn ohf-btn-out-g" data-open-estatuto="">${esc(t.btnText)}</button>`
+              : `<a href="${esc(t.btnUrl)}" class="ohf-btn ${t.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}">${esc(t.btnText)}</a>`}
+          </article>`).join("");
 
-        document.getElementById("ohf-in-badge").value = state.badge || "";
-        document.getElementById("ohf-in-office-mode").value = state.officeMode || "auto";
-        document.getElementById("ohf-in-lead").value = state.lead || "";
-        document.getElementById("ohf-in-alert-active").checked = Boolean(state.alert && state.alert.active);
-        document.getElementById("ohf-in-alert-tag").value = (state.alert && state.alert.tag) || "";
-        document.getElementById("ohf-in-alert-link").value = (state.alert && state.alert.link) || "";
-        document.getElementById("ohf-in-alert-text").value = (state.alert && state.alert.text) || "";
+        document.getElementById("ohf-statute-list").innerHTML = (state.estatutoItems || []).map(it => `
+          <article class="ohf-statute-item"><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></article>`).join("");
 
-        document.getElementById("ohf-in-feria-title").value = state.feria.title || "";
-        document.getElementById("ohf-in-feria-link").value = normalizeFeriaLink(state.feria.link);
-        document.getElementById("ohf-in-feria-desc").value = state.feria.desc || "";
-        document.getElementById("ohf-in-feria-side-title").value = state.feria.sideTitle || "";
-        document.getElementById("ohf-in-feria-place").value = state.feria.place || "";
-        document.getElementById("ohf-in-feria-side-text").value = state.feria.sideText || "";
+        document.getElementById("ohf-campus-text").textContent = state.contact.campus;
+        document.getElementById("ohf-sede-text").textContent = state.contact.sede;
+        document.getElementById("ohf-wa-link").href = state.contact.whatsapp;
+        document.getElementById("ohf-canal-link").href = state.contact.channel;
+        document.getElementById("ohf-ig-link").href = state.contact.instagram;
+        document.getElementById("ohf-estatuto-modal-link").href = state.contact.estatuto;
 
-        const delBox = document.getElementById("ohf-admin-delegados");
-        delBox.replaceChildren();
-        (state.delegates || []).forEach((d, i) => {
-          const levels = Array.isArray(d.levels) ? d.levels : getDelegateTemplate(d.id);
-          const levelsHtml = levels.map((lv, j) => `
-            <div class="ohf-del-level-box">
-              <h4>${esc(lv.label)}</h4>
-              <div class="ohf-field">
-                <label for="ohf-del-turno-${i}-${j}">Turno</label>
-                <input id="ohf-del-turno-${i}-${j}" type="text" class="ohf-input ohf-del-lv-turno" data-idx="${i}" data-lv="${j}" placeholder="Mañana / Tarde / Noche / Virtual" value="${esc(lv.turno)}">
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-del-titular-${i}-${j}">Delegado/a Titular</label>
-                <input id="ohf-del-titular-${i}-${j}" type="text" class="ohf-input ohf-del-lv-titular" data-idx="${i}" data-lv="${j}" placeholder="Nombre y apellido" value="${esc(lv.titular)}">
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-del-suplente-${i}-${j}">Delegado/a Suplente</label>
-                <input id="ohf-del-suplente-${i}-${j}" type="text" class="ohf-input ohf-del-lv-suplente" data-idx="${i}" data-lv="${j}" placeholder="Nombre y apellido" value="${esc(lv.suplente)}">
-              </div>
-            </div>
-          `).join("");
-
-          const wrap = document.createElement("div");
-          wrap.className = "ohf-del-edit-card";
-          wrap.innerHTML = `
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-              <strong>${esc(d.name)} <span style="font-weight:600; color:var(--oasis-muted); font-size:0.82rem;">(${esc(d.years)})</span></strong>
-              <label class="ohf-check-row" for="ohf-del-active-${i}" style="margin-top:0;">
-                <input id="ohf-del-active-${i}" type="checkbox" class="ohf-del-active" data-idx="${i}" ${d.active ? "checked" : ""}>
-                Delegados en funciones (verde)
-              </label>
-            </div>
-            <div class="ohf-form-grid">
-              <div class="ohf-field">
-                <label for="ohf-del-status-${i}">Estado general</label>
-                <input id="ohf-del-status-${i}" type="text" class="ohf-input ohf-del-status" data-idx="${i}" value="${esc(d.status)}">
-              </div>
-              <div class="ohf-field">
-                <label for="ohf-del-detail-${i}">Nota breve (opcional)</label>
-                <input id="ohf-del-detail-${i}" type="text" class="ohf-input ohf-del-detail" data-idx="${i}" value="${esc(d.detail)}">
-              </div>
-            </div>
-            <div class="ohf-del-levels-wrap">${levelsHtml}</div>
-          `;
-          delBox.appendChild(wrap);
-        });
-
-        document.getElementById("ohf-in-campus").value = state.contact.campus || "";
-        document.getElementById("ohf-in-sede").value = state.contact.sede || "";
-        document.getElementById("ohf-in-wa").value = state.contact.whatsapp || "";
-        document.getElementById("ohf-in-canal").value = state.contact.channel || "";
-        document.getElementById("ohf-in-ig").value = state.contact.instagram || "";
-        document.getElementById("ohf-in-estatuto").value = state.contact.estatuto || "";
-        adminFormsRendered = true;
-      }
-
-      const adminBackdrop = document.getElementById("ohf-admin-backdrop");
-      const adminBox = document.getElementById("ohf-admin-box");
-      const adminUser = document.getElementById("ohf-admin-user");
-      const adminCloseBtn = document.getElementById("ohf-admin-close");
-      const adminSaveBtn = document.getElementById("ohf-admin-save-btn");
-      const adminHint = document.getElementById("ohf-admin-hint");
-      let lastAdminFocusedEl = null;
-
-      const TAB_META = {
-        aviso: { formId: "ohf-form-aviso", hint: "Guardás la pestaña activa: Estado y aviso", label: "Guardar estado y aviso", cls: "ohf-btn-burgundy" },
-        feria: { formId: "ohf-form-feria", hint: "Guardás la pestaña activa: Feria", label: "Guardar feria", cls: "ohf-btn-green" },
-        delegados: { formId: "ohf-form-delegados", hint: "Guardás la pestaña activa: Delegados", label: "Guardar delegados", cls: "ohf-btn-burgundy" },
-        contacto: { formId: "ohf-form-contacto", hint: "Guardás la pestaña activa: Contacto", label: "Guardar contacto", cls: "ohf-btn-green" }
-      };
-
-      function updateFooterSaveButton(tabKey) {
-        const meta = TAB_META[tabKey] || TAB_META.aviso;
-        if (adminHint) adminHint.textContent = meta.hint;
-        if (adminSaveBtn) {
-          adminSaveBtn.textContent = meta.label;
-          adminSaveBtn.classList.remove("ohf-btn-burgundy", "ohf-btn-green");
-          adminSaveBtn.classList.add(meta.cls);
-        }
-      }
-
-      if (adminSaveBtn) {
-        adminSaveBtn.addEventListener("click", () => {
-          const meta = TAB_META[activeEditorTab] || TAB_META.aviso;
-          const form = document.getElementById(meta.formId);
-          if (form) {
-            if (typeof form.requestSubmit === "function") form.requestSubmit();
-            else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
-          }
+        document.querySelectorAll("[data-open-estatuto]").forEach(btn => {
+          btn.onclick = () => document.getElementById("ohf-estatuto-modal").classList.add("show");
         });
       }
 
-      if (adminBox) {
-        const markDirty = () => {
-          adminDirty = true;
-          setAdminStatus("Cambios sin guardar", "warn");
-        };
-        adminBox.addEventListener("input", markDirty);
-        adminBox.addEventListener("change", markDirty);
-      }
+      // ===== EDITOR FLOTANTE TOTAL =====
+      const backdrop = document.getElementById("ofe-backdrop");
+      const bodyEl = document.getElementById("ofe-body");
+      const statusEl = document.getElementById("ofe-status");
+      const markDirty = () => { statusEl.textContent = "Cambios sin guardar"; };
 
-      function setEditorOpen(open) {
-        editorOpen = Boolean(open && canEdit(currentSession));
-        if (!adminBackdrop) return;
-        if (editorOpen) {
-          lastAdminFocusedEl = document.activeElement;
-          if (!adminFormsRendered) renderAdminForms(true);
-          updateFooterSaveButton(activeEditorTab);
-          adminBackdrop.classList.add("show");
-          if (adminCloseBtn) adminCloseBtn.focus();
+      function renderEditorTab() {
+        if (activeTab === "hero") {
+          const h = state.hero;
+          bodyEl.innerHTML = `
+            <div class="ofe-card">
+              <div class="ofe-card-title">Encabezado principal (Hero)</div>
+              <div class="ofe-grid-2">
+                <div class="ofe-field"><label class="ofe-label">Badge superior</label><input class="ofe-input" data-path="hero.badge" value="${esc(h.badge)}"></div>
+                <div class="ofe-field"><label class="ofe-label">Logo URL</label><input class="ofe-input" data-path="hero.logo" value="${esc(h.logo)}"></div>
+                <div class="ofe-field"><label class="ofe-label">Título principal</label><input class="ofe-input" data-path="hero.title" value="${esc(h.title)}"></div>
+                <div class="ofe-field"><label class="ofe-label">Subtítulo</label><input class="ofe-input" data-path="hero.sub" value="${esc(h.sub)}"></div>
+                <div class="ofe-field ofe-full"><label class="ofe-label">Bajada</label><textarea class="ofe-textarea" data-path="hero.lead">${esc(h.lead)}</textarea></div>
+              </div>
+            </div>
+            <div class="ofe-card">
+              <div class="ofe-card-head"><span class="ofe-card-title">Botones del Hero</span><button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" data-add="hero.btns">+ Agregar botón</button></div>
+              ${(h.btns || []).map((b, i) => `
+                <div class="ofe-grid-3" style="align-items:end; border-bottom:1px solid #f3f4f6; padding-bottom:10px;">
+                  <div class="ofe-field"><label class="ofe-label">Texto</label><input class="ofe-input" data-arr="hero.btns" data-i="${i}" data-k="text" value="${esc(b.text)}"></div>
+                  <div class="ofe-field"><label class="ofe-label">Enlace (URL)</label><input class="ofe-input" data-arr="hero.btns" data-i="${i}" data-k="url" value="${esc(b.url)}"></div>
+                  <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm="hero.btns" data-i="${i}">Borrar</button>
+                </div>`).join("")}
+            </div>
+            <div class="ofe-card">
+              <div class="ofe-card-title">Aviso superior</div>
+              <label class="ofe-check"><input type="checkbox" data-check="alert.active" ${state.alert.active ? "checked" : ""}> Mostrar aviso en la página</label>
+              <div class="ofe-grid-2">
+                <div class="ofe-field"><label class="ofe-label">Etiqueta</label><input class="ofe-input" data-path="alert.tag" value="${esc(state.alert.tag)}"></div>
+                <div class="ofe-field"><label class="ofe-label">Enlace (opcional)</label><input class="ofe-input" data-path="alert.link" value="${esc(state.alert.link)}"></div>
+                <div class="ofe-field ofe-full"><label class="ofe-label">Texto del aviso</label><input class="ofe-input" data-path="alert.text" value="${esc(state.alert.text)}"></div>
+              </div>
+            </div>`;
+        } else if (activeTab === "servicios") {
+          bodyEl.innerHTML = `<div class="ofe-card"><div class="ofe-card-head"><span class="ofe-card-title">Servicios (${state.services.length})</span><button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" data-add="services">+ Agregar servicio</button></div></div>` +
+            state.services.map((s, i) => `
+              <div class="ofe-card">
+                <div class="ofe-card-head"><span class="ofe-card-title">Servicio #${i + 1}</span><button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm="services" data-i="${i}">Borrar</button></div>
+                <div class="ofe-grid-3">
+                  <div class="ofe-field"><label class="ofe-label">Emoji</label><input class="ofe-input" data-arr="services" data-i="${i}" data-k="icon" value="${esc(s.icon)}"></div>
+                  <div class="ofe-field"><label class="ofe-label">Categoría</label><select class="ofe-select" data-arr="services" data-i="${i}" data-k="cat"><option value="tramites" ${s.cat === "tramites" ? "selected" : ""}>Trámites</option><option value="academico" ${s.cat === "academico" ? "selected" : ""}>Académico</option></select></div>
+                  <div class="ofe-field"><label class="ofe-label">Color</label><select class="ofe-select" data-arr="services" data-i="${i}" data-k="color"><option value="burgundy" ${s.color !== "green" ? "selected" : ""}>Bordo</option><option value="green" ${s.color === "green" ? "selected" : ""}>Verde</option></select></div>
+                </div>
+                <div class="ofe-grid-2">
+                  <div class="ofe-field"><label class="ofe-label">Título</label><input class="ofe-input" data-arr="services" data-i="${i}" data-k="title" value="${esc(s.title)}"></div>
+                  <div class="ofe-field"><label class="ofe-label">Texto botón</label><input class="ofe-input" data-arr="services" data-i="${i}" data-k="btnText" value="${esc(s.btnText)}"></div>
+                  <div class="ofe-field ofe-full"><label class="ofe-label">URL botón</label><input class="ofe-input" data-arr="services" data-i="${i}" data-k="btnUrl" value="${esc(s.btnUrl)}"></div>
+                  <div class="ofe-field ofe-full"><label class="ofe-label">Descripción</label><textarea class="ofe-textarea" data-arr="services" data-i="${i}" data-k="text">${esc(s.text)}</textarea></div>
+                </div>
+              </div>`).join("");
+        } else if (activeTab === "feria") {
+          const f = state.feria;
+          bodyEl.innerHTML = `<div class="ofe-card"><div class="ofe-grid-2">
+            <div class="ofe-field ofe-full"><label class="ofe-label">Título</label><input class="ofe-input" data-path="feria.title" value="${esc(f.title)}"></div>
+            <div class="ofe-field ofe-full"><label class="ofe-label">Descripción</label><textarea class="ofe-textarea" data-path="feria.desc">${esc(f.desc)}</textarea></div>
+            <div class="ofe-field ofe-full"><label class="ofe-label">Etiquetas (separadas por coma)</label><input class="ofe-input" data-path="feria.tags" value="${esc(f.tags)}"></div>
+            <div class="ofe-field"><label class="ofe-label">Texto botón</label><input class="ofe-input" data-path="feria.btnText" value="${esc(f.btnText)}"></div>
+            <div class="ofe-field"><label class="ofe-label">Link inscripción</label><input class="ofe-input" data-path="feria.link" value="${esc(f.link)}"></div>
+            <div class="ofe-field"><label class="ofe-label">Título tarjeta lateral</label><input class="ofe-input" data-path="feria.sideTitle" value="${esc(f.sideTitle)}"></div>
+            <div class="ofe-field"><label class="ofe-label">Lugar</label><input class="ofe-input" data-path="feria.place" value="${esc(f.place)}"></div>
+            <div class="ofe-field ofe-full"><label class="ofe-label">Texto tarjeta lateral</label><textarea class="ofe-textarea" data-path="feria.sideText">${esc(f.sideText)}</textarea></div>
+          </div></div>`;
+        } else if (activeTab === "formula") {
+          bodyEl.innerHTML = state.formula.map((p, i) => `
+            <div class="ofe-card">
+              <div class="ofe-card-title">Perfil #${i + 1}</div>
+              <div class="ofe-grid-2">
+                <div class="ofe-field"><label class="ofe-label">Nombre</label><input class="ofe-input" data-arr="formula" data-i="${i}" data-k="name" value="${esc(p.name)}"></div>
+                <div class="ofe-field"><label class="ofe-label">Cargo</label><input class="ofe-input" data-arr="formula" data-i="${i}" data-k="role" value="${esc(p.role)}"></div>
+                <div class="ofe-field"><label class="ofe-label">Pill</label><input class="ofe-input" data-arr="formula" data-i="${i}" data-k="pill" value="${esc(p.pill)}"></div>
+                <div class="ofe-field"><label class="ofe-label">Foto URL</label><input class="ofe-input" data-arr="formula" data-i="${i}" data-k="img" value="${esc(p.img)}"></div>
+                <div class="ofe-field ofe-full"><label class="ofe-label">Descripción / Rol</label><textarea class="ofe-textarea" data-arr="formula" data-i="${i}" data-k="desc">${esc(p.desc)}</textarea></div>
+              </div>
+            </div>`).join("");
+        } else if (activeTab === "delegados") {
+          bodyEl.innerHTML = state.delegates.map((d, i) => `
+            <div class="ofe-card">
+              <div class="ofe-card-head">
+                <span class="ofe-card-title">${esc(d.name)}</span>
+                <label class="ofe-check"><input type="checkbox" data-arr-check="delegates" data-i="${i}" data-k="active" ${d.active ? "checked" : ""}> En funciones (verde)</label>
+              </div>
+              <div class="ofe-grid-2">
+                <div class="ofe-field"><label class="ofe-label">Años / Turnos</label><input class="ofe-input" data-arr="delegates" data-i="${i}" data-k="years" value="${esc(d.years)}"></div>
+                <div class="ofe-field"><label class="ofe-label">Estado</label><input class="ofe-input" data-arr="delegates" data-i="${i}" data-k="status" value="${esc(d.status)}"></div>
+                <div class="ofe-field ofe-full"><label class="ofe-label">Detalle / Delegados</label><textarea class="ofe-textarea" data-arr="delegates" data-i="${i}" data-k="detail">${esc(d.detail)}</textarea></div>
+              </div>
+            </div>`).join("");
+        } else if (activeTab === "secretarias") {
+          bodyEl.innerHTML = state.secretarias.map((s, i) => `
+            <div class="ofe-card">
+              <div class="ofe-grid-2">
+                <div class="ofe-field"><label class="ofe-label">Título</label><input class="ofe-input" data-arr="secretarias" data-i="${i}" data-k="title" value="${esc(s.title)}"></div>
+                <div class="ofe-field"><label class="ofe-label">URL</label><input class="ofe-input" data-arr="secretarias" data-i="${i}" data-k="url" value="${esc(s.url)}"></div>
+                <div class="ofe-field ofe-full"><label class="ofe-label">Descripción</label><textarea class="ofe-textarea" data-arr="secretarias" data-i="${i}" data-k="desc">${esc(s.desc)}</textarea></div>
+              </div>
+            </div>`).join("");
+        } else if (activeTab === "transparencia") {
+          bodyEl.innerHTML = state.transparencia.map((t, i) => `
+            <div class="ofe-card">
+              <div class="ofe-grid-2">
+                <div class="ofe-field"><label class="ofe-label">Etiqueta</label><input class="ofe-input" data-arr="transparencia" data-i="${i}" data-k="pill" value="${esc(t.pill)}"></div>
+                <div class="ofe-field"><label class="ofe-label">Título</label><input class="ofe-input" data-arr="transparencia" data-i="${i}" data-k="title" value="${esc(t.title)}"></div>
+                <div class="ofe-field"><label class="ofe-label">Texto botón</label><input class="ofe-input" data-arr="transparencia" data-i="${i}" data-k="btnText" value="${esc(t.btnText)}"></div>
+                <div class="ofe-field"><label class="ofe-label">URL botón</label><input class="ofe-input" data-arr="transparencia" data-i="${i}" data-k="btnUrl" value="${esc(t.btnUrl)}"></div>
+                <div class="ofe-field ofe-full"><label class="ofe-label">Descripción</label><textarea class="ofe-textarea" data-arr="transparencia" data-i="${i}" data-k="desc">${esc(t.desc)}</textarea></div>
+              </div>
+            </div>`).join("") +
+            `<div class="ofe-card"><div class="ofe-card-head"><span class="ofe-card-title">Artículos del modal de Estatuto</span><button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" data-add="estatutoItems">+ Agregar título</button></div>
+            ${state.estatutoItems.map((it, i) => `
+              <div class="ofe-grid-2" style="border-bottom:1px solid #f3f4f6; padding-bottom:10px;">
+                <div class="ofe-field ofe-full"><label class="ofe-label">Título</label><input class="ofe-input" data-arr="estatutoItems" data-i="${i}" data-k="title" value="${esc(it.title)}"></div>
+                <div class="ofe-field ofe-full"><label class="ofe-label">Texto</label><textarea class="ofe-textarea" data-arr="estatutoItems" data-i="${i}" data-k="text">${esc(it.text)}</textarea></div>
+                <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm="estatutoItems" data-i="${i}">Borrar</button>
+              </div>`).join("")}</div>`;
         } else {
-          adminBackdrop.classList.remove("show");
-          if (lastAdminFocusedEl && typeof lastAdminFocusedEl.focus === "function") {
-            lastAdminFocusedEl.focus();
-          }
+          const c = state.contact;
+          bodyEl.innerHTML = `<div class="ofe-card"><div class="ofe-grid-2">
+            <div class="ofe-field ofe-full"><label class="ofe-label">Campus Norte FTA</label><input class="ofe-input" data-path="contact.campus" value="${esc(c.campus)}"></div>
+            <div class="ofe-field ofe-full"><label class="ofe-label">Sede Central UPC</label><input class="ofe-input" data-path="contact.sede" value="${esc(c.sede)}"></div>
+            <div class="ofe-field"><label class="ofe-label">Link WhatsApp</label><input class="ofe-input" data-path="contact.whatsapp" value="${esc(c.whatsapp)}"></div>
+            <div class="ofe-field"><label class="ofe-label">Canal WhatsApp</label><input class="ofe-input" data-path="contact.channel" value="${esc(c.channel)}"></div>
+            <div class="ofe-field"><label class="ofe-label">Instagram</label><input class="ofe-input" data-path="contact.instagram" value="${esc(c.instagram)}"></div>
+            <div class="ofe-field"><label class="ofe-label">PDF Estatuto (Drive)</label><input class="ofe-input" data-path="contact.estatuto" value="${esc(c.estatuto)}"></div>
+          </div></div>`;
         }
       }
 
-      if (adminCloseBtn) {
-        adminCloseBtn.addEventListener("click", () => setEditorOpen(false));
-      }
-      if (adminBackdrop) {
-        adminBackdrop.addEventListener("click", (e) => {
-          if (e.target === adminBackdrop) setEditorOpen(false);
-        });
-      }
-
-      window.OASIS_INICIO_EDITOR = {
-        open: () => setEditorOpen(true),
-        close: () => setEditorOpen(false),
-        toggle: () => setEditorOpen(!editorOpen)
-      };
-
-      window.addEventListener("oasis:open-inicio-editor", () => {
-        setEditorOpen(!editorOpen);
+      bodyEl.addEventListener("input", (e) => {
+        const el = e.target;
+        if (el.dataset.path) {
+          const [a, b] = el.dataset.path.split(".");
+          state[a][b] = el.value;
+          markDirty(); renderPublic();
+        } else if (el.dataset.arr) {
+          const arr = el.dataset.arr === "hero.btns" ? state.hero.btns : state[el.dataset.arr];
+          arr[Number(el.dataset.i)][el.dataset.k] = el.value;
+          markDirty(); renderPublic();
+        }
+      });
+      bodyEl.addEventListener("change", (e) => {
+        const el = e.target;
+        if (el.dataset.check) {
+          const [a, b] = el.dataset.check.split(".");
+          state[a][b] = el.checked;
+          markDirty(); renderPublic();
+        } else if (el.dataset.arrCheck) {
+          state[el.dataset.arrCheck][Number(el.dataset.i)][el.dataset.k] = el.checked;
+          markDirty(); renderPublic();
+        }
+      });
+      bodyEl.addEventListener("click", (e) => {
+        const add = e.target.closest("[data-add]");
+        if (add) {
+          const k = add.dataset.add;
+          if (k === "hero.btns") state.hero.btns.push({ text: "Nuevo botón", url: "#", style: "soft" });
+          if (k === "services") state.services.push({ icon: "✨", color: "burgundy", cat: "tramites", title: "Nuevo servicio", text: "Descripción...", btnText: "Ver más", btnUrl: "#" });
+          if (k === "estatutoItems") state.estatutoItems.push({ title: "Nuevo título", text: "Contenido..." });
+          markDirty(); renderPublic(); renderEditorTab();
+        }
+        const rm = e.target.closest("[data-rm]");
+        if (rm) {
+          const k = rm.dataset.rm;
+          const arr = k === "hero.btns" ? state.hero.btns : state[k];
+          arr.splice(Number(rm.dataset.i), 1);
+          markDirty(); renderPublic(); renderEditorTab();
+        }
       });
 
-      function syncSessionUI(session) {
-        currentSession = session || null;
-        if (canEdit(currentSession)) {
-          const info = currentSession.member || currentSession;
-          const id = getMemberId(currentSession);
-          adminUser.textContent = `${info.name || "Conducción"} (#${id}) • ${info.area || info.role || "Presidencia"}`;
-          if (!adminFormsRendered) renderAdminForms(true);
-          setEditorOpen(editorOpen);
-        } else {
-          editorOpen = false;
-          adminBackdrop.classList.remove("show");
-          adminFormsRendered = false;
-          adminDirty = false;
-        }
-      }
-
-      window.addEventListener("oasis:session-change", (e) => syncSessionUI(e.detail || detectExistingSession()));
-      window.addEventListener("storage", (e) => {
-        if (e.key === OFFICE_STORAGE_KEY) {
-          const localOfi = readLocalOfficeData();
-          officeRemoteMode = localOfi.mode;
-          officeRemoteShifts = localOfi.shifts;
-          computeOfficePill();
-        }
-        syncSessionUI(detectExistingSession());
-      });
-
-      document.querySelectorAll("#ohf-subtabs .ohf-subtab").forEach(btn => {
+      document.querySelectorAll("#ofe-tabs .ofe-tab").forEach(btn => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll("#ohf-subtabs .ohf-subtab").forEach(b => {
-            b.classList.remove("active");
-            b.setAttribute("aria-selected", "false");
-          });
+          document.querySelectorAll("#ofe-tabs .ofe-tab").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          const ed = btn.dataset.editor;
-          activeEditorTab = ed;
-          document.getElementById("ohf-form-aviso").style.display = ed === "aviso" ? "" : "none";
-          document.getElementById("ohf-form-feria").style.display = ed === "feria" ? "" : "none";
-          document.getElementById("ohf-form-delegados").style.display = ed === "delegados" ? "" : "none";
-          document.getElementById("ohf-form-contacto").style.display = ed === "contacto" ? "" : "none";
-          updateFooterSaveButton(ed);
+          activeTab = btn.dataset.tab;
+          renderEditorTab();
         });
       });
 
-      async function persistInicio() {
+      function openEditor() {
+        renderEditorTab();
+        backdrop.classList.add("show");
+      }
+      function closeEditor() { backdrop.classList.remove("show"); }
+
+      window.OASIS_INICIO_EDITOR = { open: openEditor, close: closeEditor, toggle: () => backdrop.classList.toggle("show") };
+      window.addEventListener("oasis:open-inicio-editor", openEditor);
+      document.getElementById("ofe-close-x").addEventListener("click", closeEditor);
+      document.getElementById("ofe-close-btn").addEventListener("click", closeEditor);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeEditor(); });
+
+      document.getElementById("ofe-reset").addEventListener("click", () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        markDirty(); renderPublic(); renderEditorTab(); showToast("Base restaurada.");
+      });
+
+      document.getElementById("ofe-save").addEventListener("click", async () => {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-        if (!canEdit(currentSession)) return;
-        setAdminStatus("Guardando...", "warn");
+        statusEl.textContent = "Guardado ✓";
+        showToast("¡Cambios guardados!");
         try {
-          const res = await fetch(API_URL, {
+          const cd = window.oasisCD;
+          await fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               action: "save_inicio",
               module: "inicio",
-              memberId: getMemberId(currentSession),
-              pin: currentSession.pin || "",
+              memberId: cd && cd.getMemberId ? cd.getMemberId() : 101,
+              pin: cd && cd.getPin ? cd.getPin() : "",
               data: state
             })
           });
-          const data = await res.json().catch(() => ({}));
-          if (res.ok && data.ok !== false) {
-            adminDirty = false;
-            setAdminStatus("Guardado ✓", "ok");
-            showToast("Cambios guardados");
-          } else {
-            adminDirty = false;
-            setAdminStatus(data.error || "Solo guardado local", "error");
-            showToast("No se pudo publicar en el servidor (guardado local)");
-          }
-        } catch (_) {
-          adminDirty = false;
-          setAdminStatus("Sin conexión API (solo local)", "error");
-          showToast("Sin conexión: guardado solo en este navegador");
-        }
-      }
-
-      document.getElementById("ohf-form-aviso").addEventListener("submit", (e) => {
-        e.preventDefault();
-        state.badge = document.getElementById("ohf-in-badge").value.trim();
-        state.officeMode = document.getElementById("ohf-in-office-mode").value;
-        state.lead = document.getElementById("ohf-in-lead").value.trim();
-        state.alert = {
-          active: document.getElementById("ohf-in-alert-active").checked,
-          tag: document.getElementById("ohf-in-alert-tag").value.trim() || "Aviso",
-          text: document.getElementById("ohf-in-alert-text").value.trim(),
-          link: document.getElementById("ohf-in-alert-link").value.trim()
-        };
-        renderAll(); persistInicio();
-      });
-
-      document.getElementById("ohf-form-feria").addEventListener("submit", (e) => {
-        e.preventDefault();
-        state.feria = {
-          title: document.getElementById("ohf-in-feria-title").value.trim(),
-          link: normalizeFeriaLink(document.getElementById("ohf-in-feria-link").value.trim()),
-          desc: document.getElementById("ohf-in-feria-desc").value.trim(),
-          sideTitle: document.getElementById("ohf-in-feria-side-title").value.trim(),
-          place: document.getElementById("ohf-in-feria-place").value.trim(),
-          sideText: document.getElementById("ohf-in-feria-side-text").value.trim()
-        };
-        renderAll(); persistInicio();
-      });
-
-      document.getElementById("ohf-form-delegados").addEventListener("submit", (e) => {
-        e.preventDefault();
-        document.querySelectorAll(".ohf-del-status").forEach(inp => {
-          const i = Number(inp.dataset.idx);
-          if (state.delegates[i]) state.delegates[i].status = inp.value.trim();
-        });
-        document.querySelectorAll(".ohf-del-detail").forEach(inp => {
-          const i = Number(inp.dataset.idx);
-          if (state.delegates[i]) state.delegates[i].detail = inp.value.trim();
-        });
-        document.querySelectorAll(".ohf-del-active").forEach(chk => {
-          const i = Number(chk.dataset.idx);
-          if (state.delegates[i]) state.delegates[i].active = chk.checked;
-        });
-        document.querySelectorAll(".ohf-del-lv-turno").forEach(inp => {
-          const i = Number(inp.dataset.idx), j = Number(inp.dataset.lv);
-          if (state.delegates[i]?.levels?.[j]) state.delegates[i].levels[j].turno = inp.value.trim();
-        });
-        document.querySelectorAll(".ohf-del-lv-titular").forEach(inp => {
-          const i = Number(inp.dataset.idx), j = Number(inp.dataset.lv);
-          if (state.delegates[i]?.levels?.[j]) state.delegates[i].levels[j].titular = inp.value.trim();
-        });
-        document.querySelectorAll(".ohf-del-lv-suplente").forEach(inp => {
-          const i = Number(inp.dataset.idx), j = Number(inp.dataset.lv);
-          if (state.delegates[i]?.levels?.[j]) state.delegates[i].levels[j].suplente = inp.value.trim();
-        });
-        renderAll(); persistInicio();
-      });
-
-      document.getElementById("ohf-form-contacto").addEventListener("submit", (e) => {
-        e.preventDefault();
-        state.contact = {
-          campus: document.getElementById("ohf-in-campus").value.trim(),
-          sede: document.getElementById("ohf-in-sede").value.trim(),
-          whatsapp: document.getElementById("ohf-in-wa").value.trim(),
-          channel: document.getElementById("ohf-in-canal").value.trim(),
-          instagram: document.getElementById("ohf-in-ig").value.trim(),
-          estatuto: document.getElementById("ohf-in-estatuto").value.trim()
-        };
-        renderAll(); persistInicio();
-      });
-
-      async function fetchInicioAndOffice() {
-        try {
-          const rOfi = await fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" });
-          if (rOfi.ok) {
-            const jOfi = await rOfi.json();
-            const payload = jOfi && (jOfi.data || jOfi);
-            const rawMode = payload?.statusMode || payload?.mode || payload?.status;
-            const mapped = mapOfficeStatusMode(rawMode);
-            if (mapped) {
-              officeRemoteMode = mapped;
-              officeRemoteShifts = Array.isArray(payload?.shifts) ? payload.shifts : [];
-              try {
-                const cachedOfi = JSON.parse(localStorage.getItem(OFFICE_STORAGE_KEY) || "{}");
-                localStorage.setItem(OFFICE_STORAGE_KEY, JSON.stringify({
-                  ...cachedOfi,
-                  statusMode: rawMode,
-                  shifts: officeRemoteShifts
-                }));
-              } catch (_) {}
-              computeOfficePill();
-            }
-          }
         } catch (_) {}
+      });
 
-        if (adminDirty) return;
-
-        try {
-          const res = await fetch(`${API_URL}?module=inicio&_ts=${Date.now()}`, { cache: "no-store" });
-          if (res.ok) {
-            const json = await res.json();
-            const p = json && (json.data || json);
-            if (json && json.ok !== false && p && typeof p === "object") {
-              const mergedFeria = { ...state.feria, ...(p.feria || {}) };
-              mergedFeria.link = normalizeFeriaLink(mergedFeria.link);
-              state = {
-                ...state,
-                ...p,
-                alert: { ...state.alert, ...(p.alert || {}) },
-                feria: mergedFeria,
-                contact: { ...state.contact, ...(p.contact || {}) },
-                delegates: normalizeDelegates(p.delegates)
-              };
-              renderAll();
-              if (!adminFormsRendered) renderAdminForms(true);
-            }
-          }
-        } catch (_) {}
-      }
-
-      const tabs = document.querySelectorAll("#ohf-service-tabs .ohf-tab");
-      const cards = document.querySelectorAll("#ohf-services-grid .ohf-card");
-      tabs.forEach(tab => {
+      // Filtros de servicios y buscadores
+      document.querySelectorAll("#ohf-service-tabs .ohf-tab").forEach(tab => {
         tab.addEventListener("click", () => {
-          tabs.forEach(t => {
-            t.classList.remove("active");
-            t.setAttribute("aria-selected", "false");
-          });
+          document.querySelectorAll("#ohf-service-tabs .ohf-tab").forEach(t => t.classList.remove("active"));
           tab.classList.add("active");
-          tab.setAttribute("aria-selected", "true");
-          const filter = tab.dataset.filter;
-          cards.forEach(card => {
-            card.classList.toggle("ohf-hidden", !(filter === "todos" || card.dataset.cat === filter));
+          const f = tab.dataset.filter;
+          document.querySelectorAll("#ohf-services-grid .ohf-card").forEach(c => {
+            c.classList.toggle("ohf-hidden", f !== "todos" && c.dataset.cat !== f);
           });
         });
       });
-
-      enableTabArrowNav("#ohf-service-tabs .ohf-tab");
-      enableTabArrowNav("#ohf-subtabs .ohf-subtab");
-
-      const secSearch = document.getElementById("ohf-sec-search");
-      const secCards = document.querySelectorAll("#ohf-sec-grid .ohf-sec-card");
-      if (secSearch) {
-        secSearch.addEventListener("input", () => {
-          const q = secSearch.value.trim().toLowerCase();
-          secCards.forEach(card => {
-            card.classList.toggle("ohf-hidden", q && !card.textContent.toLowerCase().includes(q));
-          });
-        });
-      }
-
-      const modal = document.getElementById("ohf-estatuto-modal");
-      const stSearch = document.getElementById("ohf-statute-search");
-      const stItems = document.querySelectorAll("#ohf-statute-list .ohf-statute-item");
-      let lastFocusedEl = null;
-
-      if (stSearch) {
-        stSearch.addEventListener("input", () => {
-          const q = stSearch.value.trim().toLowerCase();
-          stItems.forEach(item => {
-            item.classList.toggle("ohf-hidden", q && !item.textContent.toLowerCase().includes(q));
-          });
-        });
-      }
-      function openModal() {
-        if (!modal) return;
-        lastFocusedEl = document.activeElement;
-        modal.classList.add("show");
-        const closeBtn = document.getElementById("ohf-estatuto-close");
-        if (closeBtn) closeBtn.focus();
-      }
-      function closeModal() {
-        if (!modal) return;
-        modal.classList.remove("show");
-        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
-      }
-      document.querySelectorAll("[data-open-estatuto]").forEach(btn => btn.addEventListener("click", openModal));
-      const c1 = document.getElementById("ohf-estatuto-close");
-      const c2 = document.getElementById("ohf-estatuto-close-btn");
-      if (c1) c1.addEventListener("click", closeModal);
-      if (c2) c2.addEventListener("click", closeModal);
-      if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-
-      document.addEventListener("keydown", (e) => {
-        if (adminBackdrop && adminBackdrop.classList.contains("show")) {
-          if (e.key === "Escape") setEditorOpen(false);
-          else trapFocus(e, adminBackdrop);
-        } else if (modal && modal.classList.contains("show")) {
-          if (e.key === "Escape") closeModal();
-          else trapFocus(e, modal);
-        }
+      document.getElementById("ohf-sec-search").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll("#ohf-sec-grid .ohf-sec-card").forEach(c => c.classList.toggle("ohf-hidden", q && !c.textContent.toLowerCase().includes(q)));
       });
+      document.getElementById("ohf-statute-search").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll("#ohf-statute-list .ohf-statute-item").forEach(c => c.classList.toggle("ohf-hidden", q && !c.textContent.toLowerCase().includes(q)));
+      });
+      const stModal = document.getElementById("ohf-estatuto-modal");
+      document.getElementById("ohf-estatuto-close").addEventListener("click", () => stModal.classList.remove("show"));
+      document.getElementById("ohf-estatuto-close-btn").addEventListener("click", () => stModal.classList.remove("show"));
+      stModal.addEventListener("click", (e) => { if (e.target === stModal) stModal.classList.remove("show"); });
 
-      const reveals = document.querySelectorAll(".ohf-reveal");
-      if ("IntersectionObserver" in window) {
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in");
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.05 });
-        reveals.forEach(el => obs.observe(el));
-      } else {
-        reveals.forEach(el => el.classList.add("in"));
-      }
-
+      // Carga inicial
       try {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (cached && typeof cached === "object") {
-          const mergedFeria = { ...state.feria, ...(cached.feria || {}) };
-          mergedFeria.link = normalizeFeriaLink(mergedFeria.link);
-          state = {
-            ...state,
-            ...cached,
-            alert: { ...state.alert, ...(cached.alert || {}) },
-            feria: mergedFeria,
-            contact: { ...state.contact, ...(cached.contact || {}) },
-            delegates: normalizeDelegates(cached.delegates)
-          };
-        }
+        if (cached && typeof cached === "object") state = { ...DEFAULT_STATE, ...cached };
       } catch (_) {}
-
-      const initialLocalOfi = readLocalOfficeData();
-      officeRemoteMode = initialLocalOfi.mode;
-      officeRemoteShifts = initialLocalOfi.shifts;
-      renderAll();
-      syncSessionUI(detectExistingSession());
-      fetchInicioAndOffice();
-
-      document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchInicioAndOffice(); });
-      setInterval(() => { if (!document.hidden) fetchInicioAndOffice(); }, POLL_MS);
+      renderPublic();
     })();
   </script>
 </body>
