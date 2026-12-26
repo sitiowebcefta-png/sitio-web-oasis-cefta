@@ -1,0 +1,23 @@
+name: Chequeo del sitio
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar archivos HTML y botón clave del index
+        run: |
+          test -f index.html
+          test -f layout.js
+          grep -q 'id="ohf-admin-save-btn"' index.html
+          grep -q 'id="oasis-header-slot"' index.html
+          grep -q 'id="oasis-footer-slot"' index.html
+          echo "Chequeo básico OK"
