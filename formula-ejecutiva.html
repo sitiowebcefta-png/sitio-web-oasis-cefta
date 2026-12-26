@@ -229,7 +229,7 @@
     border-top: 5px solid var(--oasis-burgundy);
     border-radius: 20px;
     width: 100%;
-    max-width: 880px;
+    max-width: 920px;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
@@ -272,6 +272,11 @@
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     background: #f8f9fa; border: 1px solid var(--oasis-border); border-radius: 10px; padding: 10px 14px; font-size: 0.86rem;
   }
+  .oqs-box-sub {
+    background: #f8f9fa; border: 1px solid var(--oasis-border); border-radius: 14px;
+    padding: 14px; margin-bottom: 14px;
+  }
+  .oqs-box-sub h4 { margin: 0 0 10px 0; font-size: 0.92rem; color: var(--oasis-burgundy); }
 
   /* PESTAÑAS */
   .oqs-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
@@ -394,22 +399,18 @@
   <section class="oqs-hero">
     <div class="oqs-hero-inner">
       <div class="oqs-badges-row">
-        <span class="oqs-badge">Gestión OASIS • CEFTA (UPC)</span>
-        <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="oqs-live-pill">
+        <span class="oqs-badge" id="oqs-hero-badge">Gestión OASIS • CEFTA (UPC)</span>
+        <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="oqs-live-pill" id="oqs-office-link">
           <span class="oqs-dot" id="oqs-office-dot"></span>
           <span id="oqs-office-text">Ver horarios de oficina</span>
         </a>
       </div>
-      <h1>Conducción institucional • Fórmula Ejecutiva</h1>
-      <p class="oqs-hero-sub">Representación gremial, compromiso, transparencia y comunidad activa</p>
-      <p class="oqs-hero-lead">
+      <h1 id="oqs-hero-title">Conducción institucional • Fórmula Ejecutiva</h1>
+      <p class="oqs-hero-sub" id="oqs-hero-sub">Representación gremial, compromiso, transparencia y comunidad activa</p>
+      <p class="oqs-hero-lead" id="oqs-hero-lead">
         Conocé a las autoridades responsables de la representación general, la defensa de los derechos estudiantiles y la articulación operativa del gabinete del CEFTA para la gestión 2026-2027.
       </p>
-      <div class="oqs-hero-btns">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-green">Buzón FTA</a>
-        <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-white-out">Escribir por WhatsApp</a>
-        <a href="#actividad-formula" class="oqs-btn oqs-btn-white-soft">Ver resoluciones firmadas</a>
-      </div>
+      <div class="oqs-hero-btns" id="oqs-hero-btns"></div>
     </div>
   </section>
 
@@ -434,49 +435,13 @@
   <section class="oqs-sec oqs-sec-soft">
     <div class="oqs-container">
       <div class="oqs-head-center oqs-reveal">
-        <span class="oqs-eyebrow">Autoridades CEFTA • Gestión 2026-2027</span>
-        <h2 class="oqs-title">Fórmula Ejecutiva</h2>
-        <p class="oqs-subtitle">Tocá cada tarjeta para ver el detalle completo de sus funciones y atribuciones estatutarias.</p>
+        <span class="oqs-eyebrow" id="oqs-sec-eyebrow">Autoridades CEFTA • Gestión 2026-2027</span>
+        <h2 class="oqs-title" id="oqs-sec-title">Fórmula Ejecutiva</h2>
+        <p class="oqs-subtitle" id="oqs-sec-subtitle">Tocá cada tarjeta para ver el detalle completo de sus funciones y atribuciones estatutarias.</p>
       </div>
 
-      <div class="oqs-formula-grid oqs-reveal">
-        <button type="button" class="oqs-photo-card" data-modal-id="presidencia">
-          <span class="oqs-card-badge-top">Gestión 2026–2027</span>
-          <img class="oqs-card-img" src="https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp" alt="Presidencia - Luciano Villarreal" loading="lazy">
-          <div class="oqs-card-overlay">
-            <span class="oqs-card-role">Presidencia del CEFTA</span>
-            <h3 class="oqs-card-name">Luciano Villarreal</h3>
-            <p class="oqs-card-desc">Defensa gremial estudiantil y toma de decisiones estratégicas de la conducción institucional.</p>
-            <span class="oqs-card-cta">Ver funciones completas <span class="oqs-arrow">→</span></span>
-          </div>
-        </button>
-
-        <button type="button" class="oqs-photo-card green" data-modal-id="secgral">
-          <span class="oqs-card-badge-top">Gestión 2026–2027</span>
-          <img class="oqs-card-img" src="https://oasiscefta.odoo.com/web/image/484-9d3f81be/foto%20flor%20camisa%20blanca.webp" alt="Secretaría General - Florencia Salguero" loading="lazy">
-          <div class="oqs-card-overlay">
-            <span class="oqs-card-role">Secretaría General del CEFTA</span>
-            <h3 class="oqs-card-name">Florencia Salguero</h3>
-            <p class="oqs-card-desc">Coordinación interna de secretarías temáticas y cumplimiento del plan de gestión.</p>
-            <span class="oqs-card-cta">Ver funciones completas <span class="oqs-arrow">→</span></span>
-          </div>
-        </button>
-      </div>
-
-      <div class="oqs-commit-grid oqs-reveal">
-        <div class="oqs-commit-item">
-          <h3 style="font-size:1rem; margin:0 0 6px 0; color:var(--oasis-burgundy);">🤝 Unidad de conducción</h3>
-          <p style="font-size:0.86rem; color:var(--oasis-muted); margin:0;">Las secretarías temáticas trabajan en coordinación directa con Presidencia y Secretaría General.</p>
-        </div>
-        <div class="oqs-commit-item green">
-          <h3 style="font-size:1rem; margin:0 0 6px 0; color:var(--oasis-green);">📊 Evaluación y control</h3>
-          <p style="font-size:0.86rem; color:var(--oasis-muted); margin:0;">Reuniones de gabinete y seguimiento periódico de proyectos para fiscalizar el avance real.</p>
-        </div>
-        <div class="oqs-commit-item">
-          <h3 style="font-size:1rem; margin:0 0 6px 0; color:var(--oasis-burgundy);">📩 Atención cercana</h3>
-          <p style="font-size:0.86rem; color:var(--oasis-muted); margin:0;">Guardia presencial en oficina gremial, WhatsApp directo y recepción continua en el Buzón FTA.</p>
-        </div>
-      </div>
+      <div class="oqs-formula-grid oqs-reveal" id="oqs-formula-grid"></div>
+      <div class="oqs-commit-grid oqs-reveal" id="oqs-commit-grid"></div>
     </div>
   </section>
 
@@ -539,24 +504,146 @@
 
       <div class="oqs-admin-body">
         <div class="oqs-admin-subtabs" id="oqs-admin-subtabs">
-          <button type="button" class="oqs-subtab active" data-editor="resoluciones">Resoluciones</button>
+          <button type="button" class="oqs-subtab active" data-editor="hero">Hero y botones</button>
+          <button type="button" class="oqs-subtab" data-editor="autoridades">Autoridades y compromisos</button>
+          <button type="button" class="oqs-subtab" data-editor="resoluciones">Resoluciones</button>
           <button type="button" class="oqs-subtab" data-editor="proyectos">Proyectos</button>
           <button type="button" class="oqs-subtab" data-editor="novedades">Novedades</button>
-          <button type="button" class="oqs-subtab" data-editor="aviso">Aviso de gestión</button>
+          <button type="button" class="oqs-subtab" data-editor="aviso">Aviso</button>
+          <button type="button" class="oqs-subtab" data-editor="contacto">Contacto y sedes</button>
         </div>
 
+        <!-- EDITOR HERO Y BOTONES -->
+        <form id="oqs-form-hero" class="oqs-editor-form">
+          <div class="oqs-box-sub">
+            <h4>Encabezado del Hero</h4>
+            <div class="oqs-form-grid">
+              <div class="oqs-field">
+                <label>Badge</label>
+                <input type="text" id="oqs-ed-badge" class="oqs-input">
+              </div>
+              <div class="oqs-field">
+                <label>Modo de oficina</label>
+                <select id="oqs-ed-office-mode" class="oqs-select">
+                  <option value="auto">Automático (horario FTA)</option>
+                  <option value="soon">Grilla en definición</option>
+                  <option value="recess">Receso académico</option>
+                  <option value="open">Oficina abierta</option>
+                  <option value="closed">Oficina cerrada</option>
+                </select>
+              </div>
+              <div class="oqs-field oqs-form-full">
+                <label>Título principal</label>
+                <input type="text" id="oqs-ed-hero-title" class="oqs-input">
+              </div>
+              <div class="oqs-field oqs-form-full">
+                <label>Subtítulo</label>
+                <input type="text" id="oqs-ed-hero-sub" class="oqs-input">
+              </div>
+              <div class="oqs-field oqs-form-full">
+                <label>Descripción (lead)</label>
+                <textarea id="oqs-ed-hero-lead" class="oqs-textarea"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="oqs-box-sub">
+            <h4>Botones del Hero</h4>
+            <div class="oqs-form-grid">
+              <div class="oqs-field">
+                <label>Botón 1 (texto)</label>
+                <input type="text" id="oqs-ed-b1-t" class="oqs-input">
+              </div>
+              <div class="oqs-field">
+                <label>Botón 1 (URL)</label>
+                <input type="url" id="oqs-ed-b1-u" class="oqs-input">
+              </div>
+              <div class="oqs-field">
+                <label>Botón 2 (texto)</label>
+                <input type="text" id="oqs-ed-b2-t" class="oqs-input">
+              </div>
+              <div class="oqs-field">
+                <label>Botón 2 (URL)</label>
+                <input type="url" id="oqs-ed-b2-u" class="oqs-input">
+              </div>
+              <div class="oqs-field">
+                <label>Botón 3 (texto)</label>
+                <input type="text" id="oqs-ed-b3-t" class="oqs-input">
+              </div>
+              <div class="oqs-field">
+                <label>Botón 3 (URL)</label>
+                <input type="text" id="oqs-ed-b3-u" class="oqs-input">
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="oqs-btn oqs-btn-burgundy oqs-btn-sm">Guardar Hero y botones</button>
+        </form>
+
+        <!-- EDITOR AUTORIDADES Y COMPROMISOS -->
+        <form id="oqs-form-autoridades" class="oqs-editor-form" style="display:none;">
+          <div class="oqs-box-sub">
+            <h4>Encabezado de la sección</h4>
+            <div class="oqs-form-grid">
+              <div class="oqs-field">
+                <label>Eyebrow</label>
+                <input type="text" id="oqs-ed-sec-eyebrow" class="oqs-input">
+              </div>
+              <div class="oqs-field">
+                <label>Título</label>
+                <input type="text" id="oqs-ed-sec-title" class="oqs-input">
+              </div>
+              <div class="oqs-field oqs-form-full">
+                <label>Subtítulo</label>
+                <input type="text" id="oqs-ed-sec-subtitle" class="oqs-input">
+              </div>
+            </div>
+          </div>
+
+          <div class="oqs-box-sub">
+            <h4>Presidencia</h4>
+            <div class="oqs-form-grid">
+              <div class="oqs-field"><label>Nombre</label><input type="text" id="oqs-p-name" class="oqs-input"></div>
+              <div class="oqs-field"><label>Rol</label><input type="text" id="oqs-p-role" class="oqs-input"></div>
+              <div class="oqs-field"><label>Badge superior</label><input type="text" id="oqs-p-badge" class="oqs-input"></div>
+              <div class="oqs-field"><label>URL Foto</label><input type="url" id="oqs-p-img" class="oqs-input"></div>
+              <div class="oqs-field oqs-form-full"><label>Descripción corta (hover)</label><input type="text" id="oqs-p-desc" class="oqs-input"></div>
+              <div class="oqs-field oqs-form-full"><label>Funciones completas (1 por línea)</label><textarea id="oqs-p-funcs" class="oqs-textarea"></textarea></div>
+            </div>
+          </div>
+
+          <div class="oqs-box-sub">
+            <h4>Secretaría General</h4>
+            <div class="oqs-form-grid">
+              <div class="oqs-field"><label>Nombre</label><input type="text" id="oqs-s-name" class="oqs-input"></div>
+              <div class="oqs-field"><label>Rol</label><input type="text" id="oqs-s-role" class="oqs-input"></div>
+              <div class="oqs-field"><label>Badge superior</label><input type="text" id="oqs-s-badge" class="oqs-input"></div>
+              <div class="oqs-field"><label>URL Foto</label><input type="url" id="oqs-s-img" class="oqs-input"></div>
+              <div class="oqs-field oqs-form-full"><label>Descripción corta (hover)</label><input type="text" id="oqs-s-desc" class="oqs-input"></div>
+              <div class="oqs-field oqs-form-full"><label>Funciones completas (1 por línea)</label><textarea id="oqs-s-funcs" class="oqs-textarea"></textarea></div>
+            </div>
+          </div>
+
+          <div class="oqs-box-sub">
+            <h4>3 Tarjetas de Compromisos</h4>
+            <div class="oqs-form-grid">
+              <div class="oqs-field"><label>Compromiso 1 título</label><input type="text" id="oqs-c1-t" class="oqs-input"></div>
+              <div class="oqs-field"><label>Compromiso 1 texto</label><input type="text" id="oqs-c1-d" class="oqs-input"></div>
+              <div class="oqs-field"><label>Compromiso 2 título</label><input type="text" id="oqs-c2-t" class="oqs-input"></div>
+              <div class="oqs-field"><label>Compromiso 2 texto</label><input type="text" id="oqs-c2-d" class="oqs-input"></div>
+              <div class="oqs-field"><label>Compromiso 3 título</label><input type="text" id="oqs-c3-t" class="oqs-input"></div>
+              <div class="oqs-field"><label>Compromiso 3 texto</label><input type="text" id="oqs-c3-d" class="oqs-input"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="oqs-btn oqs-btn-green oqs-btn-sm">Guardar autoridades y compromisos</button>
+        </form>
+
         <!-- EDITOR RESOLUCIONES -->
-        <form id="oqs-form-res" class="oqs-editor-form">
+        <form id="oqs-form-res" class="oqs-editor-form" style="display:none;">
           <input type="hidden" id="oqs-res-id">
           <div class="oqs-form-grid">
-            <div class="oqs-field">
-              <label>Título / Número</label>
-              <input type="text" id="oqs-res-title" class="oqs-input" required placeholder="Ej: Resolución Conjunta N.º 04/2026">
-            </div>
-            <div class="oqs-field">
-              <label>Fecha</label>
-              <input type="text" id="oqs-res-fecha" class="oqs-input" required placeholder="Ej: 18 dic 2026">
-            </div>
+            <div class="oqs-field"><label>Título / Número</label><input type="text" id="oqs-res-title" class="oqs-input" required></div>
+            <div class="oqs-field"><label>Fecha</label><input type="text" id="oqs-res-fecha" class="oqs-input" required></div>
             <div class="oqs-field">
               <label>Tipo</label>
               <select id="oqs-res-tipo" class="oqs-select">
@@ -572,22 +659,10 @@
                 <option value="Derogada">Derogada</option>
               </select>
             </div>
-            <div class="oqs-field">
-              <label>Firmantes</label>
-              <input type="text" id="oqs-res-firmantes" class="oqs-input" placeholder="Luciano José Villarreal y Florencia Abigail Salguero">
-            </div>
-            <div class="oqs-field">
-              <label>Enlace PDF / Drive (opcional)</label>
-              <input type="url" id="oqs-res-link" class="oqs-input" placeholder="https://...">
-            </div>
-            <div class="oqs-field oqs-form-full">
-              <label>Resumen corto</label>
-              <input type="text" id="oqs-res-resumen" class="oqs-input" required placeholder="Síntesis en una línea para el listado">
-            </div>
-            <div class="oqs-field oqs-form-full">
-              <label>Texto completo / Parte resolutiva</label>
-              <textarea id="oqs-res-texto" class="oqs-textarea" required placeholder="Art. 1º: ..."></textarea>
-            </div>
+            <div class="oqs-field"><label>Firmantes</label><input type="text" id="oqs-res-firmantes" class="oqs-input"></div>
+            <div class="oqs-field"><label>Enlace PDF / Drive (opcional)</label><input type="url" id="oqs-res-link" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Resumen corto</label><input type="text" id="oqs-res-resumen" class="oqs-input" required></div>
+            <div class="oqs-field oqs-form-full"><label>Texto completo / Parte resolutiva</label><textarea id="oqs-res-texto" class="oqs-textarea" required></textarea></div>
           </div>
           <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
             <button type="submit" class="oqs-btn oqs-btn-burgundy oqs-btn-sm">Guardar resolución</button>
@@ -600,10 +675,7 @@
         <form id="oqs-form-proy" class="oqs-editor-form" style="display:none;">
           <input type="hidden" id="oqs-proy-id">
           <div class="oqs-form-grid">
-            <div class="oqs-field">
-              <label>Título del proyecto</label>
-              <input type="text" id="oqs-proy-title" class="oqs-input" required placeholder="Ej: Guia de Ingresantes FTA 2027">
-            </div>
+            <div class="oqs-field"><label>Título del proyecto</label><input type="text" id="oqs-proy-title" class="oqs-input" required></div>
             <div class="oqs-field">
               <label>Estado</label>
               <select id="oqs-proy-estado" class="oqs-select">
@@ -612,18 +684,9 @@
                 <option value="Finalizado">Finalizado</option>
               </select>
             </div>
-            <div class="oqs-field">
-              <label>Eje / Área responsable</label>
-              <input type="text" id="oqs-proy-area" class="oqs-input" placeholder="Ej: Conducción + Asuntos Estudiantiles">
-            </div>
-            <div class="oqs-field">
-              <label>Enlace (opcional)</label>
-              <input type="url" id="oqs-proy-link" class="oqs-input" placeholder="https://...">
-            </div>
-            <div class="oqs-field oqs-form-full">
-              <label>Descripción</label>
-              <textarea id="oqs-proy-desc" class="oqs-textarea" required placeholder="Objetivo, alcance y próximos pasos..."></textarea>
-            </div>
+            <div class="oqs-field"><label>Eje / Área responsable</label><input type="text" id="oqs-proy-area" class="oqs-input"></div>
+            <div class="oqs-field"><label>Enlace (opcional)</label><input type="url" id="oqs-proy-link" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Descripción</label><textarea id="oqs-proy-desc" class="oqs-textarea" required></textarea></div>
           </div>
           <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
             <button type="submit" class="oqs-btn oqs-btn-green oqs-btn-sm">Guardar proyecto</button>
@@ -636,14 +699,8 @@
         <form id="oqs-form-nov" class="oqs-editor-form" style="display:none;">
           <input type="hidden" id="oqs-nov-id">
           <div class="oqs-form-grid">
-            <div class="oqs-field">
-              <label>Título</label>
-              <input type="text" id="oqs-nov-title" class="oqs-input" required placeholder="Ej: Convocatoria a reunión de delegados">
-            </div>
-            <div class="oqs-field">
-              <label>Fecha</label>
-              <input type="text" id="oqs-nov-fecha" class="oqs-input" required placeholder="Ej: 18 dic 2026">
-            </div>
+            <div class="oqs-field"><label>Título</label><input type="text" id="oqs-nov-title" class="oqs-input" required></div>
+            <div class="oqs-field"><label>Fecha</label><input type="text" id="oqs-nov-fecha" class="oqs-input" required></div>
             <div class="oqs-field">
               <label>Categoría</label>
               <select id="oqs-nov-cat" class="oqs-select">
@@ -653,19 +710,10 @@
                 <option value="Urgente">Urgente</option>
               </select>
             </div>
-            <div class="oqs-field">
-              <label>Enlace (opcional)</label>
-              <input type="url" id="oqs-nov-link" class="oqs-input" placeholder="https://...">
-            </div>
+            <div class="oqs-field"><label>Enlace (opcional)</label><input type="url" id="oqs-nov-link" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Texto</label><textarea id="oqs-nov-texto" class="oqs-textarea" required></textarea></div>
             <div class="oqs-field oqs-form-full">
-              <label>Texto</label>
-              <textarea id="oqs-nov-texto" class="oqs-textarea" required placeholder="Detalle del anuncio..."></textarea>
-            </div>
-            <div class="oqs-field oqs-form-full">
-              <label class="oqs-check-row">
-                <input type="checkbox" id="oqs-nov-destacada">
-                Marcar como novedad destacada (se muestra arriba en la pestaña)
-              </label>
+              <label class="oqs-check-row"><input type="checkbox" id="oqs-nov-destacada"> Marcar como novedad destacada</label>
             </div>
           </div>
           <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
@@ -675,26 +723,32 @@
           <div class="oqs-admin-list" id="oqs-admin-list-nov"></div>
         </form>
 
-        <!-- EDITOR AVISO DE GESTIÓN -->
+        <!-- EDITOR AVISO -->
         <form id="oqs-form-aviso" class="oqs-editor-form" style="display:none;">
           <div class="oqs-form-grid">
             <div class="oqs-field oqs-form-full">
-              <label class="oqs-check-row">
-                <input type="checkbox" id="oqs-aviso-activo">
-                Mostrar aviso de gestión debajo del Hero
-              </label>
+              <label class="oqs-check-row"><input type="checkbox" id="oqs-aviso-activo"> Mostrar aviso de gestión debajo del Hero</label>
             </div>
-            <div class="oqs-field oqs-form-full">
-              <label>Texto del aviso</label>
-              <input type="text" id="oqs-aviso-texto" class="oqs-input" placeholder="Ej: Reunión abierta de Gabinete el jueves 18 hs en la oficina.">
-            </div>
-            <div class="oqs-field oqs-form-full">
-              <label>Enlace opcional</label>
-              <input type="url" id="oqs-aviso-link" class="oqs-input" placeholder="https://...">
-            </div>
+            <div class="oqs-field oqs-form-full"><label>Texto del aviso</label><input type="text" id="oqs-aviso-texto" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Enlace opcional</label><input type="url" id="oqs-aviso-link" class="oqs-input"></div>
           </div>
           <div style="margin-top:12px;">
             <button type="submit" class="oqs-btn oqs-btn-green oqs-btn-sm">Guardar aviso</button>
+          </div>
+        </form>
+
+        <!-- EDITOR CONTACTO Y SEDES -->
+        <form id="oqs-form-contacto" class="oqs-editor-form" style="display:none;">
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Campus / Dirección FTA</label><input type="text" id="oqs-co-campus" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Mesa de entrada</label><input type="text" id="oqs-co-mesa" class="oqs-input"></div>
+            <div class="oqs-field"><label>URL Buzón FTA</label><input type="url" id="oqs-co-buzon" class="oqs-input"></div>
+            <div class="oqs-field"><label>URL WhatsApp directo</label><input type="url" id="oqs-co-wa" class="oqs-input"></div>
+            <div class="oqs-field"><label>URL Canal WhatsApp</label><input type="url" id="oqs-co-canal" class="oqs-input"></div>
+            <div class="oqs-field"><label>URL Instagram</label><input type="url" id="oqs-co-ig" class="oqs-input"></div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="oqs-btn oqs-btn-burgundy oqs-btn-sm">Guardar contacto</button>
           </div>
         </form>
       </div>
@@ -716,18 +770,18 @@
           <p class="oqs-subtitle" style="color:rgba(255,255,255,0.85); margin-bottom:16px;">
             Acercate a la oficina del CEFTA o comunicate con la Fórmula Ejecutiva por cualquiera de nuestros canales institucionales.
           </p>
-          <p style="margin:0 0 6px 0; font-size:0.9rem; color:#fff;">
-            📍 <strong>Facultad de Turismo y Ambiente:</strong> Av. Cárcano 3590, Bº Chateau Carreras, Córdoba (debajo de las escaleras).
+          <p style="margin:0 0 6px 0; font-size:0.9rem; color:#fff;" id="oqs-contact-campus-wrap">
+            📍 <strong>Facultad de Turismo y Ambiente:</strong> <span id="oqs-contact-campus">Av. Cárcano 3590, Bº Chateau Carreras, Córdoba (debajo de las escaleras).</span>
             <button type="button" class="oqs-copy-link" id="oqs-copy-addr">Copiar dirección</button>
           </p>
-          <p style="margin:0; font-size:0.9rem; color:#fff;">✉️ <strong>Mesa de entrada:</strong> En la oficina del Centro y recepción continua en el Buzón FTA.</p>
+          <p style="margin:0; font-size:0.9rem; color:#fff;">✉️ <strong>Mesa de entrada:</strong> <span id="oqs-contact-mesa">En la oficina del Centro y recepción continua en el Buzón FTA.</span></p>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-burgundy" style="padding:14px 20px; font-size:1rem;">Buzón FTA</a>
-          <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-green" style="padding:12px 20px;">Escribirnos por WhatsApp</a>
+          <a id="oqs-cta-buzon" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-burgundy" style="padding:14px 20px; font-size:1rem;">Buzón FTA</a>
+          <a id="oqs-cta-wa" href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-green" style="padding:12px 20px;">Escribirnos por WhatsApp</a>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-white-soft" style="flex:1;">Canal de WhatsApp</a>
-            <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
+            <a id="oqs-cta-canal" href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-white-soft" style="flex:1;">Canal de WhatsApp</a>
+            <a id="oqs-cta-ig" href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
           </div>
         </div>
       </div>
@@ -798,12 +852,95 @@
       }
     ];
 
-    let state = {
+    const DEFAULT_STATE = {
+      hero: {
+        badge: "Gestión OASIS • CEFTA (UPC)",
+        officeMode: "auto",
+        officeUrl: "https://oasiscefta.odoo.com/calendario-de-oficina",
+        title: "Conducción institucional • Fórmula Ejecutiva",
+        sub: "Representación gremial, compromiso, transparencia y comunidad activa",
+        lead: "Conocé a las autoridades responsables de la representación general, la defensa de los derechos estudiantiles y la articulación operativa del gabinete del CEFTA para la gestión 2026-2027.",
+        btns: [
+          { text: "Buzón FTA", url: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header", style: "green" },
+          { text: "Escribir por WhatsApp", url: "https://wa.me/message/JJN66WZN6Y5NL1", style: "outline" },
+          { text: "Ver resoluciones firmadas", url: "#actividad-formula", style: "soft" }
+        ]
+      },
+      sectionHead: {
+        eyebrow: "Autoridades CEFTA • Gestión 2026-2027",
+        title: "Fórmula Ejecutiva",
+        subtitle: "Tocá cada tarjeta para ver el detalle completo de sus funciones y atribuciones estatutarias."
+      },
+      autoridades: {
+        presidencia: {
+          name: "Luciano Villarreal",
+          role: "Presidencia del CEFTA",
+          badge: "Gestión 2026–2027",
+          img: "https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp",
+          desc: "Defensa gremial estudiantil y toma de decisiones estratégicas de la conducción institucional.",
+          funcs: [
+            "Conducción e intervención institucional: Representación ante autoridades de la FTA, Rectorado, Consejo Superior de la UPC, facultades hermanas, FUA y organismos públicos.",
+            "Dirección de cuerpos soberanos: Preside sesiones ordinarias y extraordinarias de CD y Asambleas Generales.",
+            "Gestión de reclamos estructurales: Canaliza expedientes del Buzón FTA junto a Secretaría General.",
+            "Control de fondos: Firma y autoriza conjuntamente con Finanzas las erogaciones del patrimonio gremial."
+          ]
+        },
+        secgral: {
+          name: "Florencia Salguero",
+          role: "Secretaría General del CEFTA",
+          badge: "Gestión 2026–2027",
+          img: "https://oasiscefta.odoo.com/web/image/484-9d3f81be/foto%20flor%20camisa%20blanca.webp",
+          desc: "Coordinación interna de secretarías temáticas y cumplimiento del plan de gestión.",
+          funcs: [
+            "Coordinación general del gabinete: Articulación cotidiana entre secretarías de área.",
+            "Seguimiento operativo: Supervisión de agenda, planes anuales e informes de avance.",
+            "Emisión de normativa ejecutiva: Cofirma y promulga resoluciones junto a Presidencia.",
+            "Supervisión de insumos y proyectos: Revisa y aprueba solicitudes de compra o presupuesto."
+          ]
+        }
+      },
+      compromisos: [
+        { title: "🤝 Unidad de conducción", desc: "Las secretarías temáticas trabajan en coordinación directa con Presidencia y Secretaría General.", color: "burgundy" },
+        { title: "📊 Evaluación y control", desc: "Reuniones de gabinete y seguimiento periódico de proyectos para fiscalizar el avance real.", color: "green" },
+        { title: "📩 Atención cercana", desc: "Guardia presencial en oficina gremial, WhatsApp directo y recepción continua en el Buzón FTA.", color: "burgundy" }
+      ],
+      contacto: {
+        campus: "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba (debajo de las escaleras).",
+        mesa: "En la oficina del Centro y recepción continua en el Buzón FTA.",
+        buzon: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
+        whatsapp: "https://wa.me/message/JJN66WZN6Y5NL1",
+        canal: "https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f",
+        instagram: "https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3"
+      },
       resoluciones: SEED_RESOLUCIONES.slice(),
       proyectos: [],
       novedades: [],
       aviso: { activo: false, texto: "", link: "" }
     };
+
+    function mergeState(src) {
+      const s = src && typeof src === "object" ? src : {};
+      const h = s.hero && typeof s.hero === "object" ? s.hero : {};
+      const sh = s.sectionHead && typeof s.sectionHead === "object" ? s.sectionHead : {};
+      const au = s.autoridades && typeof s.autoridades === "object" ? s.autoridades : {};
+      const co = s.contacto && typeof s.contacto === "object" ? s.contacto : {};
+      return {
+        hero: { ...DEFAULT_STATE.hero, ...h, btns: Array.isArray(h.btns) && h.btns.length ? h.btns : DEFAULT_STATE.hero.btns },
+        sectionHead: { ...DEFAULT_STATE.sectionHead, ...sh },
+        autoridades: {
+          presidencia: { ...DEFAULT_STATE.autoridades.presidencia, ...(au.presidencia || {}) },
+          secgral: { ...DEFAULT_STATE.autoridades.secgral, ...(au.secgral || {}) }
+        },
+        compromisos: Array.isArray(s.compromisos) && s.compromisos.length ? s.compromisos : DEFAULT_STATE.compromisos.slice(),
+        contacto: { ...DEFAULT_STATE.contacto, ...co },
+        resoluciones: Array.isArray(s.resoluciones) && s.resoluciones.length ? s.resoluciones : SEED_RESOLUCIONES.slice(),
+        proyectos: Array.isArray(s.proyectos) ? s.proyectos : [],
+        novedades: Array.isArray(s.novedades) ? s.novedades : [],
+        aviso: { ...DEFAULT_STATE.aviso, ...(s.aviso || {}) }
+      };
+    }
+
+    let state = mergeState(DEFAULT_STATE);
     let currentSession = null;
 
     function esc(str) {
@@ -830,18 +967,6 @@
     }
     function uid(prefix) {
       return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-    }
-
-    // Estado de oficina
-    const now = new Date();
-    const day = now.getDay();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-    const dot = document.getElementById("oqs-office-dot");
-    const txt = document.getElementById("oqs-office-text");
-    if (dot && txt) {
-      if (isOpen) { dot.classList.add("open"); txt.textContent = "Oficina abierta ahora • Ver horarios"; }
-      else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
     }
 
     // Scroll reveal
@@ -897,60 +1022,147 @@
     }
     function closeModal() { if (modal) modal.classList.remove("show"); }
 
-    document.querySelectorAll("[data-modal-id]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        if (btn.dataset.modalId === "presidencia") {
-          openModalRich(
-            "Luciano Villarreal — Presidencia del CEFTA",
-            `<p><strong>Rol principal:</strong> Defensa gremial estudiantil y toma de decisiones estratégicas de la conducción institucional.</p>
-             <h4>Funciones y atribuciones</h4>
-             <ul>
-               <li><strong>Conducción e intervención institucional:</strong> Representación ante autoridades de la FTA, Rectorado, Consejo Superior de la UPC, facultades hermanas, FUA y organismos públicos.</li>
-               <li><strong>Dirección de cuerpos soberanos:</strong> Preside sesiones ordinarias y extraordinarias de CD y Asambleas Generales.</li>
-               <li><strong>Gestión de reclamos estructurales:</strong> Canaliza expedientes del Buzón FTA junto a Secretaría General.</li>
-               <li><strong>Control de fondos:</strong> Firma y autoriza conjuntamente con Finanzas las erogaciones del patrimonio gremial.</li>
-             </ul>`,
-            "Luciano Villarreal - Presidencia del CEFTA (Gestión OASIS 2026-2027)."
-          );
-        } else {
-          openModalRich(
-            "Florencia Salguero — Secretaría General del CEFTA",
-            `<p><strong>Rol principal:</strong> Coordinación interna de secretarías temáticas y cumplimiento del plan de gestión.</p>
-             <h4>Funciones y atribuciones</h4>
-             <ul>
-               <li><strong>Coordinación general del gabinete:</strong> Articulación cotidiana entre secretarías de área.</li>
-               <li><strong>Seguimiento operativo:</strong> Supervisión de agenda, planes anuales e informes de avance.</li>
-               <li><strong>Emisión de normativa ejecutiva:</strong> Cofirma y promulga resoluciones junto a Presidencia.</li>
-               <li><strong>Supervisión de insumos y proyectos:</strong> Revisa y aprueba solicitudes de compra o presupuesto.</li>
-             </ul>`,
-            "Florencia Salguero - Secretaría General del CEFTA (Gestión OASIS 2026-2027)."
-          );
+    function openAutoridadModal(key) {
+      const a = state.autoridades[key] || DEFAULT_STATE.autoridades[key];
+      const items = (a.funcs || []).map(f => {
+        const parts = String(f).split(":");
+        if (parts.length > 1) {
+          const head = parts.shift();
+          return `<li><strong>${esc(head)}:</strong>${esc(parts.join(":"))}</li>`;
         }
-      });
-    });
+        return `<li>${esc(f)}</li>`;
+      }).join("");
+      openModalRich(
+        `${a.name} — ${a.role}`,
+        `<p><strong>Rol principal:</strong> ${esc(a.desc)}</p><h4>Funciones y atribuciones</h4><ul>${items}</ul>`,
+        `${a.name} - ${a.role} (${a.desc})`
+      );
+    }
 
     mCopy?.addEventListener("click", () => currentCopyText && copyText(currentCopyText, "¡Resumen copiado!"));
     document.getElementById("oqs-modal-close")?.addEventListener("click", closeModal);
     document.getElementById("oqs-modal-close-btn")?.addEventListener("click", closeModal);
     modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-    document.getElementById("oqs-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+    document.getElementById("oqs-copy-addr")?.addEventListener("click", () => copyText(state.contacto.campus, "¡Dirección copiada!"));
+
+    // Render Hero
+    function renderHero() {
+      const h = state.hero;
+      document.getElementById("oqs-hero-badge").textContent = h.badge || "";
+      document.getElementById("oqs-hero-title").textContent = h.title || "";
+      document.getElementById("oqs-hero-sub").textContent = h.sub || "";
+      document.getElementById("oqs-hero-lead").textContent = h.lead || "";
+
+      const dot = document.getElementById("oqs-office-dot");
+      const txt = document.getElementById("oqs-office-text");
+      const link = document.getElementById("oqs-office-link");
+      if (link && h.officeUrl) link.href = h.officeUrl;
+
+      const mode = h.officeMode || "auto";
+      let isOpen = false;
+      let label = "Ver horarios de oficina";
+      if (mode === "auto") {
+        const now = new Date();
+        const day = now.getDay();
+        const mins = now.getHours() * 60 + now.getMinutes();
+        isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
+        label = isOpen ? "Oficina abierta ahora • Ver horarios" : "Oficina cerrada ahora • Ver horarios";
+      } else if (mode === "open") { isOpen = true; label = "Oficina abierta • Ver horarios"; }
+      else if (mode === "closed") { label = "Oficina cerrada • Ver horarios"; }
+      else if (mode === "recess") { label = "Receso académico • Ver avisos"; }
+      else if (mode === "soon") { label = "Grilla en definición • Ver avisos"; }
+
+      if (dot) dot.classList.toggle("open", isOpen);
+      if (txt) txt.textContent = label;
+
+      const btnsWrap = document.getElementById("oqs-hero-btns");
+      btnsWrap.replaceChildren();
+      (h.btns || []).forEach(b => {
+        if (!b || !b.text) return;
+        const a = document.createElement("a");
+        a.textContent = b.text;
+        a.href = b.url || "#";
+        const cls = b.style === "green" ? "oqs-btn-green" : (b.style === "outline" ? "oqs-btn-white-out" : "oqs-btn-white-soft");
+        a.className = `oqs-btn ${cls}`;
+        if (/^https?:\/\//i.test(b.url || "")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        btnsWrap.appendChild(a);
+      });
+    }
+
+    // Render Autoridades y Compromisos
+    function renderAutoridades() {
+      const sh = state.sectionHead;
+      document.getElementById("oqs-sec-eyebrow").textContent = sh.eyebrow || "";
+      document.getElementById("oqs-sec-title").textContent = sh.title || "";
+      document.getElementById("oqs-sec-subtitle").textContent = sh.subtitle || "";
+
+      const grid = document.getElementById("oqs-formula-grid");
+      grid.replaceChildren();
+
+      const cards = [
+        { key: "presidencia", data: state.autoridades.presidencia, green: false },
+        { key: "secgral", data: state.autoridades.secgral, green: true }
+      ];
+
+      cards.forEach(({ key, data, green }) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "oqs-photo-card" + (green ? " green" : "");
+        btn.innerHTML = `
+          <span class="oqs-card-badge-top">${esc(data.badge || "Gestión 2026–2027")}</span>
+          <img class="oqs-card-img" src="${esc(data.img || "")}" alt="${esc(data.role)} - ${esc(data.name)}" loading="lazy">
+          <div class="oqs-card-overlay">
+            <span class="oqs-card-role">${esc(data.role || "")}</span>
+            <h3 class="oqs-card-name">${esc(data.name || "")}</h3>
+            <p class="oqs-card-desc">${esc(data.desc || "")}</p>
+            <span class="oqs-card-cta">Ver funciones completas <span class="oqs-arrow">→</span></span>
+          </div>
+        `;
+        btn.addEventListener("click", () => openAutoridadModal(key));
+        grid.appendChild(btn);
+      });
+
+      const cGrid = document.getElementById("oqs-commit-grid");
+      cGrid.replaceChildren();
+      (state.compromisos || []).forEach((c, idx) => {
+        const isGreen = c.color === "green" || idx === 1;
+        const div = document.createElement("div");
+        div.className = "oqs-commit-item" + (isGreen ? " green" : "");
+        div.innerHTML = `
+          <h3 style="font-size:1rem; margin:0 0 6px 0; color:${isGreen ? "var(--oasis-green)" : "var(--oasis-burgundy)"};">${esc(c.title || "")}</h3>
+          <p style="font-size:0.86rem; color:var(--oasis-muted); margin:0;">${esc(c.desc || "")}</p>
+        `;
+        cGrid.appendChild(div);
+      });
+    }
+
+    // Render Contacto
+    function renderContacto() {
+      const co = state.contacto;
+      document.getElementById("oqs-contact-campus").textContent = co.campus || "";
+      document.getElementById("oqs-contact-mesa").textContent = co.mesa || "";
+      if (co.buzon) document.getElementById("oqs-cta-buzon").href = co.buzon;
+      if (co.whatsapp) document.getElementById("oqs-cta-wa").href = co.whatsapp;
+      if (co.canal) document.getElementById("oqs-cta-canal").href = co.canal;
+      if (co.instagram) document.getElementById("oqs-cta-ig").href = co.instagram;
+    }
 
     // Render Aviso
     function renderAviso() {
       const banner = document.getElementById("oqs-notice-banner");
       const textEl = document.getElementById("oqs-notice-text");
       const linkEl = document.getElementById("oqs-notice-link");
-      if (!banner || !textEl) return;
       const av = state.aviso || {};
       if (av.activo && av.texto) {
         textEl.textContent = av.texto;
-        if (linkEl) {
-          if (av.link && /^https?:\/\//i.test(av.link)) {
-            linkEl.href = av.link;
-            linkEl.style.display = "inline-flex";
-          } else {
-            linkEl.style.display = "none";
-          }
+        if (av.link && /^https?:\/\//i.test(av.link)) {
+          linkEl.href = av.link;
+          linkEl.style.display = "inline-flex";
+        } else {
+          linkEl.style.display = "none";
         }
         banner.classList.add("show");
       } else {
@@ -980,25 +1192,20 @@
 
         const art = document.createElement("article");
         art.className = "oqs-res-item" + (idx % 2 === 1 ? " green" : "");
-
         const left = document.createElement("div");
         const pill = document.createElement("span");
         pill.className = "oqs-pill" + (idx % 2 === 1 ? " green" : "");
         pill.textContent = `${r.fecha || ""} • ${r.estado || "Vigente"} • ${r.tipo === "cd" ? "Comisión Directiva" : "Conjunta"}`;
-
         const h3 = document.createElement("h3");
         h3.style.cssText = "margin:0 0 4px 0; font-size:1.05rem;";
         h3.textContent = r.title || "";
-
         const p = document.createElement("p");
         p.style.cssText = "margin:0; font-size:0.88rem; color:var(--oasis-muted);";
         p.textContent = r.resumen || "";
-
         left.append(pill, h3, p);
 
         const actions = document.createElement("div");
         actions.className = "oqs-res-actions";
-
         const btnLeer = document.createElement("button");
         btnLeer.type = "button";
         btnLeer.className = "oqs-btn " + (idx % 2 === 1 ? "oqs-btn-out-g" : "oqs-btn-out-b");
@@ -1015,18 +1222,13 @@
 
         if (r.link && /^https?:\/\//i.test(r.link)) {
           const a = document.createElement("a");
-          a.href = r.link;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.className = "oqs-btn oqs-btn-out-g oqs-btn-sm";
-          a.textContent = "PDF ↗";
+          a.href = r.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.className = "oqs-btn oqs-btn-out-g oqs-btn-sm"; a.textContent = "PDF ↗";
           actions.appendChild(a);
         }
-
         art.append(left, actions);
         resListEl.appendChild(art);
       });
-
       if (resEmptyEl) resEmptyEl.style.display = visible === 0 ? "block" : "none";
     }
 
@@ -1036,49 +1238,26 @@
       document.getElementById("oqs-tab-proy").textContent = `Proyectos (${list.length})`;
       const wrap = document.getElementById("oqs-proy-list");
       wrap.replaceChildren();
-
       if (!list.length) {
-        wrap.innerHTML = `<div class="oqs-card" style="text-align:center; padding:48px 24px;">
-          <span class="oqs-pill" style="margin:0 auto 12px auto;">En preparación</span>
-          <h3>Próximamente</h3>
-          <p style="max-width:520px; margin:0 auto;">Estamos terminando de definir y planificar los proyectos de la Gestión OASIS 2026-2027.</p>
-        </div>`;
+        wrap.innerHTML = `<div class="oqs-card" style="text-align:center; padding:48px 24px;"><span class="oqs-pill" style="margin:0 auto 12px auto;">En preparación</span><h3>Próximamente</h3><p style="max-width:520px; margin:0 auto;">Estamos terminando de definir y planificar los proyectos de la Gestión OASIS 2026-2027.</p></div>`;
         return;
       }
-
       const grid = document.createElement("div");
       grid.className = "oqs-grid-2";
       list.forEach((p, idx) => {
         const card = document.createElement("article");
         card.className = "oqs-card" + (idx % 2 === 1 ? " green" : "");
-        const top = document.createElement("div");
-        const pill = document.createElement("span");
-        pill.className = "oqs-pill" + (idx % 2 === 1 ? " green" : "");
-        pill.textContent = p.estado || "En curso";
-        const h3 = document.createElement("h3");
-        h3.textContent = p.title || "";
-        const desc = document.createElement("p");
-        desc.textContent = p.desc || "";
-        top.append(pill, h3, desc);
-
+        card.innerHTML = `<div><span class="oqs-pill ${idx % 2 === 1 ? "green" : ""}">${esc(p.estado || "En curso")}</span><h3>${esc(p.title || "")}</h3><p>${esc(p.desc || "")}</p></div>`;
         const foot = document.createElement("div");
         foot.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;";
-        const meta = document.createElement("span");
-        meta.className = "oqs-card-meta";
-        meta.textContent = p.area || "Fórmula Ejecutiva";
-        foot.appendChild(meta);
-
+        foot.innerHTML = `<span class="oqs-card-meta">${esc(p.area || "Fórmula Ejecutiva")}</span>`;
         if (p.link && /^https?:\/\//i.test(p.link)) {
           const a = document.createElement("a");
-          a.href = p.link;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.className = "oqs-btn oqs-btn-out-g oqs-btn-sm";
-          a.textContent = "Ver recurso ↗";
+          a.href = p.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.className = "oqs-btn oqs-btn-out-g oqs-btn-sm"; a.textContent = "Ver recurso ↗";
           foot.appendChild(a);
         }
-
-        card.append(top, foot);
+        card.appendChild(foot);
         grid.appendChild(card);
       });
       wrap.appendChild(grid);
@@ -1091,50 +1270,28 @@
       const featuredEl = document.getElementById("oqs-nov-featured");
       const wrap = document.getElementById("oqs-nov-list");
       wrap.replaceChildren();
-
       const featured = list.find(n => n.destacada);
       if (featured && featuredEl) {
         featuredEl.classList.add("show");
-        featuredEl.innerHTML = `<span class="oqs-pill green" style="margin-bottom:4px;">Destacado • ${esc(featured.fecha || "")}</span>
-          <h3 style="margin:0 0 4px 0; font-size:1.05rem;">${esc(featured.title || "")}</h3>
-          <p style="margin:0; font-size:0.9rem; color:var(--oasis-muted);">${esc(featured.texto || "")}</p>`;
+        featuredEl.innerHTML = `<span class="oqs-pill green" style="margin-bottom:4px;">Destacado • ${esc(featured.fecha || "")}</span><h3 style="margin:0 0 4px 0; font-size:1.05rem;">${esc(featured.title || "")}</h3><p style="margin:0; font-size:0.9rem; color:var(--oasis-muted);">${esc(featured.texto || "")}</p>`;
       } else if (featuredEl) {
         featuredEl.classList.remove("show");
       }
-
       if (!list.length) {
-        wrap.innerHTML = `<div class="oqs-card green" style="text-align:center; padding:48px 24px;">
-          <span class="oqs-pill green" style="margin:0 auto 12px auto;">Próximamente</span>
-          <h3>Próximamente</h3>
-          <p style="max-width:520px; margin:0 auto;">Todavía no hay novedades publicadas en esta sección. Seguinos en Instagram o unite al Canal de WhatsApp.</p>
-        </div>`;
+        wrap.innerHTML = `<div class="oqs-card green" style="text-align:center; padding:48px 24px;"><span class="oqs-pill green" style="margin:0 auto 12px auto;">Próximamente</span><h3>Próximamente</h3><p style="max-width:520px; margin:0 auto;">Todavía no hay novedades publicadas en esta sección. Seguinos en Instagram o unite al Canal de WhatsApp.</p></div>`;
         return;
       }
-
       const grid = document.createElement("div");
       grid.className = "oqs-grid-2";
       list.forEach((n, idx) => {
         const card = document.createElement("article");
         card.className = "oqs-card" + (idx % 2 === 1 ? " green" : "");
-        const top = document.createElement("div");
-        const pill = document.createElement("span");
-        pill.className = "oqs-pill" + (n.categoria === "Urgente" ? " amber" : (idx % 2 === 1 ? " green" : ""));
-        pill.textContent = `${n.categoria || "Comunicado"} • ${n.fecha || ""}`;
-        const h3 = document.createElement("h3");
-        h3.textContent = n.title || "";
-        const p = document.createElement("p");
-        p.textContent = n.texto || "";
-        top.append(pill, h3, p);
-        card.appendChild(top);
-
+        const pillCls = n.categoria === "Urgente" ? "amber" : (idx % 2 === 1 ? "green" : "");
+        card.innerHTML = `<div><span class="oqs-pill ${pillCls}">${esc(n.categoria || "Comunicado")} • ${esc(n.fecha || "")}</span><h3>${esc(n.title || "")}</h3><p>${esc(n.texto || "")}</p></div>`;
         if (n.link && /^https?:\/\//i.test(n.link)) {
           const a = document.createElement("a");
-          a.href = n.link;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.className = "oqs-btn oqs-btn-out-b oqs-btn-sm";
-          a.style.alignSelf = "flex-start";
-          a.textContent = "Abrir enlace ↗";
+          a.href = n.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.className = "oqs-btn oqs-btn-out-b oqs-btn-sm"; a.style.alignSelf = "flex-start"; a.textContent = "Abrir enlace ↗";
           card.appendChild(a);
         }
         grid.appendChild(card);
@@ -1142,59 +1299,102 @@
       wrap.appendChild(grid);
     }
 
-    // Modal flotante de edición (solo Presidencia 101 y Secretaría General 102)
+    // Modal flotante de edición
     const adminBackdrop = document.getElementById("oqs-admin-backdrop");
     const adminUser = document.getElementById("oqs-admin-user");
     const adminStatus = document.getElementById("oqs-admin-status");
 
     function getMemberId(session) {
       if (cd && typeof cd.getMemberId === "function") return cd.getMemberId(session);
-      if (!session) return NaN;
-      const m = session.member || session.user || session;
-      return Number(m.id ?? m.memberId ?? session.memberId);
+      const m = session?.member || session?.user || session || {};
+      return Number(m.id ?? m.memberId ?? session?.memberId);
     }
-
     function getMemberInfo(session) {
       if (cd && typeof cd.getMemberInfo === "function") return cd.getMemberInfo(session);
-      if (!session) return null;
-      return session.member || session.user || session;
+      return session?.member || session?.user || session || null;
     }
-
     function getPin(session) {
       if (cd && typeof cd.getPin === "function") return cd.getPin(session);
       return String(session?.pin || "").trim();
     }
-
     function canEdit(session) {
       if (cd && typeof cd.canEdit === "function") return cd.canEdit(EXEC_IDS, session);
       return EXEC_IDS.has(getMemberId(session));
     }
 
-    function closeAdminModal() {
-      if (adminBackdrop) adminBackdrop.classList.remove("show");
-    }
-
+    function closeAdminModal() { if (adminBackdrop) adminBackdrop.classList.remove("show"); }
     function openAdminModal() {
       const s = currentSession || (cd && typeof cd.getSession === "function" ? cd.getSession() : null);
-      if (!canEdit(s)) {
-        showToast("Solo Presidencia o Secretaría General pueden editar esta pestaña.");
-        return;
-      }
+      if (!canEdit(s)) { showToast("Solo Presidencia o Secretaría General pueden editar esta pestaña."); return; }
       currentSession = s;
       const info = getMemberInfo(s) || {};
       if (adminUser) adminUser.textContent = `${info.name || "Conducción"} • ${info.area || "Comisión Directiva"}`;
+      fillEditorForms();
       renderAdminLists();
       if (adminBackdrop) adminBackdrop.classList.add("show");
     }
 
-    window.OASIS_FORMULA_EDITOR = {
-      open: openAdminModal,
-      close: closeAdminModal
-    };
+    window.OASIS_FORMULA_EDITOR = { open: openAdminModal, close: closeAdminModal };
+
+    function fillEditorForms() {
+      const h = state.hero;
+      document.getElementById("oqs-ed-badge").value = h.badge || "";
+      document.getElementById("oqs-ed-office-mode").value = h.officeMode || "auto";
+      document.getElementById("oqs-ed-hero-title").value = h.title || "";
+      document.getElementById("oqs-ed-hero-sub").value = h.sub || "";
+      document.getElementById("oqs-ed-hero-lead").value = h.lead || "";
+      const b = h.btns || [];
+      document.getElementById("oqs-ed-b1-t").value = b[0]?.text || "";
+      document.getElementById("oqs-ed-b1-u").value = b[0]?.url || "";
+      document.getElementById("oqs-ed-b2-t").value = b[1]?.text || "";
+      document.getElementById("oqs-ed-b2-u").value = b[1]?.url || "";
+      document.getElementById("oqs-ed-b3-t").value = b[2]?.text || "";
+      document.getElementById("oqs-ed-b3-u").value = b[2]?.url || "";
+
+      const sh = state.sectionHead;
+      document.getElementById("oqs-ed-sec-eyebrow").value = sh.eyebrow || "";
+      document.getElementById("oqs-ed-sec-title").value = sh.title || "";
+      document.getElementById("oqs-ed-sec-subtitle").value = sh.subtitle || "";
+
+      const p = state.autoridades.presidencia;
+      document.getElementById("oqs-p-name").value = p.name || "";
+      document.getElementById("oqs-p-role").value = p.role || "";
+      document.getElementById("oqs-p-badge").value = p.badge || "";
+      document.getElementById("oqs-p-img").value = p.img || "";
+      document.getElementById("oqs-p-desc").value = p.desc || "";
+      document.getElementById("oqs-p-funcs").value = (p.funcs || []).join("\n");
+
+      const sg = state.autoridades.secgral;
+      document.getElementById("oqs-s-name").value = sg.name || "";
+      document.getElementById("oqs-s-role").value = sg.role || "";
+      document.getElementById("oqs-s-badge").value = sg.badge || "";
+      document.getElementById("oqs-s-img").value = sg.img || "";
+      document.getElementById("oqs-s-desc").value = sg.desc || "";
+      document.getElementById("oqs-s-funcs").value = (sg.funcs || []).join("\n");
+
+      const c = state.compromisos || [];
+      document.getElementById("oqs-c1-t").value = c[0]?.title || "";
+      document.getElementById("oqs-c1-d").value = c[0]?.desc || "";
+      document.getElementById("oqs-c2-t").value = c[1]?.title || "";
+      document.getElementById("oqs-c2-d").value = c[1]?.desc || "";
+      document.getElementById("oqs-c3-t").value = c[2]?.title || "";
+      document.getElementById("oqs-c3-d").value = c[2]?.desc || "";
+
+      document.getElementById("oqs-aviso-activo").checked = Boolean(state.aviso?.activo);
+      document.getElementById("oqs-aviso-texto").value = state.aviso?.texto || "";
+      document.getElementById("oqs-aviso-link").value = state.aviso?.link || "";
+
+      const co = state.contacto;
+      document.getElementById("oqs-co-campus").value = co.campus || "";
+      document.getElementById("oqs-co-mesa").value = co.mesa || "";
+      document.getElementById("oqs-co-buzon").value = co.buzon || "";
+      document.getElementById("oqs-co-wa").value = co.whatsapp || "";
+      document.getElementById("oqs-co-canal").value = co.canal || "";
+      document.getElementById("oqs-co-ig").value = co.instagram || "";
+    }
 
     function renderAdminLists() {
       if (!canEdit(currentSession)) return;
-
       const resList = document.getElementById("oqs-admin-list-res");
       resList.replaceChildren();
       state.resoluciones.forEach(r => {
@@ -1202,7 +1402,7 @@
         row.className = "oqs-admin-row";
         row.innerHTML = `<span><strong>${esc(r.title)}</strong> (${esc(r.fecha || "")} • ${esc(r.estado || "Vigente")})</span>`;
         const btns = document.createElement("div");
-        btns.style.display = "flex"; btns.style.gap = "6px";
+        btns.style.cssText = "display:flex; gap:6px;";
         const bEdit = document.createElement("button");
         bEdit.type = "button"; bEdit.className = "oqs-btn oqs-btn-out-g oqs-btn-sm"; bEdit.textContent = "Editar";
         bEdit.onclick = () => {
@@ -1231,7 +1431,7 @@
         row.className = "oqs-admin-row";
         row.innerHTML = `<span><strong>${esc(p.title)}</strong> (${esc(p.estado || "")})</span>`;
         const btns = document.createElement("div");
-        btns.style.display = "flex"; btns.style.gap = "6px";
+        btns.style.cssText = "display:flex; gap:6px;";
         const bEdit = document.createElement("button");
         bEdit.type = "button"; bEdit.className = "oqs-btn oqs-btn-out-g oqs-btn-sm"; bEdit.textContent = "Editar";
         bEdit.onclick = () => {
@@ -1257,7 +1457,7 @@
         row.className = "oqs-admin-row";
         row.innerHTML = `<span><strong>${esc(n.title)}</strong> (${esc(n.fecha || "")}${n.destacada ? " • Destacada" : ""})</span>`;
         const btns = document.createElement("div");
-        btns.style.display = "flex"; btns.style.gap = "6px";
+        btns.style.cssText = "display:flex; gap:6px;";
         const bEdit = document.createElement("button");
         bEdit.type = "button"; bEdit.className = "oqs-btn oqs-btn-out-g oqs-btn-sm"; bEdit.textContent = "Editar";
         bEdit.onclick = () => {
@@ -1276,52 +1476,42 @@
         row.appendChild(btns);
         novList.appendChild(row);
       });
-
-      document.getElementById("oqs-aviso-activo").checked = Boolean(state.aviso && state.aviso.activo);
-      document.getElementById("oqs-aviso-texto").value = (state.aviso && state.aviso.texto) || "";
-      document.getElementById("oqs-aviso-link").value = (state.aviso && state.aviso.link) || "";
     }
 
     function syncSessionUI(session) {
       currentSession = session || null;
-      if (!canEdit(currentSession)) {
-        closeAdminModal();
-      } else if (adminBackdrop && adminBackdrop.classList.contains("show")) {
-        renderAdminLists();
-      }
+      if (!canEdit(currentSession)) closeAdminModal();
+      else if (adminBackdrop && adminBackdrop.classList.contains("show")) { fillEditorForms(); renderAdminLists(); }
     }
 
-    if (cd && typeof cd.onSessionChange === "function") {
-      cd.onSessionChange((s) => syncSessionUI(s), { immediate: true });
-    } else {
-      syncSessionUI(null);
-    }
+    if (cd && typeof cd.onSessionChange === "function") cd.onSessionChange((s) => syncSessionUI(s), { immediate: true });
+    else syncSessionUI(null);
 
     window.addEventListener("oasis:open-formula-editor", openAdminModal);
-    window.addEventListener("oasis:open-page-editor", (e) => {
-      if (e.detail && e.detail.slug === "formula-ejecutiva") openAdminModal();
-    });
+    window.addEventListener("oasis:open-page-editor", (e) => { if (e.detail && e.detail.slug === "formula-ejecutiva") openAdminModal(); });
 
     document.getElementById("oqs-admin-close")?.addEventListener("click", closeAdminModal);
     document.getElementById("oqs-admin-close-btn")?.addEventListener("click", closeAdminModal);
     adminBackdrop?.addEventListener("click", (e) => { if (e.target === adminBackdrop) closeAdminModal(); });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeAdminModal();
-        closeModal();
-      }
-    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAdminModal(); closeModal(); } });
 
-    // Subpestañas del editor
+    const EDITOR_MAP = {
+      hero: "oqs-form-hero",
+      autoridades: "oqs-form-autoridades",
+      resoluciones: "oqs-form-res",
+      proyectos: "oqs-form-proy",
+      novedades: "oqs-form-nov",
+      aviso: "oqs-form-aviso",
+      contacto: "oqs-form-contacto"
+    };
     document.querySelectorAll("#oqs-admin-subtabs .oqs-subtab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#oqs-admin-subtabs .oqs-subtab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const ed = btn.dataset.editor;
-        document.getElementById("oqs-form-res").style.display = ed === "resoluciones" ? "" : "none";
-        document.getElementById("oqs-form-proy").style.display = ed === "proyectos" ? "" : "none";
-        document.getElementById("oqs-form-nov").style.display = ed === "novedades" ? "" : "none";
-        document.getElementById("oqs-form-aviso").style.display = ed === "aviso" ? "" : "none";
+        Object.entries(EDITOR_MAP).forEach(([k, id]) => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = k === btn.dataset.editor ? "" : "none";
+        });
       });
     });
 
@@ -1347,7 +1537,7 @@
           if (adminStatus) adminStatus.textContent = "Guardado ✓";
           showToast("Cambios guardados");
         } else {
-          if (adminStatus) adminStatus.textContent = data.error || "Guardado local (revisar API)";
+          if (adminStatus) adminStatus.textContent = data.error || "Guardado local";
           showToast("Guardado local en este navegador");
         }
       } catch (_) {
@@ -1357,12 +1547,63 @@
 
     function deleteItem(collection, id) {
       state[collection] = state[collection].filter(x => x.id !== id);
-      renderAll();
-      renderAdminLists();
+      renderAll(); renderAdminLists();
       persistFormula("delete_formula_item", { collection, id });
     }
 
-    // Submit Resoluciones
+    document.getElementById("oqs-form-hero").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.hero = {
+        ...state.hero,
+        badge: document.getElementById("oqs-ed-badge").value.trim(),
+        officeMode: document.getElementById("oqs-ed-office-mode").value,
+        title: document.getElementById("oqs-ed-hero-title").value.trim(),
+        sub: document.getElementById("oqs-ed-hero-sub").value.trim(),
+        lead: document.getElementById("oqs-ed-hero-lead").value.trim(),
+        btns: [
+          { text: document.getElementById("oqs-ed-b1-t").value.trim(), url: document.getElementById("oqs-ed-b1-u").value.trim(), style: "green" },
+          { text: document.getElementById("oqs-ed-b2-t").value.trim(), url: document.getElementById("oqs-ed-b2-u").value.trim(), style: "outline" },
+          { text: document.getElementById("oqs-ed-b3-t").value.trim(), url: document.getElementById("oqs-ed-b3-u").value.trim(), style: "soft" }
+        ]
+      };
+      renderHero();
+      persistFormula("save_formula");
+    });
+
+    document.getElementById("oqs-form-autoridades").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.sectionHead = {
+        eyebrow: document.getElementById("oqs-ed-sec-eyebrow").value.trim(),
+        title: document.getElementById("oqs-ed-sec-title").value.trim(),
+        subtitle: document.getElementById("oqs-ed-sec-subtitle").value.trim()
+      };
+      state.autoridades = {
+        presidencia: {
+          name: document.getElementById("oqs-p-name").value.trim(),
+          role: document.getElementById("oqs-p-role").value.trim(),
+          badge: document.getElementById("oqs-p-badge").value.trim(),
+          img: document.getElementById("oqs-p-img").value.trim(),
+          desc: document.getElementById("oqs-p-desc").value.trim(),
+          funcs: document.getElementById("oqs-p-funcs").value.split("\n").map(s => s.trim()).filter(Boolean)
+        },
+        secgral: {
+          name: document.getElementById("oqs-s-name").value.trim(),
+          role: document.getElementById("oqs-s-role").value.trim(),
+          badge: document.getElementById("oqs-s-badge").value.trim(),
+          img: document.getElementById("oqs-s-img").value.trim(),
+          desc: document.getElementById("oqs-s-desc").value.trim(),
+          funcs: document.getElementById("oqs-s-funcs").value.split("\n").map(s => s.trim()).filter(Boolean)
+        }
+      };
+      state.compromisos = [
+        { title: document.getElementById("oqs-c1-t").value.trim(), desc: document.getElementById("oqs-c1-d").value.trim(), color: "burgundy" },
+        { title: document.getElementById("oqs-c2-t").value.trim(), desc: document.getElementById("oqs-c2-d").value.trim(), color: "green" },
+        { title: document.getElementById("oqs-c3-t").value.trim(), desc: document.getElementById("oqs-c3-d").value.trim(), color: "burgundy" }
+      ];
+      renderAutoridades();
+      persistFormula("save_formula");
+    });
+
     document.getElementById("oqs-form-res").addEventListener("submit", (e) => {
       e.preventDefault();
       const id = document.getElementById("oqs-res-id").value || uid("res");
@@ -1383,11 +1624,8 @@
       renderAll(); renderAdminLists();
       persistFormula("save_formula_item", { collection: "resoluciones", item });
     });
-    document.getElementById("oqs-res-cancel").addEventListener("click", () => {
-      document.getElementById("oqs-form-res").reset(); document.getElementById("oqs-res-id").value = "";
-    });
+    document.getElementById("oqs-res-cancel").addEventListener("click", () => { document.getElementById("oqs-form-res").reset(); document.getElementById("oqs-res-id").value = ""; });
 
-    // Submit Proyectos
     document.getElementById("oqs-form-proy").addEventListener("submit", (e) => {
       e.preventDefault();
       const id = document.getElementById("oqs-proy-id").value || uid("proy");
@@ -1405,11 +1643,8 @@
       renderAll(); renderAdminLists();
       persistFormula("save_formula_item", { collection: "proyectos", item });
     });
-    document.getElementById("oqs-proy-cancel").addEventListener("click", () => {
-      document.getElementById("oqs-form-proy").reset(); document.getElementById("oqs-proy-id").value = "";
-    });
+    document.getElementById("oqs-proy-cancel").addEventListener("click", () => { document.getElementById("oqs-form-proy").reset(); document.getElementById("oqs-proy-id").value = ""; });
 
-    // Submit Novedades
     document.getElementById("oqs-form-nov").addEventListener("submit", (e) => {
       e.preventDefault();
       const id = document.getElementById("oqs-nov-id").value || uid("nov");
@@ -1430,11 +1665,8 @@
       renderAll(); renderAdminLists();
       persistFormula("save_formula_item", { collection: "novedades", item });
     });
-    document.getElementById("oqs-nov-cancel").addEventListener("click", () => {
-      document.getElementById("oqs-form-nov").reset(); document.getElementById("oqs-nov-id").value = "";
-    });
+    document.getElementById("oqs-nov-cancel").addEventListener("click", () => { document.getElementById("oqs-form-nov").reset(); document.getElementById("oqs-nov-id").value = ""; });
 
-    // Submit Aviso
     document.getElementById("oqs-form-aviso").addEventListener("submit", (e) => {
       e.preventDefault();
       state.aviso = {
@@ -1446,7 +1678,20 @@
       persistFormula("save_formula", { aviso: state.aviso });
     });
 
-    // Filtros Resoluciones
+    document.getElementById("oqs-form-contacto").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.contacto = {
+        campus: document.getElementById("oqs-co-campus").value.trim(),
+        mesa: document.getElementById("oqs-co-mesa").value.trim(),
+        buzon: document.getElementById("oqs-co-buzon").value.trim(),
+        whatsapp: document.getElementById("oqs-co-wa").value.trim(),
+        canal: document.getElementById("oqs-co-canal").value.trim(),
+        instagram: document.getElementById("oqs-co-ig").value.trim()
+      };
+      renderContacto();
+      persistFormula("save_formula");
+    });
+
     resSearchEl?.addEventListener("input", renderResoluciones);
     document.querySelectorAll("#oqs-res-filters .oqs-chip").forEach(chip => {
       chip.addEventListener("click", () => {
@@ -1458,10 +1703,13 @@
     });
 
     function renderAll() {
+      renderHero();
       renderAviso();
+      renderAutoridades();
       renderResoluciones();
       renderProyectos();
       renderNovedades();
+      renderContacto();
     }
 
     async function fetchFormula() {
@@ -1470,30 +1718,17 @@
         if (!res.ok) return;
         const json = await res.json();
         const payload = json && (json.data || json);
-        if (json && json.ok !== false && payload && (Array.isArray(payload.resoluciones) || Array.isArray(payload.proyectos) || Array.isArray(payload.novedades))) {
-          state = {
-            resoluciones: Array.isArray(payload.resoluciones) && payload.resoluciones.length ? payload.resoluciones : SEED_RESOLUCIONES.slice(),
-            proyectos: Array.isArray(payload.proyectos) ? payload.proyectos : [],
-            novedades: Array.isArray(payload.novedades) ? payload.novedades : [],
-            aviso: payload.aviso || { activo: false, texto: "", link: "" }
-          };
+        if (json && json.ok !== false && payload) {
+          state = mergeState(payload);
           renderAll();
-          renderAdminLists();
+          if (adminBackdrop && adminBackdrop.classList.contains("show")) { fillEditorForms(); renderAdminLists(); }
         }
       } catch (_) {}
     }
 
-    // Carga local inicial + fetch API
     try {
       const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (cached && typeof cached === "object") {
-        state = {
-          resoluciones: Array.isArray(cached.resoluciones) && cached.resoluciones.length ? cached.resoluciones : SEED_RESOLUCIONES.slice(),
-          proyectos: Array.isArray(cached.proyectos) ? cached.proyectos : [],
-          novedades: Array.isArray(cached.novedades) ? cached.novedades : [],
-          aviso: cached.aviso || { activo: false, texto: "", link: "" }
-        };
-      }
+      if (cached && typeof cached === "object") state = mergeState(cached);
     } catch (_) {}
 
     renderAll();
