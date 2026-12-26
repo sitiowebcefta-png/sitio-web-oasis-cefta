@@ -342,7 +342,7 @@
     border-top: 5px solid var(--oasis-burgundy);
     border-radius: 20px;
     width: 100%;
-    max-width: 720px;
+    max-width: 780px;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
@@ -386,7 +386,7 @@
   }
   .odel-modal-bg.open { display: flex; }
   .odel-modal {
-    width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+    width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
     background: #fff; border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
     padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: left;
   }
@@ -397,7 +397,12 @@
     font-family: inherit; font-size: 0.9rem; background: #f9fafb;
   }
   .odel-field:focus { outline: none; border-color: var(--oasis-burgundy); background: #fff; }
+  .odel-modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .odel-modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+  .odel-modal-sec {
+    background: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-top: 12px;
+  }
+  .odel-modal-sec-title { font-size: 0.82rem; font-weight: 800; color: var(--oasis-burgundy); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
 
   /* TOAST */
   .odel-toast {
@@ -419,7 +424,7 @@
     .odel-step { text-align: left; }
   }
   @media (max-width: 640px) {
-    .odel-grid-4, .odel-grid-3, .odel-grid-2, .odel-cd-body { grid-template-columns: 1fr; }
+    .odel-grid-4, .odel-grid-3, .odel-grid-2, .odel-cd-body, .odel-modal-grid { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -428,7 +433,7 @@
   <div class="odel-plenaria-banner" id="odel-plenaria-banner">
     <div class="odel-plenaria-inner">
       <div>
-        <span class="odel-plenaria-badge">Próxima plenaria</span>
+        <span class="odel-plenaria-badge" id="odel-plenaria-badge">Próxima plenaria</span>
         <strong id="odel-plenaria-text"></strong>
       </div>
       <a href="#" id="odel-plenaria-link" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-burgundy odel-btn-sm" style="display:none;">Ver temario / Link</a>
@@ -441,39 +446,35 @@
       <div class="odel-hero-grid">
         <div>
           <div class="odel-badges">
-            <span class="odel-badge">Representación de base • CEFTA</span>
+            <span class="odel-badge" id="odel-hero-badge">Representación de base • CEFTA</span>
             <a href="calendario-de-oficina.html" class="odel-live-pill">
               <span class="odel-dot" id="odel-dot"></span>
               <span id="odel-dot-txt">Ver horarios de oficina</span>
             </a>
           </div>
-          <h1>Cuerpo de Delegados</h1>
-          <p class="odel-hero-sub">Voz de aula, nexo democrático de las comisiones y articulación directa con la Comisión Directiva</p>
-          <p class="odel-hero-lead">
+          <h1 id="odel-hero-title">Cuerpo de Delegados</h1>
+          <p class="odel-hero-sub" id="odel-hero-sub">Voz de aula, nexo democrático de las comisiones y articulación directa con la Comisión Directiva</p>
+          <p class="odel-hero-lead" id="odel-hero-lead">
             Órgano soberano de representación de base de la Facultad de Turismo y Ambiente (UPC). Integra a los representantes titulares y suplentes elegidos democráticamente en cada curso para canalizar problemáticas de aula, fiscalizar la gestión gremial y fortalecer el cogobierno universitario.
           </p>
 
           <div class="odel-wa-strip">
-            <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
+            <span>📱 <strong>WhatsApp:</strong> <span id="odel-wa-top-text">+54 9 351 786-8570</span></span>
             <button type="button" class="odel-wa-copy" id="odel-copy-wa-top">Copiar número</button>
           </div>
 
           <div class="odel-hero-btns">
-            <a href="#convocatoria-elecciones" class="odel-btn odel-btn-green">Próximas elecciones de delegados</a>
-            <a href="#padron-delegados" class="odel-btn odel-btn-white-out">Ver padrón</a>
+            <a href="#convocatoria-elecciones" id="odel-hero-btn1" class="odel-btn odel-btn-green">Próximas elecciones de delegados</a>
+            <a href="#padron-delegados" id="odel-hero-btn2" class="odel-btn odel-btn-white-out">Ver padrón</a>
           </div>
         </div>
 
         <!-- TARJETA RESUMEN -->
         <div class="odel-hero-box">
           <span class="odel-hero-box-tag" id="odel-hero-tag">Elecciones próximamente</span>
-          <h3>Representación por comisión</h3>
-          <p>Al inicio del ciclo lectivo se convoca a votación en las aulas de toda la FTA.</p>
-          <ul class="odel-hero-items">
-            <li><strong>1 Titular + 1 Suplente</strong> por curso o comisión (mandato de 1 año lectivo).</li>
-            <li><strong>Plenaria mensual</strong> ordinaria y convocatorias extraordinarias.</li>
-            <li><strong>Voz y voto</strong> para elevar petitorios y defender cursados.</li>
-          </ul>
+          <h3 id="odel-hero-box-title">Representación por comisión</h3>
+          <p id="odel-hero-box-desc">Al inicio del ciclo lectivo se convoca a votación en las aulas de toda la FTA.</p>
+          <ul class="odel-hero-items" id="odel-hero-box-items"></ul>
         </div>
       </div>
     </div>
@@ -488,28 +489,7 @@
   <!-- INDICADORES -->
   <section class="odel-sec odel-sec-white">
     <div class="odel-container">
-      <div class="odel-grid-4 odel-reveal">
-        <div class="odel-kpi-card">
-          <div class="odel-kpi-icon">🗳️</div>
-          <div class="odel-kpi-val">Elección de aula</div>
-          <div class="odel-kpi-lbl">Voto directo por comisión y turno</div>
-        </div>
-        <div class="odel-kpi-card">
-          <div class="odel-kpi-icon green">📜</div>
-          <div class="odel-kpi-val">Arts. 13º al 19º</div>
-          <div class="odel-kpi-lbl">Marco estatutario y atribuciones</div>
-        </div>
-        <div class="odel-kpi-card">
-          <div class="odel-kpi-icon">🗣️</div>
-          <div class="odel-kpi-val">Voz y voto</div>
-          <div class="odel-kpi-lbl">Plenarias periódicas de delegados</div>
-        </div>
-        <div class="odel-kpi-card">
-          <div class="odel-kpi-icon green">🤝</div>
-          <div class="odel-kpi-val">Nexo directo</div>
-          <div class="odel-kpi-lbl">Articulación con la Comisión Directiva</div>
-        </div>
-      </div>
+      <div class="odel-grid-4 odel-reveal" id="odel-kpis-grid"></div>
     </div>
   </section>
 
@@ -530,7 +510,7 @@
         </div>
 
         <div class="odel-steps">
-          <strong style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--oasis-text);">Cronograma electoral de aula</strong>
+          <strong id="odel-steps-title" style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--oasis-text);">Cronograma electoral de aula</strong>
           <div id="odel-steps-list" style="display:flex; flex-direction:column; gap:12px;"></div>
         </div>
       </div>
@@ -541,9 +521,9 @@
   <section class="odel-sec odel-sec-white" id="padron-delegados">
     <div class="odel-container">
       <div class="odel-head odel-reveal">
-        <span class="odel-eyebrow green">Representación vigente</span>
-        <h2 class="odel-title">Padrón de Delegados/as</h2>
-        <p class="odel-sub">Filtrá por carrera o turno para conocer quiénes representan a tu comisión.</p>
+        <span class="odel-eyebrow green" id="odel-padron-eyebrow">Representación vigente</span>
+        <h2 class="odel-title" id="odel-padron-title">Padrón de Delegados/as</h2>
+        <p class="odel-sub" id="odel-padron-sub">Filtrá por carrera o turno para conocer quiénes representan a tu comisión.</p>
       </div>
 
       <div class="odel-filters odel-reveal">
@@ -567,53 +547,22 @@
   <section class="odel-sec odel-sec-soft" id="marco-estatutario">
     <div class="odel-container">
       <div class="odel-head odel-reveal">
-        <span class="odel-eyebrow">Estatuto orgánico del CEFTA</span>
-        <h2 class="odel-title">Marco estatutario y rol del delegado/a</h2>
-        <p class="odel-sub">Alterná entre los artículos que regulan el Cuerpo y las tareas concretas que se asumen en el aula.</p>
+        <span class="odel-eyebrow" id="odel-marco-eyebrow">Estatuto orgánico del CEFTA</span>
+        <h2 class="odel-title" id="odel-marco-title">Marco estatutario y rol del delegado/a</h2>
+        <p class="odel-sub" id="odel-marco-sub">Alterná entre los artículos que regulan el Cuerpo y las tareas concretas que se asumen en el aula.</p>
       </div>
 
       <div class="odel-tabs odel-reveal" id="odel-tabs">
-        <button type="button" class="odel-tab active" data-tab="estatuto">Arts. 13º al 19º del Estatuto</button>
-        <button type="button" class="odel-tab" data-tab="rol">Práctica en el aula y plenarias</button>
+        <button type="button" class="odel-tab active" data-tab="estatuto" id="odel-tab-estatuto">Arts. 13º al 19º del Estatuto</button>
+        <button type="button" class="odel-tab" data-tab="rol" id="odel-tab-rol">Práctica en el aula y plenarias</button>
       </div>
 
       <div class="odel-panel active odel-reveal" id="panel-estatuto">
-        <div class="odel-grid-3">
-          <div class="odel-card">
-            <div>
-              <div class="odel-icon-circle">🪪</div>
-              <h3>Composición (Art. 13º y 14º)</h3>
-              <p>Cada curso o comisión elige un (1) delegado titular y un (1) suplente. El mandato dura un año lectivo y garantiza la presencia de todas las carreras y turnos.</p>
-            </div>
-          </div>
-          <div class="odel-card green">
-            <div>
-              <div class="odel-icon-circle">💬</div>
-              <h3>Atribuciones y deberes (Art. 15º y 16º)</h3>
-              <p>Peticionar ante la Comisión Directiva, elevar inquietudes académicas, difundir comunicados en el aula y asistir con voz y voto a las reuniones del Cuerpo.</p>
-            </div>
-          </div>
-          <div class="odel-card">
-            <div>
-              <div class="odel-icon-circle">⚖️</div>
-              <h3>Sesiones y precedencia (Art. 17º al 19º)</h3>
-              <p>Sesiona ordinariamente una vez al mes y de forma extraordinaria cuando se convoque. Es presidido por Secretaría General, luego Presidencia y en tercer término Asuntos Estudiantiles.</p>
-            </div>
-          </div>
-        </div>
+        <div class="odel-grid-3" id="odel-estatuto-grid"></div>
       </div>
 
       <div class="odel-panel" id="panel-rol">
-        <div class="odel-grid-2">
-          <div class="odel-card left-b">
-            <h3>📚 Canalización de cursados</h3>
-            <p>Releva cambios de horarios, aulas, mesas de examen o dificultades de cursado y los eleva de forma ordenada al Centro.</p>
-          </div>
-          <div class="odel-card left-g">
-            <h3>📢 Comunicación bidireccional</h3>
-            <p>Lleva las novedades, becas, asambleas y resoluciones del CEFTA al grupo de curso y devuelve la postura del aula en plenaria.</p>
-          </div>
-        </div>
+        <div class="odel-grid-2" id="odel-rol-grid"></div>
       </div>
     </div>
   </section>
@@ -622,9 +571,9 @@
   <section class="odel-sec odel-sec-white">
     <div class="odel-container">
       <div class="odel-head odel-reveal">
-        <span class="odel-eyebrow green">Dudas rápidas</span>
-        <h2 class="odel-title">Preguntas frecuentes</h2>
-        <p class="odel-sub">Buscá o desplegá respuestas sobre las próximas elecciones y el trabajo de delegados/as.</p>
+        <span class="odel-eyebrow green" id="odel-faq-eyebrow">Dudas rápidas</span>
+        <h2 class="odel-title" id="odel-faq-title">Preguntas frecuentes</h2>
+        <p class="odel-sub" id="odel-faq-sub">Buscá o desplegá respuestas sobre las próximas elecciones y el trabajo de delegados/as.</p>
       </div>
 
       <div class="odel-faq-search odel-reveal">
@@ -641,31 +590,27 @@
     <div class="odel-container">
       <div class="odel-dark-grid odel-reveal">
         <div>
-          <span class="odel-badge" style="margin-bottom:12px;">Normativa de base</span>
-          <h2 class="odel-title" style="color:#fff;">Estatuto, actas y petitorios</h2>
-          <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
+          <span class="odel-badge" id="odel-norm-badge" style="margin-bottom:12px;">Normativa de base</span>
+          <h2 class="odel-title" id="odel-norm-title" style="color:#fff;">Estatuto, actas y petitorios</h2>
+          <p id="odel-norm-desc" style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
             Consultá el marco normativo del CEFTA, revisá el Libro de Actas digital o elevá el informe de tu comisión.
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-white-out">Estatuto del CEFTA</a>
-            <a href="https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-white-out">Libro de Actas digital</a>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-white-out">Solicitud de actas</a>
-          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;" id="odel-norm-links"></div>
           <p style="margin:0 0 6px 0; font-size:0.9rem; color:#fff;">
-            📍 <strong>Oficina gremial:</strong> FTA (Av. Cárcano 3590).
+            📍 <strong>Oficina gremial:</strong> <span id="odel-norm-addr">FTA (Av. Cárcano 3590).</span>
             <button type="button" class="odel-copy-link" id="odel-copy-addr">Copiar dirección</button>
           </p>
           <p style="margin:0; font-size:0.9rem; color:#fff;">
-            📱 <strong>WhatsApp:</strong> +54 9 351 786-8570
+            📱 <strong>WhatsApp:</strong> <span id="odel-wa-bot-text">+54 9 351 786-8570</span>
             <button type="button" class="odel-copy-link" id="odel-copy-wa-bot">Copiar número</button>
           </p>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-burgundy" style="padding:14px 20px;">Elevá tu petitorio (Buzón FTA)</a>
+          <a href="#" id="odel-norm-cta" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-burgundy" style="padding:14px 20px;">Elevá tu petitorio (Buzón FTA)</a>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="asamblea-general.html" class="odel-btn odel-btn-green" style="flex:1;">Asamblea General</a>
-            <a href="formula-ejecutiva.html" class="odel-btn odel-btn-white-out" style="flex:1;">Secretarías</a>
+            <a href="asamblea-general.html" id="odel-norm-btn2" class="odel-btn odel-btn-green" style="flex:1;">Asamblea General</a>
+            <a href="formula-ejecutiva.html" id="odel-norm-btn3" class="odel-btn odel-btn-white-out" style="flex:1;">Secretarías</a>
           </div>
         </div>
       </div>
@@ -678,7 +623,7 @@
       <div class="odel-cd-head">
         <div>
           <span class="odel-cd-tag">Modo Edición CD</span>
-          <strong style="margin-left:8px;" id="odel-cd-title">Cuerpo de Delegados</strong>
+          <strong style="margin-left:8px;" id="odel-cd-title">Cuerpo de Delegados (Edición Total)</strong>
           <div style="font-size:0.8rem; color:var(--oasis-muted); margin-top:2px;" id="odel-cd-user"></div>
         </div>
         <button type="button" class="odel-cd-close" id="odel-cd-close" aria-label="Cerrar panel de edición">×</button>
@@ -686,20 +631,44 @@
 
       <div class="odel-cd-body">
         <button type="button" class="odel-cd-action-card" id="odel-edit-plenaria">
-          <strong>📣 Editar plenaria</strong>
-          <span>Activá o editá el banner de próxima plenaria y su enlace.</span>
+          <strong>📣 Banner de plenaria</strong>
+          <span>Activá o editá el aviso superior, badge, texto y botón.</span>
+        </button>
+        <button type="button" class="odel-cd-action-card" id="odel-edit-hero">
+          <strong>🎯 Hero y tarjeta resumen</strong>
+          <span>Editá badge, título, subtítulo, lead, botones y resumen lateral.</span>
+        </button>
+        <button type="button" class="odel-cd-action-card" id="odel-edit-kpis">
+          <strong>📊 Indicadores (KPIs)</strong>
+          <span>Modificá los 4 indicadores (ícono, valor y descripción).</span>
         </button>
         <button type="button" class="odel-cd-action-card" id="odel-edit-elecciones">
-          <strong>🗳️ Editar convocatoria</strong>
-          <span>Cambiá el estado electoral, textos y cronograma de aula.</span>
+          <strong>🗳️ Convocatoria electoral</strong>
+          <span>Cambiá estado, textos, botón, título y pasos del cronograma.</span>
+        </button>
+        <button type="button" class="odel-cd-action-card" id="odel-edit-padron-head">
+          <strong>🗂️ Encabezado Padrón</strong>
+          <span>Editá eyebrow, título, subtítulo y buscador del padrón.</span>
         </button>
         <button type="button" class="odel-cd-action-card" id="odel-add-delegate">
           <strong>+ Agregar delegado</strong>
           <span>Cargá una nueva comisión con titular y suplente al padrón.</span>
         </button>
+        <button type="button" class="odel-cd-action-card" id="odel-edit-marco">
+          <strong>📜 Marco estatutario y rol</strong>
+          <span>Editá títulos, pestañas y las 5 tarjetas de Estatuto y Rol.</span>
+        </button>
+        <button type="button" class="odel-cd-action-card" id="odel-edit-faq-head">
+          <strong>❓ Encabezado FAQs</strong>
+          <span>Editá eyebrow, título, subtítulo y placeholder del buscador.</span>
+        </button>
         <button type="button" class="odel-cd-action-card" id="odel-add-faq">
           <strong>+ Agregar FAQ</strong>
           <span>Sumá una nueva pregunta frecuente al buscador.</span>
+        </button>
+        <button type="button" class="odel-cd-action-card" id="odel-edit-normativa">
+          <strong>🏛️ Normativa y contacto</strong>
+          <span>Editá textos, links de Estatuto/Actas, dirección, WhatsApp y botones.</span>
         </button>
       </div>
 
@@ -736,21 +705,49 @@
     const DELEGADOS_STORAGE_KEY = "oasis_delegados_v1";
     const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
     const INICIO_STORAGE_KEY = "oasis_inicio_v1";
-    const WHATSAPP_NUMBER = "+54 9 351 786-8570";
     const ALLOWED_EDITORS = [101, 102, 103];
 
     const DEFAULT_STATE = {
       plenaria: {
         active: false,
+        badge: "Próxima plenaria",
         text: "Viernes 18:00 hs — Aula Magna FTA. Temario: calendario de mesas y reclamos de cursado.",
+        btnLabel: "Ver temario / Link",
         link: ""
       },
+      hero: {
+        badge: "Representación de base • CEFTA",
+        title: "Cuerpo de Delegados",
+        sub: "Voz de aula, nexo democrático de las comisiones y articulación directa con la Comisión Directiva",
+        lead: "Órgano soberano de representación de base de la Facultad de Turismo y Ambiente (UPC). Integra a los representantes titulares y suplentes elegidos democráticamente en cada curso para canalizar problemáticas de aula, fiscalizar la gestión gremial y fortalecer el cogobierno universitario.",
+        whatsapp: "+54 9 351 786-8570",
+        btn1Text: "Próximas elecciones de delegados",
+        btn1Url: "#convocatoria-elecciones",
+        btn2Text: "Ver padrón",
+        btn2Url: "#padron-delegados",
+        boxTag: "Elecciones próximamente",
+        boxTitle: "Representación por comisión",
+        boxDesc: "Al inicio del ciclo lectivo se convoca a votación en las aulas de toda la FTA.",
+        boxItems: [
+          "1 Titular + 1 Suplente por curso o comisión (mandato de 1 año lectivo).",
+          "Plenaria mensual ordinaria y convocatorias extraordinarias.",
+          "Voz y voto para elevar petitorios y defender cursados."
+        ]
+      },
+      kpis: [
+        { icon: "🗳️", val: "Elección de aula", lbl: "Voto directo por comisión y turno", color: "burgundy" },
+        { icon: "📜", val: "Arts. 13º al 19º", lbl: "Marco estatutario y atribuciones", color: "green" },
+        { icon: "🗣️", val: "Voz y voto", lbl: "Plenarias periódicas de delegados", color: "burgundy" },
+        { icon: "🤝", val: "Nexo directo", lbl: "Articulación con la Comisión Directiva", color: "green" }
+      ],
       elecciones: {
         status: "proximamente",
         title: "Convocatoria a elección de delegados/as",
         desc1: "Las elecciones de delegados/as se realizan próximamente al inicio del ciclo lectivo, coordinadas por la Secretaría de Asuntos Estudiantiles y la Secretaría General en las aulas de la FTA.",
         desc2: "La votación es directa y secreta entre estudiantes regulares de cada curso. Quienes resulten electos asumen el compromiso de asistir a las plenarias y defender los reclamos de su comisión.",
+        btnText: "Postular mi comisión o consultar cronograma →",
         link: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
+        stepsTitle: "Cronograma electoral de aula",
         steps: [
           "Apertura de padrones y difusión de requisitos estatutarios en aulas.",
           "Postulación voluntaria de estudiantes titulares y suplentes.",
@@ -758,7 +755,35 @@
           "Firma del acta de proclamación y entrega de credenciales gremiales."
         ]
       },
+      padronHead: {
+        eyebrow: "Representación vigente",
+        title: "Padrón de Delegados/as",
+        sub: "Filtrá por carrera o turno para conocer quiénes representan a tu comisión.",
+        searchPlaceholder: "Buscar por nombre o comisión..."
+      },
       padron: [],
+      marco: {
+        eyebrow: "Estatuto orgánico del CEFTA",
+        title: "Marco estatutario y rol del delegado/a",
+        sub: "Alterná entre los artículos que regulan el Cuerpo y las tareas concretas que se asumen en el aula.",
+        tab1: "Arts. 13º al 19º del Estatuto",
+        tab2: "Práctica en el aula y plenarias",
+        estatutoCards: [
+          { icon: "🪪", title: "Composición (Art. 13º y 14º)", desc: "Cada curso o comisión elige un (1) delegado titular y un (1) suplente. El mandato dura un año lectivo y garantiza la presencia de todas las carreras y turnos.", color: "burgundy" },
+          { icon: "💬", title: "Atribuciones y deberes (Art. 15º y 16º)", desc: "Peticionar ante la Comisión Directiva, elevar inquietudes académicas, difundir comunicados en el aula y asistir con voz y voto a las reuniones del Cuerpo.", color: "green" },
+          { icon: "⚖️", title: "Sesiones y precedencia (Art. 17º al 19º)", desc: "Sesiona ordinariamente una vez al mes y de forma extraordinaria cuando se convoque. Es presidido por Secretaría General, luego Presidencia y en tercer término Asuntos Estudiantiles.", color: "burgundy" }
+        ],
+        rolCards: [
+          { title: "📚 Canalización de cursados", desc: "Releva cambios de horarios, aulas, mesas de examen o dificultades de cursado y los eleva de forma ordenada al Centro.", color: "burgundy" },
+          { title: "📢 Comunicación bidireccional", desc: "Lleva las novedades, becas, asambleas y resoluciones del CEFTA al grupo de curso y devuelve la postura del aula en plenaria.", color: "green" }
+        ]
+      },
+      faqHead: {
+        eyebrow: "Dudas rápidas",
+        title: "Preguntas frecuentes",
+        sub: "Buscá o desplegá respuestas sobre las próximas elecciones y el trabajo de delegados/as.",
+        searchPlaceholder: "Buscar pregunta (ej: postular, suplente, petitorio)..."
+      },
       faqs: [
         {
           q: "¿Cómo me postulo para las próximas elecciones de delegados/as?",
@@ -772,7 +797,26 @@
           q: "¿Cómo eleva un delegado un petitorio o acta de curso?",
           a: "Podés enviarlo a través del Buzón FTA o solicitar copia/registro en Solicitud de actas para que quede asentado y tratado por la Comisión Directiva."
         }
-      ]
+      ],
+      normativa: {
+        badge: "Normativa de base",
+        title: "Estatuto, actas y petitorios",
+        desc: "Consultá el marco normativo del CEFTA, revisá el Libro de Actas digital o elevá el informe de tu comisión.",
+        links: [
+          { label: "Estatuto del CEFTA", url: "https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" },
+          { label: "Libro de Actas digital", url: "https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" },
+          { label: "Solicitud de actas", url: "https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&ouid=114880313985043029218" }
+        ],
+        addressLabel: "FTA (Av. Cárcano 3590).",
+        addressCopy: "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba",
+        whatsapp: "+54 9 351 786-8570",
+        ctaText: "Elevá tu petitorio (Buzón FTA)",
+        ctaUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
+        btn2Text: "Asamblea General",
+        btn2Url: "asamblea-general.html",
+        btn3Text: "Secretarías",
+        btn3Url: "formula-ejecutiva.html"
+      }
     };
 
     const STATUS_META = {
@@ -821,6 +865,11 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function markUnsaved() {
+      const st = document.getElementById("odel-cd-status");
+      if (st) st.textContent = "Cambios sin guardar";
     }
 
     // ===== 1. ESTADO DE OFICINA EN VIVO =====
@@ -941,17 +990,22 @@
       } catch (_) {}
     }
 
-    // ===== 2. RENDER DE ESTADO =====
+    // ===== 2. RENDER DE ESTADO COMPLETO =====
     function renderAll() {
+      // Plenaria
+      const pl = state.plenaria || DEFAULT_STATE.plenaria;
       const pBanner = document.getElementById("odel-plenaria-banner");
+      const pBadge = document.getElementById("odel-plenaria-badge");
       const pText = document.getElementById("odel-plenaria-text");
       const pLink = document.getElementById("odel-plenaria-link");
       if (pBanner && pText) {
-        if (state.plenaria?.active && state.plenaria.text) {
+        if (pl.active && pl.text) {
           pBanner.classList.add("show");
-          pText.textContent = state.plenaria.text;
-          if (state.plenaria.link) {
-            pLink.href = state.plenaria.link;
+          if (pBadge) pBadge.textContent = pl.badge || "Próxima plenaria";
+          pText.textContent = pl.text;
+          if (pl.link) {
+            pLink.href = pl.link;
+            pLink.textContent = pl.btnLabel || "Ver temario / Link";
             pLink.style.display = "inline-flex";
           } else {
             pLink.style.display = "none";
@@ -961,11 +1015,42 @@
         }
       }
 
+      // Hero
+      const h = state.hero || DEFAULT_STATE.hero;
+      document.getElementById("odel-hero-badge").textContent = h.badge || "";
+      document.getElementById("odel-hero-title").textContent = h.title || "";
+      document.getElementById("odel-hero-sub").textContent = h.sub || "";
+      document.getElementById("odel-hero-lead").textContent = h.lead || "";
+      document.getElementById("odel-wa-top-text").textContent = h.whatsapp || "";
+      const b1 = document.getElementById("odel-hero-btn1");
+      const b2 = document.getElementById("odel-hero-btn2");
+      if (b1) { b1.textContent = h.btn1Text || ""; b1.href = h.btn1Url || "#"; }
+      if (b2) { b2.textContent = h.btn2Text || ""; b2.href = h.btn2Url || "#"; }
+
       const elec = state.elecciones || DEFAULT_STATE.elecciones;
       const meta = STATUS_META[elec.status] || STATUS_META.proximamente;
-      const heroTag = document.getElementById("odel-hero-tag");
+      document.getElementById("odel-hero-tag").textContent = h.boxTag || meta.heroTag;
+      document.getElementById("odel-hero-box-title").textContent = h.boxTitle || "";
+      document.getElementById("odel-hero-box-desc").textContent = h.boxDesc || "";
+      const boxUl = document.getElementById("odel-hero-box-items");
+      if (boxUl) {
+        boxUl.innerHTML = (h.boxItems || []).map(li => `<li>${esc(li)}</li>`).join("");
+      }
+
+      // KPIs
+      const kpiGrid = document.getElementById("odel-kpis-grid");
+      if (kpiGrid) {
+        kpiGrid.innerHTML = (state.kpis || []).map(k => `
+          <div class="odel-kpi-card">
+            <div class="odel-kpi-icon ${k.color === "green" ? "green" : ""}">${esc(k.icon)}</div>
+            <div class="odel-kpi-val">${esc(k.val)}</div>
+            <div class="odel-kpi-lbl">${esc(k.lbl)}</div>
+          </div>
+        `).join("");
+      }
+
+      // Convocatoria
       const elecPill = document.getElementById("odel-elec-pill");
-      if (heroTag) heroTag.textContent = meta.heroTag;
       if (elecPill) {
         elecPill.textContent = meta.pill;
         elecPill.className = "odel-pill " + meta.cls;
@@ -973,8 +1058,12 @@
       document.getElementById("odel-elec-title").textContent = elec.title || "";
       document.getElementById("odel-elec-desc1").textContent = elec.desc1 || "";
       document.getElementById("odel-elec-desc2").textContent = elec.desc2 || "";
-      document.getElementById("odel-elec-link").href = elec.link || "#";
-
+      const elecLink = document.getElementById("odel-elec-link");
+      if (elecLink) {
+        elecLink.href = elec.link || "#";
+        elecLink.textContent = elec.btnText || "Postular mi comisión →";
+      }
+      document.getElementById("odel-steps-title").textContent = elec.stepsTitle || "Cronograma electoral de aula";
       const stepsList = document.getElementById("odel-steps-list");
       if (stepsList) {
         stepsList.innerHTML = (elec.steps || []).map((st, idx) => `
@@ -984,6 +1073,71 @@
           </div>
         `).join("");
       }
+
+      // Padrón encabezado
+      const ph = state.padronHead || DEFAULT_STATE.padronHead;
+      document.getElementById("odel-padron-eyebrow").textContent = ph.eyebrow || "";
+      document.getElementById("odel-padron-title").textContent = ph.title || "";
+      document.getElementById("odel-padron-sub").textContent = ph.sub || "";
+      const pSearch = document.getElementById("odel-padron-search");
+      if (pSearch) pSearch.placeholder = ph.searchPlaceholder || "Buscar por nombre o comisión...";
+
+      // Marco estatutario y rol
+      const mc = state.marco || DEFAULT_STATE.marco;
+      document.getElementById("odel-marco-eyebrow").textContent = mc.eyebrow || "";
+      document.getElementById("odel-marco-title").textContent = mc.title || "";
+      document.getElementById("odel-marco-sub").textContent = mc.sub || "";
+      document.getElementById("odel-tab-estatuto").textContent = mc.tab1 || "";
+      document.getElementById("odel-tab-rol").textContent = mc.tab2 || "";
+      const eGrid = document.getElementById("odel-estatuto-grid");
+      if (eGrid) {
+        eGrid.innerHTML = (mc.estatutoCards || []).map(c => `
+          <div class="odel-card ${c.color === "green" ? "green" : ""}">
+            <div>
+              <div class="odel-icon-circle">${esc(c.icon)}</div>
+              <h3>${esc(c.title)}</h3>
+              <p>${esc(c.desc)}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+      const rGrid = document.getElementById("odel-rol-grid");
+      if (rGrid) {
+        rGrid.innerHTML = (mc.rolCards || []).map(c => `
+          <div class="odel-card ${c.color === "green" ? "left-g" : "left-b"}">
+            <h3>${esc(c.title)}</h3>
+            <p>${esc(c.desc)}</p>
+          </div>
+        `).join("");
+      }
+
+      // FAQ encabezado
+      const fh = state.faqHead || DEFAULT_STATE.faqHead;
+      document.getElementById("odel-faq-eyebrow").textContent = fh.eyebrow || "";
+      document.getElementById("odel-faq-title").textContent = fh.title || "";
+      document.getElementById("odel-faq-sub").textContent = fh.sub || "";
+      const fInput = document.getElementById("odel-faq-input");
+      if (fInput) fInput.placeholder = fh.searchPlaceholder || "Buscar pregunta...";
+
+      // Normativa y contacto
+      const nm = state.normativa || DEFAULT_STATE.normativa;
+      document.getElementById("odel-norm-badge").textContent = nm.badge || "";
+      document.getElementById("odel-norm-title").textContent = nm.title || "";
+      document.getElementById("odel-norm-desc").textContent = nm.desc || "";
+      const nl = document.getElementById("odel-norm-links");
+      if (nl) {
+        nl.innerHTML = (nm.links || []).map(l => `
+          <a href="${esc(l.url || "#")}" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-white-out">${esc(l.label)}</a>
+        `).join("");
+      }
+      document.getElementById("odel-norm-addr").textContent = nm.addressLabel || "";
+      document.getElementById("odel-wa-bot-text").textContent = nm.whatsapp || "";
+      const cta = document.getElementById("odel-norm-cta");
+      if (cta) { cta.textContent = nm.ctaText || ""; cta.href = nm.ctaUrl || "#"; }
+      const nb2 = document.getElementById("odel-norm-btn2");
+      if (nb2) { nb2.textContent = nm.btn2Text || ""; nb2.href = nm.btn2Url || "#"; }
+      const nb3 = document.getElementById("odel-norm-btn3");
+      if (nb3) { nb3.textContent = nm.btn3Text || ""; nb3.href = nm.btn3Url || "#"; }
 
       populateCareerFilter();
       renderPadron();
@@ -1055,9 +1209,8 @@
           btn.addEventListener("click", () => {
             state.padron.splice(Number(btn.dataset.delDel), 1);
             renderAll();
-            const st = document.getElementById("odel-cd-status");
-            if (st) st.textContent = "Cambios sin guardar";
-            showToast("Eliminado. Guardá desde el lápiz.");
+            markUnsaved();
+            showToast("Eliminado. Guardá desde el panel.");
           });
         });
       }
@@ -1105,9 +1258,8 @@
             e.stopPropagation();
             state.faqs.splice(Number(el.dataset.delFaq), 1);
             renderFaqs();
-            const st = document.getElementById("odel-cd-status");
-            if (st) st.textContent = "Cambios sin guardar";
-            showToast("FAQ eliminada. Guardá desde el lápiz.");
+            markUnsaved();
+            showToast("FAQ eliminada. Guardá desde el panel.");
           });
         });
       }
@@ -1118,9 +1270,36 @@
       if (!raw || typeof raw !== "object") return;
       state = {
         plenaria: { ...DEFAULT_STATE.plenaria, ...(raw.plenaria || {}) },
+        hero: {
+          ...DEFAULT_STATE.hero,
+          ...(raw.hero || {}),
+          boxItems: Array.isArray(raw.hero?.boxItems) && raw.hero.boxItems.length
+            ? raw.hero.boxItems
+            : DEFAULT_STATE.hero.boxItems
+        },
+        kpis: Array.isArray(raw.kpis) && raw.kpis.length ? raw.kpis : DEFAULT_STATE.kpis,
         elecciones: { ...DEFAULT_STATE.elecciones, ...(raw.elecciones || {}) },
+        padronHead: { ...DEFAULT_STATE.padronHead, ...(raw.padronHead || {}) },
         padron: Array.isArray(raw.padron) ? raw.padron : [],
-        faqs: Array.isArray(raw.faqs) && raw.faqs.length ? raw.faqs : DEFAULT_STATE.faqs
+        marco: {
+          ...DEFAULT_STATE.marco,
+          ...(raw.marco || {}),
+          estatutoCards: Array.isArray(raw.marco?.estatutoCards) && raw.marco.estatutoCards.length
+            ? raw.marco.estatutoCards
+            : DEFAULT_STATE.marco.estatutoCards,
+          rolCards: Array.isArray(raw.marco?.rolCards) && raw.marco.rolCards.length
+            ? raw.marco.rolCards
+            : DEFAULT_STATE.marco.rolCards
+        },
+        faqHead: { ...DEFAULT_STATE.faqHead, ...(raw.faqHead || {}) },
+        faqs: Array.isArray(raw.faqs) && raw.faqs.length ? raw.faqs : DEFAULT_STATE.faqs,
+        normativa: {
+          ...DEFAULT_STATE.normativa,
+          ...(raw.normativa || {}),
+          links: Array.isArray(raw.normativa?.links) && raw.normativa.links.length
+            ? raw.normativa.links
+            : DEFAULT_STATE.normativa.links
+        }
       };
     }
 
@@ -1181,7 +1360,7 @@
       }
     }
 
-    // ===== 4. MODALES HUB + FORMULARIOS =====
+    // ===== 4. MODALES HUB + FORMULARIOS DE EDICIÓN TOTAL =====
     const cdBackdrop = document.getElementById("odel-cd-backdrop");
     const cdUser = document.getElementById("odel-cd-user");
 
@@ -1204,10 +1383,7 @@
       if (cdBackdrop) cdBackdrop.classList.add("open");
     }
 
-    window.OASIS_DELEGADOS_EDITOR = {
-      open: openCdHub,
-      close: closeCdHub
-    };
+    window.OASIS_DELEGADOS_EDITOR = { open: openCdHub, close: closeCdHub };
 
     const modalBg = document.getElementById("odel-modal-bg");
     const modalTitle = document.getElementById("odel-modal-title");
@@ -1233,8 +1409,7 @@
     document.getElementById("odel-modal-ok").addEventListener("click", () => {
       if (modalSaveHandler) modalSaveHandler();
       closeModal();
-      const st = document.getElementById("odel-cd-status");
-      if (st) st.textContent = "Cambios sin guardar";
+      markUnsaved();
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -1245,28 +1420,138 @@
 
     function openPlenariaModal() {
       const p = state.plenaria || DEFAULT_STATE.plenaria;
-      openModal("Editar aviso de próxima plenaria", `
+      openModal("Editar banner de próxima plenaria", `
         <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem; margin-bottom:8px;">
-          <input type="checkbox" id="m-pl-active" ${p.active ? "checked" : ""}> Mostrar banner arriba del inicio
+          <input type="checkbox" id="m-pl-active" ${p.active ? "checked" : ""}> Mostrar banner arriba de la página
         </label>
-        <label class="odel-field-label">Texto del aviso (fecha, hora, lugar, temario)</label>
+        <label class="odel-field-label">Etiqueta (badge)</label>
+        <input id="m-pl-badge" class="odel-field" value="${esc(p.badge || "Próxima plenaria")}">
+        <label class="odel-field-label">Texto del aviso</label>
         <textarea id="m-pl-text" class="odel-field" rows="3">${esc(p.text)}</textarea>
-        <label class="odel-field-label">Link opcional (temario / Meet)</label>
-        <input id="m-pl-link" class="odel-field" value="${esc(p.link)}" placeholder="https://...">
+        <div class="odel-modal-grid">
+          <div>
+            <label class="odel-field-label">Texto del botón</label>
+            <input id="m-pl-btn" class="odel-field" value="${esc(p.btnLabel || "Ver temario / Link")}">
+          </div>
+          <div>
+            <label class="odel-field-label">Link opcional</label>
+            <input id="m-pl-link" class="odel-field" value="${esc(p.link)}" placeholder="https://...">
+          </div>
+        </div>
       `, () => {
         state.plenaria = {
           active: document.getElementById("m-pl-active").checked,
+          badge: document.getElementById("m-pl-badge").value.trim(),
           text: document.getElementById("m-pl-text").value.trim(),
+          btnLabel: document.getElementById("m-pl-btn").value.trim(),
           link: document.getElementById("m-pl-link").value.trim()
         };
         renderAll();
-        showToast("Aviso actualizado. Guardá desde el panel.");
+        showToast("Banner actualizado.");
+      });
+    }
+
+    function openHeroModal() {
+      const h = state.hero || DEFAULT_STATE.hero;
+      openModal("Editar Hero y tarjeta resumen", `
+        <label class="odel-field-label">Badge superior</label>
+        <input id="m-h-badge" class="odel-field" value="${esc(h.badge)}">
+        <label class="odel-field-label">Título principal</label>
+        <input id="m-h-title" class="odel-field" value="${esc(h.title)}">
+        <label class="odel-field-label">Subtítulo</label>
+        <input id="m-h-sub" class="odel-field" value="${esc(h.sub)}">
+        <label class="odel-field-label">Párrafo descriptivo</label>
+        <textarea id="m-h-lead" class="odel-field" rows="3">${esc(h.lead)}</textarea>
+        <label class="odel-field-label">WhatsApp visible</label>
+        <input id="m-h-wa" class="odel-field" value="${esc(h.whatsapp)}">
+        <div class="odel-modal-grid">
+          <div>
+            <label class="odel-field-label">Botón 1 (texto)</label>
+            <input id="m-h-b1t" class="odel-field" value="${esc(h.btn1Text)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Botón 1 (link)</label>
+            <input id="m-h-b1u" class="odel-field" value="${esc(h.btn1Url)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Botón 2 (texto)</label>
+            <input id="m-h-b2t" class="odel-field" value="${esc(h.btn2Text)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Botón 2 (link)</label>
+            <input id="m-h-b2u" class="odel-field" value="${esc(h.btn2Url)}">
+          </div>
+        </div>
+        <div class="odel-modal-sec">
+          <div class="odel-modal-sec-title">Tarjeta resumen lateral</div>
+          <label class="odel-field-label">Etiqueta verde</label>
+          <input id="m-h-btag" class="odel-field" value="${esc(h.boxTag)}">
+          <label class="odel-field-label">Título de la tarjeta</label>
+          <input id="m-h-btitle" class="odel-field" value="${esc(h.boxTitle)}">
+          <label class="odel-field-label">Descripción</label>
+          <textarea id="m-h-bdesc" class="odel-field" rows="2">${esc(h.boxDesc)}</textarea>
+          <label class="odel-field-label">Ítems (1 por línea)</label>
+          <textarea id="m-h-bitems" class="odel-field" rows="3">${esc((h.boxItems || []).join("\n"))}</textarea>
+        </div>
+      `, () => {
+        state.hero = {
+          badge: document.getElementById("m-h-badge").value.trim(),
+          title: document.getElementById("m-h-title").value.trim(),
+          sub: document.getElementById("m-h-sub").value.trim(),
+          lead: document.getElementById("m-h-lead").value.trim(),
+          whatsapp: document.getElementById("m-h-wa").value.trim(),
+          btn1Text: document.getElementById("m-h-b1t").value.trim(),
+          btn1Url: document.getElementById("m-h-b1u").value.trim(),
+          btn2Text: document.getElementById("m-h-b2t").value.trim(),
+          btn2Url: document.getElementById("m-h-b2u").value.trim(),
+          boxTag: document.getElementById("m-h-btag").value.trim(),
+          boxTitle: document.getElementById("m-h-btitle").value.trim(),
+          boxDesc: document.getElementById("m-h-bdesc").value.trim(),
+          boxItems: document.getElementById("m-h-bitems").value.split("\n").map(s => s.trim()).filter(Boolean)
+        };
+        renderAll();
+        showToast("Hero actualizado.");
+      });
+    }
+
+    function openKpisModal() {
+      const kpis = state.kpis || DEFAULT_STATE.kpis;
+      const html = kpis.map((k, i) => `
+        <div class="odel-modal-sec">
+          <div class="odel-modal-sec-title">Indicador ${i + 1}</div>
+          <div class="odel-modal-grid">
+            <div>
+              <label class="odel-field-label">Ícono (emoji)</label>
+              <input id="m-k-icon-${i}" class="odel-field" value="${esc(k.icon)}">
+            </div>
+            <div>
+              <label class="odel-field-label">Color</label>
+              <select id="m-k-col-${i}" class="odel-field">
+                <option value="burgundy" ${k.color !== "green" ? "selected" : ""}>Bordó</option>
+                <option value="green" ${k.color === "green" ? "selected" : ""}>Verde</option>
+              </select>
+            </div>
+          </div>
+          <label class="odel-field-label">Título / Valor</label>
+          <input id="m-k-val-${i}" class="odel-field" value="${esc(k.val)}">
+          <label class="odel-field-label">Descripción corta</label>
+          <input id="m-k-lbl-${i}" class="odel-field" value="${esc(k.lbl)}">
+        </div>
+      `).join("");
+      openModal("Editar indicadores (KPIs)", html, () => {
+        state.kpis = kpis.map((_, i) => ({
+          icon: document.getElementById(`m-k-icon-${i}`).value.trim() || "•",
+          color: document.getElementById(`m-k-col-${i}`).value,
+          val: document.getElementById(`m-k-val-${i}`).value.trim(),
+          lbl: document.getElementById(`m-k-lbl-${i}`).value.trim()
+        }));
+        renderAll();
+        showToast("Indicadores actualizados.");
       });
     }
 
     function openEleccionesModal() {
       const e = state.elecciones || DEFAULT_STATE.elecciones;
-      const steps = e.steps || ["", "", "", ""];
       openModal("Editar convocatoria electoral", `
         <label class="odel-field-label">Estado</label>
         <select id="m-el-status" class="odel-field">
@@ -1281,21 +1566,56 @@
         <textarea id="m-el-d1" class="odel-field" rows="2">${esc(e.desc1)}</textarea>
         <label class="odel-field-label">Párrafo 2</label>
         <textarea id="m-el-d2" class="odel-field" rows="2">${esc(e.desc2)}</textarea>
-        <label class="odel-field-label">Link del botón principal</label>
-        <input id="m-el-link" class="odel-field" value="${esc(e.link)}">
-        <label class="odel-field-label">Cronograma (1 paso por línea)</label>
-        <textarea id="m-el-steps" class="odel-field" rows="4">${esc(steps.join("\n"))}</textarea>
+        <div class="odel-modal-grid">
+          <div>
+            <label class="odel-field-label">Texto del botón</label>
+            <input id="m-el-btnt" class="odel-field" value="${esc(e.btnText || "")}">
+          </div>
+          <div>
+            <label class="odel-field-label">Link del botón</label>
+            <input id="m-el-link" class="odel-field" value="${esc(e.link)}">
+          </div>
+        </div>
+        <label class="odel-field-label">Título del cronograma</label>
+        <input id="m-el-sttitle" class="odel-field" value="${esc(e.stepsTitle || "Cronograma electoral de aula")}">
+        <label class="odel-field-label">Pasos del cronograma (1 por línea)</label>
+        <textarea id="m-el-steps" class="odel-field" rows="4">${esc((e.steps || []).join("\n"))}</textarea>
       `, () => {
         state.elecciones = {
           status: document.getElementById("m-el-status").value,
           title: document.getElementById("m-el-title").value.trim(),
           desc1: document.getElementById("m-el-d1").value.trim(),
           desc2: document.getElementById("m-el-d2").value.trim(),
+          btnText: document.getElementById("m-el-btnt").value.trim(),
           link: document.getElementById("m-el-link").value.trim(),
+          stepsTitle: document.getElementById("m-el-sttitle").value.trim(),
           steps: document.getElementById("m-el-steps").value.split("\n").map(s => s.trim()).filter(Boolean)
         };
         renderAll();
-        showToast("Convocatoria actualizada. Guardá desde el panel.");
+        showToast("Convocatoria actualizada.");
+      });
+    }
+
+    function openPadronHeadModal() {
+      const ph = state.padronHead || DEFAULT_STATE.padronHead;
+      openModal("Editar encabezado del Padrón", `
+        <label class="odel-field-label">Eyebrow</label>
+        <input id="m-ph-ey" class="odel-field" value="${esc(ph.eyebrow)}">
+        <label class="odel-field-label">Título</label>
+        <input id="m-ph-ti" class="odel-field" value="${esc(ph.title)}">
+        <label class="odel-field-label">Subtítulo</label>
+        <textarea id="m-ph-su" class="odel-field" rows="2">${esc(ph.sub)}</textarea>
+        <label class="odel-field-label">Placeholder del buscador</label>
+        <input id="m-ph-pl" class="odel-field" value="${esc(ph.searchPlaceholder)}">
+      `, () => {
+        state.padronHead = {
+          eyebrow: document.getElementById("m-ph-ey").value.trim(),
+          title: document.getElementById("m-ph-ti").value.trim(),
+          sub: document.getElementById("m-ph-su").value.trim(),
+          searchPlaceholder: document.getElementById("m-ph-pl").value.trim()
+        };
+        renderAll();
+        showToast("Encabezado actualizado.");
       });
     }
 
@@ -1327,7 +1647,113 @@
         if (idx >= 0) state.padron[idx] = next;
         else state.padron.push(next);
         renderAll();
-        showToast("Padrón actualizado. Guardá desde el panel.");
+        showToast("Padrón actualizado.");
+      });
+    }
+
+    function openMarcoModal() {
+      const m = state.marco || DEFAULT_STATE.marco;
+      const eCards = (m.estatutoCards || []).map((c, i) => `
+        <div class="odel-modal-sec">
+          <div class="odel-modal-sec-title">Tarjeta Estatuto ${i + 1}</div>
+          <div class="odel-modal-grid">
+            <div>
+              <label class="odel-field-label">Ícono (emoji)</label>
+              <input id="m-me-ic-${i}" class="odel-field" value="${esc(c.icon)}">
+            </div>
+            <div>
+              <label class="odel-field-label">Color</label>
+              <select id="m-me-co-${i}" class="odel-field">
+                <option value="burgundy" ${c.color !== "green" ? "selected" : ""}>Bordó</option>
+                <option value="green" ${c.color === "green" ? "selected" : ""}>Verde</option>
+              </select>
+            </div>
+          </div>
+          <label class="odel-field-label">Título</label>
+          <input id="m-me-ti-${i}" class="odel-field" value="${esc(c.title)}">
+          <label class="odel-field-label">Descripción</label>
+          <textarea id="m-me-de-${i}" class="odel-field" rows="2">${esc(c.desc)}</textarea>
+        </div>
+      `).join("");
+
+      const rCards = (m.rolCards || []).map((c, i) => `
+        <div class="odel-modal-sec">
+          <div class="odel-modal-sec-title">Tarjeta Rol ${i + 1}</div>
+          <label class="odel-field-label">Color borde</label>
+          <select id="m-mr-co-${i}" class="odel-field">
+            <option value="burgundy" ${c.color !== "green" ? "selected" : ""}>Bordó</option>
+            <option value="green" ${c.color === "green" ? "selected" : ""}>Verde</option>
+          </select>
+          <label class="odel-field-label">Título</label>
+          <input id="m-mr-ti-${i}" class="odel-field" value="${esc(c.title)}">
+          <label class="odel-field-label">Descripción</label>
+          <textarea id="m-mr-de-${i}" class="odel-field" rows="2">${esc(c.desc)}</textarea>
+        </div>
+      `).join("");
+
+      openModal("Editar Marco estatutario y rol", `
+        <label class="odel-field-label">Eyebrow</label>
+        <input id="m-mc-ey" class="odel-field" value="${esc(m.eyebrow)}">
+        <label class="odel-field-label">Título</label>
+        <input id="m-mc-ti" class="odel-field" value="${esc(m.title)}">
+        <label class="odel-field-label">Subtítulo</label>
+        <textarea id="m-mc-su" class="odel-field" rows="2">${esc(m.sub)}</textarea>
+        <div class="odel-modal-grid">
+          <div>
+            <label class="odel-field-label">Pestaña 1</label>
+            <input id="m-mc-t1" class="odel-field" value="${esc(m.tab1)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Pestaña 2</label>
+            <input id="m-mc-t2" class="odel-field" value="${esc(m.tab2)}">
+          </div>
+        </div>
+        ${eCards}
+        ${rCards}
+      `, () => {
+        state.marco = {
+          eyebrow: document.getElementById("m-mc-ey").value.trim(),
+          title: document.getElementById("m-mc-ti").value.trim(),
+          sub: document.getElementById("m-mc-su").value.trim(),
+          tab1: document.getElementById("m-mc-t1").value.trim(),
+          tab2: document.getElementById("m-mc-t2").value.trim(),
+          estatutoCards: (m.estatutoCards || []).map((_, i) => ({
+            icon: document.getElementById(`m-me-ic-${i}`).value.trim(),
+            color: document.getElementById(`m-me-co-${i}`).value,
+            title: document.getElementById(`m-me-ti-${i}`).value.trim(),
+            desc: document.getElementById(`m-me-de-${i}`).value.trim()
+          })),
+          rolCards: (m.rolCards || []).map((_, i) => ({
+            color: document.getElementById(`m-mr-co-${i}`).value,
+            title: document.getElementById(`m-mr-ti-${i}`).value.trim(),
+            desc: document.getElementById(`m-mr-de-${i}`).value.trim()
+          }))
+        };
+        renderAll();
+        showToast("Marco estatutario actualizado.");
+      });
+    }
+
+    function openFaqHeadModal() {
+      const fh = state.faqHead || DEFAULT_STATE.faqHead;
+      openModal("Editar encabezado de Preguntas Frecuentes", `
+        <label class="odel-field-label">Eyebrow</label>
+        <input id="m-fh-ey" class="odel-field" value="${esc(fh.eyebrow)}">
+        <label class="odel-field-label">Título</label>
+        <input id="m-fh-ti" class="odel-field" value="${esc(fh.title)}">
+        <label class="odel-field-label">Subtítulo</label>
+        <textarea id="m-fh-su" class="odel-field" rows="2">${esc(fh.sub)}</textarea>
+        <label class="odel-field-label">Placeholder del buscador</label>
+        <input id="m-fh-pl" class="odel-field" value="${esc(fh.searchPlaceholder)}">
+      `, () => {
+        state.faqHead = {
+          eyebrow: document.getElementById("m-fh-ey").value.trim(),
+          title: document.getElementById("m-fh-ti").value.trim(),
+          sub: document.getElementById("m-fh-su").value.trim(),
+          searchPlaceholder: document.getElementById("m-fh-pl").value.trim()
+        };
+        renderAll();
+        showToast("Encabezado FAQ actualizado.");
       });
     }
 
@@ -1345,14 +1771,108 @@
         if (idx >= 0) state.faqs[idx] = { q, a };
         else state.faqs.push({ q, a });
         renderFaqs();
-        showToast("FAQ actualizada. Guardá desde el panel.");
+        showToast("FAQ actualizada.");
+      });
+    }
+
+    function openNormativaModal() {
+      const n = state.normativa || DEFAULT_STATE.normativa;
+      const linksHtml = (n.links || []).map((l, i) => `
+        <div class="odel-modal-grid">
+          <div>
+            <label class="odel-field-label">Botón normativa ${i + 1} (texto)</label>
+            <input id="m-nl-lbl-${i}" class="odel-field" value="${esc(l.label)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Botón normativa ${i + 1} (URL)</label>
+            <input id="m-nl-url-${i}" class="odel-field" value="${esc(l.url)}">
+          </div>
+        </div>
+      `).join("");
+
+      openModal("Editar Normativa y contacto", `
+        <label class="odel-field-label">Badge</label>
+        <input id="m-n-badge" class="odel-field" value="${esc(n.badge)}">
+        <label class="odel-field-label">Título</label>
+        <input id="m-n-title" class="odel-field" value="${esc(n.title)}">
+        <label class="odel-field-label">Descripción</label>
+        <textarea id="m-n-desc" class="odel-field" rows="2">${esc(n.desc)}</textarea>
+        <div class="odel-modal-sec">
+          <div class="odel-modal-sec-title">Enlaces de normativa</div>
+          ${linksHtml}
+        </div>
+        <div class="odel-modal-grid">
+          <div>
+            <label class="odel-field-label">Dirección visible</label>
+            <input id="m-n-addrl" class="odel-field" value="${esc(n.addressLabel)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Dirección a copiar</label>
+            <input id="m-n-addrc" class="odel-field" value="${esc(n.addressCopy)}">
+          </div>
+        </div>
+        <label class="odel-field-label">WhatsApp</label>
+        <input id="m-n-wa" class="odel-field" value="${esc(n.whatsapp)}">
+        <div class="odel-modal-grid">
+          <div>
+            <label class="odel-field-label">Botón principal (texto)</label>
+            <input id="m-n-ctat" class="odel-field" value="${esc(n.ctaText)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Botón principal (URL)</label>
+            <input id="m-n-ctau" class="odel-field" value="${esc(n.ctaUrl)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Botón 2 (texto)</label>
+            <input id="m-n-b2t" class="odel-field" value="${esc(n.btn2Text)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Botón 2 (URL)</label>
+            <input id="m-n-b2u" class="odel-field" value="${esc(n.btn2Url)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Botón 3 (texto)</label>
+            <input id="m-n-b3t" class="odel-field" value="${esc(n.btn3Text)}">
+          </div>
+          <div>
+            <label class="odel-field-label">Botón 3 (URL)</label>
+            <input id="m-n-b3u" class="odel-field" value="${esc(n.btn3Url)}">
+          </div>
+        </div>
+      `, () => {
+        state.normativa = {
+          badge: document.getElementById("m-n-badge").value.trim(),
+          title: document.getElementById("m-n-title").value.trim(),
+          desc: document.getElementById("m-n-desc").value.trim(),
+          links: (n.links || []).map((_, i) => ({
+            label: document.getElementById(`m-nl-lbl-${i}`).value.trim(),
+            url: document.getElementById(`m-nl-url-${i}`).value.trim()
+          })),
+          addressLabel: document.getElementById("m-n-addrl").value.trim(),
+          addressCopy: document.getElementById("m-n-addrc").value.trim(),
+          whatsapp: document.getElementById("m-n-wa").value.trim(),
+          ctaText: document.getElementById("m-n-ctat").value.trim(),
+          ctaUrl: document.getElementById("m-n-ctau").value.trim(),
+          btn2Text: document.getElementById("m-n-b2t").value.trim(),
+          btn2Url: document.getElementById("m-n-b2u").value.trim(),
+          btn3Text: document.getElementById("m-n-b3t").value.trim(),
+          btn3Url: document.getElementById("m-n-b3u").value.trim()
+        };
+        renderAll();
+        showToast("Normativa y contacto actualizados.");
       });
     }
 
     document.getElementById("odel-edit-plenaria").addEventListener("click", openPlenariaModal);
+    document.getElementById("odel-edit-hero").addEventListener("click", openHeroModal);
+    document.getElementById("odel-edit-kpis").addEventListener("click", openKpisModal);
     document.getElementById("odel-edit-elecciones").addEventListener("click", openEleccionesModal);
+    document.getElementById("odel-edit-padron-head").addEventListener("click", openPadronHeadModal);
     document.getElementById("odel-add-delegate").addEventListener("click", () => openDelegateModal(-1));
+    document.getElementById("odel-edit-marco").addEventListener("click", openMarcoModal);
+    document.getElementById("odel-edit-faq-head").addEventListener("click", openFaqHeadModal);
     document.getElementById("odel-add-faq").addEventListener("click", () => openFaqModal(-1));
+    document.getElementById("odel-edit-normativa").addEventListener("click", openNormativaModal);
     document.getElementById("odel-save-all").addEventListener("click", saveAll);
 
     window.addEventListener("oasis:open-delegados-editor", openCdHub);
@@ -1411,9 +1931,15 @@
     document.getElementById("odel-padron-turno").addEventListener("change", renderPadron);
     document.getElementById("odel-faq-input").addEventListener("input", renderFaqs);
 
-    document.getElementById("odel-copy-wa-top").addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    document.getElementById("odel-copy-wa-bot").addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-    document.getElementById("odel-copy-addr").addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+    document.getElementById("odel-copy-wa-top").addEventListener("click", () => {
+      copyText((state.hero?.whatsapp || "+54 9 351 786-8570"), "¡Número de WhatsApp copiado!");
+    });
+    document.getElementById("odel-copy-wa-bot").addEventListener("click", () => {
+      copyText((state.normativa?.whatsapp || "+54 9 351 786-8570"), "¡Número de WhatsApp copiado!");
+    });
+    document.getElementById("odel-copy-addr").addEventListener("click", () => {
+      copyText((state.normativa?.addressCopy || "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba"), "¡Dirección copiada!");
+    });
 
     loadState();
     fetchOfficeStatus();
