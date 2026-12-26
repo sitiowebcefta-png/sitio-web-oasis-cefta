@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CEFTA • OASIS — Centro de Estudiantes FTA (UPC)</title>
-  <meta name="description" content="Portal oficial del CEFTA Gestión OASIS (FTA - UPC): Buzón FTA, banco de apuntes, BEC, horarios de oficina, delegados y transparencia activa.">
+  <meta name="description" content="Portal oficial del CEFTA Gestión OASIS (FTA - UPC): Buzón FTA, banco de apuntes, guía paso a paso del BEC, delegados y transparencia activa.">
   <link rel="canonical" href="https://oasiscefta.odoo.com/">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="CEFTA • OASIS">
   <meta property="og:title" content="CEFTA • OASIS — Centro de Estudiantes FTA (UPC)">
-  <meta property="og:description" content="Portal oficial del CEFTA Gestión OASIS (FTA - UPC): Buzón FTA, banco de apuntes, BEC, horarios de oficina, delegados y transparencia activa.">
+  <meta property="og:description" content="Portal oficial del CEFTA Gestión OASIS (FTA - UPC): Buzón FTA, banco de apuntes, guía paso a paso del BEC, delegados y transparencia activa.">
   <meta property="og:url" content="https://oasiscefta.odoo.com/">
   <meta property="og:image" content="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="CEFTA • OASIS — Centro de Estudiantes FTA (UPC)">
-  <meta name="twitter:description" content="Portal oficial del CEFTA Gestión OASIS (FTA - UPC): Buzón FTA, banco de apuntes, BEC, horarios de oficina, delegados y transparencia activa.">
+  <meta name="twitter:description" content="Portal oficial del CEFTA Gestión OASIS (FTA - UPC): Buzón FTA, banco de apuntes, guía paso a paso del BEC, delegados y transparencia activa.">
   <meta name="twitter:image" content="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +32,12 @@
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: #ffffff;
       scroll-behavior: smooth;
+    }
+
+    .ohf-scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #7a0e19, #0d6355);
+      z-index: 2147482800; transition: width 0.08s linear;
     }
 
     .ohf-sr-only {
@@ -76,21 +82,22 @@
     .ohf-sec-dark { background: var(--oasis-dark); color: #ffffff; }
 
     .ohf-hero {
-      width: 100%; background: var(--oasis-burgundy); color: #ffffff;
-      text-align: center; padding: 56px 20px 48px 20px;
+      width: 100%;
+      background: radial-gradient(circle at 20% 20%, #921422 0%, var(--oasis-burgundy) 55%, var(--oasis-burgundy-dark) 100%);
+      color: #ffffff; text-align: center; padding: 56px 20px 48px 20px;
     }
     .ohf-hero-inner { max-width: 860px; margin: 0 auto; }
     .ohf-logo { max-height: 112px; width: auto; height: auto; margin: 0 auto 20px auto; display: block; transition: transform 0.3s ease; }
-    .ohf-logo:hover { transform: scale(1.04); }
+    .ohf-logo:hover { transform: scale(1.05) rotate(-1deg); }
     .ohf-badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
     .ohf-badge {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      color: #ffffff; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
-      padding: 7px 15px; border-radius: 999px;
+      color: #ffffff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32);
+      padding: 7px 15px; border-radius: 999px; backdrop-filter: blur(4px);
     }
 
-    .ohf-hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px 0; color: #ffffff; }
+    .ohf-hero h1 { font-size: clamp(2rem, 4.6vw, 3.35rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px 0; color: #ffffff; }
     .ohf-hero-sub { font-size: 1.15rem; font-weight: 600; color: #f8fafc; margin: 0 0 12px 0; }
     .ohf-hero-lead { font-size: 1.02rem; line-height: 1.6; color: rgba(255,255,255,0.95); max-width: 65ch; margin: 0 auto 28px auto; }
     .ohf-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -118,7 +125,7 @@
       padding: 11px 20px; font-size: 0.94rem; border: 1.5px solid transparent; cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
-    .ohf-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .ohf-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.1); }
     .ohf-btn-sm { min-height: 38px; padding: 7px 13px; font-size: 0.82rem; border-radius: 8px; }
     .ohf-btn-primary-hero { background: var(--oasis-green); border-color: #ffffff; color: #ffffff; }
     .ohf-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
@@ -128,7 +135,7 @@
     .ohf-btn-out-b { background: #ffffff; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 15px; font-size: 0.86rem; }
     .ohf-btn-out-g { background: #ffffff; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.86rem; }
 
-    .ohf-head-center { text-align: center; max-width: 750px; margin: 0 auto 28px auto; }
+    .ohf-head-center { text-align: center; max-width: 750px; margin: 0 auto 26px auto; }
     .ohf-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
     .ohf-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
     .ohf-eyebrow.green { color: var(--oasis-green); }
@@ -136,17 +143,24 @@
     .ohf-subtitle { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.55; max-width: 65ch; }
     .ohf-head-center .ohf-subtitle { margin-left: auto; margin-right: auto; }
 
-    .ohf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+    .ohf-controls-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-bottom: 28px;
+    }
+    .ohf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .ohf-tab {
-      min-height: 44px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--oasis-border);
-      background: #ffffff; color: var(--oasis-muted); font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      min-height: 42px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
+      background: #ffffff; color: var(--oasis-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer;
       transition: all 0.18s ease;
     }
     .ohf-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
     .ohf-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
 
-    .ohf-search-wrap { max-width: 440px; margin: 0 0 24px 0; }
-    .ohf-search { width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 1px solid #d1d5db; font-size: 0.94rem; }
+    .ohf-search-wrap { max-width: 440px; width: 100%; }
+    .ohf-search {
+      width: 100%; min-height: 42px; padding: 9px 14px; border-radius: 10px;
+      border: 1px solid #d1d5db; font-size: 0.92rem; transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .ohf-search:focus { outline: none; border-color: var(--oasis-green); box-shadow: 0 0 0 3px rgba(13,99,85,0.14); }
 
     .ohf-grid-3, .ohf-grid-2, .ohf-feria-box, .ohf-dark-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
     #ohf-delegates-grid { align-items: start; }
@@ -157,9 +171,9 @@
       background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
       border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
       display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-align: left;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .ohf-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
+    .ohf-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.08); }
     .ohf-card.green { border-top-color: var(--oasis-green); }
     .ohf-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .ohf-icon {
@@ -217,7 +231,7 @@
     .ohf-sec-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.88rem; font-weight: 700; color: var(--oasis-burgundy); text-decoration: none; }
     .ohf-sec-link.green { color: var(--oasis-green); }
 
-    /* ===== PANEL FLOTANTE DE LECTURA DEL ESTATUTO ===== */
+    /* ===== MODALES FLOTANTES (ESTATUTO & BEC) ===== */
     .ohf-modal-backdrop {
       display: none; position: fixed; inset: 0;
       background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
@@ -227,13 +241,20 @@
     .ohf-modal {
       background: #ffffff; border-radius: 20px; width: 100%; max-width: 880px; max-height: 90vh;
       display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4);
-      border-top: 6px solid var(--oasis-burgundy);
+      border-top: 6px solid var(--oasis-burgundy); animation: ohfPop 0.18s ease-out;
+    }
+    .ohf-modal.green-top { border-top-color: var(--oasis-green); }
+    @keyframes ohfPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .ohf-modal-head {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 16px 22px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3;
     }
+    .ohf-modal.green-top .ohf-modal-head { background: #eaf4f2; }
     .ohf-modal-head h2 { margin: 0; font-size: 1.12rem; color: var(--oasis-burgundy); font-family: "Outfit", sans-serif; }
+    .ohf-modal.green-top .ohf-modal-head h2 { color: var(--oasis-green); }
     .ohf-modal-sub { font-size: 0.8rem; color: var(--oasis-muted); margin-top: 2px; }
     .ohf-modal-close {
       min-width: 40px; min-height: 40px; border-radius: 10px; border: 1px solid #d1d5db;
@@ -261,6 +282,39 @@
     }
     .ohf-statute-item h3 { margin: 0 0 5px 0; font-size: 0.96rem; color: var(--oasis-burgundy); }
     .ohf-statute-item p { margin: 0; font-size: 0.9rem; color: var(--oasis-text); line-height: 1.58; white-space: pre-line; }
+
+    /* BEC pasos interactivos */
+    .ohf-bec-progress-wrap {
+      background: #eef2f6; border-radius: 999px; height: 10px; width: 100%; overflow: hidden; margin-top: 4px;
+    }
+    .ohf-bec-progress-bar {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--oasis-green), #16a34a); transition: width 0.25s ease;
+    }
+    .ohf-bec-step {
+      display: flex; align-items: flex-start; gap: 12px;
+      border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #ffffff;
+      cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .ohf-bec-step:hover { background: #f8fafc; }
+    .ohf-bec-step.done { background: #f0fdf4; border-color: #bbf7d0; border-left-color: #16a34a; }
+    .ohf-bec-step input[type="checkbox"] {
+      width: 20px; height: 20px; margin-top: 2px; accent-color: var(--oasis-green); flex-shrink: 0; cursor: pointer;
+    }
+    .ohf-bec-step-num {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--oasis-green); display: block; margin-bottom: 2px;
+    }
+    .ohf-bec-step h3 { margin: 0 0 4px 0; font-size: 0.96rem; color: var(--oasis-text); }
+    .ohf-bec-step p { margin: 0; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.5; }
+    .ohf-bec-info-card {
+      border: 1px solid var(--oasis-border); border-radius: 14px; padding: 15px 18px;
+      margin-bottom: 12px; background: #f8fafc;
+    }
+    .ohf-bec-info-card h3 { margin: 0 0 6px 0; font-size: 0.95rem; color: var(--oasis-burgundy); }
+    .ohf-bec-info-card ul { margin: 6px 0 0 0; padding-left: 18px; font-size: 0.88rem; color: var(--oasis-text); line-height: 1.55; }
+    .ohf-bec-info-card p { margin: 0; font-size: 0.88rem; color: var(--oasis-text); line-height: 1.55; }
+
     .ohf-modal-foot {
       padding: 12px 22px; border-top: 1px solid var(--oasis-border); background: #f8f9fa;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
@@ -389,6 +443,7 @@
 </head>
 <body>
 
+  <div class="ohf-scroll-progress" id="ohf-scroll-progress" aria-hidden="true"></div>
   <a href="#main-content" class="ohf-skip-link">Saltar al contenido principal</a>
   <div id="oasis-header-slot"></div>
 
@@ -463,6 +518,42 @@
     </div>
   </div>
 
+  <!-- ===== PANEL FLOTANTE INTERACTIVO: CÓMO TRAMITAR EL BEC ===== -->
+  <div class="ohf-modal-backdrop" id="ohf-bec-modal" role="dialog" aria-modal="true" aria-labelledby="ohf-bec-title">
+    <div class="ohf-modal green-top">
+      <div class="ohf-modal-head">
+        <div>
+          <h2 id="ohf-bec-title">Boleto Educativo Cordobés (BEC) — Guía paso a paso</h2>
+          <div class="ohf-modal-sub">Instructivo oficial • Secretaría de Transporte • Gobierno de la Provincia de Córdoba[cite: 29]</div>
+        </div>
+        <button type="button" class="ohf-modal-close" id="ohf-bec-close" aria-label="Cerrar guía BEC">×</button>
+      </div>
+      <div class="ohf-modal-tools">
+        <div class="ohf-modal-filters" id="ohf-bec-tabs">
+          <button type="button" class="ohf-filter-chip active" data-bec-tab="pasos">1. Paso a paso</button>
+          <button type="button" class="ohf-filter-chip" data-bec-tab="requisitos">2. Requisitos y plazos</button>
+          <button type="button" class="ohf-filter-chip" data-bec-tab="excepciones">3. Excepciones</button>
+          <button type="button" class="ohf-filter-chip" data-bec-tab="ayuda">4. Extravío y contacto</button>
+        </div>
+        <div id="ohf-bec-prog-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700; color:var(--oasis-muted);">
+            <span>Tu progreso en la inscripción</span>
+            <span id="ohf-bec-prog-label">0 / 7 pasos</span>
+          </div>
+          <div class="ohf-bec-progress-wrap"><div class="ohf-bec-progress-bar" id="ohf-bec-progress-bar"></div></div>
+        </div>
+      </div>
+      <div class="ohf-modal-body" id="ohf-bec-body"></div>
+      <div class="ohf-modal-foot">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="https://cidi.cba.gov.ar/portal-publico/" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-green ohf-btn-sm">Ir a Ciudadano Digital →</a>
+          <a href="https://www.cba.gov.ar/wp-content/uploads/2026/02/instructivo-BEC-2026-1.pdf" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-out-b ohf-btn-sm">Ver PDF oficial 2026</a>
+        </div>
+        <button type="button" class="ohf-btn ohf-btn-out-g ohf-btn-sm" id="ohf-bec-close-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== PÁGINA DE INICIO ===== -->
   <main id="main-content" class="oasis-home-full">
     <section class="ohf-hero">
@@ -502,10 +593,16 @@
           <p class="ohf-subtitle">Respuestas inmediatas para resolver gestiones académicas, transporte y vida universitaria en el campus.</p>
         </div>
 
-        <div class="ohf-tabs" id="ohf-service-tabs">
-          <button type="button" class="ohf-tab active" data-filter="todos">Todos</button>
-          <button type="button" class="ohf-tab" data-filter="academico">Académico y apuntes</button>
-          <button type="button" class="ohf-tab" data-filter="tramites">Trámites y oficina</button>
+        <div class="ohf-controls-bar">
+          <div class="ohf-tabs" id="ohf-service-tabs">
+            <button type="button" class="ohf-tab active" data-filter="todos">Todos</button>
+            <button type="button" class="ohf-tab" data-filter="academico">Académico y apuntes</button>
+            <button type="button" class="ohf-tab" data-filter="tramites">Trámites</button>
+          </div>
+          <div class="ohf-search-wrap" style="max-width:260px;">
+            <label for="ohf-service-search" class="ohf-sr-only">Buscar servicio o trámite</label>
+            <input type="search" id="ohf-service-search" class="ohf-search" placeholder="Filtrar servicios...">
+          </div>
         </div>
 
         <div class="ohf-grid-services" id="ohf-services-grid"></div>
@@ -574,7 +671,7 @@
           </div>
           <a href="buzon-fta.html" class="ohf-btn ohf-btn-green">Consultar al gabinete →</a>
         </div>
-        <div class="ohf-search-wrap">
+        <div class="ohf-search-wrap" style="margin-bottom:24px;">
           <label for="ohf-sec-search" class="ohf-sr-only">Buscar secretaría o tema</label>
           <input type="search" id="ohf-sec-search" class="ohf-search" placeholder="Buscar secretaría o tema...">
         </div>
@@ -625,7 +722,8 @@
   <script>
     (function () {
       const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
-      const STORAGE_KEY = "oasis_inicio_v3";
+      const STORAGE_KEY = "oasis_inicio_v4";
+      const BEC_STORAGE_KEY = "oasis_bec_steps_v1";
 
       const ESTATUTO_ARTS = [
         { t: "T1", cap: "Título 1° • Capítulo Primero: Constitución", num: "Art. 1º", body: "Constitúyese el Centro de Estudiantes de la Facultad de Turismo y Ambiente (CEFTA) de la Universidad Provincial de Córdoba, con sede donde ésta establezca su domicilio. El CEFTA es único y representa a todos los estudiantes del establecimiento." },
@@ -700,13 +798,23 @@
         { t: "T6", cap: "Consideraciones generales", num: "Disposición final", body: "Todas las consideraciones específicas de cada artículo de este estatuto se considerarán a través de los respectivos reglamentos internos." }
       ];
 
+      const BEC_STEPS = [
+        { num: "Paso 1 • Acceso", title: "Ingresar a Ciudadano Digital (CiDi)", text: "Entrá a cidi.cba.gov.ar/portal-publico/, hacé clic en \"Ingresar\" y completá con tu CUIL y contraseña. Necesitás contar con CiDi Nivel 2 para hacer la petición inicial." },
+        { num: "Paso 2 • Buscador", title: "Buscar el Formulario Único de Postulantes (FUP)", text: "En el buscador de CiDi escribí \"Formulario Único de Postulantes\" e ingresá a la aplicación. Allí vas a ver las pestañas Formularios, Mis postulaciones y Grupo conviviente." },
+        { num: "Paso 3 • Programa", title: "Elegir Boleto Educativo Cordobés (BEC)", text: "Buscá la tarjeta \"BOLETO EDUCATIVO CORDOBÉS (BEC)\" y presioná \"Postulación\". Confirmá la declaración jurada para iniciar la carga." },
+        { num: "Paso 4 • Grupo conviviente", title: "Verificar Grupo Conviviente y Domicilio", text: "Revisá que estén todas las personas que viven bajo el mismo techo y comparten gastos. Podés agregar o quitar integrantes (con la X). Luego confirmá tu domicilio de la provincia de Córdoba." },
+        { num: "Paso 5 • Postulante", title: "Seleccionar postulante, tipo y nivel", text: "Marcá a los integrantes que desean postularse e indicá el tipo de solicitante (Alumno / Docente / No Docente) y nivel (Inicial, Primario, Secundario o Superior)." },
+        { num: "Paso 6 • Transporte", title: "Elegir servicio urbano o interurbano", text: "Para Urbano Capital o Interior elegí el servicio/empresa y marcá si necesitás trasbordo o contraturno. Para Interurbano (<100 km o >100 km) indicá únicamente origen y destino." },
+        { num: "Paso 7 • Confirmación", title: "Finalizar postulación y esperar respuesta", text: "Presioná \"Finalizar Postulación\" y confirmá. Dentro de las próximas 48 hs hábiles vas a recibir la comunicación por CiDi y correo electrónico con los pasos a seguir. No te reinscribas antes." }
+      ];
+
       const DEFAULT_STATE = {
         hero: {
           logo: "https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png",
           badge: "CEFTA • Gestión OASIS 2026-2027",
           title: "Centro de Estudiantes FTA",
           sub: "Representación, compromiso y comunidad activa",
-          lead: "Portal oficial para canalizar reclamos en el Buzón FTA, descargar apuntes, consultar becas y acceder a la rendición de cuentas del gremio.",
+          lead: "Portal oficial para canalizar reclamos en el Buzón FTA, descargar apuntes, consultar la guía del BEC y acceder a la rendición de cuentas del gremio.",
           btns: [
             { text: "Ir al Buzón FTA", url: "buzon-fta.html", style: "primary" },
             { text: "Banco digital de apuntes", url: "portal-academico-y-apuntes.html", style: "outline" },
@@ -719,8 +827,7 @@
           { icon: "📩", color: "burgundy", cat: "tramites", title: "Buzón FTA — Mesa de Ayuda Virtual", text: "Canal digital oficial de la Gestión OASIS para enviar reclamos académicos, consultas sobre el BEC, solicitudes de becas y sugerencias.", btnText: "Buzón FTA", btnUrl: "buzon-fta.html" },
           { icon: "📂", color: "green", cat: "academico", title: "Banco Digital de Apuntes", text: "Repositorio colaborativo en la nube organizado por carrera y año con programas de cátedra, bibliografía y resúmenes.", btnText: "Abrir portal de apuntes", btnUrl: "portal-academico-y-apuntes.html" },
           { icon: "📚", color: "burgundy", cat: "academico", title: "Biblioteca física (apuntes donados)", text: "Espacio en la oficina del centro con apuntes impresos donados por estudiantes para consulta o préstamo.", btnText: "Ver apuntes disponibles", btnUrl: "biblioteca-del-centro.html" },
-          { icon: "🚌", color: "green", cat: "tramites", title: "Boleto Educativo Cordobés (BEC)", text: "Guía de transporte y acceso al sitio oficial del Gobierno de Córdoba para gestionar o renovar el boleto gratuito.", btnText: "Ir a Colectivos", btnUrl: "colectivos.html", btnText2: "Cómo tramitarlo (Gobierno de Córdoba)", btnUrl2: "https://www.cba.gov.ar/boleto-educativo/" },
-          { icon: "🗓️", color: "burgundy", cat: "tramites", title: "Calendario de oficina", text: "Consultá los días y horarios de atención semanal de la Comisión Directiva en la oficina ubicada debajo de las escaleras de la FTA.", btnText: "Ver horarios semanales", btnUrl: "calendario-de-oficina.html" }
+          { icon: "🚌", color: "green", cat: "tramites", title: "Boleto Educativo Cordobés (BEC)", text: "Guía de transporte y panel interactivo paso a paso basado en el instructivo oficial 2026 del Gobierno de Córdoba.", btnText: "Ir a Colectivos", btnUrl: "colectivos.html", btnText2: "Cómo tramitarlo (paso a paso)", btnUrl2: "#bec" }
         ],
         feria: {
           title: "Feria de Emprendedores y Turismo Sustentable",
@@ -769,6 +876,9 @@
       let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       let activeTab = "hero";
       let statuteTitulo = "todos";
+      let becTab = "pasos";
+      let becDone = [];
+      try { becDone = JSON.parse(localStorage.getItem(BEC_STORAGE_KEY) || "[]"); } catch (_) {}
 
       const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       const toast = document.getElementById("ohf-toast");
@@ -778,6 +888,10 @@
         clearTimeout(tTimer); tTimer = setTimeout(() => toast.classList.remove("show"), 2200);
       }
 
+      const isEstatutoUrl = u => String(u || "").trim().toLowerCase() === "#estatuto";
+      const isBecUrl = u => String(u || "").trim().toLowerCase() === "#bec";
+
+      // ===== MODAL ESTATUTO =====
       const estatutoModal = document.getElementById("ohf-estatuto-modal");
       function openEstatutoModal() {
         estatutoModal.classList.add("show");
@@ -793,7 +907,6 @@
           const okQ = !q || `${a.num} ${a.cap} ${a.body}`.toLowerCase().includes(q);
           return okT && okQ;
         });
-
         let lastCap = "";
         let html = "";
         list.forEach(a => {
@@ -803,15 +916,108 @@
           }
           html += `<article class="ohf-statute-item"><h3>${esc(a.num)}</h3><p>${esc(a.body)}</p></article>`;
         });
-
         document.getElementById("ohf-statute-list").innerHTML = html || `<p style="color:var(--oasis-muted);">No se encontraron artículos con ese criterio.</p>`;
         document.getElementById("ohf-statute-count").textContent = `${list.length} de ${ESTATUTO_ARTS.length} artículos`;
       }
 
-      function isEstatutoUrl(url) {
-        const u = String(url || "").trim().toLowerCase();
-        return u === "#estatuto" || u.includes("drive.google.com/file/d/1bw9anisu8ppgtxgnbölxstrmbijb85dj") || u.includes("1bw9anisu8ppgtxgnbolxstrmbijb85dj");
+      // ===== MODAL INTERACTIVO BEC =====
+      const becModal = document.getElementById("ohf-bec-modal");
+      function openBecModal() {
+        becModal.classList.add("show");
+        renderBecModal();
       }
+      function closeBecModal() { becModal.classList.remove("show"); }
+
+      function updateBecProgress() {
+        const doneCount = becDone.length;
+        const pct = Math.round((doneCount / BEC_STEPS.length) * 100);
+        document.getElementById("ohf-bec-prog-label").textContent = `${doneCount} / ${BEC_STEPS.length} pasos (${pct}%)`;
+        document.getElementById("ohf-bec-progress-bar").style.width = `${pct}%`;
+      }
+
+      function renderBecModal() {
+        const progBox = document.getElementById("ohf-bec-prog-box");
+        const body = document.getElementById("ohf-bec-body");
+        progBox.style.display = becTab === "pasos" ? "block" : "none";
+        updateBecProgress();
+
+        if (becTab === "pasos") {
+          body.innerHTML = BEC_STEPS.map((s, i) => {
+            const checked = becDone.includes(i);
+            return `
+              <label class="ohf-bec-step ${checked ? "done" : ""}">
+                <input type="checkbox" data-bec-step="${i}" ${checked ? "checked" : ""}>
+                <div>
+                  <span class="ohf-bec-step-num">${esc(s.num)}</span>
+                  <h3>${esc(s.title)}</h3>
+                  <p>${esc(s.text)}</p>
+                </div>
+              </label>`;
+          }).join("");
+        } else if (becTab === "requisitos") {
+          body.innerHTML = `
+            <div class="ohf-bec-info-card">
+              <h3>¿Quiénes pueden acceder?</h3>
+              <ul>
+                <li>Estudiantes regulares, docentes frente al aula y personal no docente de instituciones públicas (y privadas con aporte estatal) en niveles inicial, primario, secundario, superior y universidades públicas radicadas en Córdoba.</li>
+                <li>Docentes y no docentes de gestión privada sin aporte estatal (niveles inicial, primario, secundario y superior) y docentes universitarios de Córdoba.</li>
+                <li>Estudiantes universitarios de gestión privada sin aporte estatal con beca igual o superior al 50%.</li>
+              </ul>
+            </div>
+            <div class="ohf-bec-info-card">
+              <h3>Cobertura y pasajes</h3>
+              <ul>
+                <li><strong>100% bonificado</strong> en transporte Urbano Capital, Urbano Interior (distancia mayor a 10 cuadras), Interurbano hasta 100 km y mayor a 100 km.</li>
+                <li><strong>Urbano Capital e Interior:</strong> 2 pasajes diarios (si necesitás trasbordo o contraturno, seleccioná la opción al inscribirte).</li>
+                <li><strong>Interurbano:</strong> 2 pasajes diarios; solo elegís origen y destino y podés usar cualquier empresa que haga ese recorrido.</li>
+                <li><strong>Validez:</strong> desde el inicio hasta el fin del ciclo lectivo.</li>
+              </ul>
+            </div>`;
+        } else if (becTab === "excepciones") {
+          body.innerHTML = `
+            <div class="ohf-bec-info-card">
+              <h3>¿Cuándo pedir una excepción?</h3>
+              <p>Si necesitás más servicios o usos que los otorgados inicialmente, ingresá a CiDi y buscá el e-trámite correspondiente. Tenés que ser <strong>CiDi Nivel 2</strong>, tener domicilio en Córdoba y estar inscripto previamente en el FUP.</p>
+              <ul>
+                <li>Más de un tipo de solicitante.</li>
+                <li>Más de un tipo de servicio.</li>
+                <li>Más de 2 usos mensuales en interurbano mayor a 100 km.</li>
+                <li>Inscripciones fuera de término.</li>
+                <li>Más de 20 pasajes por semana (servicios urbanos).</li>
+                <li>PFO (Práctica Final Obligatoria) para estudiantes de medicina.</li>
+              </ul>
+            </div>`;
+        } else {
+          body.innerHTML = `
+            <div class="ohf-bec-info-card">
+              <h3>Extravío, robo o rotura de tarjeta</h3>
+              <ul>
+                <li><strong>Urbano Capital:</strong> con denuncia de robo o exposición de extravío en las oficinas administrativas de las empresas de transporte (costo a cargo del beneficiario).</li>
+                <li><strong>Urbano Interior:</strong> en la empresa de transporte seleccionada con la denuncia/exposición.</li>
+                <li><strong>Interurbano:</strong> en cualquier empresa que realice el recorrido con la denuncia/exposición.</li>
+              </ul>
+            </div>
+            <div class="ohf-bec-info-card">
+              <h3>Uso indebido y canales oficiales de consulta</h3>
+              <p>El beneficio es <strong>personal e intransferible</strong>. Está prohibido el uso por terceros, comercialización, falsificación o datos falsos.</p>
+              <ul>
+                <li><strong>Teléfono gratuito:</strong> 0800-888-1234 (lunes a viernes de 8 a 20 hs).</li>
+                <li><strong>WhatsApp oficial:</strong> 351 201-0651 (lunes a viernes de 8 a 18 hs).</li>
+              </ul>
+            </div>`;
+        }
+      }
+
+      document.getElementById("ohf-bec-body").addEventListener("change", (e) => {
+        const chk = e.target.closest("[data-bec-step]");
+        if (!chk) return;
+        const i = Number(chk.dataset.becStep);
+        if (chk.checked) { if (!becDone.includes(i)) becDone.push(i); }
+        else { becDone = becDone.filter(x => x !== i); }
+        try { localStorage.setItem(BEC_STORAGE_KEY, JSON.stringify(becDone)); } catch (_) {}
+        chk.closest(".ohf-bec-step").classList.toggle("done", chk.checked);
+        updateBecProgress();
+      });
 
       const io = "IntersectionObserver" in window
         ? new IntersectionObserver((entries) => {
@@ -834,7 +1040,25 @@
           const f = tab.dataset.filter;
           if (f === "todos") tab.textContent = `Todos (${list.length})`;
           if (f === "academico") tab.textContent = `Académico y apuntes (${list.filter(s => s.cat === "academico").length})`;
-          if (f === "tramites") tab.textContent = `Trámites y oficina (${list.filter(s => s.cat === "tramites").length})`;
+          if (f === "tramites") tab.textContent = `Trámites (${list.filter(s => s.cat === "tramites").length})`;
+        });
+      }
+
+      function renderActionBtn(text, url, cls) {
+        if (isEstatutoUrl(url)) return `<button type="button" class="ohf-btn ${cls}" data-open-estatuto="">${esc(text)}</button>`;
+        if (isBecUrl(url)) return `<button type="button" class="ohf-btn ${cls}" data-open-bec="">${esc(text)}</button>`;
+        const isExt = /^https?:\/\//i.test(url || "");
+        return `<a href="${esc(url)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ""} class="ohf-btn ${cls}">${esc(text)}</a>`;
+      }
+
+      function applyServiceFilters() {
+        const activeTabBtn = document.querySelector("#ohf-service-tabs .ohf-tab.active");
+        const f = activeTabBtn ? activeTabBtn.dataset.filter : "todos";
+        const q = (document.getElementById("ohf-service-search").value || "").trim().toLowerCase();
+        document.querySelectorAll("#ohf-services-grid .ohf-card").forEach(c => {
+          const okCat = f === "todos" || c.dataset.cat === f;
+          const okQ = !q || c.textContent.toLowerCase().includes(q);
+          c.classList.toggle("ohf-hidden", !(okCat && okQ));
         });
       }
 
@@ -847,8 +1071,7 @@
         document.getElementById("ohf-hero-lead").textContent = h.lead;
         document.getElementById("ohf-hero-btns").innerHTML = (h.btns || []).map(b => {
           const cls = b.style === "primary" ? "ohf-btn-primary-hero" : b.style === "outline" ? "ohf-btn-white-out" : "ohf-btn-white-soft";
-          if (isEstatutoUrl(b.url)) return `<button type="button" class="ohf-btn ${cls}" data-open-estatuto="">${esc(b.text)}</button>`;
-          return `<a href="${esc(b.url)}" class="ohf-btn ${cls}">${esc(b.text)}</a>`;
+          return renderActionBtn(b.text, b.url, cls);
         }).join("");
 
         const b = document.getElementById("ohf-alert-banner");
@@ -862,13 +1085,8 @@
         } else { b.classList.remove("show"); }
 
         document.getElementById("ohf-services-grid").innerHTML = (state.services || []).map(s => {
-          const isExt2 = /^https?:\/\//i.test(s.btnUrl2 || "");
-          const btn2 = s.btnText2 && s.btnUrl2
-            ? `<a href="${esc(s.btnUrl2)}" ${isExt2 ? 'target="_blank" rel="noopener noreferrer"' : ""} class="ohf-btn ohf-btn-out-b">${esc(s.btnText2)}</a>`
-            : "";
-          const btn1 = isEstatutoUrl(s.btnUrl)
-            ? `<button type="button" class="ohf-btn ${s.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}" data-open-estatuto="">${esc(s.btnText)}</button>`
-            : `<a href="${esc(s.btnUrl)}" class="ohf-btn ${s.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}">${esc(s.btnText)}</a>`;
+          const btn1 = renderActionBtn(s.btnText, s.btnUrl, s.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b");
+          const btn2 = s.btnText2 && s.btnUrl2 ? renderActionBtn(s.btnText2, s.btnUrl2, "ohf-btn-out-b") : "";
           return `
             <article class="ohf-card ohf-reveal ${s.color === "green" ? "green" : ""}" data-cat="${esc(s.cat)}">
               <div><div class="ohf-icon">${esc(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
@@ -876,6 +1094,7 @@
             </article>`;
         }).join("");
         updateServiceTabCounts();
+        applyServiceFilters();
 
         const f = state.feria;
         document.getElementById("ohf-feria-title").textContent = f.title;
@@ -912,9 +1131,7 @@
           </article>`).join("");
 
         document.getElementById("ohf-transp-grid").innerHTML = (state.transparencia || []).map(t => {
-          const btn = isEstatutoUrl(t.btnUrl)
-            ? `<button type="button" class="ohf-btn ${t.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}" data-open-estatuto="">${esc(t.btnText)}</button>`
-            : `<a href="${esc(t.btnUrl)}" class="ohf-btn ${t.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b"}">${esc(t.btnText)}</a>`;
+          const btn = renderActionBtn(t.btnText, t.btnUrl, t.color === "green" ? "ohf-btn-out-g" : "ohf-btn-out-b");
           return `
             <article class="ohf-card ohf-reveal ${t.color === "green" ? "green" : ""}">
               <div><span class="ohf-pill">${esc(t.pill)}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></div>
@@ -928,9 +1145,8 @@
         document.getElementById("ohf-canal-link").href = state.contact.channel;
         document.getElementById("ohf-ig-link").href = state.contact.instagram;
 
-        document.querySelectorAll("[data-open-estatuto]").forEach(btn => {
-          btn.onclick = openEstatutoModal;
-        });
+        document.querySelectorAll("[data-open-estatuto]").forEach(btn => { btn.onclick = openEstatutoModal; });
+        document.querySelectorAll("[data-open-bec]").forEach(btn => { btn.onclick = openBecModal; });
 
         observeReveals();
       }
@@ -960,7 +1176,7 @@
               ${(h.btns || []).map((b, i) => `
                 <div class="ofe-grid-3" style="align-items:end; border-bottom:1px solid #f3f4f6; padding-bottom:10px;">
                   <div class="ofe-field"><label class="ofe-label">Texto</label><input class="ofe-input" data-arr="hero.btns" data-i="${i}" data-k="text" value="${esc(b.text)}"></div>
-                  <div class="ofe-field"><label class="ofe-label">Enlace (URL o #estatuto)</label><input class="ofe-input" data-arr="hero.btns" data-i="${i}" data-k="url" value="${esc(b.url)}"></div>
+                  <div class="ofe-field"><label class="ofe-label">Enlace (URL, #estatuto o #bec)</label><input class="ofe-input" data-arr="hero.btns" data-i="${i}" data-k="url" value="${esc(b.url)}"></div>
                   <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm="hero.btns" data-i="${i}">Borrar</button>
                 </div>`).join("")}
             </div>
@@ -974,7 +1190,7 @@
               </div>
             </div>`;
         } else if (activeTab === "servicios") {
-          bodyEl.innerHTML = `<div class="ofe-card"><div class="ofe-card-head"><span class="ofe-card-title">Servicios (${state.services.length})</span><button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" data-add="services">+ Agregar servicio</button></div></div>` +
+          bodyEl.innerHTML = `<div class="ofe-card"><div class="ofe-card-head"><span class="ofe-card-title">Servicios (${state.services.length}) — Usá #bec o #estatuto para abrir paneles flotantes</span><button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" data-add="services">+ Agregar servicio</button></div></div>` +
             state.services.map((s, i) => `
               <div class="ofe-card">
                 <div class="ofe-card-head"><span class="ofe-card-title">Servicio #${i + 1}</span><button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm="services" data-i="${i}">Borrar</button></div>
@@ -988,7 +1204,7 @@
                   <div class="ofe-field"><label class="ofe-label">Texto botón 1</label><input class="ofe-input" data-arr="services" data-i="${i}" data-k="btnText" value="${esc(s.btnText)}"></div>
                   <div class="ofe-field ofe-full"><label class="ofe-label">URL botón 1</label><input class="ofe-input" data-arr="services" data-i="${i}" data-k="btnUrl" value="${esc(s.btnUrl)}"></div>
                   <div class="ofe-field"><label class="ofe-label">Texto botón 2 (opcional)</label><input class="ofe-input" data-arr="services" data-i="${i}" data-k="btnText2" value="${esc(s.btnText2 || "")}"></div>
-                  <div class="ofe-field"><label class="ofe-label">URL botón 2 (opcional)</label><input class="ofe-input" data-arr="services" data-i="${i}" data-k="btnUrl2" value="${esc(s.btnUrl2 || "")}"></div>
+                  <div class="ofe-field"><label class="ofe-label">URL botón 2 (opcional, #bec abre guía)</label><input class="ofe-input" data-arr="services" data-i="${i}" data-k="btnUrl2" value="${esc(s.btnUrl2 || "")}"></div>
                   <div class="ofe-field ofe-full"><label class="ofe-label">Descripción</label><textarea class="ofe-textarea" data-arr="services" data-i="${i}" data-k="text">${esc(s.text)}</textarea></div>
                 </div>
               </div>`).join("");
@@ -1144,17 +1360,15 @@
         } catch (_) {}
       });
 
-      // Filtros de servicios y buscador de secretarías
+      // Filtros de servicios y buscador
       document.querySelectorAll("#ohf-service-tabs .ohf-tab").forEach(tab => {
         tab.addEventListener("click", () => {
           document.querySelectorAll("#ohf-service-tabs .ohf-tab").forEach(t => t.classList.remove("active"));
           tab.classList.add("active");
-          const f = tab.dataset.filter;
-          document.querySelectorAll("#ohf-services-grid .ohf-card").forEach(c => {
-            c.classList.toggle("ohf-hidden", f !== "todos" && c.dataset.cat !== f);
-          });
+          applyServiceFilters();
         });
       });
+      document.getElementById("ohf-service-search").addEventListener("input", applyServiceFilters);
       document.getElementById("ohf-sec-search").addEventListener("input", (e) => {
         const q = e.target.value.trim().toLowerCase();
         document.querySelectorAll("#ohf-sec-grid .ohf-sec-card").forEach(c => c.classList.toggle("ohf-hidden", q && !c.textContent.toLowerCase().includes(q)));
@@ -1173,12 +1387,32 @@
       document.getElementById("ohf-estatuto-close").addEventListener("click", closeEstatutoModal);
       document.getElementById("ohf-estatuto-close-btn").addEventListener("click", closeEstatutoModal);
       estatutoModal.addEventListener("click", (e) => { if (e.target === estatutoModal) closeEstatutoModal(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeEstatutoModal(); });
 
-      // Botón volver arriba
+      // Modal BEC eventos
+      document.querySelectorAll("#ohf-bec-tabs .ohf-filter-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll("#ohf-bec-tabs .ohf-filter-chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          becTab = chip.dataset.becTab;
+          renderBecModal();
+        });
+      });
+      document.getElementById("ohf-bec-close").addEventListener("click", closeBecModal);
+      document.getElementById("ohf-bec-close-btn").addEventListener("click", closeBecModal);
+      becModal.addEventListener("click", (e) => { if (e.target === becModal) closeBecModal(); });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeEstatutoModal(); closeBecModal(); }
+      });
+
+      // Barra de progreso de lectura + botón volver arriba
       const topBtn = document.getElementById("ohf-top-btn");
+      const scrollProg = document.getElementById("ohf-scroll-progress");
       window.addEventListener("scroll", () => {
-        topBtn.classList.toggle("show", window.scrollY > 420);
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        scrollProg.style.width = max > 0 ? `${Math.min(100, (y / max) * 100)}%` : "0%";
+        topBtn.classList.toggle("show", y > 420);
       }, { passive: true });
       topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
