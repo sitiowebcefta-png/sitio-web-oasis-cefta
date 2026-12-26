@@ -250,7 +250,7 @@
     .ohf-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.86rem; }
     .ohf-btn-out-g:hover { background: var(--oasis-green); color: #ffffff; }
 
-    /* ===== MODAL DE EDICIÓN (ESTILO NOTICIAS Y NOVEDADES) ===== */
+    /* ===== MODAL DE EDICIÓN (CON FOOTER FIJO) ===== */
     .ohf-admin-backdrop {
       display: none;
       position: fixed;
@@ -283,6 +283,7 @@
       padding: 16px 20px;
       border-bottom: 1px solid var(--oasis-border);
       background: #fdf2f3;
+      flex-shrink: 0;
     }
     .ohf-admin-head h2 {
       margin: 0;
@@ -315,6 +316,7 @@
       border-bottom: 1px solid #cce3de;
       font-size: 0.86rem;
       color: var(--oasis-green-dark);
+      flex-shrink: 0;
     }
     .ohf-status-pill {
       font-weight: 700;
@@ -334,9 +336,23 @@
 
     .ohf-admin-body {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       padding: 20px;
       background: #ffffff;
+    }
+    .ohf-admin-body > * { min-width: 0; }
+
+    .ohf-admin-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--oasis-border);
+      background: #f8f9fa;
+      flex-shrink: 0;
     }
 
     .ohf-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -346,6 +362,7 @@
     }
     .ohf-subtab.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
     .ohf-form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .ohf-form-grid > * { min-width: 0; }
     .ohf-form-full { grid-column: 1 / -1; }
     .ohf-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--oasis-text); margin-bottom: 4px; }
     .ohf-input, .ohf-select, .ohf-textarea {
@@ -356,9 +373,10 @@
     .ohf-check-row { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.88rem; font-weight: 700; margin-top: 4px; cursor: pointer; }
     .ohf-check-row input { width: 18px; height: 18px; }
     .ohf-del-edit-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .ohf-del-edit-card { border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px; background: #f8f9fa; }
-    .ohf-del-levels-wrap { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
-    .ohf-del-level-box { background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 10px; padding: 10px; }
+    .ohf-del-edit-card { border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px; background: #f8f9fa; min-width: 0; }
+    .ohf-del-levels-wrap { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .ohf-del-levels-wrap > * { min-width: 0; }
+    .ohf-del-level-box { background: #ffffff; border: 1px solid var(--oasis-border); border-radius: 10px; padding: 12px; }
     .ohf-del-level-box h4 { margin: 0 0 8px 0; font-size: 0.85rem; color: var(--oasis-burgundy); font-weight: 800; }
     .ohf-del-level-box .ohf-field { margin-bottom: 8px; }
     .ohf-del-level-box .ohf-field:last-child { margin-bottom: 0; }
@@ -547,17 +565,17 @@
       .ohf-container { padding: 0 24px; }
       .ohf-sec { padding: 64px 0; }
       .ohf-grid-services .ohf-card { max-width: 390px; }
-      .ohf-grid-3, .ohf-grid-2, .ohf-form-grid { grid-template-columns: repeat(2, 1fr); }
+      .ohf-grid-3, .ohf-grid-2, .ohf-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ohf-del-levels-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ohf-profile-top { flex-direction: row; text-align: left; }
     }
     @media (min-width: 961px) {
       .ohf-sec { padding: 72px 0; }
       .ohf-hero { padding: 76px 24px 68px 24px; }
       .ohf-wave svg { height: 76px; }
-      .ohf-grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .ohf-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .ohf-feria-box { padding: 36px; grid-template-columns: 1.4fr 1fr; gap: 28px; }
       .ohf-dark-grid { grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
-      .ohf-del-levels-wrap { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -637,9 +655,6 @@
               <input type="text" id="ohf-in-alert-text" class="ohf-input" placeholder="Ej: Inscripciones abiertas hasta el viernes">
             </div>
           </div>
-          <div style="margin-top:12px;">
-            <button type="submit" class="ohf-btn ohf-btn-burgundy ohf-btn-sm">Guardar estado y aviso</button>
-          </div>
         </form>
 
         <!-- 2. FERIA -->
@@ -670,17 +685,11 @@
               <textarea id="ohf-in-feria-side-text" class="ohf-textarea" required></textarea>
             </div>
           </div>
-          <div style="margin-top:12px;">
-            <button type="submit" class="ohf-btn ohf-btn-green ohf-btn-sm">Guardar feria</button>
-          </div>
         </form>
 
         <!-- 3. DELEGADOS -->
         <form id="ohf-form-delegados" class="ohf-editor-form" role="tabpanel" aria-labelledby="ohf-subtab-delegados" style="display:none;">
           <div class="ohf-del-edit-grid" id="ohf-admin-delegados"></div>
-          <div style="margin-top:14px;">
-            <button type="submit" class="ohf-btn ohf-btn-burgundy ohf-btn-sm">Guardar delegados</button>
-          </div>
         </form>
 
         <!-- 4. CONTACTO -->
@@ -711,10 +720,12 @@
               <input type="url" id="ohf-in-estatuto" class="ohf-input" required>
             </div>
           </div>
-          <div style="margin-top:12px;">
-            <button type="submit" class="ohf-btn ohf-btn-green ohf-btn-sm">Guardar contacto</button>
-          </div>
         </form>
+      </div>
+
+      <div class="ohf-admin-foot">
+        <span id="ohf-admin-hint" style="font-size:0.82rem; color:var(--oasis-muted);">Guardás la pestaña activa: Estado y aviso</span>
+        <button type="button" id="ohf-admin-save-btn" class="ohf-btn ohf-btn-burgundy ohf-btn-sm">Guardar estado y aviso</button>
       </div>
     </div>
   </div>
@@ -1291,6 +1302,7 @@
       let adminFormsRendered = false;
       let adminDirty = false;
       let editorOpen = false;
+      let activeEditorTab = "aviso";
 
       function esc(str) {
         return String(str || "")
@@ -1613,7 +1625,37 @@
       const adminBox = document.getElementById("ohf-admin-box");
       const adminUser = document.getElementById("ohf-admin-user");
       const adminCloseBtn = document.getElementById("ohf-admin-close");
+      const adminSaveBtn = document.getElementById("ohf-admin-save-btn");
+      const adminHint = document.getElementById("ohf-admin-hint");
       let lastAdminFocusedEl = null;
+
+      const TAB_META = {
+        aviso: { formId: "ohf-form-aviso", hint: "Guardás la pestaña activa: Estado y aviso", label: "Guardar estado y aviso", cls: "ohf-btn-burgundy" },
+        feria: { formId: "ohf-form-feria", hint: "Guardás la pestaña activa: Feria", label: "Guardar feria", cls: "ohf-btn-green" },
+        delegados: { formId: "ohf-form-delegados", hint: "Guardás la pestaña activa: Delegados", label: "Guardar delegados", cls: "ohf-btn-burgundy" },
+        contacto: { formId: "ohf-form-contacto", hint: "Guardás la pestaña activa: Contacto", label: "Guardar contacto", cls: "ohf-btn-green" }
+      };
+
+      function updateFooterSaveButton(tabKey) {
+        const meta = TAB_META[tabKey] || TAB_META.aviso;
+        if (adminHint) adminHint.textContent = meta.hint;
+        if (adminSaveBtn) {
+          adminSaveBtn.textContent = meta.label;
+          adminSaveBtn.classList.remove("ohf-btn-burgundy", "ohf-btn-green");
+          adminSaveBtn.classList.add(meta.cls);
+        }
+      }
+
+      if (adminSaveBtn) {
+        adminSaveBtn.addEventListener("click", () => {
+          const meta = TAB_META[activeEditorTab] || TAB_META.aviso;
+          const form = document.getElementById(meta.formId);
+          if (form) {
+            if (typeof form.requestSubmit === "function") form.requestSubmit();
+            else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+          }
+        });
+      }
 
       if (adminBox) {
         const markDirty = () => {
@@ -1630,6 +1672,7 @@
         if (editorOpen) {
           lastAdminFocusedEl = document.activeElement;
           if (!adminFormsRendered) renderAdminForms(true);
+          updateFooterSaveButton(activeEditorTab);
           adminBackdrop.classList.add("show");
           if (adminCloseBtn) adminCloseBtn.focus();
         } else {
@@ -1695,10 +1738,12 @@
           btn.classList.add("active");
           btn.setAttribute("aria-selected", "true");
           const ed = btn.dataset.editor;
+          activeEditorTab = ed;
           document.getElementById("ohf-form-aviso").style.display = ed === "aviso" ? "" : "none";
           document.getElementById("ohf-form-feria").style.display = ed === "feria" ? "" : "none";
           document.getElementById("ohf-form-delegados").style.display = ed === "delegados" ? "" : "none";
           document.getElementById("ohf-form-contacto").style.display = ed === "contacto" ? "" : "none";
+          updateFooterSaveButton(ed);
         });
       });
 
