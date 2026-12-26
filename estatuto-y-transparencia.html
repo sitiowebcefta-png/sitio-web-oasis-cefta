@@ -148,10 +148,15 @@
   .oest-card.green { border-top-color: var(--oasis-green); }
   .oest-card h3 { margin: 0 0 8px 0; font-size: 1.12rem; font-weight: 800; color: var(--oasis-text); }
   .oest-card p { margin: 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
-  .oest-clave-edit {
-    position: absolute; top: 12px; right: 12px; background: #f3f4f6; border: 1px solid #e5e7eb;
-    border-radius: 8px; padding: 4px 8px; font-size: 0.78rem; cursor: pointer;
+  .oest-clave-actions {
+    position: absolute; top: 12px; right: 12px; display: flex; gap: 4px;
   }
+
+  .oest-inline-bar {
+    display: none; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin: 0 auto 18px auto; max-width: 960px;
+  }
+  .oest-inline-bar.show { display: flex; }
 
   /* LECTOR INTERACTIVO (ESTATUTO Y ACTAS) */
   .oest-reader-controls {
@@ -193,7 +198,7 @@
     max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
     padding: 0 20px; font-size: 0.92rem; color: var(--oasis-muted); line-height: 1.65; white-space: pre-line;
   }
-  .oest-art-item.open .oest-art-body { max-height: 2200px; padding: 0 20px 18px 20px; }
+  .oest-art-item.open .oest-art-body { max-height: 4000px; padding: 0 20px 18px 20px; }
   .oest-art-link {
     display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
     color: var(--oasis-green); font-weight: 700; text-decoration: none; font-size: 0.88rem;
@@ -273,22 +278,22 @@
   .oest-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
   .oest-copy-link { background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
 
-  /* MODAL HUB DE EDICIÓN CD (FLOTANTE SOBRE TODA LA PANTALLA) */
+  /* MODAL EDITOR DE REFORMA (FLOTANTE SOBRE TODA LA PANTALLA) */
   .oest-cd-backdrop {
     display: none; position: fixed; inset: 0;
-    background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
-    z-index: 2147483000; align-items: center; justify-content: center; padding: 18px;
+    background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    z-index: 2147483000; align-items: center; justify-content: center; padding: 16px;
   }
   .oest-cd-backdrop.open { display: flex; }
   .oest-cd-modal {
     background: #fff; border-top: 5px solid var(--oasis-burgundy); border-radius: 20px;
-    width: 100%; max-width: 720px; max-height: 90vh; display: flex; flex-direction: column;
-    overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: left;
+    width: 100%; max-width: 920px; max-height: 92vh; display: flex; flex-direction: column;
+    overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.4); text-align: left;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   }
   .oest-cd-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    padding: 16px 22px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3; flex-shrink: 0;
+    padding: 14px 22px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3; flex-shrink: 0;
   }
   .oest-cd-tag {
     background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem; font-weight: 800;
@@ -298,18 +303,24 @@
     border: 0; background: transparent; font-size: 1.5rem; font-weight: 800;
     color: var(--oasis-text); cursor: pointer; line-height: 1; padding: 4px 8px;
   }
+  .oest-cd-nav {
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 22px;
+    border-bottom: 1px solid var(--oasis-border); background: #fff; flex-shrink: 0;
+  }
+  .oest-cd-tab {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--oasis-border);
+    background: #f8f9fa; color: var(--oasis-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .oest-cd-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
   .oest-cd-body {
-    flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 22px;
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 12px;
   }
-  .oest-cd-action-card {
-    background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 14px;
-    padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-    text-align: left; cursor: pointer; font-family: inherit; transition: border-color 0.18s ease, transform 0.18s ease;
+  .oest-cd-row {
+    border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px 16px;
+    background: var(--oasis-soft); display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 12px;
   }
-  .oest-cd-action-card:hover { border-color: var(--oasis-burgundy); transform: translateY(-2px); }
-  .oest-cd-action-card strong { font-size: 0.96rem; color: var(--oasis-text); }
-  .oest-cd-action-card span { font-size: 0.82rem; color: var(--oasis-muted); line-height: 1.4; }
   .oest-cd-foot {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     padding: 14px 22px; border-top: 1px solid var(--oasis-border); background: #f8f9fa; flex-shrink: 0;
@@ -317,14 +328,14 @@
 
   /* MODAL FORMULARIO */
   .oest-modal-bg {
-    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2147483010;
   }
   .oest-modal-bg.open { display: flex; }
   .oest-modal {
-    width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+    width: 100%; max-width: 740px; max-height: 92vh; overflow-y: auto;
     background: #fff; border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
-    padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: left;
+    padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); text-align: left;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   }
   .oest-modal h3 { margin: 0 0 14px 0; font-size: 1.25rem; color: var(--oasis-text); }
@@ -350,7 +361,7 @@
     .oest-grid-4, .oest-grid-3, .oest-bal-summary { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
-    .oest-grid-4, .oest-grid-3, .oest-grid-2, .oest-bal-summary, .oest-cd-body { grid-template-columns: 1fr; }
+    .oest-grid-4, .oest-grid-3, .oest-grid-2, .oest-bal-summary { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -416,8 +427,11 @@
     <div class="oest-container">
       <div class="oest-head">
         <span class="oest-eyebrow">En lenguaje simple</span>
-        <h2 class="oest-title">El Estatuto en 4 claves</h2>
+        <h2 class="oest-title">El Estatuto en claves</h2>
         <p class="oest-sub">Lo más importante para entender cómo funciona el Centro sin rodeos legales.</p>
+      </div>
+      <div class="oest-inline-bar" id="oest-claves-bar">
+        <button type="button" class="oest-btn oest-btn-green oest-btn-sm" id="oest-inline-add-clave">+ Agregar clave</button>
       </div>
       <div class="oest-grid-4" id="oest-claves-grid"></div>
     </div>
@@ -432,20 +446,18 @@
         <p class="oest-sub">Buscá por palabra clave (ej: <em>quórum</em>, <em>D'Hondt</em>, <em>delegados</em>, <em>sanciones</em>) o filtrá por Título.</p>
       </div>
 
+      <div class="oest-inline-bar" id="oest-arts-bar">
+        <button type="button" class="oest-btn oest-btn-green oest-btn-sm" id="oest-inline-add-art">+ Agregar artículo</button>
+        <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="oest-inline-add-titulo">+ Agregar título/filtro</button>
+        <button type="button" class="oest-btn oest-btn-sm" id="oest-inline-open-editor" style="background:#e5e7eb; color:#1c1e21;">Abrir editor de reforma</button>
+      </div>
+
       <div class="oest-reader-controls">
         <div class="oest-search-wrap">
           <span class="oest-search-icon">🔍</span>
           <input type="text" id="oest-search" class="oest-search-input" placeholder="Buscar artículo o tema dentro del estatuto...">
         </div>
-        <div class="oest-filter-pills" id="oest-filters">
-          <button type="button" class="oest-pill-btn active" data-titulo="all">Todos</button>
-          <button type="button" class="oest-pill-btn" data-titulo="1">Título 1º: Constitución y Fines</button>
-          <button type="button" class="oest-pill-btn" data-titulo="2">Título 2º: Cuerpos Orgánicos</button>
-          <button type="button" class="oest-pill-btn" data-titulo="3">Título 3º: Elecciones y Junta</button>
-          <button type="button" class="oest-pill-btn" data-titulo="4">Título 4º: Patrimonio</button>
-          <button type="button" class="oest-pill-btn" data-titulo="5">Título 5º: Reforma</button>
-          <button type="button" class="oest-pill-btn" data-titulo="6">Título 6º: Parlamento y Sanciones</button>
-        </div>
+        <div class="oest-filter-pills" id="oest-filters"></div>
       </div>
 
       <div class="oest-articles-list" id="oest-articles-list"></div>
@@ -596,40 +608,31 @@
     </div>
   </section>
 
-  <!-- MODAL HUB DE EDICIÓN CD (FLOTANTE SOBRE TODA LA PANTALLA) -->
+  <!-- MODAL EDITOR DE REFORMA (FLOTANTE SOBRE TODA LA PANTALLA) -->
   <div class="oest-cd-backdrop" id="oest-cd-backdrop" role="dialog" aria-modal="true" aria-labelledby="oest-cd-title">
     <div class="oest-cd-modal">
       <div class="oest-cd-head">
         <div>
-          <span class="oest-cd-tag">Modo Edición CD</span>
-          <strong style="margin-left:8px;" id="oest-cd-title">Estatuto y Transparencia</strong>
+          <span class="oest-cd-tag">Reforma del Estatuto</span>
+          <strong style="margin-left:8px;" id="oest-cd-title">Editor detallado</strong>
           <div style="font-size:0.8rem; color:var(--oasis-muted); margin-top:2px;" id="oest-cd-user"></div>
         </div>
-        <button type="button" class="oest-cd-close" id="oest-cd-close" aria-label="Cerrar panel de edición">×</button>
+        <button type="button" class="oest-cd-close" id="oest-cd-close" aria-label="Cerrar editor de reforma">×</button>
       </div>
 
-      <div class="oest-cd-body">
-        <button type="button" class="oest-cd-action-card" id="oest-edit-reforma">
-          <strong>📣 Aviso de Reforma</strong>
-          <span>Activá o editá el banner de reforma estatutaria y su enlace.</span>
-        </button>
-        <button type="button" class="oest-cd-action-card" id="oest-add-art">
-          <strong>+ Agregar artículo</strong>
-          <span>Sumá un nuevo artículo o sección al lector interactivo.</span>
-        </button>
-        <button type="button" class="oest-cd-action-card" id="oest-edit-pdf">
-          <strong>📄 Link al PDF oficial</strong>
-          <span>Actualizá el enlace de descarga del Estatuto en PDF.</span>
-        </button>
-        <button type="button" class="oest-cd-action-card" id="oest-reset-default">
-          <strong>↺ Restaurar texto base</strong>
-          <span>Volvé al texto original de los Arts. 1º al 64º si querés empezar de cero.</span>
-        </button>
+      <div class="oest-cd-nav" id="oest-cd-nav">
+        <button type="button" class="oest-cd-tab active" data-edtab="articulos">Artículos</button>
+        <button type="button" class="oest-cd-tab" data-edtab="titulos">Títulos / Filtros</button>
+        <button type="button" class="oest-cd-tab" data-edtab="claves">Claves</button>
+        <button type="button" class="oest-cd-tab" data-edtab="reforma">Reforma &amp; PDF</button>
       </div>
+
+      <div class="oest-cd-body" id="oest-cd-body"></div>
 
       <div class="oest-cd-foot">
         <span style="font-size:0.82rem; color:var(--oasis-muted);" id="oest-cd-status">Sincronizado</span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="oest-btn oest-btn-sm" id="oest-reset-default" style="background:#f3f4f6; color:#374151;">↺ Base</button>
           <button type="button" class="oest-btn oest-btn-sm" id="oest-cd-close-btn" style="background:#f3f4f6; color:#374151;">Cerrar</button>
           <button type="button" class="oest-btn oest-btn-green oest-btn-sm" id="oest-save-all">💾 Guardar cambios</button>
         </div>
@@ -637,7 +640,7 @@
     </div>
   </div>
 
-  <!-- MODAL GENÉRICO DE EDICIÓN -->
+  <!-- MODAL FORMULARIO -->
   <div class="oest-modal-bg" id="oest-modal-bg" role="dialog" aria-modal="true">
     <div class="oest-modal">
       <h3 id="oest-modal-title">Editar</h3>
@@ -662,6 +665,15 @@
     const ESTATUTO_STORAGE_KEY = "oasis_estatuto_v1";
     const ALLOWED_EDITORS = [101, 102, 103];
     const POLL_MS = 15000;
+
+    const DEFAULT_TITULOS = [
+      { id: "1", label: "Título 1º: Constitución y Fines" },
+      { id: "2", label: "Título 2º: Cuerpos Orgánicos" },
+      { id: "3", label: "Título 3º: Elecciones y Junta" },
+      { id: "4", label: "Título 4º: Patrimonio" },
+      { id: "5", label: "Título 5º: Reforma" },
+      { id: "6", label: "Título 6º: Parlamento y Sanciones" }
+    ];
 
     const DEFAULT_ARTICULOS = [
       { t: "1", cap: "Título 1º • Cap. Primero y Segundo", num: "Arts. 1º al 3º", title: "Constitución, Fines y Limitaciones", body: "Art. 1º: Constitúyese el CEFTA de la UPC, único representante de todos los estudiantes de la FTA.\nArt. 2º: Fines: desarrollo integral, unión y convivencia democrática, actividades culturales/deportivas/académicas, defensa de derechos, cogobierno participativo, igualdad de oportunidades, diversidades y equidad de género, y formación ambiental.\nArt. 3º: Limitaciones: no puede adscribirse a ideologías que impliquen discriminación o afecten la pluralidad, igualdad ante la ley o derecho al disenso." },
@@ -692,12 +704,14 @@
         text: "Estamos trabajando en el proyecto de reforma del Estatuto del CEFTA. ¡Enviá tus propuestas!",
         link: ""
       },
+      titulos: DEFAULT_TITULOS,
       claves: DEFAULT_CLAVES,
       articulos: DEFAULT_ARTICULOS
     };
 
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let isEditor = false;
+    let activeEditorTab = "articulos";
     let modalSaveHandler = null;
 
     const toast = document.getElementById("oest-toast");
@@ -721,6 +735,10 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+    function markDirty() {
+      const st = document.getElementById("oest-cd-status");
+      if (st) st.textContent = "Cambios sin guardar";
+    }
 
     // Estado de oficina
     const now = new Date();
@@ -735,7 +753,7 @@
     }
 
     // ============================================================
-    // RENDER DEL ESTATUTO, CLAVES Y BANNER DE REFORMA
+    // RENDER DEL ESTATUTO, TÍTULOS, CLAVES Y BANNER
     // ============================================================
     function renderReformaBanner() {
       const banner = document.getElementById("oest-reforma-banner");
@@ -764,29 +782,73 @@
       if (bot) bot.href = url;
     }
 
+    let currentTitulo = "all";
+    const searchInput = document.getElementById("oest-search");
+
+    function renderTituloFilters() {
+      const wrap = document.getElementById("oest-filters");
+      if (!wrap) return;
+      const titulos = state.titulos || DEFAULT_TITULOS;
+      if (currentTitulo !== "all" && !titulos.some(t => t.id === currentTitulo)) {
+        currentTitulo = "all";
+      }
+      wrap.innerHTML =
+        `<button type="button" class="oest-pill-btn ${currentTitulo === "all" ? "active" : ""}" data-titulo="all">Todos</button>` +
+        titulos.map(t => `
+          <button type="button" class="oest-pill-btn ${currentTitulo === t.id ? "active" : ""}" data-titulo="${esc(t.id)}">${esc(t.label)}</button>
+        `).join("");
+
+      wrap.querySelectorAll(".oest-pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentTitulo = btn.dataset.titulo;
+          renderTituloFilters();
+          renderArticles(currentTitulo, searchInput ? searchInput.value : "");
+        });
+      });
+    }
+
     function renderClaves() {
       const grid = document.getElementById("oest-claves-grid");
+      const bar = document.getElementById("oest-claves-bar");
+      if (bar) bar.classList.toggle("show", isEditor);
       if (!grid) return;
-      grid.innerHTML = (state.claves || DEFAULT_CLAVES).map((c, idx) => `
+
+      grid.innerHTML = (state.claves || []).map((c, idx) => `
         <div class="oest-card ${idx % 2 === 1 ? "green" : ""}">
-          ${isEditor ? `<button type="button" class="oest-clave-edit" data-edit-clave="${idx}" title="Editar clave">✏️</button>` : ""}
+          ${isEditor ? `
+            <div class="oest-clave-actions">
+              <button type="button" class="oest-btn oest-btn-sm" data-edit-clave="${idx}" style="background:#f3f4f6; color:#1c1e21;">✏️</button>
+              <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-del-clave="${idx}">🗑️</button>
+            </div>
+          ` : ""}
           <h3>${esc(c.title)}</h3>
           <p>${esc(c.text)}</p>
         </div>
       `).join("");
+
       if (isEditor) {
         grid.querySelectorAll("[data-edit-clave]").forEach(btn => {
           btn.addEventListener("click", () => openClaveModal(Number(btn.dataset.editClave)));
+        });
+        grid.querySelectorAll("[data-del-clave]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.claves.splice(Number(btn.dataset.delClave), 1);
+            markDirty();
+            renderClaves();
+            renderEditorBody();
+            showToast("Clave quitada. Tocá Guardar cambios.");
+          });
         });
       }
     }
 
     const listEl = document.getElementById("oest-articles-list");
-    let currentTitulo = "all";
-    const searchInput = document.getElementById("oest-search");
 
     function renderArticles(filterTitulo = currentTitulo, query = (searchInput ? searchInput.value : "")) {
+      const bar = document.getElementById("oest-arts-bar");
+      if (bar) bar.classList.toggle("show", isEditor);
       if (!listEl) return;
+
       const q = query.trim().toLowerCase();
       listEl.innerHTML = "";
       let count = 0;
@@ -827,10 +889,10 @@
           div.querySelector("[data-del-art]")?.addEventListener("click", (e) => {
             e.stopPropagation();
             state.articulos.splice(idx, 1);
+            markDirty();
             renderArticles();
-            const st = document.getElementById("oest-cd-status");
-            if (st) st.textContent = "Cambios sin guardar";
-            showToast("Artículo eliminado. Guardá desde el lápiz.");
+            renderEditorBody();
+            showToast("Artículo quitado. Tocá Guardar cambios.");
           });
         }
         listEl.appendChild(div);
@@ -847,6 +909,7 @@
     function renderAllEstatuto() {
       renderReformaBanner();
       renderPdfLinks();
+      renderTituloFilters();
       renderClaves();
       renderArticles();
     }
@@ -859,8 +922,9 @@
       state = {
         pdfUrl: typeof raw.pdfUrl === "string" && raw.pdfUrl.trim() ? raw.pdfUrl.trim() : DEFAULT_STATE.pdfUrl,
         reforma: { ...DEFAULT_STATE.reforma, ...(raw.reforma || {}) },
-        claves: Array.isArray(raw.claves) && raw.claves.length ? raw.claves : DEFAULT_CLAVES,
-        articulos: Array.isArray(raw.articulos) && raw.articulos.length ? raw.articulos : DEFAULT_ARTICULOS
+        titulos: Array.isArray(raw.titulos) && raw.titulos.length ? raw.titulos : DEFAULT_TITULOS,
+        claves: Array.isArray(raw.claves) ? raw.claves : DEFAULT_CLAVES,
+        articulos: Array.isArray(raw.articulos) ? raw.articulos : DEFAULT_ARTICULOS
       };
     }
 
@@ -922,9 +986,10 @@
     }
 
     // ============================================================
-    // MODALES HUB + FORMULARIOS (PORTAL A BODY PARA FLOTAR)
+    // MODAL EDITOR DE REFORMA (PORTAL A BODY PARA FLOTAR)
     // ============================================================
     const cdBackdrop = document.getElementById("oest-cd-backdrop");
+    const cdBody = document.getElementById("oest-cd-body");
     const cdUser = document.getElementById("oest-cd-user");
     const modalBg = document.getElementById("oest-modal-bg");
     const modalTitle = document.getElementById("oest-modal-title");
@@ -938,6 +1003,121 @@
     if (cdBackdrop) cdBackdrop.style.zIndex = "2147483000";
     if (modalBg) modalBg.style.zIndex = "2147483010";
     if (toast) toast.style.zIndex = "2147483020";
+
+    function renderEditorBody() {
+      if (!cdBody) return;
+      if (activeEditorTab === "articulos") {
+        cdBody.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>Artículos (${state.articulos.length})</strong>
+            <button type="button" class="oest-btn oest-btn-green oest-btn-sm" id="ed-add-art">+ Agregar artículo</button>
+          </div>
+          ${state.articulos.map((a, idx) => `
+            <div class="oest-cd-row">
+              <div style="min-width:220px; flex:1;">
+                <div style="font-size:0.72rem; font-weight:800; color:var(--oasis-burgundy); text-transform:uppercase;">${esc(a.cap)} • ${esc(a.num)}</div>
+                <strong style="font-size:0.95rem;">${esc(a.title)}</strong>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="oest-btn oest-btn-sm" data-ed-art="${idx}" style="background:#fff; border-color:#d1d5db;">Editar</button>
+                <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-rm-art="${idx}">Quitar</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+        cdBody.querySelector("#ed-add-art")?.addEventListener("click", () => openArticleModal(-1));
+        cdBody.querySelectorAll("[data-ed-art]").forEach(b => b.addEventListener("click", () => openArticleModal(Number(b.dataset.edArt))));
+        cdBody.querySelectorAll("[data-rm-art]").forEach(b => b.addEventListener("click", () => {
+          state.articulos.splice(Number(b.dataset.rmArt), 1);
+          markDirty();
+          renderArticles();
+          renderEditorBody();
+        }));
+      } else if (activeEditorTab === "titulos") {
+        cdBody.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>Títulos / Filtros del lector (${state.titulos.length})</strong>
+            <button type="button" class="oest-btn oest-btn-green oest-btn-sm" id="ed-add-tit">+ Agregar título</button>
+          </div>
+          ${state.titulos.map((t, idx) => `
+            <div class="oest-cd-row">
+              <div>
+                <span class="oest-badge" style="background:#eaf4f2; color:#0d6355; border-color:#99d5ca; margin-right:8px;">ID: ${esc(t.id)}</span>
+                <strong>${esc(t.label)}</strong>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="oest-btn oest-btn-sm" data-ed-tit="${idx}" style="background:#fff; border-color:#d1d5db;">Editar</button>
+                <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-rm-tit="${idx}">Quitar</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+        cdBody.querySelector("#ed-add-tit")?.addEventListener("click", () => openTituloModal(-1));
+        cdBody.querySelectorAll("[data-ed-tit]").forEach(b => b.addEventListener("click", () => openTituloModal(Number(b.dataset.edTit))));
+        cdBody.querySelectorAll("[data-rm-tit]").forEach(b => b.addEventListener("click", () => {
+          state.titulos.splice(Number(b.dataset.rmTit), 1);
+          markDirty();
+          renderTituloFilters();
+          renderEditorBody();
+        }));
+      } else if (activeEditorTab === "claves") {
+        cdBody.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>Claves en lenguaje simple (${state.claves.length})</strong>
+            <button type="button" class="oest-btn oest-btn-green oest-btn-sm" id="ed-add-clave">+ Agregar clave</button>
+          </div>
+          ${state.claves.map((c, idx) => `
+            <div class="oest-cd-row">
+              <div style="min-width:220px; flex:1;">
+                <strong>${esc(c.title)}</strong>
+                <div style="font-size:0.84rem; color:var(--oasis-muted); margin-top:2px;">${esc(c.text)}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="oest-btn oest-btn-sm" data-ed-clave="${idx}" style="background:#fff; border-color:#d1d5db;">Editar</button>
+                <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-rm-clave="${idx}">Quitar</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+        cdBody.querySelector("#ed-add-clave")?.addEventListener("click", () => openClaveModal(-1));
+        cdBody.querySelectorAll("[data-ed-clave]").forEach(b => b.addEventListener("click", () => openClaveModal(Number(b.dataset.edClave))));
+        cdBody.querySelectorAll("[data-rm-clave]").forEach(b => b.addEventListener("click", () => {
+          state.claves.splice(Number(b.dataset.rmClave), 1);
+          markDirty();
+          renderClaves();
+          renderEditorBody();
+        }));
+      } else {
+        const r = state.reforma || DEFAULT_STATE.reforma;
+        cdBody.innerHTML = `
+          <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem;">
+            <input type="checkbox" id="ed-ref-active" ${r.active ? "checked" : ""}> Mostrar banner de reforma en curso
+          </label>
+          <label class="oest-field-label">Texto del aviso de reforma</label>
+          <textarea id="ed-ref-text" class="oest-field" rows="3">${esc(r.text)}</textarea>
+          <label class="oest-field-label">Link opcional (borrador / formulario de aportes)</label>
+          <input id="ed-ref-link" class="oest-field" value="${esc(r.link)}" placeholder="https://...">
+          <label class="oest-field-label">URL del PDF oficial del Estatuto</label>
+          <input id="ed-pdf-url" class="oest-field" value="${esc(state.pdfUrl)}" placeholder="https://drive.google.com/...">
+          <div style="margin-top:8px;">
+            <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="ed-apply-ref">Aplicar aviso y PDF</button>
+          </div>
+        `;
+        cdBody.querySelector("#ed-apply-ref")?.addEventListener("click", () => {
+          state.reforma = {
+            active: document.getElementById("ed-ref-active").checked,
+            text: document.getElementById("ed-ref-text").value.trim(),
+            link: document.getElementById("ed-ref-link").value.trim()
+          };
+          const pdf = document.getElementById("ed-pdf-url").value.trim();
+          if (pdf) state.pdfUrl = pdf;
+          markDirty();
+          renderReformaBanner();
+          renderPdfLinks();
+          showToast("Aviso y PDF actualizados en borrador.");
+        });
+      }
+    }
 
     function closeCdHub() {
       if (cdBackdrop) {
@@ -958,16 +1138,14 @@
       if (cdUser) cdUser.textContent = info ? `${info.name || "CD"} • ${info.area || info.role || ""}` : "";
       renderClaves();
       renderArticles();
+      renderEditorBody();
       if (cdBackdrop) {
         cdBackdrop.classList.add("open");
         cdBackdrop.style.display = "flex";
       }
     }
 
-    window.OASIS_ESTATUTO_EDITOR = {
-      open: openCdHub,
-      close: closeCdHub
-    };
+    window.OASIS_ESTATUTO_EDITOR = { open: openCdHub, close: closeCdHub };
 
     function openModal(title, html, onSave) {
       modalTitle.textContent = title;
@@ -982,6 +1160,15 @@
       modalSaveHandler = null;
     }
 
+    document.querySelectorAll("#oest-cd-nav .oest-cd-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#oest-cd-nav .oest-cd-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeEditorTab = btn.dataset.edtab;
+        renderEditorBody();
+      });
+    });
+
     document.getElementById("oest-cd-close")?.addEventListener("click", closeCdHub);
     document.getElementById("oest-cd-close-btn")?.addEventListener("click", closeCdHub);
     cdBackdrop?.addEventListener("click", (e) => { if (e.target === cdBackdrop) closeCdHub(); });
@@ -991,8 +1178,8 @@
     document.getElementById("oest-modal-ok").addEventListener("click", () => {
       if (modalSaveHandler) modalSaveHandler();
       closeModal();
-      const st = document.getElementById("oest-cd-status");
-      if (st) st.textContent = "Cambios sin guardar";
+      markDirty();
+      renderEditorBody();
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -1001,76 +1188,66 @@
       }
     });
 
-    function openReformaModal() {
-      const r = state.reforma || DEFAULT_STATE.reforma;
-      openModal("Editar aviso de reforma estatutaria", `
-        <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem; margin-bottom:8px;">
-          <input type="checkbox" id="m-ref-active" ${r.active ? "checked" : ""}> Mostrar banner arriba de la página
-        </label>
-        <label class="oest-field-label">Texto del aviso</label>
-        <textarea id="m-ref-text" class="oest-field" rows="3">${esc(r.text)}</textarea>
-        <label class="oest-field-label">Link opcional (proyecto de reforma / formulario)</label>
-        <input id="m-ref-link" class="oest-field" value="${esc(r.link)}" placeholder="https://...">
+    function openTituloModal(idx = -1) {
+      const t = idx >= 0 ? state.titulos[idx] : { id: String(Date.now()), label: "" };
+      openModal(idx >= 0 ? "Editar título / filtro" : "Agregar título / filtro", `
+        <label class="oest-field-label">Identificador corto (ej: 7 o transitorio)</label>
+        <input id="m-tit-id" class="oest-field" value="${esc(t.id)}">
+        <label class="oest-field-label">Etiqueta visible en el filtro</label>
+        <input id="m-tit-label" class="oest-field" value="${esc(t.label)}" placeholder="Ej: Título 7º: Cláusulas Transitorias">
       `, () => {
-        state.reforma = {
-          active: document.getElementById("m-ref-active").checked,
-          text: document.getElementById("m-ref-text").value.trim(),
-          link: document.getElementById("m-ref-link").value.trim()
-        };
-        renderReformaBanner();
-        showToast("Aviso actualizado. Guardá desde el panel.");
+        const nextId = document.getElementById("m-tit-id").value.trim() || String(Date.now());
+        const nextLabel = document.getElementById("m-tit-label").value.trim() || "Nuevo Título";
+        if (idx >= 0) {
+          const oldId = state.titulos[idx].id;
+          state.titulos[idx] = { id: nextId, label: nextLabel };
+          if (oldId !== nextId) {
+            state.articulos.forEach(a => { if (a.t === oldId) a.t = nextId; });
+          }
+        } else {
+          state.titulos.push({ id: nextId, label: nextLabel });
+        }
+        renderTituloFilters();
+        renderArticles();
+        showToast("Título actualizado en borrador.");
       });
     }
 
-    function openPdfModal() {
-      openModal("Actualizar link del PDF oficial", `
-        <label class="oest-field-label">URL del Estatuto en PDF (Drive u otro)</label>
-        <input id="m-pdf-url" class="oest-field" value="${esc(state.pdfUrl)}" placeholder="https://drive.google.com/...">
-      `, () => {
-        const v = document.getElementById("m-pdf-url").value.trim();
-        if (v) state.pdfUrl = v;
-        renderPdfLinks();
-        showToast("Link de PDF actualizado.");
-      });
-    }
-
-    function openClaveModal(idx) {
-      const c = state.claves[idx] || { title: "", text: "" };
-      openModal(`Editar clave #${idx + 1}`, `
+    function openClaveModal(idx = -1) {
+      const c = idx >= 0 ? state.claves[idx] : { title: "", text: "" };
+      openModal(idx >= 0 ? `Editar clave #${idx + 1}` : "Agregar clave en lenguaje simple", `
         <label class="oest-field-label">Título (podés usar emoji)</label>
-        <input id="m-cl-title" class="oest-field" value="${esc(c.title)}">
+        <input id="m-cl-title" class="oest-field" value="${esc(c.title)}" placeholder="Ej: 🏛️ ¿Cómo se reforma?">
         <label class="oest-field-label">Descripción breve</label>
         <textarea id="m-cl-text" class="oest-field" rows="3">${esc(c.text)}</textarea>
       `, () => {
-        state.claves[idx] = {
-          title: document.getElementById("m-cl-title").value.trim(),
+        const next = {
+          title: document.getElementById("m-cl-title").value.trim() || "Nueva clave",
           text: document.getElementById("m-cl-text").value.trim()
         };
+        if (idx >= 0) state.claves[idx] = next;
+        else state.claves.push(next);
         renderClaves();
-        showToast("Clave actualizada.");
+        showToast("Clave actualizada en borrador.");
       });
     }
 
     function openArticleModal(idx = -1) {
-      const a = idx >= 0 ? state.articulos[idx] : { t: "1", cap: "Título 1º", num: "Art. nuevo", title: "", body: "" };
+      const titulos = state.titulos || DEFAULT_TITULOS;
+      const a = idx >= 0 ? state.articulos[idx] : { t: titulos[0]?.id || "1", cap: "", num: "", title: "", body: "" };
       openModal(idx >= 0 ? "Editar artículo del Estatuto" : "Agregar artículo al Estatuto", `
-        <label class="oest-field-label">Título al que pertenece (para el filtro)</label>
+        <label class="oest-field-label">Título / filtro</label>
         <select id="m-art-t" class="oest-field">
-          <option value="1" ${a.t === "1" ? "selected" : ""}>Título 1º: Constitución y Fines</option>
-          <option value="2" ${a.t === "2" ? "selected" : ""}>Título 2º: Cuerpos Orgánicos</option>
-          <option value="3" ${a.t === "3" ? "selected" : ""}>Título 3º: Elecciones y Junta</option>
-          <option value="4" ${a.t === "4" ? "selected" : ""}>Título 4º: Patrimonio</option>
-          <option value="5" ${a.t === "5" ? "selected" : ""}>Título 5º: Reforma</option>
-          <option value="6" ${a.t === "6" ? "selected" : ""}>Título 6º: Parlamento y Sanciones</option>
+          ${titulos.map(t => `<option value="${esc(t.id)}" ${a.t === t.id ? "selected" : ""}>${esc(t.label)}</option>`).join("")}
         </select>
         <label class="oest-field-label">Capítulo / Sección</label>
-        <input id="m-art-cap" class="oest-field" value="${esc(a.cap)}" placeholder="Ej: Título 2º • Cap. Quinto">
+        <input id="m-art-cap" class="oest-field" value="${esc(a.cap)}" placeholder="Ej: Título 7º • Cláusulas Transitorias">
         <label class="oest-field-label">Numeración</label>
-        <input id="m-art-num" class="oest-field" value="${esc(a.num)}" placeholder="Ej: Arts. 13º al 19º">
+        <input id="m-art-num" class="oest-field" value="${esc(a.num)}" placeholder="Ej: Arts. 65º al 68º">
         <label class="oest-field-label">Título del bloque</label>
         <input id="m-art-title" class="oest-field" value="${esc(a.title)}">
-        <label class="oest-field-label">Texto completo</label>
-        <textarea id="m-art-body" class="oest-field" rows="8">${esc(a.body)}</textarea>
+        <label class="oest-field-label">Texto completo (podés pegar artículos largos con saltos de línea)</label>
+        <textarea id="m-art-body" class="oest-field" rows="12">${esc(a.body)}</textarea>
       `, () => {
         const next = {
           t: document.getElementById("m-art-t").value,
@@ -1086,18 +1263,19 @@
       });
     }
 
-    document.getElementById("oest-edit-reforma").addEventListener("click", openReformaModal);
-    document.getElementById("oest-add-art").addEventListener("click", () => openArticleModal(-1));
-    document.getElementById("oest-edit-pdf").addEventListener("click", openPdfModal);
-    document.getElementById("oest-reset-default").addEventListener("click", () => {
-      state.articulos = JSON.parse(JSON.stringify(DEFAULT_ARTICULOS));
-      state.claves = JSON.parse(JSON.stringify(DEFAULT_CLAVES));
+    document.getElementById("oest-inline-add-clave")?.addEventListener("click", () => openClaveModal(-1));
+    document.getElementById("oest-inline-add-art")?.addEventListener("click", () => openArticleModal(-1));
+    document.getElementById("oest-inline-add-titulo")?.addEventListener("click", () => openTituloModal(-1));
+    document.getElementById("oest-inline-open-editor")?.addEventListener("click", openCdHub);
+
+    document.getElementById("oest-reset-default")?.addEventListener("click", () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      markDirty();
       renderAllEstatuto();
-      const st = document.getElementById("oest-cd-status");
-      if (st) st.textContent = "Cambios sin guardar";
+      renderEditorBody();
       showToast("Texto base restaurado en borrador.");
     });
-    document.getElementById("oest-save-all").addEventListener("click", saveAll);
+    document.getElementById("oest-save-all")?.addEventListener("click", saveAll);
 
     window.addEventListener("oasis:open-estatuto-editor", openCdHub);
     window.addEventListener("oasis:open-page-editor", (e) => {
@@ -1118,15 +1296,6 @@
       setTimeout(updateEditorState, 400);
     }
 
-    // Filtros del lector
-    document.querySelectorAll("#oest-filters .oest-pill-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#oest-filters .oest-pill-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentTitulo = btn.dataset.titulo;
-        renderArticles(currentTitulo, searchInput ? searchInput.value : "");
-      });
-    });
     if (searchInput) {
       searchInput.addEventListener("input", () => renderArticles(currentTitulo, searchInput.value));
     }
