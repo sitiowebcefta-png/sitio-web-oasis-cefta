@@ -36,13 +36,12 @@
   const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
   const SESSION_STORAGE_KEY = "oasis_cd_session";
   const EXEC_IDS = new Set([101, 102]);
-  const PRESIDENCIA_ONLY = new Set([101]); // Solo Presidencia
-  const BUZON_VIEWERS = new Set([101, 102, 103]); // Presidencia, Secretaría General y Asuntos Estudiantiles
-  const FERIA_VIEWERS = new Set([101, 102, 104, 105]); // Presidencia, Sec. General, Recreación y Cultura, Ambiente
+  const BUZON_VIEWERS = new Set([101, 102, 103]); // Secretaría General y Asuntos Estudiantiles
+  const FERIA_VIEWERS = new Set([101, 102, 104, 105]); // Sec. General, Recreación y Cultura, Ambiente
   const ASAMBLEA_EDITORS = new Set([101, 102]); // Sumá 108 si Actas también edita Asamblea
   const NOTICIAS_EDITORS = new Set([101, 102]); // Sumá 107 si Prensa y Difusión también edita Noticias
   const ACTAS_EDITORS = new Set([101, 102, 108]);
-  const ESTATUTO_EDITORS = new Set([101, 102, 108]); // Presidencia, Sec. General y Actas
+  const ESTATUTO_EDITORS = new Set([101, 102, 108]); // Sec. General y Actas
   const CALENDARIO_EDITORS = new Set([101, 102]);
   const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
 
@@ -1239,8 +1238,6 @@
                 Institucional <span class="oasis-caret" aria-hidden="true">▾</span>
               </button>
               <ul class="oasis-dropdown cols-2" id="dd-institucional">
-                <li><a href="presidencia.html"><span class="oasis-dd-ico" aria-hidden="true">👤</span><span class="oasis-dd-text"><strong>Presidencia</strong><small>Gestión y agenda presidencial</small></span></a></li>
-                <li id="oh-nav-presidencia-oficina" style="display:none;"><a href="presidencia-oficina.html"><span class="oasis-dd-ico" aria-hidden="true">🔒</span><span class="oasis-dd-text"><strong>Oficina de Presidencia</strong><small>Panel privado del Presidente</small></span></a></li>
                 <li><a href="formula-ejecutiva.html"><span class="oasis-dd-ico" aria-hidden="true">🏛️</span><span class="oasis-dd-text"><strong>Fórmula Ejecutiva</strong><small>Presidencia, Sec. General y resoluciones</small></span></a></li>
                 <li><a href="calendario-de-oficina.html"><span class="oasis-dd-ico" aria-hidden="true">🗓️</span><span class="oasis-dd-text"><strong>Calendario de oficina</strong><small>Horarios de guardia y trámites</small></span></a></li>
                 <li><a href="cuerpo-de-delegados.html"><span class="oasis-dd-ico" aria-hidden="true">🤝</span><span class="oasis-dd-text"><strong>Cuerpo de Delegados</strong><small>Representación por carrera y curso</small></span></a></li>
@@ -1358,7 +1355,6 @@
           <p>Seleccioná tu cargo e ingresá tu PIN individual para habilitar la edición en la web.</p>
           <label class="oasis-cd-label" for="oasis-cd-select">Cargo / Secretaría</label>
           <select id="oasis-cd-select" class="oasis-cd-field">
-            <option value="101">Presidencia — Luciano Villarreal</option>
             <option value="102">Secretaría General — Florencia Salguero</option>
             <option value="103">Asuntos Estudiantiles — Vacante</option>
             <option value="104">Recreación y Cultura — Guillermo Sosa</option>
@@ -1380,7 +1376,6 @@
             <strong id="oasis-cd-prof-name">—</strong>
             <span id="oasis-cd-prof-area">—</span>
           </div>
-          <a href="presidencia-oficina.html" id="oasis-cd-oficina-link" class="oasis-cd-submit" style="display:none; text-align:center; text-decoration:none; margin-bottom:10px; background:#0d6355;">Ir a Oficina de Presidencia</a>
           <button type="button" class="oasis-cd-logout" id="oasis-cd-logout">Cerrar sesión</button>
         </div>
       </div>
@@ -1480,7 +1475,6 @@
   window.oasisCD = {
     apiUrl: PORTAL_API_URL,
     execIds: EXEC_IDS,
-    presidenciaOnly: PRESIDENCIA_ONLY,
     buzonViewers: BUZON_VIEWERS,
     feriaViewers: FERIA_VIEWERS,
     asambleaEditors: ASAMBLEA_EDITORS,
@@ -1506,8 +1500,6 @@
   // 6. Lógica del Header
   const header = document.getElementById("oasis-header");
   const editPageBtn = document.getElementById("oh-btn-edit-page");
-  const navPresidenciaOficina = document.getElementById("oh-nav-presidencia-oficina");
-  const modalOficinaLink = document.getElementById("oasis-cd-oficina-link");
   const cdBtn = document.getElementById("oh-btn-cd");
   const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
   const cdBackdrop = document.getElementById("oasis-cd-backdrop");
@@ -1579,12 +1571,6 @@
     editPageBtn.style.display = allowed ? "inline-flex" : "none";
   }
 
-  function checkPresidenciaOficinaAccess(session) {
-    if (currentSlug === "presidencia-oficina" && !canEdit(PRESIDENCIA_ONLY, session)) {
-      window.location.replace("presidencia.html");
-    }
-  }
-
   window.addEventListener("DOMContentLoaded", () => updateEditPageButton(getSession()));
   window.addEventListener("load", () => updateEditPageButton(getSession()));
 
@@ -1608,15 +1594,6 @@
       }
     }
     updateEditPageButton(session);
-
-    const isPresident = canEdit(PRESIDENCIA_ONLY, session);
-    if (navPresidenciaOficina) {
-      navPresidenciaOficina.style.display = isPresident ? "" : "none";
-    }
-    if (modalOficinaLink) {
-      modalOficinaLink.style.display = isPresident ? "block" : "none";
-    }
-    checkPresidenciaOficinaAccess(session);
   }
 
   function openCdModal() {
