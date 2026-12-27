@@ -417,7 +417,7 @@
           </p>
 
           <div class="oasm-hero-btns">
-            <a id="oasm-buzon-top" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-green">Proponer tema en votaciones</a>
+            <a id="oasm-buzon-top" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-green">Proponer tema</a>
             <a id="oasm-hero-btn2" href="#como-participar" class="oasm-btn oasm-btn-white-out">¿Cómo participar?</a>
           </div>
         </div>
@@ -596,7 +596,7 @@
         </div>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a id="oasm-nm-cta" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-burgundy" style="padding:14px 20px;">Proponer tema en votaciones</a>
+          <a id="oasm-nm-cta" href="buzon-fta.html" data-same-tab="true" class="oasm-btn oasm-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a id="oasm-vote-bot" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-green" style="flex:1;">Votaciones en vivo</a>
             <a id="oasm-nm-btn3" href="cuerpo-de-delegados.html" data-same-tab="true" class="oasm-btn oasm-btn-white-out" style="flex:1;">Cuerpo de Delegados</a>
@@ -804,8 +804,8 @@
             <div class="oasm-field"><label>URL Balances</label><input type="text" id="ed-nm-bal-url"></div>
             <div class="oasm-field"><label>Dirección visible</label><input type="text" id="ed-nm-addr"></div>
             <div class="oasm-field"><label>Dirección al copiar</label><input type="text" id="ed-nm-addr-copy"></div>
-            <div class="oasm-field"><label>CTA principal texto</label><input type="text" id="ed-nm-cta-text"></div>
-            <div class="oasm-field"><label>CTA principal URL</label><input type="text" id="ed-nm-cta-url"></div>
+            <div class="oasm-field"><label>Botón inferior texto</label><input type="text" id="ed-nm-cta-text"></div>
+            <div class="oasm-field"><label>Botón inferior URL (Buzón FTA)</label><input type="text" id="ed-nm-cta-url"></div>
             <div class="oasm-field"><label>Texto botón Votaciones (pie)</label><input type="text" id="ed-nm-btn2"></div>
             <div class="oasm-field"><label>Botón Cuerpo de Delegados (texto)</label><input type="text" id="ed-nm-btn3-text"></div>
             <div class="oasm-field"><label>Botón Cuerpo de Delegados (URL)</label><input type="text" id="ed-nm-btn3-url"></div>
@@ -827,6 +827,7 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const DEFAULT_VOTE_URL = "votaciones-asambleas-generales.html";
+    const DEFAULT_BUZON_URL = "buzon-fta.html";
     const DEFAULT_ESTATUTO_URL = "https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view";
     const DEFAULT_ACTAS_URL = "actas.html";
     const DEFAULT_BALANCES_URL = "finanzas.html";
@@ -839,7 +840,7 @@
         title: "Asamblea General de Estudiantes",
         sub: "Máximo órgano soberano de la Facultad de Turismo y Ambiente",
         lead: "El espacio de participación, debate y decisión donde cada estudiante matriculado tiene voz y voto directo para definir el rumbo del Centro de Estudiantes.",
-        btn1Text: "Proponer tema en votaciones",
+        btn1Text: "Proponer tema",
         btn1Url: DEFAULT_VOTE_URL,
         btn2Text: "¿Cómo participar?",
         btn2Url: "#como-participar"
@@ -892,7 +893,7 @@
         sub: "Tocá cada etapa para ver cómo sumarte de forma presencial o bimodal."
       },
       steps: [
-        { label: "1. Orden del día", title: "1. Revisá y proponé temas en el Orden del Día", desc: "Antes de cada convocatoria se difunden los puntos a tratar. Si querés sumar un reclamo o proyecto, enviá tu propuesta desde la página de Votaciones." },
+        { label: "1. Orden del día", title: "1. Revisá y proponé temas en el Orden del Día", desc: "Antes de cada convocatoria se difunden los puntos a tratar. Si querés sumar un reclamo o proyecto, enviá tu propuesta desde Proponer tema o canalizala por Buzón FTA." },
         { label: "2. Acreditación", title: "2. Acreditación presencial o bimodal", desc: "Presentá tu condición de estudiante matriculado en la mesa de acreditación o seguí el enlace oficial habilitado para participación sincrónica." },
         { label: "3. Debate y mociones", title: "3. Pedí la palabra, debatí y presentá mociones", desc: "Cada integrante tiene voz para argumentar, proponer modificaciones o solicitar un cuarto intermedio con respeto y orden." },
         { label: "4. Voto y acta", title: "4. Votación soberana y registro en el Acta", desc: "Las resoluciones se aprueban por votación y quedan asentadas en el Libro de Actas digital para control público de toda la facultad." }
@@ -916,7 +917,7 @@
       },
       faqs: [
         { q: "¿Puedo participar si estoy en pasantías o lejos de la sede?", a: "Sí. Las asambleas contemplan transmisión sincrónica y mecanismos de acreditación bimodal según el reglamento de cada convocatoria." },
-        { q: "¿Cómo propongo un tema para tratar?", a: "Podés enviarlo desde la página de votaciones (Proponer tema en votaciones) o canalizarlo mediante el Cuerpo de Delegados de tu comisión." },
+        { q: "¿Cómo propongo un tema para tratar?", a: "Podés enviarlo desde Proponer tema en la página de votaciones o acercar tu consulta a través del Buzón FTA." },
         { q: "¿Dónde consulto las resoluciones y balances aprobados?", a: "En el Libro de Actas digital y en la sección de Balances de este portal." }
       ],
       normativa: {
@@ -931,8 +932,8 @@
         balancesUrl: DEFAULT_BALANCES_URL,
         addressLabel: "FTA (Av. Cárcano 3590).",
         addressCopy: "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba",
-        ctaText: "Proponer tema en votaciones",
-        ctaUrl: DEFAULT_VOTE_URL,
+        ctaText: "Buzón FTA",
+        ctaUrl: DEFAULT_BUZON_URL,
         btn2Text: "Votaciones en vivo",
         btn3Text: "Cuerpo de Delegados",
         btn3Url: DEFAULT_DELEGADOS_URL
@@ -1130,7 +1131,7 @@
           addressLabel: rawNm.addressLabel || currentData.normativa.addressLabel,
           addressCopy: rawNm.addressCopy || currentData.normativa.addressCopy,
           ctaText: rawNm.ctaText || currentData.normativa.ctaText,
-          ctaUrl: normalizeInternalUrl(rawNm.ctaUrl, DEFAULT_VOTE_URL),
+          ctaUrl: normalizeInternalUrl(rawNm.ctaUrl, DEFAULT_BUZON_URL),
           btn2Text: rawNm.btn2Text || currentData.normativa.btn2Text,
           btn3Text: rawNm.btn3Text || currentData.normativa.btn3Text,
           btn3Url: normalizeInternalUrl(rawNm.btn3Url, DEFAULT_DELEGADOS_URL)
@@ -1161,7 +1162,7 @@
       bindSameTabLink(
         document.getElementById("oasm-buzon-top"),
         normalizeInternalUrl(h.btn1Url, DEFAULT_VOTE_URL),
-        h.btn1Text || "Proponer tema en votaciones"
+        h.btn1Text || "Proponer tema"
       );
       const b2 = document.getElementById("oasm-hero-btn2");
       b2.textContent = h.btn2Text;
@@ -1284,7 +1285,7 @@
       bindSameTabLink(document.getElementById("oasm-nm-actas"), nm.actasUrl || DEFAULT_ACTAS_URL, nm.actasLabel || "Libro de Actas digital");
       bindSameTabLink(document.getElementById("oasm-nm-balances"), nm.balancesUrl || DEFAULT_BALANCES_URL, nm.balancesLabel || "Balances");
       document.getElementById("oasm-nm-addr").textContent = nm.addressLabel;
-      bindSameTabLink(document.getElementById("oasm-nm-cta"), nm.ctaUrl || DEFAULT_VOTE_URL, nm.ctaText || "Proponer tema en votaciones");
+      bindSameTabLink(document.getElementById("oasm-nm-cta"), nm.ctaUrl || DEFAULT_BUZON_URL, nm.ctaText || "Buzón FTA");
       document.getElementById("oasm-vote-bot").textContent = nm.btn2Text;
       bindSameTabLink(document.getElementById("oasm-nm-btn3"), nm.btn3Url || DEFAULT_DELEGADOS_URL, nm.btn3Text || "Cuerpo de Delegados");
     }
@@ -1514,7 +1515,7 @@
       document.getElementById("ed-nm-addr").value = currentData.normativa.addressLabel || "";
       document.getElementById("ed-nm-addr-copy").value = currentData.normativa.addressCopy || "";
       document.getElementById("ed-nm-cta-text").value = currentData.normativa.ctaText || "";
-      document.getElementById("ed-nm-cta-url").value = currentData.normativa.ctaUrl || DEFAULT_VOTE_URL;
+      document.getElementById("ed-nm-cta-url").value = currentData.normativa.ctaUrl || DEFAULT_BUZON_URL;
       document.getElementById("ed-nm-btn2").value = currentData.normativa.btn2Text || "";
       document.getElementById("ed-nm-btn3-text").value = currentData.normativa.btn3Text || "";
       document.getElementById("ed-nm-btn3-url").value = currentData.normativa.btn3Url || DEFAULT_DELEGADOS_URL;
@@ -1628,8 +1629,8 @@
           balancesUrl: normalizeInternalUrl(document.getElementById("ed-nm-bal-url").value.trim(), DEFAULT_BALANCES_URL),
           addressLabel: document.getElementById("ed-nm-addr").value.trim(),
           addressCopy: document.getElementById("ed-nm-addr-copy").value.trim(),
-          ctaText: document.getElementById("ed-nm-cta-text").value.trim(),
-          ctaUrl: normalizeInternalUrl(document.getElementById("ed-nm-cta-url").value.trim(), DEFAULT_VOTE_URL),
+          ctaText: document.getElementById("ed-nm-cta-text").value.trim() || "Buzón FTA",
+          ctaUrl: normalizeInternalUrl(document.getElementById("ed-nm-cta-url").value.trim(), DEFAULT_BUZON_URL),
           btn2Text: document.getElementById("ed-nm-btn2").value.trim(),
           btn3Text: document.getElementById("ed-nm-btn3-text").value.trim(),
           btn3Url: normalizeInternalUrl(document.getElementById("ed-nm-btn3-url").value.trim(), DEFAULT_DELEGADOS_URL)
