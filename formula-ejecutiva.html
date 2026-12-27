@@ -680,7 +680,7 @@
             <p style="margin:0; font-size:0.9rem; color:#fff;">✉️ <strong>Mesa de entrada:</strong> <span id="oqs-contact-mesa">En la oficina del Centro y recepción continua en el Buzón FTA.</span></p>
           </div>
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <a id="oqs-cta-buzon" href="buzon-fta.html" class="oqs-btn oqs-btn-burgundy" style="padding:14px 20px; font-size:1rem;">Buzón FTA</a>
+            <a id="oqs-cta-buzon" href="buzon-fta.html" data-same-tab="true" class="oqs-btn oqs-btn-burgundy" style="padding:14px 20px; font-size:1rem;">Buzón FTA</a>
             <a id="oqs-cta-wa" href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-green" style="padding:12px 20px;">Escribirnos por WhatsApp</a>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
               <a id="oqs-cta-canal" href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="oqs-btn oqs-btn-white-soft" style="flex:1;">Canal de WhatsApp</a>
@@ -840,10 +840,22 @@
         aviso: { activo: false, texto: "", link: "" }
       };
 
+      function isBuzonLink(text, url) {
+        return /buz[oó]n/i.test(String(text || "")) || /buzon-fta\.html/i.test(String(url || ""));
+      }
+
       function normalizeBuzonUrl(url) {
         const u = String(url || "").trim();
         if (!u || /docs\.google\.com\/forms/i.test(u)) return BUZON_URL;
         return u;
+      }
+
+      function isSameOriginUrl(url) {
+        try {
+          return new URL(url, window.location.href).origin === window.location.origin;
+        } catch (_) {
+          return true;
+        }
       }
 
       function mergeState(src) {
@@ -854,7 +866,7 @@
         const co = s.contacto && typeof s.contacto === "object" ? s.contacto : {};
         const btns = (Array.isArray(h.btns) && h.btns.length ? h.btns : DEFAULT_STATE.hero.btns).map(b => ({
           ...b,
-          url: /buz[oó]n/i.test(b.text || "") ? normalizeBuzonUrl(b.url) : b.url
+          url: isBuzonLink(b && b.text, b && b.url) ? normalizeBuzonUrl(b && b.url) : (b && b.url)
         }));
         return {
           hero: { ...DEFAULT_STATE.hero, ...h, btns },
@@ -977,10 +989,25 @@
           if (!b || !b.text) return;
           const a = document.createElement("a");
           a.textContent = b.text;
-          a.href = b.url || "#";
+          const isBuzon = isBuzonLink(b.text, b.url);
+          const href = isBuzon ? normalizeBuzonUrl(b.url) : (b.url || "#");
+          a.href = href;
           const cls = b.style === "green" ? "oqs-btn-green" : (b.style === "outline" ? "oqs-btn-white-out" : "oqs-btn-white-soft");
           a.className = `oqs-btn ${cls}`;
-          if (/^https?:\/\//i.test(b.url || "")) {
+
+          if (isBuzon || href.startsWith("#") || isSameOriginUrl(href)) {
+            a.removeAttribute("target");
+            a.removeAttribute("rel");
+            if (isBuzon) {
+              a.dataset.sameTab = "true";
+              a.addEventListener("click", (e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                window.location.assign(normalizeBuzonUrl(a.getAttribute("href")));
+              });
+            }
+          } else if (/^https?:\/\//i.test(href)) {
             a.target = "_blank";
             a.rel = "noopener noreferrer";
           }
@@ -1036,7 +1063,10 @@
         const co = state.contacto;
         document.getElementById("oqs-contact-campus").textContent = co.campus || "";
         document.getElementById("oqs-contact-mesa").textContent = co.mesa || "";
-        document.getElementById("oqs-cta-buzon").href = normalizeBuzonUrl(co.buzon);
+        const buzonEl = document.getElementById("oqs-cta-buzon");
+        buzonEl.href = normalizeBuzonUrl(co.buzon);
+        buzonEl.removeAttribute("target");
+        buzonEl.removeAttribute("rel");
         if (co.whatsapp) document.getElementById("oqs-cta-wa").href = co.whatsapp;
         if (co.canal) document.getElementById("oqs-cta-canal").href = co.canal;
         if (co.instagram) document.getElementById("oqs-cta-ig").href = co.instagram;
@@ -1540,7 +1570,7 @@
           lead: document.getElementById("oqs-ed-hero-lead").value.trim(),
           btns: draftHeroBtns.filter(b => b.text).map(b => ({
             ...b,
-            url: /buz[oó]n/i.test(b.text) ? normalizeBuzonUrl(b.url) : b.url
+            url: isBuzonLink(b.text, b.url) ? normalizeBuzonUrl(b.url) : b.url
           }))
         };
         renderHero();
