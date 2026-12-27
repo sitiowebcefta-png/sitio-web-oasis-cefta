@@ -1540,17 +1540,17 @@
       return { slug, editor: bySlug[slug][0], eventName: bySlug[slug][1] };
     }
 
-    if (document.getElementById("ohf-admin-backdrop") && window.OASIS_INICIO_EDITOR) {
-      return { slug, editor: window.OASIS_INICIO_EDITOR, eventName: "oasis:open-inicio-editor" };
+    if (document.getElementById("ohf-admin-backdrop")) {
+      return { slug, editor: window.OASIS_INICIO_EDITOR || null, eventName: "oasis:open-inicio-editor" };
     }
-    if (document.getElementById("oqs-admin-backdrop") && window.OASIS_FORMULA_EDITOR) {
-      return { slug, editor: window.OASIS_FORMULA_EDITOR, eventName: "oasis:open-formula-editor" };
+    if (document.getElementById("oqs-admin-backdrop")) {
+      return { slug, editor: window.OASIS_FORMULA_EDITOR || null, eventName: "oasis:open-formula-editor" };
     }
-    if (document.getElementById("oest-cd-backdrop") && window.OASIS_ESTATUTO_EDITOR) {
-      return { slug, editor: window.OASIS_ESTATUTO_EDITOR, eventName: "oasis:open-estatuto-editor" };
+    if (document.getElementById("oest-cd-backdrop")) {
+      return { slug, editor: window.OASIS_ESTATUTO_EDITOR || null, eventName: "oasis:open-estatuto-editor" };
     }
-    if (document.getElementById("cal-editor-backdrop") && window.OASIS_CAL_2027_EDITOR) {
-      return { slug, editor: window.OASIS_CAL_2027_EDITOR, eventName: "oasis:open-cal-2027-editor" };
+    if (document.getElementById("cal-editor-backdrop")) {
+      return { slug, editor: window.OASIS_CAL_2027_EDITOR || null, eventName: "oasis:open-cal-2027-editor" };
     }
 
     for (const key of Object.keys(window)) {
@@ -1638,6 +1638,10 @@
         detail: { slug, session, member: getMemberInfo(session), handled },
       })
     );
+
+    if (!handled) {
+      console.warn(`[CEFTA OASIS] No se encontró editor registrado para la ruta "${slug}".`);
+    }
   }
 
   if (editPageBtn) {
