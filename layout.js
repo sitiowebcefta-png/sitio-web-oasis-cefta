@@ -1633,13 +1633,12 @@
       handled = true;
     }
 
-    window.dispatchEvent(
-      new CustomEvent("oasis:open-page-editor", {
-        detail: { slug, session, member: getMemberInfo(session), handled },
-      })
-    );
-
     if (!handled) {
+      window.dispatchEvent(
+        new CustomEvent("oasis:open-page-editor", {
+          detail: { slug, session, member: getMemberInfo(session), handled: false },
+        })
+      );
       console.warn(`[CEFTA OASIS] No se encontró editor registrado para la ruta "${slug}".`);
     }
   }
