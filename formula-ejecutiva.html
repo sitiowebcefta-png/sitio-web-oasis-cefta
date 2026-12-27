@@ -716,7 +716,7 @@
       const cd = window.oasisCD || {};
       const API_URL = cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
       const STORAGE_KEY = "oasis_formula_v1";
-      const EXEC_IDS = cd.execIds || new Set([101, 102]);
+      const EXEC_IDS = new Set([101, 102, ...(cd.execIds ? Array.from(cd.execIds) : [])]);
       const BUZON_URL = "buzon-fta.html";
 
       const SEED_RESOLUCIONES = [
@@ -844,7 +844,7 @@
           },
           compromisos: Array.isArray(s.compromisos) && s.compromisos.length ? s.compromisos : DEFAULT_STATE.compromisos.slice(),
           contacto: { ...DEFAULT_STATE.contacto, ...co, buzon: normalizeBuzonUrl(co.buzon) },
-          resoluciones: Array.isArray(s.resoluciones) && s.resoluciones.length ? s.resoluciones : SEED_RESOLUCIONES.slice(),
+          resoluciones: Array.isArray(s.resoluciones) ? s.resoluciones : SEED_RESOLUCIONES.slice(),
           proyectos: Array.isArray(s.proyectos) ? s.proyectos : [],
           novedades: Array.isArray(s.novedades) ? s.novedades : [],
           aviso: { ...DEFAULT_STATE.aviso, ...(s.aviso || {}) }
@@ -1170,7 +1170,7 @@
       const getMemberId = (s) => cd.getMemberId ? cd.getMemberId(s) : Number((s?.member || s?.user || s || {}).id ?? (s?.member || s?.user || s || {}).memberId ?? s?.memberId);
       const getMemberInfo = (s) => cd.getMemberInfo ? cd.getMemberInfo(s) : (s?.member || s?.user || s || null);
       const getPin = (s) => cd.getPin ? cd.getPin(s) : String(s?.pin || "").trim();
-      const canEdit = (s) => cd.canEdit ? cd.canEdit(EXEC_IDS, s) : EXEC_IDS.has(getMemberId(s));
+      const canEdit = (s) => EXEC_IDS.has(getMemberId(s)) || (cd.canEdit ? cd.canEdit(EXEC_IDS, s) : false);
 
       let draftHeroBtns = [];
       let draftCommitments = [];
@@ -1447,6 +1447,12 @@
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok !== false) {
+            if (data.data && typeof data.data === "object") {
+              state = mergeState(data.data);
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+              renderAll();
+              if (adminBackdrop.classList.contains("show")) { fillEditorForms(); renderAdminLists(); }
+            }
             adminStatus.textContent = "Guardado ✓";
             showToast("Cambios guardados");
           } else {
@@ -1584,7 +1590,7 @@
           link: document.getElementById("oqs-aviso-link").value.trim()
         };
         renderAviso();
-        persistFormula("save_formula", { aviso: state.aviso });
+        persistFormula("save_formula");
       });
 
       document.getElementById("oqs-form-contacto").addEventListener("submit", (e) => {
