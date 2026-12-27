@@ -1,732 +1,590 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>o.a.s.i.s. — centro de estudiantes cefta (upc)</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>oficina interna de presidencia · cefta o.a.s.i.s.</title>
   <style>
     :root {
-      --bg: #fafafa;
+      --bg: #f6f7f8;
       --surface: #ffffff;
-      --ink: #171717;
-      --muted: #595959;
-      --line: #e5e5e5;
-      --accent: #c62828;
-      --accent-hover: #a61f1f;
-      --accent-soft: #fdf2f2;
-      --radius: 2px;
+      --surface-2: #f0f2f4;
+      --ink: #181a1f;
+      --muted: #5c6370;
+      --line: #d9dde3;
+      --accent: #a61c24;
+      --accent-soft: #fdf2f3;
+      --ok: #1f6f43;
+      --warn: #8a5a00;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* cabecera */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 15px;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: inline-block;
-      transform: translateY(-1px);
-    }
-
-    .brand-sub {
-      font-weight: 400;
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .badge-role {
-      font-size: 12px;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      padding: 4px 10px;
-      border-radius: var(--radius);
-      background: var(--bg);
-    }
-
-    .badge-role.is-presidencia {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      font-weight: 600;
-    }
-
-    button, input, select, textarea {
-      font: inherit;
-    }
-
-    .btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 8px 14px;
-      border-radius: var(--radius);
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--ink);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-ghost {
-      border-color: transparent;
-      background: transparent;
-      color: var(--muted);
-    }
-
-    .btn-ghost:hover {
-      color: var(--ink);
-      background: var(--bg);
-    }
-
-    /* secciones públicas */
-    main {
-      padding: 48px 0 80px;
-    }
-
-    .hero {
-      padding: 24px 0 40px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .kicker {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1.15;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .lead {
-      margin: 0;
-      max-width: 64ch;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .section {
-      padding: 36px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    h2 {
-      margin: 0 0 16px;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0 0 6px;
-    }
-
-    .card-meta {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    /* oficina privada (solo montada para presidencia) */
-    #private-office-mount {
-      margin-top: 40px;
-    }
-
-    .office-shell {
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 28px;
-    }
-
-    .office-head {
+      z-index: 10;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      gap: 10px;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 20px;
+      padding: 10px 16px;
+      background: var(--surface);
       border-bottom: 1px solid var(--line);
-      margin-bottom: 24px;
     }
-
-    .office-tabs {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+    .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
+      align-items: center;
     }
-
-    .tab {
+    select, input, textarea, button {
+      font: inherit;
+      color: inherit;
+    }
+    select, input, textarea {
+      background: var(--surface);
       border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: var(--radius);
-      font-size: 13px;
+      border-radius: 6px;
+      padding: 6px 9px;
+    }
+    textarea { width: 100%; min-height: 70px; resize: vertical; }
+    button {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 6px 10px;
       cursor: pointer;
     }
-
-    .tab.is-active {
+    button.primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
-      font-weight: 500;
+      color: #fff;
     }
-
-    .kpi-row {
+    button.ghost { background: transparent; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .layout {
+      max-width: 1240px;
+      margin: 16px auto;
+      padding: 0 16px 40px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 14px;
     }
-
-    .kpi {
-      border: 1px solid var(--line);
-      padding: 14px;
-      border-radius: var(--radius);
-      background: var(--bg);
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
     }
-
-    .kpi-label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .kpi-val {
-      font-size: 22px;
+    .tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
       font-weight: 600;
-      margin-top: 4px;
-      color: var(--ink);
     }
-
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .pill.ok { color: var(--ok); border-color: #b7dfc8; background: #eef9f2; }
+    .pill.warn { color: var(--warn); border-color: #ead39c; background: #fff9e8; }
+    .pill.pub { color: var(--accent); border-color: #e5b7ba; background: var(--accent-soft); }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14px;
+      font-size: 13px;
     }
-
     th, td {
       text-align: left;
-      padding: 10px 8px;
+      padding: 8px 6px;
       border-bottom: 1px solid var(--line);
       vertical-align: top;
     }
-
-    th {
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .stack { display: grid; gap: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .notice {
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .hidden { display: none !important; }
+    pre {
+      margin: 0;
+      padding: 10px;
+      background: var(--surface-2);
+      border-radius: 6px;
+      overflow: auto;
+      font-family: var(--mono);
       font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .field {
-      flex: 1 1 200px;
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    .field:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    /* modal de acceso */
-    dialog {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 0;
-      max-width: 420px;
-      width: calc(100% - 32px);
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
-    }
-
-    dialog::backdrop {
-      background: rgba(23, 23, 23, 0.45);
-    }
-
-    .modal-body {
-      padding: 24px;
-    }
-
-    .modal-body h3 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      font-weight: 600;
-    }
-
-    .modal-body p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .modal-foot {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .error-msg {
-      color: var(--accent);
-      font-size: 13px;
-      margin-top: 8px;
-      min-height: 18px;
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 0;
-      font-size: 13px;
-      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#top">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>o.a.s.i.s.</span>
-        <span class="brand-sub">cefta · upc</span>
-      </a>
-      <div class="nav-actions">
-        <span id="role-badge" class="badge-role">visitante público</span>
-        <button id="btn-auth" class="btn btn-primary" type="button">ingresar</button>
-      </div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>presidencia · panel interno</span>
+      <span class="pill" id="syncBadge">localStorage</span>
+    </div>
+    <div class="controls">
+      <label class="muted">rol:
+        <select id="roleSelect">
+          <option value="presidente_titular">presidente_titular</option>
+          <option value="secretaria_general">secretaria_general (reemplazo)</option>
+          <option value="visitante_publico">visitante_publico (sin acceso)</option>
+        </select>
+      </label>
+      <button id="exportJsonBtn">exportar json</button>
+      <button id="resetDemoBtn" class="ghost">restaurar base</button>
     </div>
   </header>
 
-  <main id="top" class="wrap">
-    <section class="hero">
-      <div class="kicker">organización, ambiente, sabor, interpretación, servicio</div>
-      <h1>centro de estudiantes · facultad de turismo y ambiente</h1>
-      <p class="lead">
-        información pública, convocatorias, recorridos formativos y canales abiertos para estudiantes de la upc.
+  <main class="layout">
+    <div id="blockedBanner" class="panel hidden">
+      <h2>acceso restringido</h2>
+      <p class="muted">
+        esta vista es de gestión privada. los borradores, observaciones previas y motivos de devolución no se exponen en modo público.
+        en la pestaña pública solo ingresan resoluciones firmadas, comunicados validados, fechas oficiales y síntesis aprobadas.
       </p>
-    </section>
+    </div>
 
-    <section class="section">
-      <h2>ejes de gestión</h2>
-      <div class="grid-3">
-        <article class="card">
-          <h3 class="card-title">prácticas y territorio</h3>
-          <p class="card-meta">seguimiento de horas prácticas, reservas naturales y actividades en campus norte.</p>
-        </article>
-        <article class="card">
-          <h3 class="card-title">vida estudiantil</h3>
-          <p class="card-meta">acompañamiento académico, talleres culturales y mesas de consulta.</p>
-        </article>
-        <article class="card">
-          <h3 class="card-title">transparencia institucional</h3>
-          <p class="card-meta">actas públicas, cronogramas y participación estudiantil.</p>
-        </article>
-      </div>
-    </section>
+    <div id="appBody" class="stack">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="bandeja">1. bandeja de resoluciones</button>
+        <button class="tab" data-tab="convocatorias">2. convocatorias y sesiones</button>
+        <button class="tab" data-tab="coordinacion">3. coordinación orgánica</button>
+        <button class="tab" data-tab="trazabilidad">4. archivo y trazabilidad</button>
+      </nav>
 
-    <!-- contenedor vacío por defecto: la oficina privada no existe en el dom si no es presidencia -->
-    <div id="private-office-mount" aria-live="polite"></div>
+      <!-- 1. BANDEJA DE RESOLUCIONES -->
+      <section id="tab-bandeja" class="grid-2">
+        <div class="panel">
+          <h2>cola de proyectos y resoluciones <span class="muted" id="resCount"></span></h2>
+          <table>
+            <thead>
+              <tr>
+                <th>id / título</th>
+                <th>origen</th>
+                <th>estado</th>
+                <th>firmas</th>
+                <th>acción</th>
+              </tr>
+            </thead>
+            <tbody id="resTable"></tbody>
+          </table>
+        </div>
+
+        <div class="panel stack" id="resEditor">
+          <h2>revisión y firma presidencial <span class="mono" id="activeResId">-</span></h2>
+          <div id="integrityNotice" class="notice hidden">
+            candado de integridad: el texto cambió después de la firma. la firma presidencial quedó invalidada y requiere revalidación.
+          </div>
+          <label class="muted">título
+            <input id="resTitle" type="text" />
+          </label>
+          <label class="muted">texto / dictamen interno (privado hasta publicar)
+            <textarea id="resBody"></textarea>
+          </label>
+          <label class="muted">observación privada / motivo de devolución
+            <textarea id="resObs" placeholder="solo visible en gestión interna"></textarea>
+          </label>
+          <div class="row">
+            <button id="saveDraftBtn">guardar borrador</button>
+            <button id="observeBtn">observar</button>
+            <button id="returnDraftBtn">devolver a borrador</button>
+            <button id="signBtn" class="primary">registrar firma presidencial</button>
+          </div>
+          <div class="row">
+            <label class="muted">
+              <input type="checkbox" id="publishToggle" />
+              habilitar para pestaña pública (requiere firma presidencial)
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CONVOCATORIAS Y SESIONES -->
+      <section id="tab-convocatorias" class="grid-2 hidden">
+        <div class="panel stack">
+          <h2>generador de citaciones</h2>
+          <label class="muted">instancia
+            <select id="sessionType">
+              <option value="comision_directiva_ordinaria">comisión directiva · ordinaria mensual</option>
+              <option value="comision_directiva_extraordinaria">comisión directiva · extraordinaria</option>
+              <option value="conjunta_asamblea">sesión conjunta con asamblea general</option>
+              <option value="pedido_delegados">pedido de sesión al cuerpo de delegados</option>
+            </select>
+          </label>
+          <div class="row">
+            <label class="muted">fecha y hora <input id="sessionDate" type="datetime-local" /></label>
+            <label class="muted">presentes <input id="quorumPresent" type="number" min="0" max="50" value="6" style="width:72px" /></label>
+            <label class="muted">mínimo quórum <input id="quorumMin" type="number" min="1" max="50" value="5" style="width:72px" /></label>
+          </div>
+          <label class="muted">temario
+            <textarea id="sessionAgenda" placeholder="orden del día, expedientes, dictámenes"></textarea>
+          </label>
+          <div class="row">
+            <button id="addSessionBtn" class="primary">registrar convocatoria</button>
+            <span class="pill" id="quorumStatus">quórum: pendiente</span>
+            <span class="pill">voto doble presidencia: activo en empate</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>sesiones registradas</h2>
+          <table>
+            <thead>
+              <tr><th>instancia</th><th>fecha</th><th>quórum</th><th>estado</th></tr>
+            </thead>
+            <tbody id="sessionTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. COORDINACIÓN ORGÁNICA -->
+      <section id="tab-coordinacion" class="grid-2 hidden">
+        <div class="panel">
+          <h2>secretarías y subcomisiones</h2>
+          <table>
+            <thead>
+              <tr><th>área</th><th>avance</th><th>reemplazo / nota</th></tr>
+            </thead>
+            <tbody id="areasTable"></tbody>
+          </table>
+        </div>
+        <div class="panel stack">
+          <h2>enlaces orgánicos y reforma</h2>
+          <div class="notice">
+            reforma estatutaria: <strong>marzo 2027</strong> (hito fijado en plan de gestión).
+          </div>
+          <p class="muted">
+            reemplazo habilitado para firma/gestión delegada: <span class="mono">secretaria_general</span>.
+          </p>
+          <div class="row">
+            <button id="pingElectoralBtn">registrar enlace junta electoral</button>
+            <span class="muted mono" id="electoralLog">sin registro reciente</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ARCHIVO Y TRAZABILIDAD -->
+      <section id="tab-trazabilidad" class="grid-2 hidden">
+        <div class="panel stack">
+          <h2>bitácora de cambios y firmas</h2>
+          <div id="auditLog" class="stack"></div>
+        </div>
+        <div class="panel stack">
+          <h2>estructura json (solo ítems habilitados para web pública)</h2>
+          <pre id="publicJsonPreview"></pre>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap">
-      o.a.s.i.s. · facultad de turismo y ambiente (fta) · universidad provincial de córdoba
-    </div>
-  </footer>
-
-  <dialog id="auth-dialog">
-    <form method="dialog" class="modal-body" id="auth-form">
-      <h3>acceso al portal</h3>
-      <p>selecciona el perfil de ingreso. la oficina privada solo se monta para presidencia.</p>
-      <div class="stack">
-        <label>
-          rol
-          <select id="auth-role" class="field" style="width: 100%; margin-top: 4px;">
-            <option value="estudiante">estudiante</option>
-            <option value="comision">secretaría / comisión</option>
-            <option value="presidencia">presidencia</option>
-          </select>
-        </label>
-        <div id="presidencia-fields" hidden class="stack">
-          <label>
-            usuario de presidencia
-            <input id="auth-user" class="field" type="text" autocomplete="username" placeholder="presidencia.oasis" />
-          </label>
-          <label>
-            clave de acceso
-            <input id="auth-pass" class="field" type="password" autocomplete="current-password" placeholder="••••••••" />
-          </label>
-        </div>
-      </div>
-      <div id="auth-error" class="error-msg"></div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" id="btn-cancel-auth">cancelar</button>
-        <button type="submit" class="btn btn-primary">continuar</button>
-      </div>
-    </form>
-  </dialog>
-
   <script>
-    (function () {
-      const STORAGE_KEY = "oasis_session_v1";
-      // demo local: en producción la validación y el permiso deben verificarse en servidor.
-      const DEMO_PRESIDENCIA_USER = "presidencia.oasis";
-      const DEMO_PRESIDENCIA_PASS = "oasis2026";
+    const STORAGE_KEY = "cefta_oasis_presidencia_oficina_v1";
 
-      const mount = document.getElementById("private-office-mount");
-      const roleBadge = document.getElementById("role-badge");
-      const btnAuth = document.getElementById("btn-auth");
-      const dialog = document.getElementById("auth-dialog");
-      const authForm = document.getElementById("auth-form");
-      const authRole = document.getElementById("auth-role");
-      const presidenciaFields = document.getElementById("presidencia-fields");
-      const authUser = document.getElementById("auth-user");
-      const authPass = document.getElementById("auth-pass");
-      const authError = document.getElementById("auth-error");
-      const btnCancelAuth = document.getElementById("btn-cancel-auth");
-
-      const state = {
-        role: "visitante",
-        activeTab: "gabinete",
-        notes: [
-          { fecha: "2026-12-27", tema: "reforma estatutaria", detalle: "programada para marzo de 2027." },
-          { fecha: "2026-12-27", tema: "campus norte", detalle: "revisar enlace interfacultades con educación física." }
-        ],
-        gabinete: [
-          { cargo: "secretaría general", persona: "florencia salguero", estado: "activa" },
-          { cargo: "secretaría de actas", persona: "melisa robledo", estado: "activa" },
-          { cargo: "secretaría de asuntos estudiantiles", persona: "vacante", estado: "renuncia registrada" },
-          { cargo: "subcoordinación recreación y cultura", persona: "kiara ibañez", estado: "asignada" }
-        ],
-        practicas: [
-          { cohorte: "comisión 1", espacio: "reserva natural urbana san martín", estado: "en seguimiento" },
-          { cohorte: "comisión 2", espacio: "jardín botánico / recursos culturales", estado: "en seguimiento" }
-        ]
-      };
-
-      function unmountPrivateOffice() {
-        mount.replaceChildren();
-      }
-
-      function renderOfficeTab(container, tab) {
-        state.activeTab = tab;
-        const panel = document.createElement("div");
-
-        if (tab === "gabinete") {
-          const table = document.createElement("table");
-          table.innerHTML = `
-            <thead>
-              <tr><th>área</th><th>referente</th><th>estado</th></tr>
-            </thead>
-            <tbody>
-              ${state.gabinete.map(row => `
-                <tr>
-                  <td>${row.cargo}</td>
-                  <td>${row.persona}</td>
-                  <td>${row.estado}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          `;
-          panel.appendChild(table);
-        } else if (tab === "practicas") {
-          const table = document.createElement("table");
-          table.innerHTML = `
-            <thead>
-              <tr><th>cohorte</th><th>espacio</th><th>estado</th></tr>
-            </thead>
-            <tbody>
-              ${state.practicas.map(row => `
-                <tr>
-                  <td>${row.cohorte}</td>
-                  <td>${row.espacio}</td>
-                  <td>${row.estado}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          `;
-          panel.appendChild(table);
-        } else {
-          const list = document.createElement("table");
-          list.innerHTML = `
-            <thead>
-              <tr><th>fecha</th><th>tema</th><th>resolución / nota</th></tr>
-            </thead>
-            <tbody id="notes-tbody">
-              ${state.notes.map(n => `
-                <tr>
-                  <td>${n.fecha}</td>
-                  <td>${n.tema}</td>
-                  <td>${n.detalle}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          `;
-          panel.appendChild(list);
-
-          const form = document.createElement("form");
-          form.className = "form-row";
-          form.innerHTML = `
-            <input class="field" name="tema" type="text" placeholder="tema (ej. convenio, acta)" required />
-            <input class="field" name="detalle" type="text" placeholder="nota privada de presidencia" required />
-            <button class="btn btn-primary" type="submit">registrar</button>
-          `;
-          form.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const fd = new FormData(form);
-            state.notes.unshift({
-              fecha: new Date().toISOString().slice(0, 10),
-              tema: String(fd.get("tema") || "").trim().toLowerCase(),
-              detalle: String(fd.get("detalle") || "").trim().toLowerCase()
-            });
-            mountPrivateOffice();
-          });
-          panel.appendChild(form);
+    const DEFAULT_STATE = {
+      oficina: "presidencia",
+      rol_acceso: "presidente_titular",
+      reemplazo_habilitado: "secretaria_general",
+      resoluciones: [
+        {
+          id: "RES-2027-001",
+          titulo: "convocatoria a sesion ordinaria",
+          origen_secretaria: "secretaria_general",
+          cuerpo: "se convoca a comisión directiva para tratar cronograma inicial y actas.",
+          estado: "pendiente_revision_sg",
+          observacion_privada: "",
+          firmas: {
+            presidencia: { firmado: true, fecha: "2027-03-10", hash: "" },
+            secretaria_general: { firmado: false, fecha: null },
+            actas: { firmado: false, fecha: null }
+          },
+          visible_en_web_publica: false,
+          historial: [{ actor: "secretaria_general", accion: "alta", fecha: "2027-03-09" }]
         }
-
-        container.replaceChildren(panel);
-      }
-
-      function mountPrivateOffice() {
-        if (state.role !== "presidencia") {
-          unmountPrivateOffice();
-          return;
+      ],
+      sesiones: [
+        {
+          instancia: "comisión directiva · ordinaria",
+          fecha: "2027-03-12T18:00",
+          presentes: 6,
+          minimo: 5,
+          estado: "citada"
         }
+      ],
+      areas: [
+        { area: "secretaría general", avance: "80%", nota: "reemplazo habilitado de presidencia" },
+        { area: "secretaría de actas", avance: "65%", nota: "pendiente cierre de libro" },
+        { area: "secretaría de asuntos estudiantiles", avance: "vacante", nota: "sin titular designado" },
+        { area: "secretaría de recreación y cultura", avance: "70%", nota: "subcoordinación activa" }
+      ],
+      electoral_log: "sin registro reciente"
+    };
 
-        const shell = document.createElement("section");
-        shell.className = "office-shell";
-        shell.id = "presidencia-office";
+    const digestText = (r) => `${r.id}|${r.titulo}|${r.cuerpo}`;
 
-        const head = document.createElement("div");
-        head.className = "office-head";
-        head.innerHTML = `
-          <div>
-            <div class="kicker">acceso restringido</div>
-            <h2 style="margin: 0;">oficina privada de presidencia</h2>
-            <p class="card-meta">montada únicamente para sesión activa de presidencia.</p>
-          </div>
-          <button type="button" class="btn" id="btn-lock-office">cerrar oficina</button>
-        `;
-
-        const kpis = document.createElement("div");
-        kpis.className = "kpi-row";
-        kpis.innerHTML = `
-          <div class="kpi"><div class="kpi-label">reforma estatutaria</div><div class="kpi-val">marzo 2027</div></div>
-          <div class="kpi"><div class="kpi-label">vacantes activas</div><div class="kpi-val">1</div></div>
-          <div class="kpi"><div class="kpi-label">notas registradas</div><div class="kpi-val">${state.notes.length}</div></div>
-        `;
-
-        const tabsWrap = document.createElement("div");
-        tabsWrap.className = "office-tabs";
-        const tabDefs = [
-          { id: "gabinete", label: "gabinete" },
-          { id: "practicas", label: "prácticas" },
-          { id: "resoluciones", label: "despacho y notas" }
-        ];
-
-        const content = document.createElement("div");
-
-        tabDefs.forEach(def => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "tab" + (state.activeTab === def.id ? " is-active" : "");
-          btn.textContent = def.label;
-          btn.addEventListener("click", () => {
-            tabsWrap.querySelectorAll(".tab").forEach(el => el.classList.remove("is-active"));
-            btn.classList.add("is-active");
-            renderOfficeTab(content, def.id);
-          });
-          tabsWrap.appendChild(btn);
-        });
-
-        shell.append(head, kpis, tabsWrap, content);
-        mount.replaceChildren(shell);
-
-        shell.querySelector("#btn-lock-office").addEventListener("click", () => {
-          setSession("visitante");
-        });
-
-        renderOfficeTab(content, state.activeTab);
-      }
-
-      function syncChrome() {
-        const isPres = state.role === "presidencia";
-        roleBadge.textContent =
-          state.role === "visitante" ? "visitante público" :
-          state.role === "estudiante" ? "perfil: estudiante" :
-          state.role === "comision" ? "perfil: secretaría / comisión" :
-          "sesión: presidencia";
-
-        roleBadge.classList.toggle("is-presidencia", isPres);
-        btnAuth.textContent = state.role === "visitante" ? "ingresar" : "cambiar / salir";
-      }
-
-      function setSession(role) {
-        state.role = role;
-        try {
-          sessionStorage.setItem(STORAGE_KEY, role);
-        } catch (_) {}
-        syncChrome();
-        if (role === "presidencia") {
-          mountPrivateOffice();
-        } else {
-          unmountPrivateOffice();
+    function ensureInitialHashes(state) {
+      for (const r of state.resoluciones) {
+        if (r.firmas.presidencia.firmado && !r.firmas.presidencia.hash) {
+          r.firmas.presidencia.hash = digestText(r);
         }
       }
+      return state;
+    }
 
-      authRole.addEventListener("change", () => {
-        presidenciaFields.hidden = authRole.value !== "presidencia";
-        authError.textContent = "";
-      });
-
-      btnAuth.addEventListener("click", () => {
-        authError.textContent = "";
-        authRole.value = state.role === "visitante" ? "estudiante" : state.role;
-        presidenciaFields.hidden = authRole.value !== "presidencia";
-        authPass.value = "";
-        dialog.showModal();
-      });
-
-      btnCancelAuth.addEventListener("click", () => dialog.close());
-
-      authForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const selected = authRole.value;
-        if (selected === "presidencia") {
-          const user = authUser.value.trim();
-          const pass = authPass.value;
-          if (user !== DEMO_PRESIDENCIA_USER || pass !== DEMO_PRESIDENCIA_PASS) {
-            authError.textContent = "credenciales de presidencia no válidas.";
-            return;
-          }
-        }
-        setSession(selected);
-        dialog.close();
-      });
-
-      // arranque: si no es presidencia, se garantiza desmontaje total
-      let saved = "visitante";
+    function loadState() {
       try {
-        saved = sessionStorage.getItem(STORAGE_KEY) || "visitante";
-      } catch (_) {}
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return ensureInitialHashes(structuredClone(DEFAULT_STATE));
+        return ensureInitialHashes(JSON.parse(raw));
+      } catch {
+        return ensureInitialHashes(structuredClone(DEFAULT_STATE));
+      }
+    }
 
-      setSession(saved === "presidencia" ? "presidencia" : (saved === "estudiante" || saved === "comision" ? saved : "visitante"));
-    })();
+    let state = loadState();
+    let activeId = state.resoluciones[0]?.id || null;
+
+    const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const activeRes = () => state.resoluciones.find(r => r.id === activeId) || state.resoluciones[0];
+    const isSignatureValid = (r) =>
+      r.firmas.presidencia.firmado && r.firmas.presidencia.hash === digestText(r);
+
+    function render() {
+      saveState();
+      const role = state.rol_acceso;
+      document.getElementById("roleSelect").value = role;
+      const blocked = role === "visitante_publico";
+      document.getElementById("blockedBanner").classList.toggle("hidden", !blocked);
+      document.getElementById("appBody").classList.toggle("hidden", blocked);
+      if (blocked) return;
+
+      const canSign = role === "presidente_titular" || role === state.reemplazo_habilitado;
+      document.getElementById("signBtn").disabled = !canSign;
+
+      // 1. Tabla resoluciones
+      const tbody = document.getElementById("resTable");
+      tbody.innerHTML = "";
+      document.getElementById("resCount").textContent = `${state.resoluciones.length} ítems`;
+      for (const r of state.resoluciones) {
+        const valid = isSignatureValid(r);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><div class="mono">${r.id}</div><div>${r.titulo}</div></td>
+          <td class="muted">${r.origen_secretaria}</td>
+          <td><span class="pill ${r.visible_en_web_publica && valid ? "pub" : "warn"}">${r.estado}</span></td>
+          <td class="mono">P:${valid ? "✓" : (r.firmas.presidencia.firmado ? "!" : "·")} SG:${r.firmas.secretaria_general.firmado ? "✓" : "·"} A:${r.firmas.actas.firmado ? "✓" : "·"}</td>
+          <td><button data-pick="${r.id}">abrir</button></td>
+        `;
+        tbody.appendChild(tr);
+      }
+      tbody.querySelectorAll("[data-pick]").forEach(btn => {
+        btn.onclick = () => { activeId = btn.dataset.pick; render(); };
+      });
+
+      // Editor
+      const r = activeRes();
+      if (r) {
+        const tampered = r.firmas.presidencia.firmado && !isSignatureValid(r);
+        document.getElementById("activeResId").textContent = r.id;
+        document.getElementById("resTitle").value = r.titulo;
+        document.getElementById("resBody").value = r.cuerpo || "";
+        document.getElementById("resObs").value = r.observacion_privada || "";
+        document.getElementById("integrityNotice").classList.toggle("hidden", !tampered);
+        const pubChk = document.getElementById("publishToggle");
+        pubChk.checked = Boolean(r.visible_en_web_publica && isSignatureValid(r));
+        pubChk.disabled = !isSignatureValid(r);
+      }
+
+      // 2. Sesiones
+      const p = Number(document.getElementById("quorumPresent").value || 0);
+      const m = Number(document.getElementById("quorumMin").value || 1);
+      const qBadge = document.getElementById("quorumStatus");
+      qBadge.textContent = p >= m ? `quórum ok (${p}/${m})` : `sin quórum (${p}/${m})`;
+      qBadge.className = `pill ${p >= m ? "ok" : "warn"}`;
+
+      const sBody = document.getElementById("sessionTable");
+      sBody.innerHTML = state.sesiones.map(s => `
+        <tr>
+          <td>${s.instancia}</td>
+          <td class="mono">${s.fecha || "-"}</td>
+          <td class="mono">${s.presentes}/${s.minimo}</td>
+          <td><span class="pill ok">${s.estado}</span></td>
+        </tr>
+      `).join("");
+
+      // 3. Áreas
+      document.getElementById("areasTable").innerHTML = state.areas.map(a => `
+        <tr><td>${a.area}</td><td class="mono">${a.avance}</td><td class="muted">${a.nota}</td></tr>
+      `).join("");
+      document.getElementById("electoralLog").textContent = state.electoral_log;
+
+      // 4. Trazabilidad y JSON público
+      const logs = state.resoluciones.flatMap(res =>
+        (res.historial || []).map(h => `<div class="muted"><span class="mono">${res.id}</span> · ${h.fecha} · <strong>${h.actor}</strong> · ${h.accion}</div>`)
+      );
+      document.getElementById("auditLog").innerHTML = logs.join("") || `<span class="muted">sin eventos</span>`;
+
+      const publicPayload = {
+        oficina: state.oficina,
+        resoluciones: state.resoluciones
+          .filter(res => res.visible_en_web_publica && isSignatureValid(res))
+          .map(({ observacion_privada, historial, ...safe }) => safe)
+      };
+      document.getElementById("publicJsonPreview").textContent = JSON.stringify(publicPayload, null, 2);
+    }
+
+    function mutateActive(fn) {
+      const r = activeRes();
+      if (!r) return;
+      const wasSigned = r.firmas.presidencia.firmado;
+      const prevHash = r.firmas.presidencia.hash;
+      fn(r);
+      if (wasSigned && r.firmas.presidencia.hash === prevHash && !isSignatureValid(r)) {
+        r.firmas.presidencia.firmado = false;
+        r.firmas.presidencia.fecha = null;
+        r.visible_en_web_publica = false;
+        r.estado = "observado_por_edicion";
+        r.historial.push({ actor: state.rol_acceso, accion: "firma invalidada por edición", fecha: new Date().toISOString().slice(0,10) });
+      }
+      render();
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
+        ["bandeja", "convocatorias", "coordinacion", "trazabilidad"].forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tab.dataset.tab);
+        });
+      };
+    });
+
+    document.getElementById("roleSelect").onchange = (e) => { state.rol_acceso = e.target.value; render(); };
+
+    document.getElementById("saveDraftBtn").onclick = () => mutateActive(r => {
+      r.titulo = document.getElementById("resTitle").value.trim() || r.titulo;
+      r.cuerpo = document.getElementById("resBody").value;
+      r.observacion_privada = document.getElementById("resObs").value;
+      r.historial.push({ actor: state.rol_acceso, accion: "guardó borrador", fecha: new Date().toISOString().slice(0,10) });
+    });
+
+    document.getElementById("observeBtn").onclick = () => mutateActive(r => {
+      r.observacion_privada = document.getElementById("resObs").value;
+      r.estado = "observado";
+      r.visible_en_web_publica = false;
+      r.historial.push({ actor: state.rol_acceso, accion: "observó resolución", fecha: new Date().toISOString().slice(0,10) });
+    });
+
+    document.getElementById("returnDraftBtn").onclick = () => mutateActive(r => {
+      r.observacion_privada = document.getElementById("resObs").value;
+      r.estado = "borrador";
+      r.firmas.presidencia = { firmado: false, fecha: null, hash: "" };
+      r.visible_en_web_publica = false;
+      r.historial.push({ actor: state.rol_acceso, accion: "devolvió a borrador", fecha: new Date().toISOString().slice(0,10) });
+    });
+
+    document.getElementById("signBtn").onclick = () => mutateActive(r => {
+      r.titulo = document.getElementById("resTitle").value.trim() || r.titulo;
+      r.cuerpo = document.getElementById("resBody").value;
+      r.observacion_privada = document.getElementById("resObs").value;
+      const hoy = new Date().toISOString().slice(0,10);
+      r.firmas.presidencia = { firmado: true, fecha: hoy, hash: digestText(r) };
+      r.estado = "pendiente_revision_sg";
+      r.historial.push({ actor: state.rol_acceso, accion: "firmó presidencia", fecha: hoy });
+    });
+
+    document.getElementById("publishToggle").onchange = (e) => mutateActive(r => {
+      r.visible_en_web_publica = e.target.checked && isSignatureValid(r);
+      if (r.visible_en_web_publica) r.estado = "publicado";
+    });
+
+    document.getElementById("addSessionBtn").onclick = () => {
+      state.sesiones.unshift({
+        instancia: document.getElementById("sessionType").selectedOptions[0].textContent,
+        fecha: document.getElementById("sessionDate").value,
+        presentes: Number(document.getElementById("quorumPresent").value || 0),
+        minimo: Number(document.getElementById("quorumMin").value || 1),
+        estado: "citada"
+      });
+      render();
+    };
+
+    document.getElementById("quorumPresent").oninput = render;
+    document.getElementById("quorumMin").oninput = render;
+
+    document.getElementById("pingElectoralBtn").onclick = () => {
+      state.electoral_log = `enlace verificado · ${new Date().toISOString().slice(0,16).replace("T"," ")}`;
+      render();
+    };
+
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "presidencia-oficina-estado.json";
+      a.click();
+    };
+
+    document.getElementById("resetDemoBtn").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = ensureInitialHashes(structuredClone(DEFAULT_STATE));
+      activeId = state.resoluciones[0].id;
+      render();
+    };
+
+    render();
   </script>
 </body>
 </html>
