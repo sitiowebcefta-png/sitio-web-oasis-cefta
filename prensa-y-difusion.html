@@ -16,7 +16,7 @@
       background: #ffffff;
     }
 
-    /* BANNER URGENTE EN VIVO (fuera de .oasis-prensa-full, colores directos) */
+    /* BANNER URGENTE EN VIVO */
     .opre-alert-bar {
       display: none;
       background: #fef2f2;
@@ -121,40 +121,9 @@
       color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
       padding: 6px 14px; border-radius: 999px;
     }
-    .opre-live-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 0.76rem; font-weight: 700; color: #fff;
-      background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
-      padding: 6px 14px; border-radius: 999px; text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .opre-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
-    .opre-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
-    .opre-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: opre-pulse 2s infinite; }
-    @keyframes opre-pulse {
-      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
-      70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
-      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-    }
-
     .opre-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
     .opre-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
-    .opre-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
-
-    /* BARRA WHATSAPP EN HERO */
-    .opre-wa-strip {
-      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-      padding: 8px 14px; border-radius: 12px; margin-bottom: 22px; font-size: 0.9rem; color: #fff;
-      justify-content: flex-start !important;
-    }
-    .opre-wa-copy {
-      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
-      color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
-      border-radius: 8px; cursor: pointer; transition: background 0.2s ease;
-    }
-    .opre-wa-copy:hover { background: rgba(255,255,255,0.3); }
-
+    .opre-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 26px 0; max-width: 640px; }
     .opre-hero-btns {
       display: flex; flex-wrap: wrap; gap: 12px;
       justify-content: flex-start !important;
@@ -212,7 +181,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border-radius: 10px; font-weight: 700; text-decoration: none;
       padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
-      border: 1.5px solid transparent; cursor: pointer;
+      border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
     }
     .opre-btn:active { transform: scale(0.97); }
     .opre-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
@@ -240,7 +209,7 @@
     .opre-filter-btn {
       padding: 7px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
       background: #fff; color: var(--oasis-muted); font-size: 0.84rem; font-weight: 700;
-      cursor: pointer; transition: all 0.16s ease;
+      cursor: pointer; transition: all 0.16s ease; font-family: inherit;
     }
     .opre-filter-btn:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
     .opre-filter-btn.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
@@ -277,35 +246,12 @@
     }
     .opre-pill.green { background: #eaf4f2; color: var(--oasis-green); }
 
-    /* PANEL ADMIN */
-    .opre-field {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      background: #fff;
-      color: var(--oasis-text);
-    }
-    .opre-field:focus {
-      outline: none;
-      border-color: var(--oasis-burgundy);
-      box-shadow: 0 0 0 3px rgba(122,14,25,0.12);
-    }
-    .opre-admin-list { margin-top: 14px; display: grid; gap: 10px; }
-    .opre-admin-row {
-      background: #fff; border: 1px solid var(--oasis-border); border-radius: 12px;
-      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center;
-    }
-    .opre-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
     /* PESTAÑAS INTERACTIVAS */
     .opre-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
     .opre-tab {
       padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
       background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700;
-      cursor: pointer; transition: all 0.16s ease;
+      cursor: pointer; transition: all 0.16s ease; font-family: inherit;
     }
     .opre-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
     .opre-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
@@ -318,7 +264,7 @@
     .opre-faq-input {
       width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px;
       border: 1px solid #d1d5db; font-size: 0.92rem; outline: none; background: #fff;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit; transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .opre-faq-input:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
     .opre-faq-search-icon {
@@ -336,6 +282,7 @@
       width: 100%; background: transparent; border: 0; padding: 18px 20px;
       text-align: left; font-size: 0.98rem; font-weight: 700; color: var(--oasis-text);
       display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px;
+      font-family: inherit;
     }
     .opre-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-burgundy); transition: transform 0.2s ease; }
     .opre-faq-item.open .opre-faq-q span.icon { transform: rotate(45deg); }
@@ -349,7 +296,78 @@
     .opre-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
     .opre-copy-link {
       background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem;
-      font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px;
+      font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; font-family: inherit;
+    }
+
+    /* PANEL FLOTANTE DE EDICIÓN (CONECTADO AL LÁPIZ DE layout.js) */
+    .opre-editor-backdrop {
+      position: fixed; inset: 0; z-index: 9998;
+      background: rgba(15, 17, 21, 0.65); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .opre-editor-backdrop.open { display: flex; }
+    .opre-editor-modal {
+      width: 100%; max-width: 920px; max-height: 90vh;
+      background: #fff; border-radius: 20px; border-top: 5px solid #7a0e19;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      display: flex; flex-direction: column; overflow: hidden;
+      animation: opre-fade 0.2s ease;
+    }
+    .opre-editor-head {
+      padding: 18px 22px; border-bottom: 1px solid #e5e7eb;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #fdf2f3;
+    }
+    .opre-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.2rem; color: #1c1e21; }
+    .opre-editor-head p { margin: 2px 0 0; font-size: 0.82rem; color: #5a6069; }
+    .opre-editor-close {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d1d5db;
+      background: #fff; color: #1c1e21; font-size: 1.2rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .opre-editor-close:hover { background: #7a0e19; color: #fff; border-color: #7a0e19; }
+    .opre-editor-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px;
+      border-bottom: 1px solid #e5e7eb; background: #fff;
+    }
+    .opre-ed-tab {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
+      background: #f8f9fa; color: #374151; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .opre-ed-tab.active { background: #7a0e19; border-color: #7a0e19; color: #fff; }
+    .opre-editor-body {
+      padding: 20px 22px; overflow-y: auto; flex: 1 1 auto;
+    }
+    .opre-ed-pane { display: none; }
+    .opre-ed-pane.active { display: block; }
+    .opre-field {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: #1c1e21;
+    }
+    .opre-field:focus {
+      outline: none;
+      border-color: #7a0e19;
+      box-shadow: 0 0 0 3px rgba(122,14,25,0.12);
+    }
+    .opre-admin-list { margin-top: 14px; display: grid; gap: 10px; }
+    .opre-admin-row {
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 10px; align-items: center;
+    }
+    .opre-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .opre-editor-foot {
+      padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f8f9fa;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 0.85rem; font-weight: 700; color: #7a0e19;
     }
 
     /* TOAST */
@@ -366,7 +384,7 @@
       .opre-hero-grid > div:first-child,
       .opre-dark-grid { text-align: center !important; }
       .opre-hero-grid, .opre-dark-grid { grid-template-columns: 1fr; }
-      .opre-badges, .opre-hero-btns, .opre-wa-strip { justify-content: center !important; }
+      .opre-badges, .opre-hero-btns { justify-content: center !important; }
       .opre-grid-3 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
@@ -397,22 +415,12 @@
           <div>
             <div class="opre-badges">
               <span class="opre-badge">Secretaría de Área • CEFTA</span>
-              <a href="calendario-de-oficina.html" class="opre-live-pill">
-                <span class="opre-dot" id="opre-dot"></span>
-                <span id="opre-dot-txt">Ver horarios de oficina</span>
-              </a>
             </div>
             <h1>Secretaría de Prensa y Difusión</h1>
             <p class="opre-hero-sub">Comunicación fehaciente, transparencia activa, información institucional y medios oficiales</p>
             <p class="opre-hero-lead">
               Espacio de la Comisión Directiva responsable de garantizar el derecho a la información de la comunidad estudiantil de la Facultad de Turismo y Ambiente. Se encarga de la emisión de comunicados oficiales, la transparencia pública, la difusión de actividades gremiales y el resguardo del patrimonio digital del CEFTA.
             </p>
-
-            <div class="opre-wa-strip">
-              <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
-              <button type="button" class="opre-wa-copy" id="opre-copy-wa-top">Copiar número</button>
-            </div>
-
             <div class="opre-hero-btns">
               <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-green">Canal oficial de WhatsApp</a>
               <a href="#transparencia-cartelera" class="opre-btn opre-btn-white-out">Cartelera y transparencia</a>
@@ -482,7 +490,7 @@
               <h3>Apertura del Buzón FTA y transparencia activa</h3>
               <p>Mesa de ayuda virtual permanente para consultas y propuestas, junto a la publicación digital de balances e informes de la Secretaría de Finanzas.</p>
             </div>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-out-b">Ingresar al Buzón FTA →</a>
+            <a href="buzon-fta.html" class="opre-btn opre-btn-out-b">Ingresar al Buzón FTA →</a>
           </div>
         </div>
       </div>
@@ -528,9 +536,6 @@
               </div>
             </div>
           </div>
-          <div style="text-align:center; margin-top:24px;">
-            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-out-b">Leer Estatuto completo del CEFTA →</a>
-          </div>
         </div>
 
         <div class="opre-panel" id="panel-lineamientos">
@@ -565,7 +570,7 @@
           <p class="opre-sub">Ejes de trabajo destinados a garantizar información oficial, transparente y resguardada.</p>
         </div>
 
-        <div class="opre-grid-3 opre-reveal">
+        <div class="opre-grid-2 opre-reveal">
           <!-- Módulo A -->
           <div class="opre-card">
             <div>
@@ -590,18 +595,6 @@
               <a href="estatuto-y-transparencia.html" class="opre-btn opre-btn-out-g">Ver balances y Estatuto →</a>
             </div>
           </div>
-
-          <!-- Módulo C -->
-          <div class="opre-card">
-            <div>
-              <span class="opre-pill">Módulo C • Resguardo</span>
-              <h3>Custodia del patrimonio digital</h3>
-              <p>Las cuentas en redes sociales, credenciales, repositorios gráficos y dominios constituyen <strong>patrimonio inalienable del CEFTA</strong> y se transfieren formalmente por acta al cierre de cada mandato.</p>
-            </div>
-            <div>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-out-b">Solicitar difusión (Buzón)</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -623,92 +616,17 @@
         <div class="opre-faq-list opre-reveal" id="opre-faq-list">
           <div class="opre-faq-item">
             <button type="button" class="opre-faq-q">¿Cuáles son los únicos canales oficiales del CEFTA? <span class="icon">+</span></button>
-            <div class="opre-faq-a">Los canales verificados son: Instagram (@ce.oasis.fta), nuestro Canal de WhatsApp, el WhatsApp directo (+54 9 351 786-8570), el portal web oasiscefta.odoo.com y las carteleras físicas en la FTA.</div>
+            <div class="opre-faq-a">Los canales verificados son: Instagram (@ce.oasis.fta), nuestro Canal de WhatsApp, el portal web y las carteleras físicas en la FTA.</div>
           </div>
           <div class="opre-faq-item">
             <button type="button" class="opre-faq-q">¿Cómo pido que difundan una actividad estudiantil o proyecto? <span class="icon">+</span></button>
-            <div class="opre-faq-a">Podés enviar los datos (fecha, horario, lugar y texto o flyer) a través del Buzón FTA o escribirnos por WhatsApp para que la Secretaría de Prensa coordine la publicación.</div>
+            <div class="opre-faq-a">Podés enviar los datos (fecha, horario, lugar y texto o flyer) a través del Buzón FTA para que la Secretaría de Prensa coordine la publicación.</div>
           </div>
           <div class="opre-faq-item">
             <button type="button" class="opre-faq-q">¿Dónde puedo consultar los balances y resoluciones? <span class="icon">+</span></button>
             <div class="opre-faq-a">Todo el material público se encuentra disponible en la sección de <strong>Estatuto y transparencia</strong> de este portal y en la cartelera digital del Módulo B.</div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- PANEL EDITABLE EN VIVO • PRENSA (SOLO CD 101 / 102 / 107) -->
-    <section class="opre-sec opre-sec-white" id="prensa-live-admin" style="display:none; border-top: 2px dashed var(--oasis-burgundy);">
-      <div class="opre-container">
-        <div class="opre-head">
-          <span class="opre-eyebrow">Gestión en vivo • Comisión Directiva</span>
-          <h2 class="opre-title">Panel editable de Prensa y Difusión</h2>
-          <p class="opre-sub" id="prensa-admin-who">Sesión activa</p>
-        </div>
-
-        <div class="opre-grid-3">
-          <!-- 1. Avisos oficiales -->
-          <div class="opre-card">
-            <div>
-              <span class="opre-pill" id="prensa-aviso-pill">Nuevo aviso</span>
-              <h3 id="prensa-aviso-heading">Avisos oficiales</h3>
-              <input type="hidden" id="prensa-aviso-id">
-              <div style="display:grid; gap:9px; margin-top:8px;">
-                <input id="prensa-aviso-title" class="opre-field" type="text" placeholder="Título del comunicado">
-                <select id="prensa-aviso-cat" class="opre-field">
-                  <option value="institucional">Institucional</option>
-                  <option value="resoluciones">Resoluciones</option>
-                  <option value="comunidad">Comunidad</option>
-                </select>
-                <input id="prensa-aviso-tag" class="opre-field" type="text" placeholder="Etiqueta (ej: Normativa • 2026)">
-                <textarea id="prensa-aviso-body" class="opre-field" rows="2" placeholder="Texto breve del aviso"></textarea>
-                <input id="prensa-aviso-link" class="opre-field" type="url" placeholder="Enlace opcional (https://...)">
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="opre-btn opre-btn-burgundy" id="prensa-aviso-save" style="flex:1;">Guardar aviso</button>
-                  <button type="button" class="opre-btn opre-btn-out-b" id="prensa-aviso-cancel" style="display:none;">Cancelar</button>
-                </div>
-              </div>
-              <div class="opre-admin-list" id="prensa-aviso-admin-list"></div>
-            </div>
-          </div>
-
-          <!-- 2. Banner urgente -->
-          <div class="opre-card green">
-            <div>
-              <span class="opre-pill green">Alerta</span>
-              <h3>Banner urgente en vivo</h3>
-              <div style="display:grid; gap:9px; margin-top:8px;">
-                <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:700;">
-                  <input type="checkbox" id="prensa-alert-active"> Mostrar banner urgente en la página
-                </label>
-                <input id="prensa-alert-tag-inp" class="opre-field" type="text" placeholder="Etiqueta (ej: Urgente, Mesa de examen)">
-                <input id="prensa-alert-text-inp" class="opre-field" type="text" placeholder="Mensaje corto del comunicado">
-                <input id="prensa-alert-link-inp" class="opre-field" type="url" placeholder="Enlace opcional (https://...)">
-                <button type="button" class="opre-btn opre-btn-green" id="prensa-alert-save">Guardar banner</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. FAQs de Prensa -->
-          <div class="opre-card">
-            <div>
-              <span class="opre-pill" id="prensa-faq-pill">Nueva FAQ</span>
-              <h3 id="prensa-faq-heading">Preguntas frecuentes</h3>
-              <input type="hidden" id="prensa-faq-id">
-              <div style="display:grid; gap:9px; margin-top:8px;">
-                <input id="prensa-faq-q" class="opre-field" type="text" placeholder="Pregunta">
-                <textarea id="prensa-faq-a" class="opre-field" rows="2" placeholder="Respuesta"></textarea>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="opre-btn opre-btn-out-b" id="prensa-faq-save" style="flex:1;">Publicar FAQ</button>
-                  <button type="button" class="opre-btn opre-btn-out-g" id="prensa-faq-cancel" style="display:none;">Cancelar</button>
-                </div>
-              </div>
-              <div class="opre-admin-list" id="prensa-faq-admin-list"></div>
-            </div>
-          </div>
-        </div>
-
-        <div id="prensa-admin-msg" style="margin-top:14px; font-weight:700; color:var(--oasis-burgundy); text-align:center;"></div>
       </div>
     </section>
 
@@ -726,14 +644,10 @@
               📍 <strong>Carteleras físicas oficiales:</strong> FTA (Av. Cárcano 3590).
               <button type="button" class="opre-copy-link" id="opre-copy-addr">Copiar dirección</button>
             </p>
-            <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
-              📱 <strong>WhatsApp:</strong> +54 9 351 786-8570
-              <button type="button" class="opre-copy-link" id="opre-copy-wa-bot">Copiar número</button>
-            </p>
             <p style="margin:0; font-size:0.9rem; color:#fff;">✉️ <strong>Mesa de entrada digital:</strong> Formulario del Buzón FTA.</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
+            <a href="buzon-fta.html" class="opre-btn opre-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-green" style="flex:1;">Canal de WhatsApp</a>
               <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
@@ -746,13 +660,95 @@
     <div class="opre-toast" id="opre-toast">¡Copiado!</div>
   </div>
 
+  <!-- PANEL FLOTANTE DE EDICIÓN (CONECTADO AL LÁPIZ DE layout.js) -->
+  <div class="opre-editor-backdrop" id="opre-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="opre-editor-title">
+    <div class="opre-editor-modal">
+      <div class="opre-editor-head">
+        <div>
+          <h3 id="opre-editor-title">✏️ Editar Prensa y Difusión</h3>
+          <p id="opre-editor-who">Sesión activa</p>
+        </div>
+        <button type="button" class="opre-editor-close" id="opre-editor-close" aria-label="Cerrar panel de edición">×</button>
+      </div>
+
+      <div class="opre-editor-tabs" role="tablist">
+        <button type="button" class="opre-ed-tab active" data-ed-tab="avisos">Avisos oficiales</button>
+        <button type="button" class="opre-ed-tab" data-ed-tab="alerta">Banner urgente</button>
+        <button type="button" class="opre-ed-tab" data-ed-tab="faqs">FAQs</button>
+      </div>
+
+      <div class="opre-editor-body">
+        <!-- TAB AVISOS -->
+        <div class="opre-ed-pane active" id="ed-pane-avisos">
+          <span class="opre-pill" id="prensa-aviso-pill">Nuevo aviso</span>
+          <h4 id="prensa-aviso-heading" style="margin:0 0 10px 0;">Avisos oficiales</h4>
+          <input type="hidden" id="prensa-aviso-id">
+          <div style="display:grid; gap:9px;">
+            <input id="prensa-aviso-title" class="opre-field" type="text" placeholder="Título del comunicado">
+            <select id="prensa-aviso-cat" class="opre-field">
+              <option value="institucional">Institucional</option>
+              <option value="resoluciones">Resoluciones</option>
+              <option value="comunidad">Comunidad</option>
+            </select>
+            <input id="prensa-aviso-tag" class="opre-field" type="text" placeholder="Etiqueta (ej: Normativa • 2026)">
+            <textarea id="prensa-aviso-body" class="opre-field" rows="2" placeholder="Texto breve del aviso"></textarea>
+            <input id="prensa-aviso-link" class="opre-field" type="url" placeholder="Enlace opcional (https://...)">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="opre-btn opre-btn-burgundy" id="prensa-aviso-save">Guardar aviso</button>
+              <button type="button" class="opre-btn opre-btn-out-b" id="prensa-aviso-cancel" style="display:none;">Cancelar</button>
+            </div>
+          </div>
+          <div class="opre-admin-list" id="prensa-aviso-admin-list"></div>
+        </div>
+
+        <!-- TAB ALERTA -->
+        <div class="opre-ed-pane" id="ed-pane-alerta">
+          <span class="opre-pill green">Alerta</span>
+          <h4 style="margin:0 0 10px 0;">Banner urgente en vivo</h4>
+          <div style="display:grid; gap:9px;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:700;">
+              <input type="checkbox" id="prensa-alert-active"> Mostrar banner urgente en la página
+            </label>
+            <input id="prensa-alert-tag-inp" class="opre-field" type="text" placeholder="Etiqueta (ej: Urgente, Mesa de examen)">
+            <input id="prensa-alert-text-inp" class="opre-field" type="text" placeholder="Mensaje corto del comunicado">
+            <input id="prensa-alert-link-inp" class="opre-field" type="url" placeholder="Enlace opcional (https://...)">
+            <div>
+              <button type="button" class="opre-btn opre-btn-green" id="prensa-alert-save">Guardar banner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB FAQS -->
+        <div class="opre-ed-pane" id="ed-pane-faqs">
+          <span class="opre-pill" id="prensa-faq-pill">Nueva FAQ</span>
+          <h4 id="prensa-faq-heading" style="margin:0 0 10px 0;">Preguntas frecuentes</h4>
+          <input type="hidden" id="prensa-faq-id">
+          <div style="display:grid; gap:9px;">
+            <input id="prensa-faq-q" class="opre-field" type="text" placeholder="Pregunta">
+            <textarea id="prensa-faq-a" class="opre-field" rows="2" placeholder="Respuesta"></textarea>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="opre-btn opre-btn-out-b" id="prensa-faq-save">Publicar FAQ</button>
+              <button type="button" class="opre-btn opre-btn-out-g" id="prensa-faq-cancel" style="display:none;">Cancelar</button>
+            </div>
+          </div>
+          <div class="opre-admin-list" id="prensa-faq-admin-list"></div>
+        </div>
+      </div>
+
+      <div class="opre-editor-foot">
+        <span id="prensa-admin-msg">Listo para editar.</span>
+        <button type="button" class="opre-btn opre-btn-out-b" id="opre-editor-done">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <div id="oasis-footer-slot"></div>
 
   <script src="layout.js"></script>
   <script>
     (function () {
-      const WHATSAPP_NUMBER = "+54 9 351 786-8570";
-      const ALLOWED_IDS = [101, 102, 107];
+      const ALLOWED_IDS = [101, 102, 107]; // Presidencia, Secretaría General y Prensa
+      const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
 
       const toast = document.getElementById("opre-toast");
       let toastTimer;
@@ -763,25 +759,8 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
       }
-      function copyText(text, msg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(msg));
-        }
-      }
 
-      // 1. Estado de oficina
-      const now = new Date();
-      const day = now.getDay();
-      const mins = now.getHours() * 60 + now.getMinutes();
-      const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-      const dot = document.getElementById("opre-dot");
-      const txt = document.getElementById("opre-dot-txt");
-      if (dot && txt) {
-        if (isOpen) { dot.classList.add("open"); txt.textContent = "Oficina abierta ahora • Ver horarios"; }
-        else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
-      }
-
-      // 2. Reveal
+      // 1. Reveal
       const reveals = document.querySelectorAll(".opre-reveal");
       if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver((entries) => {
@@ -794,7 +773,7 @@
         reveals.forEach(el => el.classList.add("visible"));
       }
 
-      // 3. Filtros de Avisos
+      // 2. Filtros de Avisos
       let activeCat = "todos";
       const filterBtns = document.querySelectorAll("#opre-filters .opre-filter-btn");
       function applyAvisoFilter() {
@@ -812,7 +791,7 @@
         });
       });
 
-      // 4. Pestañas
+      // 3. Pestañas
       const tabs = document.querySelectorAll("#opre-tabs .opre-tab");
       const panels = {
         estatuto: document.getElementById("panel-estatuto"),
@@ -827,7 +806,7 @@
         });
       });
 
-      // 5. FAQ + Buscador
+      // 4. FAQ + Buscador
       const faqList = document.getElementById("opre-faq-list");
       function bindFaq(item) {
         const btn = item.querySelector(".opre-faq-q");
@@ -844,23 +823,74 @@
         });
       }
 
-      // 6. Copiar datos
-      document.getElementById("opre-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-      document.getElementById("opre-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-      document.getElementById("opre-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+      // 5. Copiar dirección
+      document.getElementById("opre-copy-addr")?.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba").then(() => showToast("¡Dirección copiada!"));
+        }
+      });
 
-      // 7. Sincronización en vivo con api/portal.js (module=prensa)
-      const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
-      const adminSec = document.getElementById("prensa-live-admin");
-      const adminWho = document.getElementById("prensa-admin-who");
+      // 6. Panel flotante de edición (conectado al lápiz de layout.js)
+      const editorBackdrop = document.getElementById("opre-editor-backdrop");
+      const editorWho = document.getElementById("opre-editor-who");
       const adminMsg = document.getElementById("prensa-admin-msg");
+
+      function getCdSession() {
+        return window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      }
+
+      function canEditPrensa(session = getCdSession()) {
+        return Boolean(session && session.member && ALLOWED_IDS.includes(Number(session.member.id)));
+      }
+
+      function openEditor() {
+        const s = getCdSession();
+        if (!s || !s.member) {
+          if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+          return;
+        }
+        if (!canEditPrensa(s)) {
+          showToast("Solo Presidencia, Secretaría General y Prensa pueden editar esta página.");
+          return;
+        }
+        if (editorWho) editorWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
+        editorBackdrop.classList.add("open");
+      }
+
+      function closeEditor() {
+        editorBackdrop.classList.remove("open");
+      }
+
+      window.OASIS_PRENSA_EDITOR = { open: openEditor, close: closeEditor };
+      window.addEventListener("oasis:open-page-editor", (e) => {
+        if (!e.detail || e.detail.slug === "prensa-y-difusion") openEditor();
+      });
+
+      document.getElementById("opre-editor-close")?.addEventListener("click", closeEditor);
+      document.getElementById("opre-editor-done")?.addEventListener("click", closeEditor);
+      editorBackdrop?.addEventListener("click", (e) => {
+        if (e.target === editorBackdrop) closeEditor();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && editorBackdrop.classList.contains("open")) closeEditor();
+      });
+
+      document.querySelectorAll(".opre-ed-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".opre-ed-tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".opre-ed-pane").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          const pane = document.getElementById(`ed-pane-${btn.dataset.edTab}`);
+          if (pane) pane.classList.add("active");
+        });
+      });
 
       function createAdminRow(title, subtitle, onEdit, onDelete) {
         const row = document.createElement("div");
         row.className = "opre-admin-row";
         const info = document.createElement("div");
         const st = document.createElement("strong"); st.textContent = title || "";
-        const sub = document.createElement("div"); sub.style.cssText = "font-size:0.78rem; color:var(--oasis-muted);"; sub.textContent = subtitle || "";
+        const sub = document.createElement("div"); sub.style.cssText = "font-size:0.78rem; color:#5a6069;"; sub.textContent = subtitle || "";
         info.append(st, sub);
         const act = document.createElement("div"); act.className = "opre-admin-actions";
         if (onEdit) {
@@ -1018,15 +1048,8 @@
         } catch (_) {}
       }
 
-      function syncSession() {
-        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-        const canEdit = Boolean(s && s.member && ALLOWED_IDS.includes(Number(s.member.id)));
-        if (adminSec) adminSec.style.display = canEdit ? "block" : "none";
-        if (adminWho && canEdit) adminWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
-      }
-
       async function savePrensa(action, extra) {
-        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+        const s = getCdSession();
         if (!s || !s.member) {
           if (adminMsg) adminMsg.textContent = "Iniciá sesión en el Portal CD para editar.";
           showToast("Sin sesión activa.");
@@ -1092,8 +1115,6 @@
       });
       document.getElementById("prensa-faq-cancel")?.addEventListener("click", resetFaqForm);
 
-      window.addEventListener("oasis:session-change", syncSession);
-      syncSession();
       loadPrensa();
     })();
   </script>
