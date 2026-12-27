@@ -26,7 +26,6 @@
       --oasis-border: #e5e7eb;
       --oasis-bg: #ffffff;
       --oasis-soft: #f8f9fa;
-      --oasis-dark: #1a1a1a;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--oasis-text);
       background: var(--oasis-bg);
@@ -75,40 +74,9 @@
       color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
       padding: 6px 14px; border-radius: 999px;
     }
-    .oamb-live-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 0.76rem; font-weight: 700; color: #fff;
-      background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
-      padding: 6px 14px; border-radius: 999px; text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .oamb-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
-    .oamb-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
-    .oamb-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: oamb-pulse 2s infinite; }
-    @keyframes oamb-pulse {
-      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
-      70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
-      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-    }
-
     .oamb-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
     .oamb-hero-sub { font-size: 1.12rem; font-weight: 600; color: #e0efea; margin: 0 0 12px 0; }
-    .oamb-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
-
-    /* BARRA WHATSAPP EN HERO */
-    .oamb-wa-strip {
-      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-      padding: 8px 14px; border-radius: 12px; margin-bottom: 22px; font-size: 0.9rem; color: #fff;
-      justify-content: flex-start !important;
-    }
-    .oamb-wa-copy {
-      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
-      color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
-      border-radius: 8px; cursor: pointer; transition: background 0.2s ease;
-    }
-    .oamb-wa-copy:hover { background: rgba(255,255,255,0.3); }
-
+    .oamb-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 26px 0; max-width: 640px; }
     .oamb-hero-btns {
       display: flex; flex-wrap: wrap; gap: 12px;
       justify-content: flex-start !important;
@@ -166,9 +134,10 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border-radius: 10px; font-weight: 700; text-decoration: none;
       padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
-      border: 1.5px solid transparent; cursor: pointer;
+      border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
     }
     .oamb-btn:active { transform: scale(0.97); }
+    .oamb-btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .oamb-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
     .oamb-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
     .oamb-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
@@ -221,6 +190,108 @@
     }
     .oamb-pill.burgundy { background: #fdf2f3; color: var(--oasis-burgundy); }
 
+    /* FORMULARIOS PLEGABLES */
+    .oamb-form-accordion {
+      margin-top: 26px;
+      display: grid;
+      gap: 16px;
+    }
+    .oamb-fold {
+      background: #fff;
+      border: 1.5px solid var(--oasis-border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .oamb-fold.green { border-left: 5px solid var(--oasis-green); }
+    .oamb-fold.burgundy { border-left: 5px solid var(--oasis-burgundy); }
+    .oamb-fold.open { box-shadow: 0 10px 28px rgba(0,0,0,0.08); }
+    .oamb-fold.green.open { border-color: var(--oasis-green); }
+    .oamb-fold.burgundy.open { border-color: var(--oasis-burgundy); }
+    .oamb-fold-head {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .oamb-fold-head strong {
+      display: block;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.12rem;
+      color: var(--oasis-text);
+      margin-bottom: 2px;
+    }
+    .oamb-fold-head span.sub {
+      font-size: 0.85rem;
+      color: var(--oasis-muted);
+    }
+    .oamb-fold-icon {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #eaf4f2; color: var(--oasis-green);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; font-weight: 800; flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+    .oamb-fold.burgundy .oamb-fold-icon { background: #fdf2f3; color: var(--oasis-burgundy); }
+    .oamb-fold.open .oamb-fold-icon { transform: rotate(45deg); }
+    .oamb-fold-body {
+      display: none;
+      padding: 0 24px 24px 24px;
+      border-top: 1px solid var(--oasis-border);
+      background: #fcfdfd;
+    }
+    .oamb-fold.open .oamb-fold-body {
+      display: block;
+      animation: oamb-fade 0.25s ease;
+    }
+    .oamb-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .oamb-form-full { grid-column: 1 / -1; }
+    .oamb-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--oasis-text);
+      margin-bottom: 5px;
+    }
+    .oamb-field {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--oasis-text);
+    }
+    .oamb-field:focus {
+      outline: none;
+      border-color: var(--oasis-green);
+      box-shadow: 0 0 0 3px rgba(13,99,85,0.12);
+    }
+    .oamb-form-note {
+      font-size: 0.8rem;
+      color: var(--oasis-muted);
+      margin: 12px 0 0 0;
+    }
+    .oamb-form-status {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-height: 18px;
+    }
+
     /* MÉTRICAS PUNTOS VERDES */
     .oamb-kpi-strip {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;
@@ -231,21 +302,12 @@
     .oamb-kpi-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--oasis-green); letter-spacing: 0.06em; }
     .oamb-kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--oasis-text); margin-top: 4px; }
 
-    /* PANEL ADMIN */
-    .oamb-admin-list { margin-top: 14px; display: grid; gap: 10px; }
-    .oamb-admin-row {
-      background: #fff; border: 1px solid var(--oasis-border); border-radius: 12px;
-      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center;
-    }
-    .oamb-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .oamb-field { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; font-family: inherit; font-size: 0.9rem; }
-
     /* PESTAÑAS INTERACTIVAS */
     .oamb-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
     .oamb-tab {
       padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
       background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700;
-      cursor: pointer; transition: all 0.16s ease;
+      cursor: pointer; transition: all 0.16s ease; font-family: inherit;
     }
     .oamb-tab:hover { border-color: var(--oasis-green); color: var(--oasis-green); }
     .oamb-tab.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
@@ -265,7 +327,7 @@
     .oamb-faq-input {
       width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px;
       border: 1px solid #d1d5db; font-size: 0.92rem; outline: none; background: #fff;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit; transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .oamb-faq-input:focus { border-color: var(--oasis-green); box-shadow: 0 0 0 3px rgba(13,99,85,0.14); }
     .oamb-faq-search-icon {
@@ -283,6 +345,7 @@
       width: 100%; background: transparent; border: 0; padding: 18px 20px;
       text-align: left; font-size: 0.98rem; font-weight: 700; color: var(--oasis-text);
       display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px;
+      font-family: inherit;
     }
     .oamb-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-green); transition: transform 0.2s ease; }
     .oamb-faq-item.open .oamb-faq-q span.icon { transform: rotate(45deg); }
@@ -296,7 +359,63 @@
     .oamb-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
     .oamb-copy-link {
       background: transparent; border: 0; padding: 0; color: #86efac; font-size: 0.84rem;
-      font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px;
+      font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; font-family: inherit;
+    }
+
+    /* PANEL FLOTANTE DE EDICIÓN (CONECTADO AL LÁPIZ DEL LAYOUT) */
+    .oamb-editor-backdrop {
+      position: fixed; inset: 0; z-index: 9998;
+      background: rgba(15, 17, 21, 0.65); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .oamb-editor-backdrop.open { display: flex; }
+    .oamb-editor-modal {
+      width: 100%; max-width: 960px; max-height: 90vh;
+      background: #fff; border-radius: 20px; border-top: 5px solid #0d6355;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      display: flex; flex-direction: column; overflow: hidden;
+      animation: oamb-fade 0.2s ease;
+    }
+    .oamb-editor-head {
+      padding: 18px 22px; border-bottom: 1px solid #e5e7eb;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #f8faf9;
+    }
+    .oamb-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.2rem; color: #1c1e21; }
+    .oamb-editor-head p { margin: 2px 0 0; font-size: 0.82rem; color: #5a6069; }
+    .oamb-editor-close {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d1d5db;
+      background: #fff; color: #1c1e21; font-size: 1.2rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .oamb-editor-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+    .oamb-editor-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px;
+      border-bottom: 1px solid #e5e7eb; background: #fff;
+    }
+    .oamb-ed-tab {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
+      background: #f8f9fa; color: #374151; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .oamb-ed-tab.active { background: #0d6355; border-color: #0d6355; color: #fff; }
+    .oamb-editor-body {
+      padding: 20px 22px; overflow-y: auto; flex: 1 1 auto;
+    }
+    .oamb-ed-pane { display: none; }
+    .oamb-ed-pane.active { display: block; }
+    .oamb-admin-list { margin-top: 14px; display: grid; gap: 10px; }
+    .oamb-admin-row {
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 10px; align-items: center;
+    }
+    .oamb-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .oamb-editor-foot {
+      padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f8f9fa;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 0.85rem; font-weight: 700; color: #0d6355;
     }
 
     /* TOAST */
@@ -313,11 +432,12 @@
       .oamb-hero-grid > div:first-child,
       .oamb-dark-grid { text-align: center !important; }
       .oamb-hero-grid, .oamb-dark-grid { grid-template-columns: 1fr; }
-      .oamb-badges, .oamb-hero-btns, .oamb-wa-strip { justify-content: center !important; }
+      .oamb-badges, .oamb-hero-btns { justify-content: center !important; }
       .oamb-grid-3, .oamb-kpi-strip { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .oamb-grid-3, .oamb-grid-2, .oamb-kpi-strip { grid-template-columns: 1fr; }
+      .oamb-grid-3, .oamb-grid-2, .oamb-kpi-strip, .oamb-form-grid { grid-template-columns: 1fr; }
+      .oamb-fold-head, .oamb-fold-body { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
@@ -333,25 +453,15 @@
           <div>
             <div class="oamb-badges">
               <span class="oamb-badge">Secretaría de Área • CEFTA</span>
-              <a href="calendario-de-oficina.html" class="oamb-live-pill">
-                <span class="oamb-dot" id="oamb-dot"></span>
-                <span id="oamb-dot-txt">Ver horarios de oficina</span>
-              </a>
             </div>
             <h1>Secretaría de Ambiente</h1>
             <p class="oamb-hero-sub">Educación ambiental, desarrollo sustentable, iniciativas estudiantiles y compromiso territorial</p>
             <p class="oamb-hero-lead">
               Espacio gremial y técnico de la Comisión Directiva dedicado a transversalizar la perspectiva ambiental, acompañar proyectos sustentables propuestos por estudiantes y vincular a la comunidad de la Facultad de Turismo y Ambiente con el cuidado del entorno natural.
             </p>
-
-            <div class="oamb-wa-strip">
-              <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
-              <button type="button" class="oamb-wa-copy" id="oamb-copy-wa-top">Copiar número</button>
-            </div>
-
             <div class="oamb-hero-btns">
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeDNJ_MoZ0krwWTx7dhHrlI0aPnS1-CMO3i1lKlJrBDSU7NWQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oamb-btn oamb-btn-burgundy">Proponer iniciativa ambiental</a>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdiixcYeyiHQ8PVOHu0whdPCzYEK4VBvl89mFRxp2VG2kCjkg/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oamb-btn oamb-btn-white-out">Emprendimientos verdes</a>
+              <button type="button" class="oamb-btn oamb-btn-burgundy" data-open-fold="fold-iniciativa">Proponer iniciativa ambiental</button>
+              <button type="button" class="oamb-btn oamb-btn-white-out" data-open-fold="fold-emprendimiento">Emprendimientos verdes</button>
             </div>
           </div>
 
@@ -388,7 +498,7 @@
       </div>
     </section>
 
-    <!-- TABLERO PÚBLICO EN VIVO (CAMPAÑAS, PUNTOS VERDES Y EMPRENDIMIENTOS) -->
+    <!-- TABLERO PÚBLICO EN VIVO -->
     <section class="oamb-sec oamb-sec-soft" id="amb-live-pub" style="display:none;">
       <div class="oamb-container">
         <div class="oamb-head">
@@ -443,9 +553,6 @@
               </div>
             </div>
           </div>
-          <div style="text-align:center; margin-top:24px;">
-            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="oamb-btn oamb-btn-out-g">Leer Estatuto completo del CEFTA →</a>
-          </div>
         </div>
 
         <div class="oamb-panel" id="panel-lineamientos">
@@ -459,7 +566,7 @@
       </div>
     </section>
 
-    <!-- MÓDULOS OPERATIVOS -->
+    <!-- MÓDULOS OPERATIVOS + FORMULARIOS VIRTUALES PLEGABLES -->
     <section class="oamb-sec oamb-sec-white" id="campus-sustentable">
       <div class="oamb-container">
         <div class="oamb-head oamb-reveal">
@@ -471,18 +578,116 @@
         <div class="oamb-grid-2 oamb-reveal">
           <div class="oamb-card">
             <div><span class="oamb-pill">Módulo A • Iniciativas abiertas</span><h3>Banco de Iniciativas y Campañas Ambientales</h3><p>Espacio abierto para recibir propuestas estudiantiles de todo tipo: <strong>separación de residuos y Puntos Verdes</strong>, compostaje, reducción de plásticos de un solo uso, consumo responsable de agua/energía, charlas, talleres o intervenciones verdes en el campus.</p></div>
-            <div><a href="https://docs.google.com/forms/d/e/1FAIpQLSeDNJ_MoZ0krwWTx7dhHrlI0aPnS1-CMO3i1lKlJrBDSU7NWQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oamb-btn oamb-btn-green">Proponer campaña o iniciativa →</a></div>
+            <div><button type="button" class="oamb-btn oamb-btn-green" data-open-fold="fold-iniciativa">Proponer campaña o iniciativa →</button></div>
           </div>
 
           <div class="oamb-card burgundy">
             <div><span class="oamb-pill burgundy">Módulo B • Economía sustentable</span><h3>Emprendimientos verdes y turismo sustentable</h3><p>Fomento de espacios de encuentro, ferias estudiantiles y vinculación con proyectos productivos y prestadores turísticos locales que operan bajo criterios de bajo impacto ambiental y comercio justo.</p></div>
-            <div><a href="https://docs.google.com/forms/d/e/1FAIpQLSdiixcYeyiHQ8PVOHu0whdPCzYEK4VBvl89mFRxp2VG2kCjkg/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="oamb-btn oamb-btn-out-b">Vincular emprendimiento verde →</a></div>
+            <div><button type="button" class="oamb-btn oamb-btn-out-b" data-open-fold="fold-emprendimiento">Vincular emprendimiento verde →</button></div>
+          </div>
+        </div>
+
+        <!-- FORMULARIOS VIRTUALES PLEGABLES -->
+        <div class="oamb-form-accordion oamb-reveal" id="formularios-ambiente">
+          <!-- FORMULARIO 1: PROPONER INICIATIVA AMBIENTAL -->
+          <div class="oamb-fold green" id="fold-iniciativa">
+            <button type="button" class="oamb-fold-head" aria-expanded="false" aria-controls="fold-iniciativa-body">
+              <div>
+                <strong>🌱 Formulario virtual: Proponer iniciativa ambiental</strong>
+                <span class="sub">Tu propuesta llega directamente a Presidencia, Secretaría General y Secretaría de Ambiente.</span>
+              </div>
+              <span class="oamb-fold-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="oamb-fold-body" id="fold-iniciativa-body">
+              <form id="form-iniciativa" class="oamb-form-grid">
+                <div>
+                  <label class="oamb-label" for="ini-nombre">Nombre y apellido *</label>
+                  <input id="ini-nombre" class="oamb-field" type="text" required placeholder="Ej: Lucía Fernández">
+                </div>
+                <div>
+                  <label class="oamb-label" for="ini-carrera">Carrera y año *</label>
+                  <input id="ini-carrera" class="oamb-field" type="text" required placeholder="Ej: Guía de Turismo — 2° año">
+                </div>
+                <div>
+                  <label class="oamb-label" for="ini-contacto">Correo o WhatsApp de contacto *</label>
+                  <input id="ini-contacto" class="oamb-field" type="text" required placeholder="Ej: lucia@email.com / 351...">
+                </div>
+                <div>
+                  <label class="oamb-label" for="ini-categoria">Eje / Categoría *</label>
+                  <select id="ini-categoria" class="oamb-field" required>
+                    <option value="Reciclaje y Puntos Verdes">Reciclaje y Puntos Verdes</option>
+                    <option value="Compostaje y Huerta">Compostaje y Huerta</option>
+                    <option value="Energía y Agua">Consumo responsable de energía y agua</option>
+                    <option value="Charlas y Talleres">Charlas, talleres o jornadas</option>
+                    <option value="Territorio y Reservas">Salida a reservas / comunidad</option>
+                    <option value="Otra iniciativa">Otra iniciativa sustentable</option>
+                  </select>
+                </div>
+                <div class="oamb-form-full">
+                  <label class="oamb-label" for="ini-titulo">Título de la propuesta *</label>
+                  <input id="ini-titulo" class="oamb-field" type="text" required placeholder="Ej: Jornada de separación de residuos en el patio">
+                </div>
+                <div class="oamb-form-full">
+                  <label class="oamb-label" for="ini-desc">Descripción, objetivos y qué necesitarías *</label>
+                  <textarea id="ini-desc" class="oamb-field" rows="3" required placeholder="Contanos brevemente tu idea, a quiénes involucra y si requiere materiales o difusión..."></textarea>
+                </div>
+                <div class="oamb-form-full" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <button type="submit" class="oamb-btn oamb-btn-green" id="ini-submit">Enviar propuesta a CD</button>
+                  <span class="oamb-form-note" style="margin:0;">Destinatarios: Presidencia, Secretaría General y Ambiente.</span>
+                </div>
+              </form>
+              <div class="oamb-form-status" id="ini-status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- FORMULARIO 2: EMPRENDIMIENTOS VERDES -->
+          <div class="oamb-fold burgundy" id="fold-emprendimiento">
+            <button type="button" class="oamb-fold-head" aria-expanded="false" aria-controls="fold-emprendimiento-body">
+              <div>
+                <strong>🛍️ Formulario virtual: Vincular emprendimiento verde</strong>
+                <span class="sub">Cargá tu emprendimiento sustentable para que llegue a Presidencia, Secretaría General y Ambiente.</span>
+              </div>
+              <span class="oamb-fold-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="oamb-fold-body" id="fold-emprendimiento-body">
+              <form id="form-emprendimiento" class="oamb-form-grid">
+                <div>
+                  <label class="oamb-label" for="emp-titular">Nombre y apellido *</label>
+                  <input id="emp-titular" class="oamb-field" type="text" required placeholder="Ej: Mateo Gómez">
+                </div>
+                <div>
+                  <label class="oamb-label" for="emp-contacto">Correo o WhatsApp de contacto *</label>
+                  <input id="emp-contacto" class="oamb-field" type="text" required placeholder="Ej: mateo@email.com / 351...">
+                </div>
+                <div>
+                  <label class="oamb-label" for="emp-nombre">Nombre del emprendimiento *</label>
+                  <input id="emp-nombre" class="oamb-field" type="text" required placeholder="Ej: EcoSenderos Córdoba">
+                </div>
+                <div>
+                  <label class="oamb-label" for="emp-rubro">Rubro *</label>
+                  <input id="emp-rubro" class="oamb-field" type="text" required placeholder="Ej: Ecoturismo, cosmética natural, reciclado...">
+                </div>
+                <div class="oamb-form-full">
+                  <label class="oamb-label" for="emp-link">Instagram, web o catálogo (opcional)</label>
+                  <input id="emp-link" class="oamb-field" type="url" placeholder="https://instagram.com/...">
+                </div>
+                <div class="oamb-form-full">
+                  <label class="oamb-label" for="emp-desc">¿Por qué es un emprendimiento sustentable? *</label>
+                  <textarea id="emp-desc" class="oamb-field" rows="3" required placeholder="Contanos sobre tus materiales, impacto positivo o criterios de comercio justo..."></textarea>
+                </div>
+                <div class="oamb-form-full" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <button type="submit" class="oamb-btn oamb-btn-burgundy" id="emp-submit">Enviar emprendimiento a CD</button>
+                  <span class="oamb-form-note" style="margin:0;">Destinatarios: Presidencia, Secretaría General y Ambiente.</span>
+                </div>
+              </form>
+              <div class="oamb-form-status" id="emp-status" aria-live="polite"></div>
+            </div>
           </div>
         </div>
 
         <div class="oamb-grid-3 oamb-reveal" style="margin-top: 28px;">
-          <div class="oamb-card left-g" style="padding: 20px;"><div><span class="oamb-step-num">1</span><h3>Cargás tu propuesta</h3><p>Completás el formulario de campañas o emprendimientos con tu idea, objetivos o proyecto.</p></div></div>
-          <div class="oamb-card left-b" style="padding: 20px;"><div><span class="oamb-step-num" style="background: var(--oasis-burgundy);">2</span><h3>La evaluamos juntos</h3><p>La Secretaría de Ambiente revisa la viabilidad, materiales y coordinación necesaria con la FTA.</p></div></div>
+          <div class="oamb-card left-g" style="padding: 20px;"><div><span class="oamb-step-num">1</span><h3>Cargás tu propuesta</h3><p>Completás el formulario virtual desplegable con tu idea, objetivos o emprendimiento.</p></div></div>
+          <div class="oamb-card left-b" style="padding: 20px;"><div><span class="oamb-step-num" style="background: var(--oasis-burgundy);">2</span><h3>La evaluamos juntos</h3><p>Presidencia, Secretaría General y Ambiente revisan la viabilidad y coordinación con la FTA.</p></div></div>
           <div class="oamb-card left-g" style="padding: 20px;"><div><span class="oamb-step-num">3</span><h3>La impulsamos en el campus</h3><p>Difundimos la convocatoria y acompañamos la ejecución junto a la comunidad estudiantil.</p></div></div>
         </div>
       </div>
@@ -503,98 +708,10 @@
         </div>
 
         <div class="oamb-faq-list oamb-reveal" id="oamb-faq-list">
-          <div class="oamb-faq-item"><button type="button" class="oamb-faq-q">¿Puedo proponer una idea que no sea sobre reciclaje? <span class="icon">+</span></button><div class="oamb-faq-a">¡Sí! El formulario de Campañas Ambientales está abierto a cualquier iniciativa sustentable: talleres, jornadas en espacios verdes, concientización sobre energía/agua, salidas de campo o proyectos sociocomunitarios.</div></div>
+          <div class="oamb-faq-item"><button type="button" class="oamb-faq-q">¿Puedo proponer una idea que no sea sobre reciclaje? <span class="icon">+</span></button><div class="oamb-faq-a">¡Sí! El formulario virtual de iniciativas está abierto a cualquier propuesta sustentable: talleres, jornadas en espacios verdes, concientización sobre energía/agua, salidas de campo o proyectos sociocomunitarios.</div></div>
           <div class="oamb-faq-item"><button type="button" class="oamb-faq-q">¿Tengo que formar parte de la Secretaría para presentar un proyecto? <span class="icon">+</span></button><div class="oamb-faq-a">No. Cualquier estudiante de las cinco tecnicaturas de la FTA puede acercar una propuesta o sumarse a colaborar en las actividades que se organicen.</div></div>
-          <div class="oamb-faq-item"><button type="button" class="oamb-faq-q">¿Cómo vinculo mi emprendimiento verde o proyecto sustentable? <span class="icon">+</span></button><div class="oamb-faq-a">Podés cargarlo directamente en el formulario de Emprendimientos Verdes desde el Módulo B o en el botón del inicio. De esa forma queda registrado para futuras ferias y espacios de difusión.</div></div>
+          <div class="oamb-faq-item"><button type="button" class="oamb-faq-q">¿Cómo vinculo mi emprendimiento verde o proyecto sustentable? <span class="icon">+</span></button><div class="oamb-faq-a">Podés cargarlo directamente en el formulario virtual plegable de Emprendimientos Verdes desde el Módulo B o en el botón del inicio. De esa forma llega a Presidencia, Secretaría General y Ambiente.</div></div>
         </div>
-      </div>
-    </section>
-
-    <!-- PANEL EDITABLE EN VIVO • AMBIENTE (SOLO CD 101 / 102 / 105) -->
-    <section class="oamb-sec oamb-sec-white" id="amb-live-admin" style="display:none; border-top: 2px dashed var(--oasis-green);">
-      <div class="oamb-container">
-        <div class="oamb-head">
-          <span class="oamb-eyebrow">Gestión en vivo • Comisión Directiva</span>
-          <h2 class="oamb-title">Panel editable de Secretaría de Ambiente</h2>
-          <p class="oamb-sub" id="amb-admin-who">Sesión activa</p>
-        </div>
-
-        <div class="oamb-grid-3">
-          <!-- 1. Campañas -->
-          <div class="oamb-card">
-            <div>
-              <span class="oamb-pill" id="amb-camp-pill">Nueva campaña</span>
-              <h3 id="amb-camp-heading">Campañas y acciones</h3>
-              <input type="hidden" id="amb-camp-id">
-              <div style="display:grid; gap:9px; margin-top:8px;">
-                <input id="amb-camp-title" class="oamb-field" type="text" placeholder="Título (ej: Eco-canje en el patio)">
-                <select id="amb-camp-status" class="oamb-field">
-                  <option value="Activa">Activa</option>
-                  <option value="Próxima">Próxima</option>
-                  <option value="Finalizada">Finalizada</option>
-                </select>
-                <input id="amb-camp-meta" class="oamb-field" type="text" placeholder="Lugar / fecha (ej: FTA • Jueves 15 hs)">
-                <textarea id="amb-camp-desc" class="oamb-field" rows="2" placeholder="Descripción breve"></textarea>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="oamb-btn oamb-btn-green" id="amb-camp-save" style="flex:1;">Guardar campaña</button>
-                  <button type="button" class="oamb-btn oamb-btn-out-g" id="amb-camp-cancel" style="display:none;">Cancelar</button>
-                </div>
-              </div>
-              <div class="oamb-admin-list" id="amb-camp-admin-list"></div>
-            </div>
-          </div>
-
-          <!-- 2. Puntos Verdes + FAQs -->
-          <div class="oamb-card burgundy">
-            <div>
-              <span class="oamb-pill burgundy">Campus</span>
-              <h3>Estado de Puntos Verdes</h3>
-              <div style="display:grid; gap:9px; margin-top:8px;">
-                <input id="amb-kpi-puntos-inp" class="oamb-field" type="text" placeholder="Ej: 3 Puntos Verdes activos">
-                <input id="amb-kpi-estado-inp" class="oamb-field" type="text" placeholder="Ej: Separación operativa">
-                <input id="amb-kpi-nota-inp" class="oamb-field" type="text" placeholder="Ej: Próximo retiro miércoles">
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="oamb-btn oamb-btn-burgundy" id="amb-kpi-save" style="flex:1;">Actualizar métricas</button>
-                  <button type="button" class="oamb-btn oamb-btn-danger-out" id="amb-kpi-clear">Limpiar / Ocultar</button>
-                </div>
-              </div>
-
-              <hr style="border:0; border-top:1px solid var(--oasis-border); margin:16px 0;">
-              <h3 id="amb-faq-heading">Agregar FAQ ambiental</h3>
-              <input type="hidden" id="amb-faq-id">
-              <div style="display:grid; gap:9px;">
-                <input id="amb-faq-q" class="oamb-field" type="text" placeholder="Pregunta frecuente">
-                <textarea id="amb-faq-a" class="oamb-field" rows="2" placeholder="Respuesta"></textarea>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="oamb-btn oamb-btn-out-b" id="amb-faq-save" style="flex:1;">Publicar FAQ</button>
-                  <button type="button" class="oamb-btn oamb-btn-out-g" id="amb-faq-cancel" style="display:none;">Cancelar</button>
-                </div>
-              </div>
-              <div class="oamb-admin-list" id="amb-faq-admin-list"></div>
-            </div>
-          </div>
-
-          <!-- 3. Emprendimientos verdes -->
-          <div class="oamb-card">
-            <div>
-              <span class="oamb-pill" id="amb-emp-pill">Nuevo emprendimiento</span>
-              <h3 id="amb-emp-heading">Emprendimientos verdes</h3>
-              <input type="hidden" id="amb-emp-id">
-              <div style="display:grid; gap:9px; margin-top:8px;">
-                <input id="amb-emp-name" class="oamb-field" type="text" placeholder="Nombre del proyecto">
-                <input id="amb-emp-rubro" class="oamb-field" type="text" placeholder="Rubro (ej: Ecoturismo, Cosmética)">
-                <input id="amb-emp-link" class="oamb-field" type="url" placeholder="Enlace o Instagram (opcional)">
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="oamb-btn oamb-btn-green" id="amb-emp-save" style="flex:1;">Guardar</button>
-                  <button type="button" class="oamb-btn oamb-btn-out-g" id="amb-emp-cancel" style="display:none;">Cancelar</button>
-                </div>
-              </div>
-              <div class="oamb-admin-list" id="amb-emp-admin-list"></div>
-            </div>
-          </div>
-        </div>
-
-        <div id="amb-admin-msg" style="margin-top:14px; font-weight:700; color:var(--oasis-green); text-align:center;"></div>
       </div>
     </section>
 
@@ -607,11 +724,10 @@
             <h2 class="oamb-title" style="color:#fff;">Canales de atención y contacto</h2>
             <p style="color:#e0efea; margin:0 0 16px 0; font-size:0.96rem;">Hagamos de nuestra facultad un modelo de sustentabilidad y compromiso territorial. Acercate con tus ideas o escribinos por cualquiera de nuestras vías.</p>
             <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">📍 <strong>Atención presencial:</strong> Oficina del CEFTA (Av. Cárcano 3590, FTA). <button type="button" class="oamb-copy-link" id="oamb-copy-addr">Copiar dirección</button></p>
-            <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">📱 <strong>WhatsApp:</strong> +54 9 351 786-8570 <button type="button" class="oamb-copy-link" id="oamb-copy-wa-bot">Copiar número</button></p>
             <p style="margin:0; font-size:0.9rem; color:#fff;">🌱 <strong>Mesa virtual de proyectos:</strong> Formularios de Campañas, Emprendimientos o Buzón FTA.</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oamb-btn oamb-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
+            <a href="buzon-fta.html" class="oamb-btn oamb-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="oamb-btn oamb-btn-green" style="flex:1;">Canal de WhatsApp</a>
               <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="oamb-btn oamb-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
@@ -624,13 +740,117 @@
     <div class="oamb-toast" id="oamb-toast">¡Copiado!</div>
   </div>
 
+  <!-- PANEL FLOTANTE DE EDICIÓN (CONECTADO AL LÁPIZ DE layout.js) -->
+  <div class="oamb-editor-backdrop" id="oamb-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="oamb-editor-title">
+    <div class="oamb-editor-modal">
+      <div class="oamb-editor-head">
+        <div>
+          <h3 id="oamb-editor-title">✏️ Editar Secretaría de Ambiente</h3>
+          <p id="oamb-editor-who">Sesión activa</p>
+        </div>
+        <button type="button" class="oamb-editor-close" id="oamb-editor-close" aria-label="Cerrar panel de edición">×</button>
+      </div>
+
+      <div class="oamb-editor-tabs" role="tablist">
+        <button type="button" class="oamb-ed-tab active" data-ed-tab="campanias">Campañas</button>
+        <button type="button" class="oamb-ed-tab" data-ed-tab="metricas">Puntos Verdes</button>
+        <button type="button" class="oamb-ed-tab" data-ed-tab="emprendimientos">Emprendimientos</button>
+        <button type="button" class="oamb-ed-tab" data-ed-tab="faqs">FAQs</button>
+        <button type="button" class="oamb-ed-tab" data-ed-tab="recibidos">Propuestas recibidas</button>
+      </div>
+
+      <div class="oamb-editor-body">
+        <!-- TAB CAMPAÑAS -->
+        <div class="oamb-ed-pane active" id="ed-pane-campanias">
+          <span class="oamb-pill" id="amb-camp-pill">Nueva campaña</span>
+          <h4 id="amb-camp-heading" style="margin:0 0 10px 0;">Campañas y acciones</h4>
+          <input type="hidden" id="amb-camp-id">
+          <div style="display:grid; gap:9px;">
+            <input id="amb-camp-title" class="oamb-field" type="text" placeholder="Título (ej: Eco-canje en el patio)">
+            <select id="amb-camp-status" class="oamb-field">
+              <option value="Activa">Activa</option>
+              <option value="Próxima">Próxima</option>
+              <option value="Finalizada">Finalizada</option>
+            </select>
+            <input id="amb-camp-meta" class="oamb-field" type="text" placeholder="Lugar / fecha (ej: FTA • Jueves 15 hs)">
+            <textarea id="amb-camp-desc" class="oamb-field" rows="2" placeholder="Descripción breve"></textarea>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="oamb-btn oamb-btn-green" id="amb-camp-save">Guardar campaña</button>
+              <button type="button" class="oamb-btn oamb-btn-out-g" id="amb-camp-cancel" style="display:none;">Cancelar</button>
+            </div>
+          </div>
+          <div class="oamb-admin-list" id="amb-camp-admin-list"></div>
+        </div>
+
+        <!-- TAB MÉTRICAS -->
+        <div class="oamb-ed-pane" id="ed-pane-metricas">
+          <span class="oamb-pill burgundy">Campus</span>
+          <h4 style="margin:0 0 10px 0;">Estado de Puntos Verdes</h4>
+          <div style="display:grid; gap:9px;">
+            <input id="amb-kpi-puntos-inp" class="oamb-field" type="text" placeholder="Ej: 3 Puntos Verdes activos">
+            <input id="amb-kpi-estado-inp" class="oamb-field" type="text" placeholder="Ej: Separación operativa">
+            <input id="amb-kpi-nota-inp" class="oamb-field" type="text" placeholder="Ej: Próximo retiro miércoles">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="oamb-btn oamb-btn-burgundy" id="amb-kpi-save">Actualizar métricas</button>
+              <button type="button" class="oamb-btn oamb-btn-danger-out" id="amb-kpi-clear">Limpiar / Ocultar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB EMPRENDIMIENTOS -->
+        <div class="oamb-ed-pane" id="ed-pane-emprendimientos">
+          <span class="oamb-pill" id="amb-emp-pill">Nuevo emprendimiento</span>
+          <h4 id="amb-emp-heading" style="margin:0 0 10px 0;">Emprendimientos verdes</h4>
+          <input type="hidden" id="amb-emp-id">
+          <div style="display:grid; gap:9px;">
+            <input id="amb-emp-name" class="oamb-field" type="text" placeholder="Nombre del proyecto">
+            <input id="amb-emp-rubro" class="oamb-field" type="text" placeholder="Rubro (ej: Ecoturismo, Cosmética)">
+            <input id="amb-emp-link" class="oamb-field" type="url" placeholder="Enlace o Instagram (opcional)">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="oamb-btn oamb-btn-green" id="amb-emp-save">Guardar</button>
+              <button type="button" class="oamb-btn oamb-btn-out-g" id="amb-emp-cancel" style="display:none;">Cancelar</button>
+            </div>
+          </div>
+          <div class="oamb-admin-list" id="amb-emp-admin-list"></div>
+        </div>
+
+        <!-- TAB FAQS -->
+        <div class="oamb-ed-pane" id="ed-pane-faqs">
+          <h4 id="amb-faq-heading" style="margin:0 0 10px 0;">Agregar FAQ ambiental</h4>
+          <input type="hidden" id="amb-faq-id">
+          <div style="display:grid; gap:9px;">
+            <input id="amb-faq-q" class="oamb-field" type="text" placeholder="Pregunta frecuente">
+            <textarea id="amb-faq-a" class="oamb-field" rows="2" placeholder="Respuesta"></textarea>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="oamb-btn oamb-btn-out-b" id="amb-faq-save">Publicar FAQ</button>
+              <button type="button" class="oamb-btn oamb-btn-out-g" id="amb-faq-cancel" style="display:none;">Cancelar</button>
+            </div>
+          </div>
+          <div class="oamb-admin-list" id="amb-faq-admin-list"></div>
+        </div>
+
+        <!-- TAB PROPUESTAS RECIBIDAS -->
+        <div class="oamb-ed-pane" id="ed-pane-recibidos">
+          <h4 style="margin:0 0 8px 0;">Propuestas e inscripciones enviadas por estudiantes</h4>
+          <p style="margin:0 0 12px 0; font-size:0.84rem; color:#5a6069;">Visibles para Presidencia (101), Secretaría General (102) y Ambiente (105).</p>
+          <div class="oamb-admin-list" id="amb-recibidos-list"></div>
+        </div>
+      </div>
+
+      <div class="oamb-editor-foot">
+        <span id="amb-admin-msg">Listo para editar.</span>
+        <button type="button" class="oamb-btn oamb-btn-out-g" id="oamb-editor-done">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <div id="oasis-footer-slot"></div>
 
   <script src="layout.js"></script>
   <script>
     (function () {
-      const WHATSAPP_NUMBER = "+54 9 351 786-8570";
-      const ALLOWED_IDS = [101, 102, 105];
+      const ALLOWED_IDS = [101, 102, 105]; // Presidencia, Secretaría General y Ambiente
+      const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
 
       const toast = document.getElementById("oamb-toast");
       let toastTimer;
@@ -641,23 +861,8 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
       }
-      function copyText(text, msg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(msg));
-        }
-      }
 
-      const now = new Date();
-      const day = now.getDay();
-      const mins = now.getHours() * 60 + now.getMinutes();
-      const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-      const dot = document.getElementById("oamb-dot");
-      const txt = document.getElementById("oamb-dot-txt");
-      if (dot && txt) {
-        if (isOpen) { dot.classList.add("open"); txt.textContent = "Oficina abierta ahora • Ver horarios"; }
-        else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
-      }
-
+      // Scroll reveal
       const reveals = document.querySelectorAll(".oamb-reveal");
       if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver((entries) => {
@@ -670,6 +875,7 @@
         reveals.forEach(el => el.classList.add("visible"));
       }
 
+      // Pestañas normativas
       const tabs = document.querySelectorAll("#oamb-tabs .oamb-tab");
       const panels = {
         estatuto: document.getElementById("panel-estatuto"),
@@ -684,6 +890,7 @@
         });
       });
 
+      // FAQs
       const faqList = document.getElementById("oamb-faq-list");
       function bindFaq(item) {
         const btn = item.querySelector(".oamb-faq-q");
@@ -701,14 +908,175 @@
         });
       }
 
-      document.getElementById("oamb-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-      document.getElementById("oamb-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-      document.getElementById("oamb-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+      document.getElementById("oamb-copy-addr")?.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba").then(() => showToast("¡Dirección copiada!"));
+        }
+      });
 
-      const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
-      const adminSec = document.getElementById("amb-live-admin");
-      const adminWho = document.getElementById("amb-admin-who");
+      // ===== FORMULARIOS VIRTUALES PLEGABLES =====
+      function setFoldOpen(foldId, open) {
+        const fold = document.getElementById(foldId);
+        if (!fold) return;
+        fold.classList.toggle("open", open);
+        const btn = fold.querySelector(".oamb-fold-head");
+        if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      document.querySelectorAll(".oamb-fold .oamb-fold-head").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const fold = btn.closest(".oamb-fold");
+          if (!fold) return;
+          setFoldOpen(fold.id, !fold.classList.contains("open"));
+        });
+      });
+
+      document.querySelectorAll("[data-open-fold]").forEach(trigger => {
+        trigger.addEventListener("click", () => {
+          const targetId = trigger.getAttribute("data-open-fold");
+          if (!targetId) return;
+          setFoldOpen(targetId, true);
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+
+      async function enviarFormularioAmbiente(payload, statusEl, submitBtn, formEl, okText) {
+        statusEl.style.color = "#0d6355";
+        statusEl.textContent = "Enviando a Presidencia, Secretaría General y Ambiente...";
+        submitBtn.disabled = true;
+        try {
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          let data = null;
+          try { data = await res.json(); } catch (_) {}
+          if (!res.ok || !data || !data.ok) {
+            throw new Error((data && data.error) || "No se pudo registrar en el servidor.");
+          }
+          statusEl.style.color = "#0d6355";
+          statusEl.textContent = okText;
+          formEl.reset();
+          showToast("¡Enviado correctamente!");
+          loadAmb();
+        } catch (err) {
+          statusEl.style.color = "#b91c1c";
+          statusEl.textContent = "No pudimos conectar con el servidor en este momento. Intentá nuevamente en unos minutos.";
+          showToast("Error de conexión al enviar.");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      }
+
+      document.getElementById("form-iniciativa")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const formEl = e.currentTarget;
+        const payload = {
+          action: "amb_submit_iniciativa",
+          module: "amb",
+          destinatarios: ALLOWED_IDS,
+          iniciativa: {
+            nombre: document.getElementById("ini-nombre").value.trim(),
+            carrera: document.getElementById("ini-carrera").value.trim(),
+            contacto: document.getElementById("ini-contacto").value.trim(),
+            categoria: document.getElementById("ini-categoria").value,
+            titulo: document.getElementById("ini-titulo").value.trim(),
+            descripcion: document.getElementById("ini-desc").value.trim(),
+            fecha: new Date().toISOString()
+          }
+        };
+        await enviarFormularioAmbiente(
+          payload,
+          document.getElementById("ini-status"),
+          document.getElementById("ini-submit"),
+          formEl,
+          "¡Propuesta enviada! Llegó a Presidencia, Secretaría General y Ambiente."
+        );
+      });
+
+      document.getElementById("form-emprendimiento")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const formEl = e.currentTarget;
+        const payload = {
+          action: "amb_submit_emprendimiento",
+          module: "amb",
+          destinatarios: ALLOWED_IDS,
+          emprendimiento: {
+            titular: document.getElementById("emp-titular").value.trim(),
+            contacto: document.getElementById("emp-contacto").value.trim(),
+            name: document.getElementById("emp-nombre").value.trim(),
+            rubro: document.getElementById("emp-rubro").value.trim(),
+            link: document.getElementById("emp-link").value.trim(),
+            descripcion: document.getElementById("emp-desc").value.trim(),
+            fecha: new Date().toISOString()
+          }
+        };
+        await enviarFormularioAmbiente(
+          payload,
+          document.getElementById("emp-status"),
+          document.getElementById("emp-submit"),
+          formEl,
+          "¡Emprendimiento enviado! Llegó a Presidencia, Secretaría General y Ambiente."
+        );
+      });
+
+      // ===== PANEL FLOTANTE DE EDICIÓN (CONECTADO AL LÁPIZ DE layout.js) =====
+      const editorBackdrop = document.getElementById("oamb-editor-backdrop");
+      const editorWho = document.getElementById("oamb-editor-who");
       const adminMsg = document.getElementById("amb-admin-msg");
+
+      function getCdSession() {
+        return window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      }
+
+      function canEditAmb(session = getCdSession()) {
+        return Boolean(session && session.member && ALLOWED_IDS.includes(Number(session.member.id)));
+      }
+
+      function openEditor() {
+        const s = getCdSession();
+        if (!s || !s.member) {
+          if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+          return;
+        }
+        if (!canEditAmb(s)) {
+          showToast("Solo Presidencia, Secretaría General y Ambiente pueden editar esta página.");
+          return;
+        }
+        if (editorWho) editorWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
+        editorBackdrop.classList.add("open");
+      }
+
+      function closeEditor() {
+        editorBackdrop.classList.remove("open");
+      }
+
+      window.OASIS_AMBIENTE_EDITOR = { open: openEditor, close: closeEditor };
+      window.addEventListener("oasis:open-page-editor", (e) => {
+        if (!e.detail || e.detail.slug === "ambiente") openEditor();
+      });
+
+      document.getElementById("oamb-editor-close")?.addEventListener("click", closeEditor);
+      document.getElementById("oamb-editor-done")?.addEventListener("click", closeEditor);
+      editorBackdrop?.addEventListener("click", (e) => {
+        if (e.target === editorBackdrop) closeEditor();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && editorBackdrop.classList.contains("open")) closeEditor();
+      });
+
+      // Tabs dentro del panel flotante
+      document.querySelectorAll(".oamb-ed-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".oamb-ed-tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".oamb-ed-pane").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          const pane = document.getElementById(`ed-pane-${btn.dataset.edTab}`);
+          if (pane) pane.classList.add("active");
+        });
+      });
 
       function createAdminRow(title, subtitle, onEdit, onDelete) {
         const row = document.createElement("div");
@@ -718,7 +1086,7 @@
         const st = document.createElement("strong");
         st.textContent = title || "";
         const sub = document.createElement("div");
-        sub.style.cssText = "font-size:0.78rem; color:var(--oasis-muted);";
+        sub.style.cssText = "font-size:0.78rem; color:#5a6069;";
         sub.textContent = subtitle || "";
         info.append(st, sub);
 
@@ -734,12 +1102,14 @@
           act.appendChild(bEdit);
         }
 
-        const bDel = document.createElement("button");
-        bDel.type = "button";
-        bDel.className = "oamb-btn oamb-btn-danger-out";
-        bDel.textContent = "Borrar";
-        bDel.addEventListener("click", onDelete);
-        act.appendChild(bDel);
+        if (onDelete) {
+          const bDel = document.createElement("button");
+          bDel.type = "button";
+          bDel.className = "oamb-btn oamb-btn-danger-out";
+          bDel.textContent = "Borrar";
+          bDel.addEventListener("click", onDelete);
+          act.appendChild(bDel);
+        }
 
         row.append(info, act);
         return row;
@@ -814,6 +1184,8 @@
         const emps = Array.isArray(payload?.emprendimientos) ? payload.emprendimientos : [];
         const metrics = payload?.metricas || {};
         const extraFaqs = Array.isArray(payload?.faqs) ? payload.faqs : [];
+        const recibidosIni = Array.isArray(payload?.iniciativas_recibidas) ? payload.iniciativas_recibidas : [];
+        const recibidosEmp = Array.isArray(payload?.emprendimientos_recibidos) ? payload.emprendimientos_recibidos : [];
 
         const puntosVal = String(metrics.puntos || "").trim();
         const estadoVal = String(metrics.estado || "").trim();
@@ -826,12 +1198,9 @@
         const kpiStrip = document.getElementById("amb-kpi-strip");
         if (kpiStrip) kpiStrip.style.display = hasMetrics ? "grid" : "none";
 
-        const puntosCard = document.getElementById("amb-kpi-puntos-card");
-        const estadoCard = document.getElementById("amb-kpi-estado-card");
-        const notaCard = document.getElementById("amb-kpi-nota-card");
-        if (puntosCard) puntosCard.style.display = puntosVal ? "block" : "none";
-        if (estadoCard) estadoCard.style.display = estadoVal ? "block" : "none";
-        if (notaCard) notaCard.style.display = notaVal ? "block" : "none";
+        document.getElementById("amb-kpi-puntos-card").style.display = puntosVal ? "block" : "none";
+        document.getElementById("amb-kpi-estado-card").style.display = estadoVal ? "block" : "none";
+        document.getElementById("amb-kpi-nota-card").style.display = notaVal ? "block" : "none";
 
         document.getElementById("amb-kpi-puntos").textContent = puntosVal;
         document.getElementById("amb-kpi-estado").textContent = estadoVal;
@@ -877,7 +1246,7 @@
         });
         empWrap.style.display = emps.length ? "block" : "none";
 
-        // Listas admin
+        // Listas admin en el modal flotante
         const campAdmin = document.getElementById("amb-camp-admin-list");
         campAdmin.replaceChildren();
         camps.forEach(c => {
@@ -929,6 +1298,23 @@
           );
         });
 
+        const recList = document.getElementById("amb-recibidos-list");
+        recList.replaceChildren();
+        const todosRecibidos = [
+          ...recibidosIni.map(i => ({ tipo: "Iniciativa", title: i.titulo || "Sin título", sub: `${i.nombre || ""} • ${i.contacto || ""} • ${i.categoria || ""}` })),
+          ...recibidosEmp.map(e => ({ tipo: "Emprendimiento", title: e.name || "Sin nombre", sub: `${e.titular || ""} • ${e.contacto || ""} • ${e.rubro || ""}` }))
+        ];
+        if (!todosRecibidos.length) {
+          const empty = document.createElement("p");
+          empty.style.cssText = "font-size:0.86rem; color:#5a6069; margin:0;";
+          empty.textContent = "Aún no hay propuestas o emprendimientos recibidos.";
+          recList.appendChild(empty);
+        } else {
+          todosRecibidos.forEach(item => {
+            recList.appendChild(createAdminRow(`[${item.tipo}] ${item.title}`, item.sub, null, null));
+          });
+        }
+
         if (faqList) {
           faqList.querySelectorAll(".amb-dyn-faq").forEach(n => n.remove());
           extraFaqs.forEach(f => {
@@ -952,15 +1338,8 @@
         } catch (_) {}
       }
 
-      function syncSession() {
-        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-        const canEdit = Boolean(s && s.member && ALLOWED_IDS.includes(Number(s.member.id)));
-        if (adminSec) adminSec.style.display = canEdit ? "block" : "none";
-        if (adminWho && canEdit) adminWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
-      }
-
       async function saveAmb(action, extra) {
-        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+        const s = getCdSession();
         if (!s || !s.member) {
           if (adminMsg) adminMsg.textContent = "Iniciá sesión en el Portal CD para editar.";
           showToast("Sin sesión activa.");
@@ -1018,9 +1397,7 @@
 
       document.getElementById("amb-kpi-clear")?.addEventListener("click", async () => {
         if (!confirm("¿Limpiar y ocultar las métricas de la bitácora?")) return;
-        const ok = await saveAmb("amb_set_metricas", {
-          metricas: { puntos: "", estado: "", nota: "" }
-        });
+        const ok = await saveAmb("amb_set_metricas", { metricas: { puntos: "", estado: "", nota: "" } });
         if (ok) {
           document.getElementById("amb-kpi-puntos-inp").value = "";
           document.getElementById("amb-kpi-estado-inp").value = "";
@@ -1059,8 +1436,6 @@
       });
       document.getElementById("amb-faq-cancel")?.addEventListener("click", resetFaqForm);
 
-      window.addEventListener("oasis:session-change", syncSession);
-      syncSession();
       loadAmb();
     })();
   </script>
