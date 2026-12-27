@@ -52,6 +52,13 @@
     font-size: 1.02rem; line-height: 1.55; color: rgba(255, 255, 255, 0.92);
     max-width: 720px; margin: 0 auto;
   }
+  .oasis-cal-hero-actions {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
 
   .oasis-cal-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
   .oasis-cal-wave svg { display: block; width: 100%; height: 76px; }
@@ -67,11 +74,18 @@
   }
   .oasis-centro-banner h2 { margin: 0 0 4px 0; font-size: 1.06rem; font-weight: 800; color: var(--oasis-green); }
   .oasis-centro-banner p { margin: 0; font-size: 0.9rem; color: var(--oasis-text); line-height: 1.45; }
+  .oasis-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .oasis-centro-link {
     display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 10px;
     background: var(--oasis-green); color: #fff; font-size: 0.86rem; font-weight: 700; text-decoration: none; white-space: nowrap;
   }
   .oasis-centro-link:hover { background: var(--oasis-green-dark); color: #fff; }
+  .oasis-centro-link.burgundy {
+    background: var(--oasis-burgundy);
+  }
+  .oasis-centro-link.burgundy:hover {
+    background: var(--oasis-burgundy-dark);
+  }
 
   /* PESTAÑAS */
   .oasis-cal-tabs {
@@ -82,7 +96,7 @@
   .oasis-tab-btn {
     padding: 9px 18px; border-radius: 999px; border: 1.5px solid #cbd5e1;
     background: #ffffff; color: #1c1e21; font-size: 0.88rem; font-weight: 700; cursor: pointer;
-    font-family: inherit; opacity: 1; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    font-family: inherit; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
   .oasis-tab-btn:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); background: #fdf2f3; }
   .oasis-tab-btn.active {
@@ -115,7 +129,8 @@
   .oasis-cal-btn {
     padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--oasis-burgundy);
     background: var(--oasis-burgundy); color: #ffffff !important; font-size: 0.88rem; font-weight: 700;
-    cursor: pointer; font-family: inherit; opacity: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none;
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .oasis-cal-btn.sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
@@ -131,6 +146,12 @@
   }
   .oasis-cal-btn.green:hover:not(:disabled) {
     background: var(--oasis-green-dark) !important; border-color: var(--oasis-green-dark) !important; color: #ffffff !important;
+  }
+  .oasis-cal-btn.white-outline {
+    background: transparent !important; border-color: rgba(255, 255, 255, 0.85) !important; color: #ffffff !important;
+  }
+  .oasis-cal-btn.white-outline:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
   }
   .oasis-cal-btn.danger {
     background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important;
@@ -222,7 +243,7 @@
   .oasis-cal-ed-close {
     position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid #d1d5db; background: #f8f9fa; color: #111827 !important; font-size: 1.15rem; font-weight: 800;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; opacity: 1;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
   .oasis-cal-ed-close:hover { background: #fdf2f3; color: #7a0e19 !important; border-color: #7a0e19; }
   .oasis-cal-ed-tag {
@@ -246,38 +267,16 @@
   .oasis-cal-ed-badge.custom { background: #d1fae5; color: #065f46; }
   .oasis-cal-ed-badge.hidden { background: #fee2e2; color: #991b1b; }
   .oasis-cal-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+  .oasis-cal-ed-actions {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+  }
 
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
     background: #0d6355 !important; border: 1.5px solid #094a40 !important;
     color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
   }
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
-
-  #cal-editor-backdrop, #cal-editor-backdrop * { box-sizing: border-box; }
-  #cal-editor-backdrop .oasis-cal-tabs { display: flex !important; flex-wrap: wrap !important; gap: 10px !important; margin-bottom: 16px !important; }
-  #cal-editor-backdrop .oasis-tab-group { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }
-  #cal-editor-backdrop .oasis-tab-btn {
-    display: inline-flex !important; align-items: center !important; justify-content: center !important;
-    padding: 9px 18px !important; border-radius: 999px !important; border: 1.5px solid #cbd5e1 !important;
-    background: #ffffff !important; color: #1c1e21 !important; font-size: 0.88rem !important; font-weight: 700 !important;
-    cursor: pointer !important; min-height: 38px !important;
-  }
-  #cal-editor-backdrop .oasis-tab-btn.active { background: #7a0e19 !important; border-color: #7a0e19 !important; color: #ffffff !important; }
-  #cal-editor-backdrop .oasis-tab-btn.green.active { background: #0d6355 !important; border-color: #0d6355 !important; color: #ffffff !important; }
-  #cal-editor-backdrop .oasis-cal-btn {
-    display: inline-flex !important; align-items: center !important; justify-content: center !important;
-    gap: 6px !important; padding: 10px 16px !important; border-radius: 10px !important;
-    border: 1.5px solid #7a0e19 !important; background: #7a0e19 !important; color: #ffffff !important;
-    font-size: 0.88rem !important; font-weight: 700 !important; cursor: pointer !important;
-  }
-  #cal-editor-backdrop .oasis-cal-btn.sm { padding: 6px 10px !important; font-size: 0.76rem !important; border-radius: 8px !important; min-height: 30px !important; }
-  #cal-editor-backdrop .oasis-cal-btn.secondary { background: #ffffff !important; border-color: #cbd5e1 !important; color: #1c1e21 !important; }
-  #cal-editor-backdrop .oasis-cal-btn.green { background: #0d6355 !important; border-color: #0d6355 !important; color: #ffffff !important; }
-  #cal-editor-backdrop .oasis-cal-btn.danger { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
-  #cal-editor-backdrop .oasis-cal-ed-actions {
-    display: flex !important; flex-wrap: wrap !important; gap: 10px !important;
-    margin-top: 14px !important; padding-top: 12px !important; border-top: 1px solid #e5e7eb !important;
-  }
 
   @media (max-width: 720px) { .oasis-cal-ed-row2, .oasis-cal-ed-row3 { grid-template-columns: 1fr; } }
   @media (max-width: 640px) { .oasis-event-list { grid-template-columns: 1fr; } .oasis-date-pill { min-width: 82px; font-size: 0.78rem; } }
@@ -291,6 +290,10 @@
       <p id="cal-hero-desc">
         Agenda integrada con el cronograma oficial de la FTA (Res. Decanal N.º 225/2026) y las actividades del Centro de Estudiantes: eventos culturales, talleres, jornadas de ambiente, asambleas y sesiones de Comisión Directiva.
       </p>
+      <div class="oasis-cal-hero-actions">
+        <a class="oasis-cal-btn green" id="cal-cta-buzon" href="buzon-fta.html" data-same-tab="true">Buzón FTA</a>
+        <a class="oasis-cal-btn white-outline" id="cal-cta-2027" href="calendario-2027.html" data-same-tab="true">Ver Calendario 2027</a>
+      </div>
     </div>
   </section>
 
@@ -308,7 +311,10 @@
           Las fechas de jornadas ambientales, ciclos culturales, talleres, novedades, Asambleas Generales y sesiones de Comisión Directiva se actualizan en tiempo real.
         </p>
       </div>
-      <a class="oasis-centro-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer">Proponer actividad →</a>
+      <div class="oasis-banner-actions">
+        <a class="oasis-centro-link burgundy" id="cal-banner-buzon" href="buzon-fta.html" data-same-tab="true">Buzón FTA →</a>
+        <a class="oasis-centro-link" id="cal-banner-2027" href="calendario-2027.html" data-same-tab="true">Ver Calendario 2027 →</a>
+      </div>
     </div>
 
     <div class="oasis-cal-tabs" id="oasis-main-tabs">
@@ -372,22 +378,22 @@
 
     <div id="oasis-cal-list"></div>
 
-    <div class="oasis-cal-footer">
+    <div class="oasis-cal-footer" id="cal-footer-note">
       Cronograma oficial FTA: Resolución Decanal N.º 225/2026 (UPC) • Agenda del Centro de Estudiantes: sujeta a convocatorias de la Gestión OASIS 2026–2027.
     </div>
   </section>
 </div>
 
-<!-- MODAL EDITOR CALENDARIO 2027 (101 Y 102) -->
+<!-- MODAL EDITOR CALENDARIO (101 Y 102) -->
 <div class="oasis-cal-ed-backdrop" id="cal-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="cal-ed-title">
   <div class="oasis-cal-ed-modal">
     <button type="button" class="oasis-cal-ed-close" id="cal-ed-close" aria-label="Cerrar editor">×</button>
     <span class="oasis-cal-ed-tag">Presidencia &amp; Sec. General</span>
-    <h3 id="cal-ed-title" style="margin:0 0 12px 0; font-size:1.3rem; font-weight:800;">Editor — Calendario 2027</h3>
+    <h3 id="cal-ed-title" style="margin:0 0 12px 0; font-size:1.3rem; font-weight:800;">Editor — Calendario</h3>
 
     <div class="oasis-cal-tabs" id="cal-ed-tabs-wrap" style="margin-bottom:14px;">
       <div class="oasis-tab-group" id="cal-ed-tabs">
-        <button type="button" class="oasis-tab-btn active" data-edtab="general">Banner y Encabezado</button>
+        <button type="button" class="oasis-tab-btn active" data-edtab="general">Encabezado, Botones y Footer</button>
         <button type="button" class="oasis-tab-btn green" data-edtab="events">Eventos / Modificaciones</button>
       </div>
     </div>
@@ -406,24 +412,51 @@
           </select>
         </div>
       </div>
-      <div class="oasis-cal-field">
+      <div class="oasis-cal-field" style="margin-top:10px;">
         <label for="cal-ed-title-inp">Título principal</label>
         <input id="cal-ed-title-inp" type="text">
       </div>
-      <div class="oasis-cal-field">
+      <div class="oasis-cal-field" style="margin-top:10px;">
         <label for="cal-ed-desc-inp">Descripción del hero</label>
         <textarea id="cal-ed-desc-inp" rows="2"></textarea>
       </div>
-      <div class="oasis-cal-field">
+
+      <div class="oasis-cal-ed-row2" style="margin-top:10px;">
+        <div class="oasis-cal-field">
+          <label for="cal-ed-buzon-label">Texto botón Buzón FTA</label>
+          <input id="cal-ed-buzon-label" type="text">
+        </div>
+        <div class="oasis-cal-field">
+          <label for="cal-ed-buzon-url">Enlace Buzón FTA</label>
+          <input id="cal-ed-buzon-url" type="text" placeholder="buzon-fta.html">
+        </div>
+      </div>
+
+      <div class="oasis-cal-ed-row2" style="margin-top:10px;">
+        <div class="oasis-cal-field">
+          <label for="cal-ed-cal2027-label">Texto botón Calendario 2027</label>
+          <input id="cal-ed-cal2027-label" type="text">
+        </div>
+        <div class="oasis-cal-field">
+          <label for="cal-ed-cal2027-url">Enlace Calendario 2027</label>
+          <input id="cal-ed-cal2027-url" type="text" placeholder="calendario-2027.html">
+        </div>
+      </div>
+
+      <div class="oasis-cal-field" style="margin-top:10px;">
         <label for="cal-ed-banner-title">Título del banner</label>
         <input id="cal-ed-banner-title" type="text">
       </div>
-      <div class="oasis-cal-field">
+      <div class="oasis-cal-field" style="margin-top:10px;">
         <label for="cal-ed-banner-desc">Texto del banner</label>
         <textarea id="cal-ed-banner-desc" rows="2"></textarea>
       </div>
+      <div class="oasis-cal-field" style="margin-top:10px;">
+        <label for="cal-ed-footer-note">Texto del pie de página (footer de la pestaña)</label>
+        <textarea id="cal-ed-footer-note" rows="2"></textarea>
+      </div>
       <div class="oasis-cal-ed-actions">
-        <button type="button" class="oasis-cal-btn" id="cal-ed-save-general">Guardar encabezado y banner</button>
+        <button type="button" class="oasis-cal-btn" id="cal-ed-save-general">Guardar configuración de la pestaña</button>
       </div>
     </div>
 
@@ -501,18 +534,18 @@
           </div>
         </div>
 
-        <div class="oasis-cal-field">
+        <div class="oasis-cal-field" style="margin-top:10px;">
           <label for="cal-new-title">Título del evento o modificación *</label>
           <input id="cal-new-title" type="text" placeholder="Ej.: Bienvenida Activa Ingresantes 2027">
         </div>
-        <div class="oasis-cal-ed-row2">
+        <div class="oasis-cal-ed-row2" style="margin-top:10px;">
           <div class="oasis-cal-field">
             <label for="cal-new-note">Nota / Lugar / Aclaración</label>
             <input id="cal-new-note" type="text" placeholder="Ej.: Patio FTA • Cambio de fecha por RD...">
           </div>
           <div class="oasis-cal-field">
-            <label for="cal-new-link">Enlace opcional (https://...)</label>
-            <input id="cal-new-link" type="url" placeholder="https://...">
+            <label for="cal-new-link">Enlace opcional (https://... o archivo .html)</label>
+            <input id="cal-new-link" type="text" placeholder="https://... o buzon-fta.html">
           </div>
         </div>
 
@@ -538,6 +571,8 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
+    const DEFAULT_BUZON_URL = "buzon-fta.html";
+    const DEFAULT_CAL2027_URL = "calendario-2027.html";
 
     const MONTH_ORDER = {
       "Preinscripción": 0,
@@ -647,13 +682,24 @@
       return `${sec}::${ev.month}::${ev.date}::${ev.title}::${idx}`;
     }
 
+    function normalizeInternalLink(raw, fallback) {
+      const val = String(raw || "").trim();
+      if (!val || /docs\.google\.com\/forms/i.test(val)) return fallback;
+      return val;
+    }
+
     let calData = {
       badge: "OASIS • Agenda FTA + CEFTA 2027",
       title: "Calendario 2027: Facultad y Centro",
       desc: "Agenda integrada con el cronograma oficial de la FTA (Res. Decanal N.º 225/2026) y las actividades del Centro de Estudiantes: eventos culturales, talleres, jornadas de ambiente, novedades, asambleas y sesiones de Comisión Directiva.",
+      buzonLabel: "Buzón FTA",
+      buzonUrl: DEFAULT_BUZON_URL,
+      cal2027Label: "Ver Calendario 2027",
+      cal2027Url: DEFAULT_CAL2027_URL,
       bannerVisible: true,
       bannerTitle: "Agenda del Centro de Estudiantes (Gestión OASIS) — En línea",
       bannerDesc: "Las fechas de jornadas ambientales, ciclos culturales, talleres, novedades, Asambleas Generales y sesiones de Comisión Directiva se actualizan en tiempo real.",
+      footerNote: "Cronograma oficial FTA: Resolución Decanal N.º 225/2026 (UPC) • Agenda del Centro de Estudiantes: sujeta a convocatorias de la Gestión OASIS 2026–2027.",
       autoSort: true,
       hideBase: { centro: false, fta: false, cieu: false },
       hiddenKeys: [],
@@ -665,7 +711,7 @@
 
     let activeTab = "todo";
     let activeCat = "todas";
-    let editingTarget = null; // { sec, kind: 'base'|'custom', keyOrId }
+    let editingTarget = null;
 
     const listEl = document.getElementById("oasis-cal-list");
     const countEl = document.getElementById("oasis-cal-count");
@@ -684,11 +730,20 @@
     function safeUrl(raw) {
       const val = String(raw || "").trim();
       if (!val) return "";
+      if (/^[a-z0-9\-_\/]+\.html(\?.*|#.*)?$/i.test(val)) return val;
       try {
         const u = new URL(val, window.location.origin);
         return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
       } catch (_) {
         return "";
+      }
+    }
+
+    function isSameOriginUrl(url) {
+      try {
+        return new URL(url, window.location.href).origin === window.location.origin;
+      } catch (_) {
+        return true;
       }
     }
 
@@ -704,21 +759,14 @@
       if (!dateStr || /a confirmar|próximamente/i.test(dateStr)) {
         return [mOrd, 999, 999, 999];
       }
-
-      // Busca pares dia/mes como 3/2, 19/3, 23/2
       const dm = dateStr.match(/\b(\d{1,2})\s*\/\s*(\d{1,2})\b/);
       if (dm) {
-        const day = Number(dm[1]);
-        const month = Number(dm[2]);
-        return [month || mOrd, day, 0, 0];
+        return [Number(dm[2]) || mOrd, Number(dm[1]), 0, 0];
       }
-
-      // Busca primer número de día (ej.: "1/2 al 18/2" o "2, 3, 5/7")
       const dOnly = dateStr.match(/\b(\d{1,2})\b/);
       if (dOnly) {
         return [mOrd, Number(dOnly[1]), 0, 0];
       }
-
       return [mOrd, 998, 0, 0];
     }
 
@@ -734,20 +782,37 @@
         .map(x => x.ev);
     }
 
-    function applyHeaderAndBanner() {
-      const badgeEl = document.getElementById("cal-hero-badge");
-      const titleEl = document.getElementById("cal-hero-title");
-      const descEl = document.getElementById("cal-hero-desc");
-      const bannerEl = document.getElementById("cal-centro-banner");
-      const bTitleEl = document.getElementById("cal-banner-title");
-      const bDescEl = document.getElementById("cal-banner-desc");
+    function bindSameTabLink(el, url, label) {
+      if (!el) return;
+      el.href = url;
+      el.textContent = label;
+      el.dataset.sameTab = "true";
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+    }
 
-      if (badgeEl) badgeEl.textContent = calData.badge || "OASIS • Agenda FTA + CEFTA 2027";
-      if (titleEl) titleEl.textContent = calData.title || "Calendario 2027: Facultad y Centro";
-      if (descEl) descEl.textContent = calData.desc || "";
-      if (bannerEl) bannerEl.style.display = calData.bannerVisible === false ? "none" : "flex";
-      if (bTitleEl) bTitleEl.textContent = calData.bannerTitle || "Agenda del Centro de Estudiantes";
-      if (bDescEl) bDescEl.textContent = calData.bannerDesc || "";
+    function applyHeaderAndBanner() {
+      const buzonUrl = normalizeInternalLink(calData.buzonUrl, DEFAULT_BUZON_URL);
+      const buzonLabel = calData.buzonLabel || "Buzón FTA";
+      const cal2027Url = normalizeInternalLink(calData.cal2027Url, DEFAULT_CAL2027_URL);
+      const cal2027Label = calData.cal2027Label || "Ver Calendario 2027";
+
+      document.getElementById("cal-hero-badge").textContent = calData.badge || "OASIS • Agenda FTA + CEFTA 2027";
+      document.getElementById("cal-hero-title").textContent = calData.title || "Calendario 2027: Facultad y Centro";
+      document.getElementById("cal-hero-desc").textContent = calData.desc || "";
+
+      bindSameTabLink(document.getElementById("cal-cta-buzon"), buzonUrl, buzonLabel);
+      bindSameTabLink(document.getElementById("cal-cta-2027"), cal2027Url, cal2027Label);
+
+      const bannerEl = document.getElementById("cal-centro-banner");
+      bannerEl.style.display = calData.bannerVisible === false ? "none" : "flex";
+      document.getElementById("cal-banner-title").textContent = calData.bannerTitle || "Agenda del Centro de Estudiantes";
+      document.getElementById("cal-banner-desc").textContent = calData.bannerDesc || "";
+
+      bindSameTabLink(document.getElementById("cal-banner-buzon"), buzonUrl, `${buzonLabel} →`);
+      bindSameTabLink(document.getElementById("cal-banner-2027"), cal2027Url, `${cal2027Label} →`);
+
+      document.getElementById("cal-footer-note").textContent = calData.footerNote || "";
     }
 
     function buildSectionItems(sec, baseList, isCentroDefault) {
@@ -856,6 +921,7 @@
             ${group.items.map(ev => {
               const href = safeUrl(ev.link);
               const cat = CAT_LABELS[ev.cat] ? ev.cat : "tramite";
+              const external = href && !isSameOriginUrl(href);
               return `
                 <article class="oasis-event-card ${ev.centro ? "is-centro" : ""}">
                   <div class="oasis-date-pill">${esc(ev.date)}</div>
@@ -863,7 +929,7 @@
                     <span class="oasis-event-cat cat-${esc(cat)}">${esc(CAT_LABELS[cat] || "Evento")}</span>
                     <h3 class="oasis-event-title">${esc(ev.title)}</h3>
                     ${ev.note ? `<p class="oasis-event-note">${esc(ev.note)}</p>` : ""}
-                    ${href ? `<a class="oasis-event-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Ver detalle ↗</a>` : ""}
+                    ${href ? `<a class="oasis-event-link" href="${esc(href)}" ${external ? 'target="_blank" rel="noopener noreferrer"' : 'data-same-tab="true"'}>Ver detalle ${external ? "↗" : "→"}</a>` : ""}
                     ${isExec ? `
                       <div class="oasis-event-edit-row">
                         <button type="button" class="oasis-cal-btn sm secondary" data-quick-edit data-sec="${esc(ev._sec)}" data-kind="${esc(ev._kind)}" data-key="${esc(ev._key)}">Editar</button>
@@ -891,6 +957,8 @@
           calData = {
             ...calData,
             ...json.data,
+            buzonUrl: normalizeInternalLink(json.data.buzonUrl, DEFAULT_BUZON_URL),
+            cal2027Url: normalizeInternalLink(json.data.cal2027Url, DEFAULT_CAL2027_URL),
             autoSort: json.data.autoSort !== false,
             hideBase: { ...calData.hideBase, ...(json.data.hideBase || {}) },
             hiddenKeys: Array.isArray(json.data.hiddenKeys) ? json.data.hiddenKeys : [],
@@ -940,7 +1008,7 @@
 
     document.getElementById("oasis-cal-print").addEventListener("click", () => window.print());
 
-    // --- MODAL EDITOR CALENDARIO 2027 (101 Y 102) ---
+    // --- MODAL EDITOR CALENDARIO (101 Y 102) ---
     const edBackdrop = document.getElementById("cal-editor-backdrop");
     const edMsg = document.getElementById("cal-ed-msg");
     const edSection = document.getElementById("cal-ed-section");
@@ -1124,8 +1192,13 @@
       document.getElementById("cal-ed-banner-visible").value = String(calData.bannerVisible !== false);
       document.getElementById("cal-ed-title-inp").value = calData.title || "";
       document.getElementById("cal-ed-desc-inp").value = calData.desc || "";
+      document.getElementById("cal-ed-buzon-label").value = calData.buzonLabel || "Buzón FTA";
+      document.getElementById("cal-ed-buzon-url").value = calData.buzonUrl || DEFAULT_BUZON_URL;
+      document.getElementById("cal-ed-cal2027-label").value = calData.cal2027Label || "Ver Calendario 2027";
+      document.getElementById("cal-ed-cal2027-url").value = calData.cal2027Url || DEFAULT_CAL2027_URL;
       document.getElementById("cal-ed-banner-title").value = calData.bannerTitle || "";
       document.getElementById("cal-ed-banner-desc").value = calData.bannerDesc || "";
+      document.getElementById("cal-ed-footer-note").value = calData.footerNote || "";
       syncSectionControls();
       setEditorTab(initialTab);
       edBackdrop.classList.add("open");
@@ -1195,7 +1268,7 @@
       }
       if (rawLink && !link) {
         edMsg.style.color = "#b91c1c";
-        edMsg.textContent = "El enlace debe comenzar con http:// o https://.";
+        edMsg.textContent = "El enlace debe ser un archivo .html o comenzar con http:// / https://.";
         return;
       }
 
@@ -1259,11 +1332,16 @@
           edMsg.textContent = json.error || `Error al guardar (HTTP ${res.status}).`;
           return;
         }
-        calData = { ...calData, ...(json.data || nextData) };
+        calData = {
+          ...calData,
+          ...(json.data || nextData),
+          buzonUrl: normalizeInternalLink((json.data || nextData).buzonUrl, DEFAULT_BUZON_URL),
+          cal2027Url: normalizeInternalLink((json.data || nextData).cal2027Url, DEFAULT_CAL2027_URL)
+        };
         renderEditorEventsList();
         render();
         edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Calendario 2027 guardado y publicado en vivo!";
+        edMsg.textContent = "¡Calendario guardado y publicado en vivo!";
       } catch (_) {
         edMsg.style.color = "#b91c1c";
         edMsg.textContent = "Error de red al guardar en Redis.";
@@ -1279,9 +1357,14 @@
         badge: document.getElementById("cal-ed-badge").value.trim(),
         title: document.getElementById("cal-ed-title-inp").value.trim(),
         desc: document.getElementById("cal-ed-desc-inp").value.trim(),
+        buzonLabel: document.getElementById("cal-ed-buzon-label").value.trim() || "Buzón FTA",
+        buzonUrl: normalizeInternalLink(document.getElementById("cal-ed-buzon-url").value.trim(), DEFAULT_BUZON_URL),
+        cal2027Label: document.getElementById("cal-ed-cal2027-label").value.trim() || "Ver Calendario 2027",
+        cal2027Url: normalizeInternalLink(document.getElementById("cal-ed-cal2027-url").value.trim(), DEFAULT_CAL2027_URL),
         bannerVisible: document.getElementById("cal-ed-banner-visible").value === "true",
         bannerTitle: document.getElementById("cal-ed-banner-title").value.trim(),
-        bannerDesc: document.getElementById("cal-ed-banner-desc").value.trim()
+        bannerDesc: document.getElementById("cal-ed-banner-desc").value.trim(),
+        footerNote: document.getElementById("cal-ed-footer-note").value.trim()
       }, saveGenBtn);
     });
 
