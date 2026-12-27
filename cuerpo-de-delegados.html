@@ -95,39 +95,10 @@
     color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
     padding: 6px 14px; border-radius: 999px;
   }
-  .odel-live-pill {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 0.76rem; font-weight: 700; color: #fff;
-    background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
-    padding: 6px 14px; border-radius: 999px; text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease;
-  }
-  .odel-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
-  .odel-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; flex-shrink: 0; }
-  .odel-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: odel-pulse 2s infinite; }
-  .odel-dot.amber { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.3); }
-  @keyframes odel-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
-    70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
-    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-  }
 
   .odel-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
   .odel-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
-  .odel-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
-
-  .odel-wa-strip {
-    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
-    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-    padding: 8px 14px; border-radius: 12px; margin-bottom: 22px; font-size: 0.9rem; color: #fff;
-    justify-content: flex-start !important;
-  }
-  .odel-wa-copy {
-    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
-    color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
-    border-radius: 8px; cursor: pointer; transition: background 0.2s ease;
-  }
-  .odel-wa-copy:hover { background: rgba(255,255,255,0.3); }
+  .odel-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 24px 0; max-width: 640px; }
 
   .odel-hero-btns {
     display: flex; flex-wrap: wrap; gap: 12px;
@@ -323,6 +294,54 @@
     font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; font-family: inherit;
   }
 
+  /* MODAL VISOR FLOTANTE DE ESTATUTO */
+  .odel-doc-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 17, 21, 0.74);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 10020;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .odel-doc-backdrop.open { display: flex; }
+  .odel-doc-modal {
+    width: 100%;
+    max-width: 960px;
+    height: 88vh;
+    background: #fff;
+    border-radius: 18px;
+    border-top: 5px solid var(--oasis-burgundy);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  }
+  .odel-doc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #fdf2f3;
+    border-bottom: 1px solid var(--oasis-border);
+    flex-shrink: 0;
+  }
+  .odel-doc-head strong {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.05rem;
+    color: var(--oasis-text);
+  }
+  .odel-doc-frame {
+    width: 100%;
+    flex: 1 1 auto;
+    border: 0;
+    background: #f3f4f6;
+  }
+
   /* MODAL HUB DE EDICIÓN CD */
   .odel-cd-backdrop {
     display: none;
@@ -409,7 +428,7 @@
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
     font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
-    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10030;
   }
   .odel-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -419,12 +438,13 @@
     .odel-elec-box,
     .odel-dark-grid { text-align: center !important; }
     .odel-hero-grid, .odel-elec-box, .odel-dark-grid { grid-template-columns: 1fr; }
-    .odel-badges, .odel-hero-btns, .odel-wa-strip { justify-content: center !important; }
+    .odel-badges, .odel-hero-btns { justify-content: center !important; }
     .odel-grid-4, .odel-grid-3 { grid-template-columns: repeat(2, 1fr); }
     .odel-step { text-align: left; }
   }
   @media (max-width: 640px) {
     .odel-grid-4, .odel-grid-3, .odel-grid-2, .odel-cd-body, .odel-modal-grid { grid-template-columns: 1fr; }
+    .odel-doc-modal { height: 84vh; }
   }
 </style>
 
@@ -447,21 +467,12 @@
         <div>
           <div class="odel-badges">
             <span class="odel-badge" id="odel-hero-badge">Representación de base • CEFTA</span>
-            <a href="calendario-de-oficina.html" class="odel-live-pill">
-              <span class="odel-dot" id="odel-dot"></span>
-              <span id="odel-dot-txt">Ver horarios de oficina</span>
-            </a>
           </div>
           <h1 id="odel-hero-title">Cuerpo de Delegados</h1>
           <p class="odel-hero-sub" id="odel-hero-sub">Voz de aula, nexo democrático de las comisiones y articulación directa con la Comisión Directiva</p>
           <p class="odel-hero-lead" id="odel-hero-lead">
             Órgano soberano de representación de base de la Facultad de Turismo y Ambiente (UPC). Integra a los representantes titulares y suplentes elegidos democráticamente en cada curso para canalizar problemáticas de aula, fiscalizar la gestión gremial y fortalecer el cogobierno universitario.
           </p>
-
-          <div class="odel-wa-strip">
-            <span>📱 <strong>WhatsApp:</strong> <span id="odel-wa-top-text">+54 9 351 786-8570</span></span>
-            <button type="button" class="odel-wa-copy" id="odel-copy-wa-top">Copiar número</button>
-          </div>
 
           <div class="odel-hero-btns">
             <a href="#convocatoria-elecciones" id="odel-hero-btn1" class="odel-btn odel-btn-green">Próximas elecciones de delegados</a>
@@ -506,7 +517,7 @@
           <p id="odel-elec-desc2" style="color:var(--oasis-muted); font-size:0.95rem; line-height:1.6; margin:0 0 20px 0;">
             La votación es directa y secreta entre estudiantes regulares de cada curso. Quienes resulten electos asumen el compromiso de asistir a las plenarias y defender los reclamos de su comisión.
           </p>
-          <a id="odel-elec-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-burgundy">Postular mi comisión o consultar cronograma →</a>
+          <a id="odel-elec-link" href="buzon-fta.html" data-same-tab="true" class="odel-btn odel-btn-burgundy">Postular mi comisión o consultar cronograma →</a>
         </div>
 
         <div class="odel-steps">
@@ -595,27 +606,37 @@
           <p id="odel-norm-desc" style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
             Consultá el marco normativo del CEFTA, revisá el Libro de Actas digital o elevá el informe de tu comisión.
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;" id="odel-norm-links"></div>
-          <p style="margin:0 0 6px 0; font-size:0.9rem; color:#fff;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <button type="button" class="odel-btn odel-btn-white-out" id="odel-open-estatuto">Estatuto del CEFTA</button>
+            <a href="actas.html" data-same-tab="true" class="odel-btn odel-btn-white-out" id="odel-norm-actas">Libro de Actas digital</a>
+          </div>
+          <p style="margin:0; font-size:0.9rem; color:#fff;">
             📍 <strong>Oficina gremial:</strong> <span id="odel-norm-addr">FTA (Av. Cárcano 3590).</span>
             <button type="button" class="odel-copy-link" id="odel-copy-addr">Copiar dirección</button>
-          </p>
-          <p style="margin:0; font-size:0.9rem; color:#fff;">
-            📱 <strong>WhatsApp:</strong> <span id="odel-wa-bot-text">+54 9 351 786-8570</span>
-            <button type="button" class="odel-copy-link" id="odel-copy-wa-bot">Copiar número</button>
           </p>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a href="#" id="odel-norm-cta" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-burgundy" style="padding:14px 20px;">Elevá tu petitorio (Buzón FTA)</a>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="asamblea-general.html" id="odel-norm-btn2" class="odel-btn odel-btn-green" style="flex:1;">Asamblea General</a>
-            <a href="formula-ejecutiva.html" id="odel-norm-btn3" class="odel-btn odel-btn-white-out" style="flex:1;">Secretarías</a>
-          </div>
+          <a href="buzon-fta.html" id="odel-norm-cta" data-same-tab="true" class="odel-btn odel-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
+          <a href="asamblea-general.html" id="odel-norm-btn2" data-same-tab="true" class="odel-btn odel-btn-green">Asamblea General</a>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- MODAL VISOR FLOTANTE: ESTATUTO DEL CEFTA -->
+  <div class="odel-doc-backdrop" id="odel-doc-backdrop" role="dialog" aria-modal="true" aria-labelledby="odel-doc-title">
+    <div class="odel-doc-modal">
+      <div class="odel-doc-head">
+        <strong id="odel-doc-title">Estatuto del CEFTA</strong>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" id="odel-doc-external" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-green odel-btn-sm">Abrir en pestaña nueva ↗</a>
+          <button type="button" class="odel-cd-close" id="odel-doc-close" aria-label="Cerrar visor">×</button>
+        </div>
+      </div>
+      <iframe class="odel-doc-frame" id="odel-doc-frame" src="" title="Estatuto del CEFTA" allow="autoplay"></iframe>
+    </div>
+  </div>
 
   <!-- MODAL HUB DE EDICIÓN CD (ABIERTO DESDE EL LÁPIZ DEL HEADER) -->
   <div class="odel-cd-backdrop" id="odel-cd-backdrop" role="dialog" aria-modal="true" aria-labelledby="odel-cd-title">
@@ -656,7 +677,7 @@
         </button>
         <button type="button" class="odel-cd-action-card" id="odel-edit-marco">
           <strong>📜 Marco estatutario y rol</strong>
-          <span>Editá títulos, pestañas y las 5 tarjetas de Estatuto y Rol.</span>
+          <span>Editá títulos, pestañas y las tarjetas de Estatuto y Rol.</span>
         </button>
         <button type="button" class="odel-cd-action-card" id="odel-edit-faq-head">
           <strong>❓ Encabezado FAQs</strong>
@@ -668,7 +689,7 @@
         </button>
         <button type="button" class="odel-cd-action-card" id="odel-edit-normativa">
           <strong>🏛️ Normativa y contacto</strong>
-          <span>Editá textos, links de Estatuto/Actas, dirección, WhatsApp y botones.</span>
+          <span>Editá textos, visor de Estatuto, Libro de Actas, Buzón FTA y Asamblea General.</span>
         </button>
       </div>
 
@@ -703,9 +724,11 @@
     const cd = window.oasisCD || {};
     const PORTAL_API_URL = cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
     const DELEGADOS_STORAGE_KEY = "oasis_delegados_v1";
-    const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
-    const INICIO_STORAGE_KEY = "oasis_inicio_v1";
     const ALLOWED_EDITORS = [101, 102, 103];
+    const DEFAULT_ESTATUTO_URL = "https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view";
+    const DEFAULT_ACTAS_URL = "actas.html";
+    const DEFAULT_BUZON_URL = "buzon-fta.html";
+    const DEFAULT_ASAMBLEA_URL = "asamblea-general.html";
 
     const DEFAULT_STATE = {
       plenaria: {
@@ -720,7 +743,6 @@
         title: "Cuerpo de Delegados",
         sub: "Voz de aula, nexo democrático de las comisiones y articulación directa con la Comisión Directiva",
         lead: "Órgano soberano de representación de base de la Facultad de Turismo y Ambiente (UPC). Integra a los representantes titulares y suplentes elegidos democráticamente en cada curso para canalizar problemáticas de aula, fiscalizar la gestión gremial y fortalecer el cogobierno universitario.",
-        whatsapp: "+54 9 351 786-8570",
         btn1Text: "Próximas elecciones de delegados",
         btn1Url: "#convocatoria-elecciones",
         btn2Text: "Ver padrón",
@@ -746,7 +768,7 @@
         desc1: "Las elecciones de delegados/as se realizan próximamente al inicio del ciclo lectivo, coordinadas por la Secretaría de Asuntos Estudiantiles y la Secretaría General en las aulas de la FTA.",
         desc2: "La votación es directa y secreta entre estudiantes regulares de cada curso. Quienes resulten electos asumen el compromiso de asistir a las plenarias y defender los reclamos de su comisión.",
         btnText: "Postular mi comisión o consultar cronograma →",
-        link: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
+        link: DEFAULT_BUZON_URL,
         stepsTitle: "Cronograma electoral de aula",
         steps: [
           "Apertura de padrones y difusión de requisitos estatutarios en aulas.",
@@ -787,7 +809,7 @@
       faqs: [
         {
           q: "¿Cómo me postulo para las próximas elecciones de delegados/as?",
-          a: "Cuando se abra el cronograma al inicio del ciclo lectivo se anunciará por el Canal de WhatsApp y en las aulas. Mientras tanto, podés avisar por el Buzón FTA para sumar a tu comisión."
+          a: "Cuando se abra el cronograma al inicio del ciclo lectivo se anunciará en las aulas y en el portal. Mientras tanto, podés avisar por el Buzón FTA para sumar a tu comisión."
         },
         {
           q: "¿Qué diferencia hay entre delegado titular y suplente?",
@@ -795,27 +817,23 @@
         },
         {
           q: "¿Cómo eleva un delegado un petitorio o acta de curso?",
-          a: "Podés enviarlo a través del Buzón FTA o solicitar copia/registro en Solicitud de actas para que quede asentado y tratado por la Comisión Directiva."
+          a: "Podés enviarlo a través del Buzón FTA y consultar los registros publicados en el Libro de Actas digital."
         }
       ],
       normativa: {
         badge: "Normativa de base",
         title: "Estatuto, actas y petitorios",
         desc: "Consultá el marco normativo del CEFTA, revisá el Libro de Actas digital o elevá el informe de tu comisión.",
-        links: [
-          { label: "Estatuto del CEFTA", url: "https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" },
-          { label: "Libro de Actas digital", url: "https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" },
-          { label: "Solicitud de actas", url: "https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&ouid=114880313985043029218" }
-        ],
+        estatutoLabel: "Estatuto del CEFTA",
+        estatutoUrl: DEFAULT_ESTATUTO_URL,
+        actasLabel: "Libro de Actas digital",
+        actasUrl: DEFAULT_ACTAS_URL,
         addressLabel: "FTA (Av. Cárcano 3590).",
         addressCopy: "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba",
-        whatsapp: "+54 9 351 786-8570",
-        ctaText: "Elevá tu petitorio (Buzón FTA)",
-        ctaUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
+        ctaText: "Buzón FTA",
+        ctaUrl: DEFAULT_BUZON_URL,
         btn2Text: "Asamblea General",
-        btn2Url: "asamblea-general.html",
-        btn3Text: "Secretarías",
-        btn3Url: "formula-ejecutiva.html"
+        btn2Url: DEFAULT_ASAMBLEA_URL
       }
     };
 
@@ -867,130 +885,60 @@
         .replace(/"/g, "&quot;");
     }
 
+    function normalizeInternalUrl(raw, fallback) {
+      const val = String(raw || "").trim();
+      if (!val || /docs\.google\.com\/forms/i.test(val)) return fallback;
+      return val;
+    }
+
+    function toDrivePreviewUrl(rawUrl) {
+      const url = String(rawUrl || "").trim() || DEFAULT_ESTATUTO_URL;
+      const m = url.match(/\/file\/d\/([^/]+)/i);
+      if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+      const idParam = url.match(/[?&]id=([^&]+)/i);
+      if (idParam) return `https://drive.google.com/file/d/${idParam[1]}/preview`;
+      return url;
+    }
+
+    function bindSameTabLink(el, url, label) {
+      if (!el) return;
+      el.href = url;
+      el.textContent = label;
+      el.dataset.sameTab = "true";
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+    }
+
     function markUnsaved() {
       const st = document.getElementById("odel-cd-status");
       if (st) st.textContent = "Cambios sin guardar";
     }
 
-    // ===== 1. ESTADO DE OFICINA EN VIVO =====
-    function mapOfficeMode(v) {
-      const s = String(v || "").trim().toLowerCase();
-      if (s === "soon" || s === "proximamente" || s === "próximamente") return "soon";
-      if (s === "recess" || s === "receso") return "recess";
-      if (s === "open" || s === "abierta" || s === "abierto") return "open";
-      if (s === "closed" || s === "cerrada" || s === "cerrado") return "closed";
-      if (s === "active" || s === "activo" || s === "special" || s === "auto" || s === "clock") return "clock";
-      return null;
+    // ===== VISOR FLOTANTE DE ESTATUTO =====
+    const docBackdrop = document.getElementById("odel-doc-backdrop");
+    const docFrame = document.getElementById("odel-doc-frame");
+    const docTitle = document.getElementById("odel-doc-title");
+    const docExternal = document.getElementById("odel-doc-external");
+
+    function openEstatutoViewer() {
+      const n = state.normativa || DEFAULT_STATE.normativa;
+      const rawUrl = n.estatutoUrl || DEFAULT_ESTATUTO_URL;
+      docTitle.textContent = n.estatutoLabel || "Estatuto del CEFTA";
+      docExternal.href = rawUrl;
+      docFrame.src = toDrivePreviewUrl(rawUrl);
+      docBackdrop.classList.add("open");
     }
 
-    function getCordobaNow() {
-      try {
-        const parts = new Intl.DateTimeFormat("en-US", {
-          timeZone: "America/Argentina/Cordoba",
-          weekday: "short",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false
-        }).formatToParts(new Date());
-        const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
-        const dayMap = { Mon: "Lunes", Tue: "Martes", Wed: "Miércoles", Thu: "Jueves", Fri: "Viernes" };
-        const hour = parseInt(map.hour, 10) % 24;
-        return {
-          isWeekday: ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(map.weekday),
-          day: dayMap[map.weekday] || "",
-          mins: hour * 60 + parseInt(map.minute, 10)
-        };
-      } catch (_) {
-        const now = new Date();
-        const dayMap = { 1: "Lunes", 2: "Martes", 3: "Miércoles", 4: "Jueves", 5: "Viernes" };
-        const d = now.getDay();
-        return {
-          isWeekday: d >= 1 && d <= 5,
-          day: dayMap[d] || "",
-          mins: now.getHours() * 60 + now.getMinutes()
-        };
-      }
+    function closeEstatutoViewer() {
+      docBackdrop.classList.remove("open");
+      docFrame.src = "";
     }
 
-    function isShiftOpenNow(shifts) {
-      const now = getCordobaNow();
-      if (!now.day || !Array.isArray(shifts) || !shifts.length) return false;
-      return shifts.some(s => {
-        if (s.day !== now.day) return false;
-        const m = String(s.time || "").match(/(\d{1,2}):(\d{2})\s*(?:a|-|–|—|al)\s*(\d{1,2}):(\d{2})/i);
-        if (!m) return false;
-        const start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-        const end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
-        return now.mins >= start && now.mins <= end;
-      });
-    }
+    document.getElementById("odel-open-estatuto").addEventListener("click", openEstatutoViewer);
+    document.getElementById("odel-doc-close").addEventListener("click", closeEstatutoViewer);
+    docBackdrop.addEventListener("click", (e) => { if (e.target === docBackdrop) closeEstatutoViewer(); });
 
-    function renderHeroOfficeStatus(mode, shifts) {
-      const dot = document.getElementById("odel-dot");
-      const txt = document.getElementById("odel-dot-txt");
-      if (!dot || !txt) return;
-      dot.className = "odel-dot";
-      if (mode === "soon") {
-        dot.classList.add("amber");
-        txt.textContent = "Grilla 2027 en definición • Ver oficina";
-      } else if (mode === "recess") {
-        dot.classList.add("amber");
-        txt.textContent = "Receso • Sin guardias fijas";
-      } else if (mode === "open") {
-        dot.classList.add("open");
-        txt.textContent = "Oficina abierta ahora • Ver horarios";
-      } else if (mode === "closed") {
-        txt.textContent = "Oficina cerrada • Ver horarios";
-      } else {
-        const now = getCordobaNow();
-        const isOpen = Array.isArray(shifts) && shifts.length
-          ? isShiftOpenNow(shifts)
-          : (now.isWeekday && ((now.mins >= 540 && now.mins < 720) || (now.mins >= 840 && now.mins < 1020)));
-        if (isOpen) {
-          dot.classList.add("open");
-          txt.textContent = "Oficina abierta ahora • Ver horarios";
-        } else {
-          txt.textContent = "Oficina cerrada ahora • Ver horarios";
-        }
-      }
-    }
-
-    async function fetchOfficeStatus() {
-      let localMode = null;
-      let localShifts = [];
-      let iniOverride = "auto";
-      try {
-        const o = JSON.parse(localStorage.getItem(OFFICE_STORAGE_KEY) || "{}");
-        localMode = mapOfficeMode(o.statusMode || o.mode || o.status);
-        localShifts = Array.isArray(o.shifts) ? o.shifts : [];
-      } catch (_) {}
-      try {
-        const i = JSON.parse(localStorage.getItem(INICIO_STORAGE_KEY) || "{}");
-        if (i.officeMode) iniOverride = i.officeMode;
-      } catch (_) {}
-      renderHeroOfficeStatus(iniOverride === "auto" ? (localMode || "clock") : iniOverride, localShifts);
-
-      try {
-        const [rOfi, rIni] = await Promise.all([
-          fetch(`${PORTAL_API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" }),
-          fetch(`${PORTAL_API_URL}?module=inicio&_ts=${Date.now()}`, { cache: "no-store" })
-        ]);
-        if (rOfi.ok) {
-          const j = await rOfi.json();
-          const p = j && (j.data || j);
-          const m = mapOfficeMode(p?.statusMode || p?.mode || p?.status);
-          if (m) { localMode = m; localShifts = Array.isArray(p?.shifts) ? p.shifts : []; }
-        }
-        if (rIni.ok) {
-          const j = await rIni.json();
-          const p = j && (j.data || j);
-          if (p && typeof p.officeMode === "string") iniOverride = p.officeMode;
-        }
-        renderHeroOfficeStatus(iniOverride === "auto" ? (localMode || "clock") : iniOverride, localShifts);
-      } catch (_) {}
-    }
-
-    // ===== 2. RENDER DE ESTADO COMPLETO =====
+    // ===== RENDER DE ESTADO COMPLETO =====
     function renderAll() {
       // Plenaria
       const pl = state.plenaria || DEFAULT_STATE.plenaria;
@@ -1021,7 +969,6 @@
       document.getElementById("odel-hero-title").textContent = h.title || "";
       document.getElementById("odel-hero-sub").textContent = h.sub || "";
       document.getElementById("odel-hero-lead").textContent = h.lead || "";
-      document.getElementById("odel-wa-top-text").textContent = h.whatsapp || "";
       const b1 = document.getElementById("odel-hero-btn1");
       const b2 = document.getElementById("odel-hero-btn2");
       if (b1) { b1.textContent = h.btn1Text || ""; b1.href = h.btn1Url || "#"; }
@@ -1058,11 +1005,11 @@
       document.getElementById("odel-elec-title").textContent = elec.title || "";
       document.getElementById("odel-elec-desc1").textContent = elec.desc1 || "";
       document.getElementById("odel-elec-desc2").textContent = elec.desc2 || "";
-      const elecLink = document.getElementById("odel-elec-link");
-      if (elecLink) {
-        elecLink.href = elec.link || "#";
-        elecLink.textContent = elec.btnText || "Postular mi comisión →";
-      }
+      bindSameTabLink(
+        document.getElementById("odel-elec-link"),
+        normalizeInternalUrl(elec.link, DEFAULT_BUZON_URL),
+        elec.btnText || "Postular mi comisión →"
+      );
       document.getElementById("odel-steps-title").textContent = elec.stepsTitle || "Cronograma electoral de aula";
       const stepsList = document.getElementById("odel-steps-list");
       if (stepsList) {
@@ -1124,20 +1071,23 @@
       document.getElementById("odel-norm-badge").textContent = nm.badge || "";
       document.getElementById("odel-norm-title").textContent = nm.title || "";
       document.getElementById("odel-norm-desc").textContent = nm.desc || "";
-      const nl = document.getElementById("odel-norm-links");
-      if (nl) {
-        nl.innerHTML = (nm.links || []).map(l => `
-          <a href="${esc(l.url || "#")}" target="_blank" rel="noopener noreferrer" class="odel-btn odel-btn-white-out">${esc(l.label)}</a>
-        `).join("");
-      }
+      document.getElementById("odel-open-estatuto").textContent = nm.estatutoLabel || "Estatuto del CEFTA";
+      bindSameTabLink(
+        document.getElementById("odel-norm-actas"),
+        normalizeInternalUrl(nm.actasUrl, DEFAULT_ACTAS_URL),
+        nm.actasLabel || "Libro de Actas digital"
+      );
       document.getElementById("odel-norm-addr").textContent = nm.addressLabel || "";
-      document.getElementById("odel-wa-bot-text").textContent = nm.whatsapp || "";
-      const cta = document.getElementById("odel-norm-cta");
-      if (cta) { cta.textContent = nm.ctaText || ""; cta.href = nm.ctaUrl || "#"; }
-      const nb2 = document.getElementById("odel-norm-btn2");
-      if (nb2) { nb2.textContent = nm.btn2Text || ""; nb2.href = nm.btn2Url || "#"; }
-      const nb3 = document.getElementById("odel-norm-btn3");
-      if (nb3) { nb3.textContent = nm.btn3Text || ""; nb3.href = nm.btn3Url || "#"; }
+      bindSameTabLink(
+        document.getElementById("odel-norm-cta"),
+        normalizeInternalUrl(nm.ctaUrl, DEFAULT_BUZON_URL),
+        nm.ctaText || "Buzón FTA"
+      );
+      bindSameTabLink(
+        document.getElementById("odel-norm-btn2"),
+        normalizeInternalUrl(nm.btn2Url, DEFAULT_ASAMBLEA_URL),
+        nm.btn2Text || "Asamblea General"
+      );
 
       populateCareerFilter();
       renderPadron();
@@ -1265,9 +1215,10 @@
       }
     }
 
-    // ===== 3. CARGA Y GUARDADO =====
+    // ===== CARGA Y GUARDADO =====
     function mergeState(raw) {
       if (!raw || typeof raw !== "object") return;
+      const nm = raw.normativa || {};
       state = {
         plenaria: { ...DEFAULT_STATE.plenaria, ...(raw.plenaria || {}) },
         hero: {
@@ -1278,7 +1229,11 @@
             : DEFAULT_STATE.hero.boxItems
         },
         kpis: Array.isArray(raw.kpis) && raw.kpis.length ? raw.kpis : DEFAULT_STATE.kpis,
-        elecciones: { ...DEFAULT_STATE.elecciones, ...(raw.elecciones || {}) },
+        elecciones: {
+          ...DEFAULT_STATE.elecciones,
+          ...(raw.elecciones || {}),
+          link: normalizeInternalUrl(raw.elecciones?.link, DEFAULT_BUZON_URL)
+        },
         padronHead: { ...DEFAULT_STATE.padronHead, ...(raw.padronHead || {}) },
         padron: Array.isArray(raw.padron) ? raw.padron : [],
         marco: {
@@ -1294,11 +1249,19 @@
         faqHead: { ...DEFAULT_STATE.faqHead, ...(raw.faqHead || {}) },
         faqs: Array.isArray(raw.faqs) && raw.faqs.length ? raw.faqs : DEFAULT_STATE.faqs,
         normativa: {
-          ...DEFAULT_STATE.normativa,
-          ...(raw.normativa || {}),
-          links: Array.isArray(raw.normativa?.links) && raw.normativa.links.length
-            ? raw.normativa.links
-            : DEFAULT_STATE.normativa.links
+          badge: nm.badge || DEFAULT_STATE.normativa.badge,
+          title: nm.title || DEFAULT_STATE.normativa.title,
+          desc: nm.desc || DEFAULT_STATE.normativa.desc,
+          estatutoLabel: nm.estatutoLabel || DEFAULT_STATE.normativa.estatutoLabel,
+          estatutoUrl: nm.estatutoUrl || DEFAULT_ESTATUTO_URL,
+          actasLabel: nm.actasLabel || DEFAULT_STATE.normativa.actasLabel,
+          actasUrl: normalizeInternalUrl(nm.actasUrl, DEFAULT_ACTAS_URL),
+          addressLabel: nm.addressLabel || DEFAULT_STATE.normativa.addressLabel,
+          addressCopy: nm.addressCopy || DEFAULT_STATE.normativa.addressCopy,
+          ctaText: "Buzón FTA",
+          ctaUrl: normalizeInternalUrl(nm.ctaUrl, DEFAULT_BUZON_URL),
+          btn2Text: nm.btn2Text || DEFAULT_STATE.normativa.btn2Text,
+          btn2Url: normalizeInternalUrl(nm.btn2Url, DEFAULT_ASAMBLEA_URL)
         }
       };
     }
@@ -1360,7 +1323,7 @@
       }
     }
 
-    // ===== 4. MODALES HUB + FORMULARIOS DE EDICIÓN TOTAL =====
+    // ===== MODALES HUB + FORMULARIOS DE EDICIÓN TOTAL =====
     const cdBackdrop = document.getElementById("odel-cd-backdrop");
     const cdUser = document.getElementById("odel-cd-user");
 
@@ -1413,7 +1376,8 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (modalBg.classList.contains("open")) closeModal();
+        if (docBackdrop.classList.contains("open")) closeEstatutoViewer();
+        else if (modalBg.classList.contains("open")) closeModal();
         else closeCdHub();
       }
     });
@@ -1462,8 +1426,6 @@
         <input id="m-h-sub" class="odel-field" value="${esc(h.sub)}">
         <label class="odel-field-label">Párrafo descriptivo</label>
         <textarea id="m-h-lead" class="odel-field" rows="3">${esc(h.lead)}</textarea>
-        <label class="odel-field-label">WhatsApp visible</label>
-        <input id="m-h-wa" class="odel-field" value="${esc(h.whatsapp)}">
         <div class="odel-modal-grid">
           <div>
             <label class="odel-field-label">Botón 1 (texto)</label>
@@ -1499,7 +1461,6 @@
           title: document.getElementById("m-h-title").value.trim(),
           sub: document.getElementById("m-h-sub").value.trim(),
           lead: document.getElementById("m-h-lead").value.trim(),
-          whatsapp: document.getElementById("m-h-wa").value.trim(),
           btn1Text: document.getElementById("m-h-b1t").value.trim(),
           btn1Url: document.getElementById("m-h-b1u").value.trim(),
           btn2Text: document.getElementById("m-h-b2t").value.trim(),
@@ -1573,7 +1534,7 @@
           </div>
           <div>
             <label class="odel-field-label">Link del botón</label>
-            <input id="m-el-link" class="odel-field" value="${esc(e.link)}">
+            <input id="m-el-link" class="odel-field" value="${esc(normalizeInternalUrl(e.link, DEFAULT_BUZON_URL))}">
           </div>
         </div>
         <label class="odel-field-label">Título del cronograma</label>
@@ -1587,7 +1548,7 @@
           desc1: document.getElementById("m-el-d1").value.trim(),
           desc2: document.getElementById("m-el-d2").value.trim(),
           btnText: document.getElementById("m-el-btnt").value.trim(),
-          link: document.getElementById("m-el-link").value.trim(),
+          link: normalizeInternalUrl(document.getElementById("m-el-link").value.trim(), DEFAULT_BUZON_URL),
           stepsTitle: document.getElementById("m-el-sttitle").value.trim(),
           steps: document.getElementById("m-el-steps").value.split("\n").map(s => s.trim()).filter(Boolean)
         };
@@ -1777,19 +1738,6 @@
 
     function openNormativaModal() {
       const n = state.normativa || DEFAULT_STATE.normativa;
-      const linksHtml = (n.links || []).map((l, i) => `
-        <div class="odel-modal-grid">
-          <div>
-            <label class="odel-field-label">Botón normativa ${i + 1} (texto)</label>
-            <input id="m-nl-lbl-${i}" class="odel-field" value="${esc(l.label)}">
-          </div>
-          <div>
-            <label class="odel-field-label">Botón normativa ${i + 1} (URL)</label>
-            <input id="m-nl-url-${i}" class="odel-field" value="${esc(l.url)}">
-          </div>
-        </div>
-      `).join("");
-
       openModal("Editar Normativa y contacto", `
         <label class="odel-field-label">Badge</label>
         <input id="m-n-badge" class="odel-field" value="${esc(n.badge)}">
@@ -1798,8 +1746,25 @@
         <label class="odel-field-label">Descripción</label>
         <textarea id="m-n-desc" class="odel-field" rows="2">${esc(n.desc)}</textarea>
         <div class="odel-modal-sec">
-          <div class="odel-modal-sec-title">Enlaces de normativa</div>
-          ${linksHtml}
+          <div class="odel-modal-sec-title">Visor flotante y actas</div>
+          <div class="odel-modal-grid">
+            <div>
+              <label class="odel-field-label">Texto Estatuto del CEFTA</label>
+              <input id="m-n-est-lbl" class="odel-field" value="${esc(n.estatutoLabel)}">
+            </div>
+            <div>
+              <label class="odel-field-label">URL del Estatuto (Drive/PDF)</label>
+              <input id="m-n-est-url" class="odel-field" value="${esc(n.estatutoUrl)}">
+            </div>
+            <div>
+              <label class="odel-field-label">Texto Libro de Actas digital</label>
+              <input id="m-n-act-lbl" class="odel-field" value="${esc(n.actasLabel)}">
+            </div>
+            <div>
+              <label class="odel-field-label">URL Libro de Actas</label>
+              <input id="m-n-act-url" class="odel-field" value="${esc(n.actasUrl)}">
+            </div>
+          </div>
         </div>
         <div class="odel-modal-grid">
           <div>
@@ -1811,8 +1776,6 @@
             <input id="m-n-addrc" class="odel-field" value="${esc(n.addressCopy)}">
           </div>
         </div>
-        <label class="odel-field-label">WhatsApp</label>
-        <input id="m-n-wa" class="odel-field" value="${esc(n.whatsapp)}">
         <div class="odel-modal-grid">
           <div>
             <label class="odel-field-label">Botón principal (texto)</label>
@@ -1823,20 +1786,12 @@
             <input id="m-n-ctau" class="odel-field" value="${esc(n.ctaUrl)}">
           </div>
           <div>
-            <label class="odel-field-label">Botón 2 (texto)</label>
+            <label class="odel-field-label">Botón Asamblea (texto)</label>
             <input id="m-n-b2t" class="odel-field" value="${esc(n.btn2Text)}">
           </div>
           <div>
-            <label class="odel-field-label">Botón 2 (URL)</label>
+            <label class="odel-field-label">Botón Asamblea (URL)</label>
             <input id="m-n-b2u" class="odel-field" value="${esc(n.btn2Url)}">
-          </div>
-          <div>
-            <label class="odel-field-label">Botón 3 (texto)</label>
-            <input id="m-n-b3t" class="odel-field" value="${esc(n.btn3Text)}">
-          </div>
-          <div>
-            <label class="odel-field-label">Botón 3 (URL)</label>
-            <input id="m-n-b3u" class="odel-field" value="${esc(n.btn3Url)}">
           </div>
         </div>
       `, () => {
@@ -1844,19 +1799,16 @@
           badge: document.getElementById("m-n-badge").value.trim(),
           title: document.getElementById("m-n-title").value.trim(),
           desc: document.getElementById("m-n-desc").value.trim(),
-          links: (n.links || []).map((_, i) => ({
-            label: document.getElementById(`m-nl-lbl-${i}`).value.trim(),
-            url: document.getElementById(`m-nl-url-${i}`).value.trim()
-          })),
+          estatutoLabel: document.getElementById("m-n-est-lbl").value.trim() || "Estatuto del CEFTA",
+          estatutoUrl: document.getElementById("m-n-est-url").value.trim() || DEFAULT_ESTATUTO_URL,
+          actasLabel: document.getElementById("m-n-act-lbl").value.trim() || "Libro de Actas digital",
+          actasUrl: normalizeInternalUrl(document.getElementById("m-n-act-url").value.trim(), DEFAULT_ACTAS_URL),
           addressLabel: document.getElementById("m-n-addrl").value.trim(),
           addressCopy: document.getElementById("m-n-addrc").value.trim(),
-          whatsapp: document.getElementById("m-n-wa").value.trim(),
-          ctaText: document.getElementById("m-n-ctat").value.trim(),
-          ctaUrl: document.getElementById("m-n-ctau").value.trim(),
-          btn2Text: document.getElementById("m-n-b2t").value.trim(),
-          btn2Url: document.getElementById("m-n-b2u").value.trim(),
-          btn3Text: document.getElementById("m-n-b3t").value.trim(),
-          btn3Url: document.getElementById("m-n-b3u").value.trim()
+          ctaText: document.getElementById("m-n-ctat").value.trim() || "Buzón FTA",
+          ctaUrl: normalizeInternalUrl(document.getElementById("m-n-ctau").value.trim(), DEFAULT_BUZON_URL),
+          btn2Text: document.getElementById("m-n-b2t").value.trim() || "Asamblea General",
+          btn2Url: normalizeInternalUrl(document.getElementById("m-n-b2u").value.trim(), DEFAULT_ASAMBLEA_URL)
         };
         renderAll();
         showToast("Normativa y contacto actualizados.");
@@ -1880,7 +1832,7 @@
       if (e.detail && e.detail.slug === "cuerpo-de-delegados") openCdHub();
     });
 
-    // ===== 5. CONEXIÓN CON SESIÓN CD (layout.js) =====
+    // ===== CONEXIÓN CON SESIÓN CD (layout.js) =====
     function updateEditorState() {
       const currentCd = window.oasisCD || cd;
       isEditor = Boolean(currentCd && typeof currentCd.canEdit === "function" && currentCd.canEdit(ALLOWED_EDITORS));
@@ -1895,7 +1847,7 @@
       setTimeout(updateEditorState, 400);
     }
 
-    // ===== 6. INTERACCIONES GENERALES =====
+    // ===== INTERACCIONES GENERALES =====
     const reveals = document.querySelectorAll(".odel-reveal");
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver((entries) => {
@@ -1931,20 +1883,11 @@
     document.getElementById("odel-padron-turno").addEventListener("change", renderPadron);
     document.getElementById("odel-faq-input").addEventListener("input", renderFaqs);
 
-    document.getElementById("odel-copy-wa-top").addEventListener("click", () => {
-      copyText((state.hero?.whatsapp || "+54 9 351 786-8570"), "¡Número de WhatsApp copiado!");
-    });
-    document.getElementById("odel-copy-wa-bot").addEventListener("click", () => {
-      copyText((state.normativa?.whatsapp || "+54 9 351 786-8570"), "¡Número de WhatsApp copiado!");
-    });
     document.getElementById("odel-copy-addr").addEventListener("click", () => {
       copyText((state.normativa?.addressCopy || "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba"), "¡Dirección copiada!");
     });
 
     loadState();
-    fetchOfficeStatus();
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchOfficeStatus(); });
-    setInterval(() => { if (!document.hidden) fetchOfficeStatus(); }, 15000);
   })();
 </script>
 <div id="oasis-footer-slot"></div>
