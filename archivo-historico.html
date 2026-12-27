@@ -49,7 +49,7 @@
   .oasis-archivo-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
   .oasis-archivo-wave svg { display: block; width: 100%; height: 66px; }
 
-  .oasis-archivo-main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 88px; text-align: left; }
+  .oasis-archivo-main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
 
   .oasis-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
   .oasis-filter-btn {
@@ -80,18 +80,7 @@
   .oasis-hito h3 { margin: 0; font-size: 1.08rem; font-weight: 800; }
   .oasis-hito p { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
 
-  /* BOTÓN FLOTANTE */
-  .oarc-fab {
-    position: fixed; right: 22px; bottom: 22px; z-index: 9990;
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 18px; border-radius: 999px; border: 0;
-    background: var(--burgundy); color: #fff; font-weight: 800; font-size: 0.88rem;
-    box-shadow: 0 12px 28px rgba(92,9,18,0.34); cursor: pointer;
-    transition: transform 0.16s ease, background 0.16s ease;
-  }
-  .oarc-fab:hover { background: var(--burgundy-dark); transform: translateY(-2px); }
-
-  /* MODAL FLOTANTE DE EDICIÓN */
+  /* MODAL DE EDICIÓN (se abre desde el menú de inicio / layout.js) */
   .oarc-modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 9999;
     display: none; align-items: center; justify-content: center; padding: 16px;
@@ -146,11 +135,11 @@
   }
 
   .oarc-toast {
-    position: fixed; bottom: 82px; right: 22px; z-index: 10005;
-    background: #1a1a1a; color: #fff; padding: 10px 18px; border-radius: 999px;
-    font-size: 0.84rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); z-index: 10005;
+    background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s ease;
   }
-  .oarc-toast.show { opacity: 1; }
+  .oarc-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 760px) {
     .oarc-grid-2, .oarc-grid-3 { grid-template-columns: 1fr; }
@@ -183,15 +172,13 @@
     <div class="oasis-timeline" id="archivo-timeline"></div>
   </div>
 
-  <button type="button" class="oarc-fab" id="oarc-fab" aria-label="Editar archivo histórico">✏️ Editar archivo</button>
-
   <div class="oarc-modal-bg" id="oarc-modal-bg">
     <div class="oarc-modal">
       <div class="oarc-modal-head">
-        <h3>Panel flotante • Editar Archivo Histórico</h3>
+        <h3>Editar Archivo Histórico y Centros de Estudiantes</h3>
         <button type="button" class="oarc-mini" id="oarc-close-x" aria-label="Cerrar">✕</button>
       </div>
-      <div class="oarc-session-pill" id="oarc-session-pill">Modo edición local / portal</div>
+      <div class="oarc-session-pill" id="oarc-session-pill">Sesión activa</div>
 
       <div class="oarc-tabs">
         <button type="button" class="oarc-tab active" data-tab="hitos">Hitos y centros de estudiantes</button>
@@ -255,7 +242,7 @@
       { stage: "upc", year: "2013–2020", title: "Facultad, Guardaparque y grado universitario", desc: "Se lanza el Ciclo de Complementación Curricular de Licenciatura en Turismo (2013), se crea Guardaparque (2015) y las tecnicaturas pasan a ser carreras universitarias (2020)." },
       { stage: "upc", year: "2014–2015", title: "Acreditación y validez nacional", desc: "Tras el dictamen favorable de CONEAU (2014), el Decreto N.º 1.891/15 otorga el reconocimiento oficial a la UPC para emitir títulos con validez nacional." },
       { stage: "upc", year: "2024–2026", title: "Crecimiento y normalización institucional", desc: "Ampliación de espacios como el Rincón del Fuego, Laboratorio y Banco de Semillas y Recuperación del Bosque Nativo; en agosto de 2026 culmina la normalización con las primeras elecciones de autoridades decanales, rectorales y claustros." },
-      { stage: "centros", year: "Memoria CEFTA", title: "Historia de los Centros de Estudiantes de la FTA", desc: "Espacio reservado para documentar las conducciones, listas, asambleas y gestiones estudiantiles de la facultad (editable desde el panel flotante)." }
+      { stage: "centros", year: "Memoria CEFTA", title: "Historia de los Centros de Estudiantes de la FTA", desc: "Espacio reservado para documentar las conducciones, listas, asambleas y gestiones estudiantiles de la facultad." }
     ];
 
     let meta = { ...DEFAULT_META };
@@ -311,7 +298,6 @@
         : `<p style="color:var(--muted);">No hay hitos en este filtro.</p>`;
     }
 
-    // Filtros
     document.querySelectorAll("#archivo-filters .oasis-filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#archivo-filters .oasis-filter-btn").forEach(b => b.classList.remove("active"));
@@ -321,7 +307,6 @@
       });
     });
 
-    // Modal flotante
     const modalBg = document.getElementById("oarc-modal-bg");
 
     function renderEditorHitos() {
@@ -386,7 +371,7 @@
     function openModal() {
       const sess = getSession();
       document.getElementById("oarc-session-pill").textContent = sess
-        ? `Sesión activa: ${sess.name || "#" + sess.memberId} (guarda local y en portal)`
+        ? `Sesión activa: ${sess.name || "#" + sess.memberId}`
         : "Edición activa (se guarda en este navegador; iniciá sesión en el menú para sincronizar)";
       draftMeta = { ...meta };
       draftHitos = hitos.map(h => ({ ...h }));
@@ -395,7 +380,6 @@
       modalBg.classList.add("open");
     }
 
-    document.getElementById("oarc-fab").addEventListener("click", openModal);
     document.getElementById("oarc-close-x").addEventListener("click", () => modalBg.classList.remove("open"));
     document.getElementById("oarc-cancel").addEventListener("click", () => modalBg.classList.remove("open"));
 
@@ -438,6 +422,15 @@
         } catch (_) {}
       }
       showToast("Cambios guardados");
+    });
+
+    window.OASIS_ARCHIVO_EDITOR = { open: openModal };
+    window.addEventListener("oasis:open-archivo-editor", openModal);
+    document.querySelectorAll("[data-oasis-edit='archivo'], [data-oasis-edit='archivo-historico']").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openModal();
+      });
     });
 
     async function loadData() {
