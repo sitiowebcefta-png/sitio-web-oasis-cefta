@@ -1,0 +1,1031 @@
+<div id="oasis-header-slot"></div>
+<style>
+  .oasis-pres-full {
+    --oasis-burgundy: #7a0e19;
+    --oasis-burgundy-dark: #5c0912;
+    --oasis-green: #0d6355;
+    --oasis-green-dark: #094a40;
+    --oasis-text: #1c1e21;
+    --oasis-muted: #5a6069;
+    --oasis-border: #e5e7eb;
+    --oasis-bg: #ffffff;
+    --oasis-soft: #f8f9fa;
+    --oasis-dark: #1a1a1a;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--oasis-text);
+    background: var(--oasis-bg);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow-x: hidden;
+  }
+
+  .oasis-pres-full * { box-sizing: border-box; }
+  .oasis-pres-full h1, .oasis-pres-full h2, .oasis-pres-full h3, .oasis-pres-full h4 {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .opre-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .opre-sec { padding: 68px 0; }
+  .opre-sec-white { background: #ffffff; }
+  .opre-sec-soft { background: var(--oasis-soft); }
+  .opre-sec-dark { background: var(--oasis-dark); color: #ffffff; }
+
+  .opre-reveal {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .opre-reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* HERO */
+  .opre-hero {
+    width: 100%; background: var(--oasis-burgundy); color: #ffffff;
+    padding: 72px 24px 64px 24px;
+    text-align: left !important;
+  }
+  .opre-hero-grid {
+    display: grid; grid-template-columns: 1.35fr 0.78fr; gap: 40px; align-items: center;
+  }
+  .opre-hero-grid > div:first-child { text-align: left !important; }
+  .opre-badges {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+    justify-content: flex-start !important;
+  }
+  .opre-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .opre-badge-ok { background: #0d6355; border-color: rgba(255,255,255,0.25); }
+  .opre-live-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 0.76rem; font-weight: 700; color: #fff;
+    background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 14px; border-radius: 999px; text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .opre-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
+  .opre-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+  .opre-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: opre-pulse 2s infinite; }
+  @keyframes opre-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+    70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+  }
+
+  .opre-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
+  .opre-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
+  .opre-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
+
+  .opre-wa-strip {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 14px; border-radius: 12px; margin-bottom: 22px; font-size: 0.9rem; color: #fff;
+    justify-content: flex-start !important;
+  }
+  .opre-wa-copy {
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+    color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
+    border-radius: 8px; cursor: pointer;
+  }
+  .opre-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start !important; }
+
+  .opre-poster-btn {
+    display: block; position: relative; border-radius: 18px; overflow: hidden;
+    background: #242733; aspect-ratio: 4 / 5; width: 100%; max-width: 360px; margin: 0 auto;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    border: 0; padding: 0; cursor: pointer; text-align: left;
+  }
+  .opre-poster-btn:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42); }
+  .opre-poster-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .opre-badge-role {
+    position: absolute; top: 16px; left: 16px; background: var(--oasis-burgundy);
+    color: #ffffff; font-size: 0.72rem; font-weight: 700; padding: 6px 12px;
+    border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32); z-index: 3;
+  }
+  .opre-poster-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(17, 19, 24, 0.94) 0%, rgba(17, 19, 24, 0.5) 45%, rgba(17, 19, 24, 0.06) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 24px 20px; color: #ffffff; z-index: 2;
+  }
+  .opre-poster-role { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ff9ea6; margin-bottom: 4px; }
+  .opre-poster-name { font-size: 1.35rem; font-weight: 700; margin: 0 0 6px 0; line-height: 1.25; color: #fff; }
+  .opre-poster-desc { font-size: 0.84rem; line-height: 1.42; color: rgba(255,255,255,0.88); margin: 0 0 12px 0; }
+  .opre-poster-cta {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600;
+    color: #fff; padding: 7px 14px; border-radius: 999px;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); align-self: flex-start;
+  }
+
+  .opre-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
+  .opre-wave svg { display: block; width: 100%; height: 72px; }
+
+  .opre-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 10px; font-weight: 700; text-decoration: none;
+    padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
+    border: 1.5px solid transparent; cursor: pointer;
+  }
+  .opre-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .opre-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .opre-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
+  .opre-btn-out-b { background: #ffffff; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 7px 13px; font-size: 0.82rem; }
+  .opre-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
+  .opre-btn-out-g { background: #ffffff; border-color: var(--oasis-green); color: var(--oasis-green); padding: 7px 13px; font-size: 0.82rem; }
+  .opre-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
+
+  .opre-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
+  .opre-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
+  .opre-eyebrow.green { color: var(--oasis-green); }
+  .opre-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
+  .opre-sub { font-size: 1rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
+
+  .opre-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
+  .opre-tab {
+    padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
+    background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  }
+  .opre-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .opre-panel { display: none; }
+  .opre-panel.active { display: block; }
+
+  .opre-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .opre-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+
+  .opre-card {
+    background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
+    border-radius: 18px; padding: 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-align: left;
+  }
+  .opre-card.green { border-top-color: var(--oasis-green); }
+  .opre-card.left-b { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy); }
+  .opre-card.left-g { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green); }
+  .opre-card h3 { margin: 0 0 8px 0; font-size: 1.1rem; font-weight: 800; color: var(--oasis-text); }
+  .opre-card p { margin: 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
+
+  .opre-icon-circle {
+    width: 48px; height: 48px; border-radius: 50%; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 1.25rem;
+    background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 10px;
+  }
+  .opre-card.green .opre-icon-circle { background: #eaf4f2; color: var(--oasis-green); }
+
+  .opre-pill {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 11px;
+    border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 8px;
+  }
+  .opre-pill.green { background: #eaf4f2; color: var(--oasis-green); }
+  .opre-pill.amber { background: #fef3c7; color: #92400e; margin-left: 6px; }
+  .opre-pill.signed { background: #dcfce7; color: #166534; margin-left: 6px; }
+
+  /* BARRA DE AVANCE */
+  .opre-progress-track { width: 100%; height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  .opre-progress-fill { height: 100%; background: var(--oasis-green); border-radius: 999px; transition: width 0.5s ease; }
+
+  /* FILTRO RESOLUCIONES */
+  .opre-filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
+  .opre-filter-btn {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
+    background: #fff; color: var(--oasis-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .opre-filter-btn.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+
+  /* FAQ */
+  .opre-faq-search { max-width: 820px; margin: 0 auto 18px auto; position: relative; }
+  .opre-faq-input { width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px; border: 1px solid #d1d5db; font-size: 0.92rem; }
+  .opre-faq-search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; color: var(--oasis-muted); }
+
+  .opre-faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .opre-faq-item { background: #fff; border: 1px solid var(--oasis-border); border-radius: 14px; overflow: hidden; }
+  .opre-faq-item.hidden { display: none; }
+  .opre-faq-q {
+    width: 100%; background: transparent; border: 0; padding: 18px 20px;
+    text-align: left; font-size: 0.98rem; font-weight: 700; color: var(--oasis-text);
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px;
+  }
+  .opre-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-burgundy); transition: transform 0.2s ease; }
+  .opre-faq-item.open .opre-faq-q span.icon { transform: rotate(45deg); }
+  .opre-faq-a { max-height: 0; overflow: hidden; transition: max-height 0.28s ease; padding: 0 20px; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
+  .opre-faq-item.open .opre-faq-a { max-height: 280px; padding: 0 20px 18px 20px; }
+
+  /* CONTACTO */
+  .opre-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
+  .opre-copy-link { background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
+
+  .opre-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+  .opre-modal-backdrop.show { display: flex; }
+  .opre-modal { background: #fff; border-radius: 20px; width: 100%; max-width: 680px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; }
+  .opre-modal-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: #fdf2f3; border-bottom: 1px solid var(--oasis-border); }
+  .opre-modal-head h3 { margin: 0; font-size: 1.05rem; color: var(--oasis-burgundy); }
+  .opre-modal-close { border: 0; background: transparent; font-size: 1.5rem; font-weight: 800; cursor: pointer; color: #111827; }
+  .opre-modal-body { padding: 22px; overflow-y: auto; text-align: left; font-size: 0.92rem; line-height: 1.55; }
+  .opre-modal-foot { padding: 12px 20px; border-top: 1px solid var(--oasis-border); display: flex; justify-content: flex-end; gap: 10px; }
+
+  .opre-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 2147483030;
+  }
+  .opre-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* EDITOR FLOTANTE */
+  .ope-backdrop, .ope-modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(15, 17, 21, 0.78);
+    backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .ope-backdrop.open, .ope-modal-bg.open { display: flex; }
+  .ope-backdrop { z-index: 2147483000; }
+  .ope-modal-bg { z-index: 2147483020; }
+
+  .ope-dialog {
+    width: 100%; max-width: 980px; max-height: 92vh; background: #ffffff; color: #111827;
+    border-radius: 18px; border-top: 6px solid #7a0e19; box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+    display: flex; flex-direction: column; overflow: hidden; text-align: left;
+  }
+  .ope-dialog * { box-sizing: border-box; }
+  .ope-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 20px; background: #fdf2f3; border-bottom: 1px solid #e5e7eb; flex-shrink: 0;
+  }
+  .ope-badge {
+    background: #7a0e19; color: #ffffff; font-size: 0.72rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+  }
+  .ope-title { font-weight: 800; font-size: 1.05rem; color: #111827; margin-left: 8px; }
+  .ope-sub { font-size: 0.8rem; color: #4b5563; margin-top: 2px; }
+  .ope-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px;
+    background: #ffffff; border-bottom: 1px solid #e5e7eb; flex-shrink: 0;
+  }
+  .ope-tab {
+    background: #f3f4f6 !important; color: #111827 !important; border: 1.5px solid #9ca3af !important;
+    border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  }
+  .ope-tab.active { background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important; }
+  .ope-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 12px; background: #ffffff;
+  }
+  .ope-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 12px; background: #f8f9fa; border: 1px solid #e5e7eb;
+  }
+  .ope-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 20px; background: #f3f4f6; border-top: 1px solid #d1d5db; flex-shrink: 0;
+  }
+  .ope-btn {
+    display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+    line-height: 1; cursor: pointer; border: 1.5px solid transparent; text-decoration: none;
+  }
+  .ope-btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 8px; }
+  .ope-btn-save { background: #0d6355 !important; color: #ffffff !important; border-color: #094a40 !important; }
+  .ope-btn-primary { background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important; }
+  .ope-btn-sec { background: #e5e7eb !important; color: #111827 !important; border-color: #9ca3af !important; }
+  .ope-btn-del { background: #fee2e2 !important; color: #7f1d1d !important; border-color: #f87171 !important; }
+
+  .ope-label { display: block; font-size: 0.8rem; font-weight: 800; color: #111827; margin: 10px 0 4px; }
+  .ope-input, .ope-select, .ope-textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #9ca3af;
+    background: #ffffff; color: #111827; font-family: inherit; font-size: 0.9rem;
+  }
+  .ope-modal-card {
+    width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+    background: #ffffff; color: #111827; border-radius: 16px; border-top: 6px solid #0d6355;
+    padding: 22px; box-shadow: 0 24px 64px rgba(0,0,0,0.45); text-align: left;
+  }
+
+  @media (max-width: 960px) {
+    .opre-hero, .opre-hero-grid > div:first-child, .opre-dark-grid { text-align: center !important; }
+    .opre-hero-grid, .opre-dark-grid { grid-template-columns: 1fr; }
+    .opre-badges, .opre-hero-btns, .opre-wa-strip { justify-content: center !important; }
+    .opre-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .opre-grid-3, .opre-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="oasis-pres-full">
+  <!-- HERO -->
+  <section class="opre-hero">
+    <div class="opre-container">
+      <div class="opre-hero-grid">
+        <div>
+          <div class="opre-badges">
+            <span class="opre-badge" id="pre-h-badge1">Presidencia • CEFTA</span>
+            <span class="opre-badge opre-badge-ok" id="pre-h-badge2">Gestión activa 2026–2027</span>
+            <a href="calendario-de-oficina.html" class="opre-live-pill">
+              <span class="opre-dot" id="opre-dot"></span>
+              <span id="opre-dot-txt">Ver horarios de oficina</span>
+            </a>
+          </div>
+          <h1 id="pre-h-title">Presidencia del CEFTA</h1>
+          <p class="opre-hero-sub" id="pre-h-sub">Conducción institucional, representación estudiantil y transparencia activa</p>
+          <p class="opre-hero-lead" id="pre-h-lead">
+            Ejerce la representación legal y política del estudiantado de la Facultad de Turismo y Ambiente, coordina todos los cuerpos orgánicos del Centro y rinde cuentas ante la Asamblea General.
+          </p>
+
+          <div class="opre-wa-strip">
+            <span>📱 <strong>WhatsApp institucional:</strong> <span id="pre-h-wa">+54 9 351 786-8570</span></span>
+            <button type="button" class="opre-wa-copy" id="opre-copy-wa-top">Copiar número</button>
+          </div>
+
+          <div class="opre-hero-btns">
+            <a href="#resoluciones-publicadas" id="pre-h-btn1" class="opre-btn opre-btn-green">Ver resoluciones firmadas</a>
+            <a href="buzon-fta.html" id="pre-h-btn2" class="opre-btn opre-btn-white-out">Buzón FTA</a>
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="opre-poster-btn" id="opre-poster-modal" title="Ver atribuciones estatutarias de Presidencia">
+            <span class="opre-badge-role" id="pre-p-badge">Art. 24º • Estatuto CEFTA</span>
+            <img class="opre-poster-img" src="https://oasiscefta.odoo.com/web/image/483-2ad42a0a/WhatsApp%20Image%202026-11-07%20at%2019.07.11.webp" alt="Presidente - Luciano Villarreal" loading="lazy">
+            <div class="opre-poster-overlay">
+              <span class="opre-poster-role" id="pre-p-role">Presidente electo • Gestión O.A.S.I.S.</span>
+              <h3 class="opre-poster-name" id="pre-p-name">Luciano Villarreal</h3>
+              <p class="opre-poster-desc" id="pre-p-desc">Representación ante Decanato, Rectorado y órganos colegiados de la UPC.</p>
+              <span class="opre-poster-cta">Ver funciones →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="opre-wave" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+    </svg>
+  </div>
+
+  <!-- MARCO NORMATIVO -->
+  <section class="opre-sec opre-sec-soft">
+    <div class="opre-container">
+      <div class="opre-head opre-reveal">
+        <span class="opre-eyebrow">Sustento normativo y conducción</span>
+        <h2 class="opre-title">Atribuciones estatutarias y ejes de gestión</h2>
+        <p class="opre-sub">Qué establece el Estatuto del CEFTA para la Presidencia y cómo se traduce en el Plan Integrado 2026–2027.</p>
+      </div>
+
+      <div class="opre-tabs opre-reveal" id="opre-tabs">
+        <button type="button" class="opre-tab active" data-tab="estatuto">Marco estatutario (Art. 24º, 5º y 23º)</button>
+        <button type="button" class="opre-tab" data-tab="plan">Plan de Gestión 2026–2027</button>
+      </div>
+
+      <div class="opre-panel active opre-reveal" id="panel-estatuto">
+        <div class="opre-grid-3">
+          <div class="opre-card"><div><div class="opre-icon-circle">✍️</div><h3>Firma y resoluciones (Art. 24º a)</h3><p>El/la Presidente/a de la Comisión Directiva lo es también del CEFTA y le corresponde <strong>firmar todas las resoluciones</strong> de la Comisión Directiva.</p></div></div>
+          <div class="opre-card green"><div><div class="opre-icon-circle">🧭</div><h3>Coordinación orgánica (Art. 24º b)</h3><p>Coordina la actividad de todos los cuerpos orgánicos del Centro: Comisión Directiva, secretarías temáticas y Cuerpo de Delegados.</p></div></div>
+          <div class="opre-card"><div><div class="opre-icon-circle">🏛️</div><h3>Asambleas y desempate (Art. 5º y 23º)</h3><p>Preside toda sesión conjunta de Comisión Directiva y la Asamblea General. En ambas instancias cuenta con voz y <strong>voto doble en caso de empate</strong>.</p></div></div>
+        </div>
+        <div style="text-align:center; margin-top:24px;">
+          <button type="button" class="opre-btn opre-btn-out-b" id="opre-open-normativa">Ver detalle completo del Art. 24º y funciones</button>
+        </div>
+      </div>
+
+      <div class="opre-panel" id="panel-plan">
+        <div class="opre-grid-2">
+          <div class="opre-card left-b"><h3>🎯 CEFTA Presente</h3><p>Asunción formal, oficina operativa en planta baja (Av. Cárcano 3590) y servicios estudiantiles activos antes de finalizar abril.</p></div>
+          <div class="opre-card left-g"><h3>📋 Reclamos con Seguimiento</h3><p>Al menos una reunión institucional mensual con Decanato/Secretaría Académica y trazabilidad documentada de cada expediente presentado.</p></div>
+          <div class="opre-card left-b"><h3>⚖️ Reglas y Cuentas Claras</h3><p>Comisión Directiva activa, proyecto de Reforma Estatutaria llevado a Asamblea General y Primera Asamblea General Ordinaria.</p></div>
+          <div class="opre-card left-g"><h3>🤝 Articulación Interfacultades</h3><p>Mesa de Gestión Territorial con IPEF (Campus Norte), vínculos con FES y FAD (Campus Sur) y agenda ante Rectorado UPC.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEMÁFORO DE GESTIÓN -->
+  <section class="opre-sec opre-sec-white">
+    <div class="opre-container">
+      <div class="opre-head opre-reveal">
+        <span class="opre-eyebrow green">Seguimiento público</span>
+        <h2 class="opre-title">Estado del mandato — Primer semestre 2027</h2>
+        <p class="opre-sub">Avance verificable de los tres resultados que ordenan la gestión de enero a julio.</p>
+      </div>
+      <div class="opre-grid-3 opre-reveal" id="pre-ejes-grid"></div>
+    </div>
+  </section>
+
+  <!-- RESOLUCIONES PUBLICADAS -->
+  <section class="opre-sec opre-sec-soft" id="resoluciones-publicadas">
+    <div class="opre-container">
+      <div class="opre-head opre-reveal">
+        <span class="opre-eyebrow">Transparencia activa</span>
+        <h2 class="opre-title">Resoluciones firmadas y actos de gobierno</h2>
+        <p class="opre-sub">Solo se publican documentos validados con las firmas estatutarias correspondientes.</p>
+      </div>
+      <div class="opre-filter-bar opre-reveal" id="pre-res-filters">
+        <button type="button" class="opre-filter-btn active" data-filter="todas">Todas</button>
+        <button type="button" class="opre-filter-btn" data-filter="conjunta">Resoluciones Conjuntas</button>
+        <button type="button" class="opre-filter-btn" data-filter="cd">Comisión Directiva</button>
+      </div>
+      <div class="opre-grid-3 opre-reveal" id="pre-res-grid"></div>
+    </div>
+  </section>
+
+  <!-- AGENDA INSTITUCIONAL -->
+  <section class="opre-sec opre-sec-white">
+    <div class="opre-container">
+      <div class="opre-head opre-reveal">
+        <span class="opre-eyebrow green">Próximas instancias</span>
+        <h2 class="opre-title">Agenda institucional de Presidencia</h2>
+        <p class="opre-sub">Convocatorias a sesiones, mesas con autoridades y hitos estatutarios del período.</p>
+      </div>
+      <div class="opre-grid-3 opre-reveal" id="pre-agenda-grid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="opre-sec opre-sec-soft">
+    <div class="opre-container">
+      <div class="opre-head opre-reveal">
+        <span class="opre-eyebrow">Dudas rápidas</span>
+        <h2 class="opre-title">Preguntas frecuentes</h2>
+        <p class="opre-sub">Información clara sobre cómo funciona la Presidencia, la reforma estatutaria y las convocatorias.</p>
+      </div>
+      <div class="opre-faq-search opre-reveal">
+        <span class="opre-faq-search-icon">🔍</span>
+        <input type="text" id="opre-faq-input" class="opre-faq-input" placeholder="Buscar pregunta (ej: reforma, asamblea, firma)...">
+      </div>
+      <div class="opre-faq-list opre-reveal" id="opre-faq-list"></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="opre-sec opre-sec-dark">
+    <div class="opre-container">
+      <div class="opre-dark-grid opre-reveal">
+        <div>
+          <span class="opre-badge" style="margin-bottom:12px;">Mesa Institucional</span>
+          <h2 class="opre-title" style="color:#fff;">Contacto directo con Presidencia</h2>
+          <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">Para notas formales, pedidos de reunión o asuntos que requieran intervención ante autoridades de la Facultad.</p>
+          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">📍 <strong>Oficina CEFTA:</strong> <span id="pre-c-addr">Planta baja, Av. Cárcano 3590 (FTA – UPC).</span> <button type="button" class="opre-copy-link" id="opre-copy-addr">Copiar dirección</button></p>
+          <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">📱 <strong>WhatsApp:</strong> <span id="pre-c-wa">+54 9 351 786-8570</span> <button type="button" class="opre-copy-link" id="opre-copy-wa-bot">Copiar número</button></p>
+          <p style="margin:0; font-size:0.9rem; color:#fff;">🔗 <strong>Cobertura de áreas:</strong> Consultá también <a href="formula-ejecutiva.html" style="color:#7ee3d2;">Fórmula Ejecutiva</a> y <a href="estatuto-y-transparencia.html" style="color:#7ee3d2;">Estatuto y Transparencia</a>.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a href="buzon-fta.html" class="opre-btn opre-btn-burgundy" style="padding:14px 20px;">Ingresar reclamo en Buzón FTA</a>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://wa.me/5493517868570" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-green" style="flex:1;">Escribir por WhatsApp</a>
+            <a href="https://www.instagram.com/ce.oasis.fta" target="_blank" rel="noopener noreferrer" class="opre-btn opre-btn-white-out" style="flex:1;">Instagram @ce.oasis.fta</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL FUNCIONES -->
+  <div class="opre-modal-backdrop" id="opre-modal" role="dialog" aria-modal="true">
+    <div class="opre-modal">
+      <div class="opre-modal-head"><h3>Presidencia — Estatuto del CEFTA</h3><button type="button" class="opre-modal-close" id="opre-modal-close">×</button></div>
+      <div class="opre-modal-body" id="pre-m-body">
+        <p><strong>Artículo 24º — Atribuciones y funciones del/la Presidente/a:</strong></p>
+        <p>El/la Presidente/a de la Comisión Directiva lo es también del CEFTA. Le corresponde:</p>
+        <ul>
+          <li><strong>a)</strong> Firmar todas las resoluciones de la Comisión Directiva.</li>
+          <li><strong>b)</strong> Coordinar la actividad de todos los cuerpos orgánicos del CEFTA.</li>
+          <li><strong>c)</strong> Presidir toda reunión o sesión conjunta de la Comisión Directiva y la Asamblea General.</li>
+        </ul>
+        <p><strong>Artículo 5º y 23º:</strong> En la Asamblea General y en la Comisión Directiva tiene voz siempre y voto doble en caso de empate.</p>
+      </div>
+      <div class="opre-modal-foot"><button type="button" class="opre-btn opre-btn-out-b" id="opre-modal-close-btn">Cerrar</button></div>
+    </div>
+  </div>
+
+  <!-- EDITOR FLOTANTE -->
+  <div class="ope-backdrop" id="ope-backdrop" role="dialog" aria-modal="true">
+    <div class="ope-dialog">
+      <div class="ope-head">
+        <div>
+          <span class="ope-badge">Editor Flotante</span>
+          <span class="ope-title">Presidencia del CEFTA</span>
+          <div class="ope-sub" id="ope-user"></div>
+        </div>
+        <button type="button" class="ope-btn ope-btn-sec ope-btn-sm" id="ope-close-x">✕ Cerrar</button>
+      </div>
+      <div class="ope-tabs" id="ope-tabs">
+        <button type="button" class="ope-tab active" data-tab="hero">Hero y Contacto</button>
+        <button type="button" class="ope-tab" data-tab="ejes">Avance del mandato</button>
+        <button type="button" class="ope-tab" data-tab="resoluciones">Resoluciones</button>
+        <button type="button" class="ope-tab" data-tab="agenda">Agenda</button>
+        <button type="button" class="ope-tab" data-tab="faq">FAQ</button>
+      </div>
+      <div class="ope-body" id="ope-body"></div>
+      <div class="ope-foot">
+        <span id="ope-status" style="font-size:0.84rem; font-weight:700; color:#374151;">Sincronizado</span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="ope-btn ope-btn-sec ope-btn-sm" id="ope-reset">↺ Base</button>
+          <button type="button" class="ope-btn ope-btn-sec ope-btn-sm" id="ope-close-btn">Cerrar</button>
+          <button type="button" class="ope-btn ope-btn-save ope-btn-sm" id="ope-save">💾 Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMODAL EDITOR -->
+  <div class="ope-modal-bg" id="ope-modal-bg" role="dialog" aria-modal="true">
+    <div class="ope-modal-card">
+      <h3 id="ope-m-title" style="margin:0 0 10px; font-size:1.2rem; color:#111827;">Editar</h3>
+      <div id="ope-m-body"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+        <button type="button" class="ope-btn ope-btn-sec ope-btn-sm" id="ope-m-cancel">Cancelar</button>
+        <button type="button" class="ope-btn ope-btn-primary ope-btn-sm" id="ope-m-ok">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="opre-toast" id="opre-toast">¡Copiado!</div>
+</div>
+
+<div id="oasis-footer-slot"></div>
+<script src="layout.js"></script>
+<script>
+  (function () {
+    const ALLOWED_IDS = [101, 102];
+    const STORAGE_KEY = "oasis_presidencia_v1";
+    const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+
+    const DEFAULT_STATE = {
+      hero: {
+        badge1: "Presidencia • CEFTA",
+        badge2: "Gestión activa 2026–2027",
+        title: "Presidencia del CEFTA",
+        sub: "Conducción institucional, representación estudiantil y transparencia activa",
+        lead: "Ejerce la representación legal y política del estudiantado de la Facultad de Turismo y Ambiente, coordina todos los cuerpos orgánicos del Centro y rinde cuentas ante la Asamblea General.",
+        whatsapp: "+54 9 351 786-8570",
+        address: "Planta baja, Av. Cárcano 3590 (FTA – UPC)."
+      },
+      ejes: [
+        { pill: "Eje 01", color: "burgundy", title: "CEFTA Presente", text: "Asunción formal, oficina operativa en planta baja y servicios básicos activos antes de finalizar abril.", pct: 45, meta: "Meta: Marzo–Abril" },
+        { pill: "Eje 02", color: "green", title: "Reclamos con Seguimiento", text: "Reunión institucional mensual con Decanato y trazabilidad documentada de cada expediente presentado.", pct: 35, meta: "Meta: Enero–Julio" },
+        { pill: "Eje 03", color: "burgundy", title: "Reglas y Cuentas Claras", text: "Comisión Directiva activa, Reforma Estatutaria tratada en Asamblea y Primera Asamblea Ordinaria.", pct: 30, meta: "Meta: Marzo / Mayo" }
+      ],
+      resoluciones: [
+        { tipo: "conjunta", num: "Res. Conjunta N.º 01/2026", fecha: "2026-12", title: "Planificación anual de gabinete 2026–2027", resumen: "Establece plazos y formato común para la presentación de planes de trabajo de las secretarías.", firmada: true, url: "archivo-historico.html" },
+        { tipo: "cd", num: "Res. Interna N.º 02/2026", fecha: "2026-12-09", title: "Cobertura interina de Asuntos Estudiantiles", resumen: "Encomienda transitoriamente la conducción y despacho del área a Presidencia y Secretaría General.", firmada: true, url: "asuntos-estudiantiles.html" }
+      ],
+      agenda: [
+        { pill: "Febrero 2027", color: "burgundy", title: "Reunión formal de gabinete y Decanato", text: "Aprobación definitiva de planes por secretaría y agenda previa al inicio del CIEU 2027." },
+        { pill: "Marzo 2027", color: "green", title: "Asamblea de Reforma Estatutaria", text: "Convocatoria pública con 10 días hábiles de antelación para debatir y votar el nuevo estatuto." },
+        { pill: "Mayo 2027", color: "burgundy", title: "Primera Asamblea General Ordinaria", text: "Presentación de memoria inicial de gestión, seguimiento académico y rendición ante el estudiantado." }
+      ],
+      faqs: [
+        { q: "¿Puede la Presidencia aprobar sola la reforma del estatuto?", a: "No. Según los artículos 6º y 46º–48º, la Comisión Directiva (o el Cuerpo de Delegados) solo aprueba por simple mayoría la solicitud para elevarla. La aprobación definitiva corresponde exclusivamente a la Asamblea General." },
+        { q: "¿Con cuánta anticipación se convoca a una Asamblea General?", a: "La Asamblea Ordinaria se convoca con 10 días hábiles de antelación (Art. 7º) y la Extraordinaria con no menos de 5 días hábiles (Art. 10º)." },
+        { q: "¿Cómo solicito una reunión o elevo una nota formal?", a: "Podés ingresar tu planteo en el Buzón FTA, escribir al WhatsApp institucional (+54 9 351 786-8570) o acercarte a la oficina del CEFTA en planta baja." }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let activeTab = "hero";
+    let activeResFilter = "todas";
+    let modalSaveFn = null;
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    const toast = document.getElementById("opre-toast");
+    let toastTimer;
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(msg));
+    }
+
+    // Reloj oficina
+    const now = new Date();
+    const day = now.getDay();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
+    const dot = document.getElementById("opre-dot");
+    const txt = document.getElementById("opre-dot-txt");
+    if (dot && txt) {
+      if (isOpen) { dot.classList.add("open"); txt.textContent = "Oficina abierta ahora • Ver horarios"; }
+      else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
+    }
+
+    function renderAll() {
+      const h = state.hero || DEFAULT_STATE.hero;
+      document.getElementById("pre-h-badge1").textContent = h.badge1 || "";
+      document.getElementById("pre-h-badge2").textContent = h.badge2 || "";
+      document.getElementById("pre-h-title").textContent = h.title || "";
+      document.getElementById("pre-h-sub").textContent = h.sub || "";
+      document.getElementById("pre-h-lead").textContent = h.lead || "";
+      document.getElementById("pre-h-wa").textContent = h.whatsapp || "";
+      document.getElementById("pre-c-wa").textContent = h.whatsapp || "";
+      document.getElementById("pre-c-addr").textContent = h.address || "";
+
+      // Ejes
+      const eGrid = document.getElementById("pre-ejes-grid");
+      if (eGrid) {
+        eGrid.innerHTML = (state.ejes || []).map(e => {
+          const isG = e.color === "green";
+          const pct = Math.max(0, Math.min(100, Number(e.pct) || 0));
+          return `
+            <div class="opre-card ${isG ? "green" : ""}">
+              <div>
+                <span class="opre-pill ${isG ? "green" : ""}">${esc(e.pill)}</span>
+                <h3>${esc(e.title)}</h3>
+                <p>${esc(e.text)}</p>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700; color:#374151;">
+                  <span>${esc(e.meta || "")}</span><span>${pct}%</span>
+                </div>
+                <div class="opre-progress-track"><div class="opre-progress-fill" style="width:${pct}%;"></div></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Resoluciones
+      const rGrid = document.getElementById("pre-res-grid");
+      if (rGrid) {
+        const filtered = (state.resoluciones || []).filter(r => r.firmada && (activeResFilter === "todas" || r.tipo === activeResFilter));
+        rGrid.innerHTML = filtered.length ? filtered.map(r => `
+          <div class="opre-card ${r.tipo === "cd" ? "green" : ""}">
+            <div>
+              <span class="opre-pill ${r.tipo === "cd" ? "green" : ""}">${esc(r.tipo === "conjunta" ? "Conjunta" : "Comisión Directiva")}</span>
+              <span class="opre-pill signed">✓ Firmada</span>
+              <h3>${esc(r.num)}</h3>
+              <p><strong>${esc(r.title)}</strong></p>
+              <p style="margin-top:6px;">${esc(r.resumen)}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span style="font-size:0.76rem; color:#6b7280; font-weight:700;">${esc(r.fecha || "")}</span>
+              ${r.url ? `<a href="${esc(r.url)}" class="opre-btn opre-btn-out-b">Ver detalle →</a>` : ""}
+            </div>
+          </div>
+        `).join("") : `<div style="grid-column:1/-1; text-align:center; color:#6b7280; padding:20px;">No hay resoluciones firmadas en esta categoría.</div>`;
+      }
+
+      // Agenda
+      const aGrid = document.getElementById("pre-agenda-grid");
+      if (aGrid) {
+        aGrid.innerHTML = (state.agenda || []).map(a => {
+          const isG = a.color === "green";
+          return `
+            <div class="opre-card ${isG ? "left-g" : "left-b"}">
+              <div>
+                <span class="opre-pill ${isG ? "green" : ""}">${esc(a.pill)}</span>
+                <h3>${esc(a.title)}</h3>
+                <p>${esc(a.text)}</p>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // FAQ
+      const fList = document.getElementById("opre-faq-list");
+      if (fList) {
+        fList.innerHTML = (state.faqs || []).map(f => `
+          <div class="opre-faq-item">
+            <button type="button" class="opre-faq-q">${esc(f.q)} <span class="icon">+</span></button>
+            <div class="opre-faq-a">${esc(f.a)}</div>
+          </div>
+        `).join("");
+        fList.querySelectorAll(".opre-faq-item").forEach(item => {
+          item.querySelector(".opre-faq-q").addEventListener("click", () => item.classList.toggle("open"));
+        });
+      }
+    }
+
+    function mergeState(raw) {
+      if (!raw || typeof raw !== "object") return;
+      state = {
+        hero: { ...DEFAULT_STATE.hero, ...(raw.hero || {}) },
+        ejes: Array.isArray(raw.ejes) && raw.ejes.length ? raw.ejes : DEFAULT_STATE.ejes,
+        resoluciones: Array.isArray(raw.resoluciones) ? raw.resoluciones : DEFAULT_STATE.resoluciones,
+        agenda: Array.isArray(raw.agenda) && raw.agenda.length ? raw.agenda : DEFAULT_STATE.agenda,
+        faqs: Array.isArray(raw.faqs) && raw.faqs.length ? raw.faqs : DEFAULT_STATE.faqs
+      };
+    }
+
+    async function loadState() {
+      try {
+        const cached = localStorage.getItem(STORAGE_KEY);
+        if (cached) mergeState(JSON.parse(cached));
+      } catch (_) {}
+      renderAll();
+      try {
+        const res = await fetch(`${apiUrl}?module=presidencia&_ts=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const j = await res.json();
+          if (j && j.ok && j.data) {
+            mergeState(j.data);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+            renderAll();
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function saveAll() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      const btn = document.getElementById("ope-save");
+      const st = document.getElementById("ope-status");
+      btn.disabled = true; btn.textContent = "Guardando...";
+      st.textContent = "Guardando...";
+      try {
+        const cd = window.oasisCD;
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_presidencia",
+            module: "presidencia",
+            memberId: cd && cd.getMemberId ? cd.getMemberId() : NaN,
+            pin: cd && cd.getPin ? cd.getPin() : "",
+            data: state
+          })
+        });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok || j.ok === false) {
+          st.textContent = "Guardado local";
+          showToast(j.error || "Guardado en este navegador.");
+        } else {
+          st.textContent = "Guardado ✓";
+          showToast("¡Cambios guardados en vivo!");
+        }
+      } catch (_) {
+        st.textContent = "Guardado local";
+        showToast("Guardado localmente.");
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 Guardar cambios";
+      }
+    }
+
+    // EDITOR
+    const backdrop = document.getElementById("ope-backdrop");
+    const bodyEl = document.getElementById("ope-body");
+    const userEl = document.getElementById("ope-user");
+    const mBg = document.getElementById("ope-modal-bg");
+    const mTitle = document.getElementById("ope-m-title");
+    const mBody = document.getElementById("ope-m-body");
+    [backdrop, mBg, toast].forEach(el => { if (el && el.parentElement !== document.body) document.body.appendChild(el); });
+
+    function markDirty() { document.getElementById("ope-status").textContent = "Cambios sin guardar"; }
+    function openSubModal(title, html, onSave) {
+      mTitle.textContent = title; mBody.innerHTML = html; modalSaveFn = onSave; mBg.classList.add("open");
+    }
+    function closeSubModal() { mBg.classList.remove("open"); modalSaveFn = null; }
+
+    function renderEditor() {
+      if (activeTab === "hero") {
+        const h = state.hero;
+        bodyEl.innerHTML = `
+          <label class="ope-label">Título principal (Hero)</label><input id="ed-h-title" class="ope-input" value="${esc(h.title)}">
+          <label class="ope-label">Subtítulo</label><input id="ed-h-sub" class="ope-input" value="${esc(h.sub)}">
+          <label class="ope-label">Bajada</label><textarea id="ed-h-lead" class="ope-textarea" rows="3">${esc(h.lead)}</textarea>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div><label class="ope-label">Etiqueta 1</label><input id="ed-h-b1" class="ope-input" value="${esc(h.badge1)}"></div>
+            <div><label class="ope-label">Etiqueta 2</label><input id="ed-h-b2" class="ope-input" value="${esc(h.badge2)}"></div>
+            <div><label class="ope-label">WhatsApp visible</label><input id="ed-h-wa" class="ope-input" value="${esc(h.whatsapp)}"></div>
+            <div><label class="ope-label">Dirección sede</label><input id="ed-h-addr" class="ope-input" value="${esc(h.address)}"></div>
+          </div>
+          <div style="margin-top:8px;"><button type="button" class="ope-btn ope-btn-primary ope-btn-sm" id="ed-apply-hero">Aplicar Hero y Contacto</button></div>
+        `;
+      } else if (activeTab === "ejes") {
+        bodyEl.innerHTML = state.ejes.map((e, i) => `
+          <div class="ope-row">
+            <div style="flex:1; min-width:220px;"><strong>${esc(e.title)}</strong> — ${e.pct}%</div>
+            <button type="button" class="ope-btn ope-btn-sec ope-btn-sm" data-ed-eje="${i}">Editar</button>
+          </div>
+        `).join("");
+      } else if (activeTab === "resoluciones") {
+        bodyEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Resoluciones (${state.resoluciones.length})</strong>
+            <button type="button" class="ope-btn ope-btn-save ope-btn-sm" id="ed-add-res">+ Agregar resolución</button>
+          </div>
+          ${state.resoluciones.map((r, i) => `
+            <div class="ope-row">
+              <div style="flex:1; min-width:220px;"><strong>${esc(r.num)}</strong> · ${esc(r.title)} <span style="font-size:0.78rem; color:${r.firmada ? "#166534" : "#92400e"};">(${r.firmada ? "Firmada / Pública" : "Borrador / Oculta"})</span></div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="ope-btn ope-btn-sec ope-btn-sm" data-ed-res="${i}">Editar</button>
+                <button type="button" class="ope-btn ope-btn-del ope-btn-sm" data-rm-res="${i}">Borrar</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      } else if (activeTab === "agenda") {
+        bodyEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Agenda institucional (${state.agenda.length})</strong>
+            <button type="button" class="ope-btn ope-btn-save ope-btn-sm" id="ed-add-ag">+ Agregar evento</button>
+          </div>
+          ${state.agenda.map((a, i) => `
+            <div class="ope-row">
+              <div style="flex:1; min-width:220px;"><strong>${esc(a.pill)}</strong> — ${esc(a.title)}</div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="ope-btn ope-btn-sec ope-btn-sm" data-ed-ag="${i}">Editar</button>
+                <button type="button" class="ope-btn ope-btn-del ope-btn-sm" data-rm-ag="${i}">Borrar</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      } else {
+        bodyEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Preguntas frecuentes (${state.faqs.length})</strong>
+            <button type="button" class="ope-btn ope-btn-save ope-btn-sm" id="ed-add-faq">+ Agregar pregunta</button>
+          </div>
+          ${state.faqs.map((f, i) => `
+            <div class="ope-row">
+              <div style="flex:1; min-width:220px;"><strong>${esc(f.q)}</strong></div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="ope-btn ope-btn-sec ope-btn-sm" data-ed-faq="${i}">Editar</button>
+                <button type="button" class="ope-btn ope-btn-del ope-btn-sm" data-rm-faq="${i}">Borrar</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      }
+    }
+
+    bodyEl.addEventListener("click", (e) => {
+      if (e.target.closest("#ed-apply-hero")) {
+        Object.assign(state.hero, {
+          title: document.getElementById("ed-h-title").value.trim(),
+          sub: document.getElementById("ed-h-sub").value.trim(),
+          lead: document.getElementById("ed-h-lead").value.trim(),
+          badge1: document.getElementById("ed-h-b1").value.trim(),
+          badge2: document.getElementById("ed-h-b2").value.trim(),
+          whatsapp: document.getElementById("ed-h-wa").value.trim(),
+          address: document.getElementById("ed-h-addr").value.trim()
+        });
+        markDirty(); renderAll(); showToast("Hero actualizado."); return;
+      }
+      const edEje = e.target.closest("[data-ed-eje]");
+      if (edEje) {
+        const idx = Number(edEje.dataset.edEje); const item = state.ejes[idx];
+        openSubModal("Editar eje", `
+          <label class="ope-label">Título</label><input id="m-e-t" class="ope-input" value="${esc(item.title)}">
+          <label class="ope-label">Descripción</label><textarea id="m-e-tx" class="ope-textarea" rows="3">${esc(item.text)}</textarea>
+          <label class="ope-label">Porcentaje de avance (0–100)</label><input id="m-e-p" type="number" min="0" max="100" class="ope-input" value="${esc(item.pct)}">
+          <label class="ope-label">Meta / Plazo</label><input id="m-e-m" class="ope-input" value="${esc(item.meta)}">
+        `, () => {
+          state.ejes[idx] = { ...item, title: document.getElementById("m-e-t").value.trim(), text: document.getElementById("m-e-tx").value.trim(), pct: Number(document.getElementById("m-e-p").value) || 0, meta: document.getElementById("m-e-m").value.trim() };
+        });
+        return;
+      }
+      if (e.target.closest("#ed-add-res")) return editRes(-1);
+      const edRes = e.target.closest("[data-ed-res]"); if (edRes) return editRes(Number(edRes.dataset.edRes));
+      const rmRes = e.target.closest("[data-rm-res]"); if (rmRes) { state.resoluciones.splice(Number(rmRes.dataset.rmRes), 1); markDirty(); renderAll(); renderEditor(); return; }
+
+      if (e.target.closest("#ed-add-ag")) return editAg(-1);
+      const edAg = e.target.closest("[data-ed-ag]"); if (edAg) return editAg(Number(edAg.dataset.edAg));
+      const rmAg = e.target.closest("[data-rm-ag]"); if (rmAg) { state.agenda.splice(Number(rmAg.dataset.rmAg), 1); markDirty(); renderAll(); renderEditor(); return; }
+
+      if (e.target.closest("#ed-add-faq")) return editFaq(-1);
+      const edFaq = e.target.closest("[data-ed-faq]"); if (edFaq) return editFaq(Number(edFaq.dataset.edFaq));
+      const rmFaq = e.target.closest("[data-rm-faq]"); if (rmFaq) { state.faqs.splice(Number(rmFaq.dataset.rmFaq), 1); markDirty(); renderAll(); renderEditor(); return; }
+    });
+
+    function editRes(idx) {
+      const r = idx >= 0 ? state.resoluciones[idx] : { tipo: "cd", num: "", fecha: "", title: "", resumen: "", firmada: false, url: "" };
+      openSubModal(idx >= 0 ? "Editar resolución" : "Nueva resolución", `
+        <label class="ope-label">Tipo</label>
+        <select id="m-r-tipo" class="ope-select"><option value="conjunta" ${r.tipo === "conjunta" ? "selected" : ""}>Conjunta</option><option value="cd" ${r.tipo !== "conjunta" ? "selected" : ""}>Comisión Directiva</option></select>
+        <label class="ope-label">Número</label><input id="m-r-num" class="ope-input" value="${esc(r.num)}">
+        <label class="ope-label">Fecha</label><input id="m-r-fec" class="ope-input" value="${esc(r.fecha)}">
+        <label class="ope-label">Título</label><input id="m-r-tit" class="ope-input" value="${esc(r.title)}">
+        <label class="ope-label">Resumen</label><textarea id="m-r-res" class="ope-textarea" rows="3">${esc(r.resumen)}</textarea>
+        <label class="ope-label">Enlace (PDF o página)</label><input id="m-r-url" class="ope-input" value="${esc(r.url)}">
+        <label class="ope-label">Estado de firma</label>
+        <select id="m-r-fir" class="ope-select"><option value="true" ${r.firmada ? "selected" : ""}>Firmada (visible al público)</option><option value="false" ${!r.firmada ? "selected" : ""}>Borrador / Sin firmar (oculta)</option></select>
+      `, () => {
+        const next = { tipo: document.getElementById("m-r-tipo").value, num: document.getElementById("m-r-num").value.trim(), fecha: document.getElementById("m-r-fec").value.trim(), title: document.getElementById("m-r-tit").value.trim(), resumen: document.getElementById("m-r-res").value.trim(), url: document.getElementById("m-r-url").value.trim(), firmada: document.getElementById("m-r-fir").value === "true" };
+        if (idx >= 0) state.resoluciones[idx] = next; else state.resoluciones.unshift(next);
+      });
+    }
+
+    function editAg(idx) {
+      const a = idx >= 0 ? state.agenda[idx] : { pill: "", color: "burgundy", title: "", text: "" };
+      openSubModal(idx >= 0 ? "Editar evento" : "Nuevo evento", `
+        <label class="ope-label">Fecha / Etiqueta</label><input id="m-a-p" class="ope-input" value="${esc(a.pill)}">
+        <label class="ope-label">Color</label>
+        <select id="m-a-c" class="ope-select"><option value="burgundy" ${a.color !== "green" ? "selected" : ""}>Bordo</option><option value="green" ${a.color === "green" ? "selected" : ""}>Verde</option></select>
+        <label class="ope-label">Título</label><input id="m-a-t" class="ope-input" value="${esc(a.title)}">
+        <label class="ope-label">Detalle</label><textarea id="m-a-tx" class="ope-textarea" rows="3">${esc(a.text)}</textarea>
+      `, () => {
+        const next = { pill: document.getElementById("m-a-p").value.trim(), color: document.getElementById("m-a-c").value, title: document.getElementById("m-a-t").value.trim(), text: document.getElementById("m-a-tx").value.trim() };
+        if (idx >= 0) state.agenda[idx] = next; else state.agenda.push(next);
+      });
+    }
+
+    function editFaq(idx) {
+      const f = idx >= 0 ? state.faqs[idx] : { q: "", a: "" };
+      openSubModal(idx >= 0 ? "Editar pregunta" : "Agregar pregunta", `
+        <label class="ope-label">Pregunta</label><input id="m-f-q" class="ope-input" value="${esc(f.q)}">
+        <label class="ope-label">Respuesta</label><textarea id="m-f-a" class="ope-textarea" rows="4">${esc(f.a)}</textarea>
+      `, () => {
+        const next = { q: document.getElementById("m-f-q").value.trim(), a: document.getElementById("m-f-a").value.trim() };
+        if (idx >= 0) state.faqs[idx] = next; else state.faqs.push(next);
+      });
+    }
+
+    document.querySelectorAll("#ope-tabs .ope-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ope-tabs .ope-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderEditor();
+      });
+    });
+
+    function openEditor() {
+      const cd = window.oasisCD;
+      const id = cd && cd.getMemberId ? cd.getMemberId() : NaN;
+      if (!ALLOWED_IDS.includes(Number(id))) { showToast("No tenés permisos para editar Presidencia."); return; }
+      const info = cd && cd.getMemberInfo ? cd.getMemberInfo() : null;
+      userEl.textContent = info ? `${info.name || "CD"} • ${info.area || ""}` : "";
+      renderEditor();
+      backdrop.classList.add("open");
+    }
+    function closeEditor() { backdrop.classList.remove("open"); }
+
+    window.OASIS_PAGE_EDITOR = { open: openEditor, close: closeEditor };
+    window.addEventListener("oasis:open-page-editor", (e) => {
+      const slug = e && e.detail && e.detail.slug;
+      if (!slug || slug === "presidencia") openEditor();
+    });
+
+    document.getElementById("ope-close-x").addEventListener("click", closeEditor);
+    document.getElementById("ope-close-btn").addEventListener("click", closeEditor);
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeEditor(); });
+    document.getElementById("ope-m-cancel").addEventListener("click", closeSubModal);
+    mBg.addEventListener("click", (e) => { if (e.target === mBg) closeSubModal(); });
+    document.getElementById("ope-m-ok").addEventListener("click", () => {
+      if (typeof modalSaveFn === "function") modalSaveFn();
+      closeSubModal(); markDirty(); renderAll(); renderEditor();
+    });
+    document.getElementById("ope-reset").addEventListener("click", () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      markDirty(); renderAll(); renderEditor(); showToast("Contenido base restaurado en borrador.");
+    });
+    document.getElementById("ope-save").addEventListener("click", saveAll);
+
+    // Interacciones
+    const reveals = document.querySelectorAll(".opre-reveal");
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); } });
+      }, { threshold: 0.1 });
+      reveals.forEach(el => obs.observe(el));
+    } else { reveals.forEach(el => el.classList.add("visible")); }
+
+    document.querySelectorAll("#opre-tabs .opre-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#opre-tabs .opre-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        document.querySelectorAll(".opre-panel").forEach(p => p.classList.remove("active"));
+        document.getElementById("panel-" + tab.dataset.tab)?.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("#pre-res-filters .opre-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#pre-res-filters .opre-filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeResFilter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
+    document.getElementById("opre-faq-input")?.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll("#opre-faq-list .opre-faq-item").forEach(item => {
+        item.classList.toggle("hidden", Boolean(q) && !item.textContent.toLowerCase().includes(q));
+      });
+    });
+
+    document.getElementById("opre-copy-wa-top")?.addEventListener("click", () => copyText(state.hero.whatsapp, "¡Número de WhatsApp copiado!"));
+    document.getElementById("opre-copy-wa-bot")?.addEventListener("click", () => copyText(state.hero.whatsapp, "¡Número de WhatsApp copiado!"));
+    document.getElementById("opre-copy-addr")?.addEventListener("click", () => copyText(state.hero.address, "¡Dirección copiada!"));
+
+    const modal = document.getElementById("opre-modal");
+    const closeModal = () => modal?.classList.remove("show");
+    [document.getElementById("opre-open-normativa"), document.getElementById("opre-poster-modal")].forEach(b => b?.addEventListener("click", () => modal?.classList.add("show")));
+    [document.getElementById("opre-modal-close"), document.getElementById("opre-modal-close-btn")].forEach(b => b?.addEventListener("click", closeModal));
+    modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    loadState();
+  })();
+</script>
