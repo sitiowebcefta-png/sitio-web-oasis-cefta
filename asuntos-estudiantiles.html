@@ -61,21 +61,6 @@
     padding: 6px 14px; border-radius: 999px;
   }
   .osae-badge-warn { background: #0d6355; border-color: rgba(255,255,255,0.25); }
-  .osae-live-pill {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 0.76rem; font-weight: 700; color: #fff;
-    background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
-    padding: 6px 14px; border-radius: 999px; text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease;
-  }
-  .osae-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
-  .osae-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
-  .osae-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: osae-pulse 2s infinite; }
-  @keyframes osae-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
-    70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
-    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-  }
 
   .osae-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
   .osae-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
@@ -226,7 +211,7 @@
   .ofe-modal-bg.open { display: flex; }
 
   .ofe-dialog {
-    width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh;
+    width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh;
     background: #ffffff; color: #111827;
     border-radius: 0; border-top: 6px solid #7a0e19;
     display: flex; flex-direction: column; overflow: hidden; text-align: left;
@@ -254,7 +239,7 @@
     background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important;
   }
   .ofe-body {
-    flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 20px 24px;
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 20px 24px 36px 24px;
     display: flex; flex-direction: column; gap: 12px; background: #ffffff;
   }
   .ofe-row {
@@ -286,6 +271,7 @@
     width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #9ca3af;
     background: #ffffff; color: #111827; font-family: inherit; font-size: 0.9rem;
   }
+  .ofe-textarea { min-height: 110px; resize: vertical; }
   .ofe-modal-card {
     width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
     background: #ffffff; color: #111827; border-radius: 16px; border-top: 6px solid #0d6355;
@@ -312,10 +298,6 @@
           <div class="osae-badges">
             <span class="osae-badge" id="sae-h-badge1">Secretaría de Área • CEFTA</span>
             <span class="osae-badge osae-badge-warn" id="sae-h-badge2">A cargo interinamente</span>
-            <a href="calendario-de-oficina.html" class="osae-live-pill">
-              <span class="osae-dot" id="osae-dot"></span>
-              <span id="osae-dot-txt">Ver horarios de oficina</span>
-            </a>
           </div>
           <h1 id="sae-h-title">Secretaría de Asuntos Estudiantiles</h1>
           <p class="osae-hero-sub" id="sae-h-sub">Defensa integral de derechos, representación académica y acompañamiento socioeconómico</p>
@@ -552,18 +534,6 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(msg));
     }
 
-    // Reloj de oficina
-    const now = new Date();
-    const day = now.getDay();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-    const dot = document.getElementById("osae-dot");
-    const txt = document.getElementById("osae-dot-txt");
-    if (dot && txt) {
-      if (isOpen) { dot.classList.add("open"); txt.textContent = "Oficina abierta ahora • Ver horarios"; }
-      else { txt.textContent = "Oficina cerrada ahora • Ver horarios"; }
-    }
-
     function renderAll() {
       const h = state.hero || DEFAULT_STATE.hero;
       document.getElementById("sae-h-badge1").textContent = h.badge1 || "";
@@ -730,7 +700,7 @@
           <label class="ofe-label">Título Resolución (modal)</label>
           <input id="ed-r-title" class="ofe-input" value="${esc(state.resolucion.title)}">
           <label class="ofe-label">Texto Resolución</label>
-          <textarea id="ed-r-body" class="ofe-textarea" rows="4">${esc(state.resolucion.body)}</textarea>
+          <textarea id="ed-r-body" class="ofe-textarea" rows="5">${esc(state.resolucion.body)}</textarea>
           <div style="margin-top:8px;">
             <button type="button" class="ofe-btn ofe-btn-primary ofe-btn-sm" id="ed-apply-hero">Aplicar Hero y Contacto</button>
           </div>
@@ -768,6 +738,7 @@
           `).join("")}
         `;
       }
+      bodyEl.scrollTop = 0;
     }
 
     bodyEl.addEventListener("click", (e) => {
