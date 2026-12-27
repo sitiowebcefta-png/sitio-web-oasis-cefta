@@ -336,19 +336,6 @@
   }
   .oasm-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* BOTÓN FLOTANTE DE EDICIÓN */
-  .oasm-fab {
-    position: fixed; right: 22px; bottom: 22px; z-index: 9998;
-    display: none; align-items: center; gap: 8px;
-    background: linear-gradient(135deg, #0d6355, #073b33);
-    color: #fff; border: 1.5px solid rgba(255,255,255,0.35);
-    padding: 12px 18px; border-radius: 999px; font-weight: 800; font-size: 0.88rem;
-    box-shadow: 0 12px 28px rgba(7,59,51,0.38); cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .oasm-fab.show { display: inline-flex; }
-  .oasm-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(7,59,51,0.45); }
-
   /* MODAL DE EDICIÓN */
   .oasm-modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 9999;
@@ -356,7 +343,7 @@
   }
   .oasm-modal-bg.open { display: flex; }
   .oasm-modal {
-    background: #fff; color: #1c1e21; width: 100%; max-width: 780px; max-height: 92vh;
+    background: #fff; color: #1c1e21; width: 100%; max-width: 820px; max-height: 92vh;
     overflow-y: auto; border-radius: 18px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
   }
   .oasm-modal h3 { margin: 0 0 10px 0; font-size: 1.3rem; }
@@ -365,12 +352,13 @@
     padding: 8px 12px; border-radius: 10px; margin-bottom: 14px; font-weight: 700;
   }
   .oasm-ed-tabs {
-    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
-    border-bottom: 1px solid #e5e7eb; padding-bottom: 10px;
+    display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; scrollbar-width: thin;
   }
   .oasm-ed-tab {
-    padding: 7px 12px; border-radius: 999px; border: 1px solid #d1d5db;
-    background: #f9fafb; color: #374151; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    flex: 0 0 auto; white-space: nowrap;
+    padding: 6px 10px; border-radius: 999px; border: 1px solid #d1d5db;
+    background: #f9fafb; color: #374151; font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .oasm-ed-tab.active { background: #7a0e19; border-color: #7a0e19; color: #fff; }
   .oasm-ed-pane { display: none; }
@@ -403,7 +391,6 @@
   }
   @media (max-width: 640px) {
     .oasm-grid-4, .oasm-grid-2, .oasm-step-btns, .oasm-ed-grid-2 { grid-template-columns: 1fr; }
-    .oasm-fab { right: 14px; bottom: 14px; padding: 10px 14px; font-size: 0.82rem; }
     .oasm-doc-modal { height: 84vh; }
   }
 </style>
@@ -430,7 +417,7 @@
           </p>
 
           <div class="oasm-hero-btns">
-            <a id="oasm-buzon-top" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-green">Proponer tema (Buzón FTA)</a>
+            <a id="oasm-buzon-top" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-green">Proponer tema en votaciones</a>
             <a id="oasm-hero-btn2" href="#como-participar" class="oasm-btn oasm-btn-white-out">¿Cómo participar?</a>
           </div>
         </div>
@@ -609,7 +596,7 @@
         </div>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a id="oasm-nm-cta" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-burgundy" style="padding:14px 20px;">Solicitar tema en orden del día (Buzón FTA)</a>
+          <a id="oasm-nm-cta" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-burgundy" style="padding:14px 20px;">Proponer tema en votaciones</a>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a id="oasm-vote-bot" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-green" style="flex:1;">Votaciones en vivo</a>
             <a id="oasm-nm-btn3" href="cuerpo-de-delegados.html" data-same-tab="true" class="oasm-btn oasm-btn-white-out" style="flex:1;">Cuerpo de Delegados</a>
@@ -635,9 +622,6 @@
 
   <!-- TOAST -->
   <div class="oasm-toast" id="oasm-toast">¡Copiado!</div>
-
-  <!-- BOTÓN FLOTANTE DE EDICIÓN -->
-  <button type="button" class="oasm-fab" id="oasm-fab">✎ Editar Asamblea General</button>
 
   <!-- MODAL DE EDICIÓN COMPLETO -->
   <div class="oasm-modal-bg" id="oasm-modal-bg">
@@ -855,7 +839,7 @@
         title: "Asamblea General de Estudiantes",
         sub: "Máximo órgano soberano de la Facultad de Turismo y Ambiente",
         lead: "El espacio de participación, debate y decisión donde cada estudiante matriculado tiene voz y voto directo para definir el rumbo del Centro de Estudiantes.",
-        btn1Text: "Proponer tema (Buzón FTA)",
+        btn1Text: "Proponer tema en votaciones",
         btn1Url: DEFAULT_VOTE_URL,
         btn2Text: "¿Cómo participar?",
         btn2Url: "#como-participar"
@@ -908,7 +892,7 @@
         sub: "Tocá cada etapa para ver cómo sumarte de forma presencial o bimodal."
       },
       steps: [
-        { label: "1. Orden del día", title: "1. Revisá y proponé temas en el Orden del Día", desc: "Antes de cada convocatoria se difunden los puntos a tratar. Si querés sumar un reclamo o proyecto, enviá tu propuesta desde el espacio de Asambleas y Votaciones." },
+        { label: "1. Orden del día", title: "1. Revisá y proponé temas en el Orden del Día", desc: "Antes de cada convocatoria se difunden los puntos a tratar. Si querés sumar un reclamo o proyecto, enviá tu propuesta desde la página de Votaciones." },
         { label: "2. Acreditación", title: "2. Acreditación presencial o bimodal", desc: "Presentá tu condición de estudiante matriculado en la mesa de acreditación o seguí el enlace oficial habilitado para participación sincrónica." },
         { label: "3. Debate y mociones", title: "3. Pedí la palabra, debatí y presentá mociones", desc: "Cada integrante tiene voz para argumentar, proponer modificaciones o solicitar un cuarto intermedio con respeto y orden." },
         { label: "4. Voto y acta", title: "4. Votación soberana y registro en el Acta", desc: "Las resoluciones se aprueban por votación y quedan asentadas en el Libro de Actas digital para control público de toda la facultad." }
@@ -932,7 +916,7 @@
       },
       faqs: [
         { q: "¿Puedo participar si estoy en pasantías o lejos de la sede?", a: "Sí. Las asambleas contemplan transmisión sincrónica y mecanismos de acreditación bimodal según el reglamento de cada convocatoria." },
-        { q: "¿Cómo solicito incluir un tema en el Orden del Día?", a: "Podés enviarlo desde Solicitar tema en orden del día (Buzón FTA) o canalizarlo mediante el Cuerpo de Delegados de tu comisión." },
+        { q: "¿Cómo propongo un tema para tratar?", a: "Podés enviarlo desde la página de votaciones (Proponer tema en votaciones) o canalizarlo mediante el Cuerpo de Delegados de tu comisión." },
         { q: "¿Dónde consulto las resoluciones y balances aprobados?", a: "En el Libro de Actas digital y en la sección de Balances de este portal." }
       ],
       normativa: {
@@ -947,7 +931,7 @@
         balancesUrl: DEFAULT_BALANCES_URL,
         addressLabel: "FTA (Av. Cárcano 3590).",
         addressCopy: "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba",
-        ctaText: "Solicitar tema en orden del día (Buzón FTA)",
+        ctaText: "Proponer tema en votaciones",
         ctaUrl: DEFAULT_VOTE_URL,
         btn2Text: "Votaciones en vivo",
         btn3Text: "Cuerpo de Delegados",
@@ -956,7 +940,6 @@
     };
 
     const toast = document.getElementById("oasm-toast");
-    const fab = document.getElementById("oasm-fab");
     const modalBg = document.getElementById("oasm-modal-bg");
     let toastTimer;
     let activeStepIdx = 0;
@@ -1070,10 +1053,6 @@
       return [101, 102].includes(Number(sess.memberId));
     }
 
-    function updateFabVisibility() {
-      if (fab) fab.classList.toggle("show", canEditAsamblea());
-    }
-
     function renderSteps(steps) {
       const list = Array.isArray(steps) && steps.length ? steps : currentData.steps;
       if (activeStepIdx >= list.length) activeStepIdx = 0;
@@ -1182,7 +1161,7 @@
       bindSameTabLink(
         document.getElementById("oasm-buzon-top"),
         normalizeInternalUrl(h.btn1Url, DEFAULT_VOTE_URL),
-        h.btn1Text || "Proponer tema (Buzón FTA)"
+        h.btn1Text || "Proponer tema en votaciones"
       );
       const b2 = document.getElementById("oasm-hero-btn2");
       b2.textContent = h.btn2Text;
@@ -1305,7 +1284,7 @@
       bindSameTabLink(document.getElementById("oasm-nm-actas"), nm.actasUrl || DEFAULT_ACTAS_URL, nm.actasLabel || "Libro de Actas digital");
       bindSameTabLink(document.getElementById("oasm-nm-balances"), nm.balancesUrl || DEFAULT_BALANCES_URL, nm.balancesLabel || "Balances");
       document.getElementById("oasm-nm-addr").textContent = nm.addressLabel;
-      bindSameTabLink(document.getElementById("oasm-nm-cta"), nm.ctaUrl || DEFAULT_VOTE_URL, nm.ctaText || "Solicitar tema en orden del día (Buzón FTA)");
+      bindSameTabLink(document.getElementById("oasm-nm-cta"), nm.ctaUrl || DEFAULT_VOTE_URL, nm.ctaText || "Proponer tema en votaciones");
       document.getElementById("oasm-vote-bot").textContent = nm.btn2Text;
       bindSameTabLink(document.getElementById("oasm-nm-btn3"), nm.btn3Url || DEFAULT_DELEGADOS_URL, nm.btn3Text || "Cuerpo de Delegados");
     }
@@ -1544,11 +1523,9 @@
       modalBg.classList.add("open");
     }
 
-    fab?.addEventListener("click", openAssemblyEditor);
     window.OASIS_ASSEMBLY_EDITOR = { open: openAssemblyEditor };
     window.addEventListener("oasis:open-assembly-editor", openAssemblyEditor);
     window.addEventListener("oasis:session-change", (e) => {
-      updateFabVisibility();
       if (!e.detail && modalBg.classList.contains("open")) modalBg.classList.remove("open");
     });
 
@@ -1677,7 +1654,6 @@
 
     // Render inicial + carga remota + actualización automática cada 15s
     renderData(currentData);
-    updateFabVisibility();
     loadRemote();
     setInterval(() => {
       if (document.hidden || modalBg.classList.contains("open")) return;
