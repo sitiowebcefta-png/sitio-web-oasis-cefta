@@ -35,9 +35,6 @@
   // ===== CONFIGURACIÓN DEL PORTAL CD =====
   const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
   const SESSION_STORAGE_KEY = "oasis_cd_session";
-  const OFFICE_STORAGE_KEY = "oasis_oficina_v1";
-  const INICIO_STORAGE_KEY = "oasis_inicio_v1";
-  const OFFICE_POLL_MS = 60000;
   const EXEC_IDS = new Set([101, 102]);
   const BUZON_VIEWERS = new Set([101, 102, 103]); // Presidencia, Secretaría General y Asuntos Estudiantiles
   const FERIA_VIEWERS = new Set([101, 102, 104, 105]); // Presidencia, Sec. General, Recreación y Cultura, Ambiente
@@ -497,107 +494,6 @@
       .oasis-a11y-btn:hover { border-color: var(--oh-burgundy); color: var(--oh-burgundy); }
       .oasis-a11y-btn.active { background: var(--oh-burgundy); color: #ffffff; border-color: var(--oh-burgundy); }
 
-      /* ===== MODAL GENÉRICO FLOTANTE DE EDICIÓN (TODAS LAS PESTAÑAS) ===== */
-      .oasis-modal-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.68);
-        z-index: 9998;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      }
-      .oasis-modal-backdrop.show { display: flex; }
-      .oasis-modal-box {
-        background: #ffffff;
-        border-radius: 20px;
-        width: 100%;
-        max-width: 880px;
-        max-height: 90vh;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-        text-align: left;
-      }
-      .oasis-modal-box * { box-sizing: border-box; }
-      .oasis-modal-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 16px 20px;
-        border-bottom: 1px solid #e5e7eb;
-        background: #fdf2f3;
-        flex-shrink: 0;
-      }
-      .oasis-modal-head h2 {
-        margin: 0;
-        font-family: "Outfit", sans-serif;
-        font-size: 1.12rem;
-        font-weight: 800;
-        color: #7a0e19;
-      }
-      .oasis-modal-close {
-        min-width: 40px;
-        min-height: 40px;
-        border: 0;
-        background: transparent;
-        font-size: 1.6rem;
-        font-weight: 800;
-        color: #1c1e21;
-        cursor: pointer;
-        line-height: 1;
-        border-radius: 8px;
-      }
-      .oasis-modal-close:hover { background: rgba(122, 14, 25, 0.08); }
-      .oasis-modal-body {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-x: hidden;
-        overflow-y: auto;
-        padding: 20px;
-        background: #ffffff;
-      }
-      .oasis-modal-foot {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 12px;
-        padding: 14px 20px;
-        border-top: 1px solid #e5e7eb;
-        background: #f8f9fa;
-        flex-shrink: 0;
-        min-width: 0;
-      }
-      .oasis-modal-save-btn {
-        position: relative;
-        z-index: 3;
-        flex: 0 0 auto;
-        display: inline-flex !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        min-height: 40px;
-        padding: 8px 16px;
-        border-radius: 8px;
-        font-weight: 700;
-        font-size: 0.86rem;
-        cursor: pointer;
-        background: #7a0e19;
-        color: #ffffff;
-        border: 1.5px solid #7a0e19;
-      }
-      .oasis-modal-save-btn.is-green {
-        background: #0d6355;
-        border-color: #0d6355;
-        color: #ffffff;
-      }
-
       /* ===== MODAL LOGIN COMISIÓN DIRECTIVA ===== */
       .oasis-cd-backdrop {
         position: fixed;
@@ -992,32 +888,6 @@
         background: var(--of-emerald);
         border-color: var(--of-emerald);
         color: #ffffff !important;
-      }
-
-      .oasis-f-live {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: #e5e7eb;
-        margin-bottom: 6px;
-      }
-      .oasis-f-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #ef4444;
-        display: inline-block;
-        flex-shrink: 0;
-      }
-      .oasis-f-dot.open {
-        background: #22c55e;
-        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
-      }
-      .oasis-f-dot.amber {
-        background: #f59e0b;
-        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
       }
 
       .oasis-f-actions {
@@ -1530,10 +1400,6 @@
               Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC). Representación gremial, transparencia y comunidad activa.
             </p>
             <div class="oasis-f-sede">
-              <div class="oasis-f-live">
-                <span class="oasis-f-dot" id="of-office-dot" aria-hidden="true"></span>
-                <span id="of-office-status">Atención L a V: 9–12 y 14–17 hs (Córdoba)</span>
-              </div>
               <p class="oasis-f-sede-row">
                 <span aria-hidden="true">📍 </span><strong>Sede FTA:</strong> Av. Cárcano 3590, Bº Chateau Carreras, Córdoba.
                 <button type="button" class="oasis-f-copy-btn" id="of-copy-addr">Copiar dirección</button>
@@ -1541,9 +1407,6 @@
               <p class="oasis-f-sede-row">
                 <span aria-hidden="true">✉️ </span><strong>Correo oficial:</strong> <a href="mailto:centrodeestudiantes.fta@upc.edu.ar">centrodeestudiantes.fta@upc.edu.ar</a>
                 <button type="button" class="oasis-f-copy-btn" id="of-copy-mail">Copiar correo</button>
-              </p>
-              <p class="oasis-f-sede-row">
-                <span aria-hidden="true">🕒 </span><strong>Oficina:</strong> <a href="calendario-de-oficina.html">Ver calendario de oficina <span aria-hidden="true">→</span></a>
               </p>
             </div>
             <div class="oasis-f-actions">
@@ -1764,6 +1627,10 @@
       }
       const p = detectPageFlags();
       let handled = false;
+      const isKnownEditor =
+        p.isInicio || p.isAsamblea || p.isNoticias || p.isVotAsamblea || p.isVotCd ||
+        p.isActas || p.isEstatuto || p.isBuzon || p.isFeria || p.isCalendario;
+
       if (p.isInicio) handled = tryOpenEditor(window.OASIS_INICIO_EDITOR, "oasis:open-inicio-editor");
       else if (p.isAsamblea) handled = tryOpenEditor(window.OASIS_ASSEMBLY_EDITOR, "oasis:open-assembly-editor");
       else if (p.isNoticias) handled = tryOpenEditor(window.OASIS_NOTICIAS_EDITOR, "oasis:open-noticias-editor");
@@ -1781,7 +1648,7 @@
         })
       );
 
-      if (!handled && !p.isInicio && !p.isAsamblea && !p.isNoticias && !p.isVotAsamblea && !p.isVotCd && !p.isActas && !p.isEstatuto && !p.isBuzon && !p.isFeria && !p.isCalendario) {
+      if (!handled && !isKnownEditor) {
         showToast("Esta pestaña aún no tiene panel flotante migrado.");
       }
     });
@@ -1946,9 +1813,6 @@
         updateCdUI();
         emitSessionChange(getSession());
       }
-      if (!e.key || e.key === OFFICE_STORAGE_KEY || e.key === INICIO_STORAGE_KEY) {
-        syncOfficeFromStorageAndRender();
-      }
     });
 
     if (cdBtn) cdBtn.addEventListener("click", openCdModal);
@@ -2037,203 +1901,7 @@
     });
   }
 
-  // 7. Lógica del Footer (estado de oficina sincronizado con API + turnos reales)
-  let footerOfficeMode = null;
-  let footerOfficeShifts = [];
-  let footerInicioOverride = "auto";
-
-  function mapOfficeStatusMode(statusMode) {
-    const v = String(statusMode || "").trim().toLowerCase();
-    if (v === "soon" || v === "proximamente" || v === "próximamente") return "soon";
-    if (v === "recess" || v === "receso") return "recess";
-    if (v === "open" || v === "abierta" || v === "abierto") return "open";
-    if (v === "closed" || v === "cerrada" || v === "cerrado") return "closed";
-    if (v === "active" || v === "activo" || v === "special" || v === "auto" || v === "clock") return "clock";
-    return null;
-  }
-
-  function readLocalOfficeData() {
-    try {
-      const raw = localStorage.getItem(OFFICE_STORAGE_KEY);
-      if (!raw) return { mode: null, shifts: [] };
-      const parsed = JSON.parse(raw);
-      return {
-        mode: mapOfficeStatusMode(parsed?.statusMode || parsed?.mode || parsed?.status),
-        shifts: Array.isArray(parsed?.shifts) ? parsed.shifts : [],
-      };
-    } catch (_) {
-      return { mode: null, shifts: [] };
-    }
-  }
-
-  function readLocalInicioOverride() {
-    try {
-      const raw = localStorage.getItem(INICIO_STORAGE_KEY);
-      if (!raw) return "auto";
-      const parsed = JSON.parse(raw);
-      return parsed?.officeMode || "auto";
-    } catch (_) {
-      return "auto";
-    }
-  }
-
-  function getCordobaNow() {
-    try {
-      const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/Argentina/Cordoba",
-        weekday: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }).formatToParts(new Date());
-      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-      const dayMap = { Mon: "Lunes", Tue: "Martes", Wed: "Miércoles", Thu: "Jueves", Fri: "Viernes" };
-      const hour = parseInt(map.hour, 10) % 24;
-      return {
-        isWeekday: ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(map.weekday),
-        day: dayMap[map.weekday] || "",
-        mins: hour * 60 + parseInt(map.minute, 10),
-      };
-    } catch (_) {
-      const now = new Date();
-      const dayMap = { 1: "Lunes", 2: "Martes", 3: "Miércoles", 4: "Jueves", 5: "Viernes" };
-      const d = now.getDay();
-      return {
-        isWeekday: d >= 1 && d <= 5,
-        day: dayMap[d] || "",
-        mins: now.getHours() * 60 + now.getMinutes(),
-      };
-    }
-  }
-
-  function isShiftOpenNow(shifts) {
-    const now = getCordobaNow();
-    if (!now.day || !Array.isArray(shifts) || !shifts.length) return false;
-    return shifts.some((s) => {
-      if (s.day !== now.day) return false;
-      const m = String(s.time || "").match(/(\d{1,2}):(\d{2})\s*(?:a|-|–|—|al)\s*(\d{1,2}):(\d{2})/i);
-      if (!m) return false;
-      const start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-      const end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
-      return now.mins >= start && now.mins <= end;
-    });
-  }
-
-  function isOpenByDefaultClock() {
-    const now = getCordobaNow();
-    return now.isWeekday && ((now.mins >= 540 && now.mins < 720) || (now.mins >= 840 && now.mins < 1020));
-  }
-
-  function renderFooterOfficeStatus() {
-    const dot = document.getElementById("of-office-dot");
-    const statusTxt = document.getElementById("of-office-status");
-    if (!dot || !statusTxt) return;
-
-    dot.className = "oasis-f-dot";
-    const localOfi = readLocalOfficeData();
-    const syncedMode = footerOfficeMode || localOfi.mode;
-    const syncedShifts = footerOfficeShifts.length ? footerOfficeShifts : localOfi.shifts;
-    const override = footerInicioOverride || "auto";
-    const mode = override === "auto" ? (syncedMode || "clock") : override;
-
-    if (mode === "soon") {
-      dot.classList.add("amber");
-      statusTxt.textContent = "Grilla 2027 en definición • Ver oficina";
-      return;
-    }
-    if (mode === "recess") {
-      dot.classList.add("amber");
-      statusTxt.textContent = "Receso • Sin guardias fijas";
-      return;
-    }
-    if (mode === "open") {
-      dot.classList.add("open");
-      statusTxt.textContent = "Oficina abierta ahora • Ver horarios";
-      return;
-    }
-    if (mode === "closed") {
-      statusTxt.textContent = "Oficina cerrada • Ver horarios";
-      return;
-    }
-
-    const isOpen = Array.isArray(syncedShifts) && syncedShifts.length
-      ? isShiftOpenNow(syncedShifts)
-      : isOpenByDefaultClock();
-    if (isOpen) {
-      dot.classList.add("open");
-      statusTxt.textContent = "Oficina abierta ahora • Ver horarios";
-    } else {
-      statusTxt.textContent = "Oficina cerrada ahora • Ver horarios";
-    }
-  }
-
-  function syncOfficeFromStorageAndRender() {
-    const localOfi = readLocalOfficeData();
-    footerOfficeMode = localOfi.mode;
-    footerOfficeShifts = localOfi.shifts;
-    footerInicioOverride = readLocalInicioOverride();
-    renderFooterOfficeStatus();
-  }
-
-  async function fetchFooterOfficeStatus() {
-    if (detectPageFlags().isInicio) {
-      syncOfficeFromStorageAndRender();
-      return;
-    }
-    try {
-      const [rOfi, rIni] = await Promise.all([
-        fetch(`${PORTAL_API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" }),
-        fetch(`${PORTAL_API_URL}?module=inicio&_ts=${Date.now()}`, { cache: "no-store" }),
-      ]);
-
-      if (rOfi.ok) {
-        const jOfi = await rOfi.json().catch(() => null);
-        const payload = jOfi && (jOfi.data || jOfi);
-        const rawMode = payload?.statusMode || payload?.mode || payload?.status;
-        const mapped = mapOfficeStatusMode(rawMode);
-        if (mapped) {
-          footerOfficeMode = mapped;
-          footerOfficeShifts = Array.isArray(payload?.shifts) ? payload.shifts : [];
-          try {
-            const cachedOfi = JSON.parse(localStorage.getItem(OFFICE_STORAGE_KEY) || "{}");
-            localStorage.setItem(
-              OFFICE_STORAGE_KEY,
-              JSON.stringify({ ...cachedOfi, statusMode: rawMode, shifts: footerOfficeShifts })
-            );
-          } catch (_) {}
-        }
-      }
-
-      if (rIni.ok) {
-        const jIni = await rIni.json().catch(() => null);
-        const pIni = jIni && (jIni.data || jIni);
-        if (pIni && typeof pIni.officeMode === "string") {
-          footerInicioOverride = pIni.officeMode;
-          try {
-            const cachedIni = JSON.parse(localStorage.getItem(INICIO_STORAGE_KEY) || "{}");
-            localStorage.setItem(
-              INICIO_STORAGE_KEY,
-              JSON.stringify({ ...cachedIni, officeMode: pIni.officeMode })
-            );
-          } catch (_) {}
-        }
-      }
-
-      renderFooterOfficeStatus();
-    } catch (_) {
-      renderFooterOfficeStatus();
-    }
-  }
-
-  syncOfficeFromStorageAndRender();
-  fetchFooterOfficeStatus();
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) fetchFooterOfficeStatus();
-  });
-  setInterval(() => {
-    if (!document.hidden) fetchFooterOfficeStatus();
-  }, OFFICE_POLL_MS);
-
+  // 7. Lógica del Footer
   const toast = document.getElementById("of-toast");
   let toastTimer;
 
