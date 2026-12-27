@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>o.a.s.i.s. — centro de estudiantes cefta (upc)</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #171717;
+      --muted: #595959;
+      --line: #e5e5e5;
+      --accent: #c62828;
+      --accent-hover: #a61f1f;
+      --accent-soft: #fdf2f2;
+      --radius: 2px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* cabecera */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 15px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      transform: translateY(-1px);
+    }
+
+    .brand-sub {
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-role {
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: var(--radius);
+      background: var(--bg);
+    }
+
+    .badge-role.is-presidencia {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* secciones públicas */
+    main {
+      padding: 48px 0 80px;
+    }
+
+    .hero {
+      padding: 24px 0 40px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 64ch;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .card-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* oficina privada (solo montada para presidencia) */
+    #private-office-mount {
+      margin-top: 40px;
+    }
+
+    .office-shell {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .office-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .office-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      padding: 14px;
+      border-radius: var(--radius);
+      background: var(--bg);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 600;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .field {
+      flex: 1 1 200px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .field:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* modal de acceso */
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0;
+      max-width: 420px;
+      width: calc(100% - 32px);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 23, 23, 0.45);
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-body h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .modal-body p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .error-msg {
+      color: var(--accent);
+      font-size: 13px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>o.a.s.i.s.</span>
+        <span class="brand-sub">cefta · upc</span>
+      </a>
+      <div class="nav-actions">
+        <span id="role-badge" class="badge-role">visitante público</span>
+        <button id="btn-auth" class="btn btn-primary" type="button">ingresar</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="kicker">organización, ambiente, sabor, interpretación, servicio</div>
+      <h1>centro de estudiantes · facultad de turismo y ambiente</h1>
+      <p class="lead">
+        información pública, convocatorias, recorridos formativos y canales abiertos para estudiantes de la upc.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>ejes de gestión</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3 class="card-title">prácticas y territorio</h3>
+          <p class="card-meta">seguimiento de horas prácticas, reservas naturales y actividades en campus norte.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">vida estudiantil</h3>
+          <p class="card-meta">acompañamiento académico, talleres culturales y mesas de consulta.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">transparencia institucional</h3>
+          <p class="card-meta">actas públicas, cronogramas y participación estudiantil.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- contenedor vacío por defecto: la oficina privada no existe en el dom si no es presidencia -->
+    <div id="private-office-mount" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      o.a.s.i.s. · facultad de turismo y ambiente (fta) · universidad provincial de córdoba
+    </div>
+  </footer>
+
+  <dialog id="auth-dialog">
+    <form method="dialog" class="modal-body" id="auth-form">
+      <h3>acceso al portal</h3>
+      <p>selecciona el perfil de ingreso. la oficina privada solo se monta para presidencia.</p>
+      <div class="stack">
+        <label>
+          rol
+          <select id="auth-role" class="field" style="width: 100%; margin-top: 4px;">
+            <option value="estudiante">estudiante</option>
+            <option value="comision">secretaría / comisión</option>
+            <option value="presidencia">presidencia</option>
+          </select>
+        </label>
+        <div id="presidencia-fields" hidden class="stack">
+          <label>
+            usuario de presidencia
+            <input id="auth-user" class="field" type="text" autocomplete="username" placeholder="presidencia.oasis" />
+          </label>
+          <label>
+            clave de acceso
+            <input id="auth-pass" class="field" type="password" autocomplete="current-password" placeholder="••••••••" />
+          </label>
+        </div>
+      </div>
+      <div id="auth-error" class="error-msg"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-auth">cancelar</button>
+        <button type="submit" class="btn btn-primary">continuar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "oasis_session_v1";
+      // demo local: en producción la validación y el permiso deben verificarse en servidor.
+      const DEMO_PRESIDENCIA_USER = "presidencia.oasis";
+      const DEMO_PRESIDENCIA_PASS = "oasis2026";
+
+      const mount = document.getElementById("private-office-mount");
+      const roleBadge = document.getElementById("role-badge");
+      const btnAuth = document.getElementById("btn-auth");
+      const dialog = document.getElementById("auth-dialog");
+      const authForm = document.getElementById("auth-form");
+      const authRole = document.getElementById("auth-role");
+      const presidenciaFields = document.getElementById("presidencia-fields");
+      const authUser = document.getElementById("auth-user");
+      const authPass = document.getElementById("auth-pass");
+      const authError = document.getElementById("auth-error");
+      const btnCancelAuth = document.getElementById("btn-cancel-auth");
+
+      const state = {
+        role: "visitante",
+        activeTab: "gabinete",
+        notes: [
+          { fecha: "2026-12-27", tema: "reforma estatutaria", detalle: "programada para marzo de 2027." },
+          { fecha: "2026-12-27", tema: "campus norte", detalle: "revisar enlace interfacultades con educación física." }
+        ],
+        gabinete: [
+          { cargo: "secretaría general", persona: "florencia salguero", estado: "activa" },
+          { cargo: "secretaría de actas", persona: "melisa robledo", estado: "activa" },
+          { cargo: "secretaría de asuntos estudiantiles", persona: "vacante", estado: "renuncia registrada" },
+          { cargo: "subcoordinación recreación y cultura", persona: "kiara ibañez", estado: "asignada" }
+        ],
+        practicas: [
+          { cohorte: "comisión 1", espacio: "reserva natural urbana san martín", estado: "en seguimiento" },
+          { cohorte: "comisión 2", espacio: "jardín botánico / recursos culturales", estado: "en seguimiento" }
+        ]
+      };
+
+      function unmountPrivateOffice() {
+        mount.replaceChildren();
+      }
+
+      function renderOfficeTab(container, tab) {
+        state.activeTab = tab;
+        const panel = document.createElement("div");
+
+        if (tab === "gabinete") {
+          const table = document.createElement("table");
+          table.innerHTML = `
+            <thead>
+              <tr><th>área</th><th>referente</th><th>estado</th></tr>
+            </thead>
+            <tbody>
+              ${state.gabinete.map(row => `
+                <tr>
+                  <td>${row.cargo}</td>
+                  <td>${row.persona}</td>
+                  <td>${row.estado}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          `;
+          panel.appendChild(table);
+        } else if (tab === "practicas") {
+          const table = document.createElement("table");
+          table.innerHTML = `
+            <thead>
+              <tr><th>cohorte</th><th>espacio</th><th>estado</th></tr>
+            </thead>
+            <tbody>
+              ${state.practicas.map(row => `
+                <tr>
+                  <td>${row.cohorte}</td>
+                  <td>${row.espacio}</td>
+                  <td>${row.estado}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          `;
+          panel.appendChild(table);
+        } else {
+          const list = document.createElement("table");
+          list.innerHTML = `
+            <thead>
+              <tr><th>fecha</th><th>tema</th><th>resolución / nota</th></tr>
+            </thead>
+            <tbody id="notes-tbody">
+              ${state.notes.map(n => `
+                <tr>
+                  <td>${n.fecha}</td>
+                  <td>${n.tema}</td>
+                  <td>${n.detalle}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          `;
+          panel.appendChild(list);
+
+          const form = document.createElement("form");
+          form.className = "form-row";
+          form.innerHTML = `
+            <input class="field" name="tema" type="text" placeholder="tema (ej. convenio, acta)" required />
+            <input class="field" name="detalle" type="text" placeholder="nota privada de presidencia" required />
+            <button class="btn btn-primary" type="submit">registrar</button>
+          `;
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fd = new FormData(form);
+            state.notes.unshift({
+              fecha: new Date().toISOString().slice(0, 10),
+              tema: String(fd.get("tema") || "").trim().toLowerCase(),
+              detalle: String(fd.get("detalle") || "").trim().toLowerCase()
+            });
+            mountPrivateOffice();
+          });
+          panel.appendChild(form);
+        }
+
+        container.replaceChildren(panel);
+      }
+
+      function mountPrivateOffice() {
+        if (state.role !== "presidencia") {
+          unmountPrivateOffice();
+          return;
+        }
+
+        const shell = document.createElement("section");
+        shell.className = "office-shell";
+        shell.id = "presidencia-office";
+
+        const head = document.createElement("div");
+        head.className = "office-head";
+        head.innerHTML = `
+          <div>
+            <div class="kicker">acceso restringido</div>
+            <h2 style="margin: 0;">oficina privada de presidencia</h2>
+            <p class="card-meta">montada únicamente para sesión activa de presidencia.</p>
+          </div>
+          <button type="button" class="btn" id="btn-lock-office">cerrar oficina</button>
+        `;
+
+        const kpis = document.createElement("div");
+        kpis.className = "kpi-row";
+        kpis.innerHTML = `
+          <div class="kpi"><div class="kpi-label">reforma estatutaria</div><div class="kpi-val">marzo 2027</div></div>
+          <div class="kpi"><div class="kpi-label">vacantes activas</div><div class="kpi-val">1</div></div>
+          <div class="kpi"><div class="kpi-label">notas registradas</div><div class="kpi-val">${state.notes.length}</div></div>
+        `;
+
+        const tabsWrap = document.createElement("div");
+        tabsWrap.className = "office-tabs";
+        const tabDefs = [
+          { id: "gabinete", label: "gabinete" },
+          { id: "practicas", label: "prácticas" },
+          { id: "resoluciones", label: "despacho y notas" }
+        ];
+
+        const content = document.createElement("div");
+
+        tabDefs.forEach(def => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab" + (state.activeTab === def.id ? " is-active" : "");
+          btn.textContent = def.label;
+          btn.addEventListener("click", () => {
+            tabsWrap.querySelectorAll(".tab").forEach(el => el.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            renderOfficeTab(content, def.id);
+          });
+          tabsWrap.appendChild(btn);
+        });
+
+        shell.append(head, kpis, tabsWrap, content);
+        mount.replaceChildren(shell);
+
+        shell.querySelector("#btn-lock-office").addEventListener("click", () => {
+          setSession("visitante");
+        });
+
+        renderOfficeTab(content, state.activeTab);
+      }
+
+      function syncChrome() {
+        const isPres = state.role === "presidencia";
+        roleBadge.textContent =
+          state.role === "visitante" ? "visitante público" :
+          state.role === "estudiante" ? "perfil: estudiante" :
+          state.role === "comision" ? "perfil: secretaría / comisión" :
+          "sesión: presidencia";
+
+        roleBadge.classList.toggle("is-presidencia", isPres);
+        btnAuth.textContent = state.role === "visitante" ? "ingresar" : "cambiar / salir";
+      }
+
+      function setSession(role) {
+        state.role = role;
+        try {
+          sessionStorage.setItem(STORAGE_KEY, role);
+        } catch (_) {}
+        syncChrome();
+        if (role === "presidencia") {
+          mountPrivateOffice();
+        } else {
+          unmountPrivateOffice();
+        }
+      }
+
+      authRole.addEventListener("change", () => {
+        presidenciaFields.hidden = authRole.value !== "presidencia";
+        authError.textContent = "";
+      });
+
+      btnAuth.addEventListener("click", () => {
+        authError.textContent = "";
+        authRole.value = state.role === "visitante" ? "estudiante" : state.role;
+        presidenciaFields.hidden = authRole.value !== "presidencia";
+        authPass.value = "";
+        dialog.showModal();
+      });
+
+      btnCancelAuth.addEventListener("click", () => dialog.close());
+
+      authForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const selected = authRole.value;
+        if (selected === "presidencia") {
+          const user = authUser.value.trim();
+          const pass = authPass.value;
+          if (user !== DEMO_PRESIDENCIA_USER || pass !== DEMO_PRESIDENCIA_PASS) {
+            authError.textContent = "credenciales de presidencia no válidas.";
+            return;
+          }
+        }
+        setSession(selected);
+        dialog.close();
+      });
+
+      // arranque: si no es presidencia, se garantiza desmontaje total
+      let saved = "visitante";
+      try {
+        saved = sessionStorage.getItem(STORAGE_KEY) || "visitante";
+      } catch (_) {}
+
+      setSession(saved === "presidencia" ? "presidencia" : (saved === "estudiante" || saved === "comision" ? saved : "visitante"));
+    })();
+  </script>
+</body>
+</html>
