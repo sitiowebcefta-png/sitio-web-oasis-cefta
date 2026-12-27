@@ -69,22 +69,6 @@
       color: #ffffff; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
       padding: 6px 15px; border-radius: 999px;
     }
-    .oqs-live-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 0.78rem; font-weight: 700; color: #ffffff;
-      background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
-      padding: 6px 14px; border-radius: 999px; text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .oqs-live-pill:hover { background: rgba(0,0,0,0.36); color: #ffffff; transform: translateY(-1px); }
-    .oqs-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
-    .oqs-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: oqs-pulse 2s infinite; }
-
-    @keyframes oqs-pulse {
-      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
-      70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
-      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-    }
 
     .oqs-hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
     .oqs-hero-sub { font-size: 1.14rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
@@ -395,10 +379,6 @@
       <div class="oqs-hero-inner">
         <div class="oqs-badges-row">
           <span class="oqs-badge" id="oqs-hero-badge">Gestión OASIS • CEFTA (UPC)</span>
-          <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="oqs-live-pill" id="oqs-office-link">
-            <span class="oqs-dot" id="oqs-office-dot"></span>
-            <span id="oqs-office-text">Oficina cerrada ahora</span>
-          </a>
         </div>
         <h1 id="oqs-hero-title">Conducción institucional • Fórmula Ejecutiva</h1>
         <p class="oqs-hero-sub" id="oqs-hero-sub">Representación gremial, compromiso, transparencia y comunidad activa</p>
@@ -509,17 +489,7 @@
             <div class="oqs-box-sub">
               <h4>Encabezado del Hero</h4>
               <div class="oqs-form-grid">
-                <div class="oqs-field"><label>Badge</label><input type="text" id="oqs-ed-badge" class="oqs-input"></div>
-                <div class="oqs-field">
-                  <label>Modo de oficina</label>
-                  <select id="oqs-ed-office-mode" class="oqs-select">
-                    <option value="auto">Automático (horario FTA)</option>
-                    <option value="soon">Grilla en definición</option>
-                    <option value="recess">Receso académico</option>
-                    <option value="open">Oficina abierta</option>
-                    <option value="closed">Oficina cerrada</option>
-                  </select>
-                </div>
+                <div class="oqs-field oqs-form-full"><label>Badge</label><input type="text" id="oqs-ed-badge" class="oqs-input"></div>
                 <div class="oqs-field oqs-form-full"><label>Título principal</label><input type="text" id="oqs-ed-hero-title" class="oqs-input"></div>
                 <div class="oqs-field oqs-form-full"><label>Subtítulo</label><input type="text" id="oqs-ed-hero-sub" class="oqs-input"></div>
                 <div class="oqs-field oqs-form-full"><label>Descripción (lead)</label><textarea id="oqs-ed-hero-lead" class="oqs-textarea"></textarea></div>
@@ -527,13 +497,9 @@
             </div>
             <div class="oqs-box-sub">
               <h4>Botones del Hero</h4>
-              <div class="oqs-form-grid">
-                <div class="oqs-field"><label>Botón 1 (texto)</label><input type="text" id="oqs-ed-b1-t" class="oqs-input"></div>
-                <div class="oqs-field"><label>Botón 1 (URL)</label><input type="text" id="oqs-ed-b1-u" class="oqs-input"></div>
-                <div class="oqs-field"><label>Botón 2 (texto)</label><input type="text" id="oqs-ed-b2-t" class="oqs-input"></div>
-                <div class="oqs-field"><label>Botón 2 (URL)</label><input type="text" id="oqs-ed-b2-u" class="oqs-input"></div>
-                <div class="oqs-field"><label>Botón 3 (texto)</label><input type="text" id="oqs-ed-b3-t" class="oqs-input"></div>
-                <div class="oqs-field"><label>Botón 3 (URL)</label><input type="text" id="oqs-ed-b3-u" class="oqs-input"></div>
+              <div class="oqs-form-grid" id="oqs-hero-btns-editor"></div>
+              <div style="margin-top:10px;">
+                <button type="button" class="oqs-btn oqs-btn-out-g oqs-btn-sm" id="oqs-add-hero-btn">+ Agregar botón</button>
               </div>
             </div>
             <button type="submit" class="oqs-btn oqs-btn-burgundy oqs-btn-sm">Guardar Hero y botones</button>
@@ -571,14 +537,10 @@
               </div>
             </div>
             <div class="oqs-box-sub">
-              <h4>3 Tarjetas de Compromisos</h4>
-              <div class="oqs-form-grid">
-                <div class="oqs-field"><label>Compromiso 1 título</label><input type="text" id="oqs-c1-t" class="oqs-input"></div>
-                <div class="oqs-field"><label>Compromiso 1 texto</label><input type="text" id="oqs-c1-d" class="oqs-input"></div>
-                <div class="oqs-field"><label>Compromiso 2 título</label><input type="text" id="oqs-c2-t" class="oqs-input"></div>
-                <div class="oqs-field"><label>Compromiso 2 texto</label><input type="text" id="oqs-c2-d" class="oqs-input"></div>
-                <div class="oqs-field"><label>Compromiso 3 título</label><input type="text" id="oqs-c3-t" class="oqs-input"></div>
-                <div class="oqs-field"><label>Compromiso 3 texto</label><input type="text" id="oqs-c3-d" class="oqs-input"></div>
+              <h4>Compromisos de gestión</h4>
+              <div id="oqs-commit-editor"></div>
+              <div style="margin-top:10px;">
+                <button type="button" class="oqs-btn oqs-btn-out-b oqs-btn-sm" id="oqs-add-commit">+ Agregar compromiso</button>
               </div>
             </div>
             <button type="submit" class="oqs-btn oqs-btn-green oqs-btn-sm">Guardar autoridades y compromisos</button>
@@ -796,8 +758,6 @@
       const DEFAULT_STATE = {
         hero: {
           badge: "Gestión OASIS • CEFTA (UPC)",
-          officeMode: "auto",
-          officeUrl: "https://oasiscefta.odoo.com/calendario-de-oficina",
           title: "Conducción institucional • Fórmula Ejecutiva",
           sub: "Representación gremial, compromiso, transparencia y comunidad activa",
           lead: "Conocé a las autoridades responsables de la representación general, la defensa de los derechos estudiantiles y la articulación operativa del gabinete del CEFTA para la gestión 2026-2027.",
@@ -990,28 +950,6 @@
         document.getElementById("oqs-hero-sub").textContent = h.sub || "";
         document.getElementById("oqs-hero-lead").textContent = h.lead || "";
 
-        const dot = document.getElementById("oqs-office-dot");
-        const txt = document.getElementById("oqs-office-text");
-        const link = document.getElementById("oqs-office-link");
-        if (h.officeUrl) link.href = h.officeUrl;
-
-        const mode = h.officeMode || "auto";
-        let isOpen = false;
-        let label = "Oficina cerrada ahora";
-        if (mode === "auto") {
-          const now = new Date();
-          const day = now.getDay();
-          const mins = now.getHours() * 60 + now.getMinutes();
-          isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-          label = isOpen ? "Oficina abierta ahora" : "Oficina cerrada ahora";
-        } else if (mode === "open") { isOpen = true; label = "Oficina abierta"; }
-        else if (mode === "closed") { label = "Oficina cerrada"; }
-        else if (mode === "recess") { label = "Receso académico"; }
-        else if (mode === "soon") { label = "Grilla en definición"; }
-
-        dot.classList.toggle("open", isOpen);
-        txt.textContent = label;
-
         const btnsWrap = document.getElementById("oqs-hero-btns");
         btnsWrap.replaceChildren();
         (h.btns || []).forEach(b => {
@@ -1062,7 +1000,7 @@
         const cGrid = document.getElementById("oqs-commit-grid");
         cGrid.replaceChildren();
         (state.compromisos || []).forEach((c, idx) => {
-          const isGreen = c.color === "green" || idx === 1;
+          const isGreen = c.color === "green" || (!c.color && idx % 2 === 1);
           const div = document.createElement("div");
           div.className = "oqs-commit-item" + (isGreen ? " green" : "");
           div.innerHTML = `
@@ -1226,11 +1164,86 @@
       const adminBackdrop = document.getElementById("oqs-admin-backdrop");
       const adminUser = document.getElementById("oqs-admin-user");
       const adminStatus = document.getElementById("oqs-admin-status");
+      const heroBtnsEditor = document.getElementById("oqs-hero-btns-editor");
+      const commitEditor = document.getElementById("oqs-commit-editor");
 
       const getMemberId = (s) => cd.getMemberId ? cd.getMemberId(s) : Number((s?.member || s?.user || s || {}).id ?? (s?.member || s?.user || s || {}).memberId ?? s?.memberId);
       const getMemberInfo = (s) => cd.getMemberInfo ? cd.getMemberInfo(s) : (s?.member || s?.user || s || null);
       const getPin = (s) => cd.getPin ? cd.getPin(s) : String(s?.pin || "").trim();
       const canEdit = (s) => cd.canEdit ? cd.canEdit(EXEC_IDS, s) : EXEC_IDS.has(getMemberId(s));
+
+      let draftHeroBtns = [];
+      let draftCommitments = [];
+
+      function renderHeroBtnEditor() {
+        heroBtnsEditor.replaceChildren();
+        draftHeroBtns.forEach((b, idx) => {
+          const box = document.createElement("div");
+          box.className = "oqs-form-full";
+          box.style.cssText = "display:grid; grid-template-columns:1fr 1fr auto auto; gap:8px; align-items:end; background:#fff; padding:10px; border:1px solid var(--oasis-border); border-radius:10px;";
+          box.innerHTML = `
+            <div class="oqs-field"><label>Botón ${idx + 1} texto</label><input type="text" class="oqs-input hb-text" value="${esc(b.text || "")}"></div>
+            <div class="oqs-field"><label>URL</label><input type="text" class="oqs-input hb-url" value="${esc(b.url || "")}"></div>
+            <div class="oqs-field">
+              <label>Estilo</label>
+              <select class="oqs-select hb-style">
+                <option value="green" ${b.style === "green" ? "selected" : ""}>Verde</option>
+                <option value="outline" ${b.style === "outline" ? "selected" : ""}>Borde</option>
+                <option value="soft" ${b.style === "soft" ? "selected" : ""}>Suave</option>
+              </select>
+            </div>
+            <button type="button" class="oqs-btn oqs-btn-danger oqs-btn-sm hb-del">✕</button>
+          `;
+          box.querySelector(".hb-del").addEventListener("click", () => {
+            syncDraftHeroBtnsFromDom();
+            draftHeroBtns.splice(idx, 1);
+            renderHeroBtnEditor();
+          });
+          heroBtnsEditor.appendChild(box);
+        });
+      }
+
+      function syncDraftHeroBtnsFromDom() {
+        draftHeroBtns = Array.from(heroBtnsEditor.children).map(box => ({
+          text: box.querySelector(".hb-text").value.trim(),
+          url: box.querySelector(".hb-url").value.trim(),
+          style: box.querySelector(".hb-style").value
+        }));
+      }
+
+      function renderCommitEditor() {
+        commitEditor.replaceChildren();
+        draftCommitments.forEach((c, idx) => {
+          const box = document.createElement("div");
+          box.style.cssText = "display:grid; grid-template-columns:1fr 1.6fr auto auto; gap:8px; align-items:end; background:#fff; padding:10px; border:1px solid var(--oasis-border); border-radius:10px; margin-bottom:8px;";
+          box.innerHTML = `
+            <div class="oqs-field"><label>Título ${idx + 1}</label><input type="text" class="oqs-input cm-title" value="${esc(c.title || "")}"></div>
+            <div class="oqs-field"><label>Texto</label><input type="text" class="oqs-input cm-desc" value="${esc(c.desc || "")}"></div>
+            <div class="oqs-field">
+              <label>Color</label>
+              <select class="oqs-select cm-color">
+                <option value="burgundy" ${c.color !== "green" ? "selected" : ""}>Bordó</option>
+                <option value="green" ${c.color === "green" ? "selected" : ""}>Verde</option>
+              </select>
+            </div>
+            <button type="button" class="oqs-btn oqs-btn-danger oqs-btn-sm cm-del">✕</button>
+          `;
+          box.querySelector(".cm-del").addEventListener("click", () => {
+            syncDraftCommitsFromDom();
+            draftCommitments.splice(idx, 1);
+            renderCommitEditor();
+          });
+          commitEditor.appendChild(box);
+        });
+      }
+
+      function syncDraftCommitsFromDom() {
+        draftCommitments = Array.from(commitEditor.children).map(box => ({
+          title: box.querySelector(".cm-title").value.trim(),
+          desc: box.querySelector(".cm-desc").value.trim(),
+          color: box.querySelector(".cm-color").value
+        }));
+      }
 
       function closeAdminModal() { adminBackdrop.classList.remove("show"); }
       function openAdminModal() {
@@ -1249,17 +1262,11 @@
       function fillEditorForms() {
         const h = state.hero;
         document.getElementById("oqs-ed-badge").value = h.badge || "";
-        document.getElementById("oqs-ed-office-mode").value = h.officeMode || "auto";
         document.getElementById("oqs-ed-hero-title").value = h.title || "";
         document.getElementById("oqs-ed-hero-sub").value = h.sub || "";
         document.getElementById("oqs-ed-hero-lead").value = h.lead || "";
-        const b = h.btns || [];
-        document.getElementById("oqs-ed-b1-t").value = b[0]?.text || "";
-        document.getElementById("oqs-ed-b1-u").value = b[0]?.url || "";
-        document.getElementById("oqs-ed-b2-t").value = b[1]?.text || "";
-        document.getElementById("oqs-ed-b2-u").value = b[1]?.url || "";
-        document.getElementById("oqs-ed-b3-t").value = b[2]?.text || "";
-        document.getElementById("oqs-ed-b3-u").value = b[2]?.url || "";
+        draftHeroBtns = (h.btns || []).map(b => ({ ...b }));
+        renderHeroBtnEditor();
 
         const sh = state.sectionHead;
         document.getElementById("oqs-ed-sec-eyebrow").value = sh.eyebrow || "";
@@ -1282,13 +1289,8 @@
         document.getElementById("oqs-s-desc").value = sg.desc || "";
         document.getElementById("oqs-s-funcs").value = (sg.funcs || []).join("\n");
 
-        const c = state.compromisos || [];
-        document.getElementById("oqs-c1-t").value = c[0]?.title || "";
-        document.getElementById("oqs-c1-d").value = c[0]?.desc || "";
-        document.getElementById("oqs-c2-t").value = c[1]?.title || "";
-        document.getElementById("oqs-c2-d").value = c[1]?.desc || "";
-        document.getElementById("oqs-c3-t").value = c[2]?.title || "";
-        document.getElementById("oqs-c3-d").value = c[2]?.desc || "";
+        draftCommitments = (state.compromisos || []).map(c => ({ ...c }));
+        renderCommitEditor();
 
         document.getElementById("oqs-aviso-activo").checked = Boolean(state.aviso?.activo);
         document.getElementById("oqs-aviso-texto").value = state.aviso?.texto || "";
@@ -1302,6 +1304,18 @@
         document.getElementById("oqs-co-canal").value = co.canal || "";
         document.getElementById("oqs-co-ig").value = co.instagram || "";
       }
+
+      document.getElementById("oqs-add-hero-btn").addEventListener("click", () => {
+        syncDraftHeroBtnsFromDom();
+        draftHeroBtns.push({ text: "Nuevo botón", url: "#", style: "soft" });
+        renderHeroBtnEditor();
+      });
+
+      document.getElementById("oqs-add-commit").addEventListener("click", () => {
+        syncDraftCommitsFromDom();
+        draftCommitments.push({ title: "Nuevo compromiso", desc: "", color: "green" });
+        renderCommitEditor();
+      });
 
       function buildAdminRow(label, onEdit, onDel) {
         const row = document.createElement("div");
@@ -1452,18 +1466,17 @@
 
       document.getElementById("oqs-form-hero").addEventListener("submit", (e) => {
         e.preventDefault();
+        syncDraftHeroBtnsFromDom();
         state.hero = {
           ...state.hero,
           badge: document.getElementById("oqs-ed-badge").value.trim(),
-          officeMode: document.getElementById("oqs-ed-office-mode").value,
           title: document.getElementById("oqs-ed-hero-title").value.trim(),
           sub: document.getElementById("oqs-ed-hero-sub").value.trim(),
           lead: document.getElementById("oqs-ed-hero-lead").value.trim(),
-          btns: [
-            { text: document.getElementById("oqs-ed-b1-t").value.trim(), url: normalizeBuzonUrl(document.getElementById("oqs-ed-b1-u").value.trim()), style: "green" },
-            { text: document.getElementById("oqs-ed-b2-t").value.trim(), url: document.getElementById("oqs-ed-b2-u").value.trim(), style: "outline" },
-            { text: document.getElementById("oqs-ed-b3-t").value.trim(), url: document.getElementById("oqs-ed-b3-u").value.trim(), style: "soft" }
-          ]
+          btns: draftHeroBtns.filter(b => b.text).map(b => ({
+            ...b,
+            url: /buz[oó]n/i.test(b.text) ? normalizeBuzonUrl(b.url) : b.url
+          }))
         };
         renderHero();
         persistFormula("save_formula");
@@ -1471,6 +1484,7 @@
 
       document.getElementById("oqs-form-autoridades").addEventListener("submit", (e) => {
         e.preventDefault();
+        syncDraftCommitsFromDom();
         state.sectionHead = {
           eyebrow: document.getElementById("oqs-ed-sec-eyebrow").value.trim(),
           title: document.getElementById("oqs-ed-sec-title").value.trim(),
@@ -1494,11 +1508,7 @@
             funcs: document.getElementById("oqs-s-funcs").value.split("\n").map(s => s.trim()).filter(Boolean)
           }
         };
-        state.compromisos = [
-          { title: document.getElementById("oqs-c1-t").value.trim(), desc: document.getElementById("oqs-c1-d").value.trim(), color: "burgundy" },
-          { title: document.getElementById("oqs-c2-t").value.trim(), desc: document.getElementById("oqs-c2-d").value.trim(), color: "green" },
-          { title: document.getElementById("oqs-c3-t").value.trim(), desc: document.getElementById("oqs-c3-d").value.trim(), color: "burgundy" }
-        ];
+        state.compromisos = draftCommitments.filter(c => c.title || c.desc);
         renderAutoridades();
         persistFormula("save_formula");
       });
