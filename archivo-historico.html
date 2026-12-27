@@ -5,6 +5,7 @@
     --burgundy-dark: #5c0912;
     --emerald: #0d6355;
     --emerald-dark: #094a3f;
+    --amber: #b45309;
     --bg: #f7f7f8;
     --surface: #ffffff;
     --border: #e3e5e9;
@@ -42,18 +43,19 @@
   .oasis-archivo-hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; margin: 0 0 12px; color: #fff; }
   .oasis-archivo-hero p.lead {
     font-size: 1.02rem; color: rgba(255,255,255,0.92);
-    max-width: 780px; margin: 0 auto 20px; line-height: 1.55;
+    max-width: 820px; margin: 0 auto 20px; line-height: 1.55;
   }
 
   .oasis-archivo-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
   .oasis-archivo-wave svg { display: block; width: 100%; height: 66px; }
 
-  .oasis-archivo-main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+  .oasis-archivo-main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 88px; text-align: left; }
 
   .oasis-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
   .oasis-filter-btn {
     padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
     background: var(--surface); color: var(--muted); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    transition: all 0.15s ease;
   }
   .oasis-filter-btn.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
 
@@ -63,6 +65,7 @@
     border-radius: 16px; padding: 20px 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
   }
   .oasis-hito[data-stage="upc"] { border-left-color: var(--emerald); }
+  .oasis-hito[data-stage="centros"] { border-left-color: var(--amber); }
   .oasis-hito-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
   .oasis-year {
     background: #fdf2f3; color: var(--burgundy); border: 1px solid #f3c6cc;
@@ -71,16 +74,95 @@
   .oasis-hito[data-stage="upc"] .oasis-year {
     background: #ecfdf5; color: var(--emerald); border-color: #a7f3d0;
   }
+  .oasis-hito[data-stage="centros"] .oasis-year {
+    background: #fffbeb; color: var(--amber); border-color: #fde68a;
+  }
   .oasis-hito h3 { margin: 0; font-size: 1.08rem; font-weight: 800; }
   .oasis-hito p { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+  /* BOTÓN FLOTANTE */
+  .oarc-fab {
+    position: fixed; right: 22px; bottom: 22px; z-index: 9990;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 18px; border-radius: 999px; border: 0;
+    background: var(--burgundy); color: #fff; font-weight: 800; font-size: 0.88rem;
+    box-shadow: 0 12px 28px rgba(92,9,18,0.34); cursor: pointer;
+    transition: transform 0.16s ease, background 0.16s ease;
+  }
+  .oarc-fab:hover { background: var(--burgundy-dark); transform: translateY(-2px); }
+
+  /* MODAL FLOTANTE DE EDICIÓN */
+  .oarc-modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 9999;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .oarc-modal-bg.open { display: flex; }
+  .oarc-modal {
+    background: #fff; color: var(--text); width: 100%; max-width: 920px; max-height: 90vh;
+    overflow-y: auto; border-radius: 20px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  }
+  .oarc-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .oarc-modal h3 { margin: 0; font-size: 1.28rem; }
+  .oarc-session-pill {
+    font-size: 0.82rem; color: var(--emerald); background: #ecfdf5; border: 1px solid #a7f3d0;
+    padding: 8px 12px; border-radius: 10px; margin-bottom: 14px; font-weight: 700;
+  }
+  .oarc-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .oarc-tab {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff;
+    font-size: 0.85rem; font-weight: 700; color: #4b5563; cursor: pointer;
+  }
+  .oarc-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .oarc-panel { display: none; }
+  .oarc-panel.active { display: block; }
+
+  .oarc-card {
+    border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px; margin-bottom: 12px; background: #f9fafb;
+  }
+  .oarc-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .oarc-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .oarc-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .oarc-field { margin-bottom: 10px; }
+  .oarc-field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: #374151; }
+  .oarc-field input, .oarc-field select, .oarc-field textarea {
+    width: 100%; padding: 8px 11px; border: 1px solid #d1d5db; border-radius: 9px;
+    font-family: inherit; font-size: 0.86rem; background: #fff;
+  }
+  .oarc-field textarea { min-height: 72px; resize: vertical; }
+
+  .oarc-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 10px; font-weight: 700; padding: 8px 14px; font-size: 0.84rem;
+    border: 1.5px solid transparent; cursor: pointer;
+  }
+  .oarc-btn-green { background: var(--emerald); color: #fff; }
+  .oarc-btn-out { background: #fff; border-color: var(--burgundy); color: var(--burgundy); }
+  .oarc-mini { padding: 5px 10px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+  .oarc-mini.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+
+  .oarc-footer {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid #e5e7eb;
+  }
+
+  .oarc-toast {
+    position: fixed; bottom: 82px; right: 22px; z-index: 10005;
+    background: #1a1a1a; color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+  }
+  .oarc-toast.show { opacity: 1; }
+
+  @media (max-width: 760px) {
+    .oarc-grid-2, .oarc-grid-3 { grid-template-columns: 1fr; }
+  }
 </style>
 
 <div class="oasis-archivo-wrap">
   <section class="oasis-archivo-hero">
-    <span class="oasis-archivo-badge">🏛️ Memoria Institucional • CEFTA OASIS</span>
-    <h1>Archivo Histórico de la FTA</h1>
-    <p class="lead">
-      Línea de tiempo de la Facultad de Turismo y Ambiente "Marcelo Montes Pacheco" (UPC).
+    <span class="oasis-archivo-badge" id="arc-badge">🏛️ Memoria Institucional • CEFTA OASIS</span>
+    <h1 id="arc-title">Archivo Histórico de la FTA y Centros de Estudiantes</h1>
+    <p class="lead" id="arc-lead">
+      Línea de tiempo de la Facultad de Turismo y Ambiente "Marcelo Montes Pacheco" (UPC) y memoria histórica de los Centros de Estudiantes de la facultad.
     </p>
   </section>
 
@@ -92,59 +174,294 @@
 
   <div class="oasis-archivo-main">
     <div class="oasis-filters" id="archivo-filters">
-      <button type="button" class="oasis-filter-btn active" data-filter="all">Todos los hitos</button>
-      <button type="button" class="oasis-filter-btn" data-filter="origenes">Orígenes y evolución</button>
-      <button type="button" class="oasis-filter-btn" data-filter="upc">Universidad y normalización</button>
+      <button type="button" class="oasis-filter-btn active" data-filter="all" id="arc-f-all">Todos los hitos</button>
+      <button type="button" class="oasis-filter-btn" data-filter="origenes" id="arc-f-origenes">Orígenes y evolución</button>
+      <button type="button" class="oasis-filter-btn" data-filter="upc" id="arc-f-upc">Universidad y normalización</button>
+      <button type="button" class="oasis-filter-btn" data-filter="centros" id="arc-f-centros">Centros de estudiantes</button>
     </div>
 
-    <div class="oasis-timeline" id="archivo-timeline">
-      <article class="oasis-hito" data-stage="origenes">
-        <div class="oasis-hito-top"><span class="oasis-year">1959</span><h3>Fundación de la Escuela de Turismo</h3></div>
-        <p>El 9 de junio de 1959, Marcelo Montes Pacheco impulsa en Córdoba la primera escuela de turismo del país y de la región, con primeros pasos en la Terminal de Ómnibus.</p>
-      </article>
-      <article class="oasis-hito" data-stage="origenes">
-        <div class="oasis-hito-top"><span class="oasis-year">1967–1968</span><h3>Especialización y transferencia educativa</h3></div>
-        <p>Se amplía la formación hacia turismo y hotelería (1967) y la escuela pasa a la órbita del Ministerio de Educación mediante el Decreto 5618 (1968).</p>
-      </article>
-      <article class="oasis-hito" data-stage="origenes">
-        <div class="oasis-hito-top"><span class="oasis-year">1976–2007</span><h3>Consolidación de tecnicaturas superiores</h3></div>
-        <p>Etapas sucesivas de planes de estudio y ampliación de la oferta en turismo, hotelería, viajes y producción gastronómica.</p>
-      </article>
-      <article class="oasis-hito" data-stage="upc">
-        <div class="oasis-hito-top"><span class="oasis-year">2007</span><h3>Creación de la UPC</h3></div>
-        <p>La Ley Provincial N.º 9.375 crea la Universidad Provincial de Córdoba a partir de la fusión de instituciones históricas, incluida la Escuela Superior de Turismo y Hotelería "Marcelo Montes Pacheco".</p>
-      </article>
-      <article class="oasis-hito" data-stage="upc">
-        <div class="oasis-hito-top"><span class="oasis-year">2013–2020</span><h3>Facultad, Guardaparque y grado universitario</h3></div>
-        <p>Se lanza el Ciclo de Complementación Curricular de Licenciatura en Turismo (2013), se crea Guardaparque (2015) y las tecnicaturas pasan a ser carreras universitarias (2020).</p>
-      </article>
-      <article class="oasis-hito" data-stage="upc">
-        <div class="oasis-hito-top"><span class="oasis-year">2014–2015</span><h3>Acreditación y validez nacional</h3></div>
-        <p>Tras el dictamen favorable de CONEAU (2014), el Decreto N.º 1.891/15 otorga el reconocimiento oficial a la UPC para emitir títulos con validez nacional.</p>
-      </article>
-      <article class="oasis-hito" data-stage="upc">
-        <div class="oasis-hito-top"><span class="oasis-year">2024–2026</span><h3>Crecimiento y normalización institucional</h3></div>
-        <p>Ampliación de espacios como el Rincón del Fuego, Laboratorio y Banco de Semillas y Recuperación del Bosque Nativo; en agosto de 2026 culmina la normalización con las primeras elecciones de autoridades decanales, rectorales y claustros.</p>
-      </article>
+    <div class="oasis-timeline" id="archivo-timeline"></div>
+  </div>
+
+  <button type="button" class="oarc-fab" id="oarc-fab" aria-label="Editar archivo histórico">✏️ Editar archivo</button>
+
+  <div class="oarc-modal-bg" id="oarc-modal-bg">
+    <div class="oarc-modal">
+      <div class="oarc-modal-head">
+        <h3>Panel flotante • Editar Archivo Histórico</h3>
+        <button type="button" class="oarc-mini" id="oarc-close-x" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="oarc-session-pill" id="oarc-session-pill">Modo edición local / portal</div>
+
+      <div class="oarc-tabs">
+        <button type="button" class="oarc-tab active" data-tab="hitos">Hitos y centros de estudiantes</button>
+        <button type="button" class="oarc-tab" data-tab="textos">Portada y filtros</button>
+      </div>
+
+      <div class="oarc-panel active" id="oarc-panel-hitos">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <span style="font-size:0.84rem; color:#4b5563;">Agregá, reordená o editá hitos de la facultad y de los centros de estudiantes.</span>
+          <button type="button" class="oarc-btn oarc-btn-green" id="oarc-add-hito">+ Nuevo hito</button>
+        </div>
+        <div id="oarc-hitos-list"></div>
+      </div>
+
+      <div class="oarc-panel" id="oarc-panel-textos">
+        <div class="oarc-card">
+          <div class="oarc-field"><label>Badge superior</label><input type="text" data-pg="badge"></div>
+          <div class="oarc-field"><label>Título principal (H1)</label><input type="text" data-pg="title"></div>
+          <div class="oarc-field"><label>Bajada / descripción</label><textarea data-pg="lead"></textarea></div>
+          <div class="oarc-grid-2">
+            <div class="oarc-field"><label>Filtro: Todos</label><input type="text" data-pg="filterAll"></div>
+            <div class="oarc-field"><label>Filtro: Orígenes</label><input type="text" data-pg="filterOrigenes"></div>
+            <div class="oarc-field"><label>Filtro: UPC</label><input type="text" data-pg="filterUpc"></div>
+            <div class="oarc-field"><label>Filtro: Centros de estudiantes</label><input type="text" data-pg="filterCentros"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="oarc-footer">
+        <button type="button" class="oarc-btn oarc-btn-out" id="oarc-cancel">Cancelar</button>
+        <button type="button" class="oarc-btn oarc-btn-green" id="oarc-save">Guardar cambios</button>
+      </div>
     </div>
   </div>
+
+  <div class="oarc-toast" id="oarc-toast">Guardado</div>
 </div>
 
-<script>
-  (function () {
-    const btns = [...document.querySelectorAll("#archivo-filters .oasis-filter-btn")];
-    const items = [...document.querySelectorAll("#archivo-timeline .oasis-hito")];
-    btns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        btns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const f = btn.dataset.filter;
-        items.forEach(it => {
-          it.style.display = (f === "all" || it.dataset.stage === f) ? "" : "none";
-        });
-      });
-    });
-  })();
-</script>
 <div id="oasis-footer-slot"></div>
 <script src="layout.js"></script>
+<script>
+  (function () {
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const STORAGE_KEY = "oasis_archivo_historico_v1";
+
+    const DEFAULT_META = {
+      badge: "🏛️ Memoria Institucional • CEFTA OASIS",
+      title: "Archivo Histórico de la FTA y Centros de Estudiantes",
+      lead: 'Línea de tiempo de la Facultad de Turismo y Ambiente "Marcelo Montes Pacheco" (UPC) y memoria histórica de los Centros de Estudiantes de la facultad.',
+      filterAll: "Todos los hitos",
+      filterOrigenes: "Orígenes y evolución",
+      filterUpc: "Universidad y normalización",
+      filterCentros: "Centros de estudiantes"
+    };
+
+    const DEFAULT_HITOS = [
+      { stage: "origenes", year: "1959", title: "Fundación de la Escuela de Turismo", desc: "El 9 de junio de 1959, Marcelo Montes Pacheco impulsa en Córdoba la primera escuela de turismo del país y de la región, con primeros pasos en la Terminal de Ómnibus." },
+      { stage: "origenes", year: "1967–1968", title: "Especialización y transferencia educativa", desc: "Se amplía la formación hacia turismo y hotelería (1967) y la escuela pasa a la órbita del Ministerio de Educación mediante el Decreto 5618 (1968)." },
+      { stage: "origenes", year: "1976–2007", title: "Consolidación de tecnicaturas superiores", desc: "Etapas sucesivas de planes de estudio y ampliación de la oferta en turismo, hotelería, viajes y producción gastronómica." },
+      { stage: "upc", year: "2007", title: "Creación de la UPC", desc: 'La Ley Provincial N.º 9.375 crea la Universidad Provincial de Córdoba a partir de la fusión de instituciones históricas, incluida la Escuela Superior de Turismo y Hotelería "Marcelo Montes Pacheco".' },
+      { stage: "upc", year: "2013–2020", title: "Facultad, Guardaparque y grado universitario", desc: "Se lanza el Ciclo de Complementación Curricular de Licenciatura en Turismo (2013), se crea Guardaparque (2015) y las tecnicaturas pasan a ser carreras universitarias (2020)." },
+      { stage: "upc", year: "2014–2015", title: "Acreditación y validez nacional", desc: "Tras el dictamen favorable de CONEAU (2014), el Decreto N.º 1.891/15 otorga el reconocimiento oficial a la UPC para emitir títulos con validez nacional." },
+      { stage: "upc", year: "2024–2026", title: "Crecimiento y normalización institucional", desc: "Ampliación de espacios como el Rincón del Fuego, Laboratorio y Banco de Semillas y Recuperación del Bosque Nativo; en agosto de 2026 culmina la normalización con las primeras elecciones de autoridades decanales, rectorales y claustros." },
+      { stage: "centros", year: "Memoria CEFTA", title: "Historia de los Centros de Estudiantes de la FTA", desc: "Espacio reservado para documentar las conducciones, listas, asambleas y gestiones estudiantiles de la facultad (editable desde el panel flotante)." }
+    ];
+
+    let meta = { ...DEFAULT_META };
+    let hitos = DEFAULT_HITOS.map(h => ({ ...h }));
+    let draftMeta = {};
+    let draftHitos = [];
+    let currentFilter = "all";
+
+    const toastEl = document.getElementById("oarc-toast");
+    let toastTimer;
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getSession() {
+      if (window.oasisCD && typeof window.oasisCD.getSession === "function") {
+        const s = window.oasisCD.getSession();
+        const memberId = Number(s?.member?.id);
+        const pin = String(s?.pin || "").trim();
+        if (Number.isFinite(memberId) && memberId > 0 && pin) {
+          return { memberId, pin, name: s.member?.name || "" };
+        }
+      }
+      return null;
+    }
+
+    function renderAll() {
+      document.getElementById("arc-badge").textContent = meta.badge || DEFAULT_META.badge;
+      document.getElementById("arc-title").textContent = meta.title || DEFAULT_META.title;
+      document.getElementById("arc-lead").textContent = meta.lead || DEFAULT_META.lead;
+      document.getElementById("arc-f-all").textContent = meta.filterAll || DEFAULT_META.filterAll;
+      document.getElementById("arc-f-origenes").textContent = meta.filterOrigenes || DEFAULT_META.filterOrigenes;
+      document.getElementById("arc-f-upc").textContent = meta.filterUpc || DEFAULT_META.filterUpc;
+      document.getElementById("arc-f-centros").textContent = meta.filterCentros || DEFAULT_META.filterCentros;
+
+      const tl = document.getElementById("archivo-timeline");
+      const visible = hitos.filter(h => currentFilter === "all" || h.stage === currentFilter);
+      tl.innerHTML = visible.length
+        ? visible.map(h => `
+            <article class="oasis-hito" data-stage="${esc(h.stage || "origenes")}">
+              <div class="oasis-hito-top"><span class="oasis-year">${esc(h.year)}</span><h3>${esc(h.title)}</h3></div>
+              <p>${esc(h.desc)}</p>
+            </article>
+          `).join("")
+        : `<p style="color:var(--muted);">No hay hitos en este filtro.</p>`;
+    }
+
+    // Filtros
+    document.querySelectorAll("#archivo-filters .oasis-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#archivo-filters .oasis-filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
+    // Modal flotante
+    const modalBg = document.getElementById("oarc-modal-bg");
+
+    function renderEditorHitos() {
+      const box = document.getElementById("oarc-hitos-list");
+      box.innerHTML = draftHitos.map((h, i) => `
+        <div class="oarc-card" data-idx="${i}">
+          <div class="oarc-card-top">
+            <strong>Hito #${i + 1}</strong>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="oarc-mini h-up" ${i === 0 ? "disabled" : ""}>↑</button>
+              <button type="button" class="oarc-mini h-down" ${i === draftHitos.length - 1 ? "disabled" : ""}>↓</button>
+              <button type="button" class="oarc-mini danger h-del">Eliminar</button>
+            </div>
+          </div>
+          <div class="oarc-grid-3">
+            <div class="oarc-field">
+              <label>Etapa</label>
+              <select class="h-stage">
+                <option value="origenes" ${h.stage === "origenes" ? "selected" : ""}>Orígenes y evolución</option>
+                <option value="upc" ${h.stage === "upc" ? "selected" : ""}>Universidad y normalización</option>
+                <option value="centros" ${h.stage === "centros" ? "selected" : ""}>Centros de estudiantes</option>
+              </select>
+            </div>
+            <div class="oarc-field"><label>Año / Período</label><input type="text" class="h-year" value="${esc(h.year)}"></div>
+            <div class="oarc-field"><label>Título</label><input type="text" class="h-title" value="${esc(h.title)}"></div>
+          </div>
+          <div class="oarc-field"><label>Descripción</label><textarea class="h-desc">${esc(h.desc)}</textarea></div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".oarc-card").forEach(card => {
+        const i = Number(card.dataset.idx);
+        card.querySelector(".h-stage").onchange = e => { draftHitos[i].stage = e.target.value; };
+        card.querySelector(".h-year").oninput = e => { draftHitos[i].year = e.target.value; };
+        card.querySelector(".h-title").oninput = e => { draftHitos[i].title = e.target.value; };
+        card.querySelector(".h-desc").oninput = e => { draftHitos[i].desc = e.target.value; };
+        card.querySelector(".h-up")?.addEventListener("click", () => {
+          if (i === 0) return;
+          [draftHitos[i - 1], draftHitos[i]] = [draftHitos[i], draftHitos[i - 1]];
+          renderEditorHitos();
+        });
+        card.querySelector(".h-down")?.addEventListener("click", () => {
+          if (i >= draftHitos.length - 1) return;
+          [draftHitos[i + 1], draftHitos[i]] = [draftHitos[i], draftHitos[i + 1]];
+          renderEditorHitos();
+        });
+        card.querySelector(".h-del")?.addEventListener("click", () => {
+          draftHitos.splice(i, 1);
+          renderEditorHitos();
+        });
+      });
+    }
+
+    function renderEditorMeta() {
+      document.querySelectorAll("#oarc-panel-textos [data-pg]").forEach(el => {
+        const k = el.dataset.pg;
+        el.value = draftMeta[k] || "";
+        el.oninput = () => { draftMeta[k] = el.value; };
+      });
+    }
+
+    function openModal() {
+      const sess = getSession();
+      document.getElementById("oarc-session-pill").textContent = sess
+        ? `Sesión activa: ${sess.name || "#" + sess.memberId} (guarda local y en portal)`
+        : "Edición activa (se guarda en este navegador; iniciá sesión en el menú para sincronizar)";
+      draftMeta = { ...meta };
+      draftHitos = hitos.map(h => ({ ...h }));
+      renderEditorHitos();
+      renderEditorMeta();
+      modalBg.classList.add("open");
+    }
+
+    document.getElementById("oarc-fab").addEventListener("click", openModal);
+    document.getElementById("oarc-close-x").addEventListener("click", () => modalBg.classList.remove("open"));
+    document.getElementById("oarc-cancel").addEventListener("click", () => modalBg.classList.remove("open"));
+
+    document.querySelectorAll(".oarc-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".oarc-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".oarc-panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("oarc-panel-" + tab.dataset.tab)?.classList.add("active");
+      });
+    });
+
+    document.getElementById("oarc-add-hito").addEventListener("click", () => {
+      draftHitos.push({ stage: "centros", year: "", title: "", desc: "" });
+      renderEditorHitos();
+    });
+
+    document.getElementById("oarc-save").addEventListener("click", async () => {
+      meta = { ...DEFAULT_META, ...draftMeta };
+      hitos = draftHitos.filter(h => (h.title || h.desc || h.year).trim());
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ meta, hitos })); } catch (_) {}
+      renderAll();
+      modalBg.classList.remove("open");
+
+      const sess = getSession();
+      if (sess) {
+        try {
+          const r = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "save_archivo_historico",
+              memberId: sess.memberId,
+              pin: sess.pin,
+              data: { meta, hitos }
+            })
+          });
+          const j = await r.json();
+          if (j?.ok) return showToast("Guardado y sincronizado");
+        } catch (_) {}
+      }
+      showToast("Cambios guardados");
+    });
+
+    async function loadData() {
+      try {
+        const localRaw = localStorage.getItem(STORAGE_KEY);
+        if (localRaw) {
+          const parsed = JSON.parse(localRaw);
+          if (parsed?.meta) meta = { ...DEFAULT_META, ...parsed.meta };
+          if (Array.isArray(parsed?.hitos) && parsed.hitos.length) hitos = parsed.hitos;
+        }
+      } catch (_) {}
+
+      try {
+        const r = await fetch(`${API_URL}?module=archivo_historico&_ts=${Date.now()}`, { cache: "no-store" });
+        const j = await r.json();
+        if (j?.ok && j?.data) {
+          if (j.data.meta) meta = { ...DEFAULT_META, ...j.data.meta };
+          if (Array.isArray(j.data.hitos) && j.data.hitos.length) hitos = j.data.hitos;
+        }
+      } catch (_) {}
+      renderAll();
+    }
+
+    renderAll();
+    loadData();
+  })();
+</script>
