@@ -230,7 +230,6 @@
     .ohf-sec-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.88rem; font-weight: 700; color: var(--oasis-burgundy); text-decoration: none; }
     .ohf-sec-link.green { color: var(--oasis-green); }
 
-    /* Modales flotantes */
     .ohf-modal-backdrop {
       display: none; position: fixed; inset: 0;
       background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
@@ -327,7 +326,6 @@
     .ohf-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .ohf-hidden { display: none !important; }
 
-    /* Panel flotante de edición total */
     .ofe-backdrop {
       display: none; position: fixed; inset: 0;
       background: rgba(15, 17, 21, 0.78); backdrop-filter: blur(4px);
@@ -604,7 +602,7 @@
             <p class="ohf-subtitle" id="ohf-feria-desc"></p>
             <div class="ohf-tags" id="ohf-feria-tags"></div>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a id="ohf-feria-link" href="#" class="ohf-btn ohf-btn-burgundy"></a>
+              <a id="ohf-feria-link" href="#" target="_blank" rel="noopener noreferrer" class="ohf-btn ohf-btn-burgundy"></a>
               <a href="feria-emprendedora.html" class="ohf-btn ohf-btn-out-g">Ver catálogo de feriantes →</a>
             </div>
           </div>
@@ -704,7 +702,7 @@
   </main>
 
   <div id="oasis-footer-slot"></div>
-  <script src="layout.js" defer></script>
+  <script src="layout.js"></script>
   <script>
     (function () {
       const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
@@ -875,6 +873,15 @@
         }
       };
 
+      const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      function safeUrl(u, fallback = "#") {
+        const val = String(u || "").trim();
+        if (!val) return fallback;
+        if (val.startsWith("#") || val.startsWith("/") || val.endsWith(".html")) return val;
+        if (/^(https?:|mailto:)/i.test(val)) return val;
+        return fallback;
+      }
+
       function mergeState(base, incoming) {
         const out = JSON.parse(JSON.stringify(base));
         if (!incoming || typeof incoming !== "object") return out;
@@ -899,7 +906,6 @@
       let becDone = [];
       try { becDone = JSON.parse(localStorage.getItem(BEC_STORAGE_KEY) || "[]"); } catch (_) {}
 
-      const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       const toast = document.getElementById("ohf-toast");
       let tTimer;
       function showToast(msg) {
@@ -1066,8 +1072,9 @@
       function renderActionBtn(text, url, cls) {
         if (isEstatutoUrl(url)) return `<button type="button" class="ohf-btn ${cls}" data-open-estatuto="">${esc(text)}</button>`;
         if (isBecUrl(url)) return `<button type="button" class="ohf-btn ${cls}" data-open-bec="">${esc(text)}</button>`;
-        const isExt = /^https?:\/\//i.test(url || "");
-        return `<a href="${esc(url)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ""} class="ohf-btn ${cls}">${esc(text)}</a>`;
+        const safe = safeUrl(url);
+        const isExt = /^https?:\/\//i.test(safe);
+        return `<a href="${esc(safe)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ""} class="ohf-btn ${cls}">${esc(text)}</a>`;
       }
 
       function applyServiceFilters() {
@@ -1084,7 +1091,7 @@
       function renderPublic() {
         const h = state.hero;
         const sec = state.sections || DEFAULT_STATE.sections;
-        document.getElementById("ohf-hero-logo").src = h.logo;
+        document.getElementById("ohf-hero-logo").src = safeUrl(h.logo, DEFAULT_STATE.hero.logo);
         document.getElementById("ohf-hero-badge").textContent = h.badge;
         document.getElementById("ohf-hero-title").textContent = h.title;
         document.getElementById("ohf-hero-sub").textContent = h.sub;
@@ -1099,7 +1106,7 @@
           document.getElementById("ohf-alert-tag").textContent = state.alert.tag || "Aviso";
           document.getElementById("ohf-alert-text").textContent = state.alert.text;
           const al = document.getElementById("ohf-alert-link");
-          al.href = state.alert.link || "#";
+          al.href = safeUrl(state.alert.link);
           al.style.display = state.alert.link ? "inline-flex" : "none";
           b.classList.add("show");
         } else { b.classList.remove("show"); }
@@ -1126,7 +1133,7 @@
         document.getElementById("ohf-feria-desc").textContent = f.desc;
         document.getElementById("ohf-feria-tags").innerHTML = String(f.tags || "").split(",").map(t => t.trim()).filter(Boolean).map(t => `<span class="ohf-tag">${esc(t)}</span>`).join("");
         document.getElementById("ohf-feria-link").textContent = f.btnText;
-        document.getElementById("ohf-feria-link").href = f.link;
+        document.getElementById("ohf-feria-link").href = safeUrl(f.link);
         document.getElementById("ohf-feria-side-title").textContent = f.sideTitle;
         document.getElementById("ohf-feria-side-text").textContent = f.sideText;
         document.getElementById("ohf-feria-place").textContent = f.place;
@@ -1138,7 +1145,7 @@
         document.getElementById("ohf-formula-grid").innerHTML = (state.formula || []).map(p => `
           <article class="ohf-profile ohf-reveal ${p.color === "green" ? "green" : ""}">
             <div class="ohf-profile-top">
-              <img class="ohf-avatar" src="${esc(p.img)}" alt="${esc(p.name)}" width="112" height="112" loading="lazy">
+              <img class="ohf-avatar" src="${esc(safeUrl(p.img))}" alt="${esc(p.name)}" width="112" height="112" loading="lazy">
               <div><span class="ohf-pill">${esc(p.pill)}</span><h3 style="margin:0 0 4px 0; font-size:1.3rem;">${esc(p.name)}</h3><p style="margin:0; font-weight:700; color:${p.color === "green" ? "var(--oasis-green)" : "var(--oasis-burgundy)"}; font-size:0.94rem;">${esc(p.role)}</p></div>
             </div>
             <p class="ohf-subtitle" style="font-size:0.9rem;">${esc(p.desc)}</p>
@@ -1164,7 +1171,7 @@
         document.getElementById("ohf-sec-grid").innerHTML = (state.secretarias || []).map(s => `
           <article class="ohf-sec-card ohf-reveal">
             <div><h3 style="margin:0 0 8px 0; font-size:1.05rem;">${esc(s.title)}</h3><p class="ohf-subtitle" style="font-size:0.88rem;">${esc(s.desc)}</p></div>
-            <a href="${esc(s.url)}" class="ohf-sec-link ${s.color === "green" ? "green" : ""}">Ver secretaría →</a>
+            <a href="${esc(safeUrl(s.url))}" class="ohf-sec-link ${s.color === "green" ? "green" : ""}">Ver secretaría →</a>
           </article>`).join("");
 
         document.getElementById("ohf-tr-eyebrow").textContent = sec.trEyebrow;
@@ -1186,9 +1193,9 @@
         document.getElementById("ohf-mesa-text").textContent = sec.mesaText;
         document.getElementById("ohf-campus-text").textContent = state.contact.campus;
         document.getElementById("ohf-sede-text").textContent = state.contact.sede;
-        document.getElementById("ohf-wa-link").href = state.contact.whatsapp;
-        document.getElementById("ohf-canal-link").href = state.contact.channel;
-        document.getElementById("ohf-ig-link").href = state.contact.instagram;
+        document.getElementById("ohf-wa-link").href = safeUrl(state.contact.whatsapp);
+        document.getElementById("ohf-canal-link").href = safeUrl(state.contact.channel);
+        document.getElementById("ohf-ig-link").href = safeUrl(state.contact.instagram);
 
         document.querySelectorAll("[data-open-estatuto]").forEach(btn => { btn.onclick = openEstatutoModal; });
         document.querySelectorAll("[data-open-bec]").forEach(btn => { btn.onclick = openBecModal; });
@@ -1196,7 +1203,6 @@
         observeReveals();
       }
 
-      // Panel flotante de edición total
       const backdrop = document.getElementById("ofe-backdrop");
       const bodyEl = document.getElementById("ofe-body");
       const statusEl = document.getElementById("ofe-status");
@@ -1407,7 +1413,14 @@
         });
       });
 
-      function openEditor() { renderEditorTab(); backdrop.classList.add("show"); }
+      function openEditor() {
+        const cd = window.oasisCD;
+        const member = cd && cd.getMemberInfo ? cd.getMemberInfo() : null;
+        const userEl = document.getElementById("ofe-user");
+        if (userEl && member) userEl.textContent = `Sesión activa: ${member.name} (${member.area})`;
+        renderEditorTab();
+        backdrop.classList.add("show");
+      }
       function closeEditor() { backdrop.classList.remove("show"); }
 
       window.OASIS_INICIO_EDITOR = { open: openEditor, close: closeEditor, toggle: () => backdrop.classList.toggle("show") };
@@ -1427,13 +1440,14 @@
         showToast("¡Cambios guardados!");
         try {
           const cd = window.oasisCD;
+          const memberId = cd && cd.getMemberId ? cd.getMemberId() : NaN;
           await fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               action: "save_inicio",
               module: "inicio",
-              memberId: cd && cd.getMemberId ? cd.getMemberId() : 101,
+              memberId: Number.isFinite(memberId) ? memberId : undefined,
               pin: cd && cd.getPin ? cd.getPin() : "",
               data: state
             })
@@ -1504,18 +1518,17 @@
         .then(json => {
           if (json && json.ok && json.data && typeof json.data === "object") {
             const merged = mergeState(DEFAULT_STATE, json.data);
-            // Conserva el botón #bec si la API aún no tiene btnText2 cargado
             const becSrv = merged.services.find(s => /BEC/i.test(s.title || ""));
             if (becSrv && !becSrv.btnText2) {
               becSrv.btnText2 = "Cómo tramitarlo (paso a paso)";
               becSrv.btnUrl2 = "#bec";
             }
-            // Conserva la ruta correcta de resoluciones si la API tenía una vieja
             const resCard = merged.transparencia.find(t => /resoluciones/i.test(t.title || ""));
             if (resCard && resCard.btnUrl !== "votaciones-comision-directiva.html") {
               resCard.btnUrl = "votaciones-comision-directiva.html";
             }
             state = merged;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
             renderPublic();
           }
         })
