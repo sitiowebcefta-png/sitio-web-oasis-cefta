@@ -77,40 +77,10 @@
     color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
     padding: 6px 14px; border-radius: 999px;
   }
-  .oasm-live-pill {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 0.76rem; font-weight: 700; color: #fff;
-    background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
-    padding: 6px 14px; border-radius: 999px; text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease;
-  }
-  .oasm-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
-  .oasm-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
-  .oasm-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: oasm-pulse 2s infinite; }
-  .oasm-dot.amber { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.28); }
-  @keyframes oasm-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
-    70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
-    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-  }
 
   .oasm-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
   .oasm-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
-  .oasm-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
-
-  /* BARRA WHATSAPP EN HERO */
-  .oasm-wa-strip {
-    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
-    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-    padding: 8px 14px; border-radius: 12px; margin-bottom: 22px; font-size: 0.9rem; color: #fff;
-    justify-content: flex-start !important;
-  }
-  .oasm-wa-copy {
-    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
-    color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
-    border-radius: 8px; cursor: pointer; transition: background 0.2s ease;
-  }
-  .oasm-wa-copy:hover { background: rgba(255,255,255,0.3); }
+  .oasm-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 24px 0; max-width: 640px; }
 
   .oasm-hero-btns {
     display: flex; flex-wrap: wrap; gap: 12px;
@@ -145,7 +115,7 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     border-radius: 10px; font-weight: 700; text-decoration: none;
     padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
-    border: 1.5px solid transparent; cursor: pointer;
+    border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
   }
   .oasm-btn:active { transform: scale(0.97); }
   .oasm-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
@@ -156,6 +126,7 @@
   .oasm-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
   .oasm-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 16px; font-size: 0.86rem; }
   .oasm-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
+  .oasm-btn-sm { padding: 6px 12px; font-size: 0.78rem; border-radius: 8px; }
   .oasm-btn.disabled { opacity: 0.65; pointer-events: none; cursor: not-allowed; }
 
   /* ENCABEZADOS */
@@ -203,7 +174,7 @@
   .oasm-tab {
     padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
     background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700;
-    cursor: pointer; transition: all 0.16s ease;
+    cursor: pointer; transition: all 0.16s ease; font-family: inherit;
   }
   .oasm-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
   .oasm-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
@@ -233,7 +204,7 @@
   .oasm-step-btn {
     padding: 12px 10px; border-radius: 12px; border: 1px solid var(--oasis-border);
     background: #fff; color: var(--oasis-muted); font-weight: 700; font-size: 0.86rem;
-    cursor: pointer; transition: all 0.16s ease;
+    cursor: pointer; transition: all 0.16s ease; font-family: inherit;
   }
   .oasm-step-btn.active {
     background: var(--oasis-green); border-color: var(--oasis-green); color: #fff;
@@ -250,7 +221,7 @@
   .oasm-glossary-btn {
     background: #fff; border: 1px solid var(--oasis-border); border-radius: 16px;
     padding: 20px; text-align: left; cursor: pointer; transition: all 0.2s ease;
-    width: 100%;
+    width: 100%; font-family: inherit;
   }
   .oasm-glossary-btn:hover, .oasm-glossary-btn.active {
     border-color: var(--oasis-burgundy); box-shadow: 0 10px 22px rgba(122,14,25,0.08); transform: translateY(-2px);
@@ -263,7 +234,7 @@
   .oasm-faq-input {
     width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px;
     border: 1px solid #d1d5db; font-size: 0.92rem; outline: none; background: #fff;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease; font-family: inherit;
   }
   .oasm-faq-input:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
   .oasm-faq-search-icon {
@@ -281,6 +252,7 @@
     width: 100%; background: transparent; border: 0; padding: 18px 20px;
     text-align: left; font-size: 0.98rem; font-weight: 700; color: var(--oasis-text);
     display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px;
+    font-family: inherit;
   }
   .oasm-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-burgundy); transition: transform 0.2s ease; }
   .oasm-faq-item.open .oasm-faq-q span.icon { transform: rotate(45deg); }
@@ -294,7 +266,65 @@
   .oasm-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
   .oasm-copy-link {
     background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem;
-    font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px;
+    font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; font-family: inherit;
+  }
+
+  /* MODAL VISOR FLOTANTE: ESTATUTO */
+  .oasm-doc-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 17, 21, 0.74);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 10020;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .oasm-doc-backdrop.open { display: flex; }
+  .oasm-doc-modal {
+    width: 100%;
+    max-width: 960px;
+    height: 88vh;
+    background: #fff;
+    border-radius: 18px;
+    border-top: 5px solid var(--oasis-burgundy);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  }
+  .oasm-doc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #fdf2f3;
+    border-bottom: 1px solid var(--oasis-border);
+    flex-shrink: 0;
+  }
+  .oasm-doc-head strong {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.05rem;
+    color: var(--oasis-text);
+  }
+  .oasm-doc-close {
+    border: 0;
+    background: transparent;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--oasis-text);
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+  }
+  .oasm-doc-frame {
+    width: 100%;
+    flex: 1 1 auto;
+    border: 0;
+    background: #f3f4f6;
   }
 
   /* TOAST */
@@ -302,7 +332,7 @@
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
     font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
-    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10030;
   }
   .oasm-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -340,7 +370,7 @@
   }
   .oasm-ed-tab {
     padding: 7px 12px; border-radius: 999px; border: 1px solid #d1d5db;
-    background: #f9fafb; color: #374151; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    background: #f9fafb; color: #374151; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .oasm-ed-tab.active { background: #7a0e19; border-color: #7a0e19; color: #fff; }
   .oasm-ed-pane { display: none; }
@@ -359,7 +389,7 @@
   .oasm-admin-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 16px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
   .oasm-mini-btn {
     padding: 6px 10px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff;
-    font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .oasm-mini-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
 
@@ -368,12 +398,13 @@
     .oasm-hero-grid > div:first-child,
     .oasm-dark-grid { text-align: center !important; }
     .oasm-hero-grid, .oasm-dark-grid { grid-template-columns: 1fr; }
-    .oasm-badges, .oasm-hero-btns, .oasm-wa-strip { justify-content: center !important; }
+    .oasm-badges, .oasm-hero-btns { justify-content: center !important; }
     .oasm-grid-4, .oasm-step-btns { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
     .oasm-grid-4, .oasm-grid-2, .oasm-step-btns, .oasm-ed-grid-2 { grid-template-columns: 1fr; }
     .oasm-fab { right: 14px; bottom: 14px; padding: 10px 14px; font-size: 0.82rem; }
+    .oasm-doc-modal { height: 84vh; }
   }
 </style>
 
@@ -391,10 +422,6 @@
         <div>
           <div class="oasm-badges">
             <span class="oasm-badge" id="oasm-hero-badge">Órgano Supremo • CEFTA</span>
-            <a href="calendario-de-oficina.html" class="oasm-live-pill">
-              <span class="oasm-dot" id="oasm-dot"></span>
-              <span id="oasm-dot-txt">Ver horarios de oficina</span>
-            </a>
           </div>
           <h1 id="oasm-hero-title">Asamblea General de Estudiantes</h1>
           <p class="oasm-hero-sub" id="oasm-hero-sub">Máximo órgano soberano de la Facultad de Turismo y Ambiente</p>
@@ -402,13 +429,8 @@
             El espacio de participación, debate y decisión donde cada estudiante matriculado tiene voz y voto directo para definir el rumbo del Centro de Estudiantes.
           </p>
 
-          <div class="oasm-wa-strip">
-            <span>📱 <strong>WhatsApp:</strong> <span id="oasm-hero-wa">+54 9 351 786-8570</span></span>
-            <button type="button" class="oasm-wa-copy" id="oasm-copy-wa-top">Copiar número</button>
-          </div>
-
           <div class="oasm-hero-btns">
-            <a id="oasm-buzon-top" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-green">Proponer tema (Buzón FTA)</a>
+            <a id="oasm-buzon-top" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-green">Proponer tema (Buzón FTA)</a>
             <a id="oasm-hero-btn2" href="#como-participar" class="oasm-btn oasm-btn-white-out">¿Cómo participar?</a>
           </div>
         </div>
@@ -419,7 +441,7 @@
           <h3 id="oasm-card-title">Sesiones y votaciones</h3>
           <p id="oasm-card-desc">Seguí el debate y accedé al tablero de votaciones de Asambleas Generales cuando haya sesión activa.</p>
           <div class="oasm-meta-line" id="oasm-card-meta" style="display:none;"></div>
-          <a id="oasm-vote-top" href="https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/votaciones-asambleas-generales.html" class="oasm-btn oasm-btn-white-out" style="width:100%;">Ir a Votaciones en vivo →</a>
+          <a id="oasm-vote-top" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-white-out" style="width:100%;">Ir a Votaciones en vivo →</a>
         </div>
       </div>
     </div>
@@ -575,27 +597,41 @@
           <p id="oasm-nm-desc" style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
             Revisá el Estatuto, el Libro de Actas digital y los balances antes de cada sesión.
           </p>
-          <div id="oasm-nm-links" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;"></div>
-          <p style="margin:0 0 6px 0; font-size:0.9rem; color:#fff;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <button type="button" class="oasm-btn oasm-btn-white-out" id="oasm-open-estatuto">Estatuto</button>
+            <a id="oasm-nm-actas" href="actas.html" data-same-tab="true" class="oasm-btn oasm-btn-white-out">Libro de Actas digital</a>
+            <a id="oasm-nm-balances" href="finanzas.html" data-same-tab="true" class="oasm-btn oasm-btn-white-out">Balances</a>
+          </div>
+          <p style="margin:0; font-size:0.9rem; color:#fff;">
             📍 <strong>Oficina gremial:</strong> <span id="oasm-nm-addr">FTA (Av. Cárcano 3590).</span>
             <button type="button" class="oasm-copy-link" id="oasm-copy-addr">Copiar dirección</button>
-          </p>
-          <p style="margin:0; font-size:0.9rem; color:#fff;">
-            📱 <strong>WhatsApp:</strong> <span id="oasm-nm-wa">+54 9 351 786-8570</span>
-            <button type="button" class="oasm-copy-link" id="oasm-copy-wa-bot">Copiar número</button>
           </p>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a id="oasm-nm-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-burgundy" style="padding:14px 20px;">Solicitar tema en orden del día (Buzón FTA)</a>
+          <a id="oasm-nm-cta" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-burgundy" style="padding:14px 20px;">Solicitar tema en orden del día (Buzón FTA)</a>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a id="oasm-vote-bot" href="https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/votaciones-asambleas-generales.html" class="oasm-btn oasm-btn-green" style="flex:1;">Votaciones en vivo</a>
-            <a id="oasm-nm-btn3" href="cuerpo-de-delegados.html" class="oasm-btn oasm-btn-white-out" style="flex:1;">Cuerpo de Delegados</a>
+            <a id="oasm-vote-bot" href="votaciones-asambleas-generales.html" data-same-tab="true" class="oasm-btn oasm-btn-green" style="flex:1;">Votaciones en vivo</a>
+            <a id="oasm-nm-btn3" href="cuerpo-de-delegados.html" data-same-tab="true" class="oasm-btn oasm-btn-white-out" style="flex:1;">Cuerpo de Delegados</a>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- MODAL VISOR FLOTANTE: ESTATUTO -->
+  <div class="oasm-doc-backdrop" id="oasm-doc-backdrop" role="dialog" aria-modal="true" aria-labelledby="oasm-doc-title">
+    <div class="oasm-doc-modal">
+      <div class="oasm-doc-head">
+        <strong id="oasm-doc-title">Estatuto del CEFTA</strong>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" id="oasm-doc-external" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-green oasm-btn-sm">Abrir en pestaña nueva ↗</a>
+          <button type="button" class="oasm-doc-close" id="oasm-doc-close" aria-label="Cerrar visor">×</button>
+        </div>
+      </div>
+      <iframe class="oasm-doc-frame" id="oasm-doc-frame" src="" title="Estatuto del CEFTA" allow="autoplay"></iframe>
+    </div>
+  </div>
 
   <!-- TOAST -->
   <div class="oasm-toast" id="oasm-toast">¡Copiado!</div>
@@ -639,7 +675,6 @@
           <div class="oasm-field"><label>Título principal (H1)</label><input type="text" id="ed-hero-title"></div>
           <div class="oasm-field"><label>Subtítulo</label><input type="text" id="ed-hero-sub"></div>
           <div class="oasm-field"><label>Párrafo introductorio</label><textarea id="ed-hero-lead"></textarea></div>
-          <div class="oasm-field"><label>WhatsApp (Hero)</label><input type="text" id="ed-hero-wa"></div>
           <div class="oasm-ed-grid-2">
             <div class="oasm-field"><label>Botón 1 texto</label><input type="text" id="ed-hero-btn1-text"></div>
             <div class="oasm-field"><label>Botón 1 URL</label><input type="text" id="ed-hero-btn1-url"></div>
@@ -666,7 +701,7 @@
           <div class="oasm-field"><label>Fecha, hora y lugar (opcional)</label><input type="text" id="ed-card-meta"></div>
           <div class="oasm-ed-grid-2">
             <div class="oasm-field"><label>Texto botón votaciones</label><input type="text" id="ed-vote-btn-text"></div>
-            <div class="oasm-field"><label>Link votaciones en vivo</label><input type="url" id="ed-vote-url"></div>
+            <div class="oasm-field"><label>Link votaciones en vivo</label><input type="text" id="ed-vote-url"></div>
           </div>
         </div>
 
@@ -777,21 +812,21 @@
           </div>
           <div class="oasm-field"><label>Descripción</label><textarea id="ed-nm-desc"></textarea></div>
           <div class="oasm-ed-grid-2">
+            <div class="oasm-field"><label>Texto botón Estatuto (visor flotante)</label><input type="text" id="ed-nm-est-lbl"></div>
+            <div class="oasm-field"><label>URL Estatuto (Drive/PDF)</label><input type="text" id="ed-nm-est-url"></div>
+            <div class="oasm-field"><label>Texto Libro de Actas digital</label><input type="text" id="ed-nm-act-lbl"></div>
+            <div class="oasm-field"><label>URL Libro de Actas</label><input type="text" id="ed-nm-act-url"></div>
+            <div class="oasm-field"><label>Texto Balances</label><input type="text" id="ed-nm-bal-lbl"></div>
+            <div class="oasm-field"><label>URL Balances</label><input type="text" id="ed-nm-bal-url"></div>
             <div class="oasm-field"><label>Dirección visible</label><input type="text" id="ed-nm-addr"></div>
             <div class="oasm-field"><label>Dirección al copiar</label><input type="text" id="ed-nm-addr-copy"></div>
-            <div class="oasm-field"><label>WhatsApp pie</label><input type="text" id="ed-nm-wa"></div>
-            <div class="oasm-field"><label>Texto botón Votaciones (pie)</label><input type="text" id="ed-nm-btn2"></div>
             <div class="oasm-field"><label>CTA principal texto</label><input type="text" id="ed-nm-cta-text"></div>
             <div class="oasm-field"><label>CTA principal URL</label><input type="text" id="ed-nm-cta-url"></div>
-            <div class="oasm-field"><label>Botón 3 texto</label><input type="text" id="ed-nm-btn3-text"></div>
-            <div class="oasm-field"><label>Botón 3 URL</label><input type="text" id="ed-nm-btn3-url"></div>
+            <div class="oasm-field"><label>Texto botón Votaciones (pie)</label><input type="text" id="ed-nm-btn2"></div>
+            <div class="oasm-field"><label>Botón Cuerpo de Delegados (texto)</label><input type="text" id="ed-nm-btn3-text"></div>
+            <div class="oasm-field"><label>Botón Cuerpo de Delegados (URL)</label><input type="text" id="ed-nm-btn3-url"></div>
           </div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="font-size:0.9rem;">Enlaces de documentación</strong>
-          <button type="button" class="oasm-mini-btn" id="ed-add-nmlink">+ Agregar enlace</button>
-        </div>
-        <div id="ed-nmlinks-list"></div>
       </div>
 
       <div class="oasm-admin-actions">
@@ -802,11 +837,16 @@
   </div>
 </div>
 
+<div id="oasis-footer-slot"></div>
 <script src="layout.js"></script>
 <script>
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
-    const DEFAULT_VOTE_URL = "https://sitiowebcefta-png.github.io/sitio-web-oasis-cefta/votaciones-asambleas-generales.html";
+    const DEFAULT_VOTE_URL = "votaciones-asambleas-generales.html";
+    const DEFAULT_ESTATUTO_URL = "https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view";
+    const DEFAULT_ACTAS_URL = "actas.html";
+    const DEFAULT_BALANCES_URL = "finanzas.html";
+    const DEFAULT_DELEGADOS_URL = "cuerpo-de-delegados.html";
 
     let currentData = {
       alert: { active: false, text: "", link: "" },
@@ -815,9 +855,8 @@
         title: "Asamblea General de Estudiantes",
         sub: "Máximo órgano soberano de la Facultad de Turismo y Ambiente",
         lead: "El espacio de participación, debate y decisión donde cada estudiante matriculado tiene voz y voto directo para definir el rumbo del Centro de Estudiantes.",
-        whatsapp: "+54 9 351 786-8570",
         btn1Text: "Proponer tema (Buzón FTA)",
-        btn1Url: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
+        btn1Url: DEFAULT_VOTE_URL,
         btn2Text: "¿Cómo participar?",
         btn2Url: "#como-participar"
       },
@@ -869,7 +908,7 @@
         sub: "Tocá cada etapa para ver cómo sumarte de forma presencial o bimodal."
       },
       steps: [
-        { label: "1. Orden del día", title: "1. Revisá y proponé temas en el Orden del Día", desc: "Antes de cada convocatoria se difunden los puntos a tratar. Si querés sumar un reclamo o proyecto, enviá tu propuesta por el Buzón FTA." },
+        { label: "1. Orden del día", title: "1. Revisá y proponé temas en el Orden del Día", desc: "Antes de cada convocatoria se difunden los puntos a tratar. Si querés sumar un reclamo o proyecto, enviá tu propuesta desde el espacio de Asambleas y Votaciones." },
         { label: "2. Acreditación", title: "2. Acreditación presencial o bimodal", desc: "Presentá tu condición de estudiante matriculado en la mesa de acreditación o seguí el enlace oficial habilitado para participación sincrónica." },
         { label: "3. Debate y mociones", title: "3. Pedí la palabra, debatí y presentá mociones", desc: "Cada integrante tiene voz para argumentar, proponer modificaciones o solicitar un cuarto intermedio con respeto y orden." },
         { label: "4. Voto y acta", title: "4. Votación soberana y registro en el Acta", desc: "Las resoluciones se aprueban por votación y quedan asentadas en el Libro de Actas digital para control público de toda la facultad." }
@@ -893,27 +932,26 @@
       },
       faqs: [
         { q: "¿Puedo participar si estoy en pasantías o lejos de la sede?", a: "Sí. Las asambleas contemplan transmisión sincrónica y mecanismos de acreditación bimodal según el reglamento de cada convocatoria." },
-        { q: "¿Cómo solicito incluir un tema en el Orden del Día?", a: "Podés enviarlo a través del Buzón FTA o canalizarlo mediante el Cuerpo de Delegados de tu comisión." },
-        { q: "¿Dónde consulto las resoluciones y balances aprobados?", a: "En el Libro de Actas digital y en la carpeta pública de Balances, o pidiendo copia en Solicitud de actas." }
+        { q: "¿Cómo solicito incluir un tema en el Orden del Día?", a: "Podés enviarlo desde Solicitar tema en orden del día (Buzón FTA) o canalizarlo mediante el Cuerpo de Delegados de tu comisión." },
+        { q: "¿Dónde consulto las resoluciones y balances aprobados?", a: "En el Libro de Actas digital y en la sección de Balances de este portal." }
       ],
       normativa: {
         badge: "Participación soberana",
         title: "Documentación y mesa de petitorios",
         desc: "Revisá el Estatuto, el Libro de Actas digital y los balances antes de cada sesión.",
-        links: [
-          { label: "Estatuto", url: "https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" },
-          { label: "Libro de Actas digital", url: "https://docs.google.com/document/d/1mgBNy69N7SpxMiqHXzZvv4LMC1D_4SQ3qAGLc1ACt90/edit?usp=sharing" },
-          { label: "Balances", url: "https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" },
-          { label: "Solicitud de actas", url: "https://docs.google.com/forms/d/e/1FAIpQLScm-L2TRCWYtpgkYvv_rSE18SPMgYrmwgWl48oF1slCBZHFHQ/viewform?usp=sharing&ouid=114880313985043029218" }
-        ],
+        estatutoLabel: "Estatuto",
+        estatutoUrl: DEFAULT_ESTATUTO_URL,
+        actasLabel: "Libro de Actas digital",
+        actasUrl: DEFAULT_ACTAS_URL,
+        balancesLabel: "Balances",
+        balancesUrl: DEFAULT_BALANCES_URL,
         addressLabel: "FTA (Av. Cárcano 3590).",
         addressCopy: "Av. Cárcano 3590, Bº Chateau Carreras, Córdoba",
-        whatsapp: "+54 9 351 786-8570",
         ctaText: "Solicitar tema en orden del día (Buzón FTA)",
-        ctaUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header",
+        ctaUrl: DEFAULT_VOTE_URL,
         btn2Text: "Votaciones en vivo",
         btn3Text: "Cuerpo de Delegados",
-        btn3Url: "cuerpo-de-delegados.html"
+        btn3Url: DEFAULT_DELEGADOS_URL
       }
     };
 
@@ -942,6 +980,52 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    function normalizeInternalUrl(raw, fallback) {
+      const val = String(raw || "").trim();
+      if (!val || /docs\.google\.com\/forms/i.test(val)) return fallback;
+      return val;
+    }
+
+    function toDrivePreviewUrl(rawUrl) {
+      const url = String(rawUrl || "").trim() || DEFAULT_ESTATUTO_URL;
+      const m = url.match(/\/file\/d\/([^/]+)/i);
+      if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+      const idParam = url.match(/[?&]id=([^&]+)/i);
+      if (idParam) return `https://drive.google.com/file/d/${idParam[1]}/preview`;
+      return url;
+    }
+
+    function bindSameTabLink(el, url, label) {
+      if (!el) return;
+      el.href = url;
+      el.textContent = label;
+      el.dataset.sameTab = "true";
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+    }
+
+    // ===== VISOR FLOTANTE DE ESTATUTO =====
+    const docBackdrop = document.getElementById("oasm-doc-backdrop");
+    const docFrame = document.getElementById("oasm-doc-frame");
+    const docTitle = document.getElementById("oasm-doc-title");
+    const docExternal = document.getElementById("oasm-doc-external");
+
+    function openEstatutoViewer() {
+      const nm = currentData.normativa || {};
+      const rawUrl = nm.estatutoUrl || DEFAULT_ESTATUTO_URL;
+      docTitle.textContent = nm.estatutoLabel || "Estatuto del CEFTA";
+      docExternal.href = rawUrl;
+      docFrame.src = toDrivePreviewUrl(rawUrl);
+      docBackdrop.classList.add("open");
+    }
+    function closeEstatutoViewer() {
+      docBackdrop.classList.remove("open");
+      docFrame.src = "";
+    }
+    document.getElementById("oasm-open-estatuto")?.addEventListener("click", openEstatutoViewer);
+    document.getElementById("oasm-doc-close")?.addEventListener("click", closeEstatutoViewer);
+    docBackdrop?.addEventListener("click", (e) => { if (e.target === docBackdrop) closeEstatutoViewer(); });
 
     function getPortalSession() {
       if (window.oasisCD && typeof window.oasisCD.getSession === "function") {
@@ -1038,10 +1122,15 @@
 
     function renderData(d) {
       if (!d) return;
+      const rawNm = d.normativa || {};
       currentData = {
         ...currentData,
         ...d,
-        hero: { ...currentData.hero, ...(d.hero || {}) },
+        hero: {
+          ...currentData.hero,
+          ...(d.hero || {}),
+          btn1Url: normalizeInternalUrl(d.hero?.btn1Url, DEFAULT_VOTE_URL)
+        },
         agendaHead: { ...currentData.agendaHead, ...(d.agendaHead || {}) },
         funcHead: { ...currentData.funcHead, ...(d.funcHead || {}) },
         atribuciones: { ...currentData.atribuciones, ...(d.atribuciones || {}) },
@@ -1049,7 +1138,24 @@
         guideHead: { ...currentData.guideHead, ...(d.guideHead || {}) },
         glossaryHead: { ...currentData.glossaryHead, ...(d.glossaryHead || {}) },
         faqHead: { ...currentData.faqHead, ...(d.faqHead || {}) },
-        normativa: { ...currentData.normativa, ...(d.normativa || {}) }
+        normativa: {
+          badge: rawNm.badge || currentData.normativa.badge,
+          title: rawNm.title || currentData.normativa.title,
+          desc: rawNm.desc || currentData.normativa.desc,
+          estatutoLabel: rawNm.estatutoLabel || currentData.normativa.estatutoLabel,
+          estatutoUrl: rawNm.estatutoUrl || DEFAULT_ESTATUTO_URL,
+          actasLabel: rawNm.actasLabel || currentData.normativa.actasLabel,
+          actasUrl: normalizeInternalUrl(rawNm.actasUrl, DEFAULT_ACTAS_URL),
+          balancesLabel: rawNm.balancesLabel || currentData.normativa.balancesLabel,
+          balancesUrl: normalizeInternalUrl(rawNm.balancesUrl, DEFAULT_BALANCES_URL),
+          addressLabel: rawNm.addressLabel || currentData.normativa.addressLabel,
+          addressCopy: rawNm.addressCopy || currentData.normativa.addressCopy,
+          ctaText: rawNm.ctaText || currentData.normativa.ctaText,
+          ctaUrl: normalizeInternalUrl(rawNm.ctaUrl, DEFAULT_VOTE_URL),
+          btn2Text: rawNm.btn2Text || currentData.normativa.btn2Text,
+          btn3Text: rawNm.btn3Text || currentData.normativa.btn3Text,
+          btn3Url: normalizeInternalUrl(rawNm.btn3Url, DEFAULT_DELEGADOS_URL)
+        }
       };
 
       // Alert
@@ -1073,13 +1179,14 @@
       document.getElementById("oasm-hero-title").textContent = h.title;
       document.getElementById("oasm-hero-sub").textContent = h.sub;
       document.getElementById("oasm-hero-lead").textContent = h.lead;
-      document.getElementById("oasm-hero-wa").textContent = h.whatsapp;
-      const b1 = document.getElementById("oasm-buzon-top");
-      b1.textContent = h.btn1Text;
-      b1.href = h.btn1Url || "#";
+      bindSameTabLink(
+        document.getElementById("oasm-buzon-top"),
+        normalizeInternalUrl(h.btn1Url, DEFAULT_VOTE_URL),
+        h.btn1Text || "Proponer tema (Buzón FTA)"
+      );
       const b2 = document.getElementById("oasm-hero-btn2");
       b2.textContent = h.btn2Text;
-      b2.href = h.btn2Url || "#";
+      b2.href = h.btn2Url || "#como-participar";
 
       // Tarjeta
       const tagEl = document.getElementById("oasm-card-tag");
@@ -1194,18 +1301,13 @@
       document.getElementById("oasm-nm-badge").textContent = nm.badge;
       document.getElementById("oasm-nm-title").textContent = nm.title;
       document.getElementById("oasm-nm-desc").textContent = nm.desc;
+      document.getElementById("oasm-open-estatuto").textContent = nm.estatutoLabel || "Estatuto";
+      bindSameTabLink(document.getElementById("oasm-nm-actas"), nm.actasUrl || DEFAULT_ACTAS_URL, nm.actasLabel || "Libro de Actas digital");
+      bindSameTabLink(document.getElementById("oasm-nm-balances"), nm.balancesUrl || DEFAULT_BALANCES_URL, nm.balancesLabel || "Balances");
       document.getElementById("oasm-nm-addr").textContent = nm.addressLabel;
-      document.getElementById("oasm-nm-wa").textContent = nm.whatsapp;
-      const cta = document.getElementById("oasm-nm-cta");
-      cta.textContent = nm.ctaText;
-      cta.href = nm.ctaUrl || "#";
+      bindSameTabLink(document.getElementById("oasm-nm-cta"), nm.ctaUrl || DEFAULT_VOTE_URL, nm.ctaText || "Solicitar tema en orden del día (Buzón FTA)");
       document.getElementById("oasm-vote-bot").textContent = nm.btn2Text;
-      const btn3 = document.getElementById("oasm-nm-btn3");
-      btn3.textContent = nm.btn3Text;
-      btn3.href = nm.btn3Url || "#";
-      document.getElementById("oasm-nm-links").innerHTML = (nm.links || []).map(l =>
-        `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="oasm-btn oasm-btn-white-out">${escapeHtml(l.label)}</a>`
-      ).join("");
+      bindSameTabLink(document.getElementById("oasm-nm-btn3"), nm.btn3Url || DEFAULT_DELEGADOS_URL, nm.btn3Text || "Cuerpo de Delegados");
     }
 
     async function loadRemote() {
@@ -1213,27 +1315,6 @@
         const r = await fetch(`${API_URL}?module=asamblea&_ts=${Date.now()}`, { cache: "no-store" });
         const j = await r.json();
         if (j && j.ok && j.data) renderData(j.data);
-      } catch (_) {}
-    }
-
-    async function loadOfficeDot() {
-      try {
-        const r = await fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" });
-        const j = await r.json();
-        const dot = document.getElementById("oasm-dot");
-        const txt = document.getElementById("oasm-dot-txt");
-        if (!dot || !txt || !j?.ok || !j?.data) return;
-        const mode = String(j.data.statusMode || "").toLowerCase();
-        dot.className = "oasm-dot";
-        if (mode === "open" || mode === "active") {
-          dot.classList.add("open");
-          txt.textContent = "Oficina abierta ahora • Ver horarios";
-        } else if (mode === "soon" || mode === "recess") {
-          dot.classList.add("amber");
-          txt.textContent = "Grilla 2027 en definición • Ver horarios";
-        } else {
-          txt.textContent = "Ver horarios y estado de oficina";
-        }
       } catch (_) {}
     }
 
@@ -1286,9 +1367,7 @@
       });
     });
 
-    // COPIAR
-    document.getElementById("oasm-copy-wa-top")?.addEventListener("click", () => copyText(currentData.hero.whatsapp, "¡Número de WhatsApp copiado!"));
-    document.getElementById("oasm-copy-wa-bot")?.addEventListener("click", () => copyText(currentData.normativa.whatsapp, "¡Número de WhatsApp copiado!"));
+    // COPIAR DIRECCIÓN
     document.getElementById("oasm-copy-addr")?.addEventListener("click", () => copyText(currentData.normativa.addressCopy, "¡Dirección copiada!"));
 
     // LISTAS DINÁMICAS DEL EDITOR
@@ -1349,18 +1428,6 @@
         </div>
       `).join("");
       fqBox.querySelectorAll(".fq-del").forEach(b => b.onclick = () => { syncEditorLists(); currentData.faqs.splice(Number(b.parentElement.dataset.idx), 1); renderEditorLists(); });
-
-      const nmBox = document.getElementById("ed-nmlinks-list");
-      nmBox.innerHTML = (currentData.normativa.links || []).map((l, i) => `
-        <div class="oasm-admin-row" data-idx="${i}">
-          <div class="oasm-ed-grid-2">
-            <div class="oasm-field"><input type="text" class="nl-label" value="${escapeHtml(l.label)}" placeholder="Texto"></div>
-            <div class="oasm-field"><input type="text" class="nl-url" value="${escapeHtml(l.url)}" placeholder="URL"></div>
-          </div>
-          <button type="button" class="oasm-mini-btn danger nl-del">Eliminar</button>
-        </div>
-      `).join("");
-      nmBox.querySelectorAll(".nl-del").forEach(b => b.onclick = () => { syncEditorLists(); currentData.normativa.links.splice(Number(b.parentElement.dataset.idx), 1); renderEditorLists(); });
     }
 
     function syncEditorLists() {
@@ -1391,11 +1458,6 @@
         q: r.querySelector(".fq-q").value.trim(),
         a: r.querySelector(".fq-a").value.trim()
       })).filter(x => x.q && x.a);
-
-      currentData.normativa.links = Array.from(document.querySelectorAll("#ed-nmlinks-list .oasm-admin-row")).map(r => ({
-        label: r.querySelector(".nl-label").value.trim(),
-        url: r.querySelector(".nl-url").value.trim()
-      })).filter(x => x.label);
     }
 
     function openAssemblyEditor() {
@@ -1420,11 +1482,10 @@
       document.getElementById("ed-hero-title").value = currentData.hero.title || "";
       document.getElementById("ed-hero-sub").value = currentData.hero.sub || "";
       document.getElementById("ed-hero-lead").value = currentData.hero.lead || "";
-      document.getElementById("ed-hero-wa").value = currentData.hero.whatsapp || "";
       document.getElementById("ed-hero-btn1-text").value = currentData.hero.btn1Text || "";
-      document.getElementById("ed-hero-btn1-url").value = currentData.hero.btn1Url || "";
+      document.getElementById("ed-hero-btn1-url").value = currentData.hero.btn1Url || DEFAULT_VOTE_URL;
       document.getElementById("ed-hero-btn2-text").value = currentData.hero.btn2Text || "";
-      document.getElementById("ed-hero-btn2-url").value = currentData.hero.btn2Url || "";
+      document.getElementById("ed-hero-btn2-url").value = currentData.hero.btn2Url || "#como-participar";
 
       document.getElementById("ed-status").value = currentData.status || "normal";
       document.getElementById("ed-card-title").value = currentData.cardTitle || "";
@@ -1465,14 +1526,19 @@
       document.getElementById("ed-nm-badge").value = currentData.normativa.badge || "";
       document.getElementById("ed-nm-title").value = currentData.normativa.title || "";
       document.getElementById("ed-nm-desc").value = currentData.normativa.desc || "";
+      document.getElementById("ed-nm-est-lbl").value = currentData.normativa.estatutoLabel || "Estatuto";
+      document.getElementById("ed-nm-est-url").value = currentData.normativa.estatutoUrl || DEFAULT_ESTATUTO_URL;
+      document.getElementById("ed-nm-act-lbl").value = currentData.normativa.actasLabel || "Libro de Actas digital";
+      document.getElementById("ed-nm-act-url").value = currentData.normativa.actasUrl || DEFAULT_ACTAS_URL;
+      document.getElementById("ed-nm-bal-lbl").value = currentData.normativa.balancesLabel || "Balances";
+      document.getElementById("ed-nm-bal-url").value = currentData.normativa.balancesUrl || DEFAULT_BALANCES_URL;
       document.getElementById("ed-nm-addr").value = currentData.normativa.addressLabel || "";
       document.getElementById("ed-nm-addr-copy").value = currentData.normativa.addressCopy || "";
-      document.getElementById("ed-nm-wa").value = currentData.normativa.whatsapp || "";
-      document.getElementById("ed-nm-btn2").value = currentData.normativa.btn2Text || "";
       document.getElementById("ed-nm-cta-text").value = currentData.normativa.ctaText || "";
-      document.getElementById("ed-nm-cta-url").value = currentData.normativa.ctaUrl || "";
+      document.getElementById("ed-nm-cta-url").value = currentData.normativa.ctaUrl || DEFAULT_VOTE_URL;
+      document.getElementById("ed-nm-btn2").value = currentData.normativa.btn2Text || "";
       document.getElementById("ed-nm-btn3-text").value = currentData.normativa.btn3Text || "";
-      document.getElementById("ed-nm-btn3-url").value = currentData.normativa.btn3Url || "";
+      document.getElementById("ed-nm-btn3-url").value = currentData.normativa.btn3Url || DEFAULT_DELEGADOS_URL;
 
       renderEditorLists();
       modalBg.classList.add("open");
@@ -1486,13 +1552,19 @@
       if (!e.detail && modalBg.classList.contains("open")) modalBg.classList.remove("open");
     });
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (docBackdrop.classList.contains("open")) closeEstatutoViewer();
+        else if (modalBg.classList.contains("open")) modalBg.classList.remove("open");
+      }
+    });
+
     document.getElementById("oasm-close-modal")?.addEventListener("click", () => modalBg.classList.remove("open"));
     document.getElementById("ed-add-agenda")?.addEventListener("click", () => { syncEditorLists(); currentData.agenda.push({ title: "", desc: "" }); renderEditorLists(); });
     document.getElementById("ed-add-kpi")?.addEventListener("click", () => { syncEditorLists(); currentData.kpis.push({ icon: "✨", val: "", lbl: "", color: "burgundy" }); renderEditorLists(); });
     document.getElementById("ed-add-step")?.addEventListener("click", () => { syncEditorLists(); currentData.steps.push({ label: `${currentData.steps.length + 1}. Paso`, title: "", desc: "" }); renderEditorLists(); });
     document.getElementById("ed-add-gloss")?.addEventListener("click", () => { syncEditorLists(); currentData.glossary.push({ term: "", def: "" }); renderEditorLists(); });
     document.getElementById("ed-add-faq")?.addEventListener("click", () => { syncEditorLists(); currentData.faqs.push({ q: "", a: "" }); renderEditorLists(); });
-    document.getElementById("ed-add-nmlink")?.addEventListener("click", () => { syncEditorLists(); currentData.normativa.links.push({ label: "", url: "" }); renderEditorLists(); });
 
     document.getElementById("oasm-save-btn")?.addEventListener("click", async () => {
       const sess = getPortalSession();
@@ -1511,9 +1583,8 @@
           title: document.getElementById("ed-hero-title").value.trim(),
           sub: document.getElementById("ed-hero-sub").value.trim(),
           lead: document.getElementById("ed-hero-lead").value.trim(),
-          whatsapp: document.getElementById("ed-hero-wa").value.trim(),
           btn1Text: document.getElementById("ed-hero-btn1-text").value.trim(),
-          btn1Url: document.getElementById("ed-hero-btn1-url").value.trim(),
+          btn1Url: normalizeInternalUrl(document.getElementById("ed-hero-btn1-url").value.trim(), DEFAULT_VOTE_URL),
           btn2Text: document.getElementById("ed-hero-btn2-text").value.trim(),
           btn2Url: document.getElementById("ed-hero-btn2-url").value.trim()
         },
@@ -1522,7 +1593,7 @@
         cardDesc: document.getElementById("ed-card-desc").value.trim(),
         cardMeta: document.getElementById("ed-card-meta").value.trim(),
         voteBtnText: document.getElementById("ed-vote-btn-text").value.trim(),
-        voteUrl: document.getElementById("ed-vote-url").value.trim(),
+        voteUrl: document.getElementById("ed-vote-url").value.trim() || DEFAULT_VOTE_URL,
         agendaHead: {
           eyebrow: document.getElementById("ed-ag-eyebrow").value.trim(),
           title: document.getElementById("ed-ag-title").value.trim(),
@@ -1572,15 +1643,19 @@
           badge: document.getElementById("ed-nm-badge").value.trim(),
           title: document.getElementById("ed-nm-title").value.trim(),
           desc: document.getElementById("ed-nm-desc").value.trim(),
-          links: currentData.normativa.links,
+          estatutoLabel: document.getElementById("ed-nm-est-lbl").value.trim() || "Estatuto",
+          estatutoUrl: document.getElementById("ed-nm-est-url").value.trim() || DEFAULT_ESTATUTO_URL,
+          actasLabel: document.getElementById("ed-nm-act-lbl").value.trim() || "Libro de Actas digital",
+          actasUrl: normalizeInternalUrl(document.getElementById("ed-nm-act-url").value.trim(), DEFAULT_ACTAS_URL),
+          balancesLabel: document.getElementById("ed-nm-bal-lbl").value.trim() || "Balances",
+          balancesUrl: normalizeInternalUrl(document.getElementById("ed-nm-bal-url").value.trim(), DEFAULT_BALANCES_URL),
           addressLabel: document.getElementById("ed-nm-addr").value.trim(),
           addressCopy: document.getElementById("ed-nm-addr-copy").value.trim(),
-          whatsapp: document.getElementById("ed-nm-wa").value.trim(),
           ctaText: document.getElementById("ed-nm-cta-text").value.trim(),
-          ctaUrl: document.getElementById("ed-nm-cta-url").value.trim(),
+          ctaUrl: normalizeInternalUrl(document.getElementById("ed-nm-cta-url").value.trim(), DEFAULT_VOTE_URL),
           btn2Text: document.getElementById("ed-nm-btn2").value.trim(),
           btn3Text: document.getElementById("ed-nm-btn3-text").value.trim(),
-          btn3Url: document.getElementById("ed-nm-btn3-url").value.trim()
+          btn3Url: normalizeInternalUrl(document.getElementById("ed-nm-btn3-url").value.trim(), DEFAULT_DELEGADOS_URL)
         }
       };
 
@@ -1604,12 +1679,9 @@
     renderData(currentData);
     updateFabVisibility();
     loadRemote();
-    loadOfficeDot();
     setInterval(() => {
       if (document.hidden || modalBg.classList.contains("open")) return;
       loadRemote();
-      loadOfficeDot();
     }, 15000);
   })();
 </script>
-<div id="oasis-footer-slot"></div>
