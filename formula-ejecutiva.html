@@ -710,14 +710,35 @@
   </main>
 
   <div id="oasis-footer-slot"></div>
-  <script src="layout.js" defer></script>
+  <script src="layout.js"></script>
   <script>
     (function () {
-      const cd = window.oasisCD || {};
-      const API_URL = cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
       const STORAGE_KEY = "oasis_formula_v1";
-      const EXEC_IDS = new Set([101, 102, ...(cd.execIds ? Array.from(cd.execIds) : [])]);
       const BUZON_URL = "buzon-fta.html";
+      const BASE_EXEC_IDS = [101, 102];
+
+      function getLiveCd() {
+        return window.oasisCD || {};
+      }
+
+      function getApiUrl() {
+        const cd = getLiveCd();
+        return cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
+      }
+
+      function getExecIdsSet() {
+        const cd = getLiveCd();
+        const extra = cd.execIds ? Array.from(cd.execIds).map(Number) : [];
+        return new Set([...BASE_EXEC_IDS, ...extra]);
+      }
+
+      function getLiveSession() {
+        const cd = getLiveCd();
+        if (typeof cd.getSession === "function") {
+          return cd.getSession() || currentSession;
+        }
+        return currentSession;
+      }
 
       const SEED_RESOLUCIONES = [
         {
@@ -1167,10 +1188,27 @@
       const heroBtnsEditor = document.getElementById("oqs-hero-btns-editor");
       const commitEditor = document.getElementById("oqs-commit-editor");
 
-      const getMemberId = (s) => cd.getMemberId ? cd.getMemberId(s) : Number((s?.member || s?.user || s || {}).id ?? (s?.member || s?.user || s || {}).memberId ?? s?.memberId);
-      const getMemberInfo = (s) => cd.getMemberInfo ? cd.getMemberInfo(s) : (s?.member || s?.user || s || null);
-      const getPin = (s) => cd.getPin ? cd.getPin(s) : String(s?.pin || "").trim();
-      const canEdit = (s) => EXEC_IDS.has(getMemberId(s)) || (cd.canEdit ? cd.canEdit(EXEC_IDS, s) : false);
+      const getMemberId = (s) => {
+        const cd = getLiveCd();
+        const raw = typeof cd.getMemberId === "function"
+          ? cd.getMemberId(s)
+          : ((s?.member || s?.user || s || {}).id ?? (s?.member || s?.user || s || {}).memberId ?? s?.memberId);
+        return Number(raw);
+      };
+      const getMemberInfo = (s) => {
+        const cd = getLiveCd();
+        return typeof cd.getMemberInfo === "function" ? cd.getMemberInfo(s) : (s?.member || s?.user || s || null);
+      };
+      const getPin = (s) => {
+        const cd = getLiveCd();
+        return typeof cd.getPin === "function" ? cd.getPin(s) : String(s?.pin || "").trim();
+      };
+      const canEdit = (s) => {
+        const cd = getLiveCd();
+        const execSet = getExecIdsSet();
+        if (typeof cd.canEdit === "function" && cd.canEdit(execSet, s)) return true;
+        return execSet.has(getMemberId(s));
+      };
 
       let draftHeroBtns = [];
       let draftCommitments = [];
@@ -1246,9 +1284,13 @@
       }
 
       function closeAdminModal() { adminBackdrop.classList.remove("show"); }
+
       function openAdminModal() {
-        const s = currentSession || (cd.getSession ? cd.getSession() : null);
-        if (!canEdit(s)) { showToast("Solo Presidencia o Secretaría General pueden editar esta pestaña."); return; }
+        const s = getLiveSession();
+        if (!canEdit(s)) {
+          showToast("Solo Presidencia o Secretaría General pueden editar esta pestaña.");
+          return;
+        }
         currentSession = s;
         const info = getMemberInfo(s) || {};
         adminUser.textContent = `${info.name || "Conducción"} • ${info.area || "Comisión Directiva"}`;
@@ -1335,7 +1377,7 @@
       }
 
       function renderAdminLists() {
-        if (!canEdit(currentSession)) return;
+        if (!canEdit(getLiveSession())) return;
         const resList = document.getElementById("oqs-admin-list-res");
         resList.replaceChildren();
         state.resoluciones.forEach(r => {
@@ -1393,13 +1435,28 @@
       }
 
       function syncSessionUI(session) {
-        currentSession = session || null;
+        currentSession = session || getLiveSession() || null;
         if (!canEdit(currentSession)) closeAdminModal();
         else if (adminBackdrop.classList.contains("show")) { fillEditorForms(); renderAdminLists(); }
       }
 
-      if (cd.onSessionChange) cd.onSessionChange((s) => syncSessionUI(s), { immediate: true });
-      else syncSessionUI(null);
+      let boundSession = false;
+      function bindSessionBridge() {
+        const cd = getLiveCd();
+        if (typeof cd.onSessionChange === "function" && !boundSession) {
+          boundSession = true;
+          cd.onSessionChange((s) => syncSessionUI(s), { immediate: true });
+        } else {
+          syncSessionUI(getLiveSession());
+        }
+      }
+
+      window.addEventListener("oasis:session-change", (e) => {
+        syncSessionUI((e && e.detail) || getLiveSession());
+      });
+      window.addEventListener("DOMContentLoaded", bindSessionBridge);
+      window.addEventListener("load", bindSessionBridge);
+      bindSessionBridge();
 
       window.addEventListener("oasis:open-formula-editor", openAdminModal);
       window.addEventListener("oasis:open-page-editor", (e) => { if (e.detail?.slug === "formula-ejecutiva") openAdminModal(); });
@@ -1429,18 +1486,20 @@
       });
 
       async function persistFormula(action, extraPayload) {
+        const session = getLiveSession();
+        currentSession = session;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-        if (!canEdit(currentSession)) return;
+        if (!canEdit(session)) return;
         adminStatus.textContent = "Guardando...";
         try {
-          const res = await fetch(API_URL, {
+          const res = await fetch(getApiUrl(), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               action,
               module: "formula",
-              memberId: getMemberId(currentSession),
-              pin: getPin(currentSession),
+              memberId: getMemberId(session),
+              pin: getPin(session),
               data: state,
               ...(extraPayload || {})
             })
@@ -1629,7 +1688,7 @@
 
       async function fetchFormula() {
         try {
-          const res = await fetch(`${API_URL}?module=formula&_ts=${Date.now()}`, { cache: "no-store" });
+          const res = await fetch(`${getApiUrl()}?module=formula&_ts=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) return;
           const json = await res.json();
           const payload = json && (json.data || json);
