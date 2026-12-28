@@ -10,6 +10,8 @@
       --burgundy-dark: #5c0912;
       --emerald: #0d6355;
       --emerald-dark: #094a3f;
+      --blue: #1d4ed8;
+      --indigo: #4338ca;
       --amber: #b45309;
       --amber-bg: #fef3c7;
       --bg: #f7f7f8;
@@ -61,20 +63,37 @@
     }
     .oasis-btn.emerald { background: var(--emerald); color: #fff; }
     .oasis-btn.emerald:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
+    .oasis-btn.blue { background: var(--blue); color: #fff; }
+    .oasis-btn.blue:hover { background: #1e40af; transform: translateY(-2px); }
+    .oasis-btn.amber { background: #d97706; color: #fff; }
+    .oasis-btn.amber:hover { background: #b45309; transform: translateY(-2px); }
+    .oasis-btn.indigo { background: var(--indigo); color: #fff; }
+    .oasis-btn.indigo:hover { background: #3730a3; transform: translateY(-2px); }
     .oasis-btn.white { background: #fff; color: var(--burgundy); }
     .oasis-btn.white:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
     .oasis-btn.ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
     .oasis-btn.ghost:hover { background: rgba(255,255,255,0.24); transform: translateY(-2px); }
     .oasis-btn.small { padding: 7px 13px; font-size: 0.8rem; border-radius: 10px; }
-    .oasis-btn.danger { background: #991b1b; color: #fff; }
-    .oasis-btn.danger:hover { background: #7f1d1d; }
-    .oasis-btn.neutral { background: #eef1f4; color: var(--text); }
-    .oasis-btn.neutral:hover { background: #dfe4ea; }
+    .oasis-btn.danger { background: #dc2626; color: #fff; }
+    .oasis-btn.danger:hover { background: #991b1b; }
+    .oasis-btn.neutral { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+    .oasis-btn.neutral:hover { background: #bfdbfe; }
 
     .oasis-feria-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
     .oasis-feria-wave svg { display: block; width: 100%; height: 66px; }
 
     .oasis-feria-main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+
+    /* BARRA EN VIVO */
+    .fe-live-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 20px; font-size: 0.82rem; font-weight: 600;
+    }
+    .fe-live-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); display: inline-block; margin-right: 6px;
+    }
 
     /* INDICADORES */
     .oasis-kpis {
@@ -106,8 +125,8 @@
     }
     .oasis-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
     .oasis-tab {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: #f9fafb; color: var(--muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #93c5fd;
+      background: #eff6ff; color: #1e3a8a; font-size: 0.82rem; font-weight: 700; cursor: pointer;
       font-family: inherit;
     }
     .oasis-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
@@ -179,10 +198,10 @@
     .oasis-table th, .oasis-table td {
       padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
     }
-    .oasis-table th { background: #f4f5f7; font-weight: 800; color: var(--text); white-space: nowrap; }
+    .oasis-table th { background: #e0e7ff; color: #1e3a8a; font-weight: 800; white-space: nowrap; }
     .oasis-pill {
       display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 800; background: #eef1f4; color: var(--text);
+      font-size: 0.72rem; font-weight: 800; background: #e2e8f0; color: #1e293b;
     }
     .oasis-pill.aprobado { background: #dcfce7; color: #166534; }
     .oasis-pill.revision { background: #fef3c7; color: #92400e; }
@@ -191,46 +210,68 @@
 
     /* MODAL EDITOR FLOTANTE */
     .fe-ed-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .fe-ed-backdrop.open { display: flex; }
     .fe-ed-modal {
-      width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; background: #fff;
-      color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+      width: 100%; max-width: 1020px; max-height: 92vh; overflow-y: auto; background: #fff;
+      color: var(--text); border-radius: 20px; border-top: 6px solid var(--burgundy);
       padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
     }
     .fe-ed-close {
-      position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+      position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+      border: 1.5px solid #991b1b; background: #fee2e2; color: #991b1b; font-size: 1.2rem; font-weight: 800;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .fe-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+    .fe-ed-close:hover { background: #dc2626; color: #fff; }
+    .fe-ed-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-right: 48px; margin-bottom: 10px;
+    }
     .fe-ed-tag {
-      display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
-      font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-      border-radius: 999px; margin-bottom: 8px;
+      display: inline-flex; align-items: center; gap: 6px; background: var(--burgundy); color: #fff;
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 4px 12px; border-radius: 999px;
     }
-    .fe-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .fe-ed-sync-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; border: 1px solid #93c5fd;
+      color: #1e3a8a; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    }
+    .fe-ed-tabs {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px;
+    }
     .fe-ed-tab {
-      padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-      background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      padding: 10px 14px; border-radius: 12px; border: 1.5px solid transparent;
+      font-size: 0.85rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
     }
-    .fe-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-    .fe-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .fe-ed-tab[data-edtab="inscripciones"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .fe-ed-tab[data-edtab="inscripciones"].active { background: #b45309; color: #fff; border-color: #92400e; }
+    .fe-ed-tab[data-edtab="contenido"] { background: #d1fae5; color: #065f46; border-color: #10b981; }
+    .fe-ed-tab[data-edtab="contenido"].active { background: #0d6355; color: #fff; border-color: #064e3b; }
+    .fe-ed-tab[data-edtab="criterios"] { background: #e0e7ff; color: #3730a3; border-color: #6366f1; }
+    .fe-ed-tab[data-edtab="criterios"].active { background: #4338ca; color: #fff; border-color: #312e81; }
+
+    .fe-ed-panel-box {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
     .fe-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
     .fe-ed-field label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .fe-ed-field input, .fe-ed-field select, .fe-ed-field textarea {
-      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
-      background: #fff; font-size: 0.9rem; color: var(--text); outline: none; font-family: inherit;
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid #cbd5e1; background: #fff; font-size: 0.9rem; color: var(--text); outline: none; font-family: inherit;
     }
     .fe-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .fe-ed-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
     .fe-ed-actions {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
     }
-    .fe-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+    .fe-ed-msg {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+      font-size: 0.86rem; font-weight: 700; min-height: 20px;
+    }
 
     #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
       background: #0d6355 !important; border: 1.5px solid #094a40 !important;
@@ -239,7 +280,7 @@
     #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
     @media (max-width: 860px) {
-      .oasis-enroll-grid, .oasis-form-grid, .fe-ed-row2, .fe-ed-row3 { grid-template-columns: 1fr; }
+      .oasis-enroll-grid, .oasis-form-grid, .fe-ed-row2, .fe-ed-row3, .fe-ed-tabs { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -267,6 +308,11 @@
     </div>
 
     <div class="oasis-feria-main">
+      <div class="fe-live-strip" id="fe-live-strip">
+        <div><span class="fe-live-dot"></span><strong id="fe-live-status">Sincronizado en vivo con el portal</strong></div>
+        <div id="fe-live-meta">v0 • Esperando actualización</div>
+      </div>
+
       <div class="oasis-kpis">
         <div class="oasis-kpi">
           <span class="ico">🆓</span>
@@ -423,20 +469,25 @@
   <div class="fe-ed-backdrop" id="fe-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="fe-ed-heading">
     <div class="fe-ed-modal">
       <button type="button" class="fe-ed-close" id="fe-ed-close" aria-label="Cerrar editor">×</button>
-      <span class="fe-ed-tag">Gestión interna • Comisión Directiva</span>
-      <h3 id="fe-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Feria Emprendedora</h3>
+      <div class="fe-ed-top">
+        <div>
+          <span class="fe-ed-tag">Gestión interna • Comisión Directiva • Live Portal</span>
+          <h3 id="fe-ed-heading" style="margin:6px 0 0; font-size:1.3rem; font-weight:800;">Editor — Feria Emprendedora</h3>
+        </div>
+        <span class="fe-ed-sync-pill" id="fe-ed-sync-pill">Sync v0</span>
+      </div>
 
       <div class="fe-ed-tabs" id="fe-ed-tabs">
-        <button type="button" class="fe-ed-tab active" data-edtab="inscripciones">Inscripciones</button>
-        <button type="button" class="fe-ed-tab green" data-edtab="contenido">Hero, KPIs y Catálogo</button>
-        <button type="button" class="fe-ed-tab" data-edtab="criterios">Formulario y Criterios</button>
+        <button type="button" class="fe-ed-tab active" data-edtab="inscripciones">1. Inscripciones</button>
+        <button type="button" class="fe-ed-tab" data-edtab="contenido">2. Hero, KPIs y Catálogo</button>
+        <button type="button" class="fe-ed-tab" data-edtab="criterios">3. Formulario y Criterios</button>
       </div>
 
       <!-- PESTAÑA 1: INSCRIPCIONES -->
-      <div id="fe-ed-pane-inscripciones">
+      <div id="fe-ed-pane-inscripciones" class="fe-ed-panel-box">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
           <p style="margin:0; font-size:0.86rem; color:var(--muted);">Gestioná las preinscripciones enviadas desde la web usando tu sesión activa del layout.</p>
-          <button type="button" id="feria-refresh-btn" class="oasis-btn neutral small">Actualizar lista</button>
+          <button type="button" id="feria-refresh-btn" class="oasis-btn neutral small">Actualizar lista en vivo</button>
         </div>
         <div class="oasis-table-wrap">
           <table class="oasis-table">
@@ -458,7 +509,7 @@
       </div>
 
       <!-- PESTAÑA 2: HERO, KPIS Y CATÁLOGO -->
-      <div id="fe-ed-pane-contenido" style="display:none;">
+      <div id="fe-ed-pane-contenido" class="fe-ed-panel-box" style="display:none;">
         <div class="fe-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text"></div>
         <div class="fe-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text"></div>
         <div class="fe-ed-field"><label for="ed-lead">Descripción del hero</label><textarea id="ed-lead" rows="2"></textarea></div>
@@ -478,12 +529,13 @@
         </div>
         <div class="fe-ed-field"><label for="ed-cat-desc">Descripción catálogo</label><textarea id="ed-cat-desc" rows="2"></textarea></div>
         <div class="fe-ed-actions">
-          <button type="button" class="oasis-btn emerald" id="fe-save-contenido">Guardar cambios en Redis</button>
+          <button type="button" class="oasis-btn emerald" id="fe-save-contenido">Publicar cambios en vivo</button>
+          <button type="button" class="oasis-btn blue" id="fe-reload-contenido">Actualizar desde nube</button>
         </div>
       </div>
 
       <!-- PESTAÑA 3: FORMULARIO Y CRITERIOS -->
-      <div id="fe-ed-pane-criterios" style="display:none;">
+      <div id="fe-ed-pane-criterios" class="fe-ed-panel-box" style="display:none;">
         <div class="fe-ed-field"><label for="ed-form-title">Título formulario</label><input id="ed-form-title" type="text"></div>
         <div class="fe-ed-field"><label for="ed-form-desc">Descripción formulario</label><textarea id="ed-form-desc" rows="2"></textarea></div>
         <div class="fe-ed-field"><label for="ed-guia-title">Título sección Criterios</label><input id="ed-guia-title" type="text"></div>
@@ -498,11 +550,12 @@
           <div class="fe-ed-field"><label for="ed-p3-d">Pilar 3 Descripción</label><textarea id="ed-p3-d" rows="2"></textarea></div>
         </div>
         <div class="fe-ed-actions">
-          <button type="button" class="oasis-btn emerald" id="fe-save-criterios">Guardar cambios en Redis</button>
+          <button type="button" class="oasis-btn indigo" id="fe-save-criterios">Publicar criterios en vivo</button>
+          <button type="button" class="oasis-btn blue" id="fe-reload-criterios">Actualizar desde nube</button>
         </div>
       </div>
 
-      <div class="fe-ed-msg" id="fe-ed-msg" role="status" aria-live="polite"></div>
+      <div class="fe-ed-msg" id="fe-ed-msg" role="status" aria-live="polite">Listo para sincronizar con el portal.</div>
     </div>
   </div>
 
@@ -514,8 +567,11 @@
       const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || window.OASIS_PORTAL_API || "https://oasis-cefta-api.vercel.app/api/portal";
       const ALLOWED_STAFF = new Set([101, 102, 104, 105]);
       const ESTADOS = ["Pendiente", "En revisión", "Aprobado", "Lista de espera", "Rechazado"];
+      const SYNC_CHANNEL_NAME = "oasis-feria-live-sync";
+      const POLL_MS = 12000;
 
       const DEFAULT_CONTENT = {
+        version: 0,
         badge: "🛍️ Economía Estudiantil • CEFTA OASIS 2026-2027",
         title: "Feria Emprendedora",
         lead: "Espacio institucional para impulsar los proyectos de estudiantes trabajadores de la Facultad de Turismo y Ambiente (UPC), con stands gratuitos en campus y consumo responsable.",
@@ -530,9 +586,30 @@
         guiaTitle: "Criterios de consumo responsable",
         p1T: "Menos descartables", p1D: "Priorizamos envases reutilizables, opciones biodegradables y reducción de residuos en cada jornada.",
         p2T: "Origen local", p2D: "Fomentamos insumos regionales y de estación, respetando las economías cercanas y el entorno.",
-        p3T: "Comercio justo", p3D: "Impulsamos precios accesibles entre estudiantes que reconozcan el trabajo detrás de cada proyecto."
+        p3T: "Comercio justo", p3D: "Impulsamos precios accesibles entre estudiantes que reconozcan el trabajo detrás de cada proyecto.",
+        updatedBy: null,
+        updatedAt: null
       };
       let pageContent = { ...DEFAULT_CONTENT };
+      let lastSyncedVersion = -1;
+      let lastSyncedUpdatedAt = "";
+      let syncChannel = null;
+
+      function formatDateAr(iso) {
+        if (!iso) return "sin fecha";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+      }
+
+      function updateLiveStrip(stateText = "Sincronizado en vivo con el portal") {
+        const v = Number(pageContent.version) || 0;
+        const by = pageContent.updatedBy ? ` • ${pageContent.updatedBy}` : "";
+        const at = pageContent.updatedAt ? ` • ${formatDateAr(pageContent.updatedAt)}` : "";
+        document.getElementById("fe-live-status").textContent = stateText;
+        document.getElementById("fe-live-meta").textContent = `v${v}${by}${at}`;
+        document.getElementById("fe-ed-sync-pill").textContent = `Sync v${v}`;
+      }
 
       function applyContent() {
         const map = {
@@ -578,27 +655,69 @@
       }
       boxes.forEach(b => b.addEventListener("change", updateCheck));
 
-      // Resumen público + contenido
-      fetch(`${API_URL}?module=feria`)
-        .then(r => r.json())
-        .then(d => {
-          if (!d || !d.ok) return;
-          if (d.totalInscriptos > 0) {
-            document.getElementById("kpi-feria-estado").textContent = `${d.totalInscriptos} preinscripción(es)`;
-            document.getElementById("kpi-feria-sub").textContent = `${d.aprobados || 0} aprobada(s) • Convocatoria activa`;
-          }
-        })
-        .catch(() => {});
+      function loadFeriaSummary() {
+        fetch(`${API_URL}?module=feria&_ts=${Date.now()}`, { cache: "no-store" })
+          .then(r => r.json())
+          .then(d => {
+            if (!d || !d.ok) return;
+            if (d.totalInscriptos > 0) {
+              document.getElementById("kpi-feria-estado").textContent = `${d.totalInscriptos} preinscripción(es)`;
+              document.getElementById("kpi-feria-sub").textContent = `${d.aprobados || 0} aprobada(s) • Convocatoria activa`;
+            }
+          })
+          .catch(() => {});
+      }
 
-      fetch(`${API_URL}?module=feria_content&_ts=${Date.now()}`, { cache: "no-store" })
-        .then(r => r.json())
-        .then(d => {
-          if (d && d.ok && d.data && typeof d.data === "object") {
-            pageContent = { ...pageContent, ...d.data };
-            applyContent();
+      function applyServerContent(json, forceRender = false) {
+        const incoming = json?.data;
+        if (!incoming || typeof incoming !== "object") return false;
+        const ver = Number(json.version ?? incoming.version ?? 0);
+        const upd = String(json.updatedAt ?? incoming.updatedAt ?? "");
+        const changed = forceRender || ver !== lastSyncedVersion || upd !== lastSyncedUpdatedAt;
+        if (!changed) return false;
+
+        pageContent = {
+          ...pageContent,
+          ...incoming,
+          version: ver,
+          updatedAt: upd || pageContent.updatedAt,
+          updatedBy: incoming.updatedBy || pageContent.updatedBy
+        };
+        lastSyncedVersion = ver;
+        lastSyncedUpdatedAt = upd;
+        applyContent();
+        updateLiveStrip("En vivo • Sincronizado con portal");
+        if (document.getElementById("fe-editor-backdrop").classList.contains("open")) {
+          fillContentInputs();
+        }
+        return true;
+      }
+
+      async function loadContent(forceRender = false) {
+        try {
+          const res = await fetch(`${API_URL}?module=feria_content&_ts=${Date.now()}`, { cache: "no-store" });
+          const d = await res.json();
+          if (res.ok && d && d.ok) {
+            applyServerContent(d, forceRender);
           }
-        })
-        .catch(() => {});
+        } catch (_) {
+          updateLiveStrip("Reconectando con portal...");
+        }
+      }
+
+      function notifyLivePortalChange(extra = {}) {
+        const detail = {
+          module: "feria",
+          version: pageContent.version,
+          updatedAt: pageContent.updatedAt,
+          updatedBy: pageContent.updatedBy,
+          ...extra
+        };
+        window.dispatchEvent(new CustomEvent("oasis:portal-live-update", { detail }));
+        if (syncChannel) {
+          try { syncChannel.postMessage(detail); } catch (_) {}
+        }
+      }
 
       // Envío público submit_feria
       const form = document.getElementById("feria-form");
@@ -638,6 +757,8 @@
           document.getElementById("feria-tablon").checked = true;
           feedback.className = "oasis-feedback ok";
           feedback.textContent = `Preinscripción recibida. Guardá tu código: ${data.ticketId}`;
+          loadFeriaSummary();
+          notifyLivePortalChange({ kind: "inscription" });
         } catch (err) {
           feedback.className = "oasis-feedback err";
           feedback.textContent = err.message;
@@ -726,7 +847,7 @@
           const data = await postAuth({ action: "list_feria" });
           renderRows(data.items || []);
         } catch (err) {
-          edMsg.style.color = "#b91c1c";
+          edMsg.style.color = "#991b1b";
           edMsg.textContent = err.message;
         }
       }
@@ -768,25 +889,25 @@
           if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
           return;
         }
-        edMsg.textContent = "";
+        edMsg.textContent = "Conectado al portal en vivo.";
         fillContentInputs();
         setEditorTab(tab);
         edBackdrop.classList.add("open");
         loadFeriaList();
       }
 
-      async function saveContent(next, btnEl) {
+      async function saveContent(next, btnEl, sectionName = "cambios") {
         if (btnEl) btnEl.disabled = true;
-        edMsg.style.color = "#374151";
-        edMsg.textContent = "Guardando en Redis...";
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = `Publicando ${sectionName} en el portal...`;
         try {
           const data = await postAuth({ action: "save_feria_content", data: next });
-          pageContent = { ...pageContent, ...(data.data || next) };
-          applyContent();
-          edMsg.style.color = "#0d6355";
-          edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+          applyServerContent({ ...data, data: data.data || next }, true);
+          notifyLivePortalChange({ kind: "content" });
+          edMsg.style.color = "#065f46";
+          edMsg.textContent = `¡Publicado en vivo (v${pageContent.version})! Visible en todos los dispositivos.`;
         } catch (err) {
-          edMsg.style.color = "#b91c1c";
+          edMsg.style.color = "#991b1b";
           edMsg.textContent = err.message;
         } finally {
           if (btnEl) btnEl.disabled = false;
@@ -796,7 +917,10 @@
       document.getElementById("fe-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
       edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
       document.querySelectorAll("#fe-ed-tabs .fe-ed-tab").forEach(b => b.addEventListener("click", () => setEditorTab(b.dataset.edtab)));
-      document.getElementById("feria-refresh-btn").addEventListener("click", loadFeriaList);
+      document.getElementById("feria-refresh-btn").addEventListener("click", () => {
+        loadFeriaList();
+        loadFeriaSummary();
+      });
 
       document.getElementById("fe-save-contenido").addEventListener("click", e => {
         saveContent({
@@ -813,7 +937,7 @@
           catTitle: document.getElementById("ed-cat-title").value.trim(),
           catPill: document.getElementById("ed-cat-pill").value.trim(),
           catDesc: document.getElementById("ed-cat-desc").value.trim()
-        }, e.currentTarget);
+        }, e.currentTarget, "Hero, KPIs y Catálogo");
       });
 
       document.getElementById("fe-save-criterios").addEventListener("click", e => {
@@ -828,7 +952,19 @@
           p2D: document.getElementById("ed-p2-d").value.trim(),
           p3T: document.getElementById("ed-p3-t").value.trim(),
           p3D: document.getElementById("ed-p3-d").value.trim()
-        }, e.currentTarget);
+        }, e.currentTarget, "Formulario y Criterios");
+      });
+
+      ["fe-reload-contenido", "fe-reload-criterios"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener("click", async () => {
+          edMsg.style.color = "#1e3a8a";
+          edMsg.textContent = "Consultando última versión en el portal...";
+          await loadContent(true);
+          edMsg.style.color = "#065f46";
+          edMsg.textContent = `Sincronizado con la nube (v${pageContent.version}).`;
+        });
       });
 
       tbody.addEventListener("click", async (e) => {
@@ -841,11 +977,13 @@
           const nota = tr.querySelector(".feria-nota-inp").value.trim();
           try {
             await postAuth({ action: "update_feria_status", id, status, nota });
-            edMsg.style.color = "#0d6355";
-            edMsg.textContent = "Estado actualizado.";
+            edMsg.style.color = "#065f46";
+            edMsg.textContent = "Estado actualizado en vivo.";
             await loadFeriaList();
+            loadFeriaSummary();
+            notifyLivePortalChange({ kind: "status" });
           } catch (err) {
-            edMsg.style.color = "#b91c1c";
+            edMsg.style.color = "#991b1b";
             edMsg.textContent = err.message;
           }
         }
@@ -854,11 +992,13 @@
           if (!confirm("¿Eliminar esta inscripción de la Feria?")) return;
           try {
             await postAuth({ action: "delete_feria", id });
-            edMsg.style.color = "#0d6355";
-            edMsg.textContent = "Inscripción eliminada.";
+            edMsg.style.color = "#065f46";
+            edMsg.textContent = "Inscripción eliminada en vivo.";
             await loadFeriaList();
+            loadFeriaSummary();
+            notifyLivePortalChange({ kind: "delete" });
           } catch (err) {
-            edMsg.style.color = "#b91c1c";
+            edMsg.style.color = "#991b1b";
             edMsg.textContent = err.message;
           }
         }
@@ -868,7 +1008,7 @@
         if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
       });
 
-      window.OASIS_FERIA_PANEL = { open: () => openEditor("inscripciones"), toggle: () => openEditor("inscripciones") };
+      window.OASIS_FERIA_PANEL = { open: () => openEditor("inscripciones"), toggle: () => openEditor("inscripciones"), reload: () => loadContent(true) };
       window.addEventListener("oasis:open-feria-editor", () => openEditor("inscripciones"));
 
       function ensureEditButton(session) {
@@ -890,7 +1030,37 @@
         window.addEventListener("load", () => ensureEditButton());
       }
 
+      if ("BroadcastChannel" in window) {
+        syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+        syncChannel.onmessage = ev => {
+          if (ev?.data?.module === "feria") {
+            loadContent(false);
+            loadFeriaSummary();
+          }
+        };
+      }
+
+      setInterval(() => {
+        if (document.visibilityState === "visible") {
+          loadContent(false);
+          loadFeriaSummary();
+        }
+      }, POLL_MS);
+      window.addEventListener("focus", () => {
+        loadContent(false);
+        loadFeriaSummary();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          loadContent(false);
+          loadFeriaSummary();
+        }
+      });
+
       applyContent();
+      updateLiveStrip("Conectando con portal...");
+      loadFeriaSummary();
+      loadContent(true);
     })();
   </script>
 </body>
