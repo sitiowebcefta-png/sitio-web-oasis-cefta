@@ -276,13 +276,15 @@
   .onot-toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
-    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 10002;
+    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 2147483020;
   }
   .onot-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   /* MODAL DE EDICIÓN */
   .onot-modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 9999;
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    z-index: 2147483000;
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
   .onot-modal-bg.open { display: flex; }
@@ -708,7 +710,6 @@
       if (el && val) el.href = val;
     }
 
-    // Renderizar textos dinámicos de la página
     function renderPaginaTexts() {
       const p = { ...DEFAULT_PAGINA, ...(PAGINA || {}) };
       setText("onot-hero-badge", p.heroBadge);
@@ -738,7 +739,6 @@
       setText("onot-f-interfacultades", p.filterInterfacultades);
     }
 
-    // Normaliza ID de Drive, link completo de Drive o URL directa de imagen
     function extractDriveId(val) {
       const s = String(val || "").trim();
       if (!s) return "";
@@ -770,7 +770,6 @@
       return out;
     }
 
-    // Sesión unificada con layout.js
     function getPortalSession() {
       if (window.oasisCD && typeof window.oasisCD.getSession === "function") {
         const s = window.oasisCD.getSession();
@@ -966,6 +965,12 @@
 
     // ============ MODAL DE EDICIÓN ============
     const modalBg = document.getElementById("onot-modal-bg");
+
+    [modalBg, toast].forEach((el) => {
+      if (el && el.parentElement !== document.body) {
+        document.body.appendChild(el);
+      }
+    });
 
     function renderNoticiasEditor() {
       const box = document.getElementById("ed-noticias-list");
@@ -1298,6 +1303,9 @@
       if (!sess) return showToast("Iniciá sesión desde el menú superior para guardar.");
       if (!canEditNoticias()) return showToast("Tu perfil no tiene permisos para guardar cambios.");
 
+      document.querySelectorAll("#ed-pagina-form [data-pg]").forEach(el => {
+        draftPagina[el.dataset.pg] = el.value;
+      });
       const cleanPagina = { ...DEFAULT_PAGINA, ...(draftPagina || {}) };
 
       const cleanNoticias = draftNoticias
@@ -1325,6 +1333,9 @@
         }))
         .filter(r => r.title);
 
+      const saveBtn = document.getElementById("onot-save-btn");
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "Guardando..."; }
+
       try {
         const r = await fetch(API_URL, {
           method: "POST",
@@ -1336,23 +1347,31 @@
             data: { pagina: cleanPagina, noticias: cleanNoticias, resoluciones: cleanRes }
           })
         });
-        const j = await r.json();
-        if (!j.ok) return showToast(j.error || "No se pudo guardar");
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) return showToast(j.error || "No se pudo guardar");
         PAGINA = { ...DEFAULT_PAGINA, ...(j.data?.pagina || cleanPagina) };
-        NOTICIAS = j.data?.noticias || cleanNoticias;
-        RESOLUCIONES = j.data?.resoluciones || cleanRes;
+        NOTICIAS = Array.isArray(j.data?.noticias) ? j.data.noticias : cleanNoticias;
+        RESOLUCIONES = Array.isArray(j.data?.resoluciones) ? j.data.resoluciones : cleanRes;
         renderPaginaTexts();
         renderResoluciones();
         applyFilter();
         modalBg.classList.remove("open");
-        showToast("¡Noticias y página actualizadas!");
+        showToast("¡Noticias, resoluciones y página actualizadas!");
       } catch (_) {
-        showToast("Error al guardar");
+        showToast("Error de conexión al guardar");
+      } finally {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Guardar cambios"; }
       }
     });
 
-    window.OASIS_NOTICIAS_EDITOR = { open: openNoticiasEditor };
+    window.OASIS_NOTICIAS_EDITOR = { open: openNoticiasEditor, close: () => modalBg.classList.remove("open") };
     window.addEventListener("oasis:open-noticias-editor", openNoticiasEditor);
+    window.addEventListener("oasis:open-page-editor", (e) => {
+      const slug = e && e.detail && e.detail.slug;
+      if (!slug || slug === "noticias" || slug === "noticias-y-novedades") {
+        openNoticiasEditor();
+      }
+    });
     window.addEventListener("oasis:session-change", (e) => {
       if (!e.detail && modalBg.classList.contains("open")) {
         modalBg.classList.remove("open");
