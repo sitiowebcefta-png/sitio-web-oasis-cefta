@@ -41,7 +41,7 @@
     padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
   }
   .oasis-bien-hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; margin: 0 0 12px; color: #fff; }
-  .oasis-bien-hero p.lead { font-size: 1.02rem; color: rgba(255,255,255,0.92); max-width: 800px; margin: 0 auto 26px; line-height: 1.55; }
+  .oasis-bien-hero p.lead { font-size: 1.02rem; color: rgba(255,255,255,0.92); max-width: 780px; margin: 0 auto 26px; line-height: 1.55; }
   .oasis-bien-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .oasis-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -51,19 +51,17 @@
   }
   .oasis-btn.emerald { background: var(--emerald); color: #fff; }
   .oasis-btn.emerald:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
-  .oasis-btn.white { background: #fff; color: var(--burgundy); }
-  .oasis-btn.white:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
   .oasis-btn.ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
   .oasis-btn.ghost:hover { background: rgba(255,255,255,0.24); transform: translateY(-2px); }
 
   .oasis-bien-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
   .oasis-bien-wave svg { display: block; width: 100%; height: 66px; }
 
-  .oasis-bien-main { max-width: 1220px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+  .oasis-bien-main { max-width: 1120px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
 
   /* ACCESOS RÁPIDOS */
   .oasis-quick-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 14px; margin-bottom: 34px;
   }
   .oasis-quick {
@@ -76,11 +74,8 @@
   .oasis-quick strong { display: block; font-size: 0.96rem; font-weight: 800; }
   .oasis-quick small { font-size: 0.79rem; color: var(--muted); }
 
-  /* CABECERA Y FILTROS */
-  .oasis-sec-head {
-    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;
-    margin-bottom: 20px;
-  }
+  /* CABECERA */
+  .oasis-sec-head { margin-bottom: 18px; }
   .oasis-sec-kicker {
     display: block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
     letter-spacing: 0.1em; color: var(--burgundy); margin-bottom: 4px;
@@ -88,27 +83,8 @@
   .oasis-sec-title { font-size: clamp(1.45rem, 2.6vw, 1.95rem); font-weight: 800; margin: 0; }
   .oasis-sec-sub { font-size: 0.94rem; color: var(--muted); margin: 4px 0 0; }
 
-  .oasis-filter-bar {
-    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 12px 16px; margin-bottom: 22px;
-  }
-  .oasis-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .oasis-chip {
-    padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
-    background: #f9fafb; color: var(--muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
-  }
-  .oasis-chip.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-  .oasis-search {
-    min-width: 220px; flex: 1; max-width: 300px; padding: 8px 12px;
-    border-radius: 10px; border: 1px solid #d1d5db; font-size: 0.88rem; outline: none;
-  }
-  .oasis-search:focus { border-color: var(--burgundy); }
-
   /* TARJETAS */
-  .oasis-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-bottom: 36px; }
-  .oasis-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; margin-bottom: 36px; }
-
+  .oasis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; margin-bottom: 36px; }
   .oasis-card {
     background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--burgundy);
     border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
@@ -136,56 +112,98 @@
   .oasis-card.emerald-top .oasis-card-link { border-color: var(--emerald); color: var(--emerald); }
   .oasis-card.emerald-top .oasis-card-link:hover { background: var(--emerald); color: #fff; }
 
-  /* FERIA DESTACADA */
-  .oasis-feature-box {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-    padding: 28px 30px; margin-bottom: 36px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
-    display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
-  }
-  .oasis-feature-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 0.9rem; color: var(--muted); }
-  .oasis-feature-list li { background: #f8f9fa; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
-
   /* FAQ */
-  .oasis-faq { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 40px; }
+  .oasis-faq { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 24px; }
   .oasis-faq-item + .oasis-faq-item { border-top: 1px solid var(--border); }
   .oasis-faq-q {
     width: 100%; text-align: left; background: none; border: none; padding: 18px 22px;
     font-size: 0.96rem; font-weight: 700; color: var(--text); cursor: pointer;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-family: inherit;
   }
   .oasis-faq-a { display: none; padding: 0 22px 18px; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
   .oasis-faq-item.open .oasis-faq-a { display: block; }
   .oasis-faq-item.open .oasis-faq-icon { transform: rotate(45deg); }
   .oasis-faq-icon { font-size: 1.2rem; color: var(--burgundy); transition: transform 0.15s ease; }
 
-  /* BANNER FINAL */
-  .oasis-cta-banner {
-    background: linear-gradient(135deg, #1a1a1a 0%, #2d0d12 100%);
-    color: #fff; border-radius: 20px; padding: 34px 32px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+  /* MODAL EDITOR FLOTANTE (101 Y 102) */
+  .bs-ed-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
-  .oasis-cta-banner h2 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 800; color: #fff; }
-  .oasis-cta-banner p { margin: 0 0 12px; color: rgba(255,255,255,0.85); max-width: 640px; font-size: 0.94rem; line-height: 1.5; }
-  .oasis-cta-meta { font-size: 0.84rem; color: rgba(255,255,255,0.78); line-height: 1.6; }
-  .oasis-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
+  .bs-ed-backdrop.open { display: flex; }
+  .bs-ed-modal {
+    width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+    padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+  }
+  .bs-ed-close {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .bs-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .bs-ed-tag {
+    display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
+    border-radius: 999px; margin-bottom: 8px;
+  }
+  .bs-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .bs-ed-tab {
+    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .bs-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .bs-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .bs-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .bs-ed-field label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .bs-ed-field input, .bs-ed-field select, .bs-ed-field textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    background: #fff; font-size: 0.9rem; color: var(--text); outline: none; font-family: inherit;
+  }
+  .bs-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bs-ed-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .bs-ed-btn {
+    padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--burgundy);
+    background: var(--burgundy); color: #fff; font-size: 0.86rem; font-weight: 700;
+    cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .bs-ed-btn.sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 8px; }
+  .bs-ed-btn.green { background: var(--emerald); border-color: var(--emerald); }
+  .bs-ed-btn.secondary { background: #fff; color: #1c1e21; border-color: #cbd5e1; }
+  .bs-ed-btn.danger { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+  .bs-ed-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+  .bs-ed-card {
+    border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; background: #f8fafc;
+    margin-bottom: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .bs-ed-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+  }
+  .bs-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
 
-  @media (max-width: 820px) {
-    .oasis-feature-box { grid-template-columns: 1fr; }
-    .oasis-grid-2, .oasis-grid-3 { grid-template-columns: 1fr; }
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
+    background: #0d6355 !important; border: 1.5px solid #094a40 !important;
+    color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
+  }
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
+
+  @media (max-width: 720px) {
+    .oasis-grid, .bs-ed-row2, .bs-ed-row3 { grid-template-columns: 1fr; }
   }
 </style>
 
-<div class="oasis-bien-wrap">
+<div class="oasis-bien-wrap" id="bienestar-root">
   <section class="oasis-bien-hero">
-    <span class="oasis-bien-badge">Comunidad y calidad de vida estudiantil • CEFTA</span>
-    <h1>Bienestar, servicios y vida comunitaria</h1>
-    <p class="lead">
-      Botiquín solidario, Feria de Emprendedores, deporte universitario, campañas ambientales, espacio de escucha con Protocolo UPC e información oficial de Becas Progresar y Boleto Educativo Cordobés.
+    <span class="oasis-bien-badge" id="bs-hero-badge">Comunidad y cuidado estudiantil • CEFTA</span>
+    <h1 id="bs-hero-title">Bienestar y servicios</h1>
+    <p class="lead" id="bs-hero-lead">
+      Accedé a la biblioteca física y pañol del Centro, y al espacio de escucha confidencial con acompañamiento del Protocolo UPC.
     </p>
     <div class="oasis-bien-cta">
-      <a href="#catalogo-bienestar" class="oasis-btn emerald">Explorar servicios</a>
-      <a href="#feria-emprendedores" class="oasis-btn white">Feria de Emprendedores</a>
-      <a href="#salud-genero" class="oasis-btn ghost">Espacio de escucha y Protocolo UPC</a>
+      <a href="#catalogo-bienestar" class="oasis-btn emerald" id="bs-hero-btn1">Ver servicios</a>
+      <a href="#salud-genero" class="oasis-btn ghost" id="bs-hero-btn2">Espacio de escucha y Protocolo UPC</a>
     </div>
   </section>
 
@@ -197,253 +215,572 @@
 
   <div class="oasis-bien-main">
     <!-- ACCESOS RÁPIDOS -->
-    <div class="oasis-quick-grid">
-      <a href="#catalogo-bienestar" class="oasis-quick"><span class="ico">🩺</span><strong>Botiquín solidario</strong><small>Primeros auxilios e higiene</small></a>
-      <a href="#feria-emprendedores" class="oasis-quick"><span class="ico">🛍️</span><strong>Feria estudiantil</strong><small>Stand gratuito para vender</small></a>
-      <a href="#recreacion-deporte" class="oasis-quick"><span class="ico">⚽</span><strong>Deportes UPC</strong><small>Equipos FTA e Interfacultades</small></a>
-      <a href="#salud-genero" class="oasis-quick"><span class="ico">💜</span><strong>Género y escucha</strong><small>Protocolo UPC y contención</small></a>
-    </div>
+    <div class="oasis-quick-grid" id="bs-quick-grid"></div>
 
-    <!-- CATÁLOGO FILTRABLE -->
+    <!-- SERVICIOS -->
     <div id="catalogo-bienestar" class="oasis-sec-head">
-      <div>
-        <span class="oasis-sec-kicker">Servicios, comunidad y participación</span>
-        <h2 class="oasis-sec-title">Todo lo que ofrece el CEFTA</h2>
-        <p class="oasis-sec-sub">Filtrá por área o buscá un servicio para ir directo al formulario o enlace oficial.</p>
-      </div>
+      <span class="oasis-sec-kicker" id="bs-srv-kicker">Servicios del Centro</span>
+      <h2 class="oasis-sec-title" id="bs-srv-title">Lo que ofrece el CEFTA</h2>
+      <p class="oasis-sec-sub" id="bs-srv-sub">Accedé directo al catálogo de la biblioteca o al canal de acompañamiento.</p>
     </div>
 
-    <div class="oasis-filter-bar">
-      <div class="oasis-chips" id="bien-filters">
-        <button type="button" class="oasis-chip active" data-cat="all">Todos</button>
-        <button type="button" class="oasis-chip" data-cat="oficina">Oficina</button>
-        <button type="button" class="oasis-chip" data-cat="comunidad">Comunidad</button>
-        <button type="button" class="oasis-chip" data-cat="deporte">Deporte</button>
-        <button type="button" class="oasis-chip" data-cat="derechos">Derechos y programas</button>
-      </div>
-      <input type="text" class="oasis-search" id="bien-search" placeholder="Buscar servicio, taller, beca...">
-    </div>
-
-    <div class="oasis-grid-3" id="bien-grid">
-      <article class="oasis-card" data-cat="oficina">
-        <div>
-          <div class="oasis-icon-box">🩺</div>
-          <h3>Botiquín solidario autogestionado</h3>
-          <p>Insumos básicos de primeros auxilios (gasas, apósitos, desinfectantes) e higiene personal disponibles en la oficina, sostenido a voluntad por la comunidad.</p>
-        </div>
-        <a class="oasis-card-link" href="https://oasiscefta.odoo.com/calendario-de-oficina">Ver horarios de oficina →</a>
-      </article>
-
-      <article class="oasis-card emerald-top" data-cat="oficina">
-        <div>
-          <div class="oasis-icon-box">📖</div>
-          <h3>Biblioteca física y pañol</h3>
-          <p>Atención presencial en turnos rotativos para consultas, préstamo de libros y retiro de material disponible en la oficina del Centro.</p>
-        </div>
-        <a class="oasis-card-link" href="https://docs.google.com/spreadsheets/d/1OKaZrFg_dRfyl3i2G6jul3qdYfNhwgrcpoVkV9pXhOo/edit?usp=sharing" target="_blank" rel="noopener">Ver catálogo de libros →</a>
-      </article>
-
-      <article class="oasis-card" data-cat="comunidad">
-        <div>
-          <div class="oasis-icon-box">🎉</div>
-          <h3>Peñas, mateadas y propuestas</h3>
-          <p>Jornadas culturales y de integración entre todas las carreras de la FTA. Podés sumar tus ideas de eventos o talleres directamente en el formulario.</p>
-        </div>
-        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Proponer actividad o mateada →</a>
-      </article>
-
-      <article class="oasis-card emerald-top" data-cat="deporte" id="recreacion-deporte">
-        <div>
-          <div class="oasis-icon-box">⚽</div>
-          <h3>Equipos deportivos FTA</h3>
-          <p>Convocatoria abierta para fútbol, vóley y básquet en equipos masculinos, femeninos y mixtos rumbo a los torneos Interfacultades de la UPC.</p>
-        </div>
-        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdG0l9a3HFy0gaZEZxi44JBQEifYUAn_iuwB6t-EyL11ET8MA/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Anotarme en Equipos FTA →</a>
-      </article>
-
-      <article class="oasis-card" data-cat="comunidad">
-        <div>
-          <div class="oasis-icon-box">🌿</div>
-          <h3>Campañas ambientales</h3>
-          <p>Iniciativas de sustentabilidad, concientización ecológica y cuidado del ambiente impulsadas junto a estudiantes de la facultad.</p>
-        </div>
-        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeDNJ_MoZ0krwWTx7dhHrlI0aPnS1-CMO3i1lKlJrBDSU7NWQ/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Sumarme a campañas →</a>
-      </article>
-
-      <article class="oasis-card emerald-top" data-cat="comunidad">
-        <div>
-          <div class="oasis-icon-box">♻️</div>
-          <h3>Emprendimientos verdes</h3>
-          <p>Espacio de difusión y registro para proyectos estudiantiles sustentables con impacto social o ambiental positivo.</p>
-        </div>
-        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdiixcYeyiHQ8PVOHu0whdPCzYEK4VBvl89mFRxp2VG2kCjkg/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Registrar emprendimiento verde →</a>
-      </article>
-
-      <article class="oasis-card" data-cat="derechos">
-        <div>
-          <div class="oasis-icon-box">🎓</div>
-          <h3>Becas Progresar (Nacional)</h3>
-          <p>Programa oficial del Estado nacional. El CEFTA no financia ni adjudica becas propias: la inscripción y los pagos se gestionan exclusivamente en la web oficial.</p>
-        </div>
-        <a class="oasis-card-link" href="https://www.argentina.gob.ar/educacion/progresar" target="_blank" rel="noopener">Ir a Becas Progresar →</a>
-      </article>
-
-      <article class="oasis-card emerald-top" data-cat="derechos">
-        <div>
-          <div class="oasis-icon-box">🚌</div>
-          <h3>Boleto Educativo Cordobés (BEC)</h3>
-          <p>Información oficial para tramitar el beneficio provincial de transporte urbano e interurbano con CiDi Nivel 2 y condición regular.</p>
-        </div>
-        <a class="oasis-card-link" href="https://www.cba.gov.ar/boleto-cordobes/" target="_blank" rel="noopener">Instructivo oficial del BEC →</a>
-      </article>
-
-      <article class="oasis-card" data-cat="derechos">
-        <div>
-          <div class="oasis-icon-box">📄</div>
-          <h3>Estatuto y Balances</h3>
-          <p>Transparencia institucional abierta: revisá el estatuto vigente y los balances del Centro de Estudiantes.</p>
-        </div>
-        <a class="oasis-card-link" href="https://drive.google.com/drive/folders/1WH3zSZ1ZnPPuIy1O8HgqV4fmzLblsFbB?usp=sharing" target="_blank" rel="noopener">Ver carpeta de Balances →</a>
-      </article>
-    </div>
-
-    <!-- FERIA DE EMPRENDEDORES DESTACADA -->
-    <section id="feria-emprendedores" class="oasis-feature-box">
-      <div>
-        <span class="oasis-sec-kicker">Economía del estudiante trabajador</span>
-        <h2 class="oasis-sec-title" style="margin-bottom:10px;">Feria de Emprendedores</h2>
-        <p style="font-size:0.94rem;color:var(--muted);line-height:1.55;margin:0 0 18px;">
-          Organizamos ferias estudiantiles periódicas en los patios y pasillos de la FTA para acompañar los ingresos de quienes emprenden. La participación es <strong>100% gratuita</strong> con inscripción previa para organizar los espacios.
-        </p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLScTDR-USBSXz-S-MrihssZz3CT7DfGq4O-4hqSSpUF2BCBw6Q/viewform?usp=publish-editor" target="_blank" rel="noopener" class="oasis-btn emerald">Inscribir mi stand ↗</a>
-          <a href="/feria-emprendedora" class="oasis-btn white" style="border:1px solid var(--border);">Ver página de la Feria</a>
-        </div>
-      </div>
-      <ul class="oasis-feature-list">
-        <li>✅ <strong>Gastronomía casera</strong> y opciones vegetarianas / veganas.</li>
-        <li>✅ <strong>Artesanías, accesorios</strong> y diseño sustentable.</li>
-        <li>✅ <strong>Productos de turismo sustentable</strong> y emprendimientos verdes.</li>
-      </ul>
-    </section>
+    <div class="oasis-grid" id="bs-srv-grid"></div>
 
     <!-- SALUD Y GÉNERO -->
     <div id="salud-genero" class="oasis-sec-head">
-      <div>
-        <span class="oasis-sec-kicker">Derechos humanos e inclusión</span>
-        <h2 class="oasis-sec-title">Salud integral, género y contención</h2>
-      </div>
+      <span class="oasis-sec-kicker" id="bs-sal-kicker">Derechos humanos e inclusión</span>
+      <h2 class="oasis-sec-title" id="bs-sal-title">Salud integral, género y contención</h2>
     </div>
 
-    <div class="oasis-grid-2">
-      <article class="oasis-card">
-        <div>
-          <div class="oasis-icon-box">💜</div>
-          <h3>Espacio de escucha y Protocolo UPC</h3>
-          <p>Contención empática y confidencial frente a situaciones de violencia, discriminación o acoso en la universidad, articulando con el Protocolo de Prevención de Violencias de Género de la UPC (Res. Rectoral N° 0196/2018, mod. N° 0177/2022).</p>
-        </div>
-        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener">Contactar por Buzón FTA →</a>
-      </article>
-
-      <article class="oasis-card emerald-top">
-        <div>
-          <div class="oasis-icon-box">🩺</div>
-          <h3>Talleres de ESI, Primeros Auxilios y RCP</h3>
-          <p>Jornadas de debate sobre Educación Sexual Integral y capacitaciones prácticas de RCP y Primeros Auxilios para el estudiantado.</p>
-        </div>
-        <a class="oasis-card-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener">Proponer taller o fecha →</a>
-      </article>
-    </div>
+    <div class="oasis-grid" id="bs-sal-grid"></div>
 
     <!-- FAQ -->
     <div class="oasis-sec-head">
-      <div>
-        <span class="oasis-sec-kicker">Dudas frecuentes</span>
-        <h2 class="oasis-sec-title">Preguntas sobre bienestar y servicios</h2>
+      <span class="oasis-sec-kicker" id="bs-faq-kicker">Dudas frecuentes</span>
+      <h2 class="oasis-sec-title" id="bs-faq-title">Preguntas sobre bienestar y servicios</h2>
+    </div>
+
+    <div class="oasis-faq" id="bs-faq-list"></div>
+  </div>
+</div>
+
+<!-- MODAL EDITOR FLOTANTE (101 Y 102) -->
+<div class="bs-ed-backdrop" id="bs-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="bs-ed-heading">
+  <div class="bs-ed-modal">
+    <button type="button" class="bs-ed-close" id="bs-ed-close" aria-label="Cerrar editor">×</button>
+    <span class="bs-ed-tag">Presidencia &amp; Sec. General</span>
+    <h3 id="bs-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Bienestar y Servicios</h3>
+
+    <div class="bs-ed-tabs" id="bs-ed-tabs">
+      <button type="button" class="bs-ed-tab active" data-edtab="general">Hero y Títulos</button>
+      <button type="button" class="bs-ed-tab green" data-edtab="servicios">Servicios</button>
+      <button type="button" class="bs-ed-tab" data-edtab="salud">Salud y Género</button>
+      <button type="button" class="bs-ed-tab" data-edtab="faq">Preguntas (FAQ)</button>
+    </div>
+
+    <!-- PESTAÑA 1: HERO Y TÍTULOS -->
+    <div id="bs-ed-pane-general">
+      <div class="bs-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text"></div>
+      <div class="bs-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text"></div>
+      <div class="bs-ed-field"><label for="ed-lead">Descripción del hero</label><textarea id="ed-lead" rows="2"></textarea></div>
+      <div class="bs-ed-row2">
+        <div class="bs-ed-field"><label for="ed-btn1">Texto botón principal</label><input id="ed-btn1" type="text"></div>
+        <div class="bs-ed-field"><label for="ed-btn2">Texto botón secundario</label><input id="ed-btn2" type="text"></div>
+      </div>
+      <div class="bs-ed-row2">
+        <div class="bs-ed-field"><label for="ed-srv-title">Título sección Servicios</label><input id="ed-srv-title" type="text"></div>
+        <div class="bs-ed-field"><label for="ed-sal-title">Título sección Salud/Género</label><input id="ed-sal-title" type="text"></div>
+      </div>
+      <div class="bs-ed-field"><label for="ed-faq-title">Título sección FAQ</label><input id="ed-faq-title" type="text"></div>
+      <div class="bs-ed-actions">
+        <button type="button" class="bs-ed-btn" id="bs-save-general">Guardar cambios en Redis</button>
       </div>
     </div>
 
-    <div class="oasis-faq" id="bien-faq">
-      <div class="oasis-faq-item open">
-        <button type="button" class="oasis-faq-q">
-          <span>¿Tiene costo participar en la Feria de Emprendedores?</span>
-          <span class="oasis-faq-icon">+</span>
-        </button>
-        <div class="oasis-faq-a">
-          No, es totalmente gratuita para estudiantes de la FTA. Solo tenés que completar el formulario de inscripción a stand para que podamos organizar los lugares.
+    <!-- PESTAÑA 2: SERVICIOS -->
+    <div id="bs-ed-pane-servicios" style="display:none;">
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
+        <strong id="srv-form-label" style="display:block; margin-bottom:8px; color:var(--burgundy);">Nueva tarjeta de servicio</strong>
+        <div class="bs-ed-row3">
+          <div class="bs-ed-field"><label for="srv-ico">Emoji</label><input id="srv-ico" type="text" placeholder="📖"></div>
+          <div class="bs-ed-field"><label for="srv-title">Título *</label><input id="srv-title" type="text"></div>
+          <div class="bs-ed-field"><label for="srv-theme">Color superior</label><select id="srv-theme"><option value="burgundy">Bordó</option><option value="emerald">Verde</option></select></div>
+        </div>
+        <div class="bs-ed-field"><label for="srv-desc">Descripción *</label><textarea id="srv-desc" rows="2"></textarea></div>
+        <div class="bs-ed-row2">
+          <div class="bs-ed-field"><label for="srv-btn-label">Texto del botón</label><input id="srv-btn-label" type="text" placeholder="Ver catálogo →"></div>
+          <div class="bs-ed-field"><label for="srv-btn-url">Enlace (URL o .html)</label><input id="srv-btn-url" type="text" placeholder="biblioteca-del-centro.html"></div>
+        </div>
+        <div class="bs-ed-actions" style="margin-top:8px; padding-top:8px;">
+          <button type="button" class="bs-ed-btn sm secondary" id="srv-cancel" style="display:none;">Cancelar</button>
+          <button type="button" class="bs-ed-btn secondary" id="srv-add">+ Agregar a la lista</button>
+          <button type="button" class="bs-ed-btn green" id="srv-save">Guardar servicios en Redis</button>
         </div>
       </div>
-      <div class="oasis-faq-item">
-        <button type="button" class="oasis-faq-q">
-          <span>¿El Centro otorga becas económicas o subsidios propios?</span>
-          <span class="oasis-faq-icon">+</span>
-        </button>
-        <div class="oasis-faq-a">
-          No. El CEFTA no financia becas propias. Para acompañamiento económico consultá <strong>Becas Progresar</strong> en el portal oficial del Estado nacional.
-        </div>
-      </div>
-      <div class="oasis-faq-item">
-        <button type="button" class="oasis-faq-q">
-          <span>¿Cómo me sumo a los equipos deportivos de la FTA?</span>
-          <span class="oasis-faq-icon">+</span>
-        </button>
-        <div class="oasis-faq-a">
-          Completá el formulario de <strong>Equipos FTA</strong> indicando la disciplina de tu interés (fútbol, vóley o básquet) y te contactamos con las próximas convocatorias.
-        </div>
-      </div>
+      <div id="ed-srv-list"></div>
     </div>
 
-    <!-- BANNER FINAL -->
-    <section class="oasis-cta-banner">
-      <div>
-        <h2>Oficina gremial y canales comunitarios</h2>
-        <p>Acercate a la oficina del CEFTA dentro del horario publicado o escribinos por los canales digitales.</p>
-        <div class="oasis-cta-meta">
-          📍 <strong>Campus Norte FTA:</strong> Av. Cárcano 3590, B° Chateau Carreras, Córdoba.<br>
-          🏛️ <strong>Sede Central UPC:</strong> Av. Pablo Ricchieri 1955 · Tel: (0351) 4430362.
+    <!-- PESTAÑA 3: SALUD Y GÉNERO -->
+    <div id="bs-ed-pane-salud" style="display:none;">
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
+        <strong id="sal-form-label" style="display:block; margin-bottom:8px; color:var(--burgundy);">Nueva tarjeta de Salud/Género</strong>
+        <div class="bs-ed-row3">
+          <div class="bs-ed-field"><label for="sal-ico">Emoji</label><input id="sal-ico" type="text" placeholder="💜"></div>
+          <div class="bs-ed-field"><label for="sal-title">Título *</label><input id="sal-title" type="text"></div>
+          <div class="bs-ed-field"><label for="sal-theme">Color superior</label><select id="sal-theme"><option value="burgundy">Bordó</option><option value="emerald">Verde</option></select></div>
+        </div>
+        <div class="bs-ed-field"><label for="sal-desc">Descripción *</label><textarea id="sal-desc" rows="2"></textarea></div>
+        <div class="bs-ed-row2">
+          <div class="bs-ed-field"><label for="sal-btn-label">Texto del botón</label><input id="sal-btn-label" type="text" placeholder="Contactar por Buzón FTA →"></div>
+          <div class="bs-ed-field"><label for="sal-btn-url">Enlace (URL o .html)</label><input id="sal-btn-url" type="text" placeholder="buzon-fta.html"></div>
+        </div>
+        <div class="bs-ed-actions" style="margin-top:8px; padding-top:8px;">
+          <button type="button" class="bs-ed-btn sm secondary" id="sal-cancel" style="display:none;">Cancelar</button>
+          <button type="button" class="bs-ed-btn secondary" id="sal-add">+ Agregar a la lista</button>
+          <button type="button" class="bs-ed-btn green" id="sal-save">Guardar en Redis</button>
         </div>
       </div>
-      <div class="oasis-cta-actions">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn white">Abrir Buzón FTA ↗</a>
-        <a href="https://oasiscefta.odoo.com/calendario-de-oficina" class="oasis-btn emerald">Ver Calendario de oficina</a>
-        <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener" class="oasis-btn ghost">Canal de WhatsApp ↗</a>
+      <div id="ed-sal-list"></div>
+    </div>
+
+    <!-- PESTAÑA 4: FAQ -->
+    <div id="bs-ed-pane-faq" style="display:none;">
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
+        <strong id="faq-form-label" style="display:block; margin-bottom:8px; color:var(--burgundy);">Nueva pregunta frecuente</strong>
+        <div class="bs-ed-field"><label for="faq-q">Pregunta *</label><input id="faq-q" type="text"></div>
+        <div class="bs-ed-field"><label for="faq-a">Respuesta (admite &lt;strong&gt;) *</label><textarea id="faq-a" rows="3"></textarea></div>
+        <div class="bs-ed-actions" style="margin-top:8px; padding-top:8px;">
+          <button type="button" class="bs-ed-btn sm secondary" id="faq-cancel" style="display:none;">Cancelar</button>
+          <button type="button" class="bs-ed-btn secondary" id="faq-add">+ Agregar a la lista</button>
+          <button type="button" class="bs-ed-btn green" id="faq-save">Guardar FAQ en Redis</button>
+        </div>
       </div>
-    </section>
+      <div id="ed-faq-list"></div>
+    </div>
+
+    <div class="bs-ed-msg" id="bs-ed-msg" role="status" aria-live="polite"></div>
   </div>
 </div>
 
 <script>
   (function () {
-    const chips = [...document.querySelectorAll("#bien-filters .oasis-chip")];
-    const search = document.getElementById("bien-search");
-    const cards = [...document.querySelectorAll("#bien-grid .oasis-card")];
-    let activeCat = "all";
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const EXEC_SET = new Set([101, 102]);
 
-    function applyFilters() {
-      const q = search.value.trim().toLowerCase();
-      cards.forEach(card => {
-        const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
-        const matchTxt = !q || card.textContent.toLowerCase().includes(q);
-        card.style.display = (matchCat && matchTxt) ? "flex" : "none";
+    const DEFAULT_DATA = {
+      badge: "Comunidad y cuidado estudiantil • CEFTA",
+      title: "Bienestar y servicios",
+      lead: "Accedé a la biblioteca física y pañol del Centro, y al espacio de escucha confidencial con acompañamiento del Protocolo UPC.",
+      btn1: "Ver servicios",
+      btn2: "Espacio de escucha y Protocolo UPC",
+      srvKicker: "Servicios del Centro",
+      srvTitle: "Lo que ofrece el CEFTA",
+      srvSub: "Accedé directo al catálogo de la biblioteca o al canal de acompañamiento.",
+      salKicker: "Derechos humanos e inclusión",
+      salTitle: "Salud integral, género y contención",
+      faqKicker: "Dudas frecuentes",
+      faqTitle: "Preguntas sobre bienestar y servicios",
+      quick: [
+        { ico: "📖", title: "Biblioteca y pañol", sub: "Catálogo de libros y préstamos", href: "biblioteca-del-centro.html" },
+        { ico: "💜", title: "Género y escucha", sub: "Protocolo UPC y contención", href: "#salud-genero" },
+        { ico: "✉️", title: "Buzón FTA", sub: "Consultas y contacto directo", href: "buzon-fta.html" }
+      ],
+      servicios: [
+        {
+          ico: "📖",
+          title: "Biblioteca física y pañol",
+          desc: "Atención presencial en turnos rotativos para consultas, préstamo de libros y retiro de material disponible en la oficina del Centro.",
+          btnLabel: "Ver catálogo de libros →",
+          btnUrl: "biblioteca-del-centro.html",
+          theme: "emerald"
+        }
+      ],
+      salud: [
+        {
+          ico: "💜",
+          title: "Espacio de escucha y Protocolo UPC",
+          desc: "Contención empática y confidencial frente a situaciones de violencia, discriminación o acoso en la universidad, articulando con el Protocolo de Prevención de Violencias de Género de la UPC (Res. Rectoral N° 0196/2018, mod. N° 0177/2022).",
+          btnLabel: "Contactar por Buzón FTA →",
+          btnUrl: "buzon-fta.html",
+          theme: "burgundy"
+        }
+      ],
+      faq: [
+        {
+          q: "¿Cómo consulto el catálogo de la biblioteca física del Centro?",
+          a: "Podés revisar los libros disponibles y acceder al servicio desde <strong>Biblioteca del Centro</strong> usando el botón <strong>Ver catálogo de libros →</strong>."
+        },
+        {
+          q: "¿Cómo funciona el Espacio de escucha y el Protocolo UPC?",
+          a: "Ofrecemos acompañamiento confidencial frente a situaciones de violencia, discriminación o acoso en el ámbito universitario, articulando con el Protocolo de la UPC (Res. Rectoral N° 0196/2018, mod. N° 0177/2022)."
+        },
+        {
+          q: "¿Por dónde puedo hacer una consulta o contactar al CEFTA?",
+          a: "Podés escribirnos en cualquier momento a través del <strong>Buzón FTA</strong> haciendo clic en <strong>Contactar por Buzón FTA →</strong>."
+        }
+      ]
+    };
+
+    let pageData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let editSrvIdx = -1;
+    let editSalIdx = -1;
+    let editFaqIdx = -1;
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function safeUrl(raw) {
+      const val = String(raw || "").trim();
+      if (!val) return "#";
+      if (val.startsWith("#") || /^[a-z0-9\-_\/]+\.html(\?.*|#.*)?$/i.test(val)) return val;
+      try {
+        const u = new URL(val, window.location.origin);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "#";
+      } catch (_) {
+        return "#";
+      }
+    }
+
+    async function parseJsonSafe(res) {
+      const text = await res.text().catch(() => "");
+      if (!text) return {};
+      try { return JSON.parse(text); } catch (_) { return { error: text.slice(0, 180) }; }
+    }
+
+    function renderCards(containerId, items) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = (items || []).map(item => {
+        const isEmerald = item.theme === "emerald";
+        const href = safeUrl(item.btnUrl);
+        const isExt = /^https?:\/\//i.test(href);
+        return `
+          <article class="oasis-card ${isEmerald ? "emerald-top" : ""}">
+            <div>
+              <div class="oasis-icon-box">${esc(item.ico || "✨")}</div>
+              <h3>${esc(item.title)}</h3>
+              <p>${esc(item.desc)}</p>
+            </div>
+            ${item.btnLabel ? `<a class="oasis-card-link" href="${esc(href)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ""}>${esc(item.btnLabel)}</a>` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function applyPageData() {
+      document.getElementById("bs-hero-badge").textContent = pageData.badge || "";
+      document.getElementById("bs-hero-title").textContent = pageData.title || "";
+      document.getElementById("bs-hero-lead").textContent = pageData.lead || "";
+      document.getElementById("bs-hero-btn1").textContent = pageData.btn1 || "Ver servicios";
+      document.getElementById("bs-hero-btn2").textContent = pageData.btn2 || "Espacio de escucha y Protocolo UPC";
+      document.getElementById("bs-srv-kicker").textContent = pageData.srvKicker || "";
+      document.getElementById("bs-srv-title").textContent = pageData.srvTitle || "";
+      document.getElementById("bs-srv-sub").textContent = pageData.srvSub || "";
+      document.getElementById("bs-sal-kicker").textContent = pageData.salKicker || "";
+      document.getElementById("bs-sal-title").textContent = pageData.salTitle || "";
+      document.getElementById("bs-faq-kicker").textContent = pageData.faqKicker || "";
+      document.getElementById("bs-faq-title").textContent = pageData.faqTitle || "";
+
+      document.getElementById("bs-quick-grid").innerHTML = (pageData.quick || []).map(q => `
+        <a href="${esc(safeUrl(q.href))}" class="oasis-quick">
+          <span class="ico">${esc(q.ico)}</span>
+          <strong>${esc(q.title)}</strong>
+          <small>${esc(q.sub)}</small>
+        </a>
+      `).join("");
+
+      renderCards("bs-srv-grid", pageData.servicios);
+      renderCards("bs-sal-grid", pageData.salud);
+
+      const faqWrap = document.getElementById("bs-faq-list");
+      faqWrap.innerHTML = (pageData.faq || []).map((f, i) => `
+        <div class="oasis-faq-item ${i === 0 ? "open" : ""}">
+          <button type="button" class="oasis-faq-q">
+            <span>${esc(f.q)}</span>
+            <span class="oasis-faq-icon">+</span>
+          </button>
+          <div class="oasis-faq-a">${f.a || ""}</div>
+        </div>
+      `).join("");
+      faqWrap.querySelectorAll(".oasis-faq-q").forEach(btn => {
+        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
       });
     }
 
-    chips.forEach(ch => {
-      ch.addEventListener("click", () => {
-        chips.forEach(x => x.classList.remove("active"));
-        ch.classList.add("active");
-        activeCat = ch.dataset.cat;
-        applyFilters();
+    async function loadData() {
+      try {
+        const res = await fetch(`${API_URL}?module=bienestar&_ts=${Date.now()}`, { cache: "no-store" });
+        const json = await parseJsonSafe(res);
+        if (res.ok && json.ok && json.data && typeof json.data === "object") {
+          pageData = {
+            ...pageData,
+            ...json.data,
+            quick: Array.isArray(json.data.quick) && json.data.quick.length ? json.data.quick : pageData.quick,
+            servicios: Array.isArray(json.data.servicios) ? json.data.servicios : pageData.servicios,
+            salud: Array.isArray(json.data.salud) ? json.data.salud : pageData.salud,
+            faq: Array.isArray(json.data.faq) ? json.data.faq : pageData.faq
+          };
+        }
+      } catch (_) {}
+      applyPageData();
+    }
+
+    // --- EDITOR FLOTANTE (101 Y 102) ---
+    const edBackdrop = document.getElementById("bs-editor-backdrop");
+    const edMsg = document.getElementById("bs-ed-msg");
+
+    function getAuth() {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      const id = Number(s?.member?.id || 0);
+      const pin = String(s?.pin || "");
+      return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+    }
+
+    function setTab(tab) {
+      document.querySelectorAll("#bs-ed-tabs .bs-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
+      ["general", "servicios", "salud", "faq"].forEach(k => {
+        document.getElementById(`bs-ed-pane-${k}`).style.display = tab === k ? "block" : "none";
       });
+    }
+
+    function renderListEditor(listId, items, onEdit, onDel) {
+      const wrap = document.getElementById(listId);
+      wrap.innerHTML = (items || []).map((item, i) => `
+        <div class="bs-ed-card">
+          <div style="flex:1; min-width:0;"><strong>${esc(item.ico ? item.ico + " " : "")}${esc(item.title || item.q)}</strong></div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="bs-ed-btn sm secondary" data-e="${i}">Editar</button>
+            <button type="button" class="bs-ed-btn sm danger" data-d="${i}">Eliminar</button>
+          </div>
+        </div>
+      `).join("");
+      wrap.querySelectorAll("[data-e]").forEach(b => b.addEventListener("click", () => onEdit(Number(b.dataset.e))));
+      wrap.querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => onDel(Number(b.dataset.d))));
+    }
+
+    function resetSrvForm() {
+      editSrvIdx = -1;
+      document.getElementById("srv-form-label").textContent = "Nueva tarjeta de servicio";
+      document.getElementById("srv-add").textContent = "+ Agregar a la lista";
+      document.getElementById("srv-cancel").style.display = "none";
+      ["srv-ico", "srv-title", "srv-desc", "srv-btn-label", "srv-btn-url"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("srv-theme").value = "burgundy";
+    }
+
+    function resetSalForm() {
+      editSalIdx = -1;
+      document.getElementById("sal-form-label").textContent = "Nueva tarjeta de Salud/Género";
+      document.getElementById("sal-add").textContent = "+ Agregar a la lista";
+      document.getElementById("sal-cancel").style.display = "none";
+      ["sal-ico", "sal-title", "sal-desc", "sal-btn-label", "sal-btn-url"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("sal-theme").value = "burgundy";
+    }
+
+    function resetFaqForm() {
+      editFaqIdx = -1;
+      document.getElementById("faq-form-label").textContent = "Nueva pregunta frecuente";
+      document.getElementById("faq-add").textContent = "+ Agregar a la lista";
+      document.getElementById("faq-cancel").style.display = "none";
+      document.getElementById("faq-q").value = "";
+      document.getElementById("faq-a").value = "";
+    }
+
+    function refreshAllEditorLists() {
+      renderListEditor("ed-srv-list", pageData.servicios, i => {
+        editSrvIdx = i;
+        const x = pageData.servicios[i];
+        document.getElementById("srv-form-label").textContent = "Editando servicio";
+        document.getElementById("srv-add").textContent = "Guardar en la lista";
+        document.getElementById("srv-cancel").style.display = "inline-flex";
+        document.getElementById("srv-ico").value = x.ico || "";
+        document.getElementById("srv-title").value = x.title || "";
+        document.getElementById("srv-desc").value = x.desc || "";
+        document.getElementById("srv-btn-label").value = x.btnLabel || "";
+        document.getElementById("srv-btn-url").value = x.btnUrl || "";
+        document.getElementById("srv-theme").value = x.theme || "burgundy";
+      }, i => {
+        pageData.servicios.splice(i, 1);
+        resetSrvForm();
+        refreshAllEditorLists();
+        applyPageData();
+      });
+
+      renderListEditor("ed-sal-list", pageData.salud, i => {
+        editSalIdx = i;
+        const x = pageData.salud[i];
+        document.getElementById("sal-form-label").textContent = "Editando tarjeta";
+        document.getElementById("sal-add").textContent = "Guardar en la lista";
+        document.getElementById("sal-cancel").style.display = "inline-flex";
+        document.getElementById("sal-ico").value = x.ico || "";
+        document.getElementById("sal-title").value = x.title || "";
+        document.getElementById("sal-desc").value = x.desc || "";
+        document.getElementById("sal-btn-label").value = x.btnLabel || "";
+        document.getElementById("sal-btn-url").value = x.btnUrl || "";
+        document.getElementById("sal-theme").value = x.theme || "burgundy";
+      }, i => {
+        pageData.salud.splice(i, 1);
+        resetSalForm();
+        refreshAllEditorLists();
+        applyPageData();
+      });
+
+      renderListEditor("ed-faq-list", pageData.faq, i => {
+        editFaqIdx = i;
+        const x = pageData.faq[i];
+        document.getElementById("faq-form-label").textContent = "Editando pregunta";
+        document.getElementById("faq-add").textContent = "Guardar en la lista";
+        document.getElementById("faq-cancel").style.display = "inline-flex";
+        document.getElementById("faq-q").value = x.q || "";
+        document.getElementById("faq-a").value = x.a || "";
+      }, i => {
+        pageData.faq.splice(i, 1);
+        resetFaqForm();
+        refreshAllEditorLists();
+        applyPageData();
+      });
+    }
+
+    function openEditor(tab = "general") {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      edMsg.textContent = "";
+      document.getElementById("ed-badge").value = pageData.badge || "";
+      document.getElementById("ed-title").value = pageData.title || "";
+      document.getElementById("ed-lead").value = pageData.lead || "";
+      document.getElementById("ed-btn1").value = pageData.btn1 || "";
+      document.getElementById("ed-btn2").value = pageData.btn2 || "";
+      document.getElementById("ed-srv-title").value = pageData.srvTitle || "";
+      document.getElementById("ed-sal-title").value = pageData.salTitle || "";
+      document.getElementById("ed-faq-title").value = pageData.faqTitle || "";
+      resetSrvForm();
+      resetSalForm();
+      resetFaqForm();
+      refreshAllEditorLists();
+      setTab(tab);
+      edBackdrop.classList.add("open");
+    }
+
+    async function saveToRedis(nextData, btnEl) {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      if (btnEl) btnEl.disabled = true;
+      edMsg.style.color = "#374151";
+      edMsg.textContent = "Guardando en Redis...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "save_bienestar", memberId: auth.memberId, pin: auth.pin, data: nextData })
+        });
+        const json = await parseJsonSafe(res);
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = json.error || `Error al guardar (HTTP ${res.status}).`;
+          return;
+        }
+        pageData = { ...pageData, ...(json.data || nextData) };
+        applyPageData();
+        refreshAllEditorLists();
+        edMsg.style.color = "#0d6355";
+        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+      } catch (_) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    document.getElementById("bs-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+    document.querySelectorAll("#bs-ed-tabs .bs-ed-tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.edtab)));
+
+    document.getElementById("bs-save-general").addEventListener("click", e => {
+      saveToRedis({
+        ...pageData,
+        badge: document.getElementById("ed-badge").value.trim(),
+        title: document.getElementById("ed-title").value.trim(),
+        lead: document.getElementById("ed-lead").value.trim(),
+        btn1: document.getElementById("ed-btn1").value.trim(),
+        btn2: document.getElementById("ed-btn2").value.trim(),
+        srvTitle: document.getElementById("ed-srv-title").value.trim(),
+        salTitle: document.getElementById("ed-sal-title").value.trim(),
+        faqTitle: document.getElementById("ed-faq-title").value.trim()
+      }, e.currentTarget);
     });
 
-    search.addEventListener("input", applyFilters);
-
-    document.querySelectorAll("#bien-faq .oasis-faq-q").forEach(btn => {
-      btn.addEventListener("click", () => {
-        btn.parentElement.classList.toggle("open");
-      });
+    document.getElementById("srv-cancel").addEventListener("click", resetSrvForm);
+    document.getElementById("srv-add").addEventListener("click", () => {
+      const title = document.getElementById("srv-title").value.trim();
+      const desc = document.getElementById("srv-desc").value.trim();
+      if (!title || !desc) { edMsg.style.color = "#b91c1c"; edMsg.textContent = "Completá título y descripción."; return; }
+      const item = {
+        ico: document.getElementById("srv-ico").value.trim() || "✨",
+        title, desc,
+        btnLabel: document.getElementById("srv-btn-label").value.trim(),
+        btnUrl: document.getElementById("srv-btn-url").value.trim(),
+        theme: document.getElementById("srv-theme").value
+      };
+      if (editSrvIdx >= 0) pageData.servicios[editSrvIdx] = item;
+      else pageData.servicios.push(item);
+      resetSrvForm();
+      refreshAllEditorLists();
+      applyPageData();
+      edMsg.style.color = "#0d6355";
+      edMsg.textContent = "Servicio actualizado. Tocá 'Guardar servicios en Redis' para publicar.";
     });
+    document.getElementById("srv-save").addEventListener("click", e => saveToRedis({ ...pageData }, e.currentTarget));
+
+    document.getElementById("sal-cancel").addEventListener("click", resetSalForm);
+    document.getElementById("sal-add").addEventListener("click", () => {
+      const title = document.getElementById("sal-title").value.trim();
+      const desc = document.getElementById("sal-desc").value.trim();
+      if (!title || !desc) { edMsg.style.color = "#b91c1c"; edMsg.textContent = "Completá título y descripción."; return; }
+      const item = {
+        ico: document.getElementById("sal-ico").value.trim() || "💜",
+        title, desc,
+        btnLabel: document.getElementById("sal-btn-label").value.trim(),
+        btnUrl: document.getElementById("sal-btn-url").value.trim(),
+        theme: document.getElementById("sal-theme").value
+      };
+      if (editSalIdx >= 0) pageData.salud[editSalIdx] = item;
+      else pageData.salud.push(item);
+      resetSalForm();
+      refreshAllEditorLists();
+      applyPageData();
+      edMsg.style.color = "#0d6355";
+      edMsg.textContent = "Tarjeta actualizada. Tocá 'Guardar en Redis' para publicar.";
+    });
+    document.getElementById("sal-save").addEventListener("click", e => saveToRedis({ ...pageData }, e.currentTarget));
+
+    document.getElementById("faq-cancel").addEventListener("click", resetFaqForm);
+    document.getElementById("faq-add").addEventListener("click", () => {
+      const q = document.getElementById("faq-q").value.trim();
+      const a = document.getElementById("faq-a").value.trim();
+      if (!q || !a) { edMsg.style.color = "#b91c1c"; edMsg.textContent = "Completá pregunta y respuesta."; return; }
+      if (editFaqIdx >= 0) pageData.faq[editFaqIdx] = { q, a };
+      else pageData.faq.push({ q, a });
+      resetFaqForm();
+      refreshAllEditorLists();
+      applyPageData();
+      edMsg.style.color = "#0d6355";
+      edMsg.textContent = "Pregunta actualizada. Tocá 'Guardar FAQ en Redis' para publicar.";
+    });
+    document.getElementById("faq-save").addEventListener("click", e => saveToRedis({ ...pageData }, e.currentTarget));
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
+    });
+
+    window.OASIS_BIENESTAR_EDITOR = { open: openEditor };
+    window.addEventListener("oasis:open-bienestar-editor", () => openEditor("general"));
+
+    function ensureEditButton(session) {
+      const btn = document.getElementById("oh-btn-edit-page");
+      if (!btn) return;
+      const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+      const id = Number(s?.member?.id || 0);
+      btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
+      if (!btn.dataset.bsBound) {
+        btn.dataset.bsBound = "1";
+        btn.addEventListener("click", () => openEditor("general"));
+      }
+    }
+
+    if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+      window.oasisCD.onSessionChange(ensureEditButton);
+    } else {
+      window.addEventListener("oasis:session-change", e => ensureEditButton(e.detail));
+      window.addEventListener("load", () => ensureEditButton());
+    }
+
+    applyPageData();
+    loadData();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
