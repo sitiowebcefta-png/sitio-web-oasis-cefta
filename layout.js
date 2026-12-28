@@ -1356,6 +1356,7 @@
           <p>Seleccioná tu cargo e ingresá tu PIN individual para habilitar la edición en la web.</p>
           <label class="oasis-cd-label" for="oasis-cd-select">Cargo / Secretaría</label>
           <select id="oasis-cd-select" class="oasis-cd-field">
+            <option value="101">Presidencia — Luciano José Villarreal</option>
             <option value="102">Secretaría General — Florencia Salguero</option>
             <option value="103">Asuntos Estudiantiles — Vacante</option>
             <option value="104">Recreación y Cultura — Guillermo Sosa</option>
