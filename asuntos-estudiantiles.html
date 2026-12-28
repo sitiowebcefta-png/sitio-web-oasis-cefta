@@ -232,9 +232,11 @@
     background: #ffffff; border-bottom: 1px solid #e5e7eb; flex-shrink: 0;
   }
   .ofe-tab {
-    background: #f3f4f6 !important; color: #111827 !important; border: 1.5px solid #9ca3af !important;
-    border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    background: #e2e8f0 !important; color: #0f172a !important; border: 1.5px solid #64748b !important;
+    border-radius: 999px; padding: 8px 16px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
   }
+  .ofe-tab:hover { background: #cbd5e1 !important; }
   .ofe-tab.active {
     background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important;
   }
@@ -250,21 +252,24 @@
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     padding: 14px 24px; background: #f3f4f6; border-top: 1px solid #d1d5db; flex-shrink: 0;
   }
+
+  /* BOTONES DE COLORES DE ALTO CONTRASTE */
   .ofe-btn {
     display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
-    padding: 9px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+    padding: 9px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
     line-height: 1; cursor: pointer; border: 1.5px solid transparent; text-decoration: none;
     opacity: 1 !important; visibility: visible !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    transition: filter 0.15s ease, transform 0.1s ease;
   }
-  .ofe-btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 8px; }
+  .ofe-btn:hover { filter: brightness(0.92); }
+  .ofe-btn:active { transform: translateY(1px); }
+  .ofe-btn-sm { padding: 8px 13px; font-size: 0.8rem; border-radius: 8px; }
   .ofe-btn-save { background: #0d6355 !important; color: #ffffff !important; border-color: #094a40 !important; }
-  .ofe-btn-save:hover { background: #094a40 !important; }
   .ofe-btn-primary { background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important; }
-  .ofe-btn-primary:hover { background: #5c0912 !important; }
-  .ofe-btn-sec { background: #e5e7eb !important; color: #111827 !important; border-color: #9ca3af !important; }
-  .ofe-btn-sec:hover { background: #d1d5db !important; }
-  .ofe-btn-del { background: #fee2e2 !important; color: #7f1d1d !important; border-color: #f87171 !important; }
-  .ofe-btn-del:hover { background: #fecaca !important; }
+  .ofe-btn-edit { background: #1d4ed8 !important; color: #ffffff !important; border-color: #1e40af !important; }
+  .ofe-btn-sec { background: #374151 !important; color: #ffffff !important; border-color: #1f2937 !important; }
+  .ofe-btn-del { background: #dc2626 !important; color: #ffffff !important; border-color: #991b1b !important; }
 
   .ofe-label { display: block; font-size: 0.8rem; font-weight: 800; color: #111827; margin: 10px 0 4px; }
   .ofe-input, .ofe-select, .ofe-textarea {
@@ -448,11 +453,11 @@
       <div class="ofe-body" id="ofe-body"></div>
 
       <div class="ofe-foot">
-        <span id="ofe-status" style="font-size:0.84rem; font-weight:700; color:#374151;">Sincronizado</span>
+        <span id="ofe-status" style="font-size:0.84rem; font-weight:700; color:#374151;">Sincronizado en vivo</span>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-reset">↺ Base</button>
           <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-close-btn">Cerrar</button>
-          <button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" id="ofe-save">💾 Guardar cambios</button>
+          <button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" id="ofe-save">💾 Guardar y publicar en vivo</button>
         </div>
       </div>
     </div>
@@ -480,6 +485,8 @@
     const ALLOWED_IDS = [101, 102, 103];
     const STORAGE_KEY = "oasis_sae_page_v2";
     const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const SYNC_INTERVAL_MS = 10000;
+    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("oasis_sae_live") : null;
 
     const DEFAULT_STATE = {
       hero: {
@@ -517,10 +524,24 @@
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let activeTab = "hero";
     let modalSaveFn = null;
+    let isDirty = false;
+    let lastSig = "";
 
     function esc(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
+    function stateSignature(obj) {
+      try {
+        return JSON.stringify({
+          hero: obj.hero,
+          resolucion: obj.resolucion,
+          servicios: obj.servicios,
+          faqs: obj.faqs,
+          updatedAt: obj.updatedAt || ""
+        });
+      } catch (_) { return ""; }
+    }
+
     const toast = document.getElementById("osae-toast");
     let toastTimer;
     function showToast(msg) {
@@ -599,8 +620,29 @@
         hero: { ...DEFAULT_STATE.hero, ...(raw.hero || {}) },
         resolucion: { ...DEFAULT_STATE.resolucion, ...(raw.resolucion || {}) },
         servicios: Array.isArray(raw.servicios) && raw.servicios.length ? raw.servicios : DEFAULT_STATE.servicios,
-        faqs: Array.isArray(raw.faqs) && raw.faqs.length ? raw.faqs : DEFAULT_STATE.faqs
+        faqs: Array.isArray(raw.faqs) && raw.faqs.length ? raw.faqs : DEFAULT_STATE.faqs,
+        updatedAt: raw.updatedAt || null
       };
+      lastSig = stateSignature(state);
+    }
+
+    async function pollRemote(silent) {
+      if (isDirty) return;
+      try {
+        const res = await fetch(`${apiUrl}?module=sae&_ts=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const j = await res.json();
+        if (j && j.ok && j.data) {
+          const incomingSig = stateSignature(j.data);
+          if (incomingSig && incomingSig !== lastSig) {
+            mergeState(j.data);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+            renderAll();
+            if (backdrop.classList.contains("open")) renderEditor();
+            if (!silent) showToast("Contenido actualizado en vivo.");
+          }
+        }
+      } catch (_) {}
     }
 
     async function loadState() {
@@ -609,17 +651,7 @@
         if (cached) mergeState(JSON.parse(cached));
       } catch (_) {}
       renderAll();
-      try {
-        const res = await fetch(`${apiUrl}?module=sae&_ts=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const j = await res.json();
-          if (j && j.ok && j.data) {
-            mergeState(j.data);
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-            renderAll();
-          }
-        }
-      } catch (_) {}
+      await pollRemote(true);
     }
 
     async function saveAll() {
@@ -627,7 +659,7 @@
       const btn = document.getElementById("ofe-save");
       const st = document.getElementById("ofe-status");
       btn.disabled = true; btn.textContent = "Guardando...";
-      st.textContent = "Guardando...";
+      st.textContent = "Guardando en vivo...";
       try {
         const cd = window.oasisCD;
         const res = await fetch(apiUrl, {
@@ -646,15 +678,34 @@
           st.textContent = "Guardado local";
           showToast(j.error || "Guardado en este navegador.");
         } else {
-          st.textContent = "Guardado ✓";
-          showToast("¡Cambios guardados en vivo!");
+          if (j.data) mergeState(j.data);
+          else lastSig = stateSignature(state);
+          isDirty = false;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+          if (bc) bc.postMessage({ type: "sync", data: state });
+          st.textContent = "Publicado en vivo ✓";
+          showToast("¡Cambios publicados en vivo en todos los dispositivos!");
         }
       } catch (_) {
         st.textContent = "Guardado local";
         showToast("Guardado localmente.");
       } finally {
-        btn.disabled = false; btn.textContent = "💾 Guardar cambios";
+        btn.disabled = false; btn.textContent = "💾 Guardar y publicar en vivo";
       }
+    }
+
+    // Sincronización en vivo entre dispositivos y pestañas
+    setInterval(() => { if (!document.hidden) pollRemote(true); }, SYNC_INTERVAL_MS);
+    window.addEventListener("focus", () => pollRemote(true));
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pollRemote(true); });
+    if (bc) {
+      bc.onmessage = (e) => {
+        if (e && e.data && e.data.type === "sync" && e.data.data && !isDirty) {
+          mergeState(e.data.data);
+          renderAll();
+          if (backdrop.classList.contains("open")) renderEditor();
+        }
+      };
     }
 
     // ===== EDITOR FLOTANTE =====
@@ -667,6 +718,7 @@
     [backdrop, mBg, toast].forEach(el => { if (el && el.parentElement !== document.body) document.body.appendChild(el); });
 
     function markDirty() {
+      isDirty = true;
       document.getElementById("ofe-status").textContent = "Cambios sin guardar";
     }
     function openSubModal(title, html, onSave) {
@@ -702,7 +754,7 @@
           <label class="ofe-label">Texto Resolución</label>
           <textarea id="ed-r-body" class="ofe-textarea" rows="5">${esc(state.resolucion.body)}</textarea>
           <div style="margin-top:8px;">
-            <button type="button" class="ofe-btn ofe-btn-primary ofe-btn-sm" id="ed-apply-hero">Aplicar Hero y Contacto</button>
+            <button type="button" class="ofe-btn ofe-btn-primary ofe-btn-sm" id="ed-apply-hero">✓ Aplicar Hero y Contacto</button>
           </div>
         `;
       } else if (activeTab === "servicios") {
@@ -715,8 +767,8 @@
             <div class="ofe-row">
               <div style="flex:1; min-width:220px;"><strong>${esc(s.title)}</strong><div style="font-size:0.8rem; color:#4b5563;">${esc(s.pill)}</div></div>
               <div style="display:flex; gap:6px;">
-                <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" data-ed-srv="${i}">Editar</button>
-                <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm-srv="${i}">Borrar</button>
+                <button type="button" class="ofe-btn ofe-btn-edit ofe-btn-sm" data-ed-srv="${i}">✎ Editar</button>
+                <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm-srv="${i}">🗑 Borrar</button>
               </div>
             </div>
           `).join("")}
@@ -731,8 +783,8 @@
             <div class="ofe-row">
               <div style="flex:1; min-width:220px;"><strong>${esc(f.q)}</strong></div>
               <div style="display:flex; gap:6px;">
-                <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" data-ed-faq="${i}">Editar</button>
-                <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm-faq="${i}">Borrar</button>
+                <button type="button" class="ofe-btn ofe-btn-edit ofe-btn-sm" data-ed-faq="${i}">✎ Editar</button>
+                <button type="button" class="ofe-btn ofe-btn-del ofe-btn-sm" data-rm-faq="${i}">🗑 Borrar</button>
               </div>
             </div>
           `).join("")}
