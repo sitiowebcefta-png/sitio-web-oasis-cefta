@@ -129,7 +129,7 @@
     .oamb-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
     .oamb-wave svg { display: block; width: 100%; height: 72px; }
 
-    /* BOTONES */
+    /* BOTONES GENERALES */
     .oamb-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border-radius: 10px; font-weight: 700; text-decoration: none;
@@ -365,41 +365,44 @@
     /* PANEL FLOTANTE DE EDICIÓN (CONECTADO AL LÁPIZ DEL LAYOUT) */
     .oamb-editor-backdrop {
       position: fixed; inset: 0; z-index: 9998;
-      background: rgba(15, 17, 21, 0.65); backdrop-filter: blur(4px);
+      background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center; padding: 18px;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .oamb-editor-backdrop.open { display: flex; }
     .oamb-editor-modal {
       width: 100%; max-width: 960px; max-height: 90vh;
-      background: #fff; border-radius: 20px; border-top: 5px solid #0d6355;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      background: #fff; border-radius: 20px; border-top: 6px solid #0d6355;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
       display: flex; flex-direction: column; overflow: hidden;
       animation: oamb-fade 0.2s ease;
     }
     .oamb-editor-head {
       padding: 18px 22px; border-bottom: 1px solid #e5e7eb;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: #f8faf9;
+      background: #eaf4f2;
     }
-    .oamb-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.2rem; color: #1c1e21; }
-    .oamb-editor-head p { margin: 2px 0 0; font-size: 0.82rem; color: #5a6069; }
+    .oamb-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.2rem; color: #0f172a; }
+    .oamb-editor-head p { margin: 2px 0 0; font-size: 0.82rem; color: #334155; }
     .oamb-editor-close {
-      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d1d5db;
-      background: #fff; color: #1c1e21; font-size: 1.2rem; font-weight: 700;
+      width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #1f2937;
+      background: #374151 !important; color: #ffffff !important; font-size: 1.2rem; font-weight: 800;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .oamb-editor-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+    .oamb-editor-close:hover { background: #dc2626 !important; border-color: #991b1b !important; }
     .oamb-editor-tabs {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px;
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 22px;
       border-bottom: 1px solid #e5e7eb; background: #fff;
     }
     .oamb-ed-tab {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
-      background: #f8f9fa; color: #374151; font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; font-family: inherit;
+      padding: 8px 15px; border-radius: 999px; border: 1.5px solid #64748b !important;
+      background: #e2e8f0 !important; color: #0f172a !important; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; font-family: inherit; transition: filter 0.15s ease;
     }
-    .oamb-ed-tab.active { background: #0d6355; border-color: #0d6355; color: #fff; }
+    .oamb-ed-tab:hover { background: #cbd5e1 !important; }
+    .oamb-ed-tab.active {
+      background: #0d6355 !important; border-color: #073b33 !important; color: #ffffff !important;
+    }
     .oamb-editor-body {
       padding: 20px 22px; overflow-y: auto; flex: 1 1 auto;
     }
@@ -413,10 +416,27 @@
     }
     .oamb-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .oamb-editor-foot {
-      padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f8f9fa;
+      padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f3f4f6;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       font-size: 0.85rem; font-weight: 700; color: #0d6355;
     }
+
+    /* BOTONES DE COLORES DE ALTO CONTRASTE DENTRO DEL PANEL */
+    .oamb-ed-btn {
+      display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+      line-height: 1; cursor: pointer; border: 1.5px solid transparent;
+      font-family: inherit; box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+      opacity: 1 !important; visibility: visible !important;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .oamb-ed-btn:hover { filter: brightness(0.92); }
+    .oamb-ed-btn:active { transform: translateY(1px); }
+    .oamb-ed-btn-green { background: #0d6355 !important; color: #ffffff !important; border-color: #073b33 !important; }
+    .oamb-ed-btn-burgundy { background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important; }
+    .oamb-ed-btn-edit { background: #1d4ed8 !important; color: #ffffff !important; border-color: #1e40af !important; }
+    .oamb-ed-btn-del { background: #dc2626 !important; color: #ffffff !important; border-color: #991b1b !important; }
+    .oamb-ed-btn-sec { background: #374151 !important; color: #ffffff !important; border-color: #1f2937 !important; }
 
     /* TOAST */
     .oamb-toast {
@@ -775,8 +795,8 @@
             <input id="amb-camp-meta" class="oamb-field" type="text" placeholder="Lugar / fecha (ej: FTA • Jueves 15 hs)">
             <textarea id="amb-camp-desc" class="oamb-field" rows="2" placeholder="Descripción breve"></textarea>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="oamb-btn oamb-btn-green" id="amb-camp-save">Guardar campaña</button>
-              <button type="button" class="oamb-btn oamb-btn-out-g" id="amb-camp-cancel" style="display:none;">Cancelar</button>
+              <button type="button" class="oamb-ed-btn oamb-ed-btn-green" id="amb-camp-save">💾 Guardar campaña</button>
+              <button type="button" class="oamb-ed-btn oamb-ed-btn-sec" id="amb-camp-cancel" style="display:none;">Cancelar</button>
             </div>
           </div>
           <div class="oamb-admin-list" id="amb-camp-admin-list"></div>
@@ -791,8 +811,8 @@
             <input id="amb-kpi-estado-inp" class="oamb-field" type="text" placeholder="Ej: Separación operativa">
             <input id="amb-kpi-nota-inp" class="oamb-field" type="text" placeholder="Ej: Próximo retiro miércoles">
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="oamb-btn oamb-btn-burgundy" id="amb-kpi-save">Actualizar métricas</button>
-              <button type="button" class="oamb-btn oamb-btn-danger-out" id="amb-kpi-clear">Limpiar / Ocultar</button>
+              <button type="button" class="oamb-ed-btn oamb-ed-btn-burgundy" id="amb-kpi-save">💾 Actualizar métricas</button>
+              <button type="button" class="oamb-ed-btn oamb-ed-btn-del" id="amb-kpi-clear">🗑 Limpiar / Ocultar</button>
             </div>
           </div>
         </div>
@@ -807,8 +827,8 @@
             <input id="amb-emp-rubro" class="oamb-field" type="text" placeholder="Rubro (ej: Ecoturismo, Cosmética)">
             <input id="amb-emp-link" class="oamb-field" type="url" placeholder="Enlace o Instagram (opcional)">
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="oamb-btn oamb-btn-green" id="amb-emp-save">Guardar</button>
-              <button type="button" class="oamb-btn oamb-btn-out-g" id="amb-emp-cancel" style="display:none;">Cancelar</button>
+              <button type="button" class="oamb-ed-btn oamb-ed-btn-green" id="amb-emp-save">💾 Guardar</button>
+              <button type="button" class="oamb-ed-btn oamb-ed-btn-sec" id="amb-emp-cancel" style="display:none;">Cancelar</button>
             </div>
           </div>
           <div class="oamb-admin-list" id="amb-emp-admin-list"></div>
@@ -822,8 +842,8 @@
             <input id="amb-faq-q" class="oamb-field" type="text" placeholder="Pregunta frecuente">
             <textarea id="amb-faq-a" class="oamb-field" rows="2" placeholder="Respuesta"></textarea>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="oamb-btn oamb-btn-out-b" id="amb-faq-save">Publicar FAQ</button>
-              <button type="button" class="oamb-btn oamb-btn-out-g" id="amb-faq-cancel" style="display:none;">Cancelar</button>
+              <button type="button" class="oamb-ed-btn oamb-ed-btn-burgundy" id="amb-faq-save">💾 Publicar FAQ</button>
+              <button type="button" class="oamb-ed-btn oamb-ed-btn-sec" id="amb-faq-cancel" style="display:none;">Cancelar</button>
             </div>
           </div>
           <div class="oamb-admin-list" id="amb-faq-admin-list"></div>
@@ -838,8 +858,8 @@
       </div>
 
       <div class="oamb-editor-foot">
-        <span id="amb-admin-msg">Listo para editar.</span>
-        <button type="button" class="oamb-btn oamb-btn-out-g" id="oamb-editor-done">Cerrar</button>
+        <span id="amb-admin-msg">Sincronizado en vivo</span>
+        <button type="button" class="oamb-ed-btn oamb-ed-btn-sec" id="oamb-editor-done">Cerrar</button>
       </div>
     </div>
   </div>
@@ -851,6 +871,13 @@
     (function () {
       const ALLOWED_IDS = [101, 102, 105]; // Presidencia, Secretaría General y Ambiente
       const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+      const SYNC_INTERVAL_MS = 10000;
+      const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("oasis_amb_live") : null;
+      let lastSig = "";
+
+      function dataSignature(obj) {
+        try { return JSON.stringify(obj || {}); } catch (_) { return ""; }
+      }
 
       const toast = document.getElementById("oamb-toast");
       let toastTimer;
@@ -960,7 +987,7 @@
           statusEl.textContent = okText;
           formEl.reset();
           showToast("¡Enviado correctamente!");
-          loadAmb();
+          await pollRemote(true);
         } catch (err) {
           statusEl.style.color = "#b91c1c";
           statusEl.textContent = "No pudimos conectar con el servidor en este momento. Intentá nuevamente en unos minutos.";
@@ -1096,8 +1123,8 @@
         if (onEdit) {
           const bEdit = document.createElement("button");
           bEdit.type = "button";
-          bEdit.className = "oamb-btn oamb-btn-out-g";
-          bEdit.textContent = "Editar";
+          bEdit.className = "oamb-ed-btn oamb-ed-btn-edit";
+          bEdit.textContent = "✎ Editar";
           bEdit.addEventListener("click", onEdit);
           act.appendChild(bEdit);
         }
@@ -1105,8 +1132,8 @@
         if (onDelete) {
           const bDel = document.createElement("button");
           bDel.type = "button";
-          bDel.className = "oamb-btn oamb-btn-danger-out";
-          bDel.textContent = "Borrar";
+          bDel.className = "oamb-ed-btn oamb-ed-btn-del";
+          bDel.textContent = "🗑 Borrar";
           bDel.addEventListener("click", onDelete);
           act.appendChild(bDel);
         }
@@ -1123,7 +1150,7 @@
         document.getElementById("amb-camp-desc").value = "";
         document.getElementById("amb-camp-pill").textContent = "Nueva campaña";
         document.getElementById("amb-camp-heading").textContent = "Campañas y acciones";
-        document.getElementById("amb-camp-save").textContent = "Guardar campaña";
+        document.getElementById("amb-camp-save").textContent = "💾 Guardar campaña";
         document.getElementById("amb-camp-cancel").style.display = "none";
       }
 
@@ -1135,7 +1162,7 @@
         document.getElementById("amb-camp-desc").value = c.desc || "";
         document.getElementById("amb-camp-pill").textContent = "Editando";
         document.getElementById("amb-camp-heading").textContent = "Reeditar campaña";
-        document.getElementById("amb-camp-save").textContent = "Guardar cambios";
+        document.getElementById("amb-camp-save").textContent = "💾 Guardar cambios";
         document.getElementById("amb-camp-cancel").style.display = "inline-flex";
       }
 
@@ -1146,7 +1173,7 @@
         document.getElementById("amb-emp-link").value = "";
         document.getElementById("amb-emp-pill").textContent = "Nuevo emprendimiento";
         document.getElementById("amb-emp-heading").textContent = "Emprendimientos verdes";
-        document.getElementById("amb-emp-save").textContent = "Guardar";
+        document.getElementById("amb-emp-save").textContent = "💾 Guardar";
         document.getElementById("amb-emp-cancel").style.display = "none";
       }
 
@@ -1157,7 +1184,7 @@
         document.getElementById("amb-emp-link").value = e.link || "";
         document.getElementById("amb-emp-pill").textContent = "Editando";
         document.getElementById("amb-emp-heading").textContent = "Reeditar emprendimiento";
-        document.getElementById("amb-emp-save").textContent = "Guardar cambios";
+        document.getElementById("amb-emp-save").textContent = "💾 Guardar cambios";
         document.getElementById("amb-emp-cancel").style.display = "inline-flex";
       }
 
@@ -1166,7 +1193,7 @@
         document.getElementById("amb-faq-q").value = "";
         document.getElementById("amb-faq-a").value = "";
         document.getElementById("amb-faq-heading").textContent = "Agregar FAQ ambiental";
-        document.getElementById("amb-faq-save").textContent = "Publicar FAQ";
+        document.getElementById("amb-faq-save").textContent = "💾 Publicar FAQ";
         document.getElementById("amb-faq-cancel").style.display = "none";
       }
 
@@ -1175,7 +1202,7 @@
         document.getElementById("amb-faq-q").value = f.q || "";
         document.getElementById("amb-faq-a").value = f.a || "";
         document.getElementById("amb-faq-heading").textContent = "Reeditar FAQ ambiental";
-        document.getElementById("amb-faq-save").textContent = "Guardar cambios";
+        document.getElementById("amb-faq-save").textContent = "💾 Guardar cambios";
         document.getElementById("amb-faq-cancel").style.display = "inline-flex";
       }
 
@@ -1329,13 +1356,24 @@
         }
       }
 
-      async function loadAmb() {
+      async function pollRemote(silent) {
         try {
-          const res = await fetch(`${apiUrl}?module=amb`);
+          const res = await fetch(`${apiUrl}?module=amb&_ts=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) return;
           const data = await res.json();
-          if (data && data.ok) renderAmb(data.data || {});
+          if (data && data.ok && data.data) {
+            const sig = dataSignature(data.data);
+            if (sig && sig !== lastSig) {
+              lastSig = sig;
+              renderAmb(data.data);
+              if (!silent) showToast("Ambiente actualizado en vivo.");
+            }
+          }
         } catch (_) {}
+      }
+
+      async function loadAmb() {
+        await pollRemote(true);
       }
 
       async function saveAmb(action, extra) {
@@ -1345,7 +1383,7 @@
           showToast("Sin sesión activa.");
           return false;
         }
-        if (adminMsg) adminMsg.textContent = "Guardando...";
+        if (adminMsg) adminMsg.textContent = "Guardando en vivo...";
         try {
           const res = await fetch(apiUrl, {
             method: "POST",
@@ -1358,15 +1396,34 @@
             showToast(data.error || "Error al guardar.");
             return false;
           }
-          if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
-          showToast("Cambios guardados en vivo.");
-          await loadAmb();
+          if (data.data) {
+            lastSig = dataSignature(data.data);
+            renderAmb(data.data);
+            if (bc) bc.postMessage({ type: "sync", data: data.data });
+          } else {
+            await pollRemote(true);
+          }
+          if (adminMsg) adminMsg.textContent = "Publicado en vivo ✓";
+          showToast("¡Cambios publicados en vivo en todos los dispositivos!");
           return true;
         } catch (_) {
           if (adminMsg) adminMsg.textContent = "Error de red al guardar.";
           showToast("Error de red.");
           return false;
         }
+      }
+
+      // Sincronización en vivo entre dispositivos y pestañas
+      setInterval(() => { if (!document.hidden) pollRemote(true); }, SYNC_INTERVAL_MS);
+      window.addEventListener("focus", () => pollRemote(true));
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) pollRemote(true); });
+      if (bc) {
+        bc.onmessage = (e) => {
+          if (e && e.data && e.data.type === "sync" && e.data.data) {
+            lastSig = dataSignature(e.data.data);
+            renderAmb(e.data.data);
+          }
+        };
       }
 
       document.getElementById("amb-camp-save")?.addEventListener("click", async () => {
