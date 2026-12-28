@@ -97,16 +97,12 @@
       text-decoration: none;
       cursor: pointer;
       border: 1.5px solid transparent;
+      font-family: inherit;
       transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
     .oasis-btn:disabled { opacity: 0.7; cursor: not-allowed; }
     .oasis-btn.emerald { background: var(--emerald); color: #fff; }
     .oasis-btn.emerald:hover:not(:disabled) { background: var(--emerald-dark); transform: translateY(-1px); }
-    .oasis-btn.burgundy { background: var(--burgundy); color: #fff; }
-    .oasis-btn.burgundy:hover:not(:disabled) { background: var(--burgundy-dark); }
-    .oasis-btn.white { background: #fff; color: var(--burgundy); border-color: var(--burgundy); }
-    .oasis-btn.ghost { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.35); }
-    .oasis-btn.ghost:hover { background: rgba(255,255,255,0.24); }
 
     .oasis-buzon-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
     .oasis-buzon-wave svg { display: block; width: 100%; height: 64px; }
@@ -279,9 +275,10 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
     }
     .buzon-mini-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
-    .buzon-mini-btn.danger:hover { border-color: var(--burgundy); color: var(--burgundy-dark); background: #fdf2f3; }
+    .buzon-mini-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
 
     /* FAQ */
     .oasis-faq {
@@ -289,7 +286,6 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
-      margin-bottom: 28px;
     }
     .oasis-faq-item + .oasis-faq-item { border-top: 1px solid var(--border); }
     .oasis-faq-q {
@@ -302,6 +298,7 @@
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
+      font-family: inherit;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -318,21 +315,49 @@
     .oasis-faq-item.open .oasis-faq-icon { transform: rotate(45deg); }
     .oasis-faq-icon { font-size: 1.2rem; color: var(--burgundy); transition: transform 0.15s ease; }
 
-    /* Atención presencial */
-    .oasis-cta-banner {
-      background: linear-gradient(135deg, #1a1a1a 0%, #2d0d12 100%);
-      color: #fff;
-      border-radius: 20px;
-      padding: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
+    /* MODAL EDITOR FLOTANTE (101 Y 102) */
+    .bz-ed-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .oasis-cta-banner h2 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 800; color: #fff; }
-    .oasis-cta-banner p { margin: 0 0 8px; color: rgba(255,255,255,0.88); max-width: 660px; font-size: 0.92rem; line-height: 1.5; }
-    .oasis-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
+    .bz-ed-backdrop.open { display: flex; }
+    .bz-ed-modal {
+      width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
+      color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+      padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+    }
+    .bz-ed-close {
+      position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .bz-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+    .bz-ed-tag {
+      display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
+      border-radius: 999px; margin-bottom: 8px;
+    }
+    .bz-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .bz-ed-tab {
+      padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+      background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .bz-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+    .bz-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .bz-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .bz-ed-field label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .bz-ed-item {
+      border: 1px solid #e2e4e8; border-radius: 12px; padding: 14px; background: #f8fafc; margin-bottom: 10px;
+    }
+    .bz-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+    .bz-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+
+    #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
+      background: #0d6355 !important; border: 1.5px solid #094a40 !important;
+      color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
+    }
+    #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
     @media (prefers-reduced-motion: reduce) {
       .oasis-btn, .oasis-faq-icon { transition: none !important; transform: none !important; }
@@ -342,17 +367,15 @@
 <body>
   <div id="oasis-header-slot"></div>
 
-  <main class="oasis-buzon-wrap">
+  <main class="oasis-buzon-wrap" id="buzon-root">
     <section class="oasis-buzon-hero">
-      <span class="oasis-buzon-badge"><span aria-hidden="true">✉️</span> Mesa de ayuda virtual • CEFTA OASIS</span>
-      <h1>Buzón FTA y atención estudiantil</h1>
-      <p class="lead">
+      <span class="oasis-buzon-badge" id="bz-badge"><span aria-hidden="true">✉️</span> Mesa de ayuda virtual • CEFTA OASIS</span>
+      <h1 id="bz-title">Buzón FTA</h1>
+      <p class="lead" id="bz-lead">
         Canal oficial, directo y confidencial (con opción de anonimato real) para consultas académicas, reclamos de cursada, becas, infraestructura y propuestas en la FTA – UPC.
       </p>
       <div class="oasis-buzon-cta">
         <a href="#form-buzon-fta" class="oasis-btn emerald">Completar Buzón FTA</a>
-        <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="oasis-btn white">Canal de WhatsApp</a>
-        <a href="#atencion-presencial" class="oasis-btn ghost">Atención presencial</a>
       </div>
     </section>
 
@@ -365,15 +388,15 @@
     <div class="oasis-buzon-main">
       <div class="oasis-status-bar">
         <div style="font-size:0.9rem;font-weight:700;">
-          <span class="oasis-dot" aria-hidden="true"></span>Buzón FTA activo las 24 hs • Respuesta estimada: 24 a 48 hs hábiles
+          <span class="oasis-dot" aria-hidden="true"></span><span id="bz-status-text">Buzón FTA activo las 24 hs • Respuesta estimada: 24 a 48 hs hábiles</span>
         </div>
-        <span class="buzon-shared-pill">Bandeja compartida: Presidencia, Sec. General y Asuntos Estudiantiles</span>
+        <span class="buzon-shared-pill" id="bz-shared-pill">Bandeja compartida: Presidencia, Sec. General y Asuntos Estudiantiles</span>
       </div>
 
       <section class="oasis-card" id="form-buzon-fta">
         <span class="oasis-sec-kicker">Envío directo al equipo de conducción</span>
-        <h2 class="oasis-sec-title">Formulario del Buzón FTA</h2>
-        <p style="color:var(--muted);margin:0 0 18px;">
+        <h2 class="oasis-sec-title" id="bz-form-title">Formulario del Buzón FTA</h2>
+        <p style="color:var(--muted);margin:0 0 18px;" id="bz-form-desc">
           Todos los envíos ingresan a una misma bandeja compartida accesible únicamente por <strong>Presidencia</strong>, <strong>Secretaría General</strong> y <strong>Asuntos Estudiantiles</strong>.
         </p>
 
@@ -407,15 +430,7 @@
               </div>
               <div class="buzon-field" style="grid-column:1 / -1;">
                 <label class="lbl" for="bz-carrera">4. Carrera que cursás</label>
-                <select class="buzon-select" id="bz-carrera" name="carrera">
-                  <option value="">Seleccioná una opción</option>
-                  <option value="TU en Gastronomía">TU en Gastronomía</option>
-                  <option value="TU en Guía de Turismo">TU en Guía de Turismo</option>
-                  <option value="TU en Gestión de Viajes y Turismo">TU en Gestión de Viajes y Turismo</option>
-                  <option value="TU en Guardaparque">TU en Guardaparque</option>
-                  <option value="TU en Hotelería">TU en Hotelería</option>
-                  <option value="Licenciatura en Turismo">Licenciatura en Turismo</option>
-                </select>
+                <select class="buzon-select" id="bz-carrera" name="carrera"></select>
               </div>
             </div>
           </fieldset>
@@ -423,28 +438,7 @@
           <!-- 5. Clasificación -->
           <fieldset class="buzon-fieldset">
             <legend>5. ¿Cuál es el motivo principal de tu mensaje? *</legend>
-            <div class="buzon-choice-list" id="bz-motivos">
-              <label class="buzon-choice">
-                <input type="checkbox" name="motivos" value="Dudas sobre materias, cátedras o cursada">
-                <span>Dudas sobre materias, cátedras o cursada (correlatividades, programas, mesas de examen, bibliografía)</span>
-              </label>
-              <label class="buzon-choice">
-                <input type="checkbox" name="motivos" value="Trámites administrativos o bienestar">
-                <span>Trámites administrativos o bienestar (inscripciones, Guaraní, Boleto Educativo Gratuito, becas, certificados)</span>
-              </label>
-              <label class="buzon-choice">
-                <input type="checkbox" name="motivos" value="Reclamo académico o institucional">
-                <span>Reclamo académico o institucional (problemas de cursada, superposición horaria, irregularidades en evaluaciones)</span>
-              </label>
-              <label class="buzon-choice">
-                <input type="checkbox" name="motivos" value="Sugerencia o reclamo edilicio / infraestructura">
-                <span>Sugerencia o reclamo edilicio / de infraestructura (aulas, baños, conectividad Wi-Fi, espacios comunes, seguridad)</span>
-              </label>
-              <label class="buzon-choice">
-                <input type="checkbox" name="motivos" value="Propuesta o idea para el CEFTA">
-                <span>Propuesta o idea para el CEFTA (talleres, actividades, biblioteca digital, mejoras generales)</span>
-              </label>
-            </div>
+            <div class="buzon-choice-list" id="bz-motivos"></div>
           </fieldset>
 
           <!-- 6, 7, 8, 9. Detalle y adjunto -->
@@ -453,12 +447,7 @@
             <div class="buzon-grid-2">
               <div class="buzon-field">
                 <label class="lbl" for="bz-turno">6. ¿A qué turno o modalidad corresponde?</label>
-                <select class="buzon-select" id="bz-turno" name="turno">
-                  <option value="No aplica / General">No aplica / General</option>
-                  <option value="Turno Mañana">Turno Mañana</option>
-                  <option value="Turno Tarde">Turno Tarde</option>
-                  <option value="Turno Noche">Turno Noche</option>
-                </select>
+                <select class="buzon-select" id="bz-turno" name="turno"></select>
               </div>
               <div class="buzon-field">
                 <label class="lbl" for="bz-materia">7. Materia o comisión específica (opcional)</label>
@@ -480,7 +469,7 @@
         </form>
       </section>
 
-      <!-- Bandeja compartida interna (visible solo con sesión de Presidencia / Sec. General / Asuntos Estudiantiles) -->
+      <!-- Bandeja compartida interna (101, 102, 103) -->
       <section class="oasis-card buzon-inbox" id="bz-inbox" aria-label="Bandeja compartida del Buzón FTA">
         <span class="oasis-sec-kicker">Gestión interna compartida</span>
         <h2 class="oasis-sec-title">Envíos recibidos (Presidencia, Sec. General y Asuntos Estudiantiles)</h2>
@@ -488,54 +477,49 @@
       </section>
 
       <!-- FAQ -->
-      <div class="oasis-faq" id="buzon-faq">
-        <div class="oasis-faq-item open">
-          <button type="button" class="oasis-faq-q">
-            <span>¿Es confidencial o anónimo?</span>
-            <span class="oasis-faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="oasis-faq-a">
-            Sí. Podés enviar sugerencias o reportes de forma anónima; si necesitás seguimiento individual, tus datos quedan resguardados en la bandeja compartida de Presidencia, Secretaría General y Asuntos Estudiantiles.
-          </div>
-        </div>
-        <div class="oasis-faq-item">
-          <button type="button" class="oasis-faq-q">
-            <span>¿Cuánto tarda la respuesta?</span>
-            <span class="oasis-faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="oasis-faq-a">
-            Entre 24 y 48 horas hábiles como referencia, según la complejidad del caso y los plazos institucionales.
-          </div>
-        </div>
-        <div class="oasis-faq-item">
-          <button type="button" class="oasis-faq-q">
-            <span>¿Qué hago ante una urgencia en cursado o examen?</span>
-            <span class="oasis-faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="oasis-faq-a">
-            Acercate a la oficina del Centro en el Campus Norte durante los turnos de atención o escribinos por el Buzón FTA.
-          </div>
-        </div>
-      </div>
-
-      <!-- Atención presencial -->
-      <section id="atencion-presencial" class="oasis-cta-banner">
-        <div>
-          <h2>Atención presencial y canales oficiales</h2>
-          <p><span aria-hidden="true">📍</span> <strong>Campus Norte FTA:</strong> Av. Cárcano 3590, Bº Chateau Carreras, Córdoba.</p>
-          <p><span aria-hidden="true">🏛️</span> <strong>Sede Central UPC:</strong> Av. Pablo Ricchieri 1955 • Tel: (0351) 4430362.</p>
-          <p style="margin:0;"><span aria-hidden="true">✉️</span> <strong>Digital:</strong> Buzón FTA, Instagram @ce.oasis.fta y Canal de WhatsApp.</p>
-        </div>
-        <div class="oasis-cta-actions">
-          <a href="#form-buzon-fta" class="oasis-btn white">Completar Buzón FTA</a>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer" class="oasis-btn emerald" style="flex:1;padding:9px 14px;font-size:0.82rem;">WhatsApp</a>
-            <a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer" class="oasis-btn ghost" style="flex:1;padding:9px 14px;font-size:0.82rem;">Instagram</a>
-          </div>
-        </div>
-      </section>
+      <div class="oasis-faq" id="buzon-faq"></div>
     </div>
   </main>
+
+  <!-- MODAL EDITOR FLOTANTE (101 Y 102) -->
+  <div class="bz-ed-backdrop" id="bz-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="bz-ed-heading">
+    <div class="bz-ed-modal">
+      <button type="button" class="bz-ed-close" id="bz-ed-close" aria-label="Cerrar editor">×</button>
+      <span class="bz-ed-tag">Presidencia &amp; Sec. General</span>
+      <h3 id="bz-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Buzón FTA</h3>
+
+      <div class="bz-ed-tabs" id="bz-ed-tabs">
+        <button type="button" class="bz-ed-tab active" data-edtab="general">Hero, estado y FAQ</button>
+        <button type="button" class="bz-ed-tab green" data-edtab="form">Opciones del formulario</button>
+      </div>
+
+      <div id="bz-ed-pane-general">
+        <div class="bz-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text" class="buzon-input"></div>
+        <div class="bz-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text" class="buzon-input"></div>
+        <div class="bz-ed-field"><label for="ed-lead">Descripción del hero</label><textarea id="ed-lead" class="buzon-textarea"></textarea></div>
+        <div class="bz-ed-field"><label for="ed-status">Texto barra de estado</label><input id="ed-status" type="text" class="buzon-input"></div>
+        <div class="bz-ed-field"><label for="ed-pill">Etiqueta bandeja compartida</label><input id="ed-pill" type="text" class="buzon-input"></div>
+        <div class="bz-ed-field"><label for="ed-form-title">Título del formulario</label><input id="ed-form-title" type="text" class="buzon-input"></div>
+        <div class="bz-ed-field"><label for="ed-form-desc">Bajada del formulario (admite &lt;strong&gt;)</label><textarea id="ed-form-desc" class="buzon-textarea"></textarea></div>
+        <h4 style="margin:14px 0 8px; font-size:0.95rem;">Preguntas frecuentes (FAQ)</h4>
+        <div id="bz-ed-faq-list"></div>
+        <button type="button" class="buzon-mini-btn" id="bz-add-faq-btn">+ Agregar pregunta</button>
+      </div>
+
+      <div id="bz-ed-pane-form" style="display:none;">
+        <div class="bz-ed-field"><label for="ed-carreras">Carreras (una por línea)</label><textarea id="ed-carreras" class="buzon-textarea"></textarea></div>
+        <div class="bz-ed-field"><label for="ed-turnos">Turnos (uno por línea)</label><textarea id="ed-turnos" class="buzon-textarea"></textarea></div>
+        <h4 style="margin:14px 0 8px; font-size:0.95rem;">Motivos principales (checkboxes)</h4>
+        <div id="bz-ed-motivos-list"></div>
+        <button type="button" class="buzon-mini-btn" id="bz-add-motivo-btn">+ Agregar motivo</button>
+      </div>
+
+      <div class="bz-ed-actions">
+        <button type="button" class="oasis-btn emerald" id="bz-save-btn">Guardar cambios en Redis</button>
+      </div>
+      <div class="bz-ed-msg" id="bz-ed-msg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
 
   <div id="oasis-footer-slot"></div>
   <script src="layout.js" defer></script>
@@ -544,6 +528,54 @@
       const PORTAL_API = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
       const SHARED_LABEL = "Presidencia, Secretaría General y Asuntos Estudiantiles";
       const BUZON_VIEWERS = new Set([101, 102, 103]);
+      const EXEC_SET = new Set([101, 102]);
+
+      const DEFAULT_CONFIG = {
+        badge: "✉️ Mesa de ayuda virtual • CEFTA OASIS",
+        title: "Buzón FTA",
+        lead: "Canal oficial, directo y confidencial (con opción de anonimato real) para consultas académicas, reclamos de cursada, becas, infraestructura y propuestas en la FTA – UPC.",
+        statusText: "Buzón FTA activo las 24 hs • Respuesta estimada: 24 a 48 hs hábiles",
+        sharedPill: "Bandeja compartida: Presidencia, Sec. General y Asuntos Estudiantiles",
+        formTitle: "Formulario del Buzón FTA",
+        formDesc: "Todos los envíos ingresan a una misma bandeja compartida accesible únicamente por <strong>Presidencia</strong>, <strong>Secretaría General</strong> y <strong>Asuntos Estudiantiles</strong>.",
+        carreras: [
+          "TU en Gastronomía",
+          "TU en Guía de Turismo",
+          "TU en Gestión de Viajes y Turismo",
+          "TU en Guardaparque",
+          "TU en Hotelería",
+          "Licenciatura en Turismo"
+        ],
+        turnos: [
+          "No aplica / General",
+          "Turno Mañana",
+          "Turno Tarde",
+          "Turno Noche"
+        ],
+        motivos: [
+          "Dudas sobre materias, cátedras o cursada (correlatividades, programas, mesas de examen, bibliografía)",
+          "Trámites administrativos o bienestar (inscripciones, Guaraní, Boleto Educativo Gratuito, becas, certificados)",
+          "Reclamo académico o institucional (problemas de cursada, superposición horaria, irregularidades en evaluaciones)",
+          "Sugerencia o reclamo edilicio / de infraestructura (aulas, baños, conectividad Wi-Fi, espacios comunes, seguridad)",
+          "Propuesta o idea para el CEFTA (talleres, actividades, biblioteca digital, mejoras generales)"
+        ],
+        faqs: [
+          {
+            q: "¿Es confidencial o anónimo?",
+            a: "Sí. Podés enviar sugerencias o reportes de forma anónima; si necesitás seguimiento individual, tus datos quedan resguardados en la bandeja compartida de Presidencia, Secretaría General y Asuntos Estudiantiles."
+          },
+          {
+            q: "¿Cuánto tarda la respuesta?",
+            a: "Entre 24 y 48 horas hábiles como referencia, según la complejidad del caso y los plazos institucionales."
+          },
+          {
+            q: "¿Qué hago ante una urgencia en cursado o examen?",
+            a: "Acercate a la oficina del Centro en el Campus Norte durante los turnos de atención o escribinos por el Buzón FTA."
+          }
+        ]
+      };
+
+      let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 
       const form = document.getElementById("buzon-form");
       const contactBox = document.getElementById("buzon-contact-fields");
@@ -551,48 +583,73 @@
       const inbox = document.getElementById("bz-inbox");
       const list = document.getElementById("bz-tickets-list");
 
-      function esc(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+      const esc = str => String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      function applyConfig() {
+        document.getElementById("bz-badge").textContent = config.badge || "";
+        document.getElementById("bz-title").textContent = config.title || "";
+        document.getElementById("bz-lead").textContent = config.lead || "";
+        document.getElementById("bz-status-text").textContent = config.statusText || "";
+        document.getElementById("bz-shared-pill").textContent = config.sharedPill || "";
+        document.getElementById("bz-form-title").textContent = config.formTitle || "";
+        document.getElementById("bz-form-desc").innerHTML = config.formDesc || "";
+
+        const carreraSel = document.getElementById("bz-carrera");
+        carreraSel.innerHTML = `<option value="">Seleccioná una opción</option>` +
+          (config.carreras || []).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+        const turnoSel = document.getElementById("bz-turno");
+        turnoSel.innerHTML = (config.turnos || []).map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+        const motivosWrap = document.getElementById("bz-motivos");
+        motivosWrap.innerHTML = (config.motivos || []).map(m => `
+          <label class="buzon-choice">
+            <input type="checkbox" name="motivos" value="${esc(m)}">
+            <span>${esc(m)}</span>
+          </label>
+        `).join("");
+
+        const faqWrap = document.getElementById("buzon-faq");
+        faqWrap.innerHTML = (config.faqs || []).map((f, i) => `
+          <div class="oasis-faq-item ${i === 0 ? "open" : ""}">
+            <button type="button" class="oasis-faq-q">
+              <span>${esc(f.q)}</span>
+              <span class="oasis-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="oasis-faq-a">${esc(f.a)}</div>
+          </div>
+        `).join("");
+        faqWrap.querySelectorAll(".oasis-faq-q").forEach(btn => {
+          btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+        });
       }
 
       function extractAuth(session) {
         const cd = window.oasisCD;
         const memberId = Number(
           (cd && typeof cd.getMemberId === "function" ? cd.getMemberId(session) : NaN) ||
-          session?.member?.id ||
-          session?.memberId ||
-          session?.id ||
-          0
+          session?.member?.id || session?.memberId || session?.id || 0
         );
         const pin = String(
           (cd && typeof cd.getPin === "function" ? cd.getPin(session) : "") ||
-          session?.pin ||
-          session?.member?.pin ||
-          ""
+          session?.pin || session?.member?.pin || ""
         ).trim();
         return { memberId, pin };
       }
 
-      form.querySelectorAll('input[name="mode"]').forEach((r) => {
+      form.querySelectorAll('input[name="mode"]').forEach(r => {
         r.addEventListener("change", () => {
           contactBox.hidden = !(r.value === "identified" && r.checked);
         });
       });
 
-      document.querySelectorAll("#buzon-faq .oasis-faq-q").forEach((btn) => {
-        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
-      });
-
-      form.addEventListener("submit", async (e) => {
+      form.addEventListener("submit", async e => {
         e.preventDefault();
         feedback.className = "buzon-feedback";
 
         const mode = form.querySelector('input[name="mode"]:checked').value;
-        const motivos = [...form.querySelectorAll('input[name="motivos"]:checked')].map((c) => c.value);
+        const motivos = [...form.querySelectorAll('input[name="motivos"]:checked')].map(c => c.value);
         const nombre = document.getElementById("bz-nombre").value.trim();
         const contacto = document.getElementById("bz-contacto").value.trim();
         const carrera = document.getElementById("bz-carrera").value;
@@ -637,9 +694,7 @@
             })
           });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.ok === false) {
-            throw new Error(data.error || `HTTP ${res.status}`);
-          }
+          if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
 
           feedback.className = "buzon-feedback ok";
           feedback.textContent =
@@ -672,9 +727,7 @@
             body: JSON.stringify({ action, memberId, pin, id, ...extra })
           });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.ok === false) {
-            throw new Error(data.error || `HTTP ${res.status}`);
-          }
+          if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
           await tryLoadInbox(session, { showErrors: true });
         } catch (err) {
           alert(`No se pudo actualizar el envío: ${err.message}`);
@@ -686,7 +739,7 @@
           list.innerHTML = "<p style='color:var(--muted);'>No hay envíos pendientes en la bandeja compartida.</p>";
           return;
         }
-        list.innerHTML = items.map((t) => {
+        list.innerHTML = items.map(t => {
           const fecha = t.createdAt ? new Date(t.createdAt).toLocaleString("es-AR") : "";
           const autor = t.mode === "anon"
             ? "Anónimo"
@@ -713,34 +766,27 @@
         }).join("");
       }
 
-      list.addEventListener("click", (e) => {
+      list.addEventListener("click", e => {
         const btn = e.target.closest("button[data-act]");
         if (!btn) return;
-        const card = btn.closest(".buzon-ticket");
-        const id = card?.dataset?.id;
+        const id = btn.closest(".buzon-ticket")?.dataset?.id;
         if (!id) return;
-
         if (btn.dataset.act === "status") {
           mutateTicket("update_buzon_status", id, { status: btn.dataset.status });
-        } else if (btn.dataset.act === "delete") {
-          if (confirm("¿Eliminar este envío de la bandeja compartida?")) {
-            mutateTicket("delete_buzon", id);
-          }
+        } else if (btn.dataset.act === "delete" && confirm("¿Eliminar este envío de la bandeja compartida?")) {
+          mutateTicket("delete_buzon", id);
         }
       });
 
       async function tryLoadInbox(session, { showErrors = false } = {}) {
         const { memberId, pin } = extractAuth(session);
         const allowedSet = window.oasisCD?.buzonViewers || BUZON_VIEWERS;
-
         if (!memberId || !pin || !allowedSet.has(memberId)) {
           inbox.classList.remove("show");
           return;
         }
-
         inbox.classList.add("show");
         list.innerHTML = "<p style='color:var(--muted);'>Cargando bandeja compartida...</p>";
-
         try {
           const res = await fetch(PORTAL_API, {
             method: "POST",
@@ -749,18 +795,169 @@
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok || data.ok === false) {
-            if (showErrors) {
-              list.innerHTML = `<p style='color:#7a0e19;font-weight:700;'>Error al leer la bandeja (${esc(data.error || `HTTP ${res.status}`)})</p>`;
-            }
+            if (showErrors) list.innerHTML = `<p style='color:#7a0e19;font-weight:700;'>Error al leer la bandeja (${esc(data.error || `HTTP ${res.status}`)})</p>`;
             return;
           }
           renderTickets(data.items || []);
         } catch (err) {
-          if (showErrors) {
-            list.innerHTML = `<p style='color:#7a0e19;font-weight:700;'>No se pudo conectar con el Buzón (${esc(err.message)})</p>`;
-          }
+          if (showErrors) list.innerHTML = `<p style='color:#7a0e19;font-weight:700;'>No se pudo conectar con el Buzón (${esc(err.message)})</p>`;
         }
       }
+
+      // Carga remota de configuración del Buzón
+      fetch(`${PORTAL_API}?module=buzon_config&_ts=${Date.now()}`, { cache: "no-store" })
+        .then(r => r.json())
+        .then(j => {
+          if (j && j.ok && j.data && typeof j.data === "object") {
+            config = { ...config, ...j.data };
+            if (!Array.isArray(config.faqs) || !config.faqs.length) config.faqs = DEFAULT_CONFIG.faqs.slice();
+            if (!Array.isArray(config.motivos) || !config.motivos.length) config.motivos = DEFAULT_CONFIG.motivos.slice();
+            applyConfig();
+          }
+        })
+        .catch(() => {});
+
+      // --- EDITOR FLOTANTE (101 Y 102) ---
+      const edBackdrop = document.getElementById("bz-editor-backdrop");
+      const edFaqList = document.getElementById("bz-ed-faq-list");
+      const edMotivosList = document.getElementById("bz-ed-motivos-list");
+      const edMsg = document.getElementById("bz-ed-msg");
+
+      function canEdit(session) {
+        const { memberId, pin } = extractAuth(session);
+        return EXEC_SET.has(memberId) && Boolean(pin);
+      }
+
+      function setTab(tab) {
+        document.querySelectorAll("#bz-ed-tabs .bz-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
+        document.getElementById("bz-ed-pane-general").style.display = tab === "general" ? "block" : "none";
+        document.getElementById("bz-ed-pane-form").style.display = tab === "form" ? "block" : "none";
+      }
+
+      function renderFaqEditor() {
+        edFaqList.innerHTML = (config.faqs || []).map((f, i) => `
+          <div class="bz-ed-item" data-fidx="${i}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:0.84rem;">Pregunta #${i + 1}</strong>
+              <button type="button" class="buzon-mini-btn danger" data-del-faq="${i}">Borrar</button>
+            </div>
+            <div class="bz-ed-field"><label>Pregunta</label><input type="text" class="buzon-input" data-fq="q" value="${esc(f.q)}"></div>
+            <div class="bz-ed-field"><label>Respuesta</label><textarea class="buzon-textarea" data-fq="a">${esc(f.a)}</textarea></div>
+          </div>
+        `).join("");
+        edFaqList.querySelectorAll("[data-del-faq]").forEach(btn => {
+          btn.addEventListener("click", () => { config.faqs.splice(Number(btn.dataset.delFaq), 1); renderFaqEditor(); });
+        });
+        edFaqList.querySelectorAll(".bz-ed-item").forEach(card => {
+          const idx = Number(card.dataset.fidx);
+          card.querySelectorAll("[data-fq]").forEach(el => {
+            el.addEventListener("input", () => { config.faqs[idx][el.dataset.fq] = el.value; });
+          });
+        });
+      }
+
+      function renderMotivosEditor() {
+        edMotivosList.innerHTML = (config.motivos || []).map((m, i) => `
+          <div class="bz-ed-item" data-midx="${i}" style="display:flex; gap:8px; align-items:center;">
+            <input type="text" class="buzon-input" data-m value="${esc(m)}" style="flex:1;">
+            <button type="button" class="buzon-mini-btn danger" data-del-m="${i}">Borrar</button>
+          </div>
+        `).join("");
+        edMotivosList.querySelectorAll("[data-del-m]").forEach(btn => {
+          btn.addEventListener("click", () => { config.motivos.splice(Number(btn.dataset.delM), 1); renderMotivosEditor(); });
+        });
+        edMotivosList.querySelectorAll("[data-m]").forEach(el => {
+          const idx = Number(el.closest("[data-midx]").dataset.midx);
+          el.addEventListener("input", () => { config.motivos[idx] = el.value; });
+        });
+      }
+
+      function openEditor() {
+        const session = window.oasisCD?.getSession?.();
+        if (!canEdit(session)) {
+          if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+          return;
+        }
+        edMsg.textContent = "";
+        document.getElementById("ed-badge").value = config.badge || "";
+        document.getElementById("ed-title").value = config.title || "";
+        document.getElementById("ed-lead").value = config.lead || "";
+        document.getElementById("ed-status").value = config.statusText || "";
+        document.getElementById("ed-pill").value = config.sharedPill || "";
+        document.getElementById("ed-form-title").value = config.formTitle || "";
+        document.getElementById("ed-form-desc").value = config.formDesc || "";
+        document.getElementById("ed-carreras").value = (config.carreras || []).join("\n");
+        document.getElementById("ed-turnos").value = (config.turnos || []).join("\n");
+        renderFaqEditor();
+        renderMotivosEditor();
+        setTab("general");
+        edBackdrop.classList.add("open");
+      }
+
+      document.getElementById("bz-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+      edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+      document.querySelectorAll("#bz-ed-tabs .bz-ed-tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.edtab)));
+
+      document.getElementById("bz-add-faq-btn").addEventListener("click", () => {
+        config.faqs.push({ q: "Nueva pregunta", a: "Respuesta..." });
+        renderFaqEditor();
+      });
+      document.getElementById("bz-add-motivo-btn").addEventListener("click", () => {
+        config.motivos.push("Nuevo motivo de consulta");
+        renderMotivosEditor();
+      });
+
+      document.getElementById("bz-save-btn").addEventListener("click", async e => {
+        const session = window.oasisCD?.getSession?.();
+        if (!canEdit(session)) return;
+        const { memberId, pin } = extractAuth(session);
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        edMsg.style.color = "#374151";
+        edMsg.textContent = "Guardando en Redis...";
+
+        config.badge = document.getElementById("ed-badge").value.trim();
+        config.title = document.getElementById("ed-title").value.trim();
+        config.lead = document.getElementById("ed-lead").value.trim();
+        config.statusText = document.getElementById("ed-status").value.trim();
+        config.sharedPill = document.getElementById("ed-pill").value.trim();
+        config.formTitle = document.getElementById("ed-form-title").value.trim();
+        config.formDesc = document.getElementById("ed-form-desc").value.trim();
+        config.carreras = document.getElementById("ed-carreras").value.split("\n").map(s => s.trim()).filter(Boolean);
+        config.turnos = document.getElementById("ed-turnos").value.split("\n").map(s => s.trim()).filter(Boolean);
+
+        try {
+          const res = await fetch(PORTAL_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "save_buzon_config",
+              module: "buzon_config",
+              memberId,
+              pin,
+              data: config
+            })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) {
+            edMsg.style.color = "#b91c1c";
+            edMsg.textContent = json.error || "Error al guardar.";
+            return;
+          }
+          applyConfig();
+          edMsg.style.color = "#0d6355";
+          edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+        } catch (_) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = "Error de red al guardar en Redis.";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
+      });
 
       window.OASIS_BUZON_PANEL = {
         open() {
@@ -768,19 +965,39 @@
           inbox.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       };
-
+      window.OASIS_BUZON_EDITOR = { open: openEditor };
       window.addEventListener("oasis:open-buzon-panel", () => window.OASIS_BUZON_PANEL.open());
-      window.addEventListener("oasis:session-change", (e) => tryLoadInbox(e.detail));
+      window.addEventListener("oasis:open-buzon-editor", openEditor);
 
-      function bootInbox() {
-        if (window.oasisCD && typeof window.oasisCD.getSession === "function") {
-          tryLoadInbox(window.oasisCD.getSession());
+      function ensureEditButton(session) {
+        const btn = document.getElementById("oh-btn-edit-page");
+        if (!btn) return;
+        const s = session !== undefined ? session : window.oasisCD?.getSession?.();
+        const { memberId } = extractAuth(s);
+        btn.style.display = EXEC_SET.has(memberId) ? "inline-flex" : "none";
+        if (!btn.dataset.bzBound) {
+          btn.dataset.bzBound = "1";
+          btn.addEventListener("click", openEditor);
+        }
+      }
+
+      window.addEventListener("oasis:session-change", e => {
+        tryLoadInbox(e.detail);
+        ensureEditButton(e.detail);
+      });
+
+      function boot() {
+        applyConfig();
+        const s = window.oasisCD?.getSession?.();
+        if (s) {
+          tryLoadInbox(s);
+          ensureEditButton(s);
         }
       }
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", bootInbox, { once: true });
+        document.addEventListener("DOMContentLoaded", boot, { once: true });
       } else {
-        bootInbox();
+        boot();
       }
     })();
   </script>
