@@ -141,23 +141,27 @@
       gap: 8px;
       padding: 10px 18px;
       border-radius: 10px;
-      background: var(--oasis-burgundy);
+      background: #7a0e19;
       color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
       text-decoration: none;
-      border: 1.5px solid var(--oasis-burgundy);
+      border: 2px solid #4a070e;
+      box-shadow: 0 3px 10px rgba(122, 14, 25, 0.22);
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
+      opacity: 1;
+      visibility: visible;
     }
-    .oasis-ofi-btn:hover { background: var(--oasis-burgundy-dark); color: #ffffff; }
+    .oasis-ofi-btn:hover { background: #5c0912; color: #ffffff; }
     .oasis-ofi-btn-out {
       background: #ffffff;
-      color: var(--oasis-green);
-      border-color: var(--oasis-green);
+      color: #094a40;
+      border: 2px solid #0d6355;
+      box-shadow: none;
     }
-    .oasis-ofi-btn-out:hover { background: var(--oasis-green); color: #ffffff; }
+    .oasis-ofi-btn-out:hover { background: #0d6355; color: #ffffff; }
 
     .oasis-ofi-sec-title {
       font-size: 1.2rem;
@@ -290,12 +294,12 @@
       line-height: 1.45;
     }
 
-    /* MODAL EDITOR OFICINA */
+    /* MODAL EDITOR OFICINA (BLINDADO CONTRA ESTILOS EXTERNOS) */
     .oasis-ofi-ed-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 17, 21, 0.68);
+      background: rgba(15, 17, 21, 0.72);
       backdrop-filter: blur(4px);
       z-index: 10030;
       align-items: center;
@@ -303,6 +307,12 @@
       padding: 18px;
     }
     .oasis-ofi-ed-backdrop.open { display: flex; }
+    .oasis-ofi-ed-modal,
+    .oasis-ofi-ed-modal * {
+      box-sizing: border-box;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
     .oasis-ofi-ed-modal {
       width: 100%;
       max-width: 840px;
@@ -311,9 +321,11 @@
       flex-direction: column;
       overflow: hidden;
       background: #ffffff;
-      border-top: 5px solid var(--oasis-burgundy);
+      color: #111827;
+      border: 2px solid #7a0e19;
+      border-top: 6px solid #7a0e19;
       border-radius: 18px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
       text-align: left;
     }
     .oasis-ofi-ed-head {
@@ -321,16 +333,19 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--oasis-border);
+      padding: 16px 24px;
+      border-bottom: 2px solid #f4d0d4;
       background: #fdf2f3;
       flex-shrink: 0;
+      position: relative;
+      z-index: 5;
     }
     .oasis-ofi-ed-body {
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
       padding: 20px 24px;
+      background: #ffffff;
     }
     .oasis-ofi-ed-grid {
       display: grid;
@@ -341,19 +356,21 @@
     .oasis-ofi-ed-field label {
       display: block;
       font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--oasis-text);
+      font-weight: 800;
+      color: #111827;
       margin-bottom: 4px;
+      background: transparent;
     }
     .oasis-ofi-ed-field input,
     .oasis-ofi-ed-field textarea {
       width: 100%;
       padding: 9px 12px;
       border-radius: 10px;
-      border: 1.5px solid #d1d5db;
+      border: 1.5px solid #9ca3af;
+      background: #ffffff;
       font-family: inherit;
       font-size: 0.9rem;
-      color: var(--oasis-text);
+      color: #111827;
     }
     .oasis-ofi-ed-days {
       display: grid;
@@ -363,7 +380,7 @@
     }
     .oasis-ofi-ed-day-box {
       background: #f8fafc;
-      border: 1px solid #e5e7eb;
+      border: 1.5px solid #cbd5e1;
       border-radius: 12px;
       padding: 12px;
     }
@@ -374,9 +391,51 @@
       gap: 12px;
       flex-wrap: wrap;
       padding: 14px 24px;
-      border-top: 1px solid #e5e7eb;
-      background: #f8f9fa;
+      border-top: 2px solid #7a0e19;
+      background: #ffffff;
       flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+    .oasis-ofi-ed-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #094a40;
+      background: #eaf4f2;
+      border: 1.5px solid #0d6355;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .oasis-ofi-ed-save-btn {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      background: #7a0e19 !important;
+      color: #ffffff !important;
+      border: 2px solid #3d050b !important;
+      box-shadow: 0 4px 14px rgba(122, 14, 25, 0.32);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .oasis-ofi-ed-save-btn:hover {
+      background: #5c0912 !important;
+      border-color: #2c0308 !important;
+    }
+    .oasis-ofi-ed-save-btn.is-error {
+      background: #991b1b !important;
+      border-color: #450a0a !important;
+    }
+    .oasis-ofi-ed-save-btn.is-ok {
+      background: #0d6355 !important;
+      border-color: #063830 !important;
     }
 
     .oasis-ofi-toast {
@@ -384,12 +443,13 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #1a1a1a;
+      background: #111827;
       color: #ffffff;
+      border: 2px solid #0d6355;
       padding: 10px 20px;
       border-radius: 999px;
       font-size: 0.86rem;
-      font-weight: 700;
+      font-weight: 800;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
@@ -530,8 +590,8 @@
       </div>
 
       <div class="oasis-ofi-ed-foot">
-        <span id="ofi-ed-msg" style="font-size:0.86rem; font-weight:700; color:#0d6355;">Sincronizado</span>
-        <button type="button" class="oasis-ofi-btn" id="ofi-ed-save">Guardar cambios</button>
+        <span class="oasis-ofi-ed-status" id="ofi-ed-msg">Sincronizado</span>
+        <button type="button" class="oasis-ofi-ed-save-btn" id="ofi-ed-save">Guardar cambios</button>
       </div>
     </div>
   </div>
@@ -700,8 +760,29 @@
 
       const backdrop = document.getElementById("ofi-ed-backdrop");
       const msgEl = document.getElementById("ofi-ed-msg");
+      const saveBtn = document.getElementById("ofi-ed-save");
       const toastEl = document.getElementById("ofi-toast");
       let toastTimer;
+
+      function setStatusBadge(text, tone) {
+        msgEl.textContent = text;
+        saveBtn.classList.remove("is-ok", "is-error");
+        if (tone === "error") {
+          msgEl.style.color = "#991b1b";
+          msgEl.style.background = "#fef2f2";
+          msgEl.style.borderColor = "#b91c1c";
+          saveBtn.classList.add("is-error");
+        } else if (tone === "warn") {
+          msgEl.style.color = "#92400e";
+          msgEl.style.background = "#fffbeb";
+          msgEl.style.borderColor = "#d97706";
+        } else {
+          msgEl.style.color = "#094a40";
+          msgEl.style.background = "#eaf4f2";
+          msgEl.style.borderColor = "#0d6355";
+          if (tone === "ok") saveBtn.classList.add("is-ok");
+        }
+      }
 
       function showToast(txt) {
         toastEl.textContent = txt;
@@ -821,7 +902,7 @@
           if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
           return;
         }
-        msgEl.textContent = "Sincronizado";
+        setStatusBadge("Sincronizado", "ok");
         fillEditor();
         backdrop.classList.add("open");
       }
@@ -831,7 +912,7 @@
         const m = nextMeta ? { ...meta, ...nextMeta } : meta;
         if (opts?.deferIfEditing && isEditingForm()) {
           pendingRemote = { data: merged, meta: m };
-          msgEl.textContent = "Nueva versión disponible (se aplicará al cerrar)";
+          setStatusBadge("Nueva versión disponible (se aplicará al cerrar)", "warn");
           return;
         }
         data = merged;
@@ -846,7 +927,7 @@
       backdrop.addEventListener("click", e => { if (e.target === backdrop) closeEditor(); });
       document.addEventListener("keydown", e => { if (e.key === "Escape") closeEditor(); });
 
-      document.getElementById("ofi-ed-save").addEventListener("click", async () => {
+      saveBtn.addEventListener("click", async () => {
         const slots = Array.from(document.querySelectorAll(".ofi-day-slot"));
         const notes = Array.from(document.querySelectorAll(".ofi-day-note"));
         const nextDays = (data.days || DEFAULT_DATA.days).map((d, i) => ({
@@ -897,8 +978,7 @@
         const session = getLiveSession();
         if (canEdit(session)) {
           isSaving = true;
-          msgEl.style.color = "#374151";
-          msgEl.textContent = "Guardando y sincronizando...";
+          setStatusBadge("Guardando y sincronizando...", "warn");
           try {
             const res = await fetch(getApiUrl(), {
               method: "POST",
@@ -924,16 +1004,13 @@
               writeCache(data, meta);
               broadcast(data, meta);
               render();
-              msgEl.style.color = "#0d6355";
-              msgEl.textContent = "Guardado y publicado ✓";
+              setStatusBadge("Guardado y publicado ✓", "ok");
               showToast("Cambios guardados en vivo");
             } else {
-              msgEl.style.color = "#0d6355";
-              msgEl.textContent = json.error || "Guardado local en este navegador.";
+              setStatusBadge(json.error || "Guardado local (revisar servidor)", "error");
             }
           } catch (_) {
-            msgEl.style.color = "#0d6355";
-            msgEl.textContent = "Guardado local en este navegador.";
+            setStatusBadge("Sin conexión: guardado local", "error");
           } finally {
             isSaving = false;
           }
