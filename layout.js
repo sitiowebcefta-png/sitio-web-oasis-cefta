@@ -413,7 +413,6 @@
         box-shadow: 0 6px 14px rgba(13, 99, 85, 0.24);
       }
 
-      /* Compactación en pantallas medianas-grandes para evitar que el nav choque con acciones */
       @media (max-width: 1440px) {
         .oasis-header-inner { gap: 12px; padding: 8px 14px; }
         .oasis-h-brand span { display: none; }
@@ -873,6 +872,7 @@
                 <li><a href="portal-academico-y-apuntes.html"><span class="oasis-dd-ico" aria-hidden="true">📂</span><span class="oasis-dd-text"><strong>Banco de apuntes</strong><small>Bibliografía y programas</small></span></a></li>
                 <li><a href="biblioteca-del-centro.html"><span class="oasis-dd-ico" aria-hidden="true">📚</span><span class="oasis-dd-text"><strong>Biblioteca del Centro</strong><small>Préstamo de material físico</small></span></a></li>
                 <li><a href="colectivos.html"><span class="oasis-dd-ico" aria-hidden="true">🚏</span><span class="oasis-dd-text"><strong>Colectivos</strong><small>Líneas hacia la FTA</small></span></a></li>
+                <li id="oh-nav-linktree" style="display:none;"><a href="links/links-redes-html"><span class="oasis-dd-ico" aria-hidden="true">🔗</span><span class="oasis-dd-text"><strong>Linktree</strong><small>Solo Presidencia y Sec. General</small></span></a></li>
               </ul>
             </li>
           </ul>
@@ -1093,6 +1093,7 @@
   onScrollHeader();
 
   const editPageBtn = document.getElementById("oh-btn-edit-page");
+  const navLinktreeItem = document.getElementById("oh-nav-linktree");
   const cdBtn = document.getElementById("oh-btn-cd");
   const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
   const cdBackdrop = document.getElementById("oasis-cd-backdrop");
@@ -1146,6 +1147,13 @@
     return { slug, editor: null, eventName: null };
   }
 
+  function updateExecVisibility(session) {
+    const allowedExec = isExec(session);
+    if (navLinktreeItem) {
+      navLinktreeItem.style.display = allowedExec ? "" : "none";
+    }
+  }
+
   function updateEditPageButton(session) {
     if (!editPageBtn) return;
     const allowed = hasAnyCdSession(session);
@@ -1154,8 +1162,16 @@
     if (header) header.classList.toggle("has-edit-btn", allowed);
   }
 
-  window.addEventListener("DOMContentLoaded", () => updateEditPageButton(getSession()));
-  window.addEventListener("load", () => updateEditPageButton(getSession()));
+  window.addEventListener("DOMContentLoaded", () => {
+    const s = getSession();
+    updateEditPageButton(s);
+    updateExecVisibility(s);
+  });
+  window.addEventListener("load", () => {
+    const s = getSession();
+    updateEditPageButton(s);
+    updateExecVisibility(s);
+  });
 
   function updateCdUI() {
     const session = getSession();
@@ -1177,6 +1193,7 @@
       }
     }
     updateEditPageButton(session);
+    updateExecVisibility(session);
   }
 
   function openCdModal() {
@@ -1313,13 +1330,18 @@
       btnA11y.addEventListener("click", () => toggleUtility(btnA11y, panelA11y, btnSearch, panelSearch));
     }
 
-    const navLinksData = Array.from(
-      header.querySelectorAll("#oasis-nav a[href], .oasis-cta-buzon")
-    ).map((a) => ({
-      title: (a.querySelector("strong") ? a.querySelector("strong").textContent : a.textContent).trim(),
-      desc: a.querySelector("small") ? a.querySelector("small").textContent.trim() : "Acceso directo",
-      href: a.getAttribute("href"),
-    }));
+    function getSearchableLinks() {
+      return Array.from(header.querySelectorAll("#oasis-nav a[href], .oasis-cta-buzon"))
+        .filter((a) => {
+          const li = a.closest("li");
+          return !(li && li.style.display === "none");
+        })
+        .map((a) => ({
+          title: (a.querySelector("strong") ? a.querySelector("strong").textContent : a.textContent).trim(),
+          desc: a.querySelector("small") ? a.querySelector("small").textContent.trim() : "Acceso directo",
+          href: a.getAttribute("href"),
+        }));
+    }
 
     function renderSearchResults(query) {
       if (!searchResults) return;
@@ -1327,6 +1349,7 @@
       searchResults.replaceChildren();
       if (!q) return;
 
+      const navLinksData = getSearchableLinks();
       const matches = navLinksData.filter(
         (item) => item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
       );
