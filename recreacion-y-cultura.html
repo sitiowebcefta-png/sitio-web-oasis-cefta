@@ -75,40 +75,9 @@
       color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
       padding: 6px 14px; border-radius: 999px;
     }
-    .orec-live-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 0.76rem; font-weight: 700; color: #fff;
-      background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
-      padding: 6px 14px; border-radius: 999px; text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .orec-live-pill:hover { background: rgba(0,0,0,0.36); color: #fff; transform: translateY(-1px); }
-    .orec-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
-    .orec-dot.open { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.35); animation: orec-pulse 2s infinite; }
-    @keyframes orec-pulse {
-      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
-      70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
-      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-    }
-
     .orec-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
     .orec-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
-    .orec-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 22px 0; max-width: 640px; }
-
-    /* BARRA WHATSAPP EN HERO */
-    .orec-wa-strip {
-      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-      padding: 8px 14px; border-radius: 12px; margin-bottom: 22px; font-size: 0.9rem; color: #fff;
-      justify-content: flex-start !important;
-    }
-    .orec-wa-copy {
-      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
-      color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
-      border-radius: 8px; cursor: pointer; transition: background 0.2s ease;
-    }
-    .orec-wa-copy:hover { background: rgba(255,255,255,0.3); }
-
+    .orec-hero-lead { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 24px 0; max-width: 640px; }
     .orec-hero-btns {
       display: flex; flex-wrap: wrap; gap: 12px;
       justify-content: flex-start !important;
@@ -166,7 +135,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border-radius: 10px; font-weight: 700; text-decoration: none;
       padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
-      border: 1.5px solid transparent; cursor: pointer;
+      border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
     }
     .orec-btn:active { transform: scale(0.97); }
     .orec-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
@@ -208,7 +177,7 @@
     }
     .orec-conv-banner.show { display: flex; }
 
-    /* ESTADO VACÍO / PRÓXIMAMENTE */
+    /* ESTADO VACÍO */
     .orec-empty-agenda {
       grid-column: 1 / -1;
       text-align: center;
@@ -217,21 +186,10 @@
       border: 1.5px dashed #d1d5db;
       border-radius: 18px;
     }
-    .orec-empty-agenda h3 {
-      margin: 10px 0 6px 0;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--oasis-text);
-    }
-    .orec-empty-agenda p {
-      margin: 0 auto;
-      max-width: 520px;
-      font-size: 0.94rem;
-      color: var(--oasis-muted);
-      line-height: 1.55;
-    }
+    .orec-empty-agenda h3 { margin: 10px 0 6px 0; font-size: 1.2rem; font-weight: 800; color: var(--oasis-text); }
+    .orec-empty-agenda p { margin: 0 auto; max-width: 520px; font-size: 0.94rem; color: var(--oasis-muted); line-height: 1.55; }
 
-    /* AGENDA DE PRÓXIMOS ENCUENTROS */
+    /* AGENDA */
     .orec-agenda-card {
       background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 18px;
       padding: 24px 20px; text-align: left; transition: transform 0.22s ease, box-shadow 0.22s ease;
@@ -265,49 +223,24 @@
     .orec-card.left-g { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green); }
     .orec-card h3 { margin: 0 0 8px 0; font-size: 1.12rem; font-weight: 800; color: var(--oasis-text); }
     .orec-card p { margin: 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
-
     .orec-icon-circle {
       width: 48px; height: 48px; border-radius: 50%; display: inline-flex;
       align-items: center; justify-content: center; font-size: 1.3rem;
       background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 10px;
     }
     .orec-card.green .orec-icon-circle { background: #eaf4f2; color: var(--oasis-green); }
-
     .orec-pill {
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 11px;
       border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 8px;
     }
     .orec-pill.green { background: #eaf4f2; color: var(--oasis-green); }
 
-    /* PANEL ADMIN */
-    .orec-field {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      background: #fff;
-      color: var(--oasis-text);
-    }
-    .orec-field:focus {
-      outline: none;
-      border-color: var(--oasis-burgundy);
-      box-shadow: 0 0 0 3px rgba(122,14,25,0.12);
-    }
-    .orec-admin-list { margin-top: 14px; display: grid; gap: 10px; max-height: 340px; overflow-y: auto; }
-    .orec-admin-row {
-      background: #fff; border: 1px solid var(--oasis-border); border-radius: 12px;
-      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center;
-    }
-    .orec-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* PESTAÑAS INTERACTIVAS */
+    /* PESTAÑAS */
     .orec-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
     .orec-tab {
       padding: 10px 20px; border-radius: 999px; border: 1px solid var(--oasis-border);
       background: #fff; color: var(--oasis-muted); font-size: 0.9rem; font-weight: 700;
-      cursor: pointer; transition: all 0.16s ease;
+      cursor: pointer; transition: all 0.16s ease; font-family: inherit;
     }
     .orec-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
     .orec-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
@@ -319,7 +252,7 @@
     .orec-faq-search { max-width: 820px; margin: 0 auto 18px auto; position: relative; }
     .orec-faq-input {
       width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px;
-      border: 1px solid #d1d5db; font-size: 0.92rem; outline: none; background: #fff;
+      border: 1px solid #d1d5db; font-size: 0.92rem; outline: none; background: #fff; font-family: inherit;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .orec-faq-input:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
@@ -337,7 +270,7 @@
     .orec-faq-q {
       width: 100%; background: transparent; border: 0; padding: 18px 20px;
       text-align: left; font-size: 0.98rem; font-weight: 700; color: var(--oasis-text);
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px; font-family: inherit;
     }
     .orec-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-burgundy); transition: transform 0.2s ease; }
     .orec-faq-item.open .orec-faq-q span.icon { transform: rotate(45deg); }
@@ -351,8 +284,79 @@
     .orec-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
     .orec-copy-link {
       background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem;
-      font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px;
+      font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; font-family: inherit;
     }
+
+    /* MODALES (FORMULARIOS + EDITOR FLOTANTE 100%) */
+    .orec-modal-backdrop {
+      position: fixed; inset: 0; z-index: 9998;
+      background: rgba(15, 17, 21, 0.65); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .orec-modal-backdrop.open { display: flex; }
+    .orec-modal {
+      width: 100%; max-width: 640px; max-height: 90vh;
+      background: #fff; border-radius: 20px; border-top: 5px solid #7a0e19;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      display: flex; flex-direction: column; overflow: hidden;
+      animation: orec-fade 0.2s ease;
+    }
+    .orec-modal.wide { max-width: 920px; }
+    .orec-modal.green-top { border-top-color: #0d6355; }
+    .orec-modal-head {
+      padding: 18px 22px; border-bottom: 1px solid #e5e7eb;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #fdf2f3;
+    }
+    .orec-modal.green-top .orec-modal-head { background: #eaf4f2; }
+    .orec-modal-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.2rem; color: #1c1e21; }
+    .orec-modal-head p { margin: 2px 0 0; font-size: 0.82rem; color: #5a6069; }
+    .orec-modal-close {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d1d5db;
+      background: #fff; color: #1c1e21; font-size: 1.2rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .orec-modal-close:hover { background: #7a0e19; color: #fff; border-color: #7a0e19; }
+    .orec-modal-body { padding: 20px 22px; overflow-y: auto; flex: 1 1 auto; }
+    .orec-modal-foot {
+      padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f8f9fa;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+
+    .orec-ed-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px;
+      border-bottom: 1px solid #e5e7eb; background: #fff;
+    }
+    .orec-ed-tab {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
+      background: #f8f9fa; color: #374151; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .orec-ed-tab.active { background: #7a0e19; border-color: #7a0e19; color: #fff; }
+    .orec-ed-pane { display: none; }
+    .orec-ed-pane.active { display: block; }
+    .orec-ed-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .orec-ed-full { grid-column: 1 / -1; }
+    .orec-ed-label { display: block; font-size: 0.76rem; font-weight: 700; color: #374151; margin-bottom: 4px; }
+    .orec-field {
+      width: 100%; padding: 9px 11px; border: 1.5px solid #d1d5db; border-radius: 9px;
+      font-family: inherit; font-size: 0.88rem; background: #fff; color: #1c1e21;
+    }
+    .orec-field:focus { outline: none; border-color: #7a0e19; }
+    .orec-admin-list { margin-top: 14px; display: grid; gap: 10px; max-height: 280px; overflow-y: auto; }
+    .orec-admin-row {
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 10px; align-items: center;
+    }
+    .orec-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .orec-inbox-card {
+      background: #f9fafb; border: 1px solid #e5e7eb; border-left: 4px solid #7a0e19;
+      border-radius: 12px; padding: 14px; font-size: 0.86rem; color: #1c1e21;
+    }
+    .orec-inbox-card.green { border-left-color: #0d6355; }
+    .orec-inbox-meta { font-size: 0.75rem; color: #5a6069; margin-bottom: 6px; font-weight: 700; }
 
     /* TOAST */
     .orec-toast {
@@ -368,11 +372,12 @@
       .orec-hero-grid > div:first-child,
       .orec-dark-grid { text-align: center !important; }
       .orec-hero-grid, .orec-dark-grid { grid-template-columns: 1fr; }
-      .orec-badges, .orec-hero-btns, .orec-wa-strip { justify-content: center !important; }
+      .orec-badges, .orec-hero-btns { justify-content: center !important; }
       .orec-grid-3 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .orec-grid-3, .orec-grid-2 { grid-template-columns: 1fr; }
+      .orec-grid-3, .orec-grid-2, .orec-ed-grid2 { grid-template-columns: 1fr; }
+      .orec-ed-full { grid-column: span 1; }
     }
   </style>
 </head>
@@ -387,38 +392,27 @@
         <div class="orec-hero-grid">
           <div>
             <div class="orec-badges">
-              <span class="orec-badge">Secretaría de Área • CEFTA</span>
-              <a href="calendario-de-oficina.html" class="orec-live-pill">
-                <span class="orec-dot" id="orec-dot"></span>
-                <span id="orec-dot-txt">Ver horarios de oficina</span>
-              </a>
+              <span class="orec-badge" id="rec-hero-badge">Secretaría de Área • CEFTA</span>
             </div>
-            <h1>Secretaría de Recreación y Cultura</h1>
-            <p class="orec-hero-sub">Integración comunitaria, convivencia democrática, eventos culturales y deporte universitario</p>
-            <p class="orec-hero-lead">
+            <h1 id="rec-hero-title">Secretaría de Recreación y Cultura</h1>
+            <p class="orec-hero-sub" id="rec-hero-sub">Integración comunitaria, convivencia democrática, eventos culturales y deporte universitario</p>
+            <p class="orec-hero-lead" id="rec-hero-lead">
               Espacio de la Comisión Directiva dedicado a fomentar el sentido de pertenencia a la Facultad de Turismo y Ambiente, promoviendo la unión estudiantil a través de actividades artísticas, jornadas recreativas, encuentros culturales y torneos deportivos.
             </p>
-
-            <div class="orec-wa-strip">
-              <span>📱 <strong>WhatsApp:</strong> +54 9 351 786-8570</span>
-              <button type="button" class="orec-wa-copy" id="orec-copy-wa-top">Copiar número</button>
-            </div>
-
             <div class="orec-hero-btns">
               <a href="#agenda-encuentros" class="orec-btn orec-btn-green">Próximos encuentros</a>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="orec-btn orec-btn-white-out">Proponer actividad o evento</a>
+              <button type="button" class="orec-btn orec-btn-white-out" data-open-propuesta="Actividad / Evento">Proponer actividad o evento</button>
             </div>
           </div>
 
-          <!-- PÓSTER VERTICAL GUILLERMO SOSA -->
           <div>
             <div class="orec-poster">
-              <span class="orec-poster-badge">Estatuto: Art. 27º y Art. 2º inc. c</span>
+              <span class="orec-poster-badge" id="rec-poster-badge">Estatuto: Art. 27º y Art. 2º inc. c</span>
               <img src="https://drive.google.com/thumbnail?id=13vIa_rJuP38E4UMwRZYA_M4-Uhhdcw-1&sz=w1000" alt="Guillermo Sosa - Secretario de Recreación y Cultura" loading="lazy" referrerpolicy="no-referrer">
               <div class="orec-poster-overlay">
                 <span class="orec-poster-role">Secretaría de Área</span>
-                <h3 class="orec-poster-name">Guillermo Sosa</h3>
-                <p class="orec-poster-meta">Secretario de Recreación y Cultura • Deporte, peñas y comunidad</p>
+                <h3 class="orec-poster-name" id="rec-poster-name">Guillermo Sosa</h3>
+                <p class="orec-poster-meta" id="rec-poster-meta">Secretario de Recreación y Cultura • Deporte, peñas y comunidad</p>
               </div>
             </div>
           </div>
@@ -437,8 +431,8 @@
       <div class="orec-container">
         <div class="orec-head orec-reveal">
           <span class="orec-eyebrow">Agenda Gremial</span>
-          <h2 class="orec-title">Próximos encuentros en la FTA</h2>
-          <p class="orec-sub">Sumate a las actividades abiertas. Las fechas exactas se confirman por el Canal de WhatsApp y en nuestro Calendario.</p>
+          <h2 class="orec-title" id="rec-agenda-title">Próximos encuentros en la FTA</h2>
+          <p class="orec-sub" id="rec-agenda-sub">Sumate a las actividades abiertas. Las fechas exactas se confirman por el Canal de WhatsApp y en nuestro Calendario.</p>
         </div>
 
         <div class="orec-conv-banner" id="orec-conv-banner">
@@ -464,7 +458,7 @@
       </div>
     </section>
 
-    <!-- MARCO ESTATUTARIO Y LINEAMIENTOS CON PESTAÑAS -->
+    <!-- MARCO ESTATUTARIO Y LINEAMIENTOS -->
     <section class="orec-sec orec-sec-soft">
       <div class="orec-container">
         <div class="orec-head orec-reveal">
@@ -504,9 +498,6 @@
               </div>
             </div>
           </div>
-          <div style="text-align:center; margin-top:24px;">
-            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="orec-btn orec-btn-out-b">Leer Estatuto completo del CEFTA →</a>
-          </div>
         </div>
 
         <div class="orec-panel" id="panel-lineamientos">
@@ -532,7 +523,7 @@
       </div>
     </section>
 
-    <!-- MÓDULOS OPERATIVOS (3 TARJETAS EQUILIBRADAS) -->
+    <!-- MÓDULOS OPERATIVOS -->
     <section class="orec-sec orec-sec-white" id="modulos-operativos">
       <div class="orec-container">
         <div class="orec-head orec-reveal">
@@ -549,7 +540,7 @@
               <p>Festivales, mateadas y peñas para fortalecer los lazos entre estudiantes de Guía, Hotelería, Gastronomía, Guardaparque y Viajes. Lo recaudado alimenta el fondo solidario del centro.</p>
             </div>
             <div>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="orec-btn orec-btn-burgundy" style="width:100%;">Proponer actividad o mateada →</a>
+              <button type="button" class="orec-btn orec-btn-burgundy" style="width:100%;" data-open-propuesta="Peña / Mateada">Proponer actividad o mateada →</button>
             </div>
           </div>
 
@@ -559,9 +550,8 @@
               <h3>Deporte e interfacultades (UPC)</h3>
               <p>Organización de torneos intercursos y conformación de planteles representativos de la FTA para competir en los interfacultades de la Universidad Provincial de Córdoba.</p>
             </div>
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdG0l9a3HFy0gaZEZxi44JBQEifYUAn_iuwB6t-EyL11ET8MA/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="orec-btn orec-btn-green">Anotarme en Equipos FTA →</a>
-              <a href="bienestar-y-actividades.html" class="orec-btn orec-btn-out-g">Ver bienestar y servicios</a>
+            <div>
+              <button type="button" class="orec-btn orec-btn-green" style="width:100%;" id="orec-open-equipo-btn">Anotarme en Equipos FTA →</button>
             </div>
           </div>
 
@@ -572,7 +562,7 @@
               <p>Espacios de música acústica en vivo, fotografía de naturaleza, exposiciones y muestras en pasillos y patios durante los recesos universitarios.</p>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px;">
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfBxbuQyEksQEXJTHagEZFsUS48wLLl-oikoaKqaJrxmcui7A/viewform?usp=sharing&amp;ouid=114880313985043029218" target="_blank" rel="noopener noreferrer" class="orec-btn orec-btn-out-b">Sumar muestra o taller →</a>
+              <button type="button" class="orec-btn orec-btn-out-b" data-open-propuesta="Muestra / Taller">Sumar muestra o taller →</button>
               <a href="feria-emprendedora.html" class="orec-btn orec-btn-out-b">Ir a Feria Emprendedora</a>
             </div>
           </div>
@@ -580,7 +570,7 @@
       </div>
     </section>
 
-    <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
+    <!-- PREGUNTAS FRECUENTES -->
     <section class="orec-sec orec-sec-soft">
       <div class="orec-container">
         <div class="orec-head orec-reveal">
@@ -597,11 +587,11 @@
         <div class="orec-faq-list orec-reveal" id="orec-faq-list">
           <div class="orec-faq-item">
             <button type="button" class="orec-faq-q">¿Cómo me anoto en los torneos deportivos de la UPC? <span class="icon">+</span></button>
-            <div class="orec-faq-a">Podés inscribirte directamente completando el formulario de <strong>Equipos FTA</strong> en el Módulo B, o acercarte a la oficina gremial cuando se abra la convocatoria en el Canal de WhatsApp.</div>
+            <div class="orec-faq-a">Podés inscribirte directamente usando el botón <strong>Anotarme en Equipos FTA</strong> en el Módulo B, y tu inscripción llegará a Presidencia, Secretaría General y Recreación y Cultura.</div>
           </div>
           <div class="orec-faq-item">
             <button type="button" class="orec-faq-q">¿Puedo proponer mi banda, show acústico o taller? <span class="icon">+</span></button>
-            <div class="orec-faq-a">¡Sí! Los espacios de <strong>Música en el recreo</strong> y muestras artísticas están abiertos a todo el estudiantado. Escribinos por Instagram <strong>@ce.oasis.fta</strong> o enviá tu idea por el formulario de <strong>Proponer actividades</strong>.</div>
+            <div class="orec-faq-a">¡Sí! Completá el formulario de <strong>Proponer actividad o evento</strong> desde esta página para que tu idea llegue directamente a Presidencia, Secretaría General y Recreación y Cultura.</div>
           </div>
           <div class="orec-faq-item">
             <button type="button" class="orec-faq-q">¿Las actividades y mateadas son gratuitas? <span class="icon">+</span></button>
@@ -611,94 +601,18 @@
       </div>
     </section>
 
-    <!-- PANEL EDITABLE EN VIVO • RECREACIÓN Y CULTURA (SOLO CD 101 / 102 / 104) -->
-    <section class="orec-sec orec-sec-white" id="rec-live-admin" style="display:none; border-top: 2px dashed var(--oasis-burgundy);">
-      <div class="orec-container">
-        <div class="orec-head">
-          <span class="orec-eyebrow">Gestión en vivo • Comisión Directiva</span>
-          <h2 class="orec-title">Panel editable de Recreación y Cultura</h2>
-          <p class="orec-sub" id="rec-admin-who">Sesión activa</p>
-        </div>
-
-        <div class="orec-grid-3">
-          <!-- 1. Agenda -->
-          <div class="orec-card">
-            <div>
-              <span class="orec-pill" id="rec-agenda-pill">Nuevo encuentro</span>
-              <h3 id="rec-agenda-heading">Agenda de encuentros</h3>
-              <input type="hidden" id="rec-agenda-id">
-              <div style="display:grid; gap:9px; margin-top:8px;">
-                <input id="rec-agenda-title" class="orec-field" type="text" placeholder="Título (ej: Peña Folklórica FTA)">
-                <select id="rec-agenda-category" class="orec-field">
-                  <option value="Comunidad">Comunidad</option>
-                  <option value="Deportes UPC">Deportes UPC</option>
-                  <option value="Cultura">Cultura</option>
-                </select>
-                <input id="rec-agenda-fecha" class="orec-field" type="text" placeholder="Fecha y hora (ej: Vie 20/03 • 17:30 hs)">
-                <input id="rec-agenda-lugar" class="orec-field" type="text" placeholder="Lugar (ej: Patio Central FTA)">
-                <textarea id="rec-agenda-desc" class="orec-field" rows="2" placeholder="Descripción breve"></textarea>
-                <input id="rec-agenda-link" class="orec-field" type="url" placeholder="Enlace opcional de inscripción (https://...)">
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="orec-btn orec-btn-burgundy" id="rec-agenda-save" style="flex:1;">Guardar encuentro</button>
-                  <button type="button" class="orec-btn orec-btn-out-b" id="rec-agenda-cancel" style="display:none;">Cancelar</button>
-                </div>
-              </div>
-              <div class="orec-admin-list" id="rec-agenda-admin-list"></div>
-            </div>
-          </div>
-
-          <!-- 2. Convocatoria -->
-          <div class="orec-card green">
-            <div>
-              <span class="orec-pill green">Convocatoria</span>
-              <h3>Inscripciones y avisos</h3>
-              <div style="display:grid; gap:9px; margin-top:8px;">
-                <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:700;">
-                  <input type="checkbox" id="rec-conv-active"> Mostrar convocatoria activa
-                </label>
-                <input id="rec-conv-tag" class="orec-field" type="text" placeholder="Etiqueta (ej: Deportes UPC / Cultura)">
-                <textarea id="rec-conv-text" class="orec-field" rows="3" placeholder="Texto de la convocatoria"></textarea>
-                <input id="rec-conv-link" class="orec-field" type="url" placeholder="Enlace del formulario (https://...)">
-                <button type="button" class="orec-btn orec-btn-green" id="rec-conv-save">Guardar convocatoria</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. FAQs -->
-          <div class="orec-card">
-            <div>
-              <span class="orec-pill" id="rec-faq-pill">Nueva FAQ</span>
-              <h3 id="rec-faq-heading">Preguntas frecuentes</h3>
-              <input type="hidden" id="rec-faq-id">
-              <div style="display:grid; gap:9px; margin-top:8px;">
-                <input id="rec-faq-q" class="orec-field" type="text" placeholder="Pregunta">
-                <textarea id="rec-faq-a" class="orec-field" rows="2" placeholder="Respuesta"></textarea>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="orec-btn orec-btn-out-b" id="rec-faq-save" style="flex:1;">Publicar FAQ</button>
-                  <button type="button" class="orec-btn orec-btn-out-g" id="rec-faq-cancel" style="display:none;">Cancelar</button>
-                </div>
-              </div>
-              <div class="orec-admin-list" id="rec-faq-admin-list"></div>
-            </div>
-          </div>
-        </div>
-
-        <div id="rec-admin-msg" style="margin-top:14px; font-weight:700; color:var(--oasis-burgundy); text-align:center;"></div>
-      </div>
-    </section>
-
     <!-- CONTACTO -->
     <section class="orec-sec orec-sec-dark">
       <div class="orec-container">
         <div class="orec-dark-grid orec-reveal">
           <div>
             <span class="orec-badge" style="margin-bottom:12px;">Comunidad activa</span>
-            <h2 class="orec-title" style="color:#fff;">Canales de atención y participación</h2>
-            <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
+            <h2 class="orec-title" style="color:#fff;" id="rec-contact-title">Canales de atención y participación</h2>
+            <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;" id="rec-contact-desc">
               Hacé de tu paso por la facultad una experiencia inolvidable. Sumate a los equipos deportivos o acercanos tus propuestas culturales.
             </p>
             <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
-              📍 <strong>Oficina gremial:</strong> FTA (Av. Cárcano 3590).
+              📍 <strong>Oficina gremial:</strong> <span id="rec-contact-addr">FTA (Av. Cárcano 3590).</span>
               <button type="button" class="orec-copy-link" id="orec-copy-addr">Copiar dirección</button>
             </p>
             <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
@@ -718,7 +632,294 @@
       </div>
     </section>
 
-    <div class="orec-toast" id="orec-toast">¡Copiado!</div>
+    <div class="orec-toast" id="orec-toast">¡Listo!</div>
+  </div>
+
+  <!-- MODAL 1: PROPONER ACTIVIDAD, EVENTO, MATEADA, MUESTRA O TALLER (LLEGA A PRESIDENCIA, SEC. GENERAL Y RECREACIÓN) -->
+  <div class="orec-modal-backdrop" id="orec-propuesta-backdrop" role="dialog" aria-modal="true" aria-labelledby="orec-prop-title">
+    <div class="orec-modal">
+      <div class="orec-modal-head">
+        <div>
+          <h3 id="orec-prop-title">🎉 Proponer actividad o evento</h3>
+          <p>Tu propuesta llegará a Presidencia, Secretaría General y Recreación y Cultura.</p>
+        </div>
+        <button type="button" class="orec-modal-close" data-close-modal="orec-propuesta-backdrop" aria-label="Cerrar">×</button>
+      </div>
+      <div class="orec-modal-body">
+        <form id="orec-propuesta-form" class="orec-ed-grid2">
+          <div>
+            <label class="orec-ed-label" for="prop-nombre">Nombre y apellido *</label>
+            <input id="prop-nombre" class="orec-field" type="text" required placeholder="Ej: Ana López">
+          </div>
+          <div>
+            <label class="orec-ed-label" for="prop-carrera">Carrera y año *</label>
+            <input id="prop-carrera" class="orec-field" type="text" required placeholder="Ej: Lic. en Turismo — 2º año">
+          </div>
+          <div>
+            <label class="orec-ed-label" for="prop-contacto">WhatsApp o email *</label>
+            <input id="prop-contacto" class="orec-field" type="text" required placeholder="Ej: 351 123-4567">
+          </div>
+          <div>
+            <label class="orec-ed-label" for="prop-tipo">Tipo de propuesta *</label>
+            <select id="prop-tipo" class="orec-field">
+              <option value="Actividad / Evento">Actividad / Evento</option>
+              <option value="Peña / Mateada">Peña / Mateada</option>
+              <option value="Muestra / Taller">Muestra / Taller</option>
+              <option value="Música en vivo / Banda">Música en vivo / Banda</option>
+              <option value="Torneo / Juego">Torneo / Juego</option>
+            </select>
+          </div>
+          <div class="orec-ed-full">
+            <label class="orec-ed-label" for="prop-titulo">Título de la propuesta *</label>
+            <input id="prop-titulo" class="orec-field" type="text" required placeholder="Ej: Tarde de juegos de mesa y mate">
+          </div>
+          <div class="orec-ed-full">
+            <label class="orec-ed-label" for="prop-desc">Descripción, fecha tentativa y necesidades *</label>
+            <textarea id="prop-desc" class="orec-field" rows="3" required placeholder="Contanos de qué se trata, qué día sugerís y si necesitás sonido, espacio, etc."></textarea>
+          </div>
+          <div class="orec-ed-full" style="display:flex; justify-content:flex-end; gap:10px; margin-top:4px;">
+            <button type="button" class="orec-btn orec-btn-out-b" data-close-modal="orec-propuesta-backdrop">Cancelar</button>
+            <button type="submit" class="orec-btn orec-btn-burgundy">Enviar propuesta</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INSCRIPCIÓN A EQUIPOS FTA (LLEGA A PRESIDENCIA, SEC. GENERAL Y RECREACIÓN) -->
+  <div class="orec-modal-backdrop" id="orec-equipo-backdrop" role="dialog" aria-modal="true" aria-labelledby="orec-eq-title">
+    <div class="orec-modal green-top">
+      <div class="orec-modal-head">
+        <div>
+          <h3 id="orec-eq-title">⚽ Inscripción a Equipos FTA</h3>
+          <p>Tu inscripción llegará a Presidencia, Secretaría General y Recreación y Cultura.</p>
+        </div>
+        <button type="button" class="orec-modal-close" data-close-modal="orec-equipo-backdrop" aria-label="Cerrar">×</button>
+      </div>
+      <div class="orec-modal-body">
+        <form id="orec-equipo-form" class="orec-ed-grid2">
+          <div>
+            <label class="orec-ed-label" for="eq-nombre">Nombre y apellido *</label>
+            <input id="eq-nombre" class="orec-field" type="text" required placeholder="Ej: Lucas Pérez">
+          </div>
+          <div>
+            <label class="orec-ed-label" for="eq-dni">DNI *</label>
+            <input id="eq-dni" class="orec-field" type="text" required placeholder="Ej: 45.123.456">
+          </div>
+          <div>
+            <label class="orec-ed-label" for="eq-carrera">Carrera *</label>
+            <input id="eq-carrera" class="orec-field" type="text" required placeholder="Ej: Gastronomía">
+          </div>
+          <div>
+            <label class="orec-ed-label" for="eq-contacto">WhatsApp o email *</label>
+            <input id="eq-contacto" class="orec-field" type="text" required placeholder="Ej: 351 123-4567">
+          </div>
+          <div>
+            <label class="orec-ed-label" for="eq-deporte">Disciplina *</label>
+            <select id="eq-deporte" class="orec-field">
+              <option value="Fútbol 11 / 7">Fútbol 11 / 7</option>
+              <option value="Vóley">Vóley</option>
+              <option value="Básquet">Básquet</option>
+              <option value="Handball">Handball</option>
+              <option value="Hockey">Hockey</option>
+              <option value="Ajedrez / Otros">Ajedrez / Otros</option>
+            </select>
+          </div>
+          <div>
+            <label class="orec-ed-label" for="eq-modalidad">Modalidad / Rama</label>
+            <select id="eq-modalidad" class="orec-field">
+              <option value="Mixto">Mixto</option>
+              <option value="Femenino">Femenino</option>
+              <option value="Masculino">Masculino</option>
+            </select>
+          </div>
+          <div class="orec-ed-full">
+            <label class="orec-ed-label" for="eq-notas">Experiencia, posición o disponibilidad (opcional)</label>
+            <textarea id="eq-notas" class="orec-field" rows="2" placeholder="Ej: Juego de arquero / disponible por la tarde"></textarea>
+          </div>
+          <div class="orec-ed-full" style="display:flex; justify-content:flex-end; gap:10px; margin-top:4px;">
+            <button type="button" class="orec-btn orec-btn-out-g" data-close-modal="orec-equipo-backdrop">Cancelar</button>
+            <button type="submit" class="orec-btn orec-btn-green">Enviar inscripción</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL FLOTANTE DE EDICIÓN 100% (LÁPIZ DE layout.js) -->
+  <div class="orec-modal-backdrop" id="orec-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="orec-editor-title">
+    <div class="orec-modal wide">
+      <div class="orec-modal-head">
+        <div>
+          <h3 id="orec-editor-title">✏️ Editor 100% — Recreación y Cultura</h3>
+          <p id="rec-admin-who">Sesión activa</p>
+        </div>
+        <button type="button" class="orec-modal-close" data-close-modal="orec-editor-backdrop" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="orec-ed-tabs" role="tablist">
+        <button type="button" class="orec-ed-tab active" data-ed-tab="agenda">Agenda</button>
+        <button type="button" class="orec-ed-tab" data-ed-tab="conv">Convocatoria</button>
+        <button type="button" class="orec-ed-tab" data-ed-tab="pagina">Hero y Textos</button>
+        <button type="button" class="orec-ed-tab" data-ed-tab="faqs">FAQs</button>
+        <button type="button" class="orec-ed-tab" data-ed-tab="propuestas">Propuestas (<span id="count-propuestas">0</span>)</button>
+        <button type="button" class="orec-ed-tab" data-ed-tab="equipos">Equipos FTA (<span id="count-equipos">0</span>)</button>
+      </div>
+
+      <div class="orec-modal-body">
+        <!-- TAB 1: AGENDA -->
+        <div class="orec-ed-pane active" id="ed-pane-agenda">
+          <input type="hidden" id="rec-agenda-id">
+          <div class="orec-ed-grid2">
+            <div>
+              <label class="orec-ed-label" for="rec-agenda-title">Título</label>
+              <input id="rec-agenda-title" class="orec-field" type="text" placeholder="Ej: Peña Folklórica FTA">
+            </div>
+            <div>
+              <label class="orec-ed-label" for="rec-agenda-category">Categoría</label>
+              <select id="rec-agenda-category" class="orec-field">
+                <option value="Comunidad">Comunidad</option>
+                <option value="Deportes UPC">Deportes UPC</option>
+                <option value="Cultura">Cultura</option>
+              </select>
+            </div>
+            <div>
+              <label class="orec-ed-label" for="rec-agenda-fecha">Fecha y hora</label>
+              <input id="rec-agenda-fecha" class="orec-field" type="text" placeholder="Ej: Vie 20/03 • 17:30 hs">
+            </div>
+            <div>
+              <label class="orec-ed-label" for="rec-agenda-lugar">Lugar</label>
+              <input id="rec-agenda-lugar" class="orec-field" type="text" placeholder="Ej: Patio Central FTA">
+            </div>
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="rec-agenda-desc">Descripción</label>
+              <textarea id="rec-agenda-desc" class="orec-field" rows="2"></textarea>
+            </div>
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="rec-agenda-link">Enlace opcional (https://...)</label>
+              <input id="rec-agenda-link" class="orec-field" type="url">
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="orec-btn orec-btn-burgundy" id="rec-agenda-save">Guardar encuentro</button>
+            <button type="button" class="orec-btn orec-btn-out-b" id="rec-agenda-cancel" style="display:none;">Cancelar</button>
+          </div>
+          <div class="orec-admin-list" id="rec-agenda-admin-list"></div>
+        </div>
+
+        <!-- TAB 2: CONVOCATORIA -->
+        <div class="orec-ed-pane" id="ed-pane-conv">
+          <div class="orec-ed-grid2">
+            <div class="orec-ed-full">
+              <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:700;">
+                <input type="checkbox" id="rec-conv-active"> Mostrar convocatoria activa
+              </label>
+            </div>
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="rec-conv-tag">Etiqueta</label>
+              <input id="rec-conv-tag" class="orec-field" type="text" placeholder="Ej: Deportes UPC / Cultura">
+            </div>
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="rec-conv-text">Texto de la convocatoria</label>
+              <textarea id="rec-conv-text" class="orec-field" rows="3"></textarea>
+            </div>
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="rec-conv-link">Enlace del formulario (https://...)</label>
+              <input id="rec-conv-link" class="orec-field" type="url">
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="button" class="orec-btn orec-btn-green" id="rec-conv-save">Guardar convocatoria</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: HERO Y TEXTOS 100% -->
+        <div class="orec-ed-pane" id="ed-pane-pagina">
+          <div class="orec-ed-grid2">
+            <div>
+              <label class="orec-ed-label" for="ed-hero-badge">Badge superior</label>
+              <input id="ed-hero-badge" class="orec-field" type="text">
+            </div>
+            <div>
+              <label class="orec-ed-label" for="ed-hero-title">Título principal</label>
+              <input id="ed-hero-title" class="orec-field" type="text">
+            </div>
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="ed-hero-sub">Subtítulo</label>
+              <input id="ed-hero-sub" class="orec-field" type="text">
+            </div>
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="ed-hero-lead">Descripción</label>
+              <textarea id="ed-hero-lead" class="orec-field" rows="2"></textarea>
+            </div>
+            <div>
+              <label class="orec-ed-label" for="ed-poster-name">Nombre en póster</label>
+              <input id="ed-poster-name" class="orec-field" type="text">
+            </div>
+            <div>
+              <label class="orec-ed-label" for="ed-poster-meta">Subtítulo póster</label>
+              <input id="ed-poster-meta" class="orec-field" type="text">
+            </div>
+            <div>
+              <label class="orec-ed-label" for="ed-agenda-title">Agenda — Título</label>
+              <input id="ed-agenda-title" class="orec-field" type="text">
+            </div>
+            <div>
+              <label class="orec-ed-label" for="ed-contact-addr">Dirección oficina</label>
+              <input id="ed-contact-addr" class="orec-field" type="text">
+            </div>
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="ed-contact-title">Contacto — Título</label>
+              <input id="ed-contact-title" class="orec-field" type="text">
+            </div>
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="ed-contact-desc">Contacto — Descripción</label>
+              <textarea id="ed-contact-desc" class="orec-field" rows="2"></textarea>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="button" class="orec-btn orec-btn-green" id="ed-save-page">Guardar cambios de página</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: FAQS -->
+        <div class="orec-ed-pane" id="ed-pane-faqs">
+          <input type="hidden" id="rec-faq-id">
+          <div class="orec-ed-grid2">
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="rec-faq-q">Pregunta</label>
+              <input id="rec-faq-q" class="orec-field" type="text">
+            </div>
+            <div class="orec-ed-full">
+              <label class="orec-ed-label" for="rec-faq-a">Respuesta</label>
+              <textarea id="rec-faq-a" class="orec-field" rows="2"></textarea>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="orec-btn orec-btn-burgundy" id="rec-faq-save">Publicar FAQ</button>
+            <button type="button" class="orec-btn orec-btn-out-b" id="rec-faq-cancel" style="display:none;">Cancelar</button>
+          </div>
+          <div class="orec-admin-list" id="rec-faq-admin-list"></div>
+        </div>
+
+        <!-- TAB 5: PROPUESTAS RECIBIDAS -->
+        <div class="orec-ed-pane" id="ed-pane-propuestas">
+          <p style="margin:0 0 12px; font-size:0.84rem; color:#5a6069;">Visible para <strong>Presidencia</strong>, <strong>Secretaría General</strong> y <strong>Recreación y Cultura</strong>.</p>
+          <div id="inbox-propuestas-list" style="display:grid; gap:10px;"></div>
+        </div>
+
+        <!-- TAB 6: INSCRIPCIONES EQUIPOS FTA -->
+        <div class="orec-ed-pane" id="ed-pane-equipos">
+          <p style="margin:0 0 12px; font-size:0.84rem; color:#5a6069;">Visible para <strong>Presidencia</strong>, <strong>Secretaría General</strong> y <strong>Recreación y Cultura</strong>.</p>
+          <div id="inbox-equipos-list" style="display:grid; gap:10px;"></div>
+        </div>
+      </div>
+
+      <div class="orec-modal-foot">
+        <span id="rec-admin-msg" style="font-size:0.84rem; font-weight:700; color:#7a0e19;">Listo para editar.</span>
+        <button type="button" class="orec-btn orec-btn-out-g" data-close-modal="orec-editor-backdrop">Cerrar</button>
+      </div>
+    </div>
   </div>
 
   <div id="oasis-footer-slot"></div>
@@ -727,7 +928,10 @@
   <script>
     (function () {
       const WHATSAPP_NUMBER = "+54 9 351 786-8570";
-      const ALLOWED_IDS = [101, 102, 104];
+      const ALLOWED_IDS = [101, 102, 104]; // Presidencia, Sec. General, Recreación y Cultura
+      const STORAGE_PAGE = "oasis_rec_page_v1";
+      const STORAGE_PROP = "oasis_rec_propuestas_v1";
+      const STORAGE_EQ = "oasis_rec_equipos_v1";
 
       const toast = document.getElementById("orec-toast");
       let toastTimer;
@@ -736,7 +940,7 @@
         toast.textContent = msg;
         toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
       }
       function copyText(text, msg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -744,23 +948,7 @@
         }
       }
 
-      // 1. Estado de oficina en vivo
-      const now = new Date();
-      const day = now.getDay();
-      const mins = now.getHours() * 60 + now.getMinutes();
-      const isOpen = (day >= 1 && day <= 5) && ((mins >= 540 && mins < 720) || (mins >= 840 && mins < 1020));
-      const dot = document.getElementById("orec-dot");
-      const txt = document.getElementById("orec-dot-txt");
-      if (dot && txt) {
-        if (isOpen) {
-          dot.classList.add("open");
-          txt.textContent = "Oficina abierta ahora • Ver horarios";
-        } else {
-          txt.textContent = "Oficina cerrada ahora • Ver horarios";
-        }
-      }
-
-      // 2. Scroll Reveal
+      // 1. Scroll Reveal
       const reveals = document.querySelectorAll(".orec-reveal");
       if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver((entries) => {
@@ -776,7 +964,7 @@
         reveals.forEach(el => el.classList.add("visible"));
       }
 
-      // 3. Pestañas
+      // 2. Pestañas
       const tabs = document.querySelectorAll("#orec-tabs .orec-tab");
       const panels = {
         estatuto: document.getElementById("panel-estatuto"),
@@ -792,7 +980,7 @@
         });
       });
 
-      // 4. FAQ + Buscador
+      // 3. FAQ + Buscador
       const faqList = document.getElementById("orec-faq-list");
       function bindFaq(item) {
         const btn = item.querySelector(".orec-faq-q");
@@ -809,25 +997,215 @@
         });
       }
 
-      // 5. Copiar WhatsApp y Dirección
-      document.getElementById("orec-copy-wa-top")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
       document.getElementById("orec-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
-      document.getElementById("orec-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+      document.getElementById("orec-copy-addr")?.addEventListener("click", () => copyText(document.getElementById("rec-contact-addr").textContent || "Av. Cárcano 3590, Córdoba", "¡Dirección copiada!"));
 
-      // 6. Sincronización en vivo con api/portal.js (module=rec)
+      // 4. Textos 100% editables
+      let pageData = {
+        heroBadge: document.getElementById("rec-hero-badge").textContent,
+        heroTitle: document.getElementById("rec-hero-title").textContent,
+        heroSub: document.getElementById("rec-hero-sub").textContent,
+        heroLead: document.getElementById("rec-hero-lead").textContent.trim(),
+        posterName: document.getElementById("rec-poster-name").textContent,
+        posterMeta: document.getElementById("rec-poster-meta").textContent,
+        agendaTitle: document.getElementById("rec-agenda-title").textContent,
+        contactTitle: document.getElementById("rec-contact-title").textContent,
+        contactDesc: document.getElementById("rec-contact-desc").textContent.trim(),
+        contactAddr: document.getElementById("rec-contact-addr").textContent
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_PAGE) || "null");
+        if (saved && typeof saved === "object") pageData = { ...pageData, ...saved };
+      } catch (_) {}
+
+      function applyPageData() {
+        document.getElementById("rec-hero-badge").textContent = pageData.heroBadge || "";
+        document.getElementById("rec-hero-title").textContent = pageData.heroTitle || "";
+        document.getElementById("rec-hero-sub").textContent = pageData.heroSub || "";
+        document.getElementById("rec-hero-lead").textContent = pageData.heroLead || "";
+        document.getElementById("rec-poster-name").textContent = pageData.posterName || "";
+        document.getElementById("rec-poster-meta").textContent = pageData.posterMeta || "";
+        document.getElementById("rec-agenda-title").textContent = pageData.agendaTitle || "";
+        document.getElementById("rec-contact-title").textContent = pageData.contactTitle || "";
+        document.getElementById("rec-contact-desc").textContent = pageData.contactDesc || "";
+        document.getElementById("rec-contact-addr").textContent = pageData.contactAddr || "";
+
+        document.getElementById("ed-hero-badge").value = pageData.heroBadge || "";
+        document.getElementById("ed-hero-title").value = pageData.heroTitle || "";
+        document.getElementById("ed-hero-sub").value = pageData.heroSub || "";
+        document.getElementById("ed-hero-lead").value = pageData.heroLead || "";
+        document.getElementById("ed-poster-name").value = pageData.posterName || "";
+        document.getElementById("ed-poster-meta").value = pageData.posterMeta || "";
+        document.getElementById("ed-agenda-title").value = pageData.agendaTitle || "";
+        document.getElementById("ed-contact-title").value = pageData.contactTitle || "";
+        document.getElementById("ed-contact-desc").value = pageData.contactDesc || "";
+        document.getElementById("ed-contact-addr").value = pageData.contactAddr || "";
+      }
+      applyPageData();
+
+      // 5. Manejo genérico de modales
+      function openModal(id) { document.getElementById(id)?.classList.add("open"); }
+      function closeModal(id) { document.getElementById(id)?.classList.remove("open"); }
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll(".orec-modal-backdrop").forEach(bd => {
+        bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
+      });
+
+      document.querySelectorAll("[data-open-propuesta]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sel = document.getElementById("prop-tipo");
+          if (sel && btn.dataset.openPropuesta) sel.value = btn.dataset.openPropuesta;
+          openModal("orec-propuesta-backdrop");
+        });
+      });
+      document.getElementById("orec-open-equipo-btn")?.addEventListener("click", () => openModal("orec-equipo-backdrop"));
+
+      // 6. Bandejas compartidas (Presidencia, Sec. General y Recreación y Cultura)
       const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
-      const adminSec = document.getElementById("rec-live-admin");
+
+      function getLocalList(key) {
+        try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { return []; }
+      }
+      function renderInbox(propList, eqList) {
+        const props = propList || getLocalList(STORAGE_PROP);
+        const eqs = eqList || getLocalList(STORAGE_EQ);
+        document.getElementById("count-propuestas").textContent = props.length;
+        document.getElementById("count-equipos").textContent = eqs.length;
+
+        const pWrap = document.getElementById("inbox-propuestas-list");
+        pWrap.replaceChildren();
+        if (props.length === 0) {
+          pWrap.innerHTML = '<div style="color:#5a6069; font-size:0.86rem;">Todavía no hay propuestas enviadas.</div>';
+        } else {
+          props.forEach(p => {
+            const c = document.createElement("div"); c.className = "orec-inbox-card";
+            c.innerHTML = `<div class="orec-inbox-meta">${p.tipo || "Propuesta"} • ${p.fecha || ""}</div>` +
+              `<strong>${p.titulo || ""}</strong><br>` +
+              `<span>${p.desc || ""}</span><br>` +
+              `<small style="color:#5a6069;">Por: ${p.nombre || ""} (${p.carrera || ""}) • Contacto: ${p.contacto || ""}</small>`;
+            pWrap.appendChild(c);
+          });
+        }
+
+        const eWrap = document.getElementById("inbox-equipos-list");
+        eWrap.replaceChildren();
+        if (eqs.length === 0) {
+          eWrap.innerHTML = '<div style="color:#5a6069; font-size:0.86rem;">Todavía no hay inscripciones a equipos.</div>';
+        } else {
+          eqs.forEach(eq => {
+            const c = document.createElement("div"); c.className = "orec-inbox-card green";
+            c.innerHTML = `<div class="orec-inbox-meta">${eq.deporte || ""} (${eq.modalidad || ""}) • ${eq.fecha || ""}</div>` +
+              `<strong>${eq.nombre || ""}</strong> — DNI ${eq.dni || ""}<br>` +
+              `<small style="color:#5a6069;">Carrera: ${eq.carrera || ""} • Contacto: ${eq.contacto || ""}</small>` +
+              (eq.notas ? `<div style="margin-top:4px;">${eq.notas}</div>` : "");
+            eWrap.appendChild(c);
+          });
+        }
+      }
+      renderInbox();
+
+      document.getElementById("orec-propuesta-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const item = {
+          id: "prop-" + Date.now(),
+          fecha: new Date().toLocaleDateString("es-AR"),
+          nombre: document.getElementById("prop-nombre").value.trim(),
+          carrera: document.getElementById("prop-carrera").value.trim(),
+          contacto: document.getElementById("prop-contacto").value.trim(),
+          tipo: document.getElementById("prop-tipo").value,
+          titulo: document.getElementById("prop-titulo").value.trim(),
+          desc: document.getElementById("prop-desc").value.trim(),
+          destinatarios: ALLOWED_IDS
+        };
+        const list = getLocalList(STORAGE_PROP); list.unshift(item);
+        try { localStorage.setItem(STORAGE_PROP, JSON.stringify(list)); } catch (_) {}
+        try {
+          await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "rec_submit_propuesta", module: "rec", propuesta: item })
+          });
+        } catch (_) {}
+        e.target.reset();
+        renderInbox();
+        closeModal("orec-propuesta-backdrop");
+        showToast("¡Propuesta enviada a Presidencia, Sec. General y Recreación!");
+      });
+
+      document.getElementById("orec-equipo-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const item = {
+          id: "eq-" + Date.now(),
+          fecha: new Date().toLocaleDateString("es-AR"),
+          nombre: document.getElementById("eq-nombre").value.trim(),
+          dni: document.getElementById("eq-dni").value.trim(),
+          carrera: document.getElementById("eq-carrera").value.trim(),
+          contacto: document.getElementById("eq-contacto").value.trim(),
+          deporte: document.getElementById("eq-deporte").value,
+          modalidad: document.getElementById("eq-modalidad").value,
+          notas: document.getElementById("eq-notas").value.trim(),
+          destinatarios: ALLOWED_IDS
+        };
+        const list = getLocalList(STORAGE_EQ); list.unshift(item);
+        try { localStorage.setItem(STORAGE_EQ, JSON.stringify(list)); } catch (_) {}
+        try {
+          await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "rec_submit_equipo", module: "rec", inscripcion: item })
+          });
+        } catch (_) {}
+        e.target.reset();
+        renderInbox();
+        closeModal("orec-equipo-backdrop");
+        showToast("¡Inscripción enviada a Presidencia, Sec. General y Recreación!");
+      });
+
+      // 7. Editor Flotante (Lápiz de layout.js)
       const adminWho = document.getElementById("rec-admin-who");
       const adminMsg = document.getElementById("rec-admin-msg");
       const agendaGrid = document.getElementById("orec-agenda-grid");
       const emptyAgenda = document.getElementById("orec-empty-agenda");
 
+      function getSession() {
+        return window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      }
+      function openEditor() {
+        const s = getSession();
+        if (!s || !s.member) {
+          if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+          return;
+        }
+        if (!ALLOWED_IDS.includes(Number(s.member.id))) {
+          showToast("Solo Presidencia, Secretaría General y Recreación pueden editar.");
+          return;
+        }
+        if (adminWho) adminWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
+        renderInbox();
+        openModal("orec-editor-backdrop");
+      }
+
+      window.OASIS_REC_EDITOR = { open: openEditor, close: () => closeModal("orec-editor-backdrop") };
+      window.addEventListener("oasis:open-page-editor", (e) => {
+        if (!e.detail || e.detail.slug === "recreacion-y-cultura") openEditor();
+      });
+
+      document.querySelectorAll(".orec-ed-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".orec-ed-tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".orec-ed-pane").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(`ed-pane-${btn.dataset.edTab}`)?.classList.add("active");
+        });
+      });
+
       function createAdminRow(title, subtitle, onEdit, onDelete) {
-        const row = document.createElement("div");
-        row.className = "orec-admin-row";
+        const row = document.createElement("div"); row.className = "orec-admin-row";
         const info = document.createElement("div");
         const st = document.createElement("strong"); st.textContent = title || "";
-        const sub = document.createElement("div"); sub.style.cssText = "font-size:0.78rem; color:var(--oasis-muted);"; sub.textContent = subtitle || "";
+        const sub = document.createElement("div"); sub.style.cssText = "font-size:0.78rem; color:#5a6069;"; sub.textContent = subtitle || "";
         info.append(st, sub);
         const act = document.createElement("div"); act.className = "orec-admin-actions";
         if (onEdit) {
@@ -848,18 +1226,13 @@
         document.getElementById("rec-agenda-lugar").value = "";
         document.getElementById("rec-agenda-desc").value = "";
         document.getElementById("rec-agenda-link").value = "";
-        document.getElementById("rec-agenda-pill").textContent = "Nuevo encuentro";
-        document.getElementById("rec-agenda-heading").textContent = "Agenda de encuentros";
         document.getElementById("rec-agenda-save").textContent = "Guardar encuentro";
         document.getElementById("rec-agenda-cancel").style.display = "none";
       }
-
       function resetFaqForm() {
         document.getElementById("rec-faq-id").value = "";
         document.getElementById("rec-faq-q").value = "";
         document.getElementById("rec-faq-a").value = "";
-        document.getElementById("rec-faq-pill").textContent = "Nueva FAQ";
-        document.getElementById("rec-faq-heading").textContent = "Preguntas frecuentes";
         document.getElementById("rec-faq-save").textContent = "Publicar FAQ";
         document.getElementById("rec-faq-cancel").style.display = "none";
       }
@@ -871,8 +1244,7 @@
         const text = document.getElementById("orec-conv-text");
         const link = document.getElementById("orec-conv-link");
         if (banner) {
-          const show = Boolean(conv.active && conv.text);
-          banner.classList.toggle("show", show);
+          banner.classList.toggle("show", Boolean(conv.active && conv.text));
           if (tag) tag.textContent = conv.tag || "Convocatoria abierta";
           if (text) text.textContent = conv.text || "";
           if (link) {
@@ -890,34 +1262,23 @@
           agendaGrid.querySelectorAll(".orec-dyn-agenda").forEach(n => n.remove());
           if (emptyAgenda) emptyAgenda.style.display = agenda.length === 0 ? "block" : "none";
           agenda.forEach(item => {
-            const card = document.createElement("div");
-            card.className = "orec-agenda-card orec-dyn-agenda";
+            const card = document.createElement("div"); card.className = "orec-agenda-card orec-dyn-agenda";
             const top = document.createElement("div");
             const badge = document.createElement("span");
             badge.className = "orec-agenda-tag" + (item.category === "Deportes UPC" ? "" : " green");
             badge.textContent = item.category || "Comunidad";
-            const h3 = document.createElement("h3");
-            h3.textContent = item.title || "";
-            const p = document.createElement("p");
-            p.textContent = item.desc || "";
+            const h3 = document.createElement("h3"); h3.textContent = item.title || "";
+            const p = document.createElement("p"); p.textContent = item.desc || "";
             top.append(badge, h3, p);
-
             if (item.fecha || item.lugar) {
-              const meta = document.createElement("div");
-              meta.className = "orec-agenda-meta";
+              const meta = document.createElement("div"); meta.className = "orec-agenda-meta";
               meta.textContent = [item.fecha, item.lugar].filter(Boolean).join(" • ");
               top.appendChild(meta);
             }
             card.appendChild(top);
-
             if (item.link) {
-              const a = document.createElement("a");
-              a.href = item.link;
-              a.target = "_blank";
-              a.rel = "noopener noreferrer";
-              a.className = "orec-btn orec-btn-out-g";
-              a.textContent = "Inscribirme →";
-              card.appendChild(a);
+              const a = document.createElement("a"); a.href = item.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+              a.className = "orec-btn orec-btn-out-g"; a.textContent = "Inscribirme →"; card.appendChild(a);
             }
             agendaGrid.prepend(card);
           });
@@ -927,8 +1288,7 @@
         agendaAdmin.replaceChildren();
         agenda.forEach(item => {
           agendaAdmin.appendChild(createAdminRow(
-            item.title,
-            `${item.category || "Comunidad"}${item.fecha ? " • " + item.fecha : ""}`,
+            item.title, `${item.category || "Comunidad"}${item.fecha ? " • " + item.fecha : ""}`,
             () => {
               document.getElementById("rec-agenda-id").value = item.id || "";
               document.getElementById("rec-agenda-title").value = item.title || "";
@@ -937,8 +1297,6 @@
               document.getElementById("rec-agenda-lugar").value = item.lugar || "";
               document.getElementById("rec-agenda-desc").value = item.desc || "";
               document.getElementById("rec-agenda-link").value = item.link || "";
-              document.getElementById("rec-agenda-pill").textContent = "Editando";
-              document.getElementById("rec-agenda-heading").textContent = "Reeditar encuentro";
               document.getElementById("rec-agenda-save").textContent = "Guardar cambios";
               document.getElementById("rec-agenda-cancel").style.display = "inline-flex";
             },
@@ -955,14 +1313,11 @@
         faqAdmin.replaceChildren();
         extraFaqs.forEach(f => {
           faqAdmin.appendChild(createAdminRow(
-            f.q,
-            "FAQ publicada",
+            f.q, "FAQ publicada",
             () => {
               document.getElementById("rec-faq-id").value = f.id || "";
               document.getElementById("rec-faq-q").value = f.q || "";
               document.getElementById("rec-faq-a").value = f.a || "";
-              document.getElementById("rec-faq-pill").textContent = "Editando";
-              document.getElementById("rec-faq-heading").textContent = "Reeditar FAQ";
               document.getElementById("rec-faq-save").textContent = "Guardar cambios";
               document.getElementById("rec-faq-cancel").style.display = "inline-flex";
             },
@@ -974,44 +1329,35 @@
           ));
         });
 
-        if (faqList) {
-          faqList.querySelectorAll(".rec-dyn-faq").forEach(n => n.remove());
-          extraFaqs.forEach(f => {
-            const item = document.createElement("div"); item.className = "orec-faq-item rec-dyn-faq";
-            const btn = document.createElement("button"); btn.type = "button"; btn.className = "orec-faq-q";
-            btn.append(document.createTextNode((f.q || "") + " "));
-            const icon = document.createElement("span"); icon.className = "icon"; icon.textContent = "+";
-            btn.appendChild(icon);
-            const ans = document.createElement("div"); ans.className = "orec-faq-a"; ans.textContent = f.a || "";
-            item.append(btn, ans); bindFaq(item); faqList.appendChild(item);
-          });
+        faqList.querySelectorAll(".rec-dyn-faq").forEach(n => n.remove());
+        extraFaqs.forEach(f => {
+          const item = document.createElement("div"); item.className = "orec-faq-item rec-dyn-faq";
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "orec-faq-q";
+          btn.append(document.createTextNode((f.q || "") + " "));
+          const icon = document.createElement("span"); icon.className = "icon"; icon.textContent = "+";
+          btn.appendChild(icon);
+          const ans = document.createElement("div"); ans.className = "orec-faq-a"; ans.textContent = f.a || "";
+          item.append(btn, ans); bindFaq(item); faqList.appendChild(item);
+        });
+
+        if (Array.isArray(payload?.propuestas) || Array.isArray(payload?.equipos)) {
+          renderInbox(payload.propuestas, payload.equipos);
         }
       }
 
       async function loadRecLive() {
         try {
-          const res = await fetch(`${apiUrl}?module=rec`);
+          const res = await fetch(`${apiUrl}?module=rec&_ts=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) return;
           const data = await res.json();
           if (data && data.ok) renderRecLive(data.data || {});
         } catch (_) {}
       }
 
-      function syncSession() {
-        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-        const canEdit = Boolean(s && s.member && ALLOWED_IDS.includes(Number(s.member.id)));
-        if (adminSec) adminSec.style.display = canEdit ? "block" : "none";
-        if (adminWho && canEdit) adminWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
-      }
-
-      async function saveRec(action, extra) {
-        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-        if (!s || !s.member) {
-          if (adminMsg) adminMsg.textContent = "Iniciá sesión en el Portal CD para editar.";
-          showToast("Sin sesión activa.");
-          return false;
-        }
-        if (adminMsg) adminMsg.textContent = "Guardando...";
+      async function saveRec(action, extra, silent = false) {
+        const s = getSession();
+        if (!s || !s.member) { showToast("Sin sesión activa."); return false; }
+        if (!silent && adminMsg) adminMsg.textContent = "Guardando...";
         try {
           const res = await fetch(apiUrl, {
             method: "POST",
@@ -1024,9 +1370,11 @@
             showToast(data.error || "Error al guardar.");
             return false;
           }
-          if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
-          showToast("Cambios guardados en vivo.");
-          await loadRecLive();
+          if (!silent) {
+            if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
+            showToast("Cambios guardados en vivo.");
+            await loadRecLive();
+          }
           return true;
         } catch (_) {
           if (adminMsg) adminMsg.textContent = "Error de red al guardar.";
@@ -1034,6 +1382,26 @@
           return false;
         }
       }
+
+      document.getElementById("ed-save-page")?.addEventListener("click", async () => {
+        pageData = {
+          heroBadge: document.getElementById("ed-hero-badge").value.trim(),
+          heroTitle: document.getElementById("ed-hero-title").value.trim(),
+          heroSub: document.getElementById("ed-hero-sub").value.trim(),
+          heroLead: document.getElementById("ed-hero-lead").value.trim(),
+          posterName: document.getElementById("ed-poster-name").value.trim(),
+          posterMeta: document.getElementById("ed-poster-meta").value.trim(),
+          agendaTitle: document.getElementById("ed-agenda-title").value.trim(),
+          contactTitle: document.getElementById("ed-contact-title").value.trim(),
+          contactDesc: document.getElementById("ed-contact-desc").value.trim(),
+          contactAddr: document.getElementById("ed-contact-addr").value.trim()
+        };
+        try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch (_) {}
+        applyPageData();
+        await saveRec("rec_save_page", { page: pageData }, true);
+        if (adminMsg) adminMsg.textContent = "Página actualizada.";
+        showToast("Cambios de página guardados.");
+      });
 
       document.getElementById("rec-agenda-save")?.addEventListener("click", async () => {
         const id = document.getElementById("rec-agenda-id").value.trim();
@@ -1072,8 +1440,6 @@
       });
       document.getElementById("rec-faq-cancel")?.addEventListener("click", resetFaqForm);
 
-      window.addEventListener("oasis:session-change", syncSession);
-      syncSession();
       loadRecLive();
     })();
   </script>
