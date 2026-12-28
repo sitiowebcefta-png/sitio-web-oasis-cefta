@@ -87,12 +87,10 @@
 
   .oasis-btn {
     width: 100%; padding: 11px 16px; border-radius: 12px; border: none;
-    background: var(--burgundy); color: #fff; font-size: 0.92rem; font-weight: 700; cursor: pointer;
-    transition: background 0.15s ease, transform 0.15s ease;
+    background: var(--emerald); color: #fff; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+    font-family: inherit; transition: background 0.15s ease, transform 0.15s ease;
   }
-  .oasis-btn:hover { background: var(--burgundy-dark); transform: translateY(-1px); }
-  .oasis-btn.emerald { background: var(--emerald); margin-top: 8px; }
-  .oasis-btn.emerald:hover { background: var(--emerald-dark); }
+  .oasis-btn:hover { background: var(--emerald-dark); transform: translateY(-1px); }
 
   /* RESULTADO */
   .oasis-pct-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
@@ -129,45 +127,55 @@
   .oasis-note a { color: var(--emerald); font-weight: 700; text-decoration: none; }
   .oasis-note a:hover { text-decoration: underline; }
 
-  /* GUARDADAS */
-  .oasis-saved-head {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    margin: 34px 0 12px;
+  /* MODAL EDITOR FLOTANTE (101 Y 102) */
+  .ca-ed-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
-  .oasis-saved-head h2 {
-    font-size: 1.15rem; font-weight: 800; padding-left: 12px;
-    border-left: 4px solid var(--burgundy); margin: 0;
+  .ca-ed-backdrop.open { display: flex; }
+  .ca-ed-modal {
+    width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+    padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
-  .oasis-saved-actions-top { display: flex; gap: 8px; flex-wrap: wrap; }
-  .oasis-mini-btn {
-    padding: 6px 12px; border-radius: 8px; border: 1px solid #d1d5db;
-    background: #fff; font-size: 0.8rem; font-weight: 700; cursor: pointer; color: var(--text);
+  .ca-ed-close {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
-  .oasis-mini-btn:hover { background: #f3f4f6; }
-  .oasis-mini-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+  .ca-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .ca-ed-tag {
+    display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
+    border-radius: 999px; margin-bottom: 8px;
+  }
+  .ca-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .ca-ed-field label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .ca-ed-field input, .ca-ed-field textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    background: #fff; font-size: 0.9rem; color: var(--text); outline: none; font-family: inherit;
+  }
+  .ca-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ca-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+  .ca-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
 
-  .oasis-saved-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 14px; }
-  .oasis-saved-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 15px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    display: flex; flex-direction: column; gap: 8px;
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
+    background: #0d6355 !important; border: 1.5px solid #094a40 !important;
+    color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
   }
-  .oasis-saved-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .oasis-saved-name { font-weight: 800; font-size: 0.96rem; }
-  .oasis-saved-actions { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-  .oasis-saved-actions .danger { margin-left: auto; }
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
   @media (max-width: 840px) {
-    .oasis-asis-grid { grid-template-columns: 1fr; }
-    .oasis-row-2, .oasis-stats-grid { grid-template-columns: 1fr; }
+    .oasis-asis-grid, .oasis-row-2, .oasis-stats-grid, .ca-ed-row2 { grid-template-columns: 1fr; }
   }
 </style>
 
-<div class="oasis-asis-wrap">
+<div class="oasis-asis-wrap" id="calculadora-root">
   <section class="oasis-asis-hero">
-    <span class="oasis-asis-badge">OASIS • Herramienta académica</span>
-    <h1>Calculadora de asistencia</h1>
-    <p>
+    <span class="oasis-asis-badge" id="ca-badge">OASIS • Herramienta académica</span>
+    <h1 id="ca-title">Calculadora de asistencia</h1>
+    <p id="ca-lead">
       Controlá tus faltas al instante según los criterios habituales de la FTA: <strong>65% de asistencia</strong> para regularizar y <strong>75% de asistencia</strong> para promocionar.
     </p>
   </section>
@@ -181,7 +189,7 @@
   <section class="oasis-asis-main">
     <div class="oasis-asis-grid">
       <div class="oasis-panel">
-        <h2>Datos de la materia</h2>
+        <h2 id="ca-form-heading">Datos de la materia</h2>
 
         <div class="oasis-field">
           <label for="oa-name">Nombre de la materia (opcional)</label>
@@ -201,7 +209,7 @@
             <label for="oa-freq">Clases por semana</label>
             <select id="oa-freq">
               <option value="1">1 vez por semana</option>
-              <option value="2" selected="">2 veces por semana</option>
+              <option value="2" selected>2 veces por semana</option>
               <option value="3">3 veces por semana</option>
               <option value="4">4 veces por semana</option>
             </select>
@@ -226,12 +234,11 @@
           <button type="button" class="oasis-counter-btn plus" id="oa-plus">+</button>
         </div>
 
-        <button type="button" class="oasis-btn" id="oa-save-btn">Guardar materia en este dispositivo</button>
-        <button type="button" class="oasis-btn emerald" id="oa-copy-btn">Copiar resumen de la materia</button>
+        <button type="button" class="oasis-btn" id="oa-copy-btn">Copiar resumen de la materia</button>
       </div>
 
       <div class="oasis-panel">
-        <h2>Tu estado actual</h2>
+        <h2 id="ca-res-heading">Tu estado actual</h2>
 
         <div class="oasis-pct-row">
           <div class="oasis-pct-big" id="oa-pct-display">100%</div>
@@ -240,43 +247,80 @@
 
         <div class="oasis-bar-wrap">
           <div class="oasis-bar-fill" id="oa-bar-fill" style="width:100%;background:#15803d;"></div>
-          <div class="oasis-marker" style="left:65%;"><span>65% Reg.</span></div>
-          <div class="oasis-marker" style="left:75%;"><span>75% Promo.</span></div>
+          <div class="oasis-marker" id="oa-marker-reg" style="left:65%;"><span>65% Reg.</span></div>
+          <div class="oasis-marker" id="oa-marker-promo" style="left:75%;"><span>75% Promo.</span></div>
         </div>
 
         <div class="oasis-stats-grid">
           <div class="oasis-stat-box">
-            <div class="lbl">Para promoción (75%)</div>
+            <div class="lbl" id="ca-lbl-promo">Para promoción (75%)</div>
             <div class="val" id="oa-promo-left">—</div>
             <div class="sub" id="oa-promo-max">—</div>
           </div>
           <div class="oasis-stat-box">
-            <div class="lbl">Para regularidad (65%)</div>
+            <div class="lbl" id="ca-lbl-reg">Para regularidad (65%)</div>
             <div class="val" id="oa-reg-left">—</div>
             <div class="sub" id="oa-reg-max">—</div>
           </div>
         </div>
 
-        <div class="oasis-note">
-          <strong>Nota de transparencia:</strong> El cálculo es orientativo; verificá siempre tu condición oficial con cada cátedra. Aún no contamos con el inventario completo de apuntes de la biblioteca del Centro —podés consultar novedades en el <a href="/académico">Portal académico</a> o escribirnos por el <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener">Buzón FTA</a>.
+        <div class="oasis-note" id="ca-note">
+          <strong>Nota de transparencia:</strong> El cálculo es orientativo; verificá siempre tu condición oficial con cada cátedra. Podés consultar novedades en <a href="biblioteca-del-centro.html">Biblioteca del Centro</a> o escribirnos por <a href="buzon-fta.html">Buzón FTA</a>.
         </div>
       </div>
     </div>
-
-    <div class="oasis-saved-head">
-      <h2>Mis materias guardadas</h2>
-      <div class="oasis-saved-actions-top">
-        <button type="button" class="oasis-mini-btn" id="oa-copy-all">Copiar todas</button>
-        <button type="button" class="oasis-mini-btn danger" id="oa-clear-all">Borrar todo</button>
-      </div>
-    </div>
-    <div class="oasis-saved-list" id="oa-saved-list"></div>
   </section>
+</div>
+
+<!-- MODAL EDITOR FLOTANTE (101 Y 102) -->
+<div class="ca-ed-backdrop" id="ca-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="ca-ed-heading">
+  <div class="ca-ed-modal">
+    <button type="button" class="ca-ed-close" id="ca-ed-close" aria-label="Cerrar editor">×</button>
+    <span class="ca-ed-tag">Presidencia &amp; Sec. General</span>
+    <h3 id="ca-ed-heading" style="margin:0 0 12px; font-size:1.3rem; font-weight:800;">Editor — Calculadora de Asistencia</h3>
+
+    <div class="ca-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text"></div>
+    <div class="ca-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text"></div>
+    <div class="ca-ed-field"><label for="ed-lead">Descripción (admite &lt;strong&gt;)</label><textarea id="ed-lead" rows="2"></textarea></div>
+
+    <div class="ca-ed-row2">
+      <div class="ca-ed-field"><label for="ed-reg-pct">% Regularidad</label><input id="ed-reg-pct" type="number" min="1" max="100"></div>
+      <div class="ca-ed-field"><label for="ed-promo-pct">% Promoción</label><input id="ed-promo-pct" type="number" min="1" max="100"></div>
+    </div>
+
+    <div class="ca-ed-row2">
+      <div class="ca-ed-field"><label for="ed-form-h">Título panel izquierdo</label><input id="ed-form-h" type="text"></div>
+      <div class="ca-ed-field"><label for="ed-res-h">Título panel derecho</label><input id="ed-res-h" type="text"></div>
+    </div>
+
+    <div class="ca-ed-field"><label for="ed-copy-btn">Texto botón copiar</label><input id="ed-copy-btn" type="text"></div>
+    <div class="ca-ed-field"><label for="ed-note">Nota de transparencia (admite HTML)</label><textarea id="ed-note" rows="3"></textarea></div>
+
+    <div class="ca-ed-actions">
+      <button type="button" class="oasis-btn" id="ca-save-btn">Guardar cambios en Redis</button>
+    </div>
+    <div class="ca-ed-msg" id="ca-ed-msg" role="status" aria-live="polite"></div>
+  </div>
 </div>
 
 <script>
   (function () {
-    const STORAGE_KEY = "oasis_asistencia_v2";
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const EXEC_SET = new Set([101, 102]);
+
+    const DEFAULT_CFG = {
+      badge: "OASIS • Herramienta académica",
+      title: "Calculadora de asistencia",
+      lead: "Controlá tus faltas al instante según los criterios habituales de la FTA: <strong>65% de asistencia</strong> para regularizar y <strong>75% de asistencia</strong> para promocionar.",
+      regPct: 65,
+      promoPct: 75,
+      formHeading: "Datos de la materia",
+      resHeading: "Tu estado actual",
+      copyBtnText: "Copiar resumen de la materia",
+      note: '<strong>Nota de transparencia:</strong> El cálculo es orientativo; verificá siempre tu condición oficial con cada cátedra. Podés consultar novedades en <a href="biblioteca-del-centro.html">Biblioteca del Centro</a> o escribirnos por <a href="buzon-fta.html">Buzón FTA</a>.'
+    };
+    let cfg = { ...DEFAULT_CFG };
+
     const nameEl = document.getElementById("oa-name");
     const typeEl = document.getElementById("oa-type");
     const freqEl = document.getElementById("oa-freq");
@@ -291,14 +335,34 @@
     const promoMaxEl = document.getElementById("oa-promo-max");
     const regLeftEl = document.getElementById("oa-reg-left");
     const regMaxEl = document.getElementById("oa-reg-max");
-    const savedListEl = document.getElementById("oa-saved-list");
+    const copyBtn = document.getElementById("oa-copy-btn");
 
     let absences = 0;
-    let saved = [];
-    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { saved = []; }
 
-    function esc(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    function applyConfig() {
+      const regPct = Math.max(1, Math.min(99, Number(cfg.regPct) || 65));
+      const promoPct = Math.max(regPct + 1, Math.min(100, Number(cfg.promoPct) || 75));
+      cfg.regPct = regPct;
+      cfg.promoPct = promoPct;
+
+      document.getElementById("ca-badge").textContent = cfg.badge || "";
+      document.getElementById("ca-title").textContent = cfg.title || "";
+      document.getElementById("ca-lead").innerHTML = cfg.lead || "";
+      document.getElementById("ca-form-heading").textContent = cfg.formHeading || "";
+      document.getElementById("ca-res-heading").textContent = cfg.resHeading || "";
+      copyBtn.textContent = cfg.copyBtnText || "Copiar resumen de la materia";
+      document.getElementById("ca-note").innerHTML = cfg.note || "";
+
+      document.getElementById("ca-lbl-promo").textContent = `Para promoción (${promoPct}%)`;
+      document.getElementById("ca-lbl-reg").textContent = `Para regularidad (${regPct}%)`;
+
+      const mReg = document.getElementById("oa-marker-reg");
+      const mPromo = document.getElementById("oa-marker-promo");
+      mReg.style.left = `${regPct}%`;
+      mReg.innerHTML = `<span>${regPct}% Reg.</span>`;
+      mPromo.style.left = `${promoPct}%`;
+      mPromo.innerHTML = `<span>${promoPct}% Promo.</span>`;
+      renderCurrent();
     }
 
     function compute(total, abs, dictadas) {
@@ -309,14 +373,14 @@
         : safeTotal;
       const pct = ((base - safeAbs) / base) * 100;
 
-      const maxAbsPromo = safeTotal - Math.ceil(safeTotal * 0.75);
+      const maxAbsPromo = safeTotal - Math.ceil(safeTotal * (cfg.promoPct / 100));
       const leftPromo = maxAbsPromo - safeAbs;
-      const maxAbsReg = safeTotal - Math.ceil(safeTotal * 0.65);
+      const maxAbsReg = safeTotal - Math.ceil(safeTotal * (cfg.regPct / 100));
       const leftReg = maxAbsReg - safeAbs;
 
       let status = "promo", label = "En promoción", color = "#15803d";
-      if (pct < 65) { status = "libre"; label = "Condición libre"; color = "#b91c1c"; }
-      else if (pct < 75) { status = "reg"; label = "Regular (sin promo.)"; color = "#b45309"; }
+      if (pct < cfg.regPct) { status = "libre"; label = "Condición libre"; color = "#b91c1c"; }
+      else if (pct < cfg.promoPct) { status = "reg"; label = "Regular (sin promo.)"; color = "#b45309"; }
 
       return { safeTotal, base, safeAbs, pct, maxAbsPromo, leftPromo, maxAbsReg, leftReg, status, label, color };
     }
@@ -348,49 +412,6 @@
       regMaxEl.textContent = `Máx. total: ${r.maxAbsReg} de ${r.safeTotal}`;
     }
 
-    function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {} }
-
-    function summaryLine(item) {
-      const r = compute(item.total, item.abs, item.dictadas);
-      return `${item.name}: ${Math.round(r.pct)}% (${r.safeAbs}/${item.total} faltas) — ${r.label}`;
-    }
-
-    function renderSaved() {
-      if (!saved.length) {
-        savedListEl.innerHTML = `<div style="font-size:0.86rem;color:#5a6069;background:#fff;border:1px dashed #d1d5db;border-radius:12px;padding:16px;grid-column:1/-1;">Todavía no guardaste materias. Cargá una arriba y tocá <strong>Guardar materia</strong>.</div>`;
-        return;
-      }
-      savedListEl.innerHTML = saved.map((item, idx) => {
-        const r = compute(item.total, item.abs, item.dictadas);
-        return `
-          <div class="oasis-saved-card">
-            <div class="oasis-saved-top">
-              <span class="oasis-saved-name">${esc(item.name)}</span>
-              <span class="oasis-pill status-${r.status}" style="font-size:0.68rem;padding:3px 9px;">${Math.round(r.pct)}%</span>
-            </div>
-            <div style="font-size:0.82rem;color:#5a6069;">Faltas: <strong>${r.safeAbs}</strong> de ${r.safeTotal} clases • ${r.label}</div>
-            <div class="oasis-saved-actions">
-              <button type="button" class="oasis-mini-btn" data-act="minus" data-idx="${idx}">− Falta</button>
-              <button type="button" class="oasis-mini-btn" data-act="plus" data-idx="${idx}">+ Falta</button>
-              <button type="button" class="oasis-mini-btn danger" data-act="del" data-idx="${idx}">Eliminar</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      savedListEl.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = parseInt(btn.dataset.idx, 10);
-          const act = btn.dataset.act;
-          if (act === "plus") saved[idx].abs = Math.min(saved[idx].total, saved[idx].abs + 1);
-          if (act === "minus") saved[idx].abs = Math.max(0, saved[idx].abs - 1);
-          if (act === "del") saved.splice(idx, 1);
-          persist();
-          renderSaved();
-        });
-      });
-    }
-
     typeEl.addEventListener("change", updateTotalFromMode);
     freqEl.addEventListener("change", updateTotalFromMode);
     totalEl.addEventListener("input", () => { typeEl.value = "custom"; freqWrap.style.opacity = "0.45"; freqEl.disabled = true; renderCurrent(); });
@@ -399,31 +420,132 @@
     document.getElementById("oa-minus").addEventListener("click", () => { absences = Math.max(0, absences - 1); renderCurrent(); });
     document.getElementById("oa-plus").addEventListener("click", () => { absences = Math.min(Math.max(1, parseInt(totalEl.value, 10) || 1), absences + 1); renderCurrent(); });
 
-    document.getElementById("oa-save-btn").addEventListener("click", () => {
-      const name = nameEl.value.trim() || `Materia ${saved.length + 1}`;
-      const total = Math.max(1, parseInt(totalEl.value, 10) || 32);
-      const dictadas = parseInt(dictadasEl.value, 10) || 0;
-      saved.push({ name, total, abs: absences, dictadas });
-      persist(); renderSaved(); nameEl.value = "";
-    });
-
-    const copyBtn = document.getElementById("oa-copy-btn");
     copyBtn.addEventListener("click", () => {
-      const txt = summaryLine({ name: nameEl.value.trim() || "Materia", total: totalEl.value, abs: absences, dictadas: dictadasEl.value });
-      navigator.clipboard?.writeText(txt).then(() => { copyBtn.textContent = "¡Copiado!"; setTimeout(() => { copyBtn.textContent = "Copiar resumen de la materia"; }, 1600); });
+      const name = nameEl.value.trim() || "Materia";
+      const r = compute(totalEl.value, absences, dictadasEl.value);
+      const txt = `${name}: ${Math.round(r.pct)}% (${r.safeAbs}/${r.safeTotal} faltas) — ${r.label}`;
+      navigator.clipboard?.writeText(txt).then(() => {
+        const prev = cfg.copyBtnText || "Copiar resumen de la materia";
+        copyBtn.textContent = "¡Copiado!";
+        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+      });
     });
 
-    document.getElementById("oa-copy-all").addEventListener("click", () => {
-      if (!saved.length) return;
-      navigator.clipboard?.writeText(saved.map(summaryLine).join("\n"));
+    // Carga remota Redis
+    fetch(`${API_URL}?module=calculadora&_ts=${Date.now()}`, { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.ok && d.data && typeof d.data === "object") {
+          cfg = { ...cfg, ...d.data };
+          applyConfig();
+        }
+      })
+      .catch(() => {});
+
+    // --- EDITOR FLOTANTE (101 Y 102) ---
+    const edBackdrop = document.getElementById("ca-editor-backdrop");
+    const edMsg = document.getElementById("ca-ed-msg");
+
+    function getAuth() {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      const id = Number(s?.member?.id || 0);
+      const pin = String(s?.pin || "");
+      return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+    }
+
+    function openEditor() {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      edMsg.textContent = "";
+      document.getElementById("ed-badge").value = cfg.badge || "";
+      document.getElementById("ed-title").value = cfg.title || "";
+      document.getElementById("ed-lead").value = cfg.lead || "";
+      document.getElementById("ed-reg-pct").value = cfg.regPct;
+      document.getElementById("ed-promo-pct").value = cfg.promoPct;
+      document.getElementById("ed-form-h").value = cfg.formHeading || "";
+      document.getElementById("ed-res-h").value = cfg.resHeading || "";
+      document.getElementById("ed-copy-btn").value = cfg.copyBtnText || "";
+      document.getElementById("ed-note").value = cfg.note || "";
+      edBackdrop.classList.add("open");
+    }
+
+    document.getElementById("ca-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+
+    document.getElementById("ca-save-btn").addEventListener("click", async e => {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      edMsg.style.color = "#374151";
+      edMsg.textContent = "Guardando en Redis...";
+
+      const nextData = {
+        badge: document.getElementById("ed-badge").value.trim(),
+        title: document.getElementById("ed-title").value.trim(),
+        lead: document.getElementById("ed-lead").value.trim(),
+        regPct: Number(document.getElementById("ed-reg-pct").value) || 65,
+        promoPct: Number(document.getElementById("ed-promo-pct").value) || 75,
+        formHeading: document.getElementById("ed-form-h").value.trim(),
+        resHeading: document.getElementById("ed-res-h").value.trim(),
+        copyBtnText: document.getElementById("ed-copy-btn").value.trim(),
+        note: document.getElementById("ed-note").value.trim()
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "save_calculadora", memberId: auth.memberId, pin: auth.pin, data: nextData })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = json.error || "Error al guardar.";
+          return;
+        }
+        cfg = { ...cfg, ...(json.data || nextData) };
+        applyConfig();
+        edMsg.style.color = "#0d6355";
+        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+      } catch (_) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        btn.disabled = false;
+      }
     });
 
-    document.getElementById("oa-clear-all").addEventListener("click", () => {
-      saved = []; persist(); renderSaved();
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
     });
 
-    renderCurrent();
-    renderSaved();
+    window.OASIS_CALCULADORA_EDITOR = { open: openEditor };
+    window.addEventListener("oasis:open-calculadora-editor", openEditor);
+
+    function ensureEditButton(session) {
+      const btn = document.getElementById("oh-btn-edit-page");
+      if (!btn) return;
+      const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+      const id = Number(s?.member?.id || 0);
+      btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
+      if (!btn.dataset.caBound) {
+        btn.dataset.caBound = "1";
+        btn.addEventListener("click", openEditor);
+      }
+    }
+
+    if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+      window.oasisCD.onSessionChange(ensureEditButton);
+    } else {
+      window.addEventListener("oasis:session-change", e => ensureEditButton(e.detail));
+      window.addEventListener("load", () => ensureEditButton());
+    }
+
+    applyConfig();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
