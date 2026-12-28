@@ -123,14 +123,14 @@
       }
 
       .oasis-header-inner {
-        max-width: 1360px;
+        max-width: 1400px;
         width: 100%;
         margin: 0 auto;
-        padding: 8px 16px;
+        padding: 8px 18px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 18px;
         min-width: 0;
         transition: padding 0.2s ease;
       }
@@ -142,7 +142,7 @@
       .oasis-h-logo {
         display: inline-flex;
         align-items: center;
-        gap: 7px;
+        gap: 8px;
         text-decoration: none;
         flex-shrink: 0;
         min-width: 0;
@@ -187,11 +187,12 @@
         flex: 1 1 auto;
         justify-content: center;
         min-width: 0;
+        margin-right: 4px;
       }
       .oasis-nav-list {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: 5px;
         list-style: none;
         margin: 0;
         padding: 0;
@@ -201,8 +202,8 @@
       .oasis-nav-link {
         display: inline-flex;
         align-items: center;
-        gap: 3px;
-        padding: 6px 9px;
+        gap: 4px;
+        padding: 6px 10px;
         border-radius: 9px;
         border: 1px solid #eef0f2;
         background: #f8f9fa;
@@ -328,7 +329,7 @@
       .oasis-h-actions {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         flex-shrink: 0;
       }
       .oasis-icon-btn {
@@ -364,8 +365,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        padding: 6px 9px;
+        gap: 5px;
+        padding: 6px 10px;
         border-radius: 8px;
         border: 1.5px solid var(--oh-burgundy);
         background: #ffffff;
@@ -379,21 +380,10 @@
         line-height: 1;
         flex-shrink: 0;
       }
-      .oasis-cd-btn:hover {
-        background: #fdf2f3;
-        transform: translateY(-1px);
-      }
-      .oasis-cd-btn.is-logged {
-        background: var(--oh-burgundy);
-        color: #ffffff;
-        border-color: var(--oh-burgundy);
-      }
+      .oasis-cd-btn:hover { background: #fdf2f3; transform: translateY(-1px); }
+      .oasis-cd-btn.is-logged { background: var(--oh-burgundy); color: #ffffff; border-color: var(--oh-burgundy); }
       .oasis-cd-btn.is-logged:hover { background: var(--oh-burgundy-dark); }
-      .oasis-edit-btn {
-        border-color: var(--oh-green);
-        color: var(--oh-green);
-        background: #eaf4f2;
-      }
+      .oasis-edit-btn { border-color: var(--oh-green); color: var(--oh-green); background: #eaf4f2; }
       .oasis-edit-btn:hover { background: var(--oh-green); color: #ffffff; }
       #oh-btn-edit-page.is-allowed {
         display: inline-flex !important;
@@ -404,8 +394,8 @@
       .oasis-cta-buzon {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        padding: 7px 11px;
+        gap: 5px;
+        padding: 7px 12px;
         border-radius: 8px;
         background: var(--oh-green);
         color: #ffffff;
@@ -423,12 +413,22 @@
         box-shadow: 0 6px 14px rgba(13, 99, 85, 0.24);
       }
 
-      @media (max-width: 1320px) {
+      /* Compactación en pantallas medianas-grandes para evitar que el nav choque con acciones */
+      @media (max-width: 1440px) {
+        .oasis-header-inner { gap: 12px; padding: 8px 14px; }
         .oasis-h-brand span { display: none; }
-        .oasis-nav-link { padding: 6px 6px; font-size: 0.76rem; }
+        .oasis-nav-list { gap: 3px; }
+        .oasis-nav-link { padding: 6px 8px; font-size: 0.77rem; }
+        .oasis-h-actions { gap: 6px; }
       }
 
-      @media (max-width: 1220px) {
+      .oasis-header-wrap.has-edit-btn .oasis-h-brand span { display: none; }
+      @media (max-width: 1520px) {
+        .oasis-header-wrap.has-edit-btn .oasis-nav-link { padding: 6px 7px; font-size: 0.76rem; }
+        .oasis-header-wrap.has-edit-btn .oasis-header-inner { gap: 10px; }
+      }
+
+      @media (max-width: 1260px) {
         .oasis-cta-buzon .cta-txt { display: none; }
         .oasis-cta-buzon::after { content: "Buzón"; }
       }
@@ -439,10 +439,7 @@
         background: var(--oh-soft);
         padding: 12px 20px;
       }
-      .oasis-utility-bar.open {
-        display: block;
-        animation: oh-slide 0.2s ease;
-      }
+      .oasis-utility-bar.open { display: block; animation: oh-slide 0.2s ease; }
       @keyframes oh-slide {
         from { opacity: 0; transform: translateY(-6px); }
         to { opacity: 1; transform: translateY(0); }
@@ -464,14 +461,7 @@
         outline: none;
         box-shadow: 0 0 0 3px rgba(122, 14, 25, 0.12);
       }
-      .oasis-quick-search-ico {
-        position: absolute;
-        left: 14px;
-        top: 50%;
-        transform: translateY(-50%);
-        pointer-events: none;
-        color: var(--oh-muted);
-      }
+      .oasis-quick-search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--oh-muted); }
       .oasis-search-results {
         margin-top: 8px;
         display: grid;
@@ -494,31 +484,10 @@
         font-weight: 700;
         transition: all 0.15s ease;
       }
-      .oasis-search-results a:hover {
-        border-color: var(--oh-burgundy);
-        color: var(--oh-burgundy);
-        background: #fdf2f3;
-        transform: translateY(-1px);
-      }
-      .oasis-a11y-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
+      .oasis-search-results a:hover { border-color: var(--oh-burgundy); color: var(--oh-burgundy); background: #fdf2f3; transform: translateY(-1px); }
+      .oasis-a11y-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
       .oasis-a11y-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-      .oasis-a11y-btn {
-        padding: 7px 14px;
-        border-radius: 8px;
-        border: 1px solid #cbd5e1;
-        background: #ffffff;
-        color: var(--oh-text);
-        font-family: inherit;
-        font-size: 0.84rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
+      .oasis-a11y-btn { padding: 7px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: var(--oh-text); font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
       .oasis-a11y-btn:hover { border-color: var(--oh-burgundy); color: var(--oh-burgundy); }
       .oasis-a11y-btn.active { background: var(--oh-burgundy); color: #ffffff; border-color: var(--oh-burgundy); }
 
@@ -550,122 +519,35 @@
       }
       .oasis-cd-modal * { box-sizing: border-box; }
       .oasis-cd-close {
-        position: absolute;
-        top: 14px;
-        right: 14px;
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        border: 1px solid #e5e7eb;
-        background: #f8f9fa;
-        color: #525860;
-        font-size: 1rem;
-        font-weight: 800;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+        position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
+        border: 1px solid #e5e7eb; background: #f8f9fa; color: #525860; font-size: 1rem; font-weight: 800;
+        cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
       }
       .oasis-cd-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
-      .oasis-cd-eyebrow {
-        display: inline-block;
-        font-size: 0.72rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: #0d6355;
-        background: #eaf4f2;
-        padding: 4px 10px;
-        border-radius: 999px;
-        margin-bottom: 10px;
-      }
+      .oasis-cd-eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #0d6355; background: #eaf4f2; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
       .oasis-cd-modal h3 { margin: 0 0 6px; font-family: "Outfit", sans-serif; font-size: 1.3rem; color: #1c1e21; }
       .oasis-cd-modal p { margin: 0 0 18px; font-size: 0.88rem; color: #525860; line-height: 1.45; }
       .oasis-cd-label { display: block; font-size: 0.8rem; font-weight: 700; color: #1c1e21; margin-bottom: 6px; }
-      .oasis-cd-field {
-        width: 100%;
-        padding: 11px 12px;
-        border-radius: 10px;
-        border: 1.5px solid #d1d5db;
-        background: #f9fafb;
-        color: #1c1e21;
-        font-family: inherit;
-        font-size: 0.92rem;
-        margin-bottom: 14px;
-      }
-      .oasis-cd-field:focus {
-        outline: none;
-        border-color: #7a0e19;
-        background: #ffffff;
-        box-shadow: 0 0 0 3px rgba(122, 14, 25, 0.12);
-      }
-      .oasis-cd-submit {
-        width: 100%;
-        padding: 12px;
-        border-radius: 10px;
-        border: 0;
-        background: #7a0e19;
-        color: #ffffff;
-        font-family: inherit;
-        font-size: 0.92rem;
-        font-weight: 800;
-        cursor: pointer;
-        transition: background 0.18s ease;
-      }
+      .oasis-cd-field { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #d1d5db; background: #f9fafb; color: #1c1e21; font-family: inherit; font-size: 0.92rem; margin-bottom: 14px; }
+      .oasis-cd-field:focus { outline: none; border-color: #7a0e19; background: #ffffff; box-shadow: 0 0 0 3px rgba(122, 14, 25, 0.12); }
+      .oasis-cd-submit { width: 100%; padding: 12px; border-radius: 10px; border: 0; background: #7a0e19; color: #ffffff; font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer; transition: background 0.18s ease; }
       .oasis-cd-submit:hover { background: #5c0912; }
       .oasis-cd-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-      .oasis-cd-logout {
-        width: 100%;
-        padding: 11px;
-        border-radius: 10px;
-        border: 1.5px solid #d1d5db;
-        background: #ffffff;
-        color: #1c1e21;
-        font-family: inherit;
-        font-size: 0.9rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
+      .oasis-cd-logout { width: 100%; padding: 11px; border-radius: 10px; border: 1.5px solid #d1d5db; background: #ffffff; color: #1c1e21; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
       .oasis-cd-logout:hover { border-color: #7a0e19; color: #7a0e19; background: #fdf2f3; }
       .oasis-cd-error { margin-top: 10px; font-size: 0.84rem; font-weight: 700; color: #b91c1c; min-height: 18px; }
-      .oasis-cd-profile-box {
-        background: #f8f9fa;
-        border: 1px solid #e5e7eb;
-        border-left: 4px solid #0d6355;
-        border-radius: 12px;
-        padding: 14px;
-        margin-bottom: 16px;
-        font-size: 0.88rem;
-      }
+      .oasis-cd-profile-box { background: #f8f9fa; border: 1px solid #e5e7eb; border-left: 4px solid #0d6355; border-radius: 12px; padding: 14px; margin-bottom: 16px; font-size: 0.88rem; }
       .oasis-cd-profile-box strong { display: block; font-size: 1rem; color: #1c1e21; margin-bottom: 2px; }
       .oasis-cd-profile-box span { color: #525860; font-size: 0.82rem; }
 
       .oasis-menu-toggle {
-        display: none;
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        border: 1px solid var(--oh-border);
-        background: #ffffff;
-        color: var(--oh-burgundy);
-        font-size: 1.15rem;
-        font-weight: 800;
-        cursor: pointer;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        flex-shrink: 0;
+        display: none; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--oh-border);
+        background: #ffffff; color: var(--oh-burgundy); font-size: 1.15rem; font-weight: 800; cursor: pointer;
+        align-items: center; justify-content: center; padding: 0; flex-shrink: 0;
       }
       .oasis-sr-only, .of-sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+        clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
       }
 
       @media (max-width: 1200px) {
@@ -673,44 +555,19 @@
         .oasis-h-brand span { display: none; }
         .oasis-cd-btn .cd-txt { display: none; }
         .oasis-nav {
-          display: none;
-          position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
-          width: 100%;
-          max-width: 100%;
-          background: #ffffff;
-          border-top: 1px solid var(--oh-border);
-          border-bottom: 2px solid var(--oh-burgundy);
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
-          padding: 12px 16px 22px;
-          max-height: calc(100vh - 68px);
-          overflow-y: auto;
-          overflow-x: hidden;
-          justify-content: flex-start;
+          display: none; position: absolute; top: 100%; left: 0; right: 0; width: 100%; max-width: 100%;
+          background: #ffffff; border-top: 1px solid var(--oh-border); border-bottom: 2px solid var(--oh-burgundy);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14); padding: 12px 16px 22px;
+          max-height: calc(100vh - 68px); overflow-y: auto; overflow-x: hidden; justify-content: flex-start;
         }
         .oasis-nav.open { display: block; animation: oh-slide 0.2s ease; }
         .oasis-nav-list { flex-direction: column; align-items: stretch; gap: 4px; width: 100%; }
         .oasis-nav-item { width: 100%; min-width: 0; }
         .oasis-nav-link { width: 100%; justify-content: space-between; padding: 11px 10px; font-size: 0.95rem; white-space: normal; }
-        .oasis-dropdown,
-        .oasis-dropdown.cols-2 {
-          position: static;
-          width: auto;
-          min-width: 0;
-          max-width: 100%;
-          display: none;
-          grid-template-columns: 1fr;
-          box-shadow: none;
-          border: 0;
-          border-left: 3px solid var(--oh-burgundy);
-          border-radius: 0;
-          margin: 4px 0 8px 10px;
-          padding: 4px 0 4px 10px;
-          opacity: 1;
-          visibility: visible;
-          transform: none;
+        .oasis-dropdown, .oasis-dropdown.cols-2 {
+          position: static; width: auto; min-width: 0; max-width: 100%; display: none; grid-template-columns: 1fr;
+          box-shadow: none; border: 0; border-left: 3px solid var(--oh-burgundy); border-radius: 0;
+          margin: 4px 0 8px 10px; padding: 4px 0 4px 10px; opacity: 1; visibility: visible; transform: none;
         }
         .oasis-dropdown.green-accent { border-left-color: var(--oh-green); }
         .oasis-nav-item.open > .oasis-dropdown { display: grid; }
@@ -727,8 +584,7 @@
         .oasis-cd-btn .cd-txt { display: none; }
         .oasis-cta-buzon { padding: 6px 8px; font-size: 0.72rem; }
         .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; width: 32px; height: 32px; font-size: 1.05rem; }
-        main [style*="grid-template-columns"],
-        section [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+        main [style*="grid-template-columns"], section [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
       }
 
       @media (max-width: 400px) {
@@ -739,218 +595,68 @@
 
       /* ===== FOOTER / PIE DE PÁGINA INTERACTIVO ===== */
       .oasis-footer {
-        --of-burgundy: #7a0e19;
-        --of-burgundy-hover: #991321;
-        --of-emerald: #0d6355;
-        --of-emerald-hover: #117a69;
-        --of-bg: #16171b;
-        --of-surface: #212228;
-        --of-border: rgba(255, 255, 255, 0.14);
-        --of-text: #ffffff;
-        --of-muted: #d1d5db;
-
+        --of-burgundy: #7a0e19; --of-burgundy-hover: #991321; --of-emerald: #0d6355; --of-emerald-hover: #117a69;
+        --of-bg: #16171b; --of-surface: #212228; --of-border: rgba(255, 255, 255, 0.14); --of-text: #ffffff; --of-muted: #d1d5db;
         font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: var(--of-bg) !important;
-        color: var(--of-text) !important;
-        width: 100%;
-        position: relative;
-        margin: 0;
-        border-top: 4px solid var(--of-burgundy);
-        overflow-x: clip;
+        background: var(--of-bg) !important; color: var(--of-text) !important; width: 100%; position: relative; margin: 0;
+        border-top: 4px solid var(--of-burgundy); overflow-x: clip;
       }
-
-      .oasis-footer *,
-      .oasis-footer *::before,
-      .oasis-footer *::after { box-sizing: border-box; }
-
-      .oasis-footer h2,
-      .oasis-footer h3 {
-        font-family: "Outfit", "Inter", "Plus Jakarta Sans", sans-serif;
-        color: #ffffff !important;
-      }
-
-      .oasis-footer a:focus-visible,
-      .oasis-footer button:focus-visible {
-        outline: 3px solid #f59e0b;
-        outline-offset: 2px;
-        border-radius: 6px;
-      }
-
+      .oasis-footer *, .oasis-footer *::before, .oasis-footer *::after { box-sizing: border-box; }
+      .oasis-footer h2, .oasis-footer h3 { font-family: "Outfit", "Inter", "Plus Jakarta Sans", sans-serif; color: #ffffff !important; }
+      .oasis-footer a:focus-visible, .oasis-footer button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 6px; }
       .oasis-footer-inner { max-width: 1240px; margin: 0 auto; padding: 52px 24px 28px; }
-
-      .oasis-footer-grid {
-        display: grid;
-        grid-template-columns: 1.35fr 1fr 1fr 1fr;
-        gap: 34px;
-        margin-bottom: 36px;
-      }
-
-      .oasis-f-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 14px;
-        text-decoration: none !important;
-        transition: transform 0.18s ease;
-      }
+      .oasis-footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 34px; margin-bottom: 36px; }
+      .oasis-f-brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 14px; text-decoration: none !important; transition: transform 0.18s ease; }
       .oasis-f-brand:hover { transform: translateY(-2px); }
       .oasis-f-brand img { max-height: 46px; width: auto; border-radius: 10px; display: block; }
       .oasis-f-brand-title { margin: 0; font-size: 1.1rem; font-weight: 800; color: #ffffff !important; letter-spacing: 0.02em; line-height: 1.15; }
       .oasis-f-brand-sub { display: block; font-size: 0.78rem; color: #9eead9 !important; font-weight: 700; }
       .oasis-f-desc { font-size: 0.87rem; line-height: 1.6; color: var(--of-muted) !important; margin: 0 0 16px; }
-
       .oasis-f-sede {
-        font-size: 0.84rem;
-        color: #f3f4f6 !important;
-        line-height: 1.55;
-        padding: 14px 16px;
-        background: var(--of-surface);
-        border: 1px solid var(--of-border);
-        border-left: 4px solid var(--of-emerald);
-        border-radius: 12px;
-        transition: border-color 0.2s ease, transform 0.2s ease;
+        font-size: 0.84rem; color: #f3f4f6 !important; line-height: 1.55; padding: 14px 16px;
+        background: var(--of-surface); border: 1px solid var(--of-border); border-left: 4px solid var(--of-emerald);
+        border-radius: 12px; transition: border-color 0.2s ease, transform 0.2s ease;
       }
       .oasis-f-sede:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
       .oasis-f-sede-row { margin: 0 0 6px 0; }
       .oasis-f-sede-row:last-child { margin-bottom: 0; }
       .oasis-f-sede a { color: #86efac !important; text-decoration: underline !important; text-underline-offset: 3px; font-weight: 700; }
       .oasis-f-sede a:hover { color: #ffffff !important; }
-
       .oasis-f-copy-btn {
-        background: #2b3a3a;
-        border: 1px solid #4b6363;
-        color: #9eead9 !important;
-        font-family: inherit;
-        font-size: 0.76rem;
-        font-weight: 700;
-        padding: 3px 9px;
-        border-radius: 6px;
-        cursor: pointer;
-        margin-left: 6px;
+        background: #2b3a3a; border: 1px solid #4b6363; color: #9eead9 !important; font-family: inherit;
+        font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; cursor: pointer; margin-left: 6px;
         transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
       }
       .oasis-f-copy-btn:hover { background: var(--of-emerald); border-color: var(--of-emerald); color: #ffffff !important; transform: translateY(-1px); }
-
       .oasis-f-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
       .oasis-footer a.oasis-f-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 9px 17px;
-        border-radius: 999px;
-        font-size: 0.84rem;
-        font-weight: 700;
-        text-decoration: none !important;
-        color: #ffffff !important;
-        background: var(--of-emerald) !important;
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: inline-flex; align-items: center; gap: 7px; padding: 9px 17px; border-radius: 999px;
+        font-size: 0.84rem; font-weight: 700; text-decoration: none !important; color: #ffffff !important;
+        background: var(--of-emerald) !important; border: 1px solid rgba(255, 255, 255, 0.15);
         transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
       }
       .oasis-footer a.oasis-f-pill.burgundy { background: var(--of-burgundy) !important; }
-      .oasis-footer a.oasis-f-pill:hover {
-        background: var(--of-emerald-hover) !important;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-      }
+      .oasis-footer a.oasis-f-pill:hover { background: var(--of-emerald-hover) !important; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
       .oasis-footer a.oasis-f-pill.burgundy:hover { background: var(--of-burgundy-hover) !important; }
-
-      .oasis-f-col h3 {
-        font-size: 0.8rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #ffffff !important;
-        margin: 0 0 14px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid var(--of-border);
-      }
+      .oasis-f-col h3 { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #ffffff !important; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--of-border); }
       .oasis-f-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
       .oasis-f-links a {
-        color: #e5e7eb !important;
-        text-decoration: none !important;
-        font-size: 0.87rem;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        padding: 7px 10px;
-        border-radius: 10px;
-        border: 1px solid transparent;
-        background: rgba(255, 255, 255, 0.02);
-        transition: color 0.16s ease, transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+        color: #e5e7eb !important; text-decoration: none !important; font-size: 0.87rem; font-weight: 500;
+        display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 10px; border: 1px solid transparent;
+        background: rgba(255, 255, 255, 0.02); transition: color 0.16s ease, transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
       }
-      .oasis-f-links a:hover {
-        color: #ffffff !important;
-        background: rgba(255, 255, 255, 0.08);
-        border-color: rgba(255, 255, 255, 0.16);
-        transform: translateX(4px);
-      }
-
-      .oasis-footer-bottom {
-        border-top: 1px solid var(--of-border);
-        padding-top: 20px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        font-size: 0.82rem;
-        color: var(--of-muted) !important;
-      }
+      .oasis-f-links a:hover { color: #ffffff !important; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); transform: translateX(4px); }
+      .oasis-footer-bottom { border-top: 1px solid var(--of-border); padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 0.82rem; color: var(--of-muted) !important; }
       .oasis-f-bottom-right { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
       .oasis-f-legal { display: flex; flex-wrap: wrap; gap: 16px; }
-      .oasis-f-legal a {
-        color: #e5e7eb !important;
-        text-decoration: underline !important;
-        text-underline-offset: 3px;
-        text-decoration-color: rgba(255, 255, 255, 0.35) !important;
-      }
+      .oasis-f-legal a { color: #e5e7eb !important; text-decoration: underline !important; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35) !important; }
       .oasis-f-legal a:hover { color: #ffffff !important; text-decoration-color: #ffffff !important; }
-
-      .oasis-f-top-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 7px 14px;
-        border-radius: 999px;
-        background: var(--of-surface);
-        border: 1px solid var(--of-border);
-        color: #ffffff !important;
-        font-family: inherit;
-        font-size: 0.8rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-      }
+      .oasis-f-top-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--of-surface); border: 1px solid var(--of-border); color: #ffffff !important; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease; }
       .oasis-f-top-btn:hover { background: var(--of-burgundy); border-color: var(--of-burgundy); transform: translateY(-2px); }
-
-      .oasis-f-toast {
-        position: fixed;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%) translateY(16px);
-        background: #111318;
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        padding: 10px 20px;
-        border-radius: 999px;
-        font-size: 0.85rem;
-        font-weight: 700;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease, transform 0.2s ease;
-        z-index: 10000;
-      }
+      .oasis-f-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #111318; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); padding: 10px 20px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 10000; }
       .oasis-f-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
       @media (max-width: 980px) { .oasis-footer-grid { grid-template-columns: 1fr 1fr; } }
-      @media (max-width: 600px) {
-        .oasis-footer-grid { grid-template-columns: 1fr; gap: 28px; }
-        .oasis-footer-inner { padding: 40px 20px 24px; }
-        .oasis-footer-bottom { flex-direction: column; align-items: flex-start; }
-      }
-
+      @media (max-width: 600px) { .oasis-footer-grid { grid-template-columns: 1fr; gap: 28px; } .oasis-footer-inner { padding: 40px 20px 24px; } .oasis-footer-bottom { flex-direction: column; align-items: flex-start; } }
       @media (prefers-reduced-motion: reduce) {
         .oasis-header-wrap, .oasis-scroll-progress, .oasis-h-logo, .oasis-nav-link, .oasis-caret,
         .oasis-dropdown, .oasis-dropdown a, .oasis-icon-btn, .oasis-cd-btn, .oasis-cta-buzon,
@@ -1445,6 +1151,7 @@
     const allowed = hasAnyCdSession(session);
     editPageBtn.classList.toggle("is-allowed", allowed);
     editPageBtn.style.display = allowed ? "inline-flex" : "none";
+    if (header) header.classList.toggle("has-edit-btn", allowed);
   }
 
   window.addEventListener("DOMContentLoaded", () => updateEditPageButton(getSession()));
