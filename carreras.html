@@ -56,7 +56,7 @@
   .oasis-car-wave svg { display: block; width: 100%; height: 68px; }
 
   /* CONTENEDOR */
-  .oasis-car-main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 64px; }
+  .oasis-car-main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 72px; }
 
   /* KPIs */
   .oasis-car-kpis {
@@ -80,12 +80,14 @@
   .oasis-car-search {
     flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 10px;
     border: 1px solid #d1d5db; font-size: 0.93rem; outline: none; background: #fff;
+    font-family: inherit;
   }
   .oasis-car-search:focus { border-color: var(--oasis-burgundy); }
   .oasis-car-filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .oasis-fchip {
     padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
     border: 1px solid var(--oasis-border); background: #fff; color: var(--oasis-muted); cursor: pointer;
+    font-family: inherit;
   }
   .oasis-fchip.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
 
@@ -124,17 +126,18 @@
   .oasis-btn-plan {
     width: 100%; padding: 10px 14px; border-radius: 10px; border: none;
     background: var(--oasis-burgundy); color: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    font-family: inherit;
   }
   .oasis-car-card.green-top .oasis-btn-plan { background: var(--oasis-green); }
   .oasis-btn-plan:hover { opacity: 0.92; }
   .oasis-btn-drive {
     display: block; width: 100%; text-align: center; padding: 9px 14px; border-radius: 10px;
     border: 1px solid var(--oasis-border); background: #fff; color: var(--oasis-text);
-    font-weight: 700; font-size: 0.85rem; text-decoration: none;
+    font-weight: 700; font-size: 0.85rem; text-decoration: none; font-family: inherit;
   }
   .oasis-btn-drive:hover { background: var(--oasis-soft); color: var(--oasis-burgundy); }
 
-  /* MODAL PLAN DE ESTUDIO */
+  /* MODAL PLAN DE ESTUDIO Y HORARIOS */
   .oasis-modal-bg {
     position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 99999;
     display: none; align-items: center; justify-content: center; padding: 18px;
@@ -184,38 +187,107 @@
     background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px;
     padding: 14px 16px; font-size: 0.88rem; color: var(--oasis-muted);
   }
+  .oasis-hor-table-wrap { overflow-x: auto; border: 1px solid var(--oasis-border); border-radius: 12px; }
+  .oasis-hor-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .oasis-hor-table th {
+    background: #f8fafc; text-align: left; padding: 10px 12px; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--oasis-muted);
+    border-bottom: 1px solid var(--oasis-border);
+  }
+  .oasis-hor-table td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  .oasis-hor-table tr:last-child td { border-bottom: none; }
+  .oasis-turno-badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 3px 9px;
+    border-radius: 999px; white-space: nowrap;
+  }
+  .turno-manana { background: #fef3c7; color: #92400e; }
+  .turno-tarde { background: #e0f2fe; color: #075985; }
+  .turno-noche { background: #ede9fe; color: #5b21b6; }
+  .turno-virtual { background: #dcfce7; color: #166534; }
 
   .oasis-modal-foot {
     padding: 14px 24px; border-top: 1px solid var(--oasis-border); background: #fafafa;
     display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;
   }
 
-  /* CTA WHATSAPP */
-  .oasis-car-cta { background: #1a1a1a; color: #fff; padding: 56px 24px; }
-  .oasis-car-cta-inner {
-    max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap;
-    align-items: center; justify-content: space-between; gap: 24px; text-align: left;
+  /* MODAL EDITOR FLOTANTE CARRERAS (101 Y 102) */
+  .oasis-ed-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
-  .oasis-car-cta h2 { color: #fff; margin: 0 0 10px; font-size: 1.9rem; font-weight: 800; }
-  .oasis-car-cta p { color: #cbd5e1; margin: 0; max-width: 650px; }
+  .oasis-ed-backdrop.open { display: flex; }
+  .oasis-ed-modal {
+    width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--oasis-text); border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
+    padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+  }
+  .oasis-ed-close {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .oasis-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .oasis-ed-tag {
+    display: inline-block; background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
+    border-radius: 999px; margin-bottom: 8px;
+  }
+  .oasis-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .oasis-ed-tab {
+    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .oasis-ed-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .oasis-ed-tab.green.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .oasis-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .oasis-ed-field label { font-size: 0.76rem; font-weight: 700; color: var(--oasis-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .oasis-ed-field input, .oasis-ed-field select, .oasis-ed-field textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    background: #fff; font-size: 0.9rem; color: var(--oasis-text); outline: none; font-family: inherit;
+  }
+  .oasis-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .oasis-ed-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .oasis-ed-btn {
+    padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--oasis-burgundy);
+    background: var(--oasis-burgundy); color: #fff; font-size: 0.86rem; font-weight: 700;
+    cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .oasis-ed-btn.sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 8px; }
+  .oasis-ed-btn.green { background: var(--oasis-green); border-color: var(--oasis-green); }
+  .oasis-ed-btn.secondary { background: #fff; color: #1c1e21; border-color: #cbd5e1; }
+  .oasis-ed-btn.danger { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+  .oasis-ed-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+  .oasis-ed-card {
+    border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; background: #f8fafc;
+    margin-bottom: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .oasis-ed-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+  }
+  .oasis-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
 
-  @media (max-width: 640px) {
-    .oasis-car-grid { grid-template-columns: 1fr; }
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
+    background: #0d6355 !important; border: 1.5px solid #094a40 !important;
+    color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
   }
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
+
+  @media (max-width: 720px) { .oasis-ed-row2, .oasis-ed-row3 { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .oasis-car-grid { grid-template-columns: 1fr; } }
 </style>
 
 <div class="oasis-car-wrap">
   <section class="oasis-car-hero">
     <div class="oasis-car-hero-inner">
-      <span class="oasis-car-badge">Oferta Académica • Comunidades de Aula FTA</span>
-      <h1>Carreras, planes de estudio y horarios</h1>
-      <p>
+      <span class="oasis-car-badge" id="car-hero-badge">Oferta Académica • Comunidades de Aula FTA</span>
+      <h1 id="car-hero-title">Carreras, planes de estudio y horarios</h1>
+      <p id="car-hero-desc">
         Explorá las 6 carreras de la Facultad de Turismo y Ambiente (UPC): consultá el plan de estudio año por año, coordinadores y accedé directo al Drive de apuntes digitales. Los horarios de cursado se publicarán próximamente.
       </p>
       <div class="oasis-car-hero-cta">
-        <a href="#ofertas-academicas" class="oasis-btn-hero green">Ver las 6 carreras ↓</a>
-        <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" class="oasis-btn-hero outline" target="_blank" rel="noopener">Canal de WhatsApp</a>
-        <a href="/simulador-de-avance-de-carreras" class="oasis-btn-hero outline">Simulador de avance</a>
+        <a href="#ofertas-academicas" class="oasis-btn-hero green" id="car-hero-btn1">Ver las 6 carreras ↓</a>
+        <a href="simulador-avance-carrera.html" class="oasis-btn-hero outline" id="car-hero-btn2">Simulador de avance</a>
       </div>
     </div>
   </section>
@@ -227,41 +299,24 @@
   </div>
 
   <section id="ofertas-academicas" class="oasis-car-main">
-    <div class="oasis-car-kpis">
-      <div class="oasis-kpi"><span class="ico">🎓</span><strong>6 carreras</strong><span>Pregrado y Ciclo de Grado</span></div>
-      <div class="oasis-kpi"><span class="ico">📚</span><strong>Planes oficiales</strong><span>Año por año y cuatrimestre</span></div>
-      <div class="oasis-kpi"><span class="ico">🗓️</span><strong>Horarios</strong><span>Próximamente</span></div>
-      <div class="oasis-kpi"><span class="ico">☁️</span><strong>Apuntes en Drive</strong><span>Acceso directo por carrera</span></div>
-    </div>
+    <div class="oasis-car-kpis" id="car-kpis"></div>
 
     <div class="oasis-car-toolbar">
-      <input type="text" id="oasis-car-search" class="oasis-car-search" placeholder="Buscar carrera o materia (ej.: Gastronomía, SIG, Hotelería, Inglés, Guardaparque)...">
+      <input type="text" id="oasis-car-search" class="oasis-car-search" placeholder="Buscar carrera, materia o profesor (ej.: Gastronomía, SIG, Hotelería, Inglés)...">
       <div class="oasis-car-filters">
         <button type="button" class="oasis-fchip active" data-filter="todas">Todas</button>
         <button type="button" class="oasis-fchip" data-filter="tecnicatura">Tecnicaturas</button>
         <button type="button" class="oasis-fchip" data-filter="grado">Grado (Lic.)</button>
         <button type="button" class="oasis-fchip" data-filter="noche">Turno Noche</button>
+        <button type="button" class="oasis-fchip" data-filter="virtual">Virtual</button>
       </div>
     </div>
 
     <div id="oasis-car-grid" class="oasis-car-grid"></div>
   </section>
-
-  <section class="oasis-car-cta">
-    <div class="oasis-car-cta-inner">
-      <div>
-        <h2>Sumate a la comunidad de tu carrera</h2>
-        <p>Recibí avisos de cátedra, coordiná apuntes con compañeros y no te pierdas ninguna fecha de exámenes o actividades del Centro.</p>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener" class="oasis-btn-hero" style="background:#25D366; color:#fff;">Canal de WhatsApp</a>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn-hero" style="background:#7a0e19; color:#fff;">Buzón FTA</a>
-      </div>
-    </div>
-  </section>
 </div>
 
-<!-- MODAL PLAN DE ESTUDIO -->
+<!-- MODAL PLAN DE ESTUDIO Y HORARIOS -->
 <div id="oasis-modal-bg" class="oasis-modal-bg" role="dialog" aria-modal="true" aria-labelledby="oasis-m-title">
   <div class="oasis-modal">
     <div id="oasis-m-head" class="oasis-modal-head">
@@ -276,9 +331,193 @@
   </div>
 </div>
 
+<!-- MODAL EDITOR FLOTANTE CARRERAS (101 Y 102) -->
+<div class="oasis-ed-backdrop" id="car-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="car-ed-heading">
+  <div class="oasis-ed-modal">
+    <button type="button" class="oasis-ed-close" id="car-ed-close" aria-label="Cerrar editor">×</button>
+    <span class="oasis-ed-tag">Presidencia &amp; Sec. General</span>
+    <h3 id="car-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Carreras y Horarios</h3>
+
+    <div class="oasis-ed-tabs" id="car-ed-tabs">
+      <button type="button" class="oasis-ed-tab active" data-edtab="general">Hero y KPIs</button>
+      <button type="button" class="oasis-ed-tab green" data-edtab="horarios">Horarios de cursada</button>
+      <button type="button" class="oasis-ed-tab" data-edtab="carreras">Datos de carreras</button>
+    </div>
+
+    <!-- PESTAÑA 1: GENERAL / HERO / KPIS -->
+    <div id="car-ed-pane-general">
+      <div class="oasis-ed-field">
+        <label for="ed-badge">Badge del hero</label>
+        <input id="ed-badge" type="text">
+      </div>
+      <div class="oasis-ed-field">
+        <label for="ed-title">Título principal</label>
+        <input id="ed-title" type="text">
+      </div>
+      <div class="oasis-ed-field">
+        <label for="ed-desc">Descripción del hero</label>
+        <textarea id="ed-desc" rows="2"></textarea>
+      </div>
+      <div class="oasis-ed-row2">
+        <div class="oasis-ed-field">
+          <label for="ed-btn1">Texto botón principal</label>
+          <input id="ed-btn1" type="text">
+        </div>
+        <div class="oasis-ed-field">
+          <label for="ed-btn2">Texto botón Simulador</label>
+          <input id="ed-btn2" type="text">
+        </div>
+      </div>
+      <div class="oasis-ed-field">
+        <label for="ed-btn2-href">Enlace botón Simulador</label>
+        <input id="ed-btn2-href" type="text" placeholder="simulador-avance-carrera.html">
+      </div>
+      <h4 style="margin:14px 0 8px; font-size:0.95rem; color:var(--oasis-burgundy);">Tarjetas KPI superiores</h4>
+      <div id="ed-kpis-wrap"></div>
+      <div class="oasis-ed-actions">
+        <button type="button" class="oasis-ed-btn" id="car-ed-save-general">Guardar cambios en Redis</button>
+      </div>
+    </div>
+
+    <!-- PESTAÑA 2: HORARIOS DE CURSADA -->
+    <div id="car-ed-pane-horarios" style="display:none;">
+      <div class="oasis-ed-field">
+        <label for="hor-carrera">Seleccionar carrera</label>
+        <select id="hor-carrera"></select>
+      </div>
+
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin:10px 0 14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+          <strong id="hor-form-title" style="font-size:0.92rem; color:var(--oasis-burgundy);">Agregar horario de cursada</strong>
+          <button type="button" class="oasis-ed-btn sm secondary" id="hor-cancel-edit" style="display:none;">Cancelar edición</button>
+        </div>
+
+        <div class="oasis-ed-row2">
+          <div class="oasis-ed-field">
+            <label for="hor-materia">Materia *</label>
+            <input id="hor-materia" type="text" list="hor-materias-datalist" placeholder="Elegí del plan o escribí la materia">
+            <datalist id="hor-materias-datalist"></datalist>
+          </div>
+          <div class="oasis-ed-field">
+            <label for="hor-turno">Turno *</label>
+            <select id="hor-turno">
+              <option value="manana">Mañana</option>
+              <option value="tarde">Tarde</option>
+              <option value="noche">Noche</option>
+              <option value="virtual">Virtual</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oasis-ed-row3">
+          <div class="oasis-ed-field">
+            <label for="hor-dias">Días y horario *</label>
+            <input id="hor-dias" type="text" placeholder="Ej.: Lun y Mié 18:00 a 20:00">
+          </div>
+          <div class="oasis-ed-field">
+            <label for="hor-profesor">Profesor/a (escritura manual)</label>
+            <input id="hor-profesor" type="text" placeholder="Ej.: Prof. Juan Pérez">
+          </div>
+          <div class="oasis-ed-field">
+            <label for="hor-aula">Aula / Comisión / Modalidad (opcional)</label>
+            <input id="hor-aula" type="text" placeholder="Ej.: Aula 4 • Com. A / Meet">
+          </div>
+        </div>
+
+        <div class="oasis-ed-actions">
+          <button type="button" class="oasis-ed-btn secondary" id="hor-add-btn">+ Agregar horario</button>
+          <button type="button" class="oasis-ed-btn green" id="hor-save-btn">Guardar horarios en Redis</button>
+        </div>
+      </div>
+
+      <div id="hor-list-wrap"></div>
+    </div>
+
+    <!-- PESTAÑA 3: DATOS DE CARRERAS -->
+    <div id="car-ed-pane-carreras" style="display:none;">
+      <div class="oasis-ed-field">
+        <label for="cd-carrera">Carrera a editar</label>
+        <select id="cd-carrera"></select>
+      </div>
+      <div class="oasis-ed-row2">
+        <div class="oasis-ed-field">
+          <label for="cd-nombre">Nombre corto</label>
+          <input id="cd-nombre" type="text">
+        </div>
+        <div class="oasis-ed-field">
+          <label for="cd-etiqueta">Etiqueta (ej. Tecnicatura • 3 años)</label>
+          <input id="cd-etiqueta" type="text">
+        </div>
+      </div>
+      <div class="oasis-ed-field">
+        <label for="cd-titulo">Título oficial</label>
+        <input id="cd-titulo" type="text">
+      </div>
+      <div class="oasis-ed-field">
+        <label for="cd-desc">Descripción</label>
+        <textarea id="cd-desc" rows="2"></textarea>
+      </div>
+      <div class="oasis-ed-row3">
+        <div class="oasis-ed-field">
+          <label for="cd-modalidad">Modalidad</label>
+          <input id="cd-modalidad" type="text">
+        </div>
+        <div class="oasis-ed-field">
+          <label for="cd-duracion">Duración</label>
+          <input id="cd-duracion" type="text">
+        </div>
+        <div class="oasis-ed-field">
+          <label for="cd-horas">Carga horaria</label>
+          <input id="cd-horas" type="text">
+        </div>
+      </div>
+      <div class="oasis-ed-row2">
+        <div class="oasis-ed-field">
+          <label for="cd-drive">Link Drive de apuntes</label>
+          <input id="cd-drive" type="text">
+        </div>
+        <div class="oasis-ed-field">
+          <label for="cd-drive-label">Texto botón Drive</label>
+          <input id="cd-drive-label" type="text">
+        </div>
+      </div>
+      <div class="oasis-ed-row2">
+        <div class="oasis-ed-field">
+          <label for="cd-coord">Coordinación</label>
+          <input id="cd-coord" type="text">
+        </div>
+        <div class="oasis-ed-field">
+          <label for="cd-asist">Asistencia</label>
+          <input id="cd-asist" type="text">
+        </div>
+      </div>
+      <div class="oasis-ed-field">
+        <label for="cd-res">Resoluciones</label>
+        <input id="cd-res" type="text">
+      </div>
+      <div class="oasis-ed-actions">
+        <button type="button" class="oasis-ed-btn" id="cd-save-btn">Guardar datos de carrera en Redis</button>
+      </div>
+    </div>
+
+    <div class="oasis-ed-msg" id="car-ed-msg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
 <script>
   (function () {
-    const CARRERAS = [
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const EXEC_SET = new Set([101, 102]);
+    const TURNO_LABELS = { manana: "Mañana", tarde: "Tarde", noche: "Noche", virtual: "Virtual" };
+
+    const DEFAULT_KPIS = [
+      { ico: "🎓", title: "6 carreras", sub: "Pregrado y Ciclo de Grado" },
+      { ico: "📚", title: "Planes oficiales", sub: "Año por año y cuatrimestre" },
+      { ico: "🗓️", title: "Horarios", sub: "Mañana, tarde, noche y virtual" },
+      { ico: "☁️", title: "Apuntes en Drive", sub: "Acceso directo por carrera" }
+    ];
+
+    const BASE_CARRERAS = [
       {
         id: "guia",
         icono: "🗺️",
@@ -290,7 +529,6 @@
         modalidad: "Presencial",
         duracion: "3 años",
         horas: "1.984 hs reloj",
-        horarios: "Próximamente",
         turnos: ["manana", "tarde"],
         desc: "Guiado regional, interpretación del patrimonio cultural y natural, coordinación de grupos y prácticas en territorio.",
         drive: "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing",
@@ -330,7 +568,6 @@
         modalidad: "Presencial",
         duracion: "3 años",
         horas: "1.984 hs reloj",
-        horarios: "Próximamente",
         turnos: ["manana", "tarde", "noche"],
         desc: "Operación y gestión de agencias de viajes, comercialización, diseño de itinerarios y sistemas de distribución global (GDS).",
         drive: "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing",
@@ -370,7 +607,6 @@
         modalidad: "Semipresencial",
         duracion: "1½ años (3 cuatrimestres) + TFL",
         horas: "1.144 hs reloj",
-        horarios: "Próximamente",
         turnos: [],
         desc: "Ciclo de articulación y grado: investigación aplicada, políticas turísticas, calidad, patrimonio y evaluación de proyectos.",
         drive: "https://drive.google.com/file/d/1EFCe-P9ipxsLivnIMdgSJFTJQnbcFp1A/view?usp=sharing",
@@ -399,7 +635,6 @@
         modalidad: "Presencial",
         duracion: "3 años",
         horas: "1.984 hs reloj",
-        horarios: "Próximamente",
         turnos: ["manana", "tarde", "noche"],
         desc: "Recepción, pisos, hospitalidad, alimentos y bebidas, costos, gestión de eventos y comercialización hotelera.",
         drive: "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing",
@@ -439,7 +674,6 @@
         modalidad: "Presencial",
         duracion: "3 años",
         horas: "1.920 hs reloj",
-        horarios: "Próximamente",
         turnos: ["manana", "tarde"],
         desc: "Panadería, pastelería, cocina regional e internacional, inocuidad alimentaria, nutrición, catering y diseño de menú.",
         drive: "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing",
@@ -479,7 +713,6 @@
         modalidad: "Presencial",
         duracion: "3 años",
         horas: "1.760 hs reloj",
-        horarios: "Próximamente",
         turnos: ["tarde", "noche"],
         desc: "Conservación de áreas protegidas, biodiversidad, manejo del fuego, derecho ambiental, trabajo de campo y SIG.",
         drive: "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing",
@@ -510,6 +743,18 @@
       }
     ];
 
+    let pageData = {
+      badge: "Oferta Académica • Comunidades de Aula FTA",
+      title: "Carreras, planes de estudio y horarios",
+      desc: "Explorá las 6 carreras de la Facultad de Turismo y Ambiente (UPC): consultá el plan de estudio año por año, coordinadores y accedé directo al Drive de apuntes digitales. Los horarios de cursado se publicarán próximamente.",
+      btn1: "Ver las 6 carreras ↓",
+      btn2: "Simulador de avance",
+      btn2Href: "simulador-avance-carrera.html",
+      kpis: DEFAULT_KPIS.map(k => ({ ...k })),
+      overrides: {},
+      horarios: {}
+    };
+
     const gridEl = document.getElementById("oasis-car-grid");
     const searchEl = document.getElementById("oasis-car-search");
     const modalBg = document.getElementById("oasis-modal-bg");
@@ -520,6 +765,61 @@
     const mFoot = document.getElementById("oasis-m-foot");
 
     let activeFilter = "todas";
+    let editingHorarioId = null;
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function safeUrl(raw) {
+      const val = String(raw || "").trim();
+      if (!val) return "";
+      if (/^[a-z0-9\-_\/]+\.html(\?.*|#.*)?$/i.test(val)) return val;
+      try {
+        const u = new URL(val, window.location.origin);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    async function parseJsonSafe(res) {
+      const text = await res.text().catch(() => "");
+      if (!text) return {};
+      try { return JSON.parse(text); } catch (_) { return { error: text.slice(0, 180) }; }
+    }
+
+    function getMergedCarreras() {
+      return BASE_CARRERAS.map(base => {
+        const ov = (pageData.overrides && pageData.overrides[base.id]) || {};
+        const horarios = Array.isArray(pageData.horarios?.[base.id]) ? pageData.horarios[base.id] : [];
+        const turnosFromHorarios = [...new Set(horarios.map(h => h.turno).filter(Boolean))];
+        return {
+          ...base,
+          ...ov,
+          plan: base.plan,
+          horariosList: horarios,
+          turnosAll: [...new Set([...(base.turnos || []), ...turnosFromHorarios])]
+        };
+      });
+    }
+
+    function applyHeroAndKpis() {
+      document.getElementById("car-hero-badge").textContent = pageData.badge || "";
+      document.getElementById("car-hero-title").textContent = pageData.title || "";
+      document.getElementById("car-hero-desc").textContent = pageData.desc || "";
+      document.getElementById("car-hero-btn1").textContent = pageData.btn1 || "Ver las 6 carreras ↓";
+      const btn2 = document.getElementById("car-hero-btn2");
+      btn2.textContent = pageData.btn2 || "Simulador de avance";
+      btn2.href = safeUrl(pageData.btn2Href) || "simulador-avance-carrera.html";
+
+      const kpis = Array.isArray(pageData.kpis) && pageData.kpis.length ? pageData.kpis : DEFAULT_KPIS;
+      document.getElementById("car-kpis").innerHTML = kpis.map(k => `
+        <div class="oasis-kpi"><span class="ico">${esc(k.ico)}</span><strong>${esc(k.title)}</strong><span>${esc(k.sub)}</span></div>
+      `).join("");
+    }
 
     function matchesSearch(c, q) {
       if (!q) return true;
@@ -527,46 +827,57 @@
         [...(p.anuales || []), ...(p.c1 || []), ...(p.c2 || []), ...(p.c3 || [])]
           .some(m => m.toLowerCase().includes(q))
       );
-      return c.nombre.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || inPlan;
+      const inHorarios = (c.horariosList || []).some(h =>
+        `${h.materia} ${h.profesor || ""} ${h.dias || ""} ${TURNO_LABELS[h.turno] || ""} ${h.aula || ""}`.toLowerCase().includes(q)
+      );
+      return c.nombre.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || inPlan || inHorarios;
     }
 
     function renderGrid() {
+      applyHeroAndKpis();
       const q = searchEl.value.trim().toLowerCase();
-      const filtered = CARRERAS.filter(c => {
+      const filtered = getMergedCarreras().filter(c => {
         const okFilter =
           activeFilter === "todas" ||
           (activeFilter === "tecnicatura" && c.tipo === "tecnicatura") ||
           (activeFilter === "grado" && c.tipo === "grado") ||
-          (activeFilter === "noche" && c.turnos.includes("noche"));
+          (activeFilter === "noche" && c.turnosAll.includes("noche")) ||
+          (activeFilter === "virtual" && c.turnosAll.includes("virtual"));
         return okFilter && matchesSearch(c, q);
       });
 
       if (!filtered.length) {
-        gridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:#5a6069; background:#f7f7f8; border-radius:16px;">No se encontraron carreras o materias con esa búsqueda.</div>`;
+        gridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:#5a6069; background:#f7f7f8; border-radius:16px;">No se encontraron carreras, materias ni horarios con esa búsqueda.</div>`;
         return;
       }
 
-      gridEl.innerHTML = filtered.map(c => `
-        <article class="oasis-car-card ${c.green ? "green-top" : ""}">
-          <div>
-            <div class="oasis-car-top">
-              <span class="oasis-car-ico">${c.icono}</span>
-              <span class="oasis-car-tag">${c.etiqueta}</span>
+      gridEl.innerHTML = filtered.map(c => {
+        const horSummary = c.horariosList.length
+          ? `${c.horariosList.length} ${c.horariosList.length === 1 ? "horario cargado" : "horarios cargados"}`
+          : "Próximamente";
+        const driveHref = safeUrl(c.drive) || "#";
+        return `
+          <article class="oasis-car-card ${c.green ? "green-top" : ""}">
+            <div>
+              <div class="oasis-car-top">
+                <span class="oasis-car-ico">${esc(c.icono)}</span>
+                <span class="oasis-car-tag">${esc(c.etiqueta)}</span>
+              </div>
+              <h3>${esc(c.nombre)}</h3>
+              <p class="oasis-car-desc">${esc(c.desc)}</p>
+              <div class="oasis-car-meta">
+                <div><strong>Modalidad:</strong><span>${esc(c.modalidad)}</span></div>
+                <div><strong>Carga horaria:</strong><span>${esc(c.horas)}</span></div>
+                <div><strong>Horarios:</strong><span>${esc(horSummary)}</span></div>
+              </div>
             </div>
-            <h3>${c.nombre}</h3>
-            <p class="oasis-car-desc">${c.desc}</p>
-            <div class="oasis-car-meta">
-              <div><strong>Modalidad:</strong><span>${c.modalidad}</span></div>
-              <div><strong>Carga horaria:</strong><span>${c.horas}</span></div>
-              <div><strong>Horarios:</strong><span>${c.horarios}</span></div>
+            <div class="oasis-car-actions">
+              <button type="button" class="oasis-btn-plan" data-open="${esc(c.id)}">Ver plan de estudio y horarios</button>
+              <a class="oasis-btn-drive" href="${esc(driveHref)}" target="_blank" rel="noopener noreferrer">${esc(c.driveLabel)}</a>
             </div>
-          </div>
-          <div class="oasis-car-actions">
-            <button type="button" class="oasis-btn-plan" data-open="${c.id}">Ver plan de estudio y datos oficiales</button>
-            <a class="oasis-btn-drive" href="${c.drive}" target="_blank" rel="noopener noreferrer">${c.driveLabel}</a>
-          </div>
-        </article>
-      `).join("");
+          </article>
+        `;
+      }).join("");
 
       gridEl.querySelectorAll("[data-open]").forEach(btn => {
         btn.addEventListener("click", () => openModal(btn.dataset.open));
@@ -574,34 +885,62 @@
     }
 
     function openModal(id) {
-      const c = CARRERAS.find(x => x.id === id);
+      const c = getMergedCarreras().find(x => x.id === id);
       if (!c) return;
       mHead.className = "oasis-modal-head" + (c.green ? " green" : "");
       mTitle.textContent = `${c.icono} ${c.nombre}`;
       mSub.textContent = c.titulo;
 
+      const horHtml = c.horariosList.length
+        ? `<div class="oasis-hor-table-wrap">
+            <table class="oasis-hor-table">
+              <thead>
+                <tr>
+                  <th>Materia</th>
+                  <th>Turno</th>
+                  <th>Días / Horario</th>
+                  <th>Profesor/a</th>
+                  <th>Aula / Com.</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${c.horariosList.map(h => `
+                  <tr>
+                    <td><strong>${esc(h.materia)}</strong></td>
+                    <td><span class="oasis-turno-badge turno-${esc(h.turno)}">${esc(TURNO_LABELS[h.turno] || h.turno)}</span></td>
+                    <td>${esc(h.dias)}</td>
+                    <td>${esc(h.profesor || "A confirmar")}</td>
+                    <td>${esc(h.aula || "—")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>`
+        : `<div class="oasis-hor-empty">Próximamente. Se publicarán cuando estén confirmados por la Facultad o cargados desde el editor.</div>`;
+
       const planHtml = c.plan.map(p => `
         <div class="oasis-m-year">
-          <h5>${p.anio}</h5>
+          <h5>${esc(p.anio)}</h5>
           <div class="oasis-m-cols">
-            ${p.anuales ? `<div class="oasis-m-col"><strong>Anuales</strong><ul>${p.anuales.map(m => `<li>${m}</li>`).join("")}</ul></div>` : ""}
-            ${p.c1 ? `<div class="oasis-m-col"><strong>1.º Cuatrimestre</strong><ul>${p.c1.map(m => `<li>${m}</li>`).join("")}</ul></div>` : ""}
-            ${p.c2 ? `<div class="oasis-m-col"><strong>2.º Cuatrimestre</strong><ul>${p.c2.map(m => `<li>${m}</li>`).join("")}</ul></div>` : ""}
-            ${p.c3 ? `<div class="oasis-m-col"><strong>3.º Cuatrimestre</strong><ul>${p.c3.map(m => `<li>${m}</li>`).join("")}</ul></div>` : ""}
+            ${p.anuales ? `<div class="oasis-m-col"><strong>Anuales</strong><ul>${p.anuales.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>` : ""}
+            ${p.c1 ? `<div class="oasis-m-col"><strong>1.º Cuatrimestre</strong><ul>${p.c1.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>` : ""}
+            ${p.c2 ? `<div class="oasis-m-col"><strong>2.º Cuatrimestre</strong><ul>${p.c2.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>` : ""}
+            ${p.c3 ? `<div class="oasis-m-col"><strong>3.º Cuatrimestre</strong><ul>${p.c3.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>` : ""}
           </div>
         </div>
       `).join("");
 
+      const driveHref = safeUrl(c.drive) || "#";
       mBody.innerHTML = `
         <div class="oasis-m-pills">
-          <span class="oasis-m-pill">Modalidad: ${c.modalidad}</span>
-          <span class="oasis-m-pill">Duración: ${c.duracion}</span>
-          <span class="oasis-m-pill">Carga: ${c.horas}</span>
-          <span class="oasis-m-pill">Horarios: Próximamente</span>
+          <span class="oasis-m-pill">Modalidad: ${esc(c.modalidad)}</span>
+          <span class="oasis-m-pill">Duración: ${esc(c.duracion)}</span>
+          <span class="oasis-m-pill">Carga: ${esc(c.horas)}</span>
+          <span class="oasis-m-pill">Horarios: ${c.horariosList.length ? c.horariosList.length + " cargados" : "Próximamente"}</span>
         </div>
         <div class="oasis-m-section">
           <h4>Horarios de cursado</h4>
-          <div class="oasis-hor-empty">Próximamente. Se publicarán cuando estén confirmados por la Facultad.</div>
+          ${horHtml}
         </div>
         <div class="oasis-m-section">
           <h4>Plan de Estudio oficial</h4>
@@ -610,15 +949,15 @@
         <div class="oasis-m-section">
           <h4>Dirección de Carrera y Resoluciones</h4>
           <div class="oasis-m-contact">
-            <p style="margin:0 0 6px;"><strong>Coordinación:</strong> ${c.coordinacion}</p>
-            <p style="margin:0 0 6px;"><strong>Asistencia:</strong> ${c.asistencia}</p>
-            <p style="margin:0;"><strong>Validez:</strong> ${c.resoluciones}</p>
+            <p style="margin:0 0 6px;"><strong>Coordinación:</strong> ${esc(c.coordinacion)}</p>
+            <p style="margin:0 0 6px;"><strong>Asistencia:</strong> ${esc(c.asistencia)}</p>
+            <p style="margin:0;"><strong>Validez:</strong> ${esc(c.resoluciones)}</p>
           </div>
         </div>
       `;
 
       mFoot.innerHTML = `
-        <a class="oasis-btn-drive" style="width:auto; padding:10px 18px;" href="${c.drive}" target="_blank" rel="noopener noreferrer">Abrir Drive de Apuntes →</a>
+        <a class="oasis-btn-drive" style="width:auto; padding:10px 18px;" href="${esc(driveHref)}" target="_blank" rel="noopener noreferrer">Abrir Drive de Apuntes →</a>
         <button type="button" class="oasis-btn-plan" style="width:auto; padding:10px 18px;" id="oasis-m-close-btn">Cerrar</button>
       `;
       document.getElementById("oasis-m-close-btn").addEventListener("click", closeModal);
@@ -640,7 +979,331 @@
     });
 
     searchEl.addEventListener("input", renderGrid);
+
+    async function loadData() {
+      try {
+        const res = await fetch(`${API_URL}?module=carreras&_ts=${Date.now()}`, { cache: "no-store" });
+        const json = await parseJsonSafe(res);
+        if (res.ok && json.ok && json.data && typeof json.data === "object") {
+          pageData = {
+            ...pageData,
+            ...json.data,
+            kpis: Array.isArray(json.data.kpis) && json.data.kpis.length ? json.data.kpis : pageData.kpis,
+            overrides: (json.data.overrides && typeof json.data.overrides === "object") ? json.data.overrides : {},
+            horarios: (json.data.horarios && typeof json.data.horarios === "object") ? json.data.horarios : {}
+          };
+        }
+      } catch (_) {}
+      renderGrid();
+    }
+
+    // --- PANEL DE EDICIÓN FLOTANTE (101 Y 102) ---
+    const edBackdrop = document.getElementById("car-editor-backdrop");
+    const edMsg = document.getElementById("car-ed-msg");
+    const horCarreraSel = document.getElementById("hor-carrera");
+    const cdCarreraSel = document.getElementById("cd-carrera");
+    const horAddBtn = document.getElementById("hor-add-btn");
+    const horCancelBtn = document.getElementById("hor-cancel-edit");
+    const horFormTitle = document.getElementById("hor-form-title");
+
+    function getAuth() {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      const id = Number(s?.member?.id || 0);
+      const pin = String(s?.pin || "");
+      return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+    }
+
+    function populateCarreraSelects() {
+      const opts = BASE_CARRERAS.map(c => `<option value="${esc(c.id)}">${esc(c.icono)} ${esc(c.nombre)}</option>`).join("");
+      horCarreraSel.innerHTML = opts;
+      cdCarreraSel.innerHTML = opts;
+    }
+
+    function getMateriasOfCarrera(id) {
+      const c = BASE_CARRERAS.find(x => x.id === id);
+      if (!c) return [];
+      const set = new Set();
+      c.plan.forEach(p => {
+        [...(p.anuales || []), ...(p.c1 || []), ...(p.c2 || []), ...(p.c3 || [])].forEach(m => set.add(m));
+      });
+      return [...set];
+    }
+
+    function updateMateriasDatalist() {
+      const materias = getMateriasOfCarrera(horCarreraSel.value);
+      document.getElementById("hor-materias-datalist").innerHTML = materias.map(m => `<option value="${esc(m)}">`).join("");
+    }
+
+    function resetHorarioForm() {
+      editingHorarioId = null;
+      horFormTitle.textContent = "Agregar horario de cursada";
+      horAddBtn.textContent = "+ Agregar horario";
+      horCancelBtn.style.display = "none";
+      document.getElementById("hor-materia").value = "";
+      document.getElementById("hor-turno").value = "manana";
+      document.getElementById("hor-dias").value = "";
+      document.getElementById("hor-profesor").value = "";
+      document.getElementById("hor-aula").value = "";
+    }
+
+    function renderHorariosEditorList() {
+      const cid = horCarreraSel.value;
+      const list = Array.isArray(pageData.horarios?.[cid]) ? pageData.horarios[cid] : [];
+      const wrap = document.getElementById("hor-list-wrap");
+      if (!list.length) {
+        wrap.innerHTML = `<p style="font-size:0.85rem; color:var(--oasis-muted);">Aún no hay horarios cargados para esta carrera.</p>`;
+        return;
+      }
+      wrap.innerHTML = list.map(h => `
+        <div class="oasis-ed-card">
+          <div style="flex:1; min-width:0;">
+            <strong>${esc(h.materia)}</strong>
+            <span class="oasis-turno-badge turno-${esc(h.turno)}" style="margin-left:6px;">${esc(TURNO_LABELS[h.turno] || h.turno)}</span>
+            <div style="font-size:0.82rem; color:#374151; margin-top:3px;">
+              ${esc(h.dias)} ${h.profesor ? `• Prof.: ${esc(h.profesor)}` : ""} ${h.aula ? `• ${esc(h.aula)}` : ""}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="oasis-ed-btn sm secondary" data-hor-edit="${esc(h.id)}">Editar</button>
+            <button type="button" class="oasis-ed-btn sm danger" data-hor-del="${esc(h.id)}">Eliminar</button>
+          </div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll("[data-hor-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const h = list.find(x => String(x.id) === String(btn.dataset.horEdit));
+          if (!h) return;
+          editingHorarioId = h.id;
+          horFormTitle.textContent = `Editando horario: ${h.materia}`;
+          horAddBtn.textContent = "Guardar cambios en la lista";
+          horCancelBtn.style.display = "inline-flex";
+          document.getElementById("hor-materia").value = h.materia || "";
+          document.getElementById("hor-turno").value = h.turno || "manana";
+          document.getElementById("hor-dias").value = h.dias || "";
+          document.getElementById("hor-profesor").value = h.profesor || "";
+          document.getElementById("hor-aula").value = h.aula || "";
+        });
+      });
+
+      wrap.querySelectorAll("[data-hor-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.horDel;
+          pageData.horarios = {
+            ...(pageData.horarios || {}),
+            [cid]: list.filter(x => String(x.id) !== String(id))
+          };
+          if (editingHorarioId === id) resetHorarioForm();
+          renderHorariosEditorList();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderKpisEditor() {
+      const kpis = Array.isArray(pageData.kpis) && pageData.kpis.length ? pageData.kpis : DEFAULT_KPIS;
+      document.getElementById("ed-kpis-wrap").innerHTML = kpis.map((k, i) => `
+        <div class="oasis-ed-row3" style="margin-bottom:6px;">
+          <input type="text" data-kpi-idx="${i}" data-kpi-field="ico" value="${esc(k.ico)}" placeholder="Emoji">
+          <input type="text" data-kpi-idx="${i}" data-kpi-field="title" value="${esc(k.title)}" placeholder="Título KPI">
+          <input type="text" data-kpi-idx="${i}" data-kpi-field="sub" value="${esc(k.sub)}" placeholder="Subtítulo KPI">
+        </div>
+      `).join("");
+    }
+
+    function loadCarreraIntoEditor() {
+      const c = getMergedCarreras().find(x => x.id === cdCarreraSel.value);
+      if (!c) return;
+      document.getElementById("cd-nombre").value = c.nombre || "";
+      document.getElementById("cd-etiqueta").value = c.etiqueta || "";
+      document.getElementById("cd-titulo").value = c.titulo || "";
+      document.getElementById("cd-desc").value = c.desc || "";
+      document.getElementById("cd-modalidad").value = c.modalidad || "";
+      document.getElementById("cd-duracion").value = c.duracion || "";
+      document.getElementById("cd-horas").value = c.horas || "";
+      document.getElementById("cd-drive").value = c.drive || "";
+      document.getElementById("cd-drive-label").value = c.driveLabel || "";
+      document.getElementById("cd-coord").value = c.coordinacion || "";
+      document.getElementById("cd-asist").value = c.asistencia || "";
+      document.getElementById("cd-res").value = c.resoluciones || "";
+    }
+
+    function setEditorTab(tab) {
+      document.querySelectorAll("#car-ed-tabs .oasis-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
+      document.getElementById("car-ed-pane-general").style.display = tab === "general" ? "block" : "none";
+      document.getElementById("car-ed-pane-horarios").style.display = tab === "horarios" ? "block" : "none";
+      document.getElementById("car-ed-pane-carreras").style.display = tab === "carreras" ? "block" : "none";
+    }
+
+    function openEditor(tab = "horarios") {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      edMsg.textContent = "";
+      document.getElementById("ed-badge").value = pageData.badge || "";
+      document.getElementById("ed-title").value = pageData.title || "";
+      document.getElementById("ed-desc").value = pageData.desc || "";
+      document.getElementById("ed-btn1").value = pageData.btn1 || "";
+      document.getElementById("ed-btn2").value = pageData.btn2 || "";
+      document.getElementById("ed-btn2-href").value = pageData.btn2Href || "simulador-avance-carrera.html";
+      renderKpisEditor();
+      updateMateriasDatalist();
+      resetHorarioForm();
+      renderHorariosEditorList();
+      loadCarreraIntoEditor();
+      setEditorTab(tab);
+      edBackdrop.classList.add("open");
+    }
+
+    async function saveToRedis(nextData, btnEl) {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      if (btnEl) btnEl.disabled = true;
+      edMsg.style.color = "#374151";
+      edMsg.textContent = "Guardando en Redis...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "save_carreras", memberId: auth.memberId, pin: auth.pin, data: nextData })
+        });
+        const json = await parseJsonSafe(res);
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = json.error || `Error al guardar (HTTP ${res.status}).`;
+          return;
+        }
+        pageData = { ...pageData, ...(json.data || nextData) };
+        renderGrid();
+        renderHorariosEditorList();
+        edMsg.style.color = "#0d6355";
+        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+      } catch (_) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    populateCarreraSelects();
+    document.getElementById("car-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+    document.querySelectorAll("#car-ed-tabs .oasis-ed-tab").forEach(btn => btn.addEventListener("click", () => setEditorTab(btn.dataset.edtab)));
+
+    horCarreraSel.addEventListener("change", () => {
+      updateMateriasDatalist();
+      resetHorarioForm();
+      renderHorariosEditorList();
+    });
+    cdCarreraSel.addEventListener("change", loadCarreraIntoEditor);
+    horCancelBtn.addEventListener("click", () => { resetHorarioForm(); edMsg.textContent = ""; });
+
+    horAddBtn.addEventListener("click", () => {
+      const cid = horCarreraSel.value;
+      const materia = document.getElementById("hor-materia").value.trim();
+      const turno = document.getElementById("hor-turno").value;
+      const dias = document.getElementById("hor-dias").value.trim();
+      const profesor = document.getElementById("hor-profesor").value.trim();
+      const aula = document.getElementById("hor-aula").value.trim();
+      if (!materia || !dias) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Completá al menos la materia y los días/horarios.";
+        return;
+      }
+      const list = Array.isArray(pageData.horarios?.[cid]) ? pageData.horarios[cid].slice() : [];
+      if (editingHorarioId) {
+        const idx = list.findIndex(x => String(x.id) === String(editingHorarioId));
+        if (idx >= 0) list[idx] = { ...list[idx], materia, turno, dias, profesor, aula };
+      } else {
+        list.push({ id: `hor-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, materia, turno, dias, profesor, aula });
+      }
+      pageData.horarios = { ...(pageData.horarios || {}), [cid]: list };
+      resetHorarioForm();
+      renderHorariosEditorList();
+      renderGrid();
+      edMsg.style.color = "#0d6355";
+      edMsg.textContent = "Horario actualizado en la lista. Tocá 'Guardar horarios en Redis' para publicar.";
+    });
+
+    document.getElementById("hor-save-btn").addEventListener("click", e => {
+      saveToRedis({ ...pageData }, e.currentTarget);
+    });
+
+    document.getElementById("car-ed-save-general").addEventListener("click", e => {
+      const kpis = (Array.isArray(pageData.kpis) && pageData.kpis.length ? pageData.kpis : DEFAULT_KPIS).map(k => ({ ...k }));
+      document.querySelectorAll("[data-kpi-idx]").forEach(inp => {
+        const i = Number(inp.dataset.kpiIdx);
+        const f = inp.dataset.kpiField;
+        if (kpis[i]) kpis[i][f] = inp.value.trim();
+      });
+      saveToRedis({
+        ...pageData,
+        badge: document.getElementById("ed-badge").value.trim(),
+        title: document.getElementById("ed-title").value.trim(),
+        desc: document.getElementById("ed-desc").value.trim(),
+        btn1: document.getElementById("ed-btn1").value.trim(),
+        btn2: document.getElementById("ed-btn2").value.trim(),
+        btn2Href: document.getElementById("ed-btn2-href").value.trim() || "simulador-avance-carrera.html",
+        kpis
+      }, e.currentTarget);
+    });
+
+    document.getElementById("cd-save-btn").addEventListener("click", e => {
+      const cid = cdCarreraSel.value;
+      const ov = {
+        nombre: document.getElementById("cd-nombre").value.trim(),
+        etiqueta: document.getElementById("cd-etiqueta").value.trim(),
+        titulo: document.getElementById("cd-titulo").value.trim(),
+        desc: document.getElementById("cd-desc").value.trim(),
+        modalidad: document.getElementById("cd-modalidad").value.trim(),
+        duracion: document.getElementById("cd-duracion").value.trim(),
+        horas: document.getElementById("cd-horas").value.trim(),
+        drive: document.getElementById("cd-drive").value.trim(),
+        driveLabel: document.getElementById("cd-drive-label").value.trim(),
+        coordinacion: document.getElementById("cd-coord").value.trim(),
+        asistencia: document.getElementById("cd-asist").value.trim(),
+        resoluciones: document.getElementById("cd-res").value.trim()
+      };
+      saveToRedis({
+        ...pageData,
+        overrides: { ...(pageData.overrides || {}), [cid]: ov }
+      }, e.currentTarget);
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
+        else if (modalBg.classList.contains("open")) closeModal();
+      }
+    });
+
+    window.OASIS_CARRERAS_EDITOR = { open: openEditor };
+    window.addEventListener("oasis:open-carreras-editor", () => openEditor("horarios"));
+
+    function ensureEditButton(session) {
+      const btn = document.getElementById("oh-btn-edit-page");
+      if (!btn) return;
+      const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+      const id = Number(s?.member?.id || 0);
+      btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
+      if (!btn.dataset.carBound) {
+        btn.dataset.carBound = "1";
+        btn.addEventListener("click", () => openEditor("horarios"));
+      }
+    }
+
+    if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+      window.oasisCD.onSessionChange(ensureEditButton);
+    } else {
+      window.addEventListener("oasis:session-change", e => ensureEditButton(e.detail));
+      window.addEventListener("load", () => ensureEditButton());
+    }
+
     renderGrid();
+    loadData();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
