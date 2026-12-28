@@ -694,7 +694,7 @@
       </div>
 
       <div class="odel-cd-foot">
-        <span style="font-size:0.82rem; color:var(--oasis-muted);" id="odel-cd-status">Sincronizado</span>
+        <span style="font-size:0.82rem; color:var(--oasis-muted);" id="odel-cd-status">Sincronizado en vivo</span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="odel-btn odel-btn-sm" id="odel-cd-close-btn" style="background:#f3f4f6; color:#374151;">Cerrar</button>
           <button type="button" class="odel-btn odel-btn-green odel-btn-sm" id="odel-save-all">💾 Guardar cambios</button>
@@ -724,6 +724,7 @@
     const cd = window.oasisCD || {};
     const PORTAL_API_URL = cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
     const DELEGADOS_STORAGE_KEY = "oasis_delegados_v1";
+    const LIVE_POLL_MS = 10000;
     const ALLOWED_EDITORS = [101, 102, 103];
     const DEFAULT_ESTATUTO_URL = "https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view";
     const DEFAULT_ACTAS_URL = "actas.html";
@@ -847,6 +848,10 @@
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let isEditor = false;
     let modalSaveHandler = null;
+    let hasUnsavedChanges = false;
+    let lastRemoteSig = "";
+    let syncInFlight = false;
+    let livePollTimer = null;
 
     const toast = document.getElementById("odel-toast");
     let toastTimer;
@@ -910,8 +915,15 @@
     }
 
     function markUnsaved() {
+      hasUnsavedChanges = true;
       const st = document.getElementById("odel-cd-status");
       if (st) st.textContent = "Cambios sin guardar";
+    }
+
+    function computeSig(obj, meta) {
+      const version = meta && meta.version != null ? meta.version : (obj && obj.version != null ? obj.version : "");
+      const updatedAt = meta && meta.updatedAt ? meta.updatedAt : (obj && obj.updatedAt ? obj.updatedAt : "");
+      return `${version}|${updatedAt}|${JSON.stringify(obj || {})}`;
     }
 
     // ===== VISOR FLOTANTE DE ESTATUTO =====
@@ -1215,7 +1227,7 @@
       }
     }
 
-    // ===== CARGA Y GUARDADO =====
+    // ===== CARGA, SYNC EN VIVO Y GUARDADO =====
     function mergeState(raw) {
       if (!raw || typeof raw !== "object") return;
       const nm = raw.normativa || {};
@@ -1266,6 +1278,64 @@
       };
     }
 
+    async function syncFromCloud({ force = false, silent = true } = {}) {
+      if (syncInFlight) return;
+      if (!force && hasUnsavedChanges) return;
+      syncInFlight = true;
+      try {
+        const res = await fetch(`${PORTAL_API_URL}?module=delegados&_ts=${Date.now()}`, {
+          cache: "no-store"
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        const payload = json && (json.data || json);
+        if (!payload || typeof payload !== "object") return;
+
+        const nextSig = computeSig(payload, json);
+        if (force || nextSig !== lastRemoteSig) {
+          const hadPrev = Boolean(lastRemoteSig);
+          lastRemoteSig = nextSig;
+          mergeState(payload);
+          try { localStorage.setItem(DELEGADOS_STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+          renderAll();
+          if (!silent && hadPrev) showToast("Datos actualizados en vivo ✓");
+          const statusEl = document.getElementById("odel-cd-status");
+          if (statusEl && !hasUnsavedChanges) statusEl.textContent = "Sincronizado en vivo";
+        }
+      } catch (_) {
+        // Silencioso en polling de fondo
+      } finally {
+        syncInFlight = false;
+      }
+    }
+
+    function startLiveSync() {
+      if (livePollTimer) clearInterval(livePollTimer);
+      livePollTimer = setInterval(() => {
+        if (document.visibilityState === "visible") {
+          syncFromCloud({ silent: true });
+        }
+      }, LIVE_POLL_MS);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          syncFromCloud({ silent: true });
+        }
+      });
+      window.addEventListener("focus", () => syncFromCloud({ silent: true }));
+      window.addEventListener("online", () => syncFromCloud({ silent: true }));
+      window.addEventListener("storage", (e) => {
+        if (e.key === DELEGADOS_STORAGE_KEY && e.newValue && !hasUnsavedChanges) {
+          try {
+            const parsed = JSON.parse(e.newValue);
+            mergeState(parsed);
+            lastRemoteSig = computeSig(parsed, {});
+            renderAll();
+          } catch (_) {}
+        }
+      });
+    }
+
     async function loadState() {
       try {
         const cached = localStorage.getItem(DELEGADOS_STORAGE_KEY);
@@ -1273,18 +1343,8 @@
       } catch (_) {}
       renderAll();
 
-      try {
-        const res = await fetch(`${PORTAL_API_URL}?module=delegados&_ts=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const json = await res.json();
-          const payload = json && (json.data || json);
-          if (payload && typeof payload === "object") {
-            mergeState(payload);
-            try { localStorage.setItem(DELEGADOS_STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-            renderAll();
-          }
-        }
-      } catch (_) {}
+      await syncFromCloud({ force: true, silent: true });
+      startLiveSync();
     }
 
     async function saveAll() {
@@ -1312,8 +1372,14 @@
           if (statusEl) statusEl.textContent = "Guardado local";
           showToast(json.error || "Guardado localmente.");
         } else {
-          if (statusEl) statusEl.textContent = "Guardado ✓";
-          showToast("¡Cambios publicados en la nube!");
+          hasUnsavedChanges = false;
+          const savedData = json.data || state;
+          mergeState(savedData);
+          lastRemoteSig = computeSig(savedData, json);
+          try { localStorage.setItem(DELEGADOS_STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+          renderAll();
+          if (statusEl) statusEl.textContent = "Guardado y sincronizado ✓";
+          showToast("¡Cambios publicados en vivo!");
         }
       } catch (_) {
         if (statusEl) statusEl.textContent = "Sin conexión API (local)";
