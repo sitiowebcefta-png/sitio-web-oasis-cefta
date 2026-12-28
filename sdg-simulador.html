@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador Estilo Amadeus (Completo + Impresión de Tickets) — CEFTA • OASIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root, .oasis-ama-wrap {
+      --oasis-burgundy: #7a0e19;
+      --oasis-burgundy-dark: #5c0912;
+      --oasis-green: #0d6355;
+      --oasis-green-dark: #073b33;
+      --oasis-text: #1c1e21;
+      --oasis-muted: #5a6069;
+      --oasis-border: #e5e7eb;
+      --oasis-soft: #f7f7f8;
+    }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; font-family: "Plus Jakarta Sans", sans-serif; background: #fff; color: var(--oasis-text); }
+    .oasis-ama-wrap *, .oasis-ama-wrap *::before, .oasis-ama-wrap *::after { box-sizing: border-box; }
+    .oasis-ama-wrap h1, .oasis-ama-wrap h2, .oasis-ama-wrap h3 { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; }
+
+    .oasis-ama-hero { background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%); color: #fff; text-align: center; padding: 54px 24px 46px; }
+    .oasis-ama-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 999px; margin-bottom: 12px; }
+    .oasis-ama-hero h1 { font-size: clamp(1.85rem, 3.8vw, 2.65rem); font-weight: 800; margin: 0 0 10px; }
+    .oasis-ama-hero p { max-width: 800px; margin: 0 auto; color: rgba(255,255,255,0.92); line-height: 1.5; }
+    .oasis-wave-divider { width: 100%; line-height: 0; background: #fff; }
+    .oasis-wave-divider svg { display: block; width: 100%; height: 60px; }
+
+    .oasis-ama-content { max-width: 1260px; margin: 0 auto; padding: 26px 24px 72px; }
+
+    /* GUÍA ESTUDIANTIL */
+    .ama-guide-banner { background: #eaf4f2; border: 1px solid #bfe3dc; border-left: 5px solid var(--oasis-green); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; }
+    .ama-guide-banner h2 { margin: 0 0 6px; font-size: 1.18rem; color: var(--oasis-green-dark); }
+    .ama-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+    .ama-step { background: #fff; border: 1px solid #cde5df; border-radius: 12px; padding: 9px 10px; font-size: 0.78rem; }
+    .ama-step strong { display: block; color: var(--oasis-burgundy); font-size: 0.76rem; margin-bottom: 2px; }
+    .ama-step code { display: inline-block; margin-top: 4px; background: var(--oasis-soft); padding: 2px 5px; border-radius: 5px; font-weight: 700; color: var(--oasis-green-dark); }
+
+    .ama-topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy); border-radius: 14px; padding: 11px 16px; margin-bottom: 16px; font-size: 0.84rem; }
+    .ama-areas { display: flex; gap: 6px; }
+    .ama-area-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-weight: 800; font-size: 0.76rem; cursor: pointer; }
+    .ama-area-pill.active { background: var(--oasis-green); color: #fff; border-color: var(--oasis-green); }
+
+    .ama-grid { display: grid; grid-template-columns: 1.45fr 0.88fr; gap: 18px; align-items: start; }
+    .ama-card { background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-green); border-radius: 16px; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+    .ama-card.burgundy { border-top-color: var(--oasis-burgundy); }
+
+    .ama-screen { background: #0c1220; color: #dbeafe; border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.79rem; line-height: 1.46; min-height: 350px; max-height: 450px; overflow-y: auto; white-space: pre-wrap; border: 1px solid #1e293b; }
+    .ama-cmd-row { display: flex; gap: 8px; margin-top: 10px; }
+    .ama-cmd-row input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: ui-monospace, monospace; font-size: 0.9rem; text-transform: uppercase; }
+    .ama-btn { padding: 9px 14px; border-radius: 10px; border: 0; font-weight: 800; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+    .ama-btn.primary { background: var(--oasis-burgundy); color: #fff; }
+    .ama-btn.green { background: var(--oasis-green); color: #fff; }
+    .ama-btn.ghost { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    .ama-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .ama-chip { padding: 5px 9px; border-radius: 8px; border: 1px solid #d1d5db; background: var(--oasis-soft); font-family: monospace; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+
+    .ama-pnr-meta { font-size: 0.82rem; background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 12px; padding: 12px; margin-bottom: 10px; line-height: 1.5; }
+    .ama-quote { font-size: 0.82rem; background: #eaf4f2; border: 1px solid #bfe3dc; border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; }
+    .ama-history { max-height: 140px; overflow-y: auto; font-size: 0.77rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; }
+
+    .ama-ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+    .ama-ref-card { background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px; font-size: 0.83rem; line-height: 1.5; }
+    .ama-ref-card code { background: #fff; border: 1px solid #d1d5db; padding: 1px 5px; border-radius: 5px; font-weight: 700; color: var(--oasis-burgundy); }
+
+    /* MODAL TICKET IMPRIMIBLE */
+    .tkt-backdrop { position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 10050; }
+    .tkt-backdrop.open { display: flex; }
+    .tkt-modal { width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 18px; padding: 24px; position: relative; }
+    .tkt-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #e5e7eb; background: #f8f9fa; font-size: 1.1rem; font-weight: 800; cursor: pointer; }
+    .tkt-paper { border: 2px solid #1f2937; border-radius: 12px; padding: 20px; background: #fff; }
+    .tkt-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--oasis-burgundy); padding-bottom: 12px; margin-bottom: 14px; }
+    .tkt-brand { font-family: "Outfit", sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--oasis-burgundy); }
+    .tkt-num { font-family: monospace; font-size: 0.95rem; font-weight: 800; text-align: right; }
+    .tkt-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 12px 0; }
+    .tkt-table th, .tkt-table td { border: 1px solid #d1d5db; padding: 7px 10px; text-align: left; }
+    .tkt-table th { background: var(--oasis-soft); }
+    .tkt-barcode { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #9ca3af; font-family: monospace; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; color: #374151; }
+    .tkt-bars { letter-spacing: -1px; font-size: 1.25rem; font-weight: 900; color: #111827; }
+
+    @media (max-width: 1080px) { .ama-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 980px) { .ama-grid, .ama-ref-grid { grid-template-columns: 1fr; } }
+
+    /* ESTILO DE IMPRESIÓN LIMPIO */
+    @media print {
+      body * { visibility: hidden !important; }
+      #tkt-paper, #tkt-paper * { visibility: visible !important; }
+      #tkt-backdrop { position: static !important; display: block !important; background: none !important; padding: 0 !important; }
+      #tkt-paper { position: fixed !important; inset: 12px !important; border: 1.5px solid #000 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="oasis-header-slot"></div>
+
+  <div class="oasis-ama-wrap">
+    <section class="oasis-ama-hero">
+      <div class="oasis-ama-badge">Entorno académico • Sin relación con Amadeus ni Sabre</div>
+      <h1>Terminal Estilo Amadeus + Impresión de Tickets</h1>
+      <p>Simulador educativo completo para Gestión de Viajes y Turismo: disponibilidad dinámica, cupos reales por clase, armado y validación de PNR, cotización <code>FXP</code>, emisión <code>TTP</code> e impresión de boleto electrónico de práctica (<code>IEP</code> / <code>IBP</code>).</p>
+    </section>
+
+    <div class="oasis-wave-divider" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+      </svg>
+    </div>
+
+    <section class="oasis-ama-content">
+      <div class="ama-guide-banner">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <h2>Cómo usar este simulador (usá flechas ↑/↓ para repetir comandos)</h2>
+          <button type="button" class="ama-btn green" id="btn-demo-flow">Probar ejemplo completo + Ticket</button>
+        </div>
+        <div class="ama-steps">
+          <div class="ama-step"><strong>1. Firmarte</strong>Entrá en entrenamiento.<code>JJ2001SC/SU</code></div>
+          <div class="ama-step"><strong>2. Disponibilidad</strong>Ruta y fecha real.<code>AN15MARCORMAD</code></div>
+          <div class="ama-step"><strong>3. Vender</strong>Descuenta cupo.<code>SS1Y1</code></div>
+          <div class="ama-step"><strong>4. PNR obligatorio</strong>Nombre, AP, TK, RF.<code>NM1PEREZ/JUAN</code></div>
+          <div class="ama-step"><strong>5. Cerrar y cotizar</strong>RLOC + tarifa/tasas.<code>ER</code> · <code>FXP</code></div>
+          <div class="ama-step"><strong>6. Emitir/Imprimir</strong>Boleto imprimible.<code>TTP</code> · <code>IEP</code></div>
+        </div>
+      </div>
+
+      <div class="ama-topbar">
+        <div>
+          <strong>Office ID:</strong> <span id="ama-office">CORXB26ES</span> ·
+          <strong>Sign:</strong> <span id="ama-sign">NO FIRMADO</span> ·
+          <strong>Modo:</strong> <span id="ama-mode">-</span>
+        </div>
+        <div class="ama-areas" id="ama-areas"></div>
+      </div>
+
+      <div class="ama-grid">
+        <div class="ama-card burgundy">
+          <div class="ama-screen" id="ama-screen"></div>
+          <form class="ama-cmd-row" id="ama-cmd-form">
+            <input type="text" id="ama-cmd-input" placeholder="Ej: JJ2001SC/SU | AN15MARCORMAD | SS1Y1 | FXP | TTP | IEP" autocomplete="off">
+            <button type="submit" class="ama-btn primary">Enter</button>
+          </form>
+          <div class="ama-quick" id="ama-quick"></div>
+        </div>
+
+        <aside class="ama-card">
+          <h3 style="margin:0 0 8px; color:var(--oasis-green-dark);">Estado PNR (Área <span id="ama-cur-area">A</span>)</h3>
+          <div class="ama-pnr-meta" id="ama-pnr-summary">Sin PNR activo.</div>
+          <div class="ama-quote" id="ama-quote-box">Tarifa base: USD 0 · Impuestos (28% sim.): USD 0 · <strong>Total: USD 0</strong></div>
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="ama-btn green" id="btn-er">ER (Cerrar)</button>
+            <button type="button" class="ama-btn primary" id="btn-ttp">TTP (Emitir Ticket)</button>
+            <button type="button" class="ama-btn ghost" id="btn-iep">IEP (Ver / Imprimir)</button>
+            <button type="button" class="ama-btn ghost" id="btn-ig">IG</button>
+          </div>
+          <strong style="font-size:0.81rem;">Historia del PNR (RH)</strong>
+          <div class="ama-history" id="ama-history">Sin movimientos.</div>
+        </aside>
+      </div>
+
+      <div class="ama-ref-grid">
+        <div class="ama-ref-card">
+          <strong>Impresión y emisión</strong><br>
+          <code>FXP</code> cotizar · <code>TTP</code> emitir boleto simulado · <code>IEP</code> itinerario extendido imprimible · <code>IBP</code> itinerario básico · <code>WRA/RT</code> vista impresión PNR.
+        </div>
+        <div class="ama-ref-card">
+          <strong>Rutas cargadas (dinámicas)</strong><br>
+          <code>CORMAD</code> · <code>CORAEP</code> · <code>CORLIM</code> · <code>CORGRU</code> · <code>BUEMIA</code> · <code>BUECDG</code>. Usá <code>AN15MARCORMAD</code> o filtrá aerolínea <code>/AIB</code>.
+        </div>
+        <div class="ama-ref-card">
+          <strong>Ayuda rápida</strong><br>
+          <code>HE</code> índice · <code>HE/</code> último comando · <code>HEPNR</code> · <code>DANMADRID</code> · <code>DNAIB</code> · <code>QT</code> colas · <code>XE1</code> cancelar · <code>RTXXXXXX</code> recuperar.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL BOLETO ELECTRÓNICO / ITINERARIO IMPRIMIBLE -->
+  <div class="tkt-backdrop" id="tkt-backdrop" role="dialog" aria-modal="true">
+    <div class="tkt-modal">
+      <button type="button" class="tkt-close" id="tkt-close" aria-label="Cerrar">×</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">Vista previa de boleto / itinerario</h3>
+        <button type="button" class="ama-btn green" id="tkt-print-btn">Imprimir / Guardar PDF</button>
+      </div>
+      <div class="tkt-paper" id="tkt-paper"></div>
+    </div>
+  </div>
+
+  <div id="oasis-footer-slot"></div>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      const AREAS = ["A", "B", "C", "D", "E", "F"];
+      const STORAGE_KEY = "oasis_amadeus_sim_full_v1";
+      const TAX_RATE = 0.28;
+
+      const DICT = {
+        cities: { MADRID: "MAD", MIAMI: "MIA", BUENOSAIRES: "BUE", CORDOBA: "COR", LIMA: "LIM", PARIS: "CDG", SAOPAULO: "GRU", ROMA: "FCO", TOKIO: "HND" },
+        airlines: { IBERIA: "IB", AEROLINEAS: "AR", LATAM: "LA", AMERICAN: "AA", AIRFRANCE: "AF", GOL: "G3" }
+      };
+
+      const FLIGHT_DB = [
+        { al: "IB", flt: "6844", from: "COR", to: "MAD", dep: "1710", arr: "1320+1", eqp: "359", baseUsd: 1300, stops: "1 escala (EZE)", seats: { Y: 9, B: 6, M: 4, Q: 2 } },
+        { al: "AR", flt: "1132", from: "COR", to: "MAD", dep: "1940", arr: "1605+1", eqp: "332", baseUsd: 1260, stops: "1 escala (EZE)", seats: { Y: 7, B: 5, M: 3, Q: 1 } },
+        { al: "AR", flt: "1525", from: "COR", to: "AEP", dep: "0815", arr: "0935",   eqp: "738", baseUsd: 140,  stops: "Non-stop",       seats: { Y: 9, B: 7, M: 5, K: 3 } },
+        { al: "LA", flt: "7561", from: "COR", to: "LIM", dep: "0630", arr: "0950",   eqp: "320", baseUsd: 720,  stops: "Non-stop",       seats: { Y: 8, B: 6, M: 4, H: 2 } },
+        { al: "G3", flt: "7410", from: "COR", to: "GRU", dep: "1120", arr: "1435",   eqp: "738", baseUsd: 500,  stops: "Non-stop",       seats: { Y: 8, B: 5, M: 3, Q: 2 } },
+        { al: "AA", flt: "922",  from: "BUE", to: "MIA", dep: "2040", arr: "0535+1", eqp: "777", baseUsd: 900,  stops: "Non-stop",       seats: { Y: 6, B: 4, M: 2, Q: 1 } },
+        { al: "AF", flt: "411",  from: "BUE", to: "CDG", dep: "1650", arr: "1105+1", eqp: "359", baseUsd: 1400, stops: "Non-stop",       seats: { Y: 7, B: 4, M: 2, L: 1 } }
+      ];
+
+      function emptyDraft() {
+        return { rloc: "", status: "BORRADOR", ticketNo: "", pax: [], segs: [], ap: [], tk: "", rf: "", ssr: [], osi: [], rm: [], seats: [], history: [] };
+      }
+      function emptyArea() { return { signedIn: false, sign: "", mode: "", draft: emptyDraft() }; }
+
+      let sim = {
+        office: "CORXB26ES",
+        activeArea: "A",
+        areas: Object.fromEntries(AREAS.map(a => [a, emptyArea()])),
+        savedPnrs: {},
+        queues: { "2": ["KL-CONF-01"], "3": ["OP-PASAPORTE"] },
+        lastAvail: [],
+        lastDate: "15MAR",
+        lastCmd: "HE",
+        cmdHistory: [],
+        cmdIdx: -1
+      };
+      try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (s && s.areas) sim = { ...sim, ...s }; } catch (_) {}
+
+      const screenEl = document.getElementById("ama-screen");
+      function print(t) { screenEl.textContent += (screenEl.textContent ? "\n" : "") + t; screenEl.scrollTop = screenEl.scrollHeight; }
+      function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sim)); } catch (_) {} }
+      function cur() { return sim.areas[sim.activeArea]; }
+      function randRloc() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; return Array.from({ length: 6 }, () => c[Math.floor(Math.random() * c.length)]).join(""); }
+
+      function calcQuote(d) {
+        const base = d.segs.reduce((a, s) => a + s.baseUsd * s.pax, 0);
+        const tax = Math.round(base * TAX_RATE);
+        return { base, tax, total: base + tax };
+      }
+
+      function renderTopbar() {
+        const a = cur();
+        document.getElementById("ama-office").textContent = sim.office;
+        document.getElementById("ama-sign").textContent = a.signedIn ? a.sign : "NO FIRMADO";
+        document.getElementById("ama-mode").textContent = a.signedIn ? a.mode : "-";
+        document.getElementById("ama-cur-area").textContent = sim.activeArea;
+        document.getElementById("ama-areas").innerHTML = AREAS.map(k => `<button type="button" class="ama-area-pill ${k === sim.activeArea ? "active" : ""}" data-area="${k}">${k} ${sim.areas[k].signedIn ? "●" : "○"}</button>`).join("");
+        document.querySelectorAll("[data-area]").forEach(b => b.addEventListener("click", () => { sim.activeArea = b.dataset.area; renderTopbar(); renderPnrPanel(); }));
+      }
+
+      function renderPnrPanel() {
+        const d = cur().draft;
+        const q = calcQuote(d);
+        document.getElementById("ama-pnr-summary").innerHTML = `
+          <div><strong>RLOC:</strong> ${d.rloc || "PENDIENTE"} · <strong>Estado:</strong> ${d.status}</div>
+          <div><strong>Ticket:</strong> ${d.ticketNo || "Sin emitir"}</div>
+          <div><strong>NM:</strong> ${d.pax.length ? d.pax.join(" | ") : "—"}</div>
+          <div><strong>SEG:</strong> ${d.segs.length ? d.segs.map((s, i) => `${i + 1}.${s.al}${s.flt} ${s.cls} ${s.date} ${s.from}${s.to} HK${s.pax}`).join(" / ") : "—"}</div>
+          <div><strong>AP:</strong> ${d.ap.join(", ") || "—"} · <strong>TK:</strong> ${d.tk || "—"} · <strong>RF:</strong> ${d.rf || "—"}</div>
+          <div><strong>SSR/OSI/RM:</strong> ${[...d.ssr, ...d.osi, ...d.rm].join(" | ") || "—"}</div>
+        `;
+        document.getElementById("ama-quote-box").innerHTML = `Tarifa base: USD ${q.base} · Impuestos (28% sim.): USD ${q.tax} · <strong>Total: USD ${q.total}</strong>`;
+        document.getElementById("ama-history").innerHTML = d.history.length ? d.history.map((h, i) => `<div>${i + 1}. ${h}</div>`).join("") : "Sin movimientos.";
+      }
+
+      function openTicketModal(mode) {
+        const d = cur().draft;
+        if (!d.segs.length) { print("ERR No hay segmentos para imprimir."); return; }
+        const q = calcQuote(d);
+        const now = new Date().toLocaleString("es-AR");
+        const isBasic = mode === "IBP";
+        document.getElementById("tkt-paper").innerHTML = `
+          <div class="tkt-head">
+            <div>
+              <div class="tkt-brand">CEFTA • OASIS — Boleto Electrónico (Práctica)</div>
+              <div style="font-size:0.8rem; color:#4b5563;">Simulador académico sin validez fiscal ni aérea · Office ID: ${sim.office}</div>
+            </div>
+            <div class="tkt-num">
+              <div>E-TKT: ${d.ticketNo || "BORRADOR (EMITIR CON TTP)"}</div>
+              <div>RLOC: ${d.rloc || "PENDIENTE"}</div>
+            </div>
+          </div>
+          <div style="font-size:0.86rem; margin-bottom:10px;">
+            <strong>Pasajero(s):</strong> ${d.pax.join(" · ") || "SIN NOMBRE"}<br>
+            <strong>Contacto:</strong> ${d.ap.join(", ") || "—"} · <strong>Emisión:</strong> ${now} · <strong>Firma:</strong> ${d.rf || "—"}
+          </div>
+          <table class="tkt-table">
+            <thead>
+              <tr><th>Vuelo</th><th>Ruta</th><th>Fecha</th><th>Horario</th><th>Clase / Pax</th><th>Estado</th>${isBasic ? "" : "<th>Equipo / Escalas</th>"}</tr>
+            </thead>
+            <tbody>
+              ${d.segs.map(s => `
+                <tr>
+                  <td><strong>${s.al} ${s.flt}</strong></td>
+                  <td>${s.from} → ${s.to}</td>
+                  <td>${s.date}</td>
+                  <td>${s.dep} - ${s.arr}</td>
+                  <td>${s.cls} / ${s.pax}</td>
+                  <td>${s.status || "HK"}</td>
+                  ${isBasic ? "" : `<td>${s.eqp} · ${s.stops}</td>`}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+          ${isBasic ? "" : `
+          <div style="font-size:0.84rem; margin-top:8px;">
+            <strong>Servicios especiales / notas:</strong> ${[...d.ssr, ...d.osi, ...d.rm, ...d.seats].join(" | ") || "Ninguno"}<br>
+            <strong>Equipaje ref. (simulado):</strong> 1 pieza carry-on (10 kg) + 1 despachada (23 kg) en cabina Económica.
+          </div>`}
+          <div style="margin-top:12px; font-size:0.9rem; background:#f7f7f8; padding:10px 12px; border-radius:8px;">
+            <strong>Tarifa base:</strong> USD ${q.base} &nbsp;|&nbsp; <strong>Impuestos y tasas (28% sim.):</strong> USD ${q.tax} &nbsp;|&nbsp; <strong>TOTAL: USD ${q.total}</strong>
+          </div>
+          <div class="tkt-barcode">
+            <span>DOCUMENTO EDUCATIVO • NO VÁLIDO PARA EMBARQUE</span>
+            <span class="tkt-bars">||| || ||| | |||| || |||</span>
+          </div>
+        `;
+        document.getElementById("tkt-backdrop").classList.add("open");
+      }
+
+      function closePnr(reopen) {
+        const d = cur().draft;
+        const missing = [];
+        if (!d.segs.length) missing.push("Itinerario (SS)");
+        if (!d.pax.length) missing.push("Nombre (NM)");
+        if (!d.ap.length) missing.push("Contacto (AP)");
+        if (!d.tk) missing.push("Ticket (TKOK/TKTL)");
+        if (!d.rf) missing.push("Firma (RF)");
+        if (missing.length) { print(`NEC FALTAN ELEMENTOS: ${missing.join(", ")}`); return false; }
+        if (!d.rloc) d.rloc = randRloc();
+        d.status = reopen ? "CERRADO (ER)" : "CERRADO (ET)";
+        d.history.push(`${reopen ? "ER" : "ET"} - ${d.rf} - RLOC ${d.rloc}`);
+        sim.savedPnrs[d.rloc] = JSON.parse(JSON.stringify(d));
+        persist();
+        print(`RP/${sim.office}  ${d.rloc}  ${d.status}`);
+        if (!reopen) cur().draft = emptyDraft();
+        renderPnrPanel();
+        return true;
+      }
+
+      function exec(raw) {
+        const cmd = raw.trim().toUpperCase();
+        if (!cmd) return;
+        sim.cmdHistory.push(cmd);
+        sim.cmdIdx = sim.cmdHistory.length;
+        print(`>${cmd}`);
+
+        if (cmd === "PV") { print(`OFFICE PROFILE ${sim.office}  CURRENCY USD  TICKET PRINTER VIRTUAL OK`); return; }
+        if (cmd === "JD") { print("AREAS: " + AREAS.map(k => `${k}:${sim.areas[k].signedIn ? sim.areas[k].sign : "FREE"}`).join("  ")); return; }
+        const signM = cmd.match(/^(JI|JJ)([A-F*])?([A-Z0-9]{4,8}\/[A-Z]{2})$/);
+        if (signM) {
+          const mode = signM[1] === "JJ" ? "ENTRENAMIENTO" : "PRODUCCION";
+          const areaSpec = signM[2] || sim.activeArea;
+          const targets = areaSpec === "*" ? AREAS : [areaSpec];
+          targets.forEach(k => { sim.areas[k].signedIn = true; sim.areas[k].sign = signM[3]; sim.areas[k].mode = mode; });
+          print(`SIGN IN OK (${mode}) - AREAS ${targets.join(",")}`);
+          renderTopbar(); persist(); return;
+        }
+        if (/^JM[A-F]$/.test(cmd) || /^JX[A-F]$/.test(cmd)) { sim.activeArea = cmd[2]; renderTopbar(); renderPnrPanel(); print(`AREA ${sim.activeArea}`); return; }
+        if (cmd === "JO") { cur().signedIn = false; renderTopbar(); print("SIGNED OUT"); return; }
+        if (cmd === "JO*") { AREAS.forEach(k => { sim.areas[k].signedIn = false; }); renderTopbar(); print("SIGNED OUT ALL"); return; }
+
+        if (!cur().signedIn) { print("SEC Firmate primero con JJ2001SC/SU"); return; }
+
+        if (cmd === "HE" || cmd === "HE/") { print("Comandos: AN15MARCORMAD | SS1Y1 | NM1PEREZ/JUAN | AP 3515550000 | TKOK | RF ALU | ER | FXP | TTP | IEP | IBP | WRA/RT | RH | QT"); return; }
+        if (cmd.startsWith("DAN")) { const k = cmd.slice(3).replace(/[^A-Z]/g, ""); print(`CITY ${k} = ${DICT.cities[k] || "XXX"}`); return; }
+        if (cmd.startsWith("DNA")) { const k = cmd.slice(3); print(`AIRLINE ${k} = ${DICT.airlines[k] || "XX"}`); return; }
+
+        // Disponibilidad dinámica AN/SN/TN
+        const anM = cmd.match(/^(AN|SN|TN)([0-9]{2}[A-Z]{3})?([A-Z]{3})([A-Z]{3})(?:\/A([A-Z]{2}))?/);
+        if (anM) {
+          const kind = anM[1];
+          const date = anM[2] || "15MAR";
+          const from = anM[3], to = anM[4], alFilter = anM[5] || "";
+          sim.lastDate = date;
+          const matches = FLIGHT_DB.filter(f => f.from === from && f.to === to && (!alFilter || f.al === alFilter));
+          sim.lastAvail = matches.length ? matches : FLIGHT_DB.slice(0, 3);
+          print(`** AMADEUS ${kind} ** ${from}${to}  ${date}`);
+          sim.lastAvail.forEach((f, idx) => {
+            const clsStr = Object.entries(f.seats).map(([c, n]) => `${c}${n > 0 ? n : "C"}`).join(" ");
+            print(`${idx + 1}  ${f.al} ${f.flt}  ${clsStr}  ${f.from} ${f.dep} ${f.to} ${f.arr}  ${f.eqp}  USD${f.baseUsd}`);
+          });
+          return;
+        }
+        if (/^DO[1-9]$/.test(cmd)) {
+          const f = sim.lastAvail[Number(cmd[2]) - 1] || FLIGHT_DB[0];
+          print(`FLIFO ${f.al}${f.flt} ${f.from}-${f.to} DEP ${f.dep} ARR ${f.arr} EQP ${f.eqp} ${f.stops}`);
+          return;
+        }
+
+        const d = cur().draft;
+        const ssM = cmd.match(/^SS([1-9])([A-Z])([1-9])$/);
+        if (ssM) {
+          const pax = Number(ssM[1]), cls = ssM[2], idx = Number(ssM[3]) - 1;
+          const f = sim.lastAvail[idx] || FLIGHT_DB[idx] || FLIGHT_DB[0];
+          const avail = f.seats[cls] ?? 0;
+          if (avail < pax) { print(`ERR Cupo insuficiente en clase ${cls} (${avail} disponibles).`); return; }
+          f.seats[cls] -= pax;
+          d.segs.push({ al: f.al, flt: f.flt, from: f.from, to: f.to, dep: f.dep, arr: f.arr, eqp: f.eqp, stops: f.stops, cls, pax, date: sim.lastDate, baseUsd: f.baseUsd, status: "HK" });
+          d.history.push(`SS ${f.al}${f.flt} ${cls} ${f.from}${f.to} HK${pax}`);
+          print(`HK ${f.al}${f.flt} ${cls} ${sim.lastDate} ${f.from}${f.to} ${pax} (cupo restante ${f.seats[cls]})`);
+          renderPnrPanel(); persist(); return;
+        }
+        if (cmd.startsWith("NM")) { d.pax.push(cmd.slice(2)); d.history.push(cmd); print(`NM OK: ${cmd.slice(2)}`); renderPnrPanel(); persist(); return; }
+        if (cmd.startsWith("AP")) { d.ap.push(cmd.slice(2).trim()); d.history.push(cmd); print(`AP OK`); renderPnrPanel(); persist(); return; }
+        if (/^TK(OK|TL|XL)/.test(cmd)) { d.tk = cmd; d.history.push(cmd); print(`TK OK: ${cmd}`); renderPnrPanel(); persist(); return; }
+        if (cmd.startsWith("RF")) { d.rf = cmd.slice(2).trim() || "ALU"; d.history.push(cmd); print(`RF OK: ${d.rf}`); renderPnrPanel(); persist(); return; }
+        if (cmd.startsWith("SR")) { d.ssr.push(cmd); d.history.push(cmd); print(`SSR OK`); renderPnrPanel(); persist(); return; }
+        if (cmd.startsWith("OS")) { d.osi.push(cmd); d.history.push(cmd); print(`OSI OK`); renderPnrPanel(); persist(); return; }
+        if (cmd.startsWith("RM") || cmd.startsWith("RC") || cmd.startsWith("RIR")) { d.rm.push(cmd); d.history.push(cmd); print(`REMARK OK`); renderPnrPanel(); persist(); return; }
+        if (cmd === "ER") { closePnr(true); return; }
+        if (cmd === "ET") { closePnr(false); return; }
+        if (cmd === "IG") { cur().draft = emptyDraft(); renderPnrPanel(); print("IGNORED"); return; }
+
+        if (cmd === "FXP") {
+          const q = calcQuote(d);
+          print(`FXP -> BASE USD ${q.base} + TAX(28%) USD ${q.tax} = TOTAL USD ${q.total}`);
+          return;
+        }
+        if (cmd === "TTP") {
+          if (!d.rloc && !closePnr(true)) return;
+          d.ticketNo = "999-" + String(Math.floor(1000000000 + Math.random() * 9000000000));
+          d.status = "EMITIDO (SIM)";
+          d.history.push(`TTP ${d.ticketNo}`);
+          persist(); renderPnrPanel();
+          print(`OK E-TICKET ${d.ticketNo} EMITIDO. Escribí IEP para ver/imprimir.`);
+          return;
+        }
+        if (cmd === "IEP" || cmd === "WRA/RT") { openTicketModal("IEP"); return; }
+        if (cmd === "IBP") { openTicketModal("IBP"); return; }
+        if (cmd.startsWith("XE")) { d.segs.pop(); d.history.push(cmd); renderPnrPanel(); print("ELEMENTO CANCELADO"); return; }
+        if (cmd === "XI") { d.segs = []; d.history.push("XI"); renderPnrPanel(); print("ITINERARIO CANCELADO"); return; }
+        if (cmd.startsWith("RT")) {
+          const key = cmd.slice(2).replace(/^\//, "");
+          const found = sim.savedPnrs[key] || Object.values(sim.savedPnrs).find(p => p.pax.some(x => x.includes(key)));
+          if (found) { cur().draft = JSON.parse(JSON.stringify(found)); renderPnrPanel(); print(`PNR ${found.rloc} RECUPERADO`); }
+          else print("NO PNR FOUND");
+          return;
+        }
+        if (cmd.startsWith("RH")) { print("HISTORIA:\n" + (d.history.join("\n") || "VACIA")); return; }
+        if (cmd === "QT" || cmd === "QTQ") { print("QUEUES: " + Object.entries(sim.queues).map(([q, a]) => `Q${q}(${a.length})`).join("  ")); return; }
+        print("ERR Comando no reconocido. Probá HE.");
+      }
+
+      const QUICK = ["JJ2001SC/SU", "AN15MARCORMAD", "SS1Y1", "NM1PEREZ/JUAN", "AP 3515550000", "TKOK", "RF ALU", "ER", "FXP", "TTP", "IEP", "IBP"];
+      document.getElementById("ama-quick").innerHTML = QUICK.map(c => `<button type="button" class="ama-chip" data-q="${c}">${c}</button>`).join("");
+      document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => exec(b.dataset.q)));
+
+      const cmdInput = document.getElementById("ama-cmd-input");
+      cmdInput.addEventListener("keydown", e => {
+        if (e.key === "ArrowUp" && sim.cmdHistory.length) {
+          e.preventDefault();
+          sim.cmdIdx = Math.max(0, sim.cmdIdx - 1);
+          cmdInput.value = sim.cmdHistory[sim.cmdIdx] || "";
+        } else if (e.key === "ArrowDown" && sim.cmdHistory.length) {
+          e.preventDefault();
+          sim.cmdIdx = Math.min(sim.cmdHistory.length, sim.cmdIdx + 1);
+          cmdInput.value = sim.cmdHistory[sim.cmdIdx] || "";
+        }
+      });
+
+      document.getElementById("ama-cmd-form").addEventListener("submit", e => {
+        e.preventDefault();
+        exec(cmdInput.value);
+        cmdInput.value = "";
+      });
+
+      document.getElementById("btn-er").addEventListener("click", () => exec("ER"));
+      document.getElementById("btn-ttp").addEventListener("click", () => exec("TTP"));
+      document.getElementById("btn-iep").addEventListener("click", () => exec("IEP"));
+      document.getElementById("btn-ig").addEventListener("click", () => exec("IG"));
+      document.getElementById("tkt-close").addEventListener("click", () => document.getElementById("tkt-backdrop").classList.remove("open"));
+      document.getElementById("tkt-print-btn").addEventListener("click", () => window.print());
+
+      document.getElementById("btn-demo-flow").addEventListener("click", () => {
+        ["JJ2001SC/SU", "AN15MARCORMAD", "SS1Y1", "NM1PEREZ/JUAN", "AP 3515550000", "TKOK", "RF ALU", "ER", "FXP", "TTP", "IEP"].forEach((c, i) => {
+          setTimeout(() => exec(c), i * 140);
+        });
+      });
+
+      renderTopbar();
+      renderPnrPanel();
+      print("OASIS-AMA listo. Probá 'Probar ejemplo completo + Ticket' para ver todo el flujo hasta la impresión.");
+    })();
+  </script>
+</body>
+</html>
