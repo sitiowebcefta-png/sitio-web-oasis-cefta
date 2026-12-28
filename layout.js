@@ -44,6 +44,7 @@
   const ESTATUTO_EDITORS = new Set([101, 102, 108]);
   const CALENDARIO_EDITORS = new Set([101, 102]);
   const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
+  const LINKTREE_URL = "links/links-redes.html";
 
   if (!document.getElementById("oasis-google-fonts")) {
     const fontLink = document.createElement("link");
@@ -872,7 +873,7 @@
                 <li><a href="portal-academico-y-apuntes.html"><span class="oasis-dd-ico" aria-hidden="true">📂</span><span class="oasis-dd-text"><strong>Banco de apuntes</strong><small>Bibliografía y programas</small></span></a></li>
                 <li><a href="biblioteca-del-centro.html"><span class="oasis-dd-ico" aria-hidden="true">📚</span><span class="oasis-dd-text"><strong>Biblioteca del Centro</strong><small>Préstamo de material físico</small></span></a></li>
                 <li><a href="colectivos.html"><span class="oasis-dd-ico" aria-hidden="true">🚏</span><span class="oasis-dd-text"><strong>Colectivos</strong><small>Líneas hacia la FTA</small></span></a></li>
-                <li id="oh-nav-linktree" style="display:none;"><a href="links/links-redes-html"><span class="oasis-dd-ico" aria-hidden="true">🔗</span><span class="oasis-dd-text"><strong>Linktree</strong><small>Solo Presidencia y Sec. General</small></span></a></li>
+                <li id="oh-nav-linktree" style="display:none;"><a href="links/links-redes.html"><span class="oasis-dd-ico" aria-hidden="true">🔗</span><span class="oasis-dd-text"><strong>Linktree</strong><small>Solo Presidencia y Sec. General</small></span></a></li>
               </ul>
             </li>
           </ul>
@@ -1147,11 +1148,17 @@
     return { slug, editor: null, eventName: null };
   }
 
+  function syncLinktreeHref() {
+    const link = document.querySelector("#oh-nav-linktree a[href]");
+    if (link) link.setAttribute("href", LINKTREE_URL);
+  }
+
   function updateExecVisibility(session) {
     const allowedExec = isExec(session);
     if (navLinktreeItem) {
       navLinktreeItem.style.display = allowedExec ? "" : "none";
     }
+    syncLinktreeHref();
   }
 
   function updateEditPageButton(session) {
