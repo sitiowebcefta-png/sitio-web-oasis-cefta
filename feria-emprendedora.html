@@ -56,7 +56,7 @@
     .oasis-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 11px 22px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
-      text-decoration: none; cursor: pointer; border: none;
+      text-decoration: none; cursor: pointer; border: none; font-family: inherit;
       transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
     .oasis-btn.emerald { background: var(--emerald); color: #fff; }
@@ -108,6 +108,7 @@
     .oasis-tab {
       padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
       background: #f9fafb; color: var(--muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      font-family: inherit;
     }
     .oasis-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
     .oasis-tab-panel {
@@ -162,7 +163,7 @@
     /* GUÍA SUSTENTABLE */
     .oasis-grid-3 {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px; margin-bottom: 34px;
+      gap: 16px;
     }
     .oasis-pillar {
       background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--emerald);
@@ -172,47 +173,73 @@
     .oasis-pillar h3 { font-size: 1.06rem; font-weight: 800; margin: 6px 0 8px; }
     .oasis-pillar p { font-size: 0.88rem; color: var(--muted); margin: 0; line-height: 1.5; }
 
-    /* PANEL INTERNO (CD / FERIA) */
-    .oasis-panel-box {
-      background: var(--surface); border: 2px solid var(--burgundy); border-radius: 20px;
-      padding: 26px; margin-bottom: 34px; box-shadow: 0 8px 24px rgba(122,14,25,0.08);
-      display: none;
-    }
-    .oasis-panel-box.visible { display: block; }
-    .oasis-panel-top {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 16px;
-    }
+    /* TABLA INSCRIPCIONES EN EDITOR */
     .oasis-table-wrap { overflow-x: auto; }
-    .oasis-table {
-      width: 100%; border-collapse: collapse; font-size: 0.86rem;
-    }
+    .oasis-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     .oasis-table th, .oasis-table td {
-      padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
+      padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
     }
     .oasis-table th { background: #f4f5f7; font-weight: 800; color: var(--text); white-space: nowrap; }
     .oasis-pill {
       display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 0.74rem; font-weight: 800; background: #eef1f4; color: var(--text);
+      font-size: 0.72rem; font-weight: 800; background: #eef1f4; color: var(--text);
     }
     .oasis-pill.aprobado { background: #dcfce7; color: #166534; }
     .oasis-pill.revision { background: #fef3c7; color: #92400e; }
     .oasis-pill.rechazado { background: #fee2e2; color: #991b1b; }
-    .oasis-actions-cell { display: flex; flex-direction: column; gap: 6px; min-width: 155px; }
+    .oasis-actions-cell { display: flex; flex-direction: column; gap: 6px; min-width: 150px; }
 
-    /* CIERRE */
-    .oasis-cta-banner {
-      background: linear-gradient(135deg, #1a1a1a 0%, #2d0d12 100%);
-      color: #fff; border-radius: 20px; padding: 32px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    /* MODAL EDITOR FLOTANTE */
+    .fe-ed-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .oasis-cta-banner h2 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 800; color: #fff; }
-    .oasis-cta-banner p { margin: 0; color: rgba(255,255,255,0.85); max-width: 600px; font-size: 0.94rem; line-height: 1.5; }
-    .oasis-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 230px; }
+    .fe-ed-backdrop.open { display: flex; }
+    .fe-ed-modal {
+      width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; background: #fff;
+      color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+      padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+    }
+    .fe-ed-close {
+      position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .fe-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+    .fe-ed-tag {
+      display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
+      border-radius: 999px; margin-bottom: 8px;
+    }
+    .fe-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .fe-ed-tab {
+      padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+      background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .fe-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+    .fe-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .fe-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .fe-ed-field label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .fe-ed-field input, .fe-ed-field select, .fe-ed-field textarea {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+      background: #fff; font-size: 0.9rem; color: var(--text); outline: none; font-family: inherit;
+    }
+    .fe-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fe-ed-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .fe-ed-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+    }
+    .fe-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+
+    #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
+      background: #0d6355 !important; border: 1.5px solid #094a40 !important;
+      color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
+    }
+    #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
     @media (max-width: 860px) {
-      .oasis-enroll-grid { grid-template-columns: 1fr; }
-      .oasis-form-grid { grid-template-columns: 1fr; }
+      .oasis-enroll-grid, .oasis-form-grid, .fe-ed-row2, .fe-ed-row3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -221,9 +248,9 @@
 
   <div class="oasis-feria-wrap">
     <section class="oasis-feria-hero">
-      <span class="oasis-feria-badge">🛍️ Economía Estudiantil • CEFTA OASIS 2026-2027</span>
-      <h1>Feria Emprendedora</h1>
-      <p class="lead">
+      <span class="oasis-feria-badge" id="fe-hero-badge">🛍️ Economía Estudiantil • CEFTA OASIS 2026-2027</span>
+      <h1 id="fe-hero-title">Feria Emprendedora</h1>
+      <p class="lead" id="fe-hero-lead">
         Espacio institucional para impulsar los proyectos de estudiantes trabajadores de la Facultad de Turismo y Ambiente (UPC), con stands gratuitos en campus y consumo responsable.
       </p>
       <div class="oasis-feria-cta">
@@ -243,18 +270,18 @@
       <div class="oasis-kpis">
         <div class="oasis-kpi">
           <span class="ico">🆓</span>
-          <strong>Stands gratuitos</strong>
-          <span>Sin canon para estudiantes de la FTA</span>
+          <strong id="kpi1-t">Stands gratuitos</strong>
+          <span id="kpi1-s">Sin canon para estudiantes de la FTA</span>
         </div>
         <div class="oasis-kpi">
           <span class="ico">🌿</span>
-          <strong>Bajo impacto ambiental</strong>
-          <span>Enfoque sustentable y comercio justo</span>
+          <strong id="kpi2-t">Bajo impacto ambiental</strong>
+          <span id="kpi2-s">Enfoque sustentable y comercio justo</span>
         </div>
         <div class="oasis-kpi">
           <span class="ico">📍</span>
-          <strong>Campus Norte</strong>
-          <span>Patios y pasillos de la facultad</span>
+          <strong id="kpi3-t">Campus Norte</strong>
+          <span id="kpi3-s">Patios y pasillos de la facultad</span>
         </div>
         <div class="oasis-kpi">
           <span class="ico">⏳</span>
@@ -263,16 +290,16 @@
         </div>
       </div>
 
-      <!-- CATÁLOGO PRÓXIMAMENTE (SIN FICTICIOS) -->
+      <!-- CATÁLOGO PRÓXIMAMENTE -->
       <section id="catalogo-feria" class="oasis-soon-box">
         <div class="oasis-soon-top">
           <div>
             <span class="oasis-sec-kicker">Directorio de feriantes</span>
-            <h2 class="oasis-sec-title" style="margin:0;">Catálogo digital: próximamente</h2>
+            <h2 class="oasis-sec-title" style="margin:0;" id="fe-cat-title">Catálogo digital: próximamente</h2>
           </div>
-          <span class="oasis-soon-pill">⏳ Convocatoria en preparación</span>
+          <span class="oasis-soon-pill" id="fe-cat-pill">⏳ Convocatoria en preparación</span>
         </div>
-        <p style="font-size:0.94rem;color:var(--muted);margin:0;line-height:1.55;">
+        <p id="fe-cat-desc" style="font-size:0.94rem;color:var(--muted);margin:0;line-height:1.55;">
           Todavía no publicamos un listado definitivo de stands para no mostrar datos ficticios. A medida que se inscriban y confirmen los proyectos de la próxima feria, vamos a cargar acá el directorio real.
         </p>
 
@@ -290,8 +317,8 @@
       <section id="inscripcion-feria" class="oasis-enroll-grid">
         <div class="oasis-card">
           <span class="oasis-sec-kicker">Participación libre</span>
-          <h2 class="oasis-sec-title">Preinscripción directa a la Feria</h2>
-          <p style="font-size:0.9rem;color:var(--muted);line-height:1.55;margin:0 0 14px;">
+          <h2 class="oasis-sec-title" id="fe-form-title">Preinscripción directa a la Feria</h2>
+          <p id="fe-form-desc" style="font-size:0.9rem;color:var(--muted);line-height:1.55;margin:0 0 14px;">
             Completá el formulario para postular tu emprendimiento sin salir del portal. Al enviar recibirás un código de seguimiento (<code>FERIA-...</code>).
           </p>
 
@@ -346,11 +373,8 @@
                 <span>Solicito asignación de tablón / espacio en campus</span>
               </label>
             </div>
-            <div class="oasis-field full" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <div class="oasis-field full">
               <button type="submit" id="feria-submit-btn" class="oasis-btn emerald">Enviar preinscripción</button>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn neutral small">
-                Planilla alternativa (Buzón FTA) ↗
-              </a>
             </div>
           </form>
           <div id="feria-feedback" class="oasis-feedback" role="status"></div>
@@ -369,40 +393,51 @@
         </div>
       </section>
 
-      <!-- BANDEJA INTERNA PARA COMISIÓN DIRECTIVA (101, 102, 104, 105) -->
-      <section id="oasis-feria-panel" class="oasis-panel-box" aria-label="Bandeja interna de inscripciones de la Feria">
-        <div class="oasis-panel-top">
-          <div>
-            <span class="oasis-sec-kicker">Gestión interna • Comisión Directiva</span>
-            <h2 class="oasis-sec-title" style="margin:0;">Bandeja de inscripciones de la Feria</h2>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="feria-refresh-btn" class="oasis-btn neutral small">Actualizar lista</button>
-            <button type="button" id="feria-logout-btn" class="oasis-btn ghost small" style="color:var(--burgundy);border-color:var(--burgundy);">Cerrar sesión</button>
-          </div>
+      <!-- GUÍA SUSTENTABLE -->
+      <div id="guia-sustentable" class="oasis-sec-head" style="margin-bottom:16px;">
+        <span class="oasis-sec-kicker">Identidad de la facultad</span>
+        <h2 class="oasis-sec-title" id="fe-guia-title">Criterios de consumo responsable</h2>
+      </div>
+
+      <div class="oasis-grid-3">
+        <article class="oasis-pillar">
+          <div style="font-size:1.5rem;">♻️</div>
+          <h3 id="p1-t">Menos descartables</h3>
+          <p id="p1-d">Priorizamos envases reutilizables, opciones biodegradables y reducción de residuos en cada jornada.</p>
+        </article>
+        <article class="oasis-pillar burgundy">
+          <div style="font-size:1.5rem;">🌱</div>
+          <h3 id="p2-t">Origen local</h3>
+          <p id="p2-d">Fomentamos insumos regionales y de estación, respetando las economías cercanas y el entorno.</p>
+        </article>
+        <article class="oasis-pillar">
+          <div style="font-size:1.5rem;">🤝</div>
+          <h3 id="p3-t">Comercio justo</h3>
+          <p id="p3-d">Impulsamos precios accesibles entre estudiantes que reconozcan el trabajo detrás de cada proyecto.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITOR FLOTANTE (VINCULADO AL LÁPIZ DEL LAYOUT) -->
+  <div class="fe-ed-backdrop" id="fe-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="fe-ed-heading">
+    <div class="fe-ed-modal">
+      <button type="button" class="fe-ed-close" id="fe-ed-close" aria-label="Cerrar editor">×</button>
+      <span class="fe-ed-tag">Gestión interna • Comisión Directiva</span>
+      <h3 id="fe-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Feria Emprendedora</h3>
+
+      <div class="fe-ed-tabs" id="fe-ed-tabs">
+        <button type="button" class="fe-ed-tab active" data-edtab="inscripciones">Inscripciones</button>
+        <button type="button" class="fe-ed-tab green" data-edtab="contenido">Hero, KPIs y Catálogo</button>
+        <button type="button" class="fe-ed-tab" data-edtab="criterios">Formulario y Criterios</button>
+      </div>
+
+      <!-- PESTAÑA 1: INSCRIPCIONES -->
+      <div id="fe-ed-pane-inscripciones">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+          <p style="margin:0; font-size:0.86rem; color:var(--muted);">Gestioná las preinscripciones enviadas desde la web usando tu sesión activa del layout.</p>
+          <button type="button" id="feria-refresh-btn" class="oasis-btn neutral small">Actualizar lista</button>
         </div>
-
-        <div id="feria-auth-box" class="oasis-form-grid" style="margin-bottom:14px;">
-          <div class="oasis-field">
-            <label for="feria-member-id">Perfil autorizado</label>
-            <select id="feria-member-id">
-              <option value="101">101 — Luciano Villarreal (Presidencia)</option>
-              <option value="102">102 — Florencia Salguero (Secretaría General)</option>
-              <option value="104">104 — Guillermo Sosa (Recreación y Cultura)</option>
-              <option value="105">105 — Giselle Echegaray (Ambiente)</option>
-            </select>
-          </div>
-          <div class="oasis-field">
-            <label for="feria-pin">PIN</label>
-            <div style="display:flex;gap:8px;">
-              <input id="feria-pin" type="password" autocomplete="current-password" placeholder="Ingresá tu PIN" />
-              <button type="button" id="feria-login-btn" class="oasis-btn emerald small">Ingresar</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="feria-panel-feedback" class="oasis-feedback" style="margin-bottom:12px;"></div>
-
         <div class="oasis-table-wrap">
           <table class="oasis-table">
             <thead>
@@ -416,50 +451,58 @@
               </tr>
             </thead>
             <tbody id="feria-tbody">
-              <tr><td colspan="6" style="color:var(--muted);">Ingresá con un perfil autorizado para ver las inscripciones.</td></tr>
+              <tr><td colspan="6" style="color:var(--muted);">Cargando inscripciones...</td></tr>
             </tbody>
           </table>
         </div>
-      </section>
-
-      <!-- GUÍA SUSTENTABLE -->
-      <div id="guia-sustentable" class="oasis-sec-head" style="margin-bottom:16px;">
-        <span class="oasis-sec-kicker">Identidad de la facultad</span>
-        <h2 class="oasis-sec-title">Criterios de consumo responsable</h2>
       </div>
 
-      <div class="oasis-grid-3">
-        <article class="oasis-pillar">
-          <div style="font-size:1.5rem;">♻️</div>
-          <h3>Menos descartables</h3>
-          <p>Priorizamos envases reutilizables, opciones biodegradables y reducción de residuos en cada jornada.</p>
-        </article>
-        <article class="oasis-pillar burgundy">
-          <div style="font-size:1.5rem;">🌱</div>
-          <h3>Origen local</h3>
-          <p>Fomentamos insumos regionales y de estación, respetando las economías cercanas y el entorno.</p>
-        </article>
-        <article class="oasis-pillar">
-          <div style="font-size:1.5rem;">🤝</div>
-          <h3>Comercio justo</h3>
-          <p>Impulsamos precios accesibles entre estudiantes que reconozcan el trabajo detrás de cada proyecto.</p>
-        </article>
+      <!-- PESTAÑA 2: HERO, KPIS Y CATÁLOGO -->
+      <div id="fe-ed-pane-contenido" style="display:none;">
+        <div class="fe-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text"></div>
+        <div class="fe-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text"></div>
+        <div class="fe-ed-field"><label for="ed-lead">Descripción del hero</label><textarea id="ed-lead" rows="2"></textarea></div>
+        <div class="fe-ed-row3">
+          <div class="fe-ed-field"><label for="ed-kpi1-t">KPI 1 Título</label><input id="ed-kpi1-t" type="text"></div>
+          <div class="fe-ed-field"><label for="ed-kpi2-t">KPI 2 Título</label><input id="ed-kpi2-t" type="text"></div>
+          <div class="fe-ed-field"><label for="ed-kpi3-t">KPI 3 Título</label><input id="ed-kpi3-t" type="text"></div>
+        </div>
+        <div class="fe-ed-row3">
+          <div class="fe-ed-field"><label for="ed-kpi1-s">KPI 1 Subtítulo</label><input id="ed-kpi1-s" type="text"></div>
+          <div class="fe-ed-field"><label for="ed-kpi2-s">KPI 2 Subtítulo</label><input id="ed-kpi2-s" type="text"></div>
+          <div class="fe-ed-field"><label for="ed-kpi3-s">KPI 3 Subtítulo</label><input id="ed-kpi3-s" type="text"></div>
+        </div>
+        <div class="fe-ed-row2">
+          <div class="fe-ed-field"><label for="ed-cat-title">Título catálogo</label><input id="ed-cat-title" type="text"></div>
+          <div class="fe-ed-field"><label for="ed-cat-pill">Etiqueta estado</label><input id="ed-cat-pill" type="text"></div>
+        </div>
+        <div class="fe-ed-field"><label for="ed-cat-desc">Descripción catálogo</label><textarea id="ed-cat-desc" rows="2"></textarea></div>
+        <div class="fe-ed-actions">
+          <button type="button" class="oasis-btn emerald" id="fe-save-contenido">Guardar cambios en Redis</button>
+        </div>
       </div>
 
-      <!-- CIERRE -->
-      <section class="oasis-cta-banner">
-        <div>
-          <h2>¿Consultas sobre fechas o fiscalización?</h2>
-          <p>Escribinos por el Buzón FTA o pasá por la oficina del Centro en Av. Cárcano 3590 (Córdoba).</p>
+      <!-- PESTAÑA 3: FORMULARIO Y CRITERIOS -->
+      <div id="fe-ed-pane-criterios" style="display:none;">
+        <div class="fe-ed-field"><label for="ed-form-title">Título formulario</label><input id="ed-form-title" type="text"></div>
+        <div class="fe-ed-field"><label for="ed-form-desc">Descripción formulario</label><textarea id="ed-form-desc" rows="2"></textarea></div>
+        <div class="fe-ed-field"><label for="ed-guia-title">Título sección Criterios</label><input id="ed-guia-title" type="text"></div>
+        <div class="fe-ed-row3">
+          <div class="fe-ed-field"><label for="ed-p1-t">Pilar 1 Título</label><input id="ed-p1-t" type="text"></div>
+          <div class="fe-ed-field"><label for="ed-p2-t">Pilar 2 Título</label><input id="ed-p2-t" type="text"></div>
+          <div class="fe-ed-field"><label for="ed-p3-t">Pilar 3 Título</label><input id="ed-p3-t" type="text"></div>
         </div>
-        <div class="oasis-cta-actions">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn white">Abrir Buzón FTA ↗</a>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="/bienestar-y-actividades" class="oasis-btn emerald" style="flex:1;padding:9px 14px;font-size:0.82rem;">Bienestar</a>
-            <a href="/secretar%C3%ADas" class="oasis-btn ghost" style="flex:1;padding:9px 14px;font-size:0.82rem;">Secretarías</a>
-          </div>
+        <div class="fe-ed-row3">
+          <div class="fe-ed-field"><label for="ed-p1-d">Pilar 1 Descripción</label><textarea id="ed-p1-d" rows="2"></textarea></div>
+          <div class="fe-ed-field"><label for="ed-p2-d">Pilar 2 Descripción</label><textarea id="ed-p2-d" rows="2"></textarea></div>
+          <div class="fe-ed-field"><label for="ed-p3-d">Pilar 3 Descripción</label><textarea id="ed-p3-d" rows="2"></textarea></div>
         </div>
-      </section>
+        <div class="fe-ed-actions">
+          <button type="button" class="oasis-btn emerald" id="fe-save-criterios">Guardar cambios en Redis</button>
+        </div>
+      </div>
+
+      <div class="fe-ed-msg" id="fe-ed-msg" role="status" aria-live="polite"></div>
     </div>
   </div>
 
@@ -468,11 +511,49 @@
 
   <script>
     (function () {
-      const API_URL = window.OASIS_PORTAL_API || "https://oasis-cefta-api.vercel.app/api/portal";
+      const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || window.OASIS_PORTAL_API || "https://oasis-cefta-api.vercel.app/api/portal";
       const ALLOWED_STAFF = new Set([101, 102, 104, 105]);
       const ESTADOS = ["Pendiente", "En revisión", "Aprobado", "Lista de espera", "Rechazado"];
 
-      // Tabs
+      const DEFAULT_CONTENT = {
+        badge: "🛍️ Economía Estudiantil • CEFTA OASIS 2026-2027",
+        title: "Feria Emprendedora",
+        lead: "Espacio institucional para impulsar los proyectos de estudiantes trabajadores de la Facultad de Turismo y Ambiente (UPC), con stands gratuitos en campus y consumo responsable.",
+        kpi1T: "Stands gratuitos", kpi1S: "Sin canon para estudiantes de la FTA",
+        kpi2T: "Bajo impacto ambiental", kpi2S: "Enfoque sustentable y comercio justo",
+        kpi3T: "Campus Norte", kpi3S: "Patios y pasillos de la facultad",
+        catTitle: "Catálogo digital: próximamente",
+        catPill: "⏳ Convocatoria en preparación",
+        catDesc: "Todavía no publicamos un listado definitivo de stands para no mostrar datos ficticios. A medida que se inscriban y confirmen los proyectos de la próxima feria, vamos a cargar acá el directorio real.",
+        formTitle: "Preinscripción directa a la Feria",
+        formDesc: "Completá el formulario para postular tu emprendimiento sin salir del portal. Al enviar recibirás un código de seguimiento (FERIA-...).",
+        guiaTitle: "Criterios de consumo responsable",
+        p1T: "Menos descartables", p1D: "Priorizamos envases reutilizables, opciones biodegradables y reducción de residuos en cada jornada.",
+        p2T: "Origen local", p2D: "Fomentamos insumos regionales y de estación, respetando las economías cercanas y el entorno.",
+        p3T: "Comercio justo", p3D: "Impulsamos precios accesibles entre estudiantes que reconozcan el trabajo detrás de cada proyecto."
+      };
+      let pageContent = { ...DEFAULT_CONTENT };
+
+      function applyContent() {
+        const map = {
+          "fe-hero-badge": pageContent.badge, "fe-hero-title": pageContent.title, "fe-hero-lead": pageContent.lead,
+          "kpi1-t": pageContent.kpi1T, "kpi1-s": pageContent.kpi1S,
+          "kpi2-t": pageContent.kpi2T, "kpi2-s": pageContent.kpi2S,
+          "kpi3-t": pageContent.kpi3T, "kpi3-s": pageContent.kpi3S,
+          "fe-cat-title": pageContent.catTitle, "fe-cat-pill": pageContent.catPill, "fe-cat-desc": pageContent.catDesc,
+          "fe-form-title": pageContent.formTitle, "fe-form-desc": pageContent.formDesc,
+          "fe-guia-title": pageContent.guiaTitle,
+          "p1-t": pageContent.p1T, "p1-d": pageContent.p1D,
+          "p2-t": pageContent.p2T, "p2-d": pageContent.p2D,
+          "p3-t": pageContent.p3T, "p3-d": pageContent.p3D
+        };
+        Object.entries(map).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el && val !== undefined) el.textContent = val;
+        });
+      }
+
+      // Tabs catálogo
       const msgs = {
         gastro: "Rubro previsto para la convocatoria: elaboraciones estudiantiles sujetas a pautas de higiene y sin descartables plásticos. Sin stands confirmados aún.",
         diseno: "Rubro previsto para la convocatoria: piezas artesanales y accesorios de bajo impacto. Sin stands confirmados aún.",
@@ -497,16 +578,24 @@
       }
       boxes.forEach(b => b.addEventListener("change", updateCheck));
 
-      // Resumen público GET ?module=feria
+      // Resumen público + contenido
       fetch(`${API_URL}?module=feria`)
         .then(r => r.json())
         .then(d => {
           if (!d || !d.ok) return;
-          const kpiEstado = document.getElementById("kpi-feria-estado");
-          const kpiSub = document.getElementById("kpi-feria-sub");
           if (d.totalInscriptos > 0) {
-            kpiEstado.textContent = `${d.totalInscriptos} preinscripción(es)`;
-            kpiSub.textContent = `${d.aprobados || 0} aprobada(s) • Convocatoria activa`;
+            document.getElementById("kpi-feria-estado").textContent = `${d.totalInscriptos} preinscripción(es)`;
+            document.getElementById("kpi-feria-sub").textContent = `${d.aprobados || 0} aprobada(s) • Convocatoria activa`;
+          }
+        })
+        .catch(() => {});
+
+      fetch(`${API_URL}?module=feria_content&_ts=${Date.now()}`, { cache: "no-store" })
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.ok && d.data && typeof d.data === "object") {
+            pageContent = { ...pageContent, ...d.data };
+            applyContent();
           }
         })
         .catch(() => {});
@@ -515,11 +604,6 @@
       const form = document.getElementById("feria-form");
       const submitBtn = document.getElementById("feria-submit-btn");
       const feedback = document.getElementById("feria-feedback");
-
-      function showFeedback(el, type, text) {
-        el.className = `oasis-feedback ${type}`;
-        el.textContent = text;
-      }
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -549,41 +633,30 @@
             body: JSON.stringify(payload)
           });
           const data = await res.json();
-          if (!res.ok || !data.ok) {
-            throw new Error(data.error || "No se pudo registrar la preinscripción.");
-          }
+          if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo registrar la preinscripción.");
           form.reset();
           document.getElementById("feria-tablon").checked = true;
-          showFeedback(
-            feedback,
-            "ok",
-            `Preinscripción recibida. Guardá tu código: ${data.ticketId}`
-          );
+          feedback.className = "oasis-feedback ok";
+          feedback.textContent = `Preinscripción recibida. Guardá tu código: ${data.ticketId}`;
         } catch (err) {
-          showFeedback(feedback, "err", err.message);
+          feedback.className = "oasis-feedback err";
+          feedback.textContent = err.message;
         } finally {
           submitBtn.disabled = false;
         }
       });
 
-      // Panel interno CD
-      const panelEl = document.getElementById("oasis-feria-panel");
-      const authBox = document.getElementById("feria-auth-box");
-      const memberSelect = document.getElementById("feria-member-id");
-      const pinInput = document.getElementById("feria-pin");
-      const loginBtn = document.getElementById("feria-login-btn");
-      const logoutBtn = document.getElementById("feria-logout-btn");
-      const refreshBtn = document.getElementById("feria-refresh-btn");
-      const panelFeedback = document.getElementById("feria-panel-feedback");
+      // --- EDITOR FLOTANTE (USA SESIÓN DEL LAYOUT) ---
+      const edBackdrop = document.getElementById("fe-editor-backdrop");
+      const edMsg = document.getElementById("fe-ed-msg");
       const tbody = document.getElementById("feria-tbody");
 
-      let sessionAuth = null;
-      try {
-        const saved = JSON.parse(sessionStorage.getItem("oasis_feria_auth") || "null");
-        if (saved && ALLOWED_STAFF.has(Number(saved.memberId)) && saved.pin) {
-          sessionAuth = saved;
-        }
-      } catch {}
+      function getAuth() {
+        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+        const memberId = Number(s?.member?.id || 0);
+        const pin = String(s?.pin || "");
+        return { ok: ALLOWED_STAFF.has(memberId) && Boolean(pin), memberId, pin };
+      }
 
       function escapeHtml(s) {
         return String(s || "").replace(/[&<>"']/g, (c) => ({
@@ -599,15 +672,12 @@
       }
 
       async function postAuth(payload) {
-        if (!sessionAuth) throw new Error("Sesión no iniciada.");
+        const auth = getAuth();
+        if (!auth.ok) throw new Error("Iniciá sesión desde el layout con un perfil autorizado.");
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            memberId: sessionAuth.memberId,
-            pin: sessionAuth.pin,
-            ...payload
-          })
+          body: JSON.stringify({ memberId: auth.memberId, pin: auth.pin, ...payload })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || "Error en la API.");
@@ -651,52 +721,114 @@
       }
 
       async function loadFeriaList() {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Cargando inscripciones...</td></tr>`;
         try {
           const data = await postAuth({ action: "list_feria" });
-          authBox.style.display = "none";
           renderRows(data.items || []);
         } catch (err) {
-          showFeedback(panelFeedback, "err", err.message);
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = err.message;
         }
       }
 
-      loginBtn.addEventListener("click", async () => {
-        const memberId = Number(memberSelect.value);
-        const pin = pinInput.value.trim();
-        if (!ALLOWED_STAFF.has(memberId)) {
-          showFeedback(panelFeedback, "err", "Ese perfil no tiene permisos para la Feria.");
-          return;
-        }
-        if (!pin) {
-          showFeedback(panelFeedback, "err", "Ingresá tu PIN.");
-          return;
-        }
-        sessionAuth = { memberId, pin };
-        try {
-          await postAuth({ action: "login" });
-          sessionStorage.setItem("oasis_feria_auth", JSON.stringify(sessionAuth));
-          pinInput.value = "";
-          panelFeedback.className = "oasis-feedback";
-          await loadFeriaList();
-        } catch (err) {
-          sessionAuth = null;
-          showFeedback(panelFeedback, "err", err.message);
-        }
-      });
+      function setEditorTab(tab) {
+        document.querySelectorAll("#fe-ed-tabs .fe-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
+        ["inscripciones", "contenido", "criterios"].forEach(k => {
+          document.getElementById(`fe-ed-pane-${k}`).style.display = tab === k ? "block" : "none";
+        });
+      }
 
-      logoutBtn.addEventListener("click", () => {
-        sessionAuth = null;
-        sessionStorage.removeItem("oasis_feria_auth");
-        authBox.style.display = "";
-        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Sesión cerrada.</td></tr>`;
-      });
+      function fillContentInputs() {
+        document.getElementById("ed-badge").value = pageContent.badge || "";
+        document.getElementById("ed-title").value = pageContent.title || "";
+        document.getElementById("ed-lead").value = pageContent.lead || "";
+        document.getElementById("ed-kpi1-t").value = pageContent.kpi1T || "";
+        document.getElementById("ed-kpi1-s").value = pageContent.kpi1S || "";
+        document.getElementById("ed-kpi2-t").value = pageContent.kpi2T || "";
+        document.getElementById("ed-kpi2-s").value = pageContent.kpi2S || "";
+        document.getElementById("ed-kpi3-t").value = pageContent.kpi3T || "";
+        document.getElementById("ed-kpi3-s").value = pageContent.kpi3S || "";
+        document.getElementById("ed-cat-title").value = pageContent.catTitle || "";
+        document.getElementById("ed-cat-pill").value = pageContent.catPill || "";
+        document.getElementById("ed-cat-desc").value = pageContent.catDesc || "";
+        document.getElementById("ed-form-title").value = pageContent.formTitle || "";
+        document.getElementById("ed-form-desc").value = pageContent.formDesc || "";
+        document.getElementById("ed-guia-title").value = pageContent.guiaTitle || "";
+        document.getElementById("ed-p1-t").value = pageContent.p1T || "";
+        document.getElementById("ed-p1-d").value = pageContent.p1D || "";
+        document.getElementById("ed-p2-t").value = pageContent.p2T || "";
+        document.getElementById("ed-p2-d").value = pageContent.p2D || "";
+        document.getElementById("ed-p3-t").value = pageContent.p3T || "";
+        document.getElementById("ed-p3-d").value = pageContent.p3D || "";
+      }
 
-      refreshBtn.addEventListener("click", () => {
-        if (!sessionAuth) {
-          showFeedback(panelFeedback, "err", "Primero ingresá con un perfil autorizado.");
+      function openEditor(tab = "inscripciones") {
+        const auth = getAuth();
+        if (!auth.ok) {
+          if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
           return;
         }
+        edMsg.textContent = "";
+        fillContentInputs();
+        setEditorTab(tab);
+        edBackdrop.classList.add("open");
         loadFeriaList();
+      }
+
+      async function saveContent(next, btnEl) {
+        if (btnEl) btnEl.disabled = true;
+        edMsg.style.color = "#374151";
+        edMsg.textContent = "Guardando en Redis...";
+        try {
+          const data = await postAuth({ action: "save_feria_content", data: next });
+          pageContent = { ...pageContent, ...(data.data || next) };
+          applyContent();
+          edMsg.style.color = "#0d6355";
+          edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+        } catch (err) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = err.message;
+        } finally {
+          if (btnEl) btnEl.disabled = false;
+        }
+      }
+
+      document.getElementById("fe-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+      edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+      document.querySelectorAll("#fe-ed-tabs .fe-ed-tab").forEach(b => b.addEventListener("click", () => setEditorTab(b.dataset.edtab)));
+      document.getElementById("feria-refresh-btn").addEventListener("click", loadFeriaList);
+
+      document.getElementById("fe-save-contenido").addEventListener("click", e => {
+        saveContent({
+          ...pageContent,
+          badge: document.getElementById("ed-badge").value.trim(),
+          title: document.getElementById("ed-title").value.trim(),
+          lead: document.getElementById("ed-lead").value.trim(),
+          kpi1T: document.getElementById("ed-kpi1-t").value.trim(),
+          kpi1S: document.getElementById("ed-kpi1-s").value.trim(),
+          kpi2T: document.getElementById("ed-kpi2-t").value.trim(),
+          kpi2S: document.getElementById("ed-kpi2-s").value.trim(),
+          kpi3T: document.getElementById("ed-kpi3-t").value.trim(),
+          kpi3S: document.getElementById("ed-kpi3-s").value.trim(),
+          catTitle: document.getElementById("ed-cat-title").value.trim(),
+          catPill: document.getElementById("ed-cat-pill").value.trim(),
+          catDesc: document.getElementById("ed-cat-desc").value.trim()
+        }, e.currentTarget);
+      });
+
+      document.getElementById("fe-save-criterios").addEventListener("click", e => {
+        saveContent({
+          ...pageContent,
+          formTitle: document.getElementById("ed-form-title").value.trim(),
+          formDesc: document.getElementById("ed-form-desc").value.trim(),
+          guiaTitle: document.getElementById("ed-guia-title").value.trim(),
+          p1T: document.getElementById("ed-p1-t").value.trim(),
+          p1D: document.getElementById("ed-p1-d").value.trim(),
+          p2T: document.getElementById("ed-p2-t").value.trim(),
+          p2D: document.getElementById("ed-p2-d").value.trim(),
+          p3T: document.getElementById("ed-p3-t").value.trim(),
+          p3D: document.getElementById("ed-p3-d").value.trim()
+        }, e.currentTarget);
       });
 
       tbody.addEventListener("click", async (e) => {
@@ -709,10 +841,12 @@
           const nota = tr.querySelector(".feria-nota-inp").value.trim();
           try {
             await postAuth({ action: "update_feria_status", id, status, nota });
-            showFeedback(panelFeedback, "ok", "Estado actualizado.");
+            edMsg.style.color = "#0d6355";
+            edMsg.textContent = "Estado actualizado.";
             await loadFeriaList();
           } catch (err) {
-            showFeedback(panelFeedback, "err", err.message);
+            edMsg.style.color = "#b91c1c";
+            edMsg.textContent = err.message;
           }
         }
 
@@ -720,34 +854,43 @@
           if (!confirm("¿Eliminar esta inscripción de la Feria?")) return;
           try {
             await postAuth({ action: "delete_feria", id });
-            showFeedback(panelFeedback, "ok", "Inscripción eliminada.");
+            edMsg.style.color = "#0d6355";
+            edMsg.textContent = "Inscripción eliminada.";
             await loadFeriaList();
           } catch (err) {
-            showFeedback(panelFeedback, "err", err.message);
+            edMsg.style.color = "#b91c1c";
+            edMsg.textContent = err.message;
           }
         }
       });
 
-      // Hook para botón ✏️ Editar del header (si layout.js lo consulta)
-      window.OASIS_FERIA_PANEL = {
-        open(scroll = true) {
-          panelEl.classList.add("visible");
-          if (scroll) panelEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          if (sessionAuth) loadFeriaList();
-        },
-        toggle() {
-          const isOpen = panelEl.classList.toggle("visible");
-          if (isOpen) {
-            panelEl.scrollIntoView({ behavior: "smooth", block: "start" });
-            if (sessionAuth) loadFeriaList();
-          }
-        }
-      };
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
+      });
 
-      if (sessionAuth) {
-        panelEl.classList.add("visible");
-        loadFeriaList();
+      window.OASIS_FERIA_PANEL = { open: () => openEditor("inscripciones"), toggle: () => openEditor("inscripciones") };
+      window.addEventListener("oasis:open-feria-editor", () => openEditor("inscripciones"));
+
+      function ensureEditButton(session) {
+        const btn = document.getElementById("oh-btn-edit-page");
+        if (!btn) return;
+        const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+        const id = Number(s?.member?.id || 0);
+        btn.style.display = ALLOWED_STAFF.has(id) ? "inline-flex" : "none";
+        if (!btn.dataset.feBound) {
+          btn.dataset.feBound = "1";
+          btn.addEventListener("click", () => openEditor("inscripciones"));
+        }
       }
+
+      if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+        window.oasisCD.onSessionChange(ensureEditButton);
+      } else {
+        window.addEventListener("oasis:session-change", e => ensureEditButton(e.detail));
+        window.addEventListener("load", () => ensureEditButton());
+      }
+
+      applyContent();
     })();
   </script>
 </body>
