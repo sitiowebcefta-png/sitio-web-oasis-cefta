@@ -5,6 +5,9 @@
     --burgundy-dark: #5c0912;
     --emerald: #0d6355;
     --emerald-dark: #094a3f;
+    --blue: #1d4ed8;
+    --indigo: #4338ca;
+    --amber: #b45309;
     --bg: #f7f7f8;
     --surface: #ffffff;
     --border: #e3e5e9;
@@ -48,6 +51,17 @@
 
   .oasis-asis-main { max-width: 1160px; margin: 0 auto; padding: 26px 24px 72px; text-align: left; }
 
+  /* BARRA EN VIVO */
+  .ca-live-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 20px; font-size: 0.82rem; font-weight: 600;
+  }
+  .ca-live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); display: inline-block; margin-right: 6px;
+  }
+
   .oasis-asis-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
 
   .oasis-panel {
@@ -79,8 +93,8 @@
   }
   .oasis-counter-label { flex: 1; font-size: 0.9rem; font-weight: 700; }
   .oasis-counter-btn {
-    width: 36px; height: 36px; border-radius: 10px; border: 1px solid #d1d5db;
-    background: #fff; color: var(--text); font-size: 1.2rem; font-weight: 800; cursor: pointer;
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid #cbd5e1;
+    background: #e2e8f0; color: var(--text); font-size: 1.2rem; font-weight: 800; cursor: pointer;
   }
   .oasis-counter-btn.plus { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
   .oasis-counter-val { min-width: 38px; text-align: center; font-size: 1.15rem; font-weight: 800; }
@@ -91,6 +105,13 @@
     font-family: inherit; transition: background 0.15s ease, transform 0.15s ease;
   }
   .oasis-btn:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+  .oasis-btn.auto-width { width: auto; }
+  .oasis-btn.blue { background: var(--blue); color: #fff; }
+  .oasis-btn.blue:hover { background: #1e40af; }
+  .oasis-btn.amber { background: #d97706; color: #fff; }
+  .oasis-btn.amber:hover { background: var(--amber); }
+  .oasis-btn.indigo { background: var(--indigo); color: #fff; }
+  .oasis-btn.indigo:hover { background: #3730a3; }
 
   /* RESULTADO */
   .oasis-pct-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
@@ -129,36 +150,67 @@
 
   /* MODAL EDITOR FLOTANTE (101 Y 102) */
   .ca-ed-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .ca-ed-backdrop.open { display: flex; }
   .ca-ed-modal {
-    width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto; background: #fff;
-    color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+    width: 100%; max-width: 860px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--text); border-radius: 20px; border-top: 6px solid var(--burgundy);
     padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
   .ca-ed-close {
-    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid #991b1b; background: #fee2e2; color: #991b1b; font-size: 1.2rem; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
-  .ca-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .ca-ed-close:hover { background: #dc2626; color: #fff; }
+  .ca-ed-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding-right: 48px; margin-bottom: 10px;
+  }
   .ca-ed-tag {
-    display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
-    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-    border-radius: 999px; margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px; background: var(--burgundy); color: #fff;
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 999px;
+  }
+  .ca-ed-sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; border: 1px solid #93c5fd;
+    color: #1e3a8a; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  }
+  .ca-ed-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px;
+  }
+  .ca-ed-tab {
+    padding: 10px 14px; border-radius: 12px; border: 1.5px solid transparent;
+    font-size: 0.85rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+  }
+  .ca-ed-tab[data-edtab="hero"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .ca-ed-tab[data-edtab="hero"].active { background: #b45309; color: #fff; border-color: #92400e; }
+  .ca-ed-tab[data-edtab="umbrales"] { background: #d1fae5; color: #065f46; border-color: #10b981; }
+  .ca-ed-tab[data-edtab="umbrales"].active { background: #0d6355; color: #fff; border-color: #064e3b; }
+  .ca-ed-tab[data-edtab="panel"] { background: #e0e7ff; color: #3730a3; border-color: #6366f1; }
+  .ca-ed-tab[data-edtab="panel"].active { background: #4338ca; color: #fff; border-color: #312e81; }
+
+  .ca-ed-panel-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 14px;
   }
   .ca-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
   .ca-ed-field label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .ca-ed-field input, .ca-ed-field textarea {
-    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
     background: #fff; font-size: 0.9rem; color: var(--text); outline: none; font-family: inherit;
   }
   .ca-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .ca-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
-  .ca-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+  .ca-ed-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
+  }
+  .ca-ed-msg {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    font-size: 0.86rem; font-weight: 700; min-height: 20px;
+  }
 
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
     background: #0d6355 !important; border: 1.5px solid #094a40 !important;
@@ -167,7 +219,7 @@
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
   @media (max-width: 840px) {
-    .oasis-asis-grid, .oasis-row-2, .oasis-stats-grid, .ca-ed-row2 { grid-template-columns: 1fr; }
+    .oasis-asis-grid, .oasis-row-2, .oasis-stats-grid, .ca-ed-row2, .ca-ed-tabs { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -187,6 +239,11 @@
   </div>
 
   <section class="oasis-asis-main">
+    <div class="ca-live-strip" id="ca-live-strip">
+      <div><span class="ca-live-dot"></span><strong id="ca-live-status">Sincronizado en vivo con el portal</strong></div>
+      <div id="ca-live-meta">v0 • Esperando actualización</div>
+    </div>
+
     <div class="oasis-asis-grid">
       <div class="oasis-panel">
         <h2 id="ca-form-heading">Datos de la materia</h2>
@@ -276,30 +333,55 @@
 <div class="ca-ed-backdrop" id="ca-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="ca-ed-heading">
   <div class="ca-ed-modal">
     <button type="button" class="ca-ed-close" id="ca-ed-close" aria-label="Cerrar editor">×</button>
-    <span class="ca-ed-tag">Presidencia &amp; Sec. General</span>
-    <h3 id="ca-ed-heading" style="margin:0 0 12px; font-size:1.3rem; font-weight:800;">Editor — Calculadora de Asistencia</h3>
-
-    <div class="ca-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text"></div>
-    <div class="ca-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text"></div>
-    <div class="ca-ed-field"><label for="ed-lead">Descripción (admite &lt;strong&gt;)</label><textarea id="ed-lead" rows="2"></textarea></div>
-
-    <div class="ca-ed-row2">
-      <div class="ca-ed-field"><label for="ed-reg-pct">% Regularidad</label><input id="ed-reg-pct" type="number" min="1" max="100"></div>
-      <div class="ca-ed-field"><label for="ed-promo-pct">% Promoción</label><input id="ed-promo-pct" type="number" min="1" max="100"></div>
+    <div class="ca-ed-top">
+      <div>
+        <span class="ca-ed-tag">Presidencia &amp; Sec. General • Live Portal</span>
+        <h3 id="ca-ed-heading" style="margin:6px 0 0; font-size:1.3rem; font-weight:800;">Editor — Calculadora de Asistencia</h3>
+      </div>
+      <span class="ca-ed-sync-pill" id="ca-ed-sync-pill">Sync v0</span>
     </div>
 
-    <div class="ca-ed-row2">
-      <div class="ca-ed-field"><label for="ed-form-h">Título panel izquierdo</label><input id="ed-form-h" type="text"></div>
-      <div class="ca-ed-field"><label for="ed-res-h">Título panel derecho</label><input id="ed-res-h" type="text"></div>
+    <div class="ca-ed-tabs" id="ca-ed-tabs">
+      <button type="button" class="ca-ed-tab active" data-edtab="hero">1. Hero y Encabezado</button>
+      <button type="button" class="ca-ed-tab" data-edtab="umbrales">2. Porcentajes y Umbrales</button>
+      <button type="button" class="ca-ed-tab" data-edtab="panel">3. Panel y Nota</button>
     </div>
 
-    <div class="ca-ed-field"><label for="ed-copy-btn">Texto botón copiar</label><input id="ed-copy-btn" type="text"></div>
-    <div class="ca-ed-field"><label for="ed-note">Nota de transparencia (admite HTML)</label><textarea id="ed-note" rows="3"></textarea></div>
-
-    <div class="ca-ed-actions">
-      <button type="button" class="oasis-btn" id="ca-save-btn">Guardar cambios en Redis</button>
+    <div id="ca-ed-pane-hero" class="ca-ed-panel-box">
+      <div class="ca-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text"></div>
+      <div class="ca-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text"></div>
+      <div class="ca-ed-field"><label for="ed-lead">Descripción (admite &lt;strong&gt;)</label><textarea id="ed-lead" rows="2"></textarea></div>
+      <div class="ca-ed-actions">
+        <button type="button" class="oasis-btn auto-width amber" id="ca-save-hero">Publicar Hero en vivo</button>
+        <button type="button" class="oasis-btn auto-width blue" id="ca-reload-hero">Actualizar desde nube</button>
+      </div>
     </div>
-    <div class="ca-ed-msg" id="ca-ed-msg" role="status" aria-live="polite"></div>
+
+    <div id="ca-ed-pane-umbrales" class="ca-ed-panel-box" style="display:none;">
+      <div class="ca-ed-row2">
+        <div class="ca-ed-field"><label for="ed-reg-pct">% Regularidad</label><input id="ed-reg-pct" type="number" min="1" max="99"></div>
+        <div class="ca-ed-field"><label for="ed-promo-pct">% Promoción</label><input id="ed-promo-pct" type="number" min="2" max="100"></div>
+      </div>
+      <div class="ca-ed-actions">
+        <button type="button" class="oasis-btn auto-width" id="ca-save-umbrales">Publicar umbrales en vivo</button>
+        <button type="button" class="oasis-btn auto-width blue" id="ca-reload-umbrales">Actualizar desde nube</button>
+      </div>
+    </div>
+
+    <div id="ca-ed-pane-panel" class="ca-ed-panel-box" style="display:none;">
+      <div class="ca-ed-row2">
+        <div class="ca-ed-field"><label for="ed-form-h">Título panel izquierdo</label><input id="ed-form-h" type="text"></div>
+        <div class="ca-ed-field"><label for="ed-res-h">Título panel derecho</label><input id="ed-res-h" type="text"></div>
+      </div>
+      <div class="ca-ed-field"><label for="ed-copy-btn">Texto botón copiar</label><input id="ed-copy-btn" type="text"></div>
+      <div class="ca-ed-field"><label for="ed-note">Nota de transparencia (admite HTML)</label><textarea id="ed-note" rows="3"></textarea></div>
+      <div class="ca-ed-actions">
+        <button type="button" class="oasis-btn auto-width indigo" id="ca-save-panel">Publicar panel en vivo</button>
+        <button type="button" class="oasis-btn auto-width blue" id="ca-reload-panel">Actualizar desde nube</button>
+      </div>
+    </div>
+
+    <div class="ca-ed-msg" id="ca-ed-msg" role="status" aria-live="polite">Listo para sincronizar con el portal.</div>
   </div>
 </div>
 
@@ -307,8 +389,11 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
+    const SYNC_CHANNEL_NAME = "oasis-calculadora-live-sync";
+    const POLL_MS = 12000;
 
     const DEFAULT_CFG = {
+      version: 0,
       badge: "OASIS • Herramienta académica",
       title: "Calculadora de asistencia",
       lead: "Controlá tus faltas al instante según los criterios habituales de la FTA: <strong>65% de asistencia</strong> para regularizar y <strong>75% de asistencia</strong> para promocionar.",
@@ -317,9 +402,14 @@
       formHeading: "Datos de la materia",
       resHeading: "Tu estado actual",
       copyBtnText: "Copiar resumen de la materia",
-      note: '<strong>Nota de transparencia:</strong> El cálculo es orientativo; verificá siempre tu condición oficial con cada cátedra. Podés consultar novedades en <a href="biblioteca-del-centro.html">Biblioteca del Centro</a> o escribirnos por <a href="buzon-fta.html">Buzón FTA</a>.'
+      note: '<strong>Nota de transparencia:</strong> El cálculo es orientativo; verificá siempre tu condición oficial con cada cátedra. Podés consultar novedades en <a href="biblioteca-del-centro.html">Biblioteca del Centro</a> o escribirnos por <a href="buzon-fta.html">Buzón FTA</a>.',
+      updatedBy: null,
+      updatedAt: null
     };
     let cfg = { ...DEFAULT_CFG };
+    let lastSyncedVersion = -1;
+    let lastSyncedUpdatedAt = "";
+    let syncChannel = null;
 
     const nameEl = document.getElementById("oa-name");
     const typeEl = document.getElementById("oa-type");
@@ -338,6 +428,22 @@
     const copyBtn = document.getElementById("oa-copy-btn");
 
     let absences = 0;
+
+    function formatDateAr(iso) {
+      if (!iso) return "sin fecha";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function updateLiveStrip(stateText = "Sincronizado en vivo con el portal") {
+      const v = Number(cfg.version) || 0;
+      const by = cfg.updatedBy ? ` • ${cfg.updatedBy}` : "";
+      const at = cfg.updatedAt ? ` • ${formatDateAr(cfg.updatedAt)}` : "";
+      document.getElementById("ca-live-status").textContent = stateText;
+      document.getElementById("ca-live-meta").textContent = `v${v}${by}${at}`;
+      document.getElementById("ca-ed-sync-pill").textContent = `Sync v${v}`;
+    }
 
     function applyConfig() {
       const regPct = Math.max(1, Math.min(99, Number(cfg.regPct) || 65));
@@ -431,16 +537,42 @@
       });
     });
 
-    // Carga remota Redis
-    fetch(`${API_URL}?module=calculadora&_ts=${Date.now()}`, { cache: "no-store" })
-      .then(r => r.json())
-      .then(d => {
-        if (d && d.ok && d.data && typeof d.data === "object") {
-          cfg = { ...cfg, ...d.data };
-          applyConfig();
+    function applyServerConfig(json, forceRender = false) {
+      const incoming = json?.data;
+      if (!incoming || typeof incoming !== "object") return false;
+      const ver = Number(json.version ?? incoming.version ?? 0);
+      const upd = String(json.updatedAt ?? incoming.updatedAt ?? "");
+      const changed = forceRender || ver !== lastSyncedVersion || upd !== lastSyncedUpdatedAt;
+      if (!changed) return false;
+
+      cfg = {
+        ...cfg,
+        ...incoming,
+        version: ver,
+        updatedAt: upd || cfg.updatedAt,
+        updatedBy: incoming.updatedBy || cfg.updatedBy
+      };
+      lastSyncedVersion = ver;
+      lastSyncedUpdatedAt = upd;
+      applyConfig();
+      updateLiveStrip("En vivo • Sincronizado con portal");
+      if (document.getElementById("ca-editor-backdrop").classList.contains("open")) {
+        fillEditorInputs();
+      }
+      return true;
+    }
+
+    async function loadConfig(forceRender = false) {
+      try {
+        const res = await fetch(`${API_URL}?module=calculadora&_ts=${Date.now()}`, { cache: "no-store" });
+        const d = await res.json();
+        if (res.ok && d && d.ok) {
+          applyServerConfig(d, forceRender);
         }
-      })
-      .catch(() => {});
+      } catch (_) {
+        updateLiveStrip("Reconectando con portal...");
+      }
+    }
 
     // --- EDITOR FLOTANTE (101 Y 102) ---
     const edBackdrop = document.getElementById("ca-editor-backdrop");
@@ -453,13 +585,14 @@
       return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
     }
 
-    function openEditor() {
-      const auth = getAuth();
-      if (!auth.ok) {
-        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
-        return;
-      }
-      edMsg.textContent = "";
+    function setTab(tab) {
+      document.querySelectorAll("#ca-ed-tabs .ca-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
+      ["hero", "umbrales", "panel"].forEach(k => {
+        document.getElementById(`ca-ed-pane-${k}`).style.display = tab === k ? "block" : "none";
+      });
+    }
+
+    function fillEditorInputs() {
       document.getElementById("ed-badge").value = cfg.badge || "";
       document.getElementById("ed-title").value = cfg.title || "";
       document.getElementById("ed-lead").value = cfg.lead || "";
@@ -469,31 +602,39 @@
       document.getElementById("ed-res-h").value = cfg.resHeading || "";
       document.getElementById("ed-copy-btn").value = cfg.copyBtnText || "";
       document.getElementById("ed-note").value = cfg.note || "";
+    }
+
+    function openEditor(tab = "hero") {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      edMsg.textContent = "Conectado al portal en vivo.";
+      fillEditorInputs();
+      setTab(tab);
       edBackdrop.classList.add("open");
     }
 
-    document.getElementById("ca-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
-    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+    function notifyLivePortalChange() {
+      const detail = {
+        module: "calculadora",
+        version: cfg.version,
+        updatedAt: cfg.updatedAt,
+        updatedBy: cfg.updatedBy
+      };
+      window.dispatchEvent(new CustomEvent("oasis:portal-live-update", { detail }));
+      if (syncChannel) {
+        try { syncChannel.postMessage(detail); } catch (_) {}
+      }
+    }
 
-    document.getElementById("ca-save-btn").addEventListener("click", async e => {
+    async function saveConfig(nextData, btnEl, sectionName = "cambios") {
       const auth = getAuth();
       if (!auth.ok) return;
-      const btn = e.currentTarget;
-      btn.disabled = true;
-      edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando en Redis...";
-
-      const nextData = {
-        badge: document.getElementById("ed-badge").value.trim(),
-        title: document.getElementById("ed-title").value.trim(),
-        lead: document.getElementById("ed-lead").value.trim(),
-        regPct: Number(document.getElementById("ed-reg-pct").value) || 65,
-        promoPct: Number(document.getElementById("ed-promo-pct").value) || 75,
-        formHeading: document.getElementById("ed-form-h").value.trim(),
-        resHeading: document.getElementById("ed-res-h").value.trim(),
-        copyBtnText: document.getElementById("ed-copy-btn").value.trim(),
-        note: document.getElementById("ed-note").value.trim()
-      };
+      if (btnEl) btnEl.disabled = true;
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = `Publicando ${sectionName} en el portal...`;
 
       try {
         const res = await fetch(API_URL, {
@@ -503,28 +644,69 @@
         });
         const json = await res.json();
         if (!res.ok || !json.ok) {
-          edMsg.style.color = "#b91c1c";
+          edMsg.style.color = "#991b1b";
           edMsg.textContent = json.error || "Error al guardar.";
           return;
         }
-        cfg = { ...cfg, ...(json.data || nextData) };
-        applyConfig();
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+        applyServerConfig({ ...json, data: json.data || nextData }, true);
+        notifyLivePortalChange();
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `¡Publicado en vivo (v${cfg.version})! Visible en todos los dispositivos.`;
       } catch (_) {
-        edMsg.style.color = "#b91c1c";
+        edMsg.style.color = "#991b1b";
         edMsg.textContent = "Error de red al guardar en Redis.";
       } finally {
-        btn.disabled = false;
+        if (btnEl) btnEl.disabled = false;
       }
+    }
+
+    document.getElementById("ca-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+    document.querySelectorAll("#ca-ed-tabs .ca-ed-tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.edtab)));
+
+    document.getElementById("ca-save-hero").addEventListener("click", e => {
+      saveConfig({
+        ...cfg,
+        badge: document.getElementById("ed-badge").value.trim(),
+        title: document.getElementById("ed-title").value.trim(),
+        lead: document.getElementById("ed-lead").value.trim()
+      }, e.currentTarget, "Hero y Encabezado");
+    });
+
+    document.getElementById("ca-save-umbrales").addEventListener("click", e => {
+      const regPct = Math.max(1, Math.min(99, Number(document.getElementById("ed-reg-pct").value) || 65));
+      const promoPct = Math.max(regPct + 1, Math.min(100, Number(document.getElementById("ed-promo-pct").value) || 75));
+      saveConfig({ ...cfg, regPct, promoPct }, e.currentTarget, "Porcentajes y Umbrales");
+    });
+
+    document.getElementById("ca-save-panel").addEventListener("click", e => {
+      saveConfig({
+        ...cfg,
+        formHeading: document.getElementById("ed-form-h").value.trim(),
+        resHeading: document.getElementById("ed-res-h").value.trim(),
+        copyBtnText: document.getElementById("ed-copy-btn").value.trim(),
+        note: document.getElementById("ed-note").value.trim()
+      }, e.currentTarget, "Panel y Nota");
+    });
+
+    ["ca-reload-hero", "ca-reload-umbrales", "ca-reload-panel"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = "Consultando última versión en el portal...";
+        await loadConfig(true);
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `Sincronizado con la nube (v${cfg.version}).`;
+      });
     });
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
     });
 
-    window.OASIS_CALCULADORA_EDITOR = { open: openEditor };
-    window.addEventListener("oasis:open-calculadora-editor", openEditor);
+    window.OASIS_CALCULADORA_EDITOR = { open: openEditor, reload: () => loadConfig(true) };
+    window.addEventListener("oasis:open-calculadora-editor", () => openEditor("hero"));
 
     function ensureEditButton(session) {
       const btn = document.getElementById("oh-btn-edit-page");
@@ -534,7 +716,7 @@
       btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
       if (!btn.dataset.caBound) {
         btn.dataset.caBound = "1";
-        btn.addEventListener("click", openEditor);
+        btn.addEventListener("click", () => openEditor("hero"));
       }
     }
 
@@ -545,7 +727,24 @@
       window.addEventListener("load", () => ensureEditButton());
     }
 
+    if ("BroadcastChannel" in window) {
+      syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+      syncChannel.onmessage = ev => {
+        if (ev?.data?.module === "calculadora") loadConfig(false);
+      };
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") loadConfig(false);
+    }, POLL_MS);
+    window.addEventListener("focus", () => loadConfig(false));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadConfig(false);
+    });
+
     applyConfig();
+    updateLiveStrip("Conectando con portal...");
+    loadConfig(true);
   })();
 </script>
 <div id="oasis-footer-slot"></div>
