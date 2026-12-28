@@ -5,6 +5,9 @@
     --oasis-burgundy-dark: #5c0912;
     --oasis-green: #0d6355;
     --oasis-green-dark: #094a40;
+    --oasis-blue: #1d4ed8;
+    --oasis-amber: #b45309;
+    --oasis-indigo: #4338ca;
     --oasis-text: #1c1e21;
     --oasis-muted: #5a6069;
     --oasis-border: #e5e7eb;
@@ -49,6 +52,16 @@
   .or-wave { width: 100%; line-height: 0; background: #fff; margin-top: -1px; }
   .or-wave svg { display: block; width: 100%; height: 68px; }
 
+  .or-live-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 20px; font-size: 0.82rem; font-weight: 600;
+  }
+  .or-live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); display: inline-block; margin-right: 6px;
+  }
+
   .or-grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
   .or-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .or-card {
@@ -62,8 +75,8 @@
 
   .or-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
   .or-tab {
-    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--oasis-border);
-    background: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+    padding: 8px 14px; border-radius: 999px; border: 1px solid #cbd5e1;
+    background: #eef2ff; color: #1e3a8a; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
     font-family: inherit;
   }
   .or-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
@@ -75,8 +88,8 @@
   }
   .or-turns { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 14px 0; }
   .or-turn-btn {
-    padding: 10px 6px; border-radius: 10px; border: 1px solid var(--oasis-border);
-    background: #f8f9fa; font-weight: 800; font-size: 0.8rem; cursor: pointer; text-align: center;
+    padding: 10px 6px; border-radius: 10px; border: 1px solid #93c5fd;
+    background: #eff6ff; color: #1e3a8a; font-weight: 800; font-size: 0.8rem; cursor: pointer; text-align: center;
     transition: all 0.15s ease; font-family: inherit;
   }
   .or-turn-btn:hover { border-color: var(--oasis-burgundy); }
@@ -113,10 +126,10 @@
     border-radius: 12px; font-size: 0.92rem; font-family: inherit;
   }
   .or-btn-sm {
-    padding: 9px 13px; border-radius: 10px; border: 1px solid var(--oasis-border);
-    background: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 9px 13px; border-radius: 10px; border: 1px solid #93c5fd;
+    background: #dbeafe; color: #1e3a8a; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
-  .or-btn-sm:hover { border-color: var(--oasis-green); color: var(--oasis-green); }
+  .or-btn-sm:hover { border-color: var(--oasis-green); background: #d1fae5; color: #065f46; }
 
   .or-article {
     background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green);
@@ -139,59 +152,90 @@
 
   /* MODAL EDITOR FLOTANTE (101 Y 102) */
   .or-ed-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .or-ed-backdrop.open { display: flex; }
   .or-ed-modal {
-    width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; background: #fff;
-    color: var(--oasis-text); border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
+    width: 100%; max-width: 960px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--oasis-text); border-radius: 20px; border-top: 6px solid var(--oasis-burgundy);
     padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
   .or-ed-close {
-    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid #991b1b; background: #fee2e2; color: #991b1b; font-size: 1.2rem; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
-  .or-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .or-ed-close:hover { background: #dc2626; color: #fff; }
+  .or-ed-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding-right: 48px; margin-bottom: 10px;
+  }
   .or-ed-tag {
-    display: inline-block; background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem;
-    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-    border-radius: 999px; margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px; background: var(--oasis-burgundy); color: #fff;
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 999px;
   }
-  .or-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .or-ed-sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; border: 1px solid #93c5fd;
+    color: #1e3a8a; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  }
+  .or-ed-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px;
+  }
   .or-ed-tab {
-    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 10px 14px; border-radius: 12px; border: 1.5px solid transparent;
+    font-size: 0.86rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
   }
-  .or-ed-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-  .or-ed-tab.green.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .or-ed-tab[data-edtab="general"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .or-ed-tab[data-edtab="general"].active { background: #b45309; color: #fff; border-color: #92400e; }
+  .or-ed-tab[data-edtab="mitos"] { background: #d1fae5; color: #065f46; border-color: #10b981; }
+  .or-ed-tab[data-edtab="mitos"].active { background: #0d6355; color: #fff; border-color: #064e3b; }
+  .or-ed-tab[data-edtab="articulos"] { background: #e0e7ff; color: #3730a3; border-color: #6366f1; }
+  .or-ed-tab[data-edtab="articulos"].active { background: #4338ca; color: #fff; border-color: #312e81; }
+
+  .or-ed-panel-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  }
   .or-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
   .or-ed-field label { font-size: 0.76rem; font-weight: 700; color: var(--oasis-muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .or-ed-field input, .or-ed-field textarea {
-    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
     background: #fff; font-size: 0.9rem; color: var(--oasis-text); outline: none; font-family: inherit;
   }
   .or-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* TODOS LOS BOTONES DEL PANEL CON COLOR (NUNCA BLANCO) */
   .or-ed-btn {
-    padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--oasis-burgundy);
+    padding: 9px 16px; border-radius: 10px; border: 1.5px solid #5c0912;
     background: var(--oasis-burgundy); color: #fff; font-size: 0.86rem; font-weight: 700;
     cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.12s ease, opacity 0.12s ease;
   }
-  .or-ed-btn.sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 8px; }
-  .or-ed-btn.green { background: var(--oasis-green); border-color: var(--oasis-green); }
-  .or-ed-btn.secondary { background: #fff; color: #1c1e21; border-color: #cbd5e1; }
-  .or-ed-btn.danger { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-  .or-ed-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+  .or-ed-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .or-ed-btn.sm { padding: 6px 11px; font-size: 0.76rem; border-radius: 8px; }
+  .or-ed-btn.green { background: #0d6355; border-color: #064e3b; color: #fff; }
+  .or-ed-btn.blue { background: #1d4ed8; border-color: #1e3a8a; color: #fff; }
+  .or-ed-btn.amber { background: #d97706; border-color: #92400e; color: #fff; }
+  .or-ed-btn.indigo { background: #4338ca; border-color: #312e81; color: #fff; }
+  .or-ed-btn.secondary { background: #dbeafe; border-color: #3b82f6; color: #1e3a8a; }
+  .or-ed-btn.danger { background: #dc2626; border-color: #991b1b; color: #fff; }
+  .or-ed-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
   .or-ed-card {
-    border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; background: #f8fafc;
-    margin-bottom: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    border: 1px solid #cbd5e1; border-left: 4px solid #7a0e19; border-radius: 12px;
+    padding: 12px 14px; background: #fef2f2; margin-bottom: 10px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   }
   .or-ed-actions {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
   }
-  .or-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+  .or-ed-msg {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    font-size: 0.86rem; font-weight: 700; min-height: 20px;
+  }
 
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
     background: #0d6355 !important; border: 1.5px solid #094a40 !important;
@@ -204,7 +248,7 @@
     .or-turns { grid-template-columns: repeat(4, 1fr); }
   }
   @media (max-width: 720px) {
-    .or-ed-row2 { grid-template-columns: 1fr; }
+    .or-ed-row2, .or-ed-tabs { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -228,6 +272,11 @@
   <!-- SIMULADOR + CALCULADORA -->
   <section class="or-sec">
     <div class="or-container">
+      <div class="or-live-strip" id="or-live-strip">
+        <div><span class="or-live-dot"></span><strong id="or-live-status">Sincronizado en vivo con el portal</strong></div>
+        <div id="or-live-meta">v0 • Esperando actualización</div>
+      </div>
+
       <div class="or-grid-2">
         <div class="or-card">
           <span class="or-eyebrow" id="or-sim-eyebrow">Simulador interactivo</span>
@@ -316,17 +365,22 @@
 <div class="or-ed-backdrop" id="or-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="or-ed-heading">
   <div class="or-ed-modal">
     <button type="button" class="or-ed-close" id="or-ed-close" aria-label="Cerrar editor">×</button>
-    <span class="or-ed-tag">Presidencia &amp; Sec. General</span>
-    <h3 id="or-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Reglamento de Cursado</h3>
+    <div class="or-ed-top">
+      <div>
+        <span class="or-ed-tag">Presidencia &amp; Sec. General • Live Portal</span>
+        <h3 id="or-ed-heading" style="margin:6px 0 0; font-size:1.3rem; font-weight:800;">Editor — Reglamento de Cursado</h3>
+      </div>
+      <span class="or-ed-sync-pill" id="or-ed-sync-pill">Sync v0</span>
+    </div>
 
     <div class="or-ed-tabs" id="or-ed-tabs">
-      <button type="button" class="or-ed-tab active" data-edtab="general">Hero y Secciones</button>
-      <button type="button" class="or-ed-tab green" data-edtab="mitos">Mitos vs. Realidad</button>
-      <button type="button" class="or-ed-tab" data-edtab="articulos">Artículos</button>
+      <button type="button" class="or-ed-tab active" data-edtab="general">1. Hero y Secciones</button>
+      <button type="button" class="or-ed-tab" data-edtab="mitos">2. Mitos vs. Realidad</button>
+      <button type="button" class="or-ed-tab" data-edtab="articulos">3. Artículos</button>
     </div>
 
     <!-- PESTAÑA 1: HERO Y SECCIONES -->
-    <div id="or-ed-pane-general">
+    <div id="or-ed-pane-general" class="or-ed-panel-box">
       <div class="or-ed-field"><label for="ed-pill">Badge del hero</label><input id="ed-pill" type="text"></div>
       <div class="or-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text"></div>
       <div class="or-ed-field"><label for="ed-desc">Descripción del hero</label><textarea id="ed-desc" rows="2"></textarea></div>
@@ -349,20 +403,22 @@
       </div>
       <div class="or-ed-field"><label for="ed-art-eyebrow">Subtítulo / Anexo (Artículos)</label><input id="ed-art-eyebrow" type="text"></div>
       <div class="or-ed-actions">
-        <button type="button" class="or-ed-btn" id="or-ed-save-general">Guardar cambios en Redis</button>
+        <button type="button" class="or-ed-btn amber" id="or-ed-save-general">Publicar cambios en vivo</button>
+        <button type="button" class="or-ed-btn blue" id="or-ed-reload-general">Actualizar desde nube</button>
       </div>
     </div>
 
     <!-- PESTAÑA 2: MITOS VS REALIDAD -->
     <div id="or-ed-pane-mitos" style="display:none;">
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
-        <strong id="mito-form-label" style="display:block; margin-bottom:8px; color:var(--oasis-burgundy);">Nuevo mito</strong>
+      <div class="or-ed-panel-box">
+        <strong id="mito-form-label" style="display:block; margin-bottom:8px; color:var(--oasis-green);">Nuevo mito</strong>
         <div class="or-ed-field"><label for="mito-q">Pregunta / Mito *</label><input id="mito-q" type="text" placeholder='Ej.: "Si falto al 1º llamado..."'></div>
         <div class="or-ed-field"><label for="mito-a">Respuesta reglamentaria (admite &lt;strong&gt;) *</label><textarea id="mito-a" rows="3"></textarea></div>
         <div class="or-ed-actions" style="margin-top:8px; padding-top:8px;">
-          <button type="button" class="or-ed-btn secondary sm" id="mito-cancel" style="display:none;">Cancelar</button>
+          <button type="button" class="or-ed-btn sm amber" id="mito-cancel" style="display:none;">Cancelar</button>
           <button type="button" class="or-ed-btn secondary" id="mito-add">+ Agregar a la lista</button>
-          <button type="button" class="or-ed-btn green" id="mito-save">Guardar mitos en Redis</button>
+          <button type="button" class="or-ed-btn green" id="mito-save">Publicar mitos en vivo</button>
+          <button type="button" class="or-ed-btn blue" id="mito-reload">Actualizar desde nube</button>
         </div>
       </div>
       <div id="ed-myths-list"></div>
@@ -370,20 +426,21 @@
 
     <!-- PESTAÑA 3: ARTÍCULOS -->
     <div id="or-ed-pane-articulos" style="display:none;">
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
-        <strong id="art-form-label" style="display:block; margin-bottom:8px; color:var(--oasis-burgundy);">Nuevo artículo</strong>
+      <div class="or-ed-panel-box">
+        <strong id="art-form-label" style="display:block; margin-bottom:8px; color:var(--oasis-indigo);">Nuevo artículo</strong>
         <div class="or-ed-field"><label for="art-title-inp">Título del artículo *</label><input id="art-title-inp" type="text" placeholder="Ej.: Art. 1° — Categorías de Estudiante"></div>
         <div class="or-ed-field"><label for="art-body-inp">Contenido (HTML permitido: &lt;ul&gt;, &lt;li&gt;, &lt;strong&gt;, &lt;p&gt;) *</label><textarea id="art-body-inp" rows="5"></textarea></div>
         <div class="or-ed-actions" style="margin-top:8px; padding-top:8px;">
-          <button type="button" class="or-ed-btn secondary sm" id="art-cancel" style="display:none;">Cancelar</button>
+          <button type="button" class="or-ed-btn sm amber" id="art-cancel" style="display:none;">Cancelar</button>
           <button type="button" class="or-ed-btn secondary" id="art-add">+ Agregar a la lista</button>
-          <button type="button" class="or-ed-btn green" id="art-save">Guardar artículos en Redis</button>
+          <button type="button" class="or-ed-btn indigo" id="art-save">Publicar artículos en vivo</button>
+          <button type="button" class="or-ed-btn blue" id="art-reload">Actualizar desde nube</button>
         </div>
       </div>
       <div id="ed-articles-list"></div>
     </div>
 
-    <div class="or-ed-msg" id="or-ed-msg" role="status" aria-live="polite"></div>
+    <div class="or-ed-msg" id="or-ed-msg" role="status" aria-live="polite">Listo para sincronizar con el portal.</div>
   </div>
 </div>
 
@@ -395,6 +452,8 @@
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
     const LIMITS = { "regular": 7, "promo-dir": 2, "promo-ind": 2 };
+    const SYNC_CHANNEL_NAME = "oasis-reglamento-live-sync";
+    const POLL_MS = 12000;
 
     const DEFAULT_MYTHS = [
       {
@@ -464,6 +523,7 @@
     ];
 
     let pageData = {
+      version: 0,
       pill: "CEFTA • Gestión OASIS • Disposición N° 000002/2019 (UPC)",
       title: "Reglamento General de Cursado",
       desc: "Conocé tus derechos, simulá cuántos turnos te quedan antes de perder una regularidad o promoción y consultá los 9 artículos oficiales del Reglamento General de Estudios de la Universidad Provincial de Córdoba.",
@@ -477,7 +537,9 @@
       artEyebrow: "Texto reglamentario completo (Anexo Disposición N° 000002/2019)",
       artTitle: "Guía detallada por artículos",
       myths: DEFAULT_MYTHS.map(m => ({ ...m })),
-      articles: DEFAULT_ARTICLES.map(a => ({ ...a }))
+      articles: DEFAULT_ARTICLES.map(a => ({ ...a })),
+      updatedBy: null,
+      updatedAt: null
     };
 
     let cond = "regular";
@@ -485,6 +547,9 @@
     let used = 0;
     let editMitoIdx = -1;
     let editArtIdx = -1;
+    let lastSyncedVersion = -1;
+    let lastSyncedUpdatedAt = "";
+    let syncChannel = null;
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({
@@ -496,6 +561,22 @@
       const text = await res.text().catch(() => "");
       if (!text) return {};
       try { return JSON.parse(text); } catch (_) { return { error: text.slice(0, 180) }; }
+    }
+
+    function formatDateAr(iso) {
+      if (!iso) return "sin fecha";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function updateLiveStrip(stateText = "Sincronizado en vivo con el portal") {
+      const v = Number(pageData.version) || 0;
+      const by = pageData.updatedBy ? ` • ${pageData.updatedBy}` : "";
+      const at = pageData.updatedAt ? ` • ${formatDateAr(pageData.updatedAt)}` : "";
+      document.getElementById("or-live-status").textContent = stateText;
+      document.getElementById("or-live-meta").textContent = `v${v}${by}${at}`;
+      document.getElementById("or-ed-sync-pill").textContent = `Sync v${v}`;
     }
 
     function applyPageData() {
@@ -512,7 +593,6 @@
       document.getElementById("or-art-eyebrow").textContent = pageData.artEyebrow || "";
       document.getElementById("or-art-title").textContent = pageData.artTitle || "";
 
-      // Mitos
       const mythsWrap = document.getElementById("or-myths");
       mythsWrap.innerHTML = (pageData.myths || []).map(m => `
         <div class="or-myth-card">
@@ -528,7 +608,6 @@
         });
       });
 
-      // Artículos
       const artsWrap = document.getElementById("or-articles");
       artsWrap.innerHTML = (pageData.articles || []).map((a, idx) => `
         <article class="or-article ${idx === 0 ? "open" : ""}">
@@ -638,20 +717,44 @@
       });
     });
 
-    async function loadData() {
+    function applyServerPayload(json, forceRender = false) {
+      const incoming = json?.data;
+      if (!incoming || typeof incoming !== "object") return false;
+      const ver = Number(json.version ?? incoming.version ?? 0);
+      const upd = String(json.updatedAt ?? incoming.updatedAt ?? "");
+      const changed = forceRender || ver !== lastSyncedVersion || upd !== lastSyncedUpdatedAt;
+      if (!changed) return false;
+
+      pageData = {
+        ...pageData,
+        ...incoming,
+        version: ver,
+        updatedAt: upd || pageData.updatedAt,
+        updatedBy: incoming.updatedBy || pageData.updatedBy,
+        myths: Array.isArray(incoming.myths) && incoming.myths.length ? incoming.myths : DEFAULT_MYTHS,
+        articles: Array.isArray(incoming.articles) && incoming.articles.length ? incoming.articles : DEFAULT_ARTICLES
+      };
+      lastSyncedVersion = ver;
+      lastSyncedUpdatedAt = upd;
+      applyPageData();
+      updateLiveStrip("En vivo • Sincronizado con portal");
+      if (document.getElementById("or-editor-backdrop").classList.contains("open")) {
+        renderMythsEditor();
+        renderArticlesEditor();
+      }
+      return true;
+    }
+
+    async function loadData(forceRender = false) {
       try {
         const res = await fetch(`${API_URL}?module=reglamento_cursado&_ts=${Date.now()}`, { cache: "no-store" });
         const json = await parseJsonSafe(res);
-        if (res.ok && json.ok && json.data && typeof json.data === "object") {
-          pageData = {
-            ...pageData,
-            ...json.data,
-            myths: Array.isArray(json.data.myths) && json.data.myths.length ? json.data.myths : pageData.myths,
-            articles: Array.isArray(json.data.articles) && json.data.articles.length ? json.data.articles : pageData.articles
-          };
+        if (res.ok && json.ok) {
+          applyServerPayload(json, forceRender);
         }
-      } catch (_) {}
-      applyPageData();
+      } catch (_) {
+        updateLiveStrip("Reconectando con portal...");
+      }
     }
 
     // --- EDITOR FLOTANTE (101 Y 102) ---
@@ -687,7 +790,7 @@
         <div class="or-ed-card">
           <div style="flex:1; min-width:0;"><strong>${esc(m.q)}</strong></div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button type="button" class="or-ed-btn sm secondary" data-m-edit="${i}">Editar</button>
+            <button type="button" class="or-ed-btn sm blue" data-m-edit="${i}">Editar</button>
             <button type="button" class="or-ed-btn sm danger" data-m-del="${i}">Eliminar</button>
           </div>
         </div>
@@ -696,7 +799,7 @@
         editMitoIdx = Number(btn.dataset.mEdit);
         const m = pageData.myths[editMitoIdx];
         document.getElementById("mito-form-label").textContent = "Editando mito";
-        document.getElementById("mito-add").textContent = "Guardar cambios en la lista";
+        document.getElementById("mito-add").textContent = "Aplicar en lista";
         document.getElementById("mito-cancel").style.display = "inline-flex";
         document.getElementById("mito-q").value = m.q || "";
         document.getElementById("mito-a").value = m.a || "";
@@ -706,6 +809,7 @@
         resetMitoForm();
         renderMythsEditor();
         applyPageData();
+        edMsg.textContent = "Mito quitado de la lista local. Tocá 'Publicar mitos en vivo' para guardar.";
       }));
     }
 
@@ -724,7 +828,7 @@
         <div class="or-ed-card">
           <div style="flex:1; min-width:0;"><strong>${esc(a.title)}</strong></div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button type="button" class="or-ed-btn sm secondary" data-a-edit="${i}">Editar</button>
+            <button type="button" class="or-ed-btn sm blue" data-a-edit="${i}">Editar</button>
             <button type="button" class="or-ed-btn sm danger" data-a-del="${i}">Eliminar</button>
           </div>
         </div>
@@ -733,7 +837,7 @@
         editArtIdx = Number(btn.dataset.aEdit);
         const a = pageData.articles[editArtIdx];
         document.getElementById("art-form-label").textContent = "Editando artículo";
-        document.getElementById("art-add").textContent = "Guardar cambios en la lista";
+        document.getElementById("art-add").textContent = "Aplicar en lista";
         document.getElementById("art-cancel").style.display = "inline-flex";
         document.getElementById("art-title-inp").value = a.title || "";
         document.getElementById("art-body-inp").value = a.body || "";
@@ -743,6 +847,7 @@
         resetArtForm();
         renderArticlesEditor();
         applyPageData();
+        edMsg.textContent = "Artículo quitado de la lista local. Tocá 'Publicar artículos en vivo' para guardar.";
       }));
     }
 
@@ -752,7 +857,7 @@
         if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
         return;
       }
-      edMsg.textContent = "";
+      edMsg.textContent = "Conectado al portal en vivo.";
       document.getElementById("ed-pill").value = pageData.pill || "";
       document.getElementById("ed-title").value = pageData.title || "";
       document.getElementById("ed-desc").value = pageData.desc || "";
@@ -773,33 +878,49 @@
       edBackdrop.classList.add("open");
     }
 
-    async function saveToRedis(nextData, btnEl) {
+    function notifyLivePortalChange() {
+      const detail = {
+        module: "reglamento_cursado",
+        version: pageData.version,
+        updatedAt: pageData.updatedAt,
+        updatedBy: pageData.updatedBy
+      };
+      window.dispatchEvent(new CustomEvent("oasis:portal-live-update", { detail }));
+      if (syncChannel) {
+        try { syncChannel.postMessage(detail); } catch (_) {}
+      }
+    }
+
+    async function saveToPortalLive(nextData, btnEl, sectionName = "cambios") {
       const auth = getAuth();
       if (!auth.ok) return;
       if (btnEl) btnEl.disabled = true;
-      edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando en Redis...";
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = `Publicando ${sectionName} en el portal...`;
       try {
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "save_reglamento_cursado", memberId: auth.memberId, pin: auth.pin, data: nextData })
+          body: JSON.stringify({
+            action: "save_reglamento_cursado",
+            memberId: auth.memberId,
+            pin: auth.pin,
+            data: nextData
+          })
         });
         const json = await parseJsonSafe(res);
         if (!res.ok || !json.ok) {
-          edMsg.style.color = "#b91c1c";
-          edMsg.textContent = json.error || `Error al guardar (HTTP ${res.status}).`;
+          edMsg.style.color = "#991b1b";
+          edMsg.textContent = json.error || `Error al publicar (HTTP ${res.status}).`;
           return;
         }
-        pageData = { ...pageData, ...(json.data || nextData) };
-        applyPageData();
-        renderMythsEditor();
-        renderArticlesEditor();
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+        applyServerPayload({ ...json, data: json.data || nextData }, true);
+        notifyLivePortalChange();
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `¡Publicado en vivo (v${pageData.version})! Visible en todos los dispositivos.`;
       } catch (_) {
-        edMsg.style.color = "#b91c1c";
-        edMsg.textContent = "Error de red al guardar en Redis.";
+        edMsg.style.color = "#991b1b";
+        edMsg.textContent = "Error de red al guardar en el portal.";
       } finally {
         if (btnEl) btnEl.disabled = false;
       }
@@ -810,7 +931,7 @@
     document.querySelectorAll("#or-ed-tabs .or-ed-tab").forEach(btn => btn.addEventListener("click", () => setEditorTab(btn.dataset.edtab)));
 
     document.getElementById("or-ed-save-general").addEventListener("click", e => {
-      saveToRedis({
+      saveToPortalLive({
         ...pageData,
         pill: document.getElementById("ed-pill").value.trim(),
         title: document.getElementById("ed-title").value.trim(),
@@ -824,44 +945,56 @@
         mythsTitle: document.getElementById("ed-myths-title").value.trim(),
         artEyebrow: document.getElementById("ed-art-eyebrow").value.trim(),
         artTitle: document.getElementById("ed-art-title").value.trim()
-      }, e.currentTarget);
+      }, e.currentTarget, "Hero y Secciones");
     });
 
     document.getElementById("mito-cancel").addEventListener("click", resetMitoForm);
     document.getElementById("mito-add").addEventListener("click", () => {
       const q = document.getElementById("mito-q").value.trim();
       const a = document.getElementById("mito-a").value.trim();
-      if (!q || !a) { edMsg.style.color = "#b91c1c"; edMsg.textContent = "Completá el mito y la respuesta."; return; }
+      if (!q || !a) { edMsg.style.color = "#991b1b"; edMsg.textContent = "Completá el mito y la respuesta."; return; }
       if (editMitoIdx >= 0) pageData.myths[editMitoIdx] = { q, a };
       else pageData.myths.push({ q, a });
       resetMitoForm();
       renderMythsEditor();
       applyPageData();
-      edMsg.style.color = "#0d6355";
-      edMsg.textContent = "Mito actualizado. Tocá 'Guardar mitos en Redis' para publicar.";
+      edMsg.style.color = "#065f46";
+      edMsg.textContent = "Mito actualizado en la lista. Tocá 'Publicar mitos en vivo' para guardar.";
     });
-    document.getElementById("mito-save").addEventListener("click", e => saveToRedis({ ...pageData }, e.currentTarget));
+    document.getElementById("mito-save").addEventListener("click", e => saveToPortalLive({ ...pageData }, e.currentTarget, "mitos"));
 
     document.getElementById("art-cancel").addEventListener("click", resetArtForm);
     document.getElementById("art-add").addEventListener("click", () => {
       const title = document.getElementById("art-title-inp").value.trim();
       const body = document.getElementById("art-body-inp").value.trim();
-      if (!title || !body) { edMsg.style.color = "#b91c1c"; edMsg.textContent = "Completá título y contenido del artículo."; return; }
+      if (!title || !body) { edMsg.style.color = "#991b1b"; edMsg.textContent = "Completá título y contenido del artículo."; return; }
       if (editArtIdx >= 0) pageData.articles[editArtIdx] = { title, body };
       else pageData.articles.push({ title, body });
       resetArtForm();
       renderArticlesEditor();
       applyPageData();
-      edMsg.style.color = "#0d6355";
-      edMsg.textContent = "Artículo actualizado. Tocá 'Guardar artículos en Redis' para publicar.";
+      edMsg.style.color = "#065f46";
+      edMsg.textContent = "Artículo actualizado en la lista. Tocá 'Publicar artículos en vivo' para guardar.";
     });
-    document.getElementById("art-save").addEventListener("click", e => saveToRedis({ ...pageData }, e.currentTarget));
+    document.getElementById("art-save").addEventListener("click", e => saveToPortalLive({ ...pageData }, e.currentTarget, "artículos"));
+
+    ["or-ed-reload-general", "mito-reload", "art-reload"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = "Consultando última versión en el portal...";
+        await loadData(true);
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `Sincronizado con la nube (v${pageData.version}).`;
+      });
+    });
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
     });
 
-    window.OASIS_REGLAMENTO_EDITOR = { open: openEditor };
+    window.OASIS_REGLAMENTO_EDITOR = { open: openEditor, reload: () => loadData(true) };
     window.addEventListener("oasis:open-reglamento-editor", () => openEditor("general"));
 
     function ensureEditButton(session) {
@@ -883,10 +1016,26 @@
       window.addEventListener("load", () => ensureEditButton());
     }
 
+    if ("BroadcastChannel" in window) {
+      syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+      syncChannel.onmessage = ev => {
+        if (ev?.data?.module === "reglamento_cursado") loadData(false);
+      };
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") loadData(false);
+    }, POLL_MS);
+    window.addEventListener("focus", () => loadData(false));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadData(false);
+    });
+
     applyPageData();
     renderTurns();
     updateCalc();
-    loadData();
+    updateLiveStrip("Conectando con portal...");
+    loadData(true);
   })();
 </script>
 <div id="oasis-footer-slot"></div>
