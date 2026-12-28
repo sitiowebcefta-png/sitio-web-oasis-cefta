@@ -80,28 +80,33 @@
   .oasis-hito h3 { margin: 0; font-size: 1.08rem; font-weight: 800; }
   .oasis-hito p { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
 
-  /* MODAL DE EDICIÓN (se abre desde el menú de inicio / layout.js) */
+  /* MODAL DE EDICIÓN */
   .oarc-modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 9999;
+    --burgundy: #7a0e19;
+    --emerald: #0d6355;
+    --text: #1c1e21;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 2147483000;
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
   .oarc-modal-bg.open { display: flex; }
+  .oarc-modal-bg * { box-sizing: border-box; }
   .oarc-modal {
     background: #fff; color: var(--text); width: 100%; max-width: 920px; max-height: 90vh;
     overflow-y: auto; border-radius: 20px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
   }
   .oarc-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .oarc-modal h3 { margin: 0; font-size: 1.28rem; }
+  .oarc-modal h3 { margin: 0; font-size: 1.28rem; font-family: "Outfit", "Plus Jakarta Sans", sans-serif; }
   .oarc-session-pill {
     font-size: 0.82rem; color: var(--emerald); background: #ecfdf5; border: 1px solid #a7f3d0;
     padding: 8px 12px; border-radius: 10px; margin-bottom: 14px; font-weight: 700;
   }
   .oarc-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
   .oarc-tab {
-    padding: 8px 16px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff;
-    font-size: 0.85rem; font-weight: 700; color: #4b5563; cursor: pointer;
+    padding: 8px 16px; border-radius: 999px; border: 1px solid #d1d5db; background: #f3f4f6 !important;
+    font-size: 0.85rem; font-weight: 700; color: #374151 !important; cursor: pointer;
   }
-  .oarc-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .oarc-tab.active { background: var(--burgundy) !important; border-color: var(--burgundy) !important; color: #fff !important; }
   .oarc-panel { display: none; }
   .oarc-panel.active { display: block; }
 
@@ -115,7 +120,7 @@
   .oarc-field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: #374151; }
   .oarc-field input, .oarc-field select, .oarc-field textarea {
     width: 100%; padding: 8px 11px; border: 1px solid #d1d5db; border-radius: 9px;
-    font-family: inherit; font-size: 0.86rem; background: #fff;
+    font-family: inherit; font-size: 0.86rem; background: #fff; color: #1c1e21;
   }
   .oarc-field textarea { min-height: 72px; resize: vertical; }
 
@@ -124,10 +129,10 @@
     border-radius: 10px; font-weight: 700; padding: 8px 14px; font-size: 0.84rem;
     border: 1.5px solid transparent; cursor: pointer;
   }
-  .oarc-btn-green { background: var(--emerald); color: #fff; }
-  .oarc-btn-out { background: #fff; border-color: var(--burgundy); color: var(--burgundy); }
-  .oarc-mini { padding: 5px 10px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
-  .oarc-mini.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+  .oarc-btn-green { background: var(--emerald) !important; color: #fff !important; }
+  .oarc-btn-out { background: #fff !important; border-color: var(--burgundy) !important; color: var(--burgundy) !important; }
+  .oarc-mini { padding: 5px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f3f4f6 !important; color: #1f2937 !important; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+  .oarc-mini.danger { color: #b91c1c !important; border-color: #fecaca !important; background: #fef2f2 !important; }
 
   .oarc-footer {
     display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;
@@ -135,7 +140,7 @@
   }
 
   .oarc-toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); z-index: 10005;
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); z-index: 2147483020;
     background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
     font-size: 0.84rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s ease;
   }
@@ -223,6 +228,7 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const STORAGE_KEY = "oasis_archivo_historico_v1";
+    const POLL_MS = 15000;
 
     const DEFAULT_META = {
       badge: "🏛️ Memoria Institucional • CEFTA OASIS",
@@ -247,18 +253,24 @@
 
     let meta = { ...DEFAULT_META };
     let hitos = DEFAULT_HITOS.map(h => ({ ...h }));
+    let currentVersion = 0;
     let draftMeta = {};
     let draftHitos = [];
     let currentFilter = "all";
+    let isSaving = false;
 
     const toastEl = document.getElementById("oarc-toast");
+    const modalBg = document.getElementById("oarc-modal-bg");
+    if (modalBg && modalBg.parentElement !== document.body) document.body.appendChild(modalBg);
+    if (toastEl && toastEl.parentElement !== document.body) document.body.appendChild(toastEl);
+
     let toastTimer;
     function showToast(msg) {
       if (!toastEl) return;
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
 
     function esc(s) {
@@ -275,6 +287,34 @@
         }
       }
       return null;
+    }
+
+    function applyPayload(payload, version) {
+      if (!payload || typeof payload !== "object") return false;
+      let changed = false;
+      if (payload.meta && typeof payload.meta === "object") {
+        const nextMeta = { ...DEFAULT_META, ...payload.meta };
+        if (JSON.stringify(nextMeta) !== JSON.stringify(meta)) {
+          meta = nextMeta;
+          changed = true;
+        }
+      }
+      if (Array.isArray(payload.hitos)) {
+        const nextHitos = payload.hitos.map(h => ({
+          stage: ["origenes", "upc", "centros"].includes(h?.stage) ? h.stage : "origenes",
+          year: String(h?.year || "").trim(),
+          title: String(h?.title || "").trim(),
+          desc: String(h?.desc || "").trim()
+        }));
+        if (JSON.stringify(nextHitos) !== JSON.stringify(hitos)) {
+          hitos = nextHitos;
+          changed = true;
+        }
+      }
+      if (typeof version === "number" && version > currentVersion) {
+        currentVersion = version;
+      }
+      return changed;
     }
 
     function renderAll() {
@@ -306,8 +346,6 @@
         renderAll();
       });
     });
-
-    const modalBg = document.getElementById("oarc-modal-bg");
 
     function renderEditorHitos() {
       const box = document.getElementById("oarc-hitos-list");
@@ -371,8 +409,8 @@
     function openModal() {
       const sess = getSession();
       document.getElementById("oarc-session-pill").textContent = sess
-        ? `Sesión activa: ${sess.name || "#" + sess.memberId}`
-        : "Edición activa (se guarda en este navegador; iniciá sesión en el menú para sincronizar)";
+        ? `Sesión activa: ${sess.name || "#" + sess.memberId} • Sync en vivo habilitado`
+        : "Iniciá sesión en el menú superior para publicar en vivo en todos los dispositivos";
       draftMeta = { ...meta };
       draftHitos = hitos.map(h => ({ ...h }));
       renderEditorHitos();
@@ -397,31 +435,73 @@
       renderEditorHitos();
     });
 
-    document.getElementById("oarc-save").addEventListener("click", async () => {
-      meta = { ...DEFAULT_META, ...draftMeta };
-      hitos = draftHitos.filter(h => (h.title || h.desc || h.year).trim());
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ meta, hitos })); } catch (_) {}
-      renderAll();
-      modalBg.classList.remove("open");
+    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("oasis_archivo_live") : null;
+    if (bc) {
+      bc.onmessage = (ev) => {
+        const msg = ev && ev.data;
+        if (msg && msg.type === "update" && msg.payload) {
+          if (applyPayload(msg.payload, msg.version)) renderAll();
+        }
+      };
+    }
 
+    window.addEventListener("storage", (ev) => {
+      if (ev.key !== STORAGE_KEY || !ev.newValue) return;
+      try {
+        const parsed = JSON.parse(ev.newValue);
+        if (parsed && applyPayload(parsed, parsed.version)) renderAll();
+      } catch (_) {}
+    });
+
+    document.getElementById("oarc-save").addEventListener("click", async () => {
+      if (isSaving) return;
       const sess = getSession();
-      if (sess) {
-        try {
-          const r = await fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "save_archivo_historico",
-              memberId: sess.memberId,
-              pin: sess.pin,
-              data: { meta, hitos }
-            })
-          });
-          const j = await r.json();
-          if (j?.ok) return showToast("Guardado y sincronizado");
-        } catch (_) {}
+      if (!sess) {
+        if (window.oasisCD && typeof window.oasisCD.openModal === "function") window.oasisCD.openModal();
+        showToast("Iniciá sesión para publicar cambios en vivo.");
+        return;
       }
-      showToast("Cambios guardados");
+
+      const nextMeta = { ...DEFAULT_META, ...draftMeta };
+      const nextHitos = draftHitos.filter(h => (h.title || h.desc || h.year).trim());
+      const saveBtn = document.getElementById("oarc-save");
+      isSaving = true;
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "Publicando..."; }
+
+      try {
+        const r = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_archivo_historico",
+            memberId: sess.memberId,
+            pin: sess.pin,
+            data: { meta: nextMeta, hitos: nextHitos }
+          })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) {
+          showToast(j.error || "No se pudo sincronizar con el portal");
+          return;
+        }
+
+        const savedData = j.data && typeof j.data === "object" ? j.data : { meta: nextMeta, hitos: nextHitos };
+        const savedVer = Number(j.version ?? savedData.version ?? (currentVersion + 1)) || (currentVersion + 1);
+        applyPayload(savedData, savedVer);
+        renderAll();
+
+        const snapshot = { version: currentVersion, meta, hitos, updatedAt: Date.now() };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot)); } catch (_) {}
+        if (bc) bc.postMessage({ type: "update", version: currentVersion, payload: snapshot });
+
+        modalBg.classList.remove("open");
+        showToast("Publicado en vivo para todos los dispositivos");
+      } catch (_) {
+        showToast("Error de red al publicar en vivo");
+      } finally {
+        isSaving = false;
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Guardar cambios"; }
+      }
     });
 
     window.OASIS_ARCHIVO_EDITOR = { open: openModal };
@@ -433,28 +513,36 @@
       });
     });
 
-    async function loadData() {
-      try {
-        const localRaw = localStorage.getItem(STORAGE_KEY);
-        if (localRaw) {
-          const parsed = JSON.parse(localRaw);
-          if (parsed?.meta) meta = { ...DEFAULT_META, ...parsed.meta };
-          if (Array.isArray(parsed?.hitos) && parsed.hitos.length) hitos = parsed.hitos;
-        }
-      } catch (_) {}
-
+    async function fetchRemote(forceRender) {
+      if (isSaving || modalBg.classList.contains("open")) return;
       try {
         const r = await fetch(`${API_URL}?module=archivo_historico&_ts=${Date.now()}`, { cache: "no-store" });
-        const j = await r.json();
-        if (j?.ok && j?.data) {
-          if (j.data.meta) meta = { ...DEFAULT_META, ...j.data.meta };
-          if (Array.isArray(j.data.hitos) && j.data.hitos.length) hitos = j.data.hitos;
+        const j = await r.json().catch(() => null);
+        if (r.ok && j && j.ok && j.data) {
+          const remoteVer = Number(j.version ?? j.data.version ?? 0) || 0;
+          const changed = applyPayload(j.data, remoteVer);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: currentVersion, meta, hitos, updatedAt: Date.now() }));
+          } catch (_) {}
+          if (changed || forceRender) renderAll();
         }
       } catch (_) {}
-      renderAll();
     }
 
+    try {
+      const localRaw = localStorage.getItem(STORAGE_KEY);
+      if (localRaw) {
+        const parsed = JSON.parse(localRaw);
+        if (parsed) applyPayload(parsed, Number(parsed.version) || 0);
+      }
+    } catch (_) {}
+
     renderAll();
-    loadData();
+    fetchRemote(true);
+
+    setInterval(() => fetchRemote(false), POLL_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") fetchRemote(false);
+    });
   })();
 </script>
