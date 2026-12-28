@@ -237,6 +237,11 @@
       flex-direction: column;
       gap: 10px;
     }
+    .oasis-ofi-card.active-slot {
+      border-style: solid;
+      border-color: #99d5ca;
+      background: #f4faf8;
+    }
     .oasis-ofi-day-name {
       font-size: 1.02rem;
       font-weight: 800;
@@ -300,13 +305,14 @@
     .oasis-ofi-ed-backdrop.open { display: flex; }
     .oasis-ofi-ed-modal {
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       max-height: 90vh;
-      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       background: #ffffff;
       border-top: 5px solid var(--oasis-burgundy);
       border-radius: 18px;
-      padding: 24px 28px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
       text-align: left;
     }
@@ -315,7 +321,16 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--oasis-border);
+      background: #fdf2f3;
+      flex-shrink: 0;
+    }
+    .oasis-ofi-ed-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 20px 24px;
     }
     .oasis-ofi-ed-grid {
       display: grid;
@@ -358,10 +373,29 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 18px;
-      padding-top: 14px;
+      padding: 14px 24px;
       border-top: 1px solid #e5e7eb;
+      background: #f8f9fa;
+      flex-shrink: 0;
     }
+
+    .oasis-ofi-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1a1a1a;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 10040;
+    }
+    .oasis-ofi-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 980px) {
       .oasis-ofi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -409,7 +443,7 @@
         </div>
       </div>
 
-      <h2 class="oasis-ofi-sec-title">Horarios de atención semanal</h2>
+      <h2 class="oasis-ofi-sec-title" id="ofi-sec-week">Horarios de atención semanal</h2>
 
       <div class="oasis-ofi-soon-box">
         <div class="oasis-ofi-soon-top">
@@ -426,25 +460,8 @@
         <div class="oasis-ofi-grid" id="ofi-days-grid"></div>
       </div>
 
-      <h2 class="oasis-ofi-sec-title">¿Qué se podrá resolver cuando se habilite la grilla?</h2>
-      <div class="oasis-ofi-tasks">
-        <article class="oasis-ofi-task-card">
-          <h3>Biblioteca y materiales</h3>
-          <p>Retiro, devolución y donación de apuntes impresos, libros, uniformes y calculadoras.</p>
-        </article>
-        <article class="oasis-ofi-task-card">
-          <h3>Asesoramiento estudiantil</h3>
-          <p>Dudas sobre inscripciones, correlatividades, Boleto Educativo Cordobés y becas.</p>
-        </article>
-        <article class="oasis-ofi-task-card">
-          <h3>Reclamos y propuestas</h3>
-          <p>Recepción de inquietudes edilicias o académicas para elevar ante las autoridades de la FTA.</p>
-        </article>
-        <article class="oasis-ofi-task-card">
-          <h3>Actividades y cultura</h3>
-          <p>Información sobre eventos, jornadas, salidas, recreación y proyectos del Centro.</p>
-        </article>
-      </div>
+      <h2 class="oasis-ofi-sec-title" id="ofi-sec-tasks">¿Qué se podrá resolver cuando se habilite la grilla?</h2>
+      <div class="oasis-ofi-tasks" id="ofi-tasks-grid"></div>
     </section>
   </main>
 
@@ -452,75 +469,92 @@
   <div class="oasis-ofi-ed-backdrop" id="ofi-ed-backdrop" role="dialog" aria-modal="true" aria-labelledby="ofi-ed-title">
     <div class="oasis-ofi-ed-modal">
       <div class="oasis-ofi-ed-head">
-        <h3 id="ofi-ed-title" style="margin:0; font-size:1.25rem; font-weight:800; color:#7a0e19;">Editar Calendario de oficina</h3>
+        <h3 id="ofi-ed-title" style="margin:0; font-size:1.2rem; font-weight:800; color:#7a0e19;">Editar Calendario de oficina</h3>
         <button type="button" class="oasis-ofi-btn oasis-ofi-btn-out" id="ofi-ed-close">Cerrar</button>
       </div>
 
-      <div class="oasis-ofi-ed-grid">
-        <div class="oasis-ofi-ed-field">
-          <label for="ofi-ed-badge">Badge del hero</label>
-          <input type="text" id="ofi-ed-badge">
+      <div class="oasis-ofi-ed-body">
+        <div class="oasis-ofi-ed-grid">
+          <div class="oasis-ofi-ed-field">
+            <label for="ofi-ed-badge">Badge del hero</label>
+            <input type="text" id="ofi-ed-badge">
+          </div>
+          <div class="oasis-ofi-ed-field">
+            <label for="ofi-ed-pill">Etiqueta de estado</label>
+            <input type="text" id="ofi-ed-pill">
+          </div>
+          <div class="oasis-ofi-ed-field oasis-ofi-ed-full">
+            <label for="ofi-ed-title-inp">Título principal</label>
+            <input type="text" id="ofi-ed-title-inp">
+          </div>
+          <div class="oasis-ofi-ed-field oasis-ofi-ed-full">
+            <label for="ofi-ed-desc-inp">Descripción del hero</label>
+            <textarea id="ofi-ed-desc-inp" rows="2"></textarea>
+          </div>
+          <div class="oasis-ofi-ed-field">
+            <label for="ofi-ed-buzon-label">Texto botón Buzón FTA</label>
+            <input type="text" id="ofi-ed-buzon-label">
+          </div>
+          <div class="oasis-ofi-ed-field">
+            <label for="ofi-ed-buzon-url">URL Buzón FTA (misma pestaña)</label>
+            <input type="text" id="ofi-ed-buzon-url" placeholder="buzon-fta.html">
+          </div>
+          <div class="oasis-ofi-ed-field">
+            <label for="ofi-ed-2027-label">Texto botón Calendario 2027</label>
+            <input type="text" id="ofi-ed-2027-label">
+          </div>
+          <div class="oasis-ofi-ed-field">
+            <label for="ofi-ed-2027-url">URL Calendario 2027 (misma pestaña)</label>
+            <input type="text" id="ofi-ed-2027-url" placeholder="calendario-2027.html">
+          </div>
+          <div class="oasis-ofi-ed-field oasis-ofi-ed-full">
+            <label for="ofi-ed-loc-text">Ubicación y aviso</label>
+            <textarea id="ofi-ed-loc-text" rows="2"></textarea>
+          </div>
+          <div class="oasis-ofi-ed-field oasis-ofi-ed-full">
+            <label for="ofi-ed-box-title">Título del recuadro de guardias</label>
+            <input type="text" id="ofi-ed-box-title">
+          </div>
+          <div class="oasis-ofi-ed-field oasis-ofi-ed-full">
+            <label for="ofi-ed-box-desc">Texto del recuadro de guardias</label>
+            <textarea id="ofi-ed-box-desc" rows="2"></textarea>
+          </div>
         </div>
-        <div class="oasis-ofi-ed-field">
-          <label for="ofi-ed-pill">Etiqueta de estado</label>
-          <input type="text" id="ofi-ed-pill">
-        </div>
-        <div class="oasis-ofi-ed-field oasis-ofi-ed-full">
-          <label for="ofi-ed-title-inp">Título principal</label>
-          <input type="text" id="ofi-ed-title-inp">
-        </div>
-        <div class="oasis-ofi-ed-field oasis-ofi-ed-full">
-          <label for="ofi-ed-desc-inp">Descripción del hero</label>
-          <textarea id="ofi-ed-desc-inp" rows="2"></textarea>
-        </div>
-        <div class="oasis-ofi-ed-field">
-          <label for="ofi-ed-buzon-label">Texto botón Buzón FTA</label>
-          <input type="text" id="ofi-ed-buzon-label">
-        </div>
-        <div class="oasis-ofi-ed-field">
-          <label for="ofi-ed-buzon-url">URL Buzón FTA (misma pestaña)</label>
-          <input type="text" id="ofi-ed-buzon-url" placeholder="buzon-fta.html">
-        </div>
-        <div class="oasis-ofi-ed-field">
-          <label for="ofi-ed-2027-label">Texto botón Calendario 2027</label>
-          <input type="text" id="ofi-ed-2027-label">
-        </div>
-        <div class="oasis-ofi-ed-field">
-          <label for="ofi-ed-2027-url">URL Calendario 2027 (misma pestaña)</label>
-          <input type="text" id="ofi-ed-2027-url" placeholder="calendario-2027.html">
-        </div>
-        <div class="oasis-ofi-ed-field oasis-ofi-ed-full">
-          <label for="ofi-ed-loc-text">Ubicación y aviso</label>
-          <textarea id="ofi-ed-loc-text" rows="2"></textarea>
-        </div>
-        <div class="oasis-ofi-ed-field oasis-ofi-ed-full">
-          <label for="ofi-ed-box-title">Título del recuadro de guardias</label>
-          <input type="text" id="ofi-ed-box-title">
-        </div>
-        <div class="oasis-ofi-ed-field oasis-ofi-ed-full">
-          <label for="ofi-ed-box-desc">Texto del recuadro de guardias</label>
-          <textarea id="ofi-ed-box-desc" rows="2"></textarea>
+
+        <div class="oasis-ofi-ed-days" id="ofi-ed-days"></div>
+
+        <div class="oasis-ofi-ed-field oasis-ofi-ed-full" style="margin-top:14px;">
+          <label for="ofi-ed-tasks">Trámites presenciales (1 por línea: Título | Descripción)</label>
+          <textarea id="ofi-ed-tasks" rows="4"></textarea>
         </div>
       </div>
 
-      <div class="oasis-ofi-ed-days" id="ofi-ed-days"></div>
-
       <div class="oasis-ofi-ed-foot">
-        <span id="ofi-ed-msg" style="font-size:0.86rem; font-weight:700; color:#0d6355;"></span>
+        <span id="ofi-ed-msg" style="font-size:0.86rem; font-weight:700; color:#0d6355;">Sincronizado</span>
         <button type="button" class="oasis-ofi-btn" id="ofi-ed-save">Guardar cambios</button>
       </div>
     </div>
   </div>
+
+  <div class="oasis-ofi-toast" id="ofi-toast">Actualizado en vivo</div>
 
   <div id="oasis-footer-slot"></div>
   <script src="layout.js?v=4"></script>
   <script>
     (function () {
       const STORAGE_KEY = "oasis_oficina_v1";
-      const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
-      const EXEC_SET = new Set([101, 102]);
+      const SYNC_CHANNEL = "oasis_oficina_live_sync";
+      const POLL_MS = 6000;
+      const BASE_EXEC_IDS = [101, 102];
       const BUZON_DEFAULT = "buzon-fta.html";
       const CAL2027_DEFAULT = "calendario-2027.html";
+
+      const DEFAULT_TASKS = [
+        { title: "Biblioteca y materiales", desc: "Retiro, devolución y donación de apuntes impresos, libros, uniformes y calculadoras." },
+        { title: "Asesoramiento estudiantil", desc: "Dudas sobre inscripciones, correlatividades, Boleto Educativo Cordobés y becas." },
+        { title: "Reclamos y propuestas", desc: "Recepción de inquietudes edilicias o académicas para elevar ante las autoridades de la FTA." },
+        { title: "Actividades y cultura", desc: "Información sobre eventos, jornadas, salidas, recreación y proyectos del Centro." }
+      ];
 
       const DEFAULT_DATA = {
         badge: "OASIS • Atención presencial",
@@ -540,8 +574,24 @@
           { day: "Miércoles", slot: "Próximamente", note: "Sujeto a horarios de cursada 2027." },
           { day: "Jueves", slot: "Próximamente", note: "Sujeto a horarios de cursada 2027." },
           { day: "Viernes", slot: "Próximamente", note: "Sujeto a horarios de cursada 2027." }
-        ]
+        ],
+        tasks: DEFAULT_TASKS.slice()
       };
+
+      function getLiveCd() { return window.oasisCD || {}; }
+      function getApiUrl() {
+        const cd = getLiveCd();
+        return cd.apiUrl || "https://oasis-portal-cd.vercel.app/api/portal";
+      }
+      function getExecSet() {
+        const cd = getLiveCd();
+        const extra = cd.execIds ? Array.from(cd.execIds).map(Number) : [];
+        return new Set([...BASE_EXEC_IDS, ...extra]);
+      }
+      function getLiveSession() {
+        const cd = getLiveCd();
+        return typeof cd.getSession === "function" ? cd.getSession() : null;
+      }
 
       function normalizeInternalUrl(raw, fallback) {
         const val = String(raw || "").trim();
@@ -550,7 +600,120 @@
         return val;
       }
 
-      let data = { ...DEFAULT_DATA, days: DEFAULT_DATA.days.map(d => ({ ...d })) };
+      function mergeOficina(src) {
+        const s = src && typeof src === "object" ? src : {};
+        const hero = s.hero && typeof s.hero === "object" ? s.hero : {};
+        const headings = s.headings && typeof s.headings === "object" ? s.headings : {};
+        const baseDays = DEFAULT_DATA.days.map(d => ({ ...d }));
+
+        let days = baseDays;
+        if (Array.isArray(s.days) && s.days.length) {
+          days = s.days.map((d, i) => ({
+            day: String(d?.day || baseDays[i]?.day || `Día ${i + 1}`),
+            slot: String(d?.slot || "Próximamente"),
+            note: String(d?.note || "")
+          }));
+        } else if (Array.isArray(s.shifts) && s.shifts.length) {
+          days = baseDays.map(d => {
+            const match = s.shifts.find(sh => String(sh?.day || "").toLowerCase().includes(d.day.toLowerCase()));
+            return match ? { day: d.day, slot: String(match.time || match.area || "Habilitado"), note: String(match.note || d.note) } : d;
+          });
+        }
+
+        const tasks = Array.isArray(s.tasks) && s.tasks.length
+          ? s.tasks.map(t => ({ title: String(t?.title || "").trim(), desc: String(t?.desc || "").trim() })).filter(t => t.title || t.desc)
+          : (Array.isArray(s.tramites) && s.tramites.length
+            ? s.tramites.map(t => typeof t === "string" ? { title: t, desc: "" } : { title: String(t?.title || "").trim(), desc: String(t?.desc || "").trim() })
+            : DEFAULT_TASKS.slice());
+
+        const locCombined = s.locText !== undefined
+          ? String(s.locText)
+          : [s.locationText, s.locationNote].filter(Boolean).join("\n");
+
+        return {
+          ...DEFAULT_DATA,
+          badge: String(s.badge ?? hero.badge ?? DEFAULT_DATA.badge),
+          title: String(s.title ?? hero.title ?? DEFAULT_DATA.title),
+          desc: String(s.desc ?? hero.desc ?? DEFAULT_DATA.desc),
+          locText: locCombined || DEFAULT_DATA.locText,
+          buzonLabel: String(s.buzonLabel ?? headings.buzonLabel ?? DEFAULT_DATA.buzonLabel),
+          buzonUrl: normalizeInternalUrl(s.buzonUrl, BUZON_DEFAULT),
+          cal2027Label: String(s.cal2027Label ?? headings.calendarLabel ?? DEFAULT_DATA.cal2027Label),
+          cal2027Url: normalizeInternalUrl(s.cal2027Url, CAL2027_DEFAULT),
+          pill: String(s.pill ?? DEFAULT_DATA.pill),
+          boxTitle: String(s.boxTitle ?? s.gridTitle ?? DEFAULT_DATA.boxTitle),
+          boxDesc: String(s.boxDesc ?? s.gridDesc ?? DEFAULT_DATA.boxDesc),
+          days,
+          tasks
+        };
+      }
+
+      function parseMeta(raw) {
+        const v = Number(raw?.version);
+        const t = Date.parse(raw?.updatedAt || raw?.serverTime || "");
+        return {
+          version: Number.isFinite(v) ? v : 0,
+          updatedAt: Number.isFinite(t) ? t : 0,
+          rawUpdatedAt: String(raw?.updatedAt || "")
+        };
+      }
+
+      function isRemoteNewer(candidate, current) {
+        if (candidate.version && current.version) return candidate.version > current.version;
+        if (candidate.updatedAt && current.updatedAt) return candidate.updatedAt > current.updatedAt;
+        return Boolean(candidate.version && !current.version) || Boolean(candidate.updatedAt && !current.updatedAt);
+      }
+
+      let data = mergeOficina(DEFAULT_DATA);
+      let meta = { version: 0, updatedAt: 0, rawUpdatedAt: "" };
+      let isSaving = false;
+      let pendingRemote = null;
+      let fetchInFlight = null;
+
+      function writeCache(nextData, nextMeta) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            data: nextData,
+            version: nextMeta.version,
+            updatedAt: nextMeta.rawUpdatedAt || (nextMeta.updatedAt ? new Date(nextMeta.updatedAt).toISOString() : ""),
+            savedAt: Date.now()
+          }));
+        } catch (_) {}
+      }
+
+      function broadcast(nextData, nextMeta) {
+        const packet = {
+          source: "calendario-oficina",
+          data: nextData,
+          version: nextMeta.version,
+          updatedAt: nextMeta.rawUpdatedAt || (nextMeta.updatedAt ? new Date(nextMeta.updatedAt).toISOString() : ""),
+          ts: Date.now()
+        };
+        try {
+          if ("BroadcastChannel" in window) {
+            const ch = new BroadcastChannel(SYNC_CHANNEL);
+            ch.postMessage(packet);
+            ch.close();
+          }
+        } catch (_) {}
+      }
+
+      const backdrop = document.getElementById("ofi-ed-backdrop");
+      const msgEl = document.getElementById("ofi-ed-msg");
+      const toastEl = document.getElementById("ofi-toast");
+      let toastTimer;
+
+      function showToast(txt) {
+        toastEl.textContent = txt;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function isEditingForm() {
+        const active = document.activeElement;
+        return Boolean(active && backdrop.classList.contains("open") && active.closest(".oasis-ofi-ed-modal"));
+      }
 
       function esc(s) {
         return String(s || "").replace(/[&<>"']/g, m => ({
@@ -576,31 +739,38 @@
         document.getElementById("ofi-loc-text").innerHTML =
           `${esc(locLines[0] || "")}${locLines[1] ? `<br><em>${esc(locLines.slice(1).join(" "))}</em>` : ""}`;
 
-        const buzonUrl = normalizeInternalUrl(data.buzonUrl, BUZON_DEFAULT);
-        const cal2027Url = normalizeInternalUrl(data.cal2027Url, CAL2027_DEFAULT);
-        applySameTabLink(document.getElementById("ofi-btn-buzon"), buzonUrl, data.buzonLabel || DEFAULT_DATA.buzonLabel);
-        applySameTabLink(document.getElementById("ofi-btn-2027"), cal2027Url, data.cal2027Label || DEFAULT_DATA.cal2027Label);
+        applySameTabLink(document.getElementById("ofi-btn-buzon"), normalizeInternalUrl(data.buzonUrl, BUZON_DEFAULT), data.buzonLabel || DEFAULT_DATA.buzonLabel);
+        applySameTabLink(document.getElementById("ofi-btn-2027"), normalizeInternalUrl(data.cal2027Url, CAL2027_DEFAULT), data.cal2027Label || DEFAULT_DATA.cal2027Label);
 
         document.getElementById("ofi-pill").innerHTML = `<span class="oasis-ofi-soon-dot"></span>${esc(data.pill || DEFAULT_DATA.pill)}`;
         document.getElementById("ofi-box-title").textContent = data.boxTitle || DEFAULT_DATA.boxTitle;
         document.getElementById("ofi-box-desc").textContent = data.boxDesc || DEFAULT_DATA.boxDesc;
 
         const grid = document.getElementById("ofi-days-grid");
-        grid.innerHTML = (data.days || DEFAULT_DATA.days).map(d => `
-          <article class="oasis-ofi-card">
-            <div class="oasis-ofi-day-name">${esc(d.day)}</div>
-            <div class="oasis-ofi-tbd">${esc(d.slot || "Próximamente")}</div>
-            <div class="oasis-ofi-note">${esc(d.note || "")}</div>
+        grid.innerHTML = (data.days || DEFAULT_DATA.days).map(d => {
+          const isActive = !/^pr[oó]ximamente$/i.test(String(d.slot || "").trim());
+          return `
+            <article class="oasis-ofi-card${isActive ? " active-slot" : ""}">
+              <div class="oasis-ofi-day-name">${esc(d.day)}</div>
+              <div class="oasis-ofi-tbd">${esc(d.slot || "Próximamente")}</div>
+              <div class="oasis-ofi-note">${esc(d.note || "")}</div>
+            </article>
+          `;
+        }).join("");
+
+        const tasksGrid = document.getElementById("ofi-tasks-grid");
+        tasksGrid.innerHTML = (data.tasks || DEFAULT_TASKS).map(t => `
+          <article class="oasis-ofi-task-card">
+            <h3>${esc(t.title)}</h3>
+            <p>${esc(t.desc)}</p>
           </article>
         `).join("");
       }
 
-      const backdrop = document.getElementById("ofi-ed-backdrop");
-      const msgEl = document.getElementById("ofi-ed-msg");
-
-      function canEdit() {
-        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-        return EXEC_SET.has(Number(s?.member?.id || 0)) && Boolean(s?.pin);
+      function canEdit(session) {
+        const s = session || getLiveSession();
+        const id = Number(s?.member?.id || s?.user?.id || s?.memberId || 0);
+        return getExecSet().has(id) && Boolean(s?.pin);
       }
 
       function renderDaysEditor() {
@@ -620,12 +790,7 @@
         `).join("");
       }
 
-      function openEditor() {
-        if (!canEdit()) {
-          if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
-          return;
-        }
-        msgEl.textContent = "";
+      function fillEditor() {
         document.getElementById("ofi-ed-badge").value = data.badge || "";
         document.getElementById("ofi-ed-pill").value = data.pill || "";
         document.getElementById("ofi-ed-title-inp").value = data.title || "";
@@ -637,12 +802,49 @@
         document.getElementById("ofi-ed-loc-text").value = data.locText || "";
         document.getElementById("ofi-ed-box-title").value = data.boxTitle || "";
         document.getElementById("ofi-ed-box-desc").value = data.boxDesc || "";
+        document.getElementById("ofi-ed-tasks").value = (data.tasks || DEFAULT_TASKS)
+          .map(t => `${t.title} | ${t.desc}`).join("\n");
         renderDaysEditor();
+      }
+
+      function closeEditor() {
+        backdrop.classList.remove("open");
+        if (pendingRemote) {
+          const next = pendingRemote;
+          pendingRemote = null;
+          applyIncoming(next.data, next.meta, { silent: true });
+        }
+      }
+
+      function openEditor() {
+        if (!canEdit()) {
+          if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+          return;
+        }
+        msgEl.textContent = "Sincronizado";
+        fillEditor();
         backdrop.classList.add("open");
       }
 
-      document.getElementById("ofi-ed-close").addEventListener("click", () => backdrop.classList.remove("open"));
-      backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+      function applyIncoming(payload, nextMeta, opts) {
+        const merged = mergeOficina(payload);
+        const m = nextMeta ? { ...meta, ...nextMeta } : meta;
+        if (opts?.deferIfEditing && isEditingForm()) {
+          pendingRemote = { data: merged, meta: m };
+          msgEl.textContent = "Nueva versión disponible (se aplicará al cerrar)";
+          return;
+        }
+        data = merged;
+        meta = m;
+        writeCache(data, meta);
+        render();
+        if (backdrop.classList.contains("open") && !isEditingForm()) fillEditor();
+        if (opts?.notify) showToast("Calendario de oficina actualizado en vivo");
+      }
+
+      document.getElementById("ofi-ed-close").addEventListener("click", closeEditor);
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) closeEditor(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeEditor(); });
 
       document.getElementById("ofi-ed-save").addEventListener("click", async () => {
         const slots = Array.from(document.querySelectorAll(".ofi-day-slot"));
@@ -653,7 +855,20 @@
           note: (notes[i] && notes[i].value.trim()) || ""
         }));
 
-        data = {
+        const parsedTasks = document.getElementById("ofi-ed-tasks").value
+          .split("\n")
+          .map(line => line.trim())
+          .filter(Boolean)
+          .map(line => {
+            const parts = line.split("|");
+            return {
+              title: (parts[0] || "").trim(),
+              desc: parts.slice(1).join("|").trim()
+            };
+          })
+          .filter(t => t.title || t.desc);
+
+        data = mergeOficina({
           ...data,
           badge: document.getElementById("ofi-ed-badge").value.trim(),
           pill: document.getElementById("ofi-ed-pill").value.trim(),
@@ -666,20 +881,29 @@
           locText: document.getElementById("ofi-ed-loc-text").value.trim(),
           boxTitle: document.getElementById("ofi-ed-box-title").value.trim(),
           boxDesc: document.getElementById("ofi-ed-box-desc").value.trim(),
-          days: nextDays
-        };
+          days: nextDays,
+          tasks: parsedTasks.length ? parsedTasks : DEFAULT_TASKS.slice()
+        });
 
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+        const localMeta = {
+          version: (meta.version || 0) + 1,
+          updatedAt: Date.now(),
+          rawUpdatedAt: new Date().toISOString()
+        };
+        writeCache(data, localMeta);
+        broadcast(data, localMeta);
         render();
 
-        const session = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-        if (canEdit()) {
+        const session = getLiveSession();
+        if (canEdit(session)) {
+          isSaving = true;
           msgEl.style.color = "#374151";
-          msgEl.textContent = "Guardando...";
+          msgEl.textContent = "Guardando y sincronizando...";
           try {
-            const res = await fetch(API_URL, {
+            const res = await fetch(getApiUrl(), {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              cache: "no-store",
+              headers: { "Content-Type": "application/json", "Cache-Control": "no-cache" },
               body: JSON.stringify({
                 action: "save_oficina",
                 memberId: Number(session.member.id),
@@ -689,20 +913,34 @@
             });
             const json = await res.json().catch(() => ({}));
             if (res.ok && json.ok !== false) {
+              const serverData = json.data && typeof json.data === "object" ? json.data : data;
+              meta = parseMeta({
+                version: json.version ?? serverData.version ?? localMeta.version,
+                updatedAt: json.updatedAt ?? serverData.updatedAt ?? localMeta.rawUpdatedAt,
+                serverTime: json.serverTime
+              });
+              data = mergeOficina(serverData);
+              pendingRemote = null;
+              writeCache(data, meta);
+              broadcast(data, meta);
+              render();
               msgEl.style.color = "#0d6355";
-              msgEl.textContent = "Guardado ✓";
+              msgEl.textContent = "Guardado y publicado ✓";
+              showToast("Cambios guardados en vivo");
             } else {
               msgEl.style.color = "#0d6355";
-              msgEl.textContent = "Guardado local en este navegador.";
+              msgEl.textContent = json.error || "Guardado local en este navegador.";
             }
           } catch (_) {
             msgEl.style.color = "#0d6355";
             msgEl.textContent = "Guardado local en este navegador.";
+          } finally {
+            isSaving = false;
           }
         }
       });
 
-      window.OASIS_OFICINA_EDITOR = { open: openEditor };
+      window.OASIS_OFICINA_EDITOR = { open: openEditor, close: closeEditor };
       window.addEventListener("oasis:open-oficina-editor", openEditor);
       window.addEventListener("oasis:open-page-editor", e => {
         if (e.detail && e.detail.slug === "calendario-de-oficina") openEditor();
@@ -711,13 +949,14 @@
       function bindEditButton(session) {
         const btn = document.getElementById("oh-btn-edit-page");
         if (!btn) return;
-        const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
-        const id = Number(s?.member?.id || 0);
-        btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
+        const s = session !== undefined ? session : getLiveSession();
+        const id = Number(s?.member?.id || s?.user?.id || s?.memberId || 0);
+        btn.style.display = getExecSet().has(id) ? "inline-flex" : "none";
         if (!btn.dataset.ofiBound) {
           btn.dataset.ofiBound = "1";
           btn.addEventListener("click", openEditor);
         }
+        if (!canEdit(s)) closeEditor();
       }
 
       if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
@@ -727,25 +966,75 @@
         window.addEventListener("load", () => bindEditButton());
       }
 
+      async function fetchOficina(force) {
+        if (isSaving && !force) return;
+        if (fetchInFlight && !force) return fetchInFlight;
+        fetchInFlight = (async () => {
+          try {
+            const res = await fetch(`${getApiUrl()}?module=oficina&_ts=${Date.now()}`, {
+              cache: "no-store",
+              headers: { "Cache-Control": "no-cache" }
+            });
+            if (!res.ok) return;
+            const json = await res.json();
+            const payload = json && (json.data || json);
+            if (!json || json.ok === false || !payload || typeof payload !== "object") return;
+            const incomingMeta = parseMeta({
+              version: json.version ?? payload.version,
+              updatedAt: json.updatedAt ?? payload.updatedAt,
+              serverTime: json.serverTime
+            });
+            const hasChanged = isRemoteNewer(incomingMeta, meta) ||
+              (!incomingMeta.version && !incomingMeta.updatedAt && JSON.stringify(mergeOficina(payload)) !== JSON.stringify(data));
+            if (hasChanged) {
+              applyIncoming(payload, incomingMeta, {
+                deferIfEditing: true,
+                notify: meta.version > 0 || meta.updatedAt > 0
+              });
+            }
+          } catch (_) {}
+        })().finally(() => { fetchInFlight = null; });
+        return fetchInFlight;
+      }
+
       try {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (cached && typeof cached === "object") {
-          data = { ...data, ...cached, days: Array.isArray(cached.days) && cached.days.length ? cached.days : data.days };
+          const cachedData = cached.data && typeof cached.data === "object" ? cached.data : cached;
+          data = mergeOficina(cachedData);
+          meta = parseMeta(cached);
+        }
+      } catch (_) {}
+
+      window.addEventListener("storage", e => {
+        if (e.key !== STORAGE_KEY || !e.newValue) return;
+        try {
+          const parsed = JSON.parse(e.newValue);
+          const payload = parsed?.data || parsed;
+          const m = parseMeta(parsed);
+          if (payload && isRemoteNewer(m, meta)) applyIncoming(payload, m, { deferIfEditing: true, notify: true });
+        } catch (_) {}
+      });
+
+      try {
+        if ("BroadcastChannel" in window) {
+          const bc = new BroadcastChannel(SYNC_CHANNEL);
+          bc.onmessage = ev => {
+            const msg = ev?.data;
+            if (!msg || !msg.data) return;
+            const m = parseMeta(msg);
+            if (isRemoteNewer(m, meta)) applyIncoming(msg.data, m, { deferIfEditing: true, notify: true });
+          };
         }
       } catch (_) {}
 
       render();
+      fetchOficina(true);
 
-      fetch(`${API_URL}?module=oficina&_ts=${Date.now()}`, { cache: "no-store" })
-        .then(r => r.ok ? r.json() : null)
-        .then(json => {
-          const payload = json && (json.data || json);
-          if (json && json.ok !== false && payload && typeof payload === "object") {
-            data = { ...data, ...payload, days: Array.isArray(payload.days) && payload.days.length ? payload.days : data.days };
-            render();
-          }
-        })
-        .catch(() => {});
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchOficina(true); });
+      window.addEventListener("focus", () => fetchOficina(true));
+      window.addEventListener("online", () => fetchOficina(true));
+      setInterval(() => { if (!document.hidden) fetchOficina(false); }, POLL_MS);
     })();
   </script>
 </body>
