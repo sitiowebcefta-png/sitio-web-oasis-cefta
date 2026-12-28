@@ -92,22 +92,27 @@
   .oest-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
   .oest-wave svg { display: block; width: 100%; height: 72px; }
 
-  /* BOTONES */
+  /* BOTONES GENERALES */
   .oest-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     border-radius: 10px; font-weight: 700; text-decoration: none;
     padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
     border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
+    line-height: 1.2;
   }
-  .oest-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
-  .oest-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
-  .oest-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-  .oest-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
+  .oest-btn-green { background: #0d6355 !important; border-color: #0d6355 !important; color: #ffffff !important; }
+  .oest-btn-green:hover { background: #073b33 !important; border-color: #073b33 !important; color: #ffffff !important; transform: translateY(-2px); }
+  .oest-btn-burgundy { background: #7a0e19 !important; border-color: #7a0e19 !important; color: #ffffff !important; }
+  .oest-btn-burgundy:hover { background: #5c0912 !important; border-color: #5c0912 !important; color: #ffffff !important; transform: translateY(-2px); }
   .oest-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
   .oest-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
-  .oest-btn-sm { padding: 6px 12px; font-size: 0.78rem; border-radius: 8px; }
-  .oest-btn-danger { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
-  .oest-btn-danger:hover { background: #fecaca; }
+  .oest-btn-sm { padding: 7px 14px; font-size: 0.8rem; border-radius: 8px; }
+  .oest-btn-danger { background: #dc2626 !important; color: #ffffff !important; border-color: #b91c1c !important; }
+  .oest-btn-danger:hover { background: #b91c1c !important; border-color: #991b1b !important; color: #ffffff !important; }
+  .oest-btn-edit { background: #1d4ed8 !important; color: #ffffff !important; border-color: #1e40af !important; }
+  .oest-btn-edit:hover { background: #1e40af !important; color: #ffffff !important; }
+  .oest-btn-neutral { background: #374151 !important; color: #ffffff !important; border-color: #1f2937 !important; }
+  .oest-btn-neutral:hover { background: #1f2937 !important; color: #ffffff !important; }
 
   /* ENCABEZADOS */
   .oest-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
@@ -250,7 +255,7 @@
   .oest-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
   .oest-copy-link { background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
 
-  /* PANEL FLOTANTE ÚNICO DE EDICIÓN */
+  /* PANEL FLOTANTE ÚNICO DE EDICIÓN (ALTO CONTRASTE) */
   .oest-cd-backdrop {
     display: none; position: fixed; inset: 0;
     background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
@@ -258,53 +263,78 @@
   }
   .oest-cd-backdrop.open { display: flex; }
   .oest-cd-modal {
-    background: #fff; border-top: 5px solid var(--oasis-burgundy); border-radius: 20px;
+    background: #fff; border-top: 5px solid #7a0e19; border-radius: 20px;
     width: 100%; max-width: 920px; max-height: 92vh; display: flex; flex-direction: column;
     overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.4); text-align: left;
+    color: #111827;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   }
   .oest-cd-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    padding: 14px 22px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3; flex-shrink: 0;
+    padding: 14px 22px; border-bottom: 1px solid #e5e7eb; background: #fdf2f3; flex-shrink: 0;
+    color: #111827;
   }
   .oest-cd-tag {
-    background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem; font-weight: 800;
+    background: #7a0e19; color: #fff; font-size: 0.72rem; font-weight: 800;
     text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
   }
   .oest-cd-close {
-    border: 0; background: transparent; font-size: 1.5rem; font-weight: 800;
-    color: var(--oasis-text); cursor: pointer; line-height: 1; padding: 4px 8px;
+    border: 1.5px solid #9ca3af !important;
+    background: #1f2937 !important;
+    color: #ffffff !important;
+    font-size: 1.35rem;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.15s ease;
   }
+  .oest-cd-close:hover { background: #7a0e19 !important; border-color: #7a0e19 !important; }
   .oest-cd-nav {
     display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 22px;
-    border-bottom: 1px solid var(--oasis-border); background: #fff; flex-shrink: 0;
+    border-bottom: 1px solid #e5e7eb; background: #f3f4f6; flex-shrink: 0;
   }
   .oest-cd-tab {
-    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--oasis-border);
-    background: #f8f9fa; color: var(--oasis-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    padding: 8px 15px; border-radius: 999px;
+    border: 1.5px solid #9ca3af !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .oest-cd-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .oest-cd-tab:hover { background: #e5e7eb !important; border-color: #374151 !important; }
+  .oest-cd-tab.active {
+    background: #7a0e19 !important;
+    border-color: #5c0912 !important;
+    color: #ffffff !important;
+  }
   .oest-cd-body {
     flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 20px 22px;
-    display: flex; flex-direction: column; gap: 12px;
+    display: flex; flex-direction: column; gap: 12px; color: #111827;
   }
   .oest-cd-row {
-    border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px 16px;
-    background: var(--oasis-soft); display: flex; flex-wrap: wrap; justify-content: space-between;
-    align-items: center; gap: 12px;
+    border: 1.5px solid #d1d5db; border-radius: 14px; padding: 14px 16px;
+    background: #f8f9fa; display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 12px; color: #111827;
   }
   .oest-ed-group {
-    border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px 16px;
+    border: 1.5px solid #d1d5db; border-radius: 14px; padding: 14px 16px;
     background: #f8f9fa; display: flex; flex-direction: column; gap: 6px;
   }
   .oest-ed-group h4 {
-    margin: 0 0 6px 0; font-size: 0.92rem; font-weight: 800; color: var(--oasis-burgundy);
-    border-bottom: 1px solid var(--oasis-border); padding-bottom: 6px;
+    margin: 0 0 6px 0; font-size: 0.92rem; font-weight: 800; color: #7a0e19;
+    border-bottom: 1px solid #d1d5db; padding-bottom: 6px;
   }
   .oest-ed-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .oest-cd-foot {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 14px 22px; border-top: 1px solid var(--oasis-border); background: #f8f9fa; flex-shrink: 0;
+    padding: 14px 22px; border-top: 1px solid #e5e7eb; background: #f3f4f6; flex-shrink: 0;
   }
 
   /* MODAL FORMULARIO (DENTRO DEL PANEL FLOTANTE) */
@@ -315,17 +345,17 @@
   .oest-modal-bg.open { display: flex; }
   .oest-modal {
     width: 100%; max-width: 740px; max-height: 92vh; overflow-y: auto;
-    background: #fff; border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
-    padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); text-align: left;
+    background: #fff; border-radius: 18px; border-top: 5px solid #7a0e19;
+    padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); text-align: left; color: #111827;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   }
-  .oest-modal h3 { margin: 0 0 14px 0; font-size: 1.25rem; color: var(--oasis-text); }
-  .oest-field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--oasis-text); margin: 8px 0 3px; }
+  .oest-modal h3 { margin: 0 0 14px 0; font-size: 1.25rem; color: #111827; }
+  .oest-field-label { display: block; font-size: 0.8rem; font-weight: 700; color: #111827; margin: 8px 0 3px; }
   .oest-field {
-    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
-    font-family: inherit; font-size: 0.9rem; background: #fff;
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #9ca3af;
+    font-family: inherit; font-size: 0.9rem; background: #fff; color: #111827;
   }
-  .oest-field:focus { outline: none; border-color: var(--oasis-burgundy); }
+  .oest-field:focus { outline: none; border-color: #7a0e19; }
   .oest-modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
   .oest-toast {
@@ -573,8 +603,8 @@
       <div class="oest-cd-head">
         <div>
           <span class="oest-cd-tag">Modo Edición CD</span>
-          <strong style="margin-left:8px;" id="oest-cd-title">Estatuto y Transparencia (100% Editable)</strong>
-          <div style="font-size:0.8rem; color:var(--oasis-muted); margin-top:2px;" id="oest-cd-user"></div>
+          <strong style="margin-left:8px; color:#111827;" id="oest-cd-title">Estatuto y Transparencia (100% Editable)</strong>
+          <div style="font-size:0.8rem; color:#4b5563; margin-top:2px;" id="oest-cd-user"></div>
         </div>
         <button type="button" class="oest-cd-close" id="oest-cd-close" aria-label="Cerrar panel de edición">×</button>
       </div>
@@ -590,10 +620,10 @@
       <div class="oest-cd-body" id="oest-cd-body"></div>
 
       <div class="oest-cd-foot">
-        <span style="font-size:0.82rem; color:var(--oasis-muted);" id="oest-cd-status">Sincronizado</span>
+        <span style="font-size:0.82rem; font-weight:700; color:#374151;" id="oest-cd-status">Sincronizado</span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="oest-btn oest-btn-sm" id="oest-reset-default" style="background:#f3f4f6; color:#374151;">↺ Base</button>
-          <button type="button" class="oest-btn oest-btn-sm" id="oest-cd-close-btn" style="background:#f3f4f6; color:#374151;">Cerrar</button>
+          <button type="button" class="oest-btn oest-btn-neutral oest-btn-sm" id="oest-reset-default">↺ Base</button>
+          <button type="button" class="oest-btn oest-btn-neutral oest-btn-sm" id="oest-cd-close-btn">Cerrar</button>
           <button type="button" class="oest-btn oest-btn-green oest-btn-sm" id="oest-save-all">💾 Guardar cambios</button>
         </div>
       </div>
@@ -606,7 +636,7 @@
       <h3 id="oest-modal-title">Editar</h3>
       <div id="oest-modal-body"></div>
       <div class="oest-modal-footer">
-        <button type="button" class="oest-btn oest-btn-sm" id="oest-modal-cancel" style="background:#f3f4f6; color:#374151;">Cancelar</button>
+        <button type="button" class="oest-btn oest-btn-neutral oest-btn-sm" id="oest-modal-cancel">Cancelar</button>
         <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="oest-modal-ok">Aplicar</button>
       </div>
     </div>
@@ -717,6 +747,8 @@
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let activeEditorTab = "articulos";
     let modalSaveHandler = null;
+    let isEditorOpen = false;
+    let hasUnsavedChanges = false;
 
     const toast = document.getElementById("oest-toast");
     let toastTimer;
@@ -748,6 +780,7 @@
       if (el && val) el.href = val;
     }
     function markDirty() {
+      hasUnsavedChanges = true;
       const st = document.getElementById("oest-cd-status");
       if (st) st.textContent = "Cambios sin guardar";
     }
@@ -917,7 +950,7 @@
     }
 
     // ============================================================
-    // CARGA Y GUARDADO DE ESTATUTO
+    // CARGA Y GUARDADO DE ESTATUTO (SYNC EN TODOS LOS DISPOSITIVOS)
     // ============================================================
     function mergeState(raw) {
       if (!raw || typeof raw !== "object") return;
@@ -931,12 +964,16 @@
       };
     }
 
-    async function loadEstatuto() {
-      try {
-        const cached = localStorage.getItem(ESTATUTO_STORAGE_KEY);
-        if (cached) mergeState(JSON.parse(cached));
-      } catch (_) {}
-      renderAllEstatuto();
+    async function loadEstatuto(isPoll = false) {
+      if (isPoll && (isEditorOpen || hasUnsavedChanges)) return;
+
+      if (!isPoll) {
+        try {
+          const cached = localStorage.getItem(ESTATUTO_STORAGE_KEY);
+          if (cached) mergeState(JSON.parse(cached));
+        } catch (_) {}
+        renderAllEstatuto();
+      }
 
       try {
         const res = await fetch(`${API_URL}?module=estatuto&_ts=${Date.now()}`, { cache: "no-store" });
@@ -957,7 +994,7 @@
       const btn = document.getElementById("oest-save-all");
       const statusEl = document.getElementById("oest-cd-status");
       if (btn) { btn.disabled = true; btn.textContent = "Guardando..."; }
-      if (statusEl) statusEl.textContent = "Guardando...";
+      if (statusEl) statusEl.textContent = "Guardando en la nube...";
       try {
         const currentCd = window.oasisCD || cd;
         const memberId = typeof currentCd.getMemberId === "function" ? currentCd.getMemberId() : NaN;
@@ -977,8 +1014,14 @@
           if (statusEl) statusEl.textContent = "Guardado local";
           showToast(json.error || "Guardado localmente.");
         } else {
-          if (statusEl) statusEl.textContent = "Guardado ✓";
-          showToast("¡Cambios guardados en la nube!");
+          if (json.data) {
+            mergeState(json.data);
+            try { localStorage.setItem(ESTATUTO_STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+            renderAllEstatuto();
+          }
+          hasUnsavedChanges = false;
+          if (statusEl) statusEl.textContent = "Sincronizado ✓";
+          showToast("¡Cambios guardados y sincronizados en todos los dispositivos!");
         }
       } catch (_) {
         if (statusEl) statusEl.textContent = "Sin conexión API (local)";
@@ -1015,12 +1058,12 @@
           ${state.articulos.map((a, idx) => `
             <div class="oest-cd-row">
               <div style="min-width:220px; flex:1;">
-                <div style="font-size:0.72rem; font-weight:800; color:var(--oasis-burgundy); text-transform:uppercase;">${esc(a.cap)} • ${esc(a.num)}</div>
-                <strong style="font-size:0.95rem;">${esc(a.title)}</strong>
+                <div style="font-size:0.72rem; font-weight:800; color:#7a0e19; text-transform:uppercase;">${esc(a.cap)} • ${esc(a.num)}</div>
+                <strong style="font-size:0.95rem; color:#111827;">${esc(a.title)}</strong>
               </div>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="oest-btn oest-btn-sm" data-ed-art="${idx}" style="background:#fff; border-color:#d1d5db;">Editar</button>
-                <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-rm-art="${idx}">Quitar</button>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="oest-btn oest-btn-edit oest-btn-sm" data-ed-art="${idx}">✏️ Editar</button>
+                <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-rm-art="${idx}">🗑️ Quitar</button>
               </div>
             </div>
           `).join("")}
@@ -1034,12 +1077,12 @@
           ${state.titulos.map((t, idx) => `
             <div class="oest-cd-row">
               <div>
-                <span class="oest-badge" style="background:#eaf4f2; color:#0d6355; border-color:#99d5ca; margin-right:8px;">ID: ${esc(t.id)}</span>
-                <strong>${esc(t.label)}</strong>
+                <span style="display:inline-block; font-size:0.74rem; font-weight:800; background:#eaf4f2; color:#0d6355; border:1px solid #0d6355; padding:3px 9px; border-radius:999px; margin-right:8px;">ID: ${esc(t.id)}</span>
+                <strong style="color:#111827;">${esc(t.label)}</strong>
               </div>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="oest-btn oest-btn-sm" data-ed-tit="${idx}" style="background:#fff; border-color:#d1d5db;">Editar</button>
-                <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-rm-tit="${idx}">Quitar</button>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="oest-btn oest-btn-edit oest-btn-sm" data-ed-tit="${idx}">✏️ Editar</button>
+                <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-rm-tit="${idx}">🗑️ Quitar</button>
               </div>
             </div>
           `).join("")}
@@ -1053,12 +1096,12 @@
           ${state.claves.map((c, idx) => `
             <div class="oest-cd-row">
               <div style="min-width:220px; flex:1;">
-                <strong>${esc(c.title)}</strong>
-                <div style="font-size:0.84rem; color:var(--oasis-muted); margin-top:2px;">${esc(c.text)}</div>
+                <strong style="color:#111827;">${esc(c.title)}</strong>
+                <div style="font-size:0.84rem; color:#4b5563; margin-top:2px;">${esc(c.text)}</div>
               </div>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="oest-btn oest-btn-sm" data-ed-clave="${idx}" style="background:#fff; border-color:#d1d5db;">Editar</button>
-                <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-rm-clave="${idx}">Quitar</button>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="oest-btn oest-btn-edit oest-btn-sm" data-ed-clave="${idx}">✏️ Editar</button>
+                <button type="button" class="oest-btn oest-btn-danger oest-btn-sm" data-rm-clave="${idx}">🗑️ Quitar</button>
               </div>
             </div>
           `).join("")}
@@ -1067,7 +1110,7 @@
         const r = state.reforma || DEFAULT_STATE.reforma;
         const p = { ...DEFAULT_PAGINA, ...(state.pagina || {}) };
         cdBody.innerHTML = `
-          <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem;">
+          <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem; color:#111827;">
             <input type="checkbox" id="ed-ref-active" ${r.active ? "checked" : ""}> Mostrar banner de reforma en curso
           </label>
           <div class="oest-ed-grid-2">
@@ -1087,7 +1130,7 @@
           <label class="oest-field-label">URL del PDF oficial del Estatuto</label>
           <input id="ed-pdf-url" class="oest-field" value="${esc(state.pdfUrl)}" placeholder="https://drive.google.com/...">
           <div style="margin-top:8px;">
-            <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="ed-apply-ref">Aplicar aviso y PDF</button>
+            <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="ed-apply-ref">✓ Aplicar aviso y PDF</button>
           </div>
         `;
       } else {
@@ -1176,7 +1219,7 @@
           </div>
 
           <div>
-            <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="ed-apply-pagina">Aplicar todos los textos</button>
+            <button type="button" class="oest-btn oest-btn-burgundy oest-btn-sm" id="ed-apply-pagina">✓ Aplicar todos los textos</button>
           </div>
         `;
       }
@@ -1275,6 +1318,7 @@
     }
 
     function closeCdHub() {
+      isEditorOpen = false;
       if (cdBackdrop) {
         cdBackdrop.classList.remove("open");
         cdBackdrop.style.display = "none";
@@ -1287,6 +1331,7 @@
         showToast("No tenés permisos para editar el Estatuto.");
         return;
       }
+      isEditorOpen = true;
       const info = typeof currentCd.getMemberInfo === "function" ? currentCd.getMemberInfo() : null;
       if (cdUser) cdUser.textContent = info ? `${info.name || "CD"} • ${info.area || info.role || ""}` : "";
       renderEditorBody();
@@ -1693,20 +1738,22 @@
     // Copiar Dirección (dinámico desde state.pagina)
     document.getElementById("oest-copy-addr")?.addEventListener("click", () => copyText((state.pagina && state.pagina.direccionCopy) || DEFAULT_PAGINA.direccionCopy, "¡Dirección copiada!"));
 
-    // Carga inicial + actualización periódica silenciosa
-    loadEstatuto();
+    // Carga inicial + actualización periódica silenciosa en TODOS los dispositivos
+    loadEstatuto(false);
     renderActas();
     fetchBalances();
     fetchActas();
 
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
+        loadEstatuto(true);
         fetchBalances();
         fetchActas();
       }
     });
     setInterval(() => {
       if (!document.hidden) {
+        loadEstatuto(true);
         fetchBalances();
         fetchActas();
       }
