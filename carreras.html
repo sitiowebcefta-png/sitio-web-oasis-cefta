@@ -130,12 +130,6 @@
   }
   .oasis-car-card.green-top .oasis-btn-plan { background: var(--oasis-green); }
   .oasis-btn-plan:hover { opacity: 0.92; }
-  .oasis-btn-drive {
-    display: block; width: 100%; text-align: center; padding: 9px 14px; border-radius: 10px;
-    border: 1px solid var(--oasis-border); background: #fff; color: var(--oasis-text);
-    font-weight: 700; font-size: 0.85rem; text-decoration: none; font-family: inherit;
-  }
-  .oasis-btn-drive:hover { background: var(--oasis-soft); color: var(--oasis-burgundy); }
 
   /* MODAL PLAN DE ESTUDIO Y HORARIOS */
   .oasis-modal-bg {
@@ -283,7 +277,7 @@
       <span class="oasis-car-badge" id="car-hero-badge">Oferta Académica • Comunidades de Aula FTA</span>
       <h1 id="car-hero-title">Carreras, planes de estudio y horarios</h1>
       <p id="car-hero-desc">
-        Explorá las 6 carreras de la Facultad de Turismo y Ambiente (UPC): consultá el plan de estudio año por año, coordinadores y accedé directo al Drive de apuntes digitales. Los horarios de cursado se publicarán próximamente.
+        Explorá las 6 carreras de la Facultad de Turismo y Ambiente (UPC): consultá el plan de estudio año por año, coordinadores y horarios de cursado.
       </p>
       <div class="oasis-car-hero-cta">
         <a href="#ofertas-academicas" class="oasis-btn-hero green" id="car-hero-btn1">Ver las 6 carreras ↓</a>
@@ -473,16 +467,6 @@
       </div>
       <div class="oasis-ed-row2">
         <div class="oasis-ed-field">
-          <label for="cd-drive">Link Drive de apuntes</label>
-          <input id="cd-drive" type="text">
-        </div>
-        <div class="oasis-ed-field">
-          <label for="cd-drive-label">Texto botón Drive</label>
-          <input id="cd-drive-label" type="text">
-        </div>
-      </div>
-      <div class="oasis-ed-row2">
-        <div class="oasis-ed-field">
           <label for="cd-coord">Coordinación</label>
           <input id="cd-coord" type="text">
         </div>
@@ -513,8 +497,7 @@
     const DEFAULT_KPIS = [
       { ico: "🎓", title: "6 carreras", sub: "Pregrado y Ciclo de Grado" },
       { ico: "📚", title: "Planes oficiales", sub: "Año por año y cuatrimestre" },
-      { ico: "🗓️", title: "Horarios", sub: "Mañana, tarde, noche y virtual" },
-      { ico: "☁️", title: "Apuntes en Drive", sub: "Acceso directo por carrera" }
+      { ico: "🗓️", title: "Horarios", sub: "Mañana, tarde, noche y virtual" }
     ];
 
     const BASE_CARRERAS = [
@@ -531,8 +514,6 @@
         horas: "1.984 hs reloj",
         turnos: ["manana", "tarde"],
         desc: "Guiado regional, interpretación del patrimonio cultural y natural, coordinación de grupos y prácticas en territorio.",
-        drive: "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing",
-        driveLabel: "Apuntes de Guía de Turismo →",
         coordinacion: "Lic. Isabel Irusta (ctugt@upc.edu.ar)",
         asistencia: "Tec. María de los Ángeles Moreno (asist.tugt@upc.edu.ar)",
         resoluciones: "Res. Ministerial N.º 490/2020 • Res. Rectoral N.º 250/2019",
@@ -570,8 +551,6 @@
         horas: "1.984 hs reloj",
         turnos: ["manana", "tarde", "noche"],
         desc: "Operación y gestión de agencias de viajes, comercialización, diseño de itinerarios y sistemas de distribución global (GDS).",
-        drive: "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing",
-        driveLabel: "Apuntes de Gestión de Viajes →",
         coordinacion: "Lic. Sebastián Pedernera (ctugvt@upc.edu.ar)",
         asistencia: "Jorge Alaniz (ctugvt@upc.edu.ar)",
         resoluciones: "Res. Ministerial N.º 851/2020 • Res. Rectoral N.º 256/2019",
@@ -609,8 +588,6 @@
         horas: "1.144 hs reloj",
         turnos: [],
         desc: "Ciclo de articulación y grado: investigación aplicada, políticas turísticas, calidad, patrimonio y evaluación de proyectos.",
-        drive: "https://drive.google.com/file/d/1EFCe-P9ipxsLivnIMdgSJFTJQnbcFp1A/view?usp=sharing",
-        driveLabel: "Material de Licenciatura →",
         coordinacion: "Prof. y Lic. Susana Carrizo (direccionlicenciatura.fta@upc.edu.ar)",
         asistencia: "Paola Albornoz (licenciatura.fta@upc.edu.ar)",
         resoluciones: "Res. Ministerial N.º 267/2025 • N.º 1430/2018 • Res. Rectorales 246/2023, 218/2017 y 195/2016",
@@ -637,8 +614,6 @@
         horas: "1.984 hs reloj",
         turnos: ["manana", "tarde", "noche"],
         desc: "Recepción, pisos, hospitalidad, alimentos y bebidas, costos, gestión de eventos y comercialización hotelera.",
-        drive: "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing",
-        driveLabel: "Apuntes de Hotelería →",
         coordinacion: "Lic. María Soledad Cáceres (ctuh@upc.edu.ar)",
         asistencia: "Ana Laura Delgado (infotuh.fta@upc.edu.ar)",
         resoluciones: "Res. Ministerial N.º 510/2020 • Res. Rectoral N.º 253/2019",
@@ -676,8 +651,6 @@
         horas: "1.920 hs reloj",
         turnos: ["manana", "tarde"],
         desc: "Panadería, pastelería, cocina regional e internacional, inocuidad alimentaria, nutrición, catering y diseño de menú.",
-        drive: "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing",
-        driveLabel: "Apuntes de Gastronomía →",
         coordinacion: "Lic. Emiliano José Toledo Arévalo (ctug@upc.edu.ar)",
         asistencia: "Téc. Andrea Raggiotti y Lic. Damiana Quignard (asist.tug@upc.edu.ar)",
         resoluciones: "Res. Ministerial N.º 361/2020 • Res. Rectoral N.º 259/2019",
@@ -715,8 +688,6 @@
         horas: "1.760 hs reloj",
         turnos: ["tarde", "noche"],
         desc: "Conservación de áreas protegidas, biodiversidad, manejo del fuego, derecho ambiental, trabajo de campo y SIG.",
-        drive: "https://drive.google.com/drive/folders/1MtTOZn8ucCPYUMGNRu1s1vzxdcGwcUpA?usp=sharing",
-        driveLabel: "Apuntes de Guardaparque →",
         coordinacion: "Téc. Luciano Planté (guardaparque.fta@upc.edu.ar)",
         asistencia: "Lic. Celeste Suares (asist.guardaparque@upc.edu.ar)",
         resoluciones: "Res. Rectoral N.º 176/2016 • Res. Ministerial N.º 2586/2017",
@@ -746,7 +717,7 @@
     let pageData = {
       badge: "Oferta Académica • Comunidades de Aula FTA",
       title: "Carreras, planes de estudio y horarios",
-      desc: "Explorá las 6 carreras de la Facultad de Turismo y Ambiente (UPC): consultá el plan de estudio año por año, coordinadores y accedé directo al Drive de apuntes digitales. Los horarios de cursado se publicarán próximamente.",
+      desc: "Explorá las 6 carreras de la Facultad de Turismo y Ambiente (UPC): consultá el plan de estudio año por año, coordinadores y horarios de cursado.",
       btn1: "Ver las 6 carreras ↓",
       btn2: "Simulador de avance",
       btn2Href: "simulador-avance-carrera.html",
@@ -855,7 +826,6 @@
         const horSummary = c.horariosList.length
           ? `${c.horariosList.length} ${c.horariosList.length === 1 ? "horario cargado" : "horarios cargados"}`
           : "Próximamente";
-        const driveHref = safeUrl(c.drive) || "#";
         return `
           <article class="oasis-car-card ${c.green ? "green-top" : ""}">
             <div>
@@ -873,7 +843,6 @@
             </div>
             <div class="oasis-car-actions">
               <button type="button" class="oasis-btn-plan" data-open="${esc(c.id)}">Ver plan de estudio y horarios</button>
-              <a class="oasis-btn-drive" href="${esc(driveHref)}" target="_blank" rel="noopener noreferrer">${esc(c.driveLabel)}</a>
             </div>
           </article>
         `;
@@ -930,7 +899,6 @@
         </div>
       `).join("");
 
-      const driveHref = safeUrl(c.drive) || "#";
       mBody.innerHTML = `
         <div class="oasis-m-pills">
           <span class="oasis-m-pill">Modalidad: ${esc(c.modalidad)}</span>
@@ -957,7 +925,6 @@
       `;
 
       mFoot.innerHTML = `
-        <a class="oasis-btn-drive" style="width:auto; padding:10px 18px;" href="${esc(driveHref)}" target="_blank" rel="noopener noreferrer">Abrir Drive de Apuntes →</a>
         <button type="button" class="oasis-btn-plan" style="width:auto; padding:10px 18px;" id="oasis-m-close-btn">Cerrar</button>
       `;
       document.getElementById("oasis-m-close-btn").addEventListener("click", closeModal);
@@ -1121,8 +1088,6 @@
       document.getElementById("cd-modalidad").value = c.modalidad || "";
       document.getElementById("cd-duracion").value = c.duracion || "";
       document.getElementById("cd-horas").value = c.horas || "";
-      document.getElementById("cd-drive").value = c.drive || "";
-      document.getElementById("cd-drive-label").value = c.driveLabel || "";
       document.getElementById("cd-coord").value = c.coordinacion || "";
       document.getElementById("cd-asist").value = c.asistencia || "";
       document.getElementById("cd-res").value = c.resoluciones || "";
@@ -1261,8 +1226,6 @@
         modalidad: document.getElementById("cd-modalidad").value.trim(),
         duracion: document.getElementById("cd-duracion").value.trim(),
         horas: document.getElementById("cd-horas").value.trim(),
-        drive: document.getElementById("cd-drive").value.trim(),
-        driveLabel: document.getElementById("cd-drive-label").value.trim(),
         coordinacion: document.getElementById("cd-coord").value.trim(),
         asistencia: document.getElementById("cd-asist").value.trim(),
         resoluciones: document.getElementById("cd-res").value.trim()
