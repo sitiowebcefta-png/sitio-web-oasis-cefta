@@ -833,6 +833,9 @@
     const DEFAULT_BALANCES_URL = "finanzas.html";
     const DEFAULT_DELEGADOS_URL = "cuerpo-de-delegados.html";
 
+    let currentVersion = null;
+    let currentUpdatedAt = null;
+
     let currentData = {
       alert: { active: false, text: "", link: "" },
       hero: {
@@ -1290,11 +1293,25 @@
       bindSameTabLink(document.getElementById("oasm-nm-btn3"), nm.btn3Url || DEFAULT_DELEGADOS_URL, nm.btn3Text || "Cuerpo de Delegados");
     }
 
-    async function loadRemote() {
+    async function loadRemote(force = false) {
       try {
         const r = await fetch(`${API_URL}?module=asamblea&_ts=${Date.now()}`, { cache: "no-store" });
         const j = await r.json();
-        if (j && j.ok && j.data) renderData(j.data);
+        if (!j || !j.ok || !j.data) return;
+
+        const nextVer = j.version ?? j.data.version ?? null;
+        const nextUpd = j.updatedAt ?? j.data.updatedAt ?? null;
+        if (
+          !force &&
+          currentVersion !== null &&
+          nextVer === currentVersion &&
+          nextUpd === currentUpdatedAt
+        ) {
+          return;
+        }
+        currentVersion = nextVer;
+        currentUpdatedAt = nextUpd;
+        renderData(j.data);
       } catch (_) {}
     }
 
@@ -1526,8 +1543,10 @@
 
     window.OASIS_ASSEMBLY_EDITOR = { open: openAssemblyEditor };
     window.addEventListener("oasis:open-assembly-editor", openAssemblyEditor);
-    window.addEventListener("oasis:session-change", (e) => {
-      if (!e.detail && modalBg.classList.contains("open")) modalBg.classList.remove("open");
+    window.addEventListener("oasis:session-change", () => {
+      if (!canEditAsamblea() && modalBg.classList.contains("open")) {
+        modalBg.classList.remove("open");
+      }
     });
 
     document.addEventListener("keydown", (e) => {
@@ -1645,6 +1664,8 @@
         });
         const j = await r.json();
         if (!j.ok) return showToast(j.error || "No se pudo guardar");
+        currentVersion = j.version ?? j.data?.version ?? currentVersion;
+        currentUpdatedAt = j.updatedAt ?? j.data?.updatedAt ?? currentUpdatedAt;
         renderData(j.data);
         modalBg.classList.remove("open");
         showToast("¡Asamblea actualizada en vivo!");
@@ -1655,10 +1676,10 @@
 
     // Render inicial + carga remota + actualización automática cada 15s
     renderData(currentData);
-    loadRemote();
+    loadRemote(true);
     setInterval(() => {
       if (document.hidden || modalBg.classList.contains("open")) return;
-      loadRemote();
+      loadRemote(false);
     }, 15000);
   })();
 </script>
