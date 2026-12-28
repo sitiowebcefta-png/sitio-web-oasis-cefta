@@ -137,16 +137,17 @@
       border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
     }
     .oact-btn:active { transform: scale(0.97); }
-    .oact-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
-    .oact-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
-    .oact-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-    .oact-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
-    .oact-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 16px; font-size: 0.86rem; }
-    .oact-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
-    .oact-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 16px; font-size: 0.86rem; }
-    .oact-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
-    .oact-btn-danger-out { background: transparent; border-color: #b91c1c; color: #b91c1c; padding: 7px 12px; font-size: 0.82rem; }
-    .oact-btn-danger-out:hover { background: #b91c1c; color: #fff; }
+    .oact-btn-green { background: #0d6355; border-color: #0d6355; color: #ffffff; }
+    .oact-btn-green:hover { background: #073b33; border-color: #073b33; color: #ffffff; transform: translateY(-2px); }
+    .oact-btn-burgundy { background: #7a0e19; border-color: #7a0e19; color: #ffffff; }
+    .oact-btn-burgundy:hover { background: #5c0912; border-color: #5c0912; color: #ffffff; transform: translateY(-2px); }
+    .oact-btn-amber { background: #b45309; border-color: #b45309; color: #ffffff; padding: 9px 16px; font-size: 0.84rem; }
+    .oact-btn-amber:hover { background: #92400e; border-color: #92400e; color: #ffffff; }
+    .oact-btn-slate { background: #334155; border-color: #334155; color: #ffffff; padding: 9px 16px; font-size: 0.84rem; }
+    .oact-btn-slate:hover { background: #1e293b; border-color: #1e293b; color: #ffffff; }
+    .oact-btn-danger { background: #b91c1c; border-color: #b91c1c; color: #ffffff; padding: 7px 13px; font-size: 0.8rem; }
+    .oact-btn-danger:hover { background: #991b1b; border-color: #991b1b; color: #ffffff; }
+    .oact-btn-sm { padding: 7px 13px; font-size: 0.8rem; }
 
     /* ENCABEZADOS */
     .oact-head { text-align: center; max-width: 760px; margin: 0 auto 30px auto; }
@@ -313,65 +314,88 @@
       font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; font-family: inherit;
     }
 
-    /* PANEL FLOTANTE DE EDICIÓN 100% (CONECTADO AL LÁPIZ DE layout.js) */
+    /* PANEL FLOTANTE DE EDICIÓN 100% MEJORADO */
     .oact-editor-backdrop {
       position: fixed; inset: 0; z-index: 9998;
-      background: rgba(15, 17, 21, 0.65); backdrop-filter: blur(4px);
+      background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(5px);
       display: none; align-items: center; justify-content: center; padding: 18px;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .oact-editor-backdrop.open { display: flex; }
     .oact-editor-modal {
-      width: 100%; max-width: 920px; max-height: 90vh;
-      background: #fff; border-radius: 20px; border-top: 5px solid #7a0e19;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      width: 100%; max-width: 960px; max-height: 92vh;
+      background: #f8fafc; border-radius: 22px; border-top: 6px solid #7a0e19;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.42);
       display: flex; flex-direction: column; overflow: hidden;
-      animation: oact-fade 0.2s ease;
+      animation: oact-fade 0.22s ease;
     }
     .oact-editor-head {
-      padding: 18px 22px; border-bottom: 1px solid #e5e7eb;
+      padding: 18px 24px; border-bottom: 1px solid #e2e8f0;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: #fdf2f3;
+      background: linear-gradient(135deg, #fdf2f3 0%, #ffffff 100%);
     }
-    .oact-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.2rem; color: #1c1e21; }
-    .oact-editor-head p { margin: 2px 0 0; font-size: 0.82rem; color: #5a6069; }
+    .oact-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.25rem; color: #0f172a; }
+    .oact-editor-head p { margin: 3px 0 0; font-size: 0.82rem; color: #475569; }
     .oact-editor-close {
-      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d1d5db;
-      background: #fff; color: #1c1e21; font-size: 1.2rem; font-weight: 700;
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: #7a0e19; color: #ffffff; font-size: 1.25rem; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.16s ease, transform 0.16s ease;
     }
-    .oact-editor-close:hover { background: #7a0e19; color: #fff; border-color: #7a0e19; }
+    .oact-editor-close:hover { background: #5c0912; transform: scale(1.05); }
     .oact-editor-tabs {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px;
-      border-bottom: 1px solid #e5e7eb; background: #fff;
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 24px;
+      border-bottom: 1px solid #e2e8f0; background: #ffffff;
     }
     .oact-ed-tab {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
-      background: #f8f9fa; color: #374151; font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; font-family: inherit;
+      padding: 9px 16px; border-radius: 10px; border: none;
+      background: #334155; color: #ffffff; font-size: 0.83rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all 0.16s ease;
     }
-    .oact-ed-tab.active { background: #7a0e19; border-color: #7a0e19; color: #fff; }
-    .oact-editor-body { padding: 20px 22px; overflow-y: auto; flex: 1 1 auto; }
+    .oact-ed-tab:hover { background: #1e293b; transform: translateY(-1px); }
+    .oact-ed-tab.active { background: #7a0e19; color: #ffffff; box-shadow: 0 4px 12px rgba(122,14,25,0.28); }
+    .oact-editor-body { padding: 20px 24px; overflow-y: auto; flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; }
     .oact-ed-pane { display: none; }
-    .oact-ed-pane.active { display: block; }
-    .oact-ed-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .oact-ed-full { grid-column: 1 / -1; }
-    .oact-ed-label { display: block; font-size: 0.76rem; font-weight: 700; color: #374151; margin-bottom: 4px; }
-    .oact-field {
-      width: 100%; padding: 9px 11px; border: 1.5px solid #d1d5db; border-radius: 9px;
-      font-family: inherit; font-size: 0.88rem; background: #fff; color: #1c1e21;
+    .oact-ed-pane.active { display: flex; flex-direction: column; gap: 16px; }
+    .oact-ed-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 18px 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
     }
-    .oact-field:focus { outline: none; border-color: #7a0e19; }
-    .oact-admin-list { margin-top: 14px; display: grid; gap: 10px; max-height: 280px; overflow-y: auto; }
+    .oact-ed-card-title {
+      margin: 0 0 12px 0; font-family: "Outfit", sans-serif; font-size: 0.96rem;
+      font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;
+    }
+    .oact-ed-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .oact-ed-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .oact-ed-full { grid-column: 1 / -1; }
+    .oact-ed-label { display: block; font-size: 0.76rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .oact-field {
+      width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-family: inherit; font-size: 0.88rem; background: #ffffff; color: #0f172a;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .oact-field:focus { outline: none; border-color: #7a0e19; box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
+    .oact-ed-actions-bar {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px;
+    }
+    .oact-admin-list { margin-top: 6px; display: grid; gap: 10px; max-height: 280px; overflow-y: auto; padding-right: 4px; }
     .oact-admin-row {
-      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;
-      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between;
-      gap: 10px; align-items: center;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0d6355;
+      border-radius: 12px; padding: 12px 14px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 10px; align-items: center;
     }
     .oact-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .oact-editor-foot {
-      padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f8f9fa;
+      padding: 14px 24px; border-top: 1px solid #e2e8f0; background: #0f172a;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .oact-sync-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 700; color: #e2e8f0;
+    }
+    .oact-sync-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.28);
     }
 
     /* TOAST */
@@ -392,7 +416,7 @@
       .oact-grid-3 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .oact-grid-3, .oact-grid-2, .oact-ed-grid2 { grid-template-columns: 1fr; }
+      .oact-grid-3, .oact-grid-2, .oact-ed-grid2, .oact-ed-grid3 { grid-template-columns: 1fr; }
       .oact-ed-full { grid-column: span 1; }
     }
   </style>
@@ -620,183 +644,215 @@
     <div class="oact-toast" id="oact-toast">¡Copiado!</div>
   </div>
 
-  <!-- PANEL FLOTANTE DE EDICIÓN 100% (CONECTADO AL LÁPIZ DE layout.js) -->
+  <!-- PANEL FLOTANTE DE EDICIÓN 100% MEJORADO -->
   <div class="oact-editor-backdrop" id="oact-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="oact-editor-title">
     <div class="oact-editor-modal">
       <div class="oact-editor-head">
         <div>
-          <h3 id="oact-editor-title">✏️ Editor 100% — Secretaría de Actas</h3>
+          <h3 id="oact-editor-title">✏️ Editor en Vivo — Secretaría de Actas</h3>
           <p id="actas-admin-who">Sesión activa</p>
         </div>
         <button type="button" class="oact-editor-close" id="oact-editor-close" aria-label="Cerrar panel de edición">×</button>
       </div>
 
       <div class="oact-editor-tabs" role="tablist">
-        <button type="button" class="oact-ed-tab active" data-ed-tab="docs">Actas y Resoluciones</button>
-        <button type="button" class="oact-ed-tab" data-ed-tab="libro">Libro y Sesión</button>
-        <button type="button" class="oact-ed-tab" data-ed-tab="pagina">Hero, KPIs y Contacto</button>
-        <button type="button" class="oact-ed-tab" data-ed-tab="faqs">FAQs</button>
+        <button type="button" class="oact-ed-tab active" data-ed-tab="docs">📜 Actas y Resoluciones</button>
+        <button type="button" class="oact-ed-tab" data-ed-tab="libro">📕 Libro y Sesión</button>
+        <button type="button" class="oact-ed-tab" data-ed-tab="pagina">🎨 Hero, KPIs y Contacto</button>
+        <button type="button" class="oact-ed-tab" data-ed-tab="faqs">❓ FAQs</button>
       </div>
 
       <div class="oact-editor-body">
         <!-- TAB 1: ACTAS -->
         <div class="oact-ed-pane active" id="ed-pane-docs">
-          <button type="button" class="oact-btn oact-btn-out-g" id="actas-import-base-btn" style="width:100%; margin-bottom:12px; display:none;">Importar actas base a Redis</button>
-          <input type="hidden" id="actas-doc-id">
-          <div class="oact-ed-grid2">
-            <div>
-              <label class="oact-ed-label" for="actas-doc-fecha">Fecha</label>
-              <input id="actas-doc-fecha" class="oact-field" type="text" placeholder="Ej: 24/12/2026">
+          <div class="oact-ed-card">
+            <h4 class="oact-ed-card-title">📝 Cargar o editar acta / resolución</h4>
+            <button type="button" class="oact-btn oact-btn-amber" id="actas-import-base-btn" style="width:100%; margin-bottom:14px; display:none;">Importar actas base a Redis</button>
+            <input type="hidden" id="actas-doc-id">
+            <div class="oact-ed-grid2">
+              <div>
+                <label class="oact-ed-label" for="actas-doc-fecha">Fecha</label>
+                <input id="actas-doc-fecha" class="oact-field" type="text" placeholder="Ej: 24/12/2026">
+              </div>
+              <div>
+                <label class="oact-ed-label" for="actas-doc-folio">Folio o Resolución</label>
+                <input id="actas-doc-folio" class="oact-field" type="text" placeholder="Ej: Folio 23 / Res. 04/2026">
+              </div>
+              <div>
+                <label class="oact-ed-label" for="actas-doc-gestion">Gestión / Categoría</label>
+                <select id="actas-doc-gestion" class="oact-field">
+                  <option value="OASIS">Gestión OASIS (2026–2027)</option>
+                  <option value="Comisión Directiva">Sesión de Comisión Directiva</option>
+                  <option value="Asamblea General">Asamblea General de Estudiantes</option>
+                  <option value="Transición">Transición Electoral</option>
+                  <option value="Sacha Huasca">Gestión Sacha Huasca (2024–2026)</option>
+                </select>
+              </div>
+              <div>
+                <label class="oact-ed-label" for="actas-doc-link">Enlace opcional (https://...)</label>
+                <input id="actas-doc-link" class="oact-field" type="url" placeholder="https://...">
+              </div>
+              <div class="oact-ed-full">
+                <label class="oact-ed-label" for="actas-doc-title">Título del acta o resolución</label>
+                <input id="actas-doc-title" class="oact-field" type="text" placeholder="Título...">
+              </div>
+              <div class="oact-ed-full">
+                <label class="oact-ed-label" for="actas-doc-body">Contenido / Síntesis</label>
+                <textarea id="actas-doc-body" class="oact-field" rows="3" placeholder="Síntesis, artículos aprobados o firmas"></textarea>
+              </div>
             </div>
-            <div>
-              <label class="oact-ed-label" for="actas-doc-folio">Folio o Resolución</label>
-              <input id="actas-doc-folio" class="oact-field" type="text" placeholder="Ej: Folio 23 / Res. 04/2026">
-            </div>
-            <div>
-              <label class="oact-ed-label" for="actas-doc-gestion">Gestión / Categoría</label>
-              <select id="actas-doc-gestion" class="oact-field">
-                <option value="OASIS">Gestión OASIS (2026–2027)</option>
-                <option value="Comisión Directiva">Sesión de Comisión Directiva</option>
-                <option value="Asamblea General">Asamblea General de Estudiantes</option>
-                <option value="Transición">Transición Electoral</option>
-                <option value="Sacha Huasca">Gestión Sacha Huasca (2024–2026)</option>
-              </select>
-            </div>
-            <div>
-              <label class="oact-ed-label" for="actas-doc-link">Enlace opcional (https://...)</label>
-              <input id="actas-doc-link" class="oact-field" type="url" placeholder="https://...">
-            </div>
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="actas-doc-title">Título del acta o resolución</label>
-              <input id="actas-doc-title" class="oact-field" type="text" placeholder="Título...">
-            </div>
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="actas-doc-body">Contenido / Síntesis</label>
-              <textarea id="actas-doc-body" class="oact-field" rows="3" placeholder="Síntesis, artículos aprobados o firmas"></textarea>
+            <div class="oact-ed-actions-bar">
+              <button type="button" class="oact-btn oact-btn-green" id="actas-doc-save">Guardar acta</button>
+              <button type="button" class="oact-btn oact-btn-slate" id="actas-doc-cancel" style="display:none;">Cancelar edición</button>
             </div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-            <button type="button" class="oact-btn oact-btn-burgundy" id="actas-doc-save">Guardar acta</button>
-            <button type="button" class="oact-btn oact-btn-out-b" id="actas-doc-cancel" style="display:none;">Cancelar</button>
+
+          <div class="oact-ed-card">
+            <h4 class="oact-ed-card-title">🗂️ Actas publicadas en Redis</h4>
+            <div class="oact-admin-list" id="actas-doc-admin-list"></div>
           </div>
-          <div class="oact-admin-list" id="actas-doc-admin-list"></div>
         </div>
 
         <!-- TAB 2: LIBRO Y SESIÓN -->
         <div class="oact-ed-pane" id="ed-pane-libro">
-          <div class="oact-ed-grid2">
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="actas-libro-folio">Indicador KPI (ej: Folio 22 / Libro Foliado)</label>
-              <input id="actas-libro-folio" class="oact-field" type="text">
+          <div class="oact-ed-card">
+            <h4 class="oact-ed-card-title">📕 Estado del Libro Foliado y Próxima Sesión</h4>
+            <div class="oact-ed-grid2">
+              <div class="oact-ed-full">
+                <label class="oact-ed-label" for="actas-libro-folio">Indicador KPI principal (ej: Folio 22 / Libro Foliado)</label>
+                <input id="actas-libro-folio" class="oact-field" type="text">
+              </div>
+              <div class="oact-ed-full">
+                <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:700; color:#0f172a; background:#eaf4f2; padding:10px 14px; border-radius:10px; border:1px solid #99d5ca; cursor:pointer;">
+                  <input type="checkbox" id="actas-sesion-activa"> Mostrar aviso de próxima sesión en vivo
+                </label>
+              </div>
+              <div class="oact-ed-full">
+                <label class="oact-ed-label" for="actas-sesion-fecha">Fecha y hora</label>
+                <input id="actas-sesion-fecha" class="oact-field" type="text" placeholder="Ej: Lun 15/02 • 17:00 hs">
+              </div>
+              <div class="oact-ed-full">
+                <label class="oact-ed-label" for="actas-sesion-temario">Temario u orden del día</label>
+                <textarea id="actas-sesion-temario" class="oact-field" rows="3"></textarea>
+              </div>
             </div>
-            <div class="oact-ed-full">
-              <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:700;">
-                <input type="checkbox" id="actas-sesion-activa"> Mostrar aviso de próxima sesión
-              </label>
+            <div class="oact-ed-actions-bar">
+              <button type="button" class="oact-btn oact-btn-green" id="actas-libro-save">Guardar estado en vivo</button>
             </div>
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="actas-sesion-fecha">Fecha y hora</label>
-              <input id="actas-sesion-fecha" class="oact-field" type="text" placeholder="Ej: Lun 15/02 • 17:00 hs">
-            </div>
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="actas-sesion-temario">Temario u orden del día</label>
-              <textarea id="actas-sesion-temario" class="oact-field" rows="2"></textarea>
-            </div>
-          </div>
-          <div style="margin-top:14px;">
-            <button type="button" class="oact-btn oact-btn-green" id="actas-libro-save">Guardar estado</button>
           </div>
         </div>
 
         <!-- TAB 3: HERO, KPIS Y CONTACTO -->
         <div class="oact-ed-pane" id="ed-pane-pagina">
-          <div class="oact-ed-grid2">
-            <div>
-              <label class="oact-ed-label" for="ed-hero-badge">Badge superior</label>
-              <input id="ed-hero-badge" class="oact-field" type="text">
-            </div>
-            <div>
-              <label class="oact-ed-label" for="ed-hero-title">Título principal</label>
-              <input id="ed-hero-title" class="oact-field" type="text">
-            </div>
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="ed-hero-sub">Subtítulo</label>
-              <input id="ed-hero-sub" class="oact-field" type="text">
-            </div>
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="ed-hero-lead">Descripción</label>
-              <textarea id="ed-hero-lead" class="oact-field" rows="2"></textarea>
-            </div>
-            <div>
-              <label class="oact-ed-label" for="ed-poster-name">Nombre en póster</label>
-              <input id="ed-poster-name" class="oact-field" type="text">
-            </div>
-            <div>
-              <label class="oact-ed-label" for="ed-poster-meta">Subtítulo póster</label>
-              <input id="ed-poster-meta" class="oact-field" type="text">
-            </div>
-            <div>
-              <label class="oact-ed-label" for="ed-kpi1-lbl">KPI 1 etiqueta</label>
-              <input id="ed-kpi1-lbl" class="oact-field" type="text">
-            </div>
-            <div>
-              <label class="oact-ed-label" for="ed-kpi2-val">KPI 2 valor</label>
-              <input id="ed-kpi2-val" class="oact-field" type="text">
-            </div>
-            <div>
-              <label class="oact-ed-label" for="ed-kpi2-lbl">KPI 2 etiqueta</label>
-              <input id="ed-kpi2-lbl" class="oact-field" type="text">
-            </div>
-            <div>
-              <label class="oact-ed-label" for="ed-kpi3-val">KPI 3 valor</label>
-              <input id="ed-kpi3-val" class="oact-field" type="text">
-            </div>
-            <div>
-              <label class="oact-ed-label" for="ed-kpi3-lbl">KPI 3 etiqueta</label>
-              <input id="ed-kpi3-lbl" class="oact-field" type="text">
-            </div>
-            <div>
-              <label class="oact-ed-label" for="ed-contact-addr">Dirección oficina</label>
-              <input id="ed-contact-addr" class="oact-field" type="text">
-            </div>
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="ed-contact-title">Contacto — Título</label>
-              <input id="ed-contact-title" class="oact-field" type="text">
-            </div>
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="ed-contact-desc">Contacto — Descripción</label>
-              <textarea id="ed-contact-desc" class="oact-field" rows="2"></textarea>
+          <div class="oact-ed-card">
+            <h4 class="oact-ed-card-title">🎨 Portada y Póster de la Secretaría</h4>
+            <div class="oact-ed-grid2">
+              <div>
+                <label class="oact-ed-label" for="ed-hero-badge">Badge superior</label>
+                <input id="ed-hero-badge" class="oact-field" type="text">
+              </div>
+              <div>
+                <label class="oact-ed-label" for="ed-hero-title">Título principal</label>
+                <input id="ed-hero-title" class="oact-field" type="text">
+              </div>
+              <div class="oact-ed-full">
+                <label class="oact-ed-label" for="ed-hero-sub">Subtítulo</label>
+                <input id="ed-hero-sub" class="oact-field" type="text">
+              </div>
+              <div class="oact-ed-full">
+                <label class="oact-ed-label" for="ed-hero-lead">Descripción</label>
+                <textarea id="ed-hero-lead" class="oact-field" rows="2"></textarea>
+              </div>
+              <div>
+                <label class="oact-ed-label" for="ed-poster-name">Nombre en póster</label>
+                <input id="ed-poster-name" class="oact-field" type="text">
+              </div>
+              <div>
+                <label class="oact-ed-label" for="ed-poster-meta">Subtítulo póster</label>
+                <input id="ed-poster-meta" class="oact-field" type="text">
+              </div>
             </div>
           </div>
-          <div style="margin-top:14px;">
-            <button type="button" class="oact-btn oact-btn-green" id="ed-save-page">Guardar cambios de página</button>
+
+          <div class="oact-ed-card">
+            <h4 class="oact-ed-card-title">📊 Indicadores (KPIs)</h4>
+            <div class="oact-ed-grid3">
+              <div>
+                <label class="oact-ed-label" for="ed-kpi1-lbl">KPI 1 etiqueta</label>
+                <input id="ed-kpi1-lbl" class="oact-field" type="text">
+              </div>
+              <div>
+                <label class="oact-ed-label" for="ed-kpi2-val">KPI 2 valor</label>
+                <input id="ed-kpi2-val" class="oact-field" type="text">
+              </div>
+              <div>
+                <label class="oact-ed-label" for="ed-kpi2-lbl">KPI 2 etiqueta</label>
+                <input id="ed-kpi2-lbl" class="oact-field" type="text">
+              </div>
+              <div>
+                <label class="oact-ed-label" for="ed-kpi3-val">KPI 3 valor</label>
+                <input id="ed-kpi3-val" class="oact-field" type="text">
+              </div>
+              <div class="oact-ed-full" style="grid-column: span 2;">
+                <label class="oact-ed-label" for="ed-kpi3-lbl">KPI 3 etiqueta</label>
+                <input id="ed-kpi3-lbl" class="oact-field" type="text">
+              </div>
+            </div>
+          </div>
+
+          <div class="oact-ed-card">
+            <h4 class="oact-ed-card-title">📍 Bloque de Contacto y Solicitudes</h4>
+            <div class="oact-ed-grid2">
+              <div>
+                <label class="oact-ed-label" for="ed-contact-title">Contacto — Título</label>
+                <input id="ed-contact-title" class="oact-field" type="text">
+              </div>
+              <div>
+                <label class="oact-ed-label" for="ed-contact-addr">Dirección oficina</label>
+                <input id="ed-contact-addr" class="oact-field" type="text">
+              </div>
+              <div class="oact-ed-full">
+                <label class="oact-ed-label" for="ed-contact-desc">Contacto — Descripción</label>
+                <textarea id="ed-contact-desc" class="oact-field" rows="2"></textarea>
+              </div>
+            </div>
+            <div class="oact-ed-actions-bar">
+              <button type="button" class="oact-btn oact-btn-green" id="ed-save-page">Guardar cambios de página en vivo</button>
+            </div>
           </div>
         </div>
 
         <!-- TAB 4: FAQS -->
         <div class="oact-ed-pane" id="ed-pane-faqs">
-          <input type="hidden" id="actas-faq-id">
-          <div class="oact-ed-grid2">
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="actas-faq-q">Pregunta</label>
-              <input id="actas-faq-q" class="oact-field" type="text" placeholder="Pregunta">
+          <div class="oact-ed-card">
+            <h4 class="oact-ed-card-title">❓ Nueva pregunta frecuente</h4>
+            <input type="hidden" id="actas-faq-id">
+            <div class="oact-ed-grid2">
+              <div class="oact-ed-full">
+                <label class="oact-ed-label" for="actas-faq-q">Pregunta</label>
+                <input id="actas-faq-q" class="oact-field" type="text" placeholder="Pregunta">
+              </div>
+              <div class="oact-ed-full">
+                <label class="oact-ed-label" for="actas-faq-a">Respuesta</label>
+                <textarea id="actas-faq-a" class="oact-field" rows="2" placeholder="Respuesta"></textarea>
+              </div>
             </div>
-            <div class="oact-ed-full">
-              <label class="oact-ed-label" for="actas-faq-a">Respuesta</label>
-              <textarea id="actas-faq-a" class="oact-field" rows="2" placeholder="Respuesta"></textarea>
+            <div class="oact-ed-actions-bar">
+              <button type="button" class="oact-btn oact-btn-burgundy" id="actas-faq-save">Publicar FAQ</button>
+              <button type="button" class="oact-btn oact-btn-slate" id="actas-faq-cancel" style="display:none;">Cancelar edición</button>
             </div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-            <button type="button" class="oact-btn oact-btn-burgundy" id="actas-faq-save">Publicar FAQ</button>
-            <button type="button" class="oact-btn oact-btn-out-b" id="actas-faq-cancel" style="display:none;">Cancelar</button>
+
+          <div class="oact-ed-card">
+            <h4 class="oact-ed-card-title">📋 FAQs publicadas</h4>
+            <div class="oact-admin-list" id="actas-faq-admin-list"></div>
           </div>
-          <div class="oact-admin-list" id="actas-faq-admin-list"></div>
         </div>
       </div>
 
       <div class="oact-editor-foot">
-        <span id="actas-admin-msg" style="font-size:0.84rem; font-weight:700; color:#7a0e19;">Listo para editar.</span>
-        <button type="button" class="oact-btn oact-btn-out-g" id="oact-editor-done">Cerrar</button>
+        <span class="oact-sync-pill"><span class="oact-sync-dot"></span><span id="actas-admin-msg">Sincronización en vivo activa.</span></span>
+        <button type="button" class="oact-btn oact-btn-amber" id="oact-editor-done">Listo, cerrar editor</button>
       </div>
     </div>
   </div>
@@ -817,7 +873,7 @@
         toast.textContent = msg;
         toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
       }
       function copyText(text, msg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -858,6 +914,7 @@
       });
 
       // 3. Contenido 100% editable de la página
+      let lastVersion = -1;
       let pageData = {
         heroBadge: document.getElementById("act-hero-badge").textContent,
         heroTitle: document.getElementById("act-hero-title").textContent,
@@ -1071,7 +1128,7 @@
       document.getElementById("oact-copy-wa-bot")?.addEventListener("click", () => copyText(WHATSAPP_NUMBER, "¡Número de WhatsApp copiado!"));
       document.getElementById("oact-copy-addr")?.addEventListener("click", () => copyText(document.getElementById("act-contact-addr").textContent || "Av. Cárcano 3590, Córdoba", "¡Dirección copiada!"));
 
-      // 6. PANEL FLOTANTE (LÁPIZ DE layout.js) + API
+      // 6. PANEL FLOTANTE (LÁPIZ DE layout.js) + API CON SYNC EN VIVO
       const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
       const editorBackdrop = document.getElementById("oact-editor-backdrop");
       const adminWho = document.getElementById("actas-admin-who");
@@ -1122,15 +1179,23 @@
         row.className = "oact-admin-row";
         const info = document.createElement("div");
         const st = document.createElement("strong"); st.textContent = title || "";
-        const sub = document.createElement("div"); sub.style.cssText = "font-size:0.78rem; color:#5a6069;"; sub.textContent = subtitle || "";
+        const sub = document.createElement("div"); sub.style.cssText = "font-size:0.78rem; color:#475569;"; sub.textContent = subtitle || "";
         info.append(st, sub);
         const act = document.createElement("div"); act.className = "oact-admin-actions";
         if (onEdit) {
-          const bEdit = document.createElement("button"); bEdit.type = "button"; bEdit.className = "oact-btn oact-btn-out-g"; bEdit.textContent = "Editar";
-          bEdit.addEventListener("click", onEdit); act.appendChild(bEdit);
+          const bEdit = document.createElement("button");
+          bEdit.type = "button";
+          bEdit.className = "oact-btn oact-btn-green oact-btn-sm";
+          bEdit.textContent = "Editar";
+          bEdit.addEventListener("click", onEdit);
+          act.appendChild(bEdit);
         }
-        const bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "oact-btn oact-btn-danger-out"; bDel.textContent = "Borrar";
-        bDel.addEventListener("click", onDelete); act.appendChild(bDel);
+        const bDel = document.createElement("button");
+        bDel.type = "button";
+        bDel.className = "oact-btn oact-btn-danger";
+        bDel.textContent = "Borrar";
+        bDel.addEventListener("click", onDelete);
+        act.appendChild(bDel);
         row.append(info, act);
         return row;
       }
@@ -1156,6 +1221,12 @@
       }
 
       function renderActasLive(payload) {
+        if (payload && payload.page && typeof payload.page === "object") {
+          pageData = { ...pageData, ...payload.page };
+          try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch (_) {}
+          applyPageData();
+        }
+
         const libro = payload?.libro || {};
         liveLibro = {
           folio: String(libro.folio || ""),
@@ -1245,12 +1316,16 @@
         });
       }
 
-      async function loadActasLive() {
+      async function loadActasLive(force = false) {
         try {
           const res = await fetch(`${apiUrl}?module=actas&_ts=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) return;
-          const data = await res.json();
-          if (data && data.ok) renderActasLive(data.data || {});
+          const json = await res.json();
+          if (!json || !json.ok) return;
+          const serverVersion = Number(json.version ?? json.data?.version ?? 0);
+          if (!force && lastVersion !== -1 && serverVersion === lastVersion) return;
+          lastVersion = serverVersion;
+          renderActasLive(json.data || {});
         } catch (_) {}
       }
 
@@ -1260,7 +1335,7 @@
           showToast("Sin sesión activa.");
           return false;
         }
-        if (!silent && adminMsg) adminMsg.textContent = "Guardando...";
+        if (!silent && adminMsg) adminMsg.textContent = "Guardando en vivo...";
         try {
           const res = await fetch(apiUrl, {
             method: "POST",
@@ -1273,10 +1348,11 @@
             showToast(data.error || "Error al guardar.");
             return false;
           }
+          if (typeof data.version === "number") lastVersion = data.version;
           if (!silent) {
-            if (adminMsg) adminMsg.textContent = "Publicado correctamente.";
-            showToast("Cambios guardados.");
-            await loadActasLive();
+            if (adminMsg) adminMsg.textContent = "Publicado en vivo para todos los dispositivos.";
+            showToast("Cambios guardados en vivo.");
+            await loadActasLive(true);
           }
           return true;
         } catch (_) {
@@ -1305,9 +1381,8 @@
         };
         try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch (_) {}
         applyPageData();
-        await saveActas("actas_save_page", { page: pageData }, true);
-        if (adminMsg) adminMsg.textContent = "Página actualizada.";
-        showToast("Cambios de página guardados.");
+        const ok = await saveActas("actas_save_page", { page: pageData });
+        if (ok && adminMsg) adminMsg.textContent = "Página actualizada en vivo.";
       });
 
       importBtn?.addEventListener("click", async () => {
@@ -1325,7 +1400,7 @@
         importBtn.disabled = false;
         if (adminMsg) adminMsg.textContent = `¡Listo! Se importaron ${okCount} actas.`;
         showToast(`${okCount} actas importadas.`);
-        await loadActasLive();
+        await loadActasLive(true);
       });
 
       document.getElementById("actas-doc-save")?.addEventListener("click", async () => {
@@ -1366,8 +1441,8 @@
       document.getElementById("actas-faq-cancel")?.addEventListener("click", resetFaqForm);
 
       renderActas();
-      loadActasLive();
-      setInterval(() => { if (!editorBackdrop.classList.contains("open")) loadActasLive(); }, 30000);
+      loadActasLive(true);
+      setInterval(() => { if (!editorBackdrop.classList.contains("open")) loadActasLive(); }, 12000);
       document.addEventListener("visibilitychange", () => { if (!document.hidden && !editorBackdrop.classList.contains("open")) loadActasLive(); });
     })();
   </script>
