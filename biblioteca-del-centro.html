@@ -47,49 +47,51 @@
     font-size: 1.02rem; color: rgba(255,255,255,0.92);
     max-width: 760px; margin: 0 auto 24px; line-height: 1.55;
   }
-  .oasis-bib-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .oasis-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     padding: 11px 22px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
-    text-decoration: none; cursor: pointer; border: none;
+    text-decoration: none; cursor: pointer; border: none; font-family: inherit;
     transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
   }
   .oasis-btn.emerald { background: var(--emerald); color: #fff; }
   .oasis-btn.emerald:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
-  .oasis-btn.white { background: #fff; color: var(--burgundy); }
-  .oasis-btn.white:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
-  .oasis-btn.ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
-  .oasis-btn.ghost:hover { background: rgba(255,255,255,0.24); transform: translateY(-2px); }
 
   .oasis-bib-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
   .oasis-bib-wave svg { display: block; width: 100%; height: 66px; }
 
   .oasis-bib-main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
 
-  /* ESTADO PRÓXIMAMENTE */
-  .oasis-soon-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 5px solid var(--amber);
-    border-radius: 20px;
-    padding: 36px 28px;
-    text-align: center;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.04);
-    margin-bottom: 36px;
+  /* INVENTARIO */
+  .oasis-inv-box {
+    background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--amber);
+    border-radius: 20px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); margin-bottom: 34px;
   }
-  .oasis-soon-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--amber-bg); color: #92400e; border: 1px solid #fcd34d;
-    font-size: 0.78rem; font-weight: 800; padding: 6px 16px; border-radius: 999px;
-    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px;
+  .oasis-inv-toolbar {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 10px; align-items: center;
+    margin-bottom: 18px;
   }
-  .oasis-soon-card h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin: 0 0 10px;
+  .oasis-inv-input, .oasis-inv-select, .oasis-inv-textarea {
+    width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid #d1d5db; font-family: inherit; font-size: 0.9rem; color: var(--text); background: #fff;
   }
-  .oasis-soon-card p {
-    font-size: 0.96rem; color: var(--muted); max-width: 680px;
-    margin: 0 auto 22px; line-height: 1.58;
+  .oasis-inv-textarea { min-height: 74px; resize: vertical; }
+  .oasis-inv-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;
   }
+  .oasis-inv-card {
+    border: 1px solid var(--border); border-left: 4px solid var(--burgundy); border-radius: 14px;
+    padding: 16px; background: #fcfcfd; display: flex; flex-direction: column; gap: 8px;
+  }
+  .oasis-inv-card.ok { border-left-color: var(--emerald); }
+  .oasis-inv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .oasis-tag {
+    font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: #fdf2f3; color: var(--burgundy);
+  }
+  .oasis-tag.stock { background: #eaf4f2; color: var(--emerald-dark); }
+  .oasis-tag.zero { background: var(--amber-bg); color: #92400e; }
+  .oasis-inv-card h3 { font-size: 1.02rem; margin: 0; font-weight: 800; }
+  .oasis-inv-meta { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
 
   /* PASOS */
   .oasis-sec-head { margin-bottom: 18px; }
@@ -127,11 +129,11 @@
   .oasis-donate-list li { background: #f8f9fa; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
 
   /* FAQ */
-  .oasis-faq { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 36px; }
+  .oasis-faq { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
   .oasis-faq-item + .oasis-faq-item { border-top: 1px solid var(--border); }
   .oasis-faq-q {
     width: 100%; text-align: left; background: none; border: none; padding: 18px 22px;
-    font-size: 0.95rem; font-weight: 700; color: var(--text); cursor: pointer;
+    font-size: 0.95rem; font-weight: 700; color: var(--text); cursor: pointer; font-family: inherit;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
   .oasis-faq-a { display: none; padding: 0 22px 18px; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
@@ -139,33 +141,72 @@
   .oasis-faq-item.open .oasis-faq-icon { transform: rotate(45deg); }
   .oasis-faq-icon { font-size: 1.2rem; color: var(--burgundy); transition: transform 0.15s ease; }
 
-  /* BANNER FINAL */
-  .oasis-cta-banner {
-    background: linear-gradient(135deg, #1a1a1a 0%, #2d0d12 100%);
-    color: #fff; border-radius: 20px; padding: 32px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  .oasis-btn-mini {
+    padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background: #fff;
+    color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
-  .oasis-cta-banner h2 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 800; color: #fff; }
-  .oasis-cta-banner p { margin: 0; color: rgba(255,255,255,0.85); max-width: 600px; font-size: 0.94rem; line-height: 1.5; }
-  .oasis-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 230px; }
+  .oasis-btn-mini:hover { border-color: var(--burgundy); color: var(--burgundy); }
+  .oasis-btn-mini.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
 
-  @media (max-width: 820px) {
-    .oasis-donate-box { grid-template-columns: 1fr; }
+  /* MODAL EDITOR FLOTANTE (101 Y 102) */
+  .bib-ed-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .bib-ed-backdrop.open { display: flex; }
+  .bib-ed-modal {
+    width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+    padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+  }
+  .bib-ed-close {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .bib-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .bib-ed-tag {
+    display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
+    border-radius: 999px; margin-bottom: 8px;
+  }
+  .bib-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .bib-ed-tab {
+    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .bib-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .bib-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .bib-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bib-ed-row3 { display: grid; grid-template-columns: 1.4fr 1fr 0.7fr; gap: 12px; }
+  .bib-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .bib-ed-field label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .bib-ed-item {
+    border: 1px solid #e2e4e8; border-radius: 12px; padding: 14px; background: #f8fafc; margin-bottom: 10px;
+  }
+  .bib-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+  .bib-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
+    background: #0d6355 !important; border: 1.5px solid #094a40 !important;
+    color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
+  }
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
+
+  @media (max-width: 900px) {
+    .oasis-inv-toolbar, .bib-ed-row2, .bib-ed-row3, .oasis-donate-box { grid-template-columns: 1fr; }
   }
 </style>
 
-<div class="oasis-bib-wrap">
+<div class="oasis-bib-wrap" id="biblioteca-root">
   <section class="oasis-bib-hero">
-    <span class="oasis-bib-badge">📚 Biblioteca solidaria • CEFTA OASIS</span>
-    <h1>Biblioteca de apuntes del Centro</h1>
-    <p class="lead">
+    <span class="oasis-bib-badge" id="bib-badge">📚 Biblioteca solidaria • CEFTA OASIS</span>
+    <h1 id="bib-title">Biblioteca de apuntes del Centro</h1>
+    <p class="lead" id="bib-lead">
       Un espacio comunitario de apuntes <strong>donados por estudiantes</strong> de la Facultad de Turismo y Ambiente para que puedan consultarlos y utilizarlos durante la cursada.
     </p>
-    <div class="oasis-bib-cta">
-      <a href="#como-donar" class="oasis-btn emerald">Quiero donar apuntes</a>
-      <a href="/calendario-de-oficina" class="oasis-btn white">Horarios de oficina</a>
-      <a href="/académico" class="oasis-btn ghost">Ir al Portal académico</a>
-    </div>
+    <a href="#como-donar" class="oasis-btn emerald">Quiero donar apuntes</a>
   </section>
 
   <div class="oasis-bib-wave" aria-hidden="true">
@@ -175,17 +216,40 @@
   </div>
 
   <div class="oasis-bib-main">
-    <!-- ESTADO PRÓXIMAMENTE -->
-    <section class="oasis-soon-card">
-      <span class="oasis-soon-pill">⏳ Próximamente</span>
-      <h2>Inventario en elaboración</h2>
-      <p>
-        Estamos relevando y catalogando los apuntes físicos donados en la oficina para publicarlos acá con el detalle real de cada material. <strong>No cargamos ejemplos ficticios:</strong> apenas terminemos el inventario, el listado va a estar disponible en esta misma página. Mientras tanto, la biblioteca ya existe y podés acercarte en horario de oficina para consultar y usar los apuntes disponibles.
-      </p>
-      <div class="oasis-bib-cta">
-        <a href="/calendario-de-oficina" class="oasis-btn emerald">Ver cuándo está abierta la oficina</a>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn white" style="border:1px solid var(--border);">Consultar por Buzón FTA ↗</a>
+    <!-- INVENTARIO FÍSICO -->
+    <section class="oasis-inv-box" id="inventario-biblioteca">
+      <div class="oasis-sec-head" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px;">
+        <div>
+          <span class="oasis-sec-kicker">Stock físico en oficina</span>
+          <h2 class="oasis-sec-title">Inventario de apuntes</h2>
+        </div>
+        <span class="oasis-tag stock" id="bib-inv-count">0 ejemplares</span>
       </div>
+
+      <div class="oasis-inv-toolbar">
+        <input type="search" id="bib-search" class="oasis-inv-input" placeholder="Buscar por materia, título o autor...">
+        <select id="bib-carrera" class="oasis-inv-select" aria-label="Filtrar por carrera">
+          <option value="all">Todas las carreras</option>
+          <option value="Guía de Turismo">Guía de Turismo</option>
+          <option value="Gestión de Viajes">Gestión de Viajes</option>
+          <option value="Hotelería">Hotelería</option>
+          <option value="Gastronomía">Gastronomía</option>
+          <option value="Guardaparque">Guardaparque</option>
+          <option value="Licenciatura en Turismo">Licenciatura en Turismo</option>
+          <option value="Ingreso / General">Ingreso / General</option>
+        </select>
+        <select id="bib-anio" class="oasis-inv-select" aria-label="Filtrar por año">
+          <option value="all">Todos los años</option>
+          <option value="1º Año">1º Año</option>
+          <option value="2º Año">2º Año</option>
+          <option value="3º Año">3º Año</option>
+          <option value="Ciclo CCC">Ciclo CCC</option>
+          <option value="General">General</option>
+        </select>
+        <button type="button" id="bib-clear" class="oasis-btn-mini" style="min-height:42px; padding:0 14px;">Limpiar</button>
+      </div>
+
+      <div class="oasis-inv-grid" id="bib-inv-grid"></div>
     </section>
 
     <!-- CÓMO FUNCIONA -->
@@ -198,7 +262,7 @@
       <article class="oasis-step">
         <span class="oasis-step-num">1</span>
         <h3>Pasá por la oficina</h3>
-        <p>Consultá los turnos de apertura en el calendario de oficina y acercate a revisar los apuntes del Centro.</p>
+        <p>Acercate a revisar los apuntes físicos del Centro y consultá disponibilidad en el inventario.</p>
       </article>
       <article class="oasis-step emerald">
         <span class="oasis-step-num">2</span>
@@ -216,19 +280,15 @@
     <section id="como-donar" class="oasis-donate-box">
       <div>
         <span class="oasis-sec-kicker">Sumá tu aporte a la comunidad</span>
-        <h2 class="oasis-sec-title" style="margin-bottom:10px;">¿Ya rendiste? Doná tus apuntes</h2>
-        <p style="font-size:0.94rem;color:var(--muted);line-height:1.55;margin:0 0 18px;">
-          Si terminaste una materia y tenés apuntes o material que ya no usás, podés dejarlos en la oficina del CEFTA. Nosotros los vamos a sumar al inventario para que otros estudiantes puedan utilizarlos.
+        <h2 class="oasis-sec-title" style="margin-bottom:10px;" id="bib-donate-title">¿Ya rendiste? Doná tus apuntes</h2>
+        <p style="font-size:0.94rem;color:var(--muted);line-height:1.55;margin:0;" id="bib-donate-desc">
+          Si terminaste una materia y tenés apuntes impresos o material que ya no usás, podés dejarlos en la oficina del CEFTA. Nosotros los vamos a sumar al inventario para que otros estudiantes puedan utilizarlos.
         </p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <a href="/calendario-de-oficina" class="oasis-btn emerald">Ver horarios para dejarlos</a>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn white" style="border:1px solid var(--border);">Avisar por Buzón FTA</a>
-        </div>
       </div>
       <ul class="oasis-donate-list">
         <li>📘 <strong>Apuntes impresos o anillados</strong> en buen estado.</li>
         <li>📚 <strong>Material de cualquier carrera</strong> de la FTA.</li>
-        <li>💻 <strong>¿Tenés apuntes digitales?</strong> Escribinos por el Buzón FTA para sumarlos al <a href="/académico" style="color:var(--emerald);font-weight:700;text-decoration:none;">Portal académico</a>.</li>
+        <li>✍️ <strong>Indicá materia y autores</strong> si figuran en el ejemplar para facilitar el catálogo.</li>
       </ul>
     </section>
 
@@ -238,57 +298,399 @@
       <h2 class="oasis-sec-title">Preguntas sobre la Biblioteca</h2>
     </div>
 
-    <div class="oasis-faq" id="bib-faq">
-      <div class="oasis-faq-item open">
-        <button type="button" class="oasis-faq-q">
-          <span>¿Tiene algún costo usar los apuntes de la biblioteca?</span>
-          <span class="oasis-faq-icon">+</span>
-        </button>
-        <div class="oasis-faq-a">
-          No. La biblioteca es 100% gratuita y solidaria: funciona gracias a las donaciones de estudiantes de la facultad.
-        </div>
-      </div>
-      <div class="oasis-faq-item">
-        <button type="button" class="oasis-faq-q">
-          <span>¿Cuándo va a estar publicado el inventario?</span>
-          <span class="oasis-faq-icon">+</span>
-        </button>
-        <div class="oasis-faq-a">
-          Próximamente. Estamos relevando los apuntes que tenemos en la oficina y apenas terminemos el listado lo vamos a cargar acá.
-        </div>
-      </div>
-      <div class="oasis-faq-item">
-        <button type="button" class="oasis-faq-q">
-          <span>¿Puedo consultar por un apunte puntual antes de ir?</span>
-          <span class="oasis-faq-icon">+</span>
-        </button>
-        <div class="oasis-faq-a">
-          Sí, podés dejarnos tu consulta en el <strong>Buzón FTA</strong> o acercarte directamente en los horarios publicados en el calendario de oficina.
-        </div>
-      </div>
+    <div class="oasis-faq" id="bib-faq"></div>
+  </div>
+</div>
+
+<!-- MODAL EDITOR FLOTANTE (101 Y 102) -->
+<div class="bib-ed-backdrop" id="bib-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="bib-ed-heading">
+  <div class="bib-ed-modal">
+    <button type="button" class="bib-ed-close" id="bib-ed-close" aria-label="Cerrar editor">×</button>
+    <span class="bib-ed-tag">Presidencia &amp; Sec. General</span>
+    <h3 id="bib-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Biblioteca del Centro</h3>
+
+    <div class="bib-ed-tabs" id="bib-ed-tabs">
+      <button type="button" class="bib-ed-tab active" data-edtab="inventario">Inventario por carrera y materia</button>
+      <button type="button" class="bib-ed-tab green" data-edtab="general">Hero, donación y FAQ</button>
     </div>
 
-    <!-- BANNER FINAL -->
-    <section class="oasis-cta-banner">
-      <div>
-        <h2>¿Buscás material digital mientras tanto?</h2>
-        <p>Explorá el Portal académico o escribinos por el Buzón FTA si querés consultar por un apunte o colaborar ordenando la biblioteca.</p>
-      </div>
-      <div class="oasis-cta-actions">
-        <a href="/académico" class="oasis-btn emerald">Ir al Portal académico</a>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6iarC892ExKG3YONW9O1UDRPwMLbv7kABK_Sl83uEDyHZ3Q/viewform?usp=header" target="_blank" rel="noopener" class="oasis-btn white">Abrir Buzón FTA ↗</a>
-      </div>
-    </section>
+    <div id="bib-ed-pane-inventario">
+      <div id="bib-ed-list"></div>
+      <button type="button" class="oasis-btn-mini" id="bib-add-item-btn" style="margin-bottom:8px;">+ Agregar apunte al inventario</button>
+    </div>
+
+    <div id="bib-ed-pane-general" style="display:none;">
+      <div class="bib-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text" class="oasis-inv-input"></div>
+      <div class="bib-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text" class="oasis-inv-input"></div>
+      <div class="bib-ed-field"><label for="ed-lead">Descripción del hero (admite &lt;strong&gt;)</label><textarea id="ed-lead" class="oasis-inv-textarea"></textarea></div>
+      <div class="bib-ed-field"><label for="ed-donate-title">Título de donación</label><input id="ed-donate-title" type="text" class="oasis-inv-input"></div>
+      <div class="bib-ed-field"><label for="ed-donate-desc">Texto de donación</label><textarea id="ed-donate-desc" class="oasis-inv-textarea"></textarea></div>
+      <h4 style="margin:14px 0 8px; font-size:0.95rem;">Preguntas frecuentes (FAQ)</h4>
+      <div id="bib-ed-faq-list"></div>
+      <button type="button" class="oasis-btn-mini" id="bib-add-faq-btn">+ Agregar pregunta</button>
+    </div>
+
+    <div class="bib-ed-actions">
+      <button type="button" class="oasis-btn emerald" id="bib-save-btn">Guardar cambios en Redis</button>
+    </div>
+    <div class="bib-ed-msg" id="bib-ed-msg" role="status" aria-live="polite"></div>
   </div>
 </div>
 
 <script>
   (function () {
-    document.querySelectorAll("#bib-faq .oasis-faq-q").forEach(btn => {
-      btn.addEventListener("click", () => {
-        btn.parentElement.classList.toggle("open");
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const EXEC_SET = new Set([101, 102]);
+    const CARRERAS = [
+      "Guía de Turismo", "Gestión de Viajes", "Hotelería",
+      "Gastronomía", "Guardaparque", "Licenciatura en Turismo", "Ingreso / General"
+    ];
+    const ANIOS = ["1º Año", "2º Año", "3º Año", "Ciclo CCC", "General"];
+
+    const DEFAULT_META = {
+      badge: "📚 Biblioteca solidaria • CEFTA OASIS",
+      title: "Biblioteca de apuntes del Centro",
+      lead: "Un espacio comunitario de apuntes <strong>donados por estudiantes</strong> de la Facultad de Turismo y Ambiente para que puedan consultarlos y utilizarlos durante la cursada.",
+      donateTitle: "¿Ya rendiste? Doná tus apuntes",
+      donateDesc: "Si terminaste una materia y tenés apuntes impresos o material que ya no usás, podés dejarlos en la oficina del CEFTA. Nosotros los vamos a sumar al inventario para que otros estudiantes puedan utilizarlos."
+    };
+
+    const DEFAULT_FAQ = [
+      {
+        q: "¿Tiene algún costo usar los apuntes de la biblioteca?",
+        a: "No. La biblioteca es 100% gratuita y solidaria: funciona gracias a las donaciones de estudiantes de la facultad."
+      },
+      {
+        q: "¿Cómo sé si hay ejemplares disponibles de una materia?",
+        a: "Podés filtrar el inventario por carrera, año, materia o autor en esta misma página antes de acercarte."
+      },
+      {
+        q: "¿Cómo puedo donar apuntes impresos?",
+        a: "Acercate con el material en buen estado a la oficina del Centro e indicá, si es posible, la materia y los autores del apunte."
+      }
+    ];
+
+    let meta = { ...DEFAULT_META };
+    let faqs = DEFAULT_FAQ.slice();
+    let inventory = [];
+
+    const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const grid = document.getElementById("bib-inv-grid");
+    const countEl = document.getElementById("bib-inv-count");
+    const searchInp = document.getElementById("bib-search");
+    const carreraSel = document.getElementById("bib-carrera");
+    const anioSel = document.getElementById("bib-anio");
+    const faqContainer = document.getElementById("bib-faq");
+
+    function applyMeta() {
+      document.getElementById("bib-badge").textContent = meta.badge || "";
+      document.getElementById("bib-title").textContent = meta.title || "";
+      document.getElementById("bib-lead").innerHTML = meta.lead || "";
+      document.getElementById("bib-donate-title").textContent = meta.donateTitle || "";
+      document.getElementById("bib-donate-desc").textContent = meta.donateDesc || "";
+    }
+
+    function renderFaq() {
+      faqContainer.innerHTML = faqs.map((item, i) => `
+        <div class="oasis-faq-item ${i === 0 ? "open" : ""}">
+          <button type="button" class="oasis-faq-q">
+            <span>${esc(item.q)}</span>
+            <span class="oasis-faq-icon">+</span>
+          </button>
+          <div class="oasis-faq-a">${esc(item.a)}</div>
+        </div>
+      `).join("");
+      faqContainer.querySelectorAll(".oasis-faq-q").forEach(btn => {
+        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
       });
+    }
+
+    function renderInventory() {
+      const q = (searchInp.value || "").trim().toLowerCase();
+      const car = carreraSel.value;
+      const anio = anioSel.value;
+
+      const list = inventory.filter(item => {
+        const okCar = car === "all" || item.carrera === car;
+        const okAnio = anio === "all" || item.anio === anio;
+        const okQ = !q || [item.titulo, item.materia, item.carrera, item.autores].some(v => String(v || "").toLowerCase().includes(q));
+        return okCar && okAnio && okQ;
+      });
+
+      const totalStock = list.reduce((sum, x) => sum + (Number(x.disponibles) || 0), 0);
+      countEl.textContent = `${list.length} títulos · ${totalStock} disponibles`;
+
+      if (!list.length) {
+        const msg = inventory.length
+          ? "No hay ejemplares que coincidan con el filtro."
+          : "Inventario en elaboración: todavía no hay apuntes físicos cargados en el catálogo.";
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--muted); background:#f7f7f8; border:1px dashed #d1d5db; border-radius:14px;">${msg}</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const stock = Math.max(0, Number(item.disponibles) || 0);
+        return `
+          <article class="oasis-inv-card ${stock > 0 ? "ok" : ""}">
+            <div class="oasis-inv-tags">
+              <span class="oasis-tag">${esc(item.carrera)}</span>
+              <span class="oasis-tag stock">${esc(item.anio)}</span>
+              <span class="oasis-tag ${stock > 0 ? "stock" : "zero"}">${stock > 0 ? `${stock} disponibles` : "Sin stock"}</span>
+            </div>
+            <h3>${esc(item.titulo)}</h3>
+            <div class="oasis-inv-meta">
+              <strong>Materia:</strong> ${esc(item.materia || "—")}<br>
+              <strong>Autores:</strong> ${esc(item.autores || "No especificado")}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    searchInp.addEventListener("input", renderInventory);
+    carreraSel.addEventListener("change", renderInventory);
+    anioSel.addEventListener("change", renderInventory);
+    document.getElementById("bib-clear").addEventListener("click", () => {
+      searchInp.value = "";
+      carreraSel.value = "all";
+      anioSel.value = "all";
+      renderInventory();
     });
+
+    // Carga remota Redis
+    fetch(`${API_URL}?module=biblioteca&_ts=${Date.now()}`, { cache: "no-store" })
+      .then(r => r.json())
+      .then(j => {
+        if (j && j.ok && j.data && typeof j.data === "object") {
+          if (j.data.meta) meta = { ...meta, ...j.data.meta };
+          if (Array.isArray(j.data.faqs) && j.data.faqs.length) faqs = j.data.faqs;
+          if (Array.isArray(j.data.inventory)) inventory = j.data.inventory;
+          applyMeta();
+          renderFaq();
+          renderInventory();
+        }
+      })
+      .catch(() => {});
+
+    // --- EDITOR FLOTANTE (101 Y 102) ---
+    const edBackdrop = document.getElementById("bib-editor-backdrop");
+    const edList = document.getElementById("bib-ed-list");
+    const edFaqList = document.getElementById("bib-ed-faq-list");
+    const edMsg = document.getElementById("bib-ed-msg");
+
+    function getAuth() {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      const id = Number(s?.member?.id || 0);
+      const pin = String(s?.pin || "");
+      return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+    }
+
+    function setTab(tab) {
+      document.querySelectorAll("#bib-ed-tabs .bib-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
+      document.getElementById("bib-ed-pane-inventario").style.display = tab === "inventario" ? "block" : "none";
+      document.getElementById("bib-ed-pane-general").style.display = tab === "general" ? "block" : "none";
+    }
+
+    function renderInventoryEditor() {
+      if (!inventory.length) {
+        edList.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">No hay apuntes en el inventario. Tocá <strong>+ Agregar apunte al inventario</strong> para cargar uno.</p>`;
+        return;
+      }
+      edList.innerHTML = inventory.map((item, i) => `
+        <div class="bib-ed-item" data-idx="${i}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.86rem;">Ejemplar #${i + 1}</strong>
+            <button type="button" class="oasis-btn-mini danger" data-del-inv="${i}">Borrar</button>
+          </div>
+          <div class="bib-ed-row3">
+            <div class="bib-ed-field">
+              <label>Carrera</label>
+              <select class="oasis-inv-select" data-f="carrera">
+                ${CARRERAS.map(c => `<option value="${esc(c)}" ${item.carrera === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="bib-ed-field">
+              <label>Año</label>
+              <select class="oasis-inv-select" data-f="anio">
+                ${ANIOS.map(a => `<option value="${esc(a)}" ${item.anio === a ? "selected" : ""}>${esc(a)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="bib-ed-field">
+              <label>Disponibles</label>
+              <input type="number" min="0" class="oasis-inv-input" data-f="disponibles" value="${esc(item.disponibles ?? 1)}">
+            </div>
+          </div>
+          <div class="bib-ed-row2">
+            <div class="bib-ed-field"><label>Materia</label><input type="text" class="oasis-inv-input" data-f="materia" value="${esc(item.materia)}" placeholder="Ej.: Derecho del Turismo"></div>
+            <div class="bib-ed-field"><label>Autores</label><input type="text" class="oasis-inv-input" data-f="autores" value="${esc(item.autores)}" placeholder="Ej.: Cátedra / Apellido, N."></div>
+          </div>
+          <div class="bib-ed-field"><label>Título del apunte</label><input type="text" class="oasis-inv-input" data-f="titulo" value="${esc(item.titulo)}" placeholder="Ej.: Resumen Unidad 2"></div>
+        </div>
+      `).join("");
+
+      edList.querySelectorAll("[data-del-inv]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          inventory.splice(Number(btn.dataset.delInv), 1);
+          renderInventoryEditor();
+        });
+      });
+      edList.querySelectorAll(".bib-ed-item").forEach(card => {
+        const idx = Number(card.dataset.idx);
+        card.querySelectorAll("[data-f]").forEach(el => {
+          const handler = () => {
+            inventory[idx][el.dataset.f] = el.dataset.f === "disponibles" ? Math.max(0, parseInt(el.value, 10) || 0) : el.value;
+          };
+          el.addEventListener("input", handler);
+          el.addEventListener("change", handler);
+        });
+      });
+    }
+
+    function renderFaqEditor() {
+      edFaqList.innerHTML = faqs.map((f, i) => `
+        <div class="bib-ed-item" data-fidx="${i}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:0.84rem;">Pregunta #${i + 1}</strong>
+            <button type="button" class="oasis-btn-mini danger" data-del-faq="${i}">Borrar</button>
+          </div>
+          <div class="bib-ed-field"><label>Pregunta</label><input type="text" class="oasis-inv-input" data-fq="q" value="${esc(f.q)}"></div>
+          <div class="bib-ed-field"><label>Respuesta</label><textarea class="oasis-inv-textarea" data-fq="a">${esc(f.a)}</textarea></div>
+        </div>
+      `).join("");
+
+      edFaqList.querySelectorAll("[data-del-faq]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          faqs.splice(Number(btn.dataset.delFaq), 1);
+          renderFaqEditor();
+        });
+      });
+      edFaqList.querySelectorAll(".bib-ed-item").forEach(card => {
+        const idx = Number(card.dataset.fidx);
+        card.querySelectorAll("[data-fq]").forEach(el => {
+          el.addEventListener("input", () => { faqs[idx][el.dataset.fq] = el.value; });
+        });
+      });
+    }
+
+    function openEditor() {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      edMsg.textContent = "";
+      document.getElementById("ed-badge").value = meta.badge || "";
+      document.getElementById("ed-title").value = meta.title || "";
+      document.getElementById("ed-lead").value = meta.lead || "";
+      document.getElementById("ed-donate-title").value = meta.donateTitle || "";
+      document.getElementById("ed-donate-desc").value = meta.donateDesc || "";
+      renderInventoryEditor();
+      renderFaqEditor();
+      setTab("inventario");
+      edBackdrop.classList.add("open");
+    }
+
+    document.getElementById("bib-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+    document.querySelectorAll("#bib-ed-tabs .bib-ed-tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.edtab)));
+
+    document.getElementById("bib-add-item-btn").addEventListener("click", () => {
+      inventory.push({
+        id: "bib-" + Date.now(),
+        carrera: "Guía de Turismo",
+        anio: "1º Año",
+        materia: "",
+        autores: "",
+        titulo: "",
+        disponibles: 1
+      });
+      renderInventoryEditor();
+    });
+
+    document.getElementById("bib-add-faq-btn").addEventListener("click", () => {
+      faqs.push({ q: "Nueva pregunta", a: "Respuesta..." });
+      renderFaqEditor();
+    });
+
+    document.getElementById("bib-save-btn").addEventListener("click", async e => {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      edMsg.style.color = "#374151";
+      edMsg.textContent = "Guardando en Redis...";
+
+      meta = {
+        badge: document.getElementById("ed-badge").value.trim(),
+        title: document.getElementById("ed-title").value.trim(),
+        lead: document.getElementById("ed-lead").value.trim(),
+        donateTitle: document.getElementById("ed-donate-title").value.trim(),
+        donateDesc: document.getElementById("ed-donate-desc").value.trim()
+      };
+
+      const payloadData = { meta, faqs, inventory };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_biblioteca",
+            module: "biblioteca",
+            memberId: auth.memberId,
+            pin: auth.pin,
+            data: payloadData
+          })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = json.error || "Error al guardar.";
+          return;
+        }
+        applyMeta();
+        renderFaq();
+        renderInventory();
+        edMsg.style.color = "#0d6355";
+        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+      } catch (_) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
+    });
+
+    window.OASIS_BIBLIOTECA_EDITOR = { open: openEditor };
+    window.addEventListener("oasis:open-biblioteca-editor", openEditor);
+
+    function ensureEditButton(session) {
+      const btn = document.getElementById("oh-btn-edit-page");
+      if (!btn) return;
+      const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+      const id = Number(s?.member?.id || 0);
+      btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
+      if (!btn.dataset.bibBound) {
+        btn.dataset.bibBound = "1";
+        btn.addEventListener("click", openEditor);
+      }
+    }
+
+    if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+      window.oasisCD.onSessionChange(ensureEditButton);
+    } else {
+      window.addEventListener("oasis:session-change", e => ensureEditButton(e.detail));
+      window.addEventListener("load", () => ensureEditButton());
+    }
+
+    applyMeta();
+    renderFaq();
+    renderInventory();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
