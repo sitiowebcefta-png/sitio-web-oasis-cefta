@@ -5,6 +5,11 @@
     --oasis-burgundy-dark: #5c0912;
     --oasis-green: #0d6355;
     --oasis-green-dark: #073b33;
+    --oasis-blue: #1d4ed8;
+    --oasis-blue-dark: #1e3a8a;
+    --oasis-amber: #b45309;
+    --oasis-amber-dark: #78350f;
+    --oasis-purple: #6d28d9;
     --oasis-text: #1c1e21;
     --oasis-muted: #5a6069;
     --oasis-border: #e5e7eb;
@@ -60,13 +65,28 @@
 
   /* BANNER AGENDA CENTRO */
   .oasis-centro-banner {
-    background: linear-gradient(135deg, #eaf4f2 0%, #ffffff 100%);
+    background: linear-gradient(135deg, #eaf4f2 0%, #f4fbf9 100%);
     border: 1px solid #bfe3dc; border-left: 5px solid var(--oasis-green);
     border-radius: 16px; padding: 18px 22px; margin-bottom: 22px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; text-align: left;
   }
   .oasis-centro-banner h2 { margin: 0 0 4px 0; font-size: 1.06rem; font-weight: 800; color: var(--oasis-green); }
   .oasis-centro-banner p { margin: 0; font-size: 0.9rem; color: var(--oasis-text); line-height: 1.45; }
+
+  .oasis-live-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+    background: #dcfce7; color: #065f46; border: 1px solid #86efac;
+  }
+  .oasis-live-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    animation: oasisPulse 1.8s infinite;
+  }
+  @keyframes oasisPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.7; }
+  }
 
   /* PESTAÑAS */
   .oasis-cal-tabs {
@@ -76,16 +96,17 @@
   .oasis-tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
   .oasis-tab-btn {
     padding: 9px 18px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #ffffff; color: #1c1e21; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    background: #eef2ff; color: #1e3a8a; font-size: 0.88rem; font-weight: 700; cursor: pointer;
     font-family: inherit; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
-  .oasis-tab-btn:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); background: #fdf2f3; }
+  .oasis-tab-btn:hover { border-color: var(--oasis-burgundy); color: #ffffff; background: var(--oasis-burgundy); }
   .oasis-tab-btn.active {
     background: var(--oasis-burgundy) !important;
     border-color: var(--oasis-burgundy) !important;
     color: #ffffff !important;
   }
-  .oasis-tab-btn.green:hover { border-color: var(--oasis-green); color: var(--oasis-green); background: #eaf4f2; }
+  .oasis-tab-btn.green { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
+  .oasis-tab-btn.green:hover { border-color: var(--oasis-green); color: #ffffff; background: var(--oasis-green); }
   .oasis-tab-btn.green.active {
     background: var(--oasis-green) !important;
     border-color: var(--oasis-green) !important;
@@ -99,35 +120,57 @@
     padding: 18px 20px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 12px;
     align-items: flex-end; justify-content: space-between;
   }
-  .oasis-cal-field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 210px; }
-  .oasis-cal-field label { font-size: 0.78rem; font-weight: 700; color: var(--oasis-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .oasis-cal-field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 200px; }
+  .oasis-cal-field label { font-size: 0.76rem; font-weight: 800; color: var(--oasis-muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .oasis-cal-field input, .oasis-cal-field select, .oasis-cal-field textarea {
-    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
     background: #ffffff; font-size: 0.92rem; color: var(--oasis-text); outline: none; font-family: inherit;
   }
+  .oasis-cal-field input:focus, .oasis-cal-field select:focus, .oasis-cal-field textarea:focus {
+    border-color: var(--oasis-blue);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
 
-  /* BOTONES */
+  /* BOTONES (TODOS CON COLOR, NINGUNO BLANCO) */
   .oasis-cal-btn {
     padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--oasis-burgundy);
     background: var(--oasis-burgundy); color: #ffffff !important; font-size: 0.88rem; font-weight: 700;
     cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     text-decoration: none;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
   }
-  .oasis-cal-btn.sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
+  .oasis-cal-btn:active:not(:disabled) { transform: scale(0.98); }
+  .oasis-cal-btn.sm { padding: 6px 11px; font-size: 0.76rem; border-radius: 8px; }
   .oasis-cal-btn:hover:not(:disabled) { background: var(--oasis-burgundy-dark); border-color: var(--oasis-burgundy-dark); color: #ffffff !important; }
+
   .oasis-cal-btn.secondary {
-    background: #ffffff !important; color: #1c1e21 !important; border-color: #cbd5e1 !important;
+    background: #dbeafe !important; color: #1e3a8a !important; border-color: #3b82f6 !important;
   }
   .oasis-cal-btn.secondary:hover:not(:disabled) {
-    background: #f3f4f6 !important; border-color: #9ca3af !important; color: #111827 !important;
+    background: #1d4ed8 !important; border-color: #1d4ed8 !important; color: #ffffff !important;
   }
+
   .oasis-cal-btn.green {
     background: var(--oasis-green) !important; border-color: var(--oasis-green) !important; color: #ffffff !important;
   }
   .oasis-cal-btn.green:hover:not(:disabled) {
     background: var(--oasis-green-dark) !important; border-color: var(--oasis-green-dark) !important; color: #ffffff !important;
   }
+
+  .oasis-cal-btn.amber {
+    background: #fef3c7 !important; border-color: #d97706 !important; color: #78350f !important;
+  }
+  .oasis-cal-btn.amber:hover:not(:disabled) {
+    background: #b45309 !important; border-color: #b45309 !important; color: #ffffff !important;
+  }
+
+  .oasis-cal-btn.purple {
+    background: #ede9fe !important; border-color: #7c3aed !important; color: #4c1d95 !important;
+  }
+  .oasis-cal-btn.purple:hover:not(:disabled) {
+    background: #6d28d9 !important; border-color: #6d28d9 !important; color: #ffffff !important;
+  }
+
   .oasis-cal-btn.danger {
     background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important;
   }
@@ -140,8 +183,9 @@
   .oasis-cal-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
   .oasis-chip {
     padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-    border: 1px solid var(--oasis-border); background: #ffffff; color: var(--oasis-muted); cursor: pointer; font-family: inherit;
+    border: 1px solid #cbd5e1; background: #f1f5f9; color: #334155; cursor: pointer; font-family: inherit;
   }
+  .oasis-chip:hover { background: #e2e8f0; }
   .oasis-chip.active { background: #1c1e21; border-color: #1c1e21; color: #ffffff; }
 
   /* MESES Y TARJETAS */
@@ -203,48 +247,77 @@
     font-size: 0.8rem; color: var(--oasis-muted); text-align: center; line-height: 1.5;
   }
 
-  /* MODAL EDITOR CALENDARIO 2027 */
+  /* MODAL EDITOR CALENDARIO (DISTRIBUCIÓN MEJORADA) */
   .oasis-cal-ed-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
-    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 10020;
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(5px);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10020;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .oasis-cal-ed-backdrop.open { display: flex; }
   .oasis-cal-ed-modal {
-    width: 100%; max-width: 860px; max-height: 90vh; overflow-y: auto; background: #ffffff;
-    color: var(--oasis-text); border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
-    padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+    width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    color: var(--oasis-text); border-radius: 20px; border-top: 6px solid var(--oasis-burgundy);
+    padding: 0 0 22px 0; box-shadow: 0 28px 72px rgba(0, 0, 0, 0.42); position: relative; text-align: left;
   }
+  .oasis-cal-ed-topbar {
+    position: sticky; top: 0; z-index: 5;
+    background: linear-gradient(135deg, #5c0912 0%, #7a0e19 60%, #0d6355 100%);
+    color: #ffffff; padding: 18px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .oasis-cal-ed-topbar-left { display: flex; flex-direction: column; gap: 4px; }
+  .oasis-cal-ed-topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .oasis-cal-ed-body { padding: 20px 24px 0 24px; }
   .oasis-cal-ed-close {
-    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827 !important; font-size: 1.15rem; font-weight: 800;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 10px;
+    border: 1.5px solid #fca5a5; background: #dc2626; color: #ffffff !important;
+    font-size: 1.25rem; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
   }
-  .oasis-cal-ed-close:hover { background: #fdf2f3; color: #7a0e19 !important; border-color: #7a0e19; }
+  .oasis-cal-ed-close:hover { background: #991b1b; }
   .oasis-cal-ed-tag {
-    display: inline-block; background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem;
-    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px;
-    margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fef3c7; color: #78350f; font-size: 0.72rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 3px 10px; border-radius: 999px; width: fit-content;
+  }
+  .oasis-cal-ed-sync-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #065f46; color: #ecfdf5; border: 1px solid #34d399;
+    font-size: 0.75rem; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+  }
+
+  .oasis-cal-ed-panel {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px;
+    padding: 16px 18px; margin-bottom: 14px;
   }
   .oasis-cal-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .oasis-cal-ed-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .oasis-cal-ed-list-scroll {
+    max-height: 360px; overflow-y: auto; padding-right: 4px;
+  }
   .oasis-cal-ed-card {
-    border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; background: #f8fafc;
+    border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; background: #f8fafc;
     margin-bottom: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   }
-  .oasis-cal-ed-card.is-hidden { opacity: 0.65; background: #fef2f2; border-color: #fecaca; }
-  .oasis-cal-ed-card.is-edited { border-left: 4px solid #0d6355; }
+  .oasis-cal-ed-card.is-hidden { opacity: 0.8; background: #fef2f2; border-color: #f87171; }
+  .oasis-cal-ed-card.is-edited { border-left: 5px solid #0d6355; background: #f0fdf4; }
   .oasis-cal-ed-badge {
-    display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
     margin-left: 6px; vertical-align: middle;
   }
-  .oasis-cal-ed-badge.base { background: #e5e7eb; color: #374151; }
+  .oasis-cal-ed-badge.base { background: #dbeafe; color: #1e3a8a; }
   .oasis-cal-ed-badge.custom { background: #d1fae5; color: #065f46; }
   .oasis-cal-ed-badge.hidden { background: #fee2e2; color: #991b1b; }
-  .oasis-cal-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+  .oasis-cal-ed-msg {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: #eef2ff; border: 1px solid #93c5fd;
+    font-size: 0.88rem; font-weight: 700; min-height: 20px;
+  }
   .oasis-cal-ed-actions {
     display: flex; flex-wrap: wrap; gap: 10px;
-    margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+    margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
   }
 
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
@@ -281,6 +354,10 @@
         <p id="cal-banner-desc">
           Las fechas de jornadas ambientales, ciclos culturales, talleres, novedades, Asambleas Generales y sesiones de Comisión Directiva se actualizan en tiempo real.
         </p>
+      </div>
+      <div class="oasis-live-pill" id="cal-live-status">
+        <span class="oasis-live-dot"></span>
+        <span id="cal-live-text">En vivo • v0</span>
       </div>
     </div>
 
@@ -354,160 +431,178 @@
 <!-- MODAL EDITOR CALENDARIO (101 Y 102) -->
 <div class="oasis-cal-ed-backdrop" id="cal-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="cal-ed-title">
   <div class="oasis-cal-ed-modal">
-    <button type="button" class="oasis-cal-ed-close" id="cal-ed-close" aria-label="Cerrar editor">×</button>
-    <span class="oasis-cal-ed-tag">Presidencia &amp; Sec. General</span>
-    <h3 id="cal-ed-title" style="margin:0 0 12px 0; font-size:1.3rem; font-weight:800;">Editor — Calendario</h3>
-
-    <div class="oasis-cal-tabs" id="cal-ed-tabs-wrap" style="margin-bottom:14px;">
-      <div class="oasis-tab-group" id="cal-ed-tabs">
-        <button type="button" class="oasis-tab-btn active" data-edtab="general">Encabezado y Footer</button>
-        <button type="button" class="oasis-tab-btn green" data-edtab="events">Eventos / Modificaciones</button>
+    <div class="oasis-cal-ed-topbar">
+      <div class="oasis-cal-ed-topbar-left">
+        <span class="oasis-cal-ed-tag">Presidencia &amp; Sec. General</span>
+        <h3 id="cal-ed-title" style="margin:0; font-size:1.25rem; font-weight:800; color:#ffffff;">Editor en Vivo — Calendario 2027</h3>
+      </div>
+      <div class="oasis-cal-ed-topbar-right">
+        <span class="oasis-cal-ed-sync-badge" id="cal-ed-version-badge">Sync Redis • v0</span>
+        <button type="button" class="oasis-cal-btn sm amber" id="cal-ed-refresh-btn">Sincronizar ahora</button>
+        <button type="button" class="oasis-cal-ed-close" id="cal-ed-close" aria-label="Cerrar editor">×</button>
       </div>
     </div>
 
-    <div id="cal-ed-pane-general">
-      <div class="oasis-cal-ed-row2">
-        <div class="oasis-cal-field">
-          <label for="cal-ed-badge">Badge del hero</label>
-          <input id="cal-ed-badge" type="text">
+    <div class="oasis-cal-ed-body">
+      <div class="oasis-cal-tabs" id="cal-ed-tabs-wrap" style="margin-bottom:14px;">
+        <div class="oasis-tab-group" id="cal-ed-tabs">
+          <button type="button" class="oasis-tab-btn active" data-edtab="general">1. Encabezado y Footer</button>
+          <button type="button" class="oasis-tab-btn green" data-edtab="events">2. Eventos y Modificaciones</button>
         </div>
-        <div class="oasis-cal-field">
-          <label for="cal-ed-banner-visible">Mostrar banner del Centro</label>
-          <select id="cal-ed-banner-visible">
-            <option value="true">Visible</option>
-            <option value="false">Oculto</option>
-          </select>
-        </div>
-      </div>
-      <div class="oasis-cal-field" style="margin-top:10px;">
-        <label for="cal-ed-title-inp">Título principal</label>
-        <input id="cal-ed-title-inp" type="text">
-      </div>
-      <div class="oasis-cal-field" style="margin-top:10px;">
-        <label for="cal-ed-desc-inp">Descripción del hero</label>
-        <textarea id="cal-ed-desc-inp" rows="2"></textarea>
-      </div>
-      <div class="oasis-cal-field" style="margin-top:10px;">
-        <label for="cal-ed-banner-title">Título del banner</label>
-        <input id="cal-ed-banner-title" type="text">
-      </div>
-      <div class="oasis-cal-field" style="margin-top:10px;">
-        <label for="cal-ed-banner-desc">Texto del banner</label>
-        <textarea id="cal-ed-banner-desc" rows="2"></textarea>
-      </div>
-      <div class="oasis-cal-field" style="margin-top:10px;">
-        <label for="cal-ed-footer-note">Texto del pie de página (footer de la pestaña)</label>
-        <textarea id="cal-ed-footer-note" rows="2"></textarea>
-      </div>
-      <div class="oasis-cal-ed-actions">
-        <button type="button" class="oasis-cal-btn" id="cal-ed-save-general">Guardar configuración en Redis</button>
-      </div>
-    </div>
-
-    <div id="cal-ed-pane-events" style="display:none;">
-      <div class="oasis-cal-ed-row3">
-        <div class="oasis-cal-field">
-          <label for="cal-ed-section">Sección a editar</label>
-          <select id="cal-ed-section">
-            <option value="centro">Centro de Estudiantes (Eventos, talleres, novedades)</option>
-            <option value="fta">Facultad / Académico (Modificaciones o fechas FTA)</option>
-            <option value="cieu">CIEU 2027 (Anexo II)</option>
-          </select>
-        </div>
-        <div class="oasis-cal-field">
-          <label for="cal-ed-hide-base">Eventos base de esta sección</label>
-          <select id="cal-ed-hide-base">
-            <option value="false">Mostrar base + agregados en línea</option>
-            <option value="true">Ocultar base (solo eventos en línea)</option>
-          </select>
-        </div>
-        <div class="oasis-cal-field">
-          <label for="cal-ed-auto-sort">Orden cronológico</label>
-          <select id="cal-ed-auto-sort">
-            <option value="true">Acomodar fechas automáticamente (1, 2, 3...)</option>
-            <option value="false">Mantener orden manual</option>
-          </select>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="oasis-cal-btn sm purple" id="cal-ed-toggle-live-save">Auto-publish: ON</button>
         </div>
       </div>
 
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin:12px 0;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
-          <strong id="cal-form-mode-label" style="font-size:0.92rem; color:#7a0e19;">Nuevo evento / modificación</strong>
-          <button type="button" class="oasis-cal-btn sm secondary" id="cal-cancel-edit-btn" style="display:none;">Cancelar edición</button>
-        </div>
-
-        <div class="oasis-cal-ed-row3">
+      <div id="cal-ed-pane-general" class="oasis-cal-ed-panel">
+        <div class="oasis-cal-ed-row2">
           <div class="oasis-cal-field">
-            <label for="cal-new-month">Mes / Sección</label>
-            <select id="cal-new-month">
-              <option value="Preinscripción">Preinscripción</option>
-              <option value="Próximamente">Próximamente</option>
-              <option value="Enero">Enero</option>
-              <option value="Febrero">Febrero</option>
-              <option value="Marzo">Marzo</option>
-              <option value="Abril">Abril</option>
-              <option value="Mayo">Mayo</option>
-              <option value="Junio">Junio</option>
-              <option value="Julio">Julio</option>
-              <option value="Agosto">Agosto</option>
-              <option value="Septiembre">Septiembre</option>
-              <option value="Octubre">Octubre</option>
-              <option value="Noviembre">Noviembre</option>
-              <option value="Diciembre">Diciembre</option>
-            </select>
+            <label for="cal-ed-badge">Badge del hero</label>
+            <input id="cal-ed-badge" type="text">
           </div>
           <div class="oasis-cal-field">
-            <label for="cal-new-date">Fecha / Rango *</label>
-            <input id="cal-new-date" type="text" placeholder="Ej.: 3/2 o 19/3 • 17 hs">
-          </div>
-          <div class="oasis-cal-field">
-            <label for="cal-new-cat">Categoría</label>
-            <select id="cal-new-cat">
-              <option value="cultura">CEFTA • Cultura / Talleres</option>
-              <option value="ambiente">CEFTA • Ambiente</option>
-              <option value="asamblea">CEFTA • Asamblea</option>
-              <option value="sesion">CEFTA • Sesión CD</option>
-              <option value="novedad">CEFTA • Novedad importante</option>
-              <option value="examen">FTA • Exámenes</option>
-              <option value="inscripcion">FTA • Inscripciones</option>
-              <option value="cursado">FTA • Cursado</option>
-              <option value="cieu">FTA • CIEU</option>
-              <option value="tramite">FTA • Trámites</option>
-              <option value="admin">FTA • Receso / Admin</option>
+            <label for="cal-ed-banner-visible">Mostrar banner del Centro</label>
+            <select id="cal-ed-banner-visible">
+              <option value="true">Visible</option>
+              <option value="false">Oculto</option>
             </select>
           </div>
         </div>
-
         <div class="oasis-cal-field" style="margin-top:10px;">
-          <label for="cal-new-title">Título del evento o modificación *</label>
-          <input id="cal-new-title" type="text" placeholder="Ej.: Bienvenida Activa Ingresantes 2027">
+          <label for="cal-ed-title-inp">Título principal</label>
+          <input id="cal-ed-title-inp" type="text">
+        </div>
+        <div class="oasis-cal-field" style="margin-top:10px;">
+          <label for="cal-ed-desc-inp">Descripción del hero</label>
+          <textarea id="cal-ed-desc-inp" rows="2"></textarea>
         </div>
         <div class="oasis-cal-ed-row2" style="margin-top:10px;">
           <div class="oasis-cal-field">
-            <label for="cal-new-note">Nota / Lugar / Aclaración</label>
-            <input id="cal-new-note" type="text" placeholder="Ej.: Patio FTA • Cambio de fecha por RD...">
+            <label for="cal-ed-banner-title">Título del banner</label>
+            <input id="cal-ed-banner-title" type="text">
           </div>
           <div class="oasis-cal-field">
-            <label for="cal-new-link">Enlace opcional (https://... o archivo .html)</label>
-            <input id="cal-new-link" type="text" placeholder="https://... o actas.html">
+            <label for="cal-ed-footer-note">Texto del pie de página</label>
+            <input id="cal-ed-footer-note" type="text">
+          </div>
+        </div>
+        <div class="oasis-cal-field" style="margin-top:10px;">
+          <label for="cal-ed-banner-desc">Texto del banner</label>
+          <textarea id="cal-ed-banner-desc" rows="2"></textarea>
+        </div>
+        <div class="oasis-cal-ed-actions">
+          <button type="button" class="oasis-cal-btn" id="cal-ed-save-general">Publicar encabezado en vivo</button>
+        </div>
+      </div>
+
+      <div id="cal-ed-pane-events" style="display:none;">
+        <div class="oasis-cal-ed-panel">
+          <div class="oasis-cal-ed-row3">
+            <div class="oasis-cal-field">
+              <label for="cal-ed-section">Sección a editar</label>
+              <select id="cal-ed-section">
+                <option value="centro">Centro de Estudiantes (Eventos, talleres, novedades)</option>
+                <option value="fta">Facultad / Académico (Modificaciones o fechas FTA)</option>
+                <option value="cieu">CIEU 2027 (Anexo II)</option>
+              </select>
+            </div>
+            <div class="oasis-cal-field">
+              <label for="cal-ed-hide-base">Eventos base de esta sección</label>
+              <select id="cal-ed-hide-base">
+                <option value="false">Mostrar base + agregados en línea</option>
+                <option value="true">Ocultar base (solo eventos en línea)</option>
+              </select>
+            </div>
+            <div class="oasis-cal-field">
+              <label for="cal-ed-auto-sort">Orden cronológico</label>
+              <select id="cal-ed-auto-sort">
+                <option value="true">Acomodar fechas automáticamente</option>
+                <option value="false">Mantener orden manual</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <div class="oasis-cal-ed-actions">
-          <button type="button" class="oasis-cal-btn secondary" id="cal-add-event-btn">+ Agregar a la lista</button>
-          <button type="button" class="oasis-cal-btn green" id="cal-save-events-btn">Guardar calendario en Redis</button>
+        <div class="oasis-cal-ed-panel" style="border-left: 5px solid #1d4ed8;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+            <strong id="cal-form-mode-label" style="font-size:0.95rem; color:#1e3a8a;">Nuevo evento / modificación</strong>
+            <button type="button" class="oasis-cal-btn sm amber" id="cal-cancel-edit-btn" style="display:none;">Cancelar edición</button>
+          </div>
+
+          <div class="oasis-cal-ed-row3">
+            <div class="oasis-cal-field">
+              <label for="cal-new-month">Mes / Sección</label>
+              <select id="cal-new-month">
+                <option value="Preinscripción">Preinscripción</option>
+                <option value="Próximamente">Próximamente</option>
+                <option value="Enero">Enero</option>
+                <option value="Febrero">Febrero</option>
+                <option value="Marzo">Marzo</option>
+                <option value="Abril">Abril</option>
+                <option value="Mayo">Mayo</option>
+                <option value="Junio">Junio</option>
+                <option value="Julio">Julio</option>
+                <option value="Agosto">Agosto</option>
+                <option value="Septiembre">Septiembre</option>
+                <option value="Octubre">Octubre</option>
+                <option value="Noviembre">Noviembre</option>
+                <option value="Diciembre">Diciembre</option>
+              </select>
+            </div>
+            <div class="oasis-cal-field">
+              <label for="cal-new-date">Fecha / Rango *</label>
+              <input id="cal-new-date" type="text" placeholder="Ej.: 3/2 o 19/3 • 17 hs">
+            </div>
+            <div class="oasis-cal-field">
+              <label for="cal-new-cat">Categoría</label>
+              <select id="cal-new-cat">
+                <option value="cultura">CEFTA • Cultura / Talleres</option>
+                <option value="ambiente">CEFTA • Ambiente</option>
+                <option value="asamblea">CEFTA • Asamblea</option>
+                <option value="sesion">CEFTA • Sesión CD</option>
+                <option value="novedad">CEFTA • Novedad importante</option>
+                <option value="examen">FTA • Exámenes</option>
+                <option value="inscripcion">FTA • Inscripciones</option>
+                <option value="cursado">FTA • Cursado</option>
+                <option value="cieu">FTA • CIEU</option>
+                <option value="tramite">FTA • Trámites</option>
+                <option value="admin">FTA • Receso / Admin</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="oasis-cal-field" style="margin-top:10px;">
+            <label for="cal-new-title">Título del evento o modificación *</label>
+            <input id="cal-new-title" type="text" placeholder="Ej.: Bienvenida Activa Ingresantes 2027">
+          </div>
+          <div class="oasis-cal-ed-row2" style="margin-top:10px;">
+            <div class="oasis-cal-field">
+              <label for="cal-new-note">Nota / Lugar / Aclaración</label>
+              <input id="cal-new-note" type="text" placeholder="Ej.: Patio FTA • Cambio de fecha por RD...">
+            </div>
+            <div class="oasis-cal-field">
+              <label for="cal-new-link">Enlace opcional (https://... o archivo .html)</label>
+              <input id="cal-new-link" type="text" placeholder="https://... o actas.html">
+            </div>
+          </div>
+
+          <div class="oasis-cal-ed-actions">
+            <button type="button" class="oasis-cal-btn secondary" id="cal-add-event-btn">+ Agregar / aplicar a la lista</button>
+            <button type="button" class="oasis-cal-btn green" id="cal-save-events-btn">Publicar calendario en vivo</button>
+          </div>
+        </div>
+
+        <div class="oasis-cal-ed-panel">
+          <div class="oasis-cal-field" style="margin-bottom:12px;">
+            <label for="cal-ed-filter">Filtrar eventos de esta sección para editar, ocultar o eliminar</label>
+            <input id="cal-ed-filter" type="text" placeholder="Buscar por mes, fecha o título...">
+          </div>
+          <div class="oasis-cal-ed-list-scroll" id="cal-ed-events-list"></div>
         </div>
       </div>
 
-      <div class="oasis-cal-field" style="margin-bottom:10px;">
-        <label for="cal-ed-filter">Filtrar eventos de esta sección para editar</label>
-        <input id="cal-ed-filter" type="text" placeholder="Buscar por mes, fecha o título...">
-      </div>
-
-      <div id="cal-ed-events-list"></div>
+      <div class="oasis-cal-ed-msg" id="cal-ed-msg" role="status" aria-live="polite"></div>
     </div>
-
-    <div class="oasis-cal-ed-msg" id="cal-ed-msg" role="status" aria-live="polite"></div>
   </div>
 </div>
 
@@ -515,6 +610,8 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
+    const POLL_INTERVAL_MS = 12000;
+    const SYNC_CHANNEL_NAME = "oasis_calendario_2027_live";
 
     const MONTH_ORDER = {
       "Preinscripción": 0, "Enero": 1, "Febrero": 2, "Marzo": 3, "Abril": 4, "Mayo": 5,
@@ -607,6 +704,9 @@
     }
 
     let calData = {
+      version: 0,
+      updatedAt: null,
+      updatedBy: null,
       badge: "OASIS • Agenda FTA + CEFTA 2027",
       title: "Calendario 2027: Facultad y Centro",
       desc: "Agenda integrada con el cronograma oficial de la FTA (Res. Decanal N.º 225/2026) y las actividades del Centro de Estudiantes: eventos culturales, talleres, jornadas de ambiente, novedades, asambleas y sesiones de Comisión Directiva.",
@@ -626,6 +726,9 @@
     let activeTab = "todo";
     let activeCat = "todas";
     let editingTarget = null;
+    let autoPublishLive = true;
+    let pollTimer = null;
+    let isFetching = false;
 
     const listEl = document.getElementById("oasis-cal-list");
     const countEl = document.getElementById("oasis-cal-count");
@@ -634,6 +737,11 @@
     const monthWrap = document.getElementById("oasis-month-wrap");
     const chipsWrap = document.getElementById("oasis-cal-chips");
     const cieuInfo = document.getElementById("oasis-cieu-info");
+    const liveTextEl = document.getElementById("cal-live-text");
+    const versionBadgeEl = document.getElementById("cal-ed-version-badge");
+    const toggleLiveSaveBtn = document.getElementById("cal-ed-toggle-live-save");
+
+    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({
@@ -688,6 +796,17 @@
         .map(x => x.ev);
     }
 
+    function updateLiveBadges() {
+      const v = Number(calData.version) || 0;
+      const hora = calData.updatedAt ? new Date(calData.updatedAt).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
+      if (liveTextEl) {
+        liveTextEl.textContent = hora ? `En vivo • v${v} (${hora})` : `En vivo • v${v}`;
+      }
+      if (versionBadgeEl) {
+        versionBadgeEl.textContent = hora ? `Sync Redis • v${v} • ${hora}` : `Sync Redis • v${v}`;
+      }
+    }
+
     function applyHeaderAndBanner() {
       document.getElementById("cal-hero-badge").textContent = calData.badge || "OASIS • Agenda FTA + CEFTA 2027";
       document.getElementById("cal-hero-title").textContent = calData.title || "Calendario 2027: Facultad y Centro";
@@ -698,6 +817,7 @@
       document.getElementById("cal-banner-title").textContent = calData.bannerTitle || "Agenda del Centro de Estudiantes";
       document.getElementById("cal-banner-desc").textContent = calData.bannerDesc || "";
       document.getElementById("cal-footer-note").textContent = calData.footerNote || "";
+      updateLiveBadges();
     }
 
     function buildSectionItems(sec, baseList, isCentroDefault) {
@@ -832,26 +952,69 @@
       });
     }
 
-    async function loadCalData() {
+    function applyIncomingServerPayload(json, forceRender = false) {
+      if (!json || !json.data || typeof json.data !== "object") return false;
+      const nextVer = Number(json.version ?? json.data.version ?? 0);
+      const currVer = Number(calData.version) || 0;
+      const nextUpdated = String(json.updatedAt ?? json.data.updatedAt ?? "");
+      const currUpdated = String(calData.updatedAt || "");
+
+      if (!forceRender && nextVer <= currVer && nextUpdated === currUpdated) return false;
+
+      calData = {
+        ...calData,
+        ...json.data,
+        version: nextVer || currVer,
+        updatedAt: nextUpdated || currUpdated,
+        autoSort: json.data.autoSort !== false,
+        hideBase: { ...calData.hideBase, ...(json.data.hideBase || {}) },
+        hiddenKeys: Array.isArray(json.data.hiddenKeys) ? json.data.hiddenKeys : [],
+        overrides: (json.data.overrides && typeof json.data.overrides === "object") ? json.data.overrides : {},
+        centro: Array.isArray(json.data.centro) ? json.data.centro : [],
+        fta: Array.isArray(json.data.fta) ? json.data.fta : [],
+        cieu: Array.isArray(json.data.cieu) ? json.data.cieu : []
+      };
+      render();
+      if (edBackdrop && edBackdrop.classList.contains("open")) {
+        renderEditorEventsList();
+      }
+      return true;
+    }
+
+    async function loadCalData(forceRender = false) {
+      if (isFetching) return;
+      isFetching = true;
       try {
         const res = await fetch(`${API_URL}?module=calendario_2027&_ts=${Date.now()}`, { cache: "no-store" });
         const json = await parseJsonSafe(res);
-        if (res.ok && json.ok && json.data && typeof json.data === "object") {
-          calData = {
-            ...calData,
-            ...json.data,
-            autoSort: json.data.autoSort !== false,
-            hideBase: { ...calData.hideBase, ...(json.data.hideBase || {}) },
-            hiddenKeys: Array.isArray(json.data.hiddenKeys) ? json.data.hiddenKeys : [],
-            overrides: (json.data.overrides && typeof json.data.overrides === "object") ? json.data.overrides : {},
-            centro: Array.isArray(json.data.centro) ? json.data.centro : [],
-            fta: Array.isArray(json.data.fta) ? json.data.fta : [],
-            cieu: Array.isArray(json.data.cieu) ? json.data.cieu : []
-          };
+        if (res.ok && json.ok) {
+          applyIncomingServerPayload(json, forceRender);
         }
       } catch (_) {}
-      render();
+      finally { isFetching = false; }
     }
+
+    function startLivePolling() {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(() => {
+        if (document.visibilityState === "visible") loadCalData(false);
+      }, POLL_INTERVAL_MS);
+    }
+
+    if (bc) {
+      bc.onmessage = (ev) => {
+        if (ev?.data?.type === "calendario_2027_updated") {
+          loadCalData(true);
+        }
+      };
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === "oasis:calendario_2027:sync") loadCalData(true);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadCalData(false);
+    });
+    window.addEventListener("online", () => loadCalData(false));
 
     // --- TABS, CHIPS, BUSCADOR ---
     document.querySelectorAll("#oasis-main-tabs .oasis-tab-btn").forEach(btn => {
@@ -910,7 +1073,7 @@
     function resetFormMode() {
       editingTarget = null;
       formModeLabel.textContent = "Nuevo evento / modificación";
-      addBtn.textContent = "+ Agregar a la lista";
+      addBtn.textContent = "+ Agregar / aplicar a la lista";
       cancelEditBtn.style.display = "none";
       document.getElementById("cal-new-date").value = "";
       document.getElementById("cal-new-title").value = "";
@@ -942,6 +1105,40 @@
       });
 
       return calData.autoSort !== false ? sortEventsChronologically(items) : items;
+    }
+
+    async function saveCalPayload(nextData, btnEl, statusPrefix = "") {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      if (btnEl) btnEl.disabled = true;
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = `${statusPrefix}Publicando en vivo en Redis...`;
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "save_calendario_2027", memberId: auth.memberId, pin: auth.pin, data: nextData })
+        });
+        const json = await parseJsonSafe(res);
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#991b1b";
+          edMsg.textContent = json.error || `Error al publicar (HTTP ${res.status}).`;
+          return;
+        }
+        applyIncomingServerPayload(json, true);
+        try { localStorage.setItem("oasis:calendario_2027:sync", String(Date.now())); } catch (_) {}
+        if (bc) bc.postMessage({ type: "calendario_2027_updated", version: calData.version, updatedAt: calData.updatedAt });
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `¡Publicado en vivo (v${calData.version})! Ya se refleja en todos los dispositivos.`;
+      } catch (_) {
+        edMsg.style.color = "#991b1b";
+        edMsg.textContent = "Error de red al publicar en Redis.";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
     }
 
     function renderEditorEventsList() {
@@ -999,8 +1196,8 @@
           document.getElementById("cal-new-title").value = target.title || "";
           document.getElementById("cal-new-note").value = target.note || "";
           document.getElementById("cal-new-link").value = target.link || "";
-          edMsg.style.color = "#0d6355";
-          edMsg.textContent = "Modificá los campos y tocá 'Guardar cambios en la lista' (luego 'Guardar calendario en Redis').";
+          edMsg.style.color = "#065f46";
+          edMsg.textContent = "Modificá los campos y tocá 'Guardar cambios en la lista'.";
         });
       });
 
@@ -1013,6 +1210,7 @@
           calData.hiddenKeys = arr;
           renderEditorEventsList();
           render();
+          if (autoPublishLive) saveCalPayload(calData, btn, "Visibilidad actualizada • ");
         });
       });
 
@@ -1023,6 +1221,7 @@
           if (editingTarget && editingTarget.kind === "custom" && String(editingTarget.key) === String(key)) resetFormMode();
           renderEditorEventsList();
           render();
+          if (autoPublishLive) saveCalPayload(calData, btn, "Eliminado • ");
         });
       });
     }
@@ -1086,6 +1285,21 @@
     edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
     document.querySelectorAll("#cal-ed-tabs .oasis-tab-btn").forEach(btn => btn.addEventListener("click", () => setEditorTab(btn.dataset.edtab)));
 
+    document.getElementById("cal-ed-refresh-btn").addEventListener("click", async () => {
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = "Consultando última versión en Redis...";
+      await loadCalData(true);
+      edMsg.style.color = "#065f46";
+      edMsg.textContent = `Sincronizado con Redis (v${calData.version}).`;
+    });
+
+    toggleLiveSaveBtn.addEventListener("click", () => {
+      autoPublishLive = !autoPublishLive;
+      toggleLiveSaveBtn.textContent = autoPublishLive ? "Auto-publish: ON" : "Auto-publish: OFF";
+      toggleLiveSaveBtn.classList.toggle("purple", autoPublishLive);
+      toggleLiveSaveBtn.classList.toggle("amber", !autoPublishLive);
+    });
+
     edSection.addEventListener("change", syncSectionControls);
     edFilter.addEventListener("input", renderEditorEventsList);
     cancelEditBtn.addEventListener("click", () => { resetFormMode(); edMsg.textContent = ""; });
@@ -1093,12 +1307,14 @@
     edHideBase.addEventListener("change", () => {
       calData.hideBase = { ...(calData.hideBase || {}), [edSection.value]: edHideBase.value === "true" };
       render();
+      if (autoPublishLive) saveCalPayload(calData, edHideBase, "Configuración de base • ");
     });
 
     edAutoSort.addEventListener("change", () => {
       calData.autoSort = edAutoSort.value === "true";
       renderEditorEventsList();
       render();
+      if (autoPublishLive) saveCalPayload(calData, edAutoSort, "Orden cronológico • ");
     });
 
     addBtn.addEventListener("click", () => {
@@ -1112,12 +1328,12 @@
       const link = rawLink ? safeUrl(rawLink) : "";
 
       if (!date || !title) {
-        edMsg.style.color = "#b91c1c";
+        edMsg.style.color = "#991b1b";
         edMsg.textContent = "Completá fecha y título del evento.";
         return;
       }
       if (rawLink && !link) {
-        edMsg.style.color = "#b91c1c";
+        edMsg.style.color = "#991b1b";
         edMsg.textContent = "El enlace debe ser un archivo .html o comenzar con http:// / https://.";
         return;
       }
@@ -1128,51 +1344,22 @@
         } else {
           calData[sec] = (calData[sec] || []).map(ev => String(ev.id) === String(editingTarget.key) ? { ...ev, month, date, cat, title, note, link } : ev);
         }
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "Cambios aplicados en la lista. Recordá tocar 'Guardar calendario en Redis'.";
       } else {
         const list = Array.isArray(calData[sec]) ? calData[sec].slice() : [];
         list.push({ id: `cal-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, month, date, cat, title, note, link });
         calData[sec] = list;
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "Evento agregado y acomodado. Recordá tocar 'Guardar calendario en Redis'.";
       }
 
       resetFormMode();
       renderEditorEventsList();
       render();
-    });
-
-    async function saveCalPayload(nextData, btnEl) {
-      const auth = getAuth();
-      if (!auth.ok) return;
-      if (btnEl) btnEl.disabled = true;
-      edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando en Redis...";
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "save_calendario_2027", memberId: auth.memberId, pin: auth.pin, data: nextData })
-        });
-        const json = await parseJsonSafe(res);
-        if (!res.ok || !json.ok) {
-          edMsg.style.color = "#b91c1c";
-          edMsg.textContent = json.error || `Error al guardar (HTTP ${res.status}).`;
-          return;
-        }
-        calData = { ...calData, ...(json.data || nextData) };
-        renderEditorEventsList();
-        render();
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Calendario guardado y publicado en vivo!";
-      } catch (_) {
-        edMsg.style.color = "#b91c1c";
-        edMsg.textContent = "Error de red al guardar en Redis.";
-      } finally {
-        if (btnEl) btnEl.disabled = false;
+      if (autoPublishLive) {
+        saveCalPayload(calData, addBtn, "Cambio aplicado • ");
+      } else {
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = "Actualizado en la lista. Tocá 'Publicar calendario en vivo' para enviarlo a Redis.";
       }
-    }
+    });
 
     const saveGenBtn = document.getElementById("cal-ed-save-general");
     saveGenBtn.addEventListener("click", () => {
@@ -1205,7 +1392,7 @@
       if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
     });
 
-    window.OASIS_CAL_2027_EDITOR = { open: openEditor };
+    window.OASIS_CAL_2027_EDITOR = { open: openEditor, refresh: () => loadCalData(true) };
     window.addEventListener("oasis:open-cal-2027-editor", () => openEditor("general"));
 
     function ensureCalEditButton(session) {
@@ -1229,7 +1416,8 @@
     }
 
     render();
-    loadCalData();
+    loadCalData(true);
+    startLivePolling();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
