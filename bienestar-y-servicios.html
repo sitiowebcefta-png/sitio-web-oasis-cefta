@@ -5,6 +5,10 @@
     --burgundy-dark: #5c0912;
     --emerald: #0d6355;
     --emerald-dark: #094a3f;
+    --blue: #1d4ed8;
+    --amber: #b45309;
+    --indigo: #4338ca;
+    --purple: #6d28d9;
     --bg: #f7f7f8;
     --surface: #ffffff;
     --border: #e3e5e9;
@@ -58,6 +62,17 @@
   .oasis-bien-wave svg { display: block; width: 100%; height: 66px; }
 
   .oasis-bien-main { max-width: 1120px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+
+  /* BARRA ESTADO EN VIVO */
+  .bs-live-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 22px; font-size: 0.82rem; font-weight: 600;
+  }
+  .bs-live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); display: inline-block; margin-right: 6px;
+  }
 
   /* ACCESOS RÁPIDOS */
   .oasis-quick-grid {
@@ -128,60 +143,94 @@
 
   /* MODAL EDITOR FLOTANTE (101 Y 102) */
   .bs-ed-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .bs-ed-backdrop.open { display: flex; }
   .bs-ed-modal {
-    width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; background: #fff;
-    color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+    width: 100%; max-width: 960px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--text); border-radius: 20px; border-top: 6px solid var(--burgundy);
     padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
   .bs-ed-close {
-    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid #991b1b; background: #fee2e2; color: #991b1b; font-size: 1.2rem; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
-  .bs-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .bs-ed-close:hover { background: #dc2626; color: #fff; }
+  .bs-ed-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding-right: 48px; margin-bottom: 10px;
+  }
   .bs-ed-tag {
-    display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
-    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-    border-radius: 999px; margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px; background: var(--burgundy); color: #fff;
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 999px;
   }
-  .bs-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .bs-ed-sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; border: 1px solid #93c5fd;
+    color: #1e3a8a; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  }
+  .bs-ed-tabs {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px;
+  }
   .bs-ed-tab {
-    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 10px 12px; border-radius: 12px; border: 1.5px solid transparent;
+    font-size: 0.84rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
   }
-  .bs-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-  .bs-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .bs-ed-tab[data-edtab="general"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .bs-ed-tab[data-edtab="general"].active { background: #b45309; color: #fff; border-color: #92400e; }
+  .bs-ed-tab[data-edtab="servicios"] { background: #d1fae5; color: #065f46; border-color: #10b981; }
+  .bs-ed-tab[data-edtab="servicios"].active { background: #0d6355; color: #fff; border-color: #064e3b; }
+  .bs-ed-tab[data-edtab="salud"] { background: #ede9fe; color: #5b21b6; border-color: #8b5cf6; }
+  .bs-ed-tab[data-edtab="salud"].active { background: #6d28d9; color: #fff; border-color: #4c1d95; }
+  .bs-ed-tab[data-edtab="faq"] { background: #e0e7ff; color: #3730a3; border-color: #6366f1; }
+  .bs-ed-tab[data-edtab="faq"].active { background: #4338ca; color: #fff; border-color: #312e81; }
+
+  .bs-ed-panel-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  }
   .bs-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
   .bs-ed-field label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .bs-ed-field input, .bs-ed-field select, .bs-ed-field textarea {
-    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
     background: #fff; font-size: 0.9rem; color: var(--text); outline: none; font-family: inherit;
   }
   .bs-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .bs-ed-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  /* TODOS LOS BOTONES DEL PANEL CON COLOR (NUNCA BLANCO) */
   .bs-ed-btn {
-    padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--burgundy);
+    padding: 9px 16px; border-radius: 10px; border: 1.5px solid #5c0912;
     background: var(--burgundy); color: #fff; font-size: 0.86rem; font-weight: 700;
     cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.12s ease, opacity 0.12s ease;
   }
-  .bs-ed-btn.sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 8px; }
-  .bs-ed-btn.green { background: var(--emerald); border-color: var(--emerald); }
-  .bs-ed-btn.secondary { background: #fff; color: #1c1e21; border-color: #cbd5e1; }
-  .bs-ed-btn.danger { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-  .bs-ed-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+  .bs-ed-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .bs-ed-btn.sm { padding: 6px 11px; font-size: 0.76rem; border-radius: 8px; }
+  .bs-ed-btn.green { background: #0d6355; border-color: #064e3b; color: #fff; }
+  .bs-ed-btn.blue { background: #1d4ed8; border-color: #1e3a8a; color: #fff; }
+  .bs-ed-btn.amber { background: #d97706; border-color: #92400e; color: #fff; }
+  .bs-ed-btn.purple { background: #6d28d9; border-color: #4c1d95; color: #fff; }
+  .bs-ed-btn.indigo { background: #4338ca; border-color: #312e81; color: #fff; }
+  .bs-ed-btn.secondary { background: #dbeafe; border-color: #3b82f6; color: #1e3a8a; }
+  .bs-ed-btn.danger { background: #dc2626; border-color: #991b1b; color: #fff; }
+  .bs-ed-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
   .bs-ed-card {
-    border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; background: #f8fafc;
-    margin-bottom: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    border: 1px solid #cbd5e1; border-left: 4px solid #7a0e19; border-radius: 12px;
+    padding: 12px 14px; background: #fef2f2; margin-bottom: 10px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   }
   .bs-ed-actions {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
   }
-  .bs-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+  .bs-ed-msg {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    font-size: 0.86rem; font-weight: 700; min-height: 20px;
+  }
 
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
     background: #0d6355 !important; border: 1.5px solid #094a40 !important;
@@ -189,8 +238,11 @@
   }
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
+  @media (max-width: 820px) {
+    .bs-ed-tabs { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 720px) {
-    .oasis-grid, .bs-ed-row2, .bs-ed-row3 { grid-template-columns: 1fr; }
+    .oasis-grid, .bs-ed-row2, .bs-ed-row3, .bs-ed-tabs { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -214,6 +266,11 @@
   </div>
 
   <div class="oasis-bien-main">
+    <div class="bs-live-strip" id="bs-live-strip">
+      <div><span class="bs-live-dot"></span><strong id="bs-live-status">Sincronizado en vivo con el portal</strong></div>
+      <div id="bs-live-meta">v0 • Esperando actualización</div>
+    </div>
+
     <!-- ACCESOS RÁPIDOS -->
     <div class="oasis-quick-grid" id="bs-quick-grid"></div>
 
@@ -248,18 +305,23 @@
 <div class="bs-ed-backdrop" id="bs-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="bs-ed-heading">
   <div class="bs-ed-modal">
     <button type="button" class="bs-ed-close" id="bs-ed-close" aria-label="Cerrar editor">×</button>
-    <span class="bs-ed-tag">Presidencia &amp; Sec. General</span>
-    <h3 id="bs-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Bienestar y Servicios</h3>
+    <div class="bs-ed-top">
+      <div>
+        <span class="bs-ed-tag">Presidencia &amp; Sec. General • Live Portal</span>
+        <h3 id="bs-ed-heading" style="margin:6px 0 0; font-size:1.3rem; font-weight:800;">Editor — Bienestar y Servicios</h3>
+      </div>
+      <span class="bs-ed-sync-pill" id="bs-ed-sync-pill">Sync v0</span>
+    </div>
 
     <div class="bs-ed-tabs" id="bs-ed-tabs">
-      <button type="button" class="bs-ed-tab active" data-edtab="general">Hero y Títulos</button>
-      <button type="button" class="bs-ed-tab green" data-edtab="servicios">Servicios</button>
-      <button type="button" class="bs-ed-tab" data-edtab="salud">Salud y Género</button>
-      <button type="button" class="bs-ed-tab" data-edtab="faq">Preguntas (FAQ)</button>
+      <button type="button" class="bs-ed-tab active" data-edtab="general">1. Hero y Títulos</button>
+      <button type="button" class="bs-ed-tab" data-edtab="servicios">2. Servicios</button>
+      <button type="button" class="bs-ed-tab" data-edtab="salud">3. Salud y Género</button>
+      <button type="button" class="bs-ed-tab" data-edtab="faq">4. Preguntas (FAQ)</button>
     </div>
 
     <!-- PESTAÑA 1: HERO Y TÍTULOS -->
-    <div id="bs-ed-pane-general">
+    <div id="bs-ed-pane-general" class="bs-ed-panel-box">
       <div class="bs-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text"></div>
       <div class="bs-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text"></div>
       <div class="bs-ed-field"><label for="ed-lead">Descripción del hero</label><textarea id="ed-lead" rows="2"></textarea></div>
@@ -273,14 +335,15 @@
       </div>
       <div class="bs-ed-field"><label for="ed-faq-title">Título sección FAQ</label><input id="ed-faq-title" type="text"></div>
       <div class="bs-ed-actions">
-        <button type="button" class="bs-ed-btn" id="bs-save-general">Guardar cambios en Redis</button>
+        <button type="button" class="bs-ed-btn amber" id="bs-save-general">Publicar cambios en vivo</button>
+        <button type="button" class="bs-ed-btn blue" id="bs-reload-general">Actualizar desde nube</button>
       </div>
     </div>
 
     <!-- PESTAÑA 2: SERVICIOS -->
     <div id="bs-ed-pane-servicios" style="display:none;">
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
-        <strong id="srv-form-label" style="display:block; margin-bottom:8px; color:var(--burgundy);">Nueva tarjeta de servicio</strong>
+      <div class="bs-ed-panel-box">
+        <strong id="srv-form-label" style="display:block; margin-bottom:8px; color:var(--emerald);">Nueva tarjeta de servicio</strong>
         <div class="bs-ed-row3">
           <div class="bs-ed-field"><label for="srv-ico">Emoji</label><input id="srv-ico" type="text" placeholder="📖"></div>
           <div class="bs-ed-field"><label for="srv-title">Título *</label><input id="srv-title" type="text"></div>
@@ -292,9 +355,10 @@
           <div class="bs-ed-field"><label for="srv-btn-url">Enlace (URL o .html)</label><input id="srv-btn-url" type="text" placeholder="biblioteca-del-centro.html"></div>
         </div>
         <div class="bs-ed-actions" style="margin-top:8px; padding-top:8px;">
-          <button type="button" class="bs-ed-btn sm secondary" id="srv-cancel" style="display:none;">Cancelar</button>
+          <button type="button" class="bs-ed-btn sm amber" id="srv-cancel" style="display:none;">Cancelar</button>
           <button type="button" class="bs-ed-btn secondary" id="srv-add">+ Agregar a la lista</button>
-          <button type="button" class="bs-ed-btn green" id="srv-save">Guardar servicios en Redis</button>
+          <button type="button" class="bs-ed-btn green" id="srv-save">Publicar servicios en vivo</button>
+          <button type="button" class="bs-ed-btn blue" id="srv-reload">Actualizar desde nube</button>
         </div>
       </div>
       <div id="ed-srv-list"></div>
@@ -302,8 +366,8 @@
 
     <!-- PESTAÑA 3: SALUD Y GÉNERO -->
     <div id="bs-ed-pane-salud" style="display:none;">
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
-        <strong id="sal-form-label" style="display:block; margin-bottom:8px; color:var(--burgundy);">Nueva tarjeta de Salud/Género</strong>
+      <div class="bs-ed-panel-box">
+        <strong id="sal-form-label" style="display:block; margin-bottom:8px; color:var(--purple);">Nueva tarjeta de Salud/Género</strong>
         <div class="bs-ed-row3">
           <div class="bs-ed-field"><label for="sal-ico">Emoji</label><input id="sal-ico" type="text" placeholder="💜"></div>
           <div class="bs-ed-field"><label for="sal-title">Título *</label><input id="sal-title" type="text"></div>
@@ -315,9 +379,10 @@
           <div class="bs-ed-field"><label for="sal-btn-url">Enlace (URL o .html)</label><input id="sal-btn-url" type="text" placeholder="buzon-fta.html"></div>
         </div>
         <div class="bs-ed-actions" style="margin-top:8px; padding-top:8px;">
-          <button type="button" class="bs-ed-btn sm secondary" id="sal-cancel" style="display:none;">Cancelar</button>
+          <button type="button" class="bs-ed-btn sm amber" id="sal-cancel" style="display:none;">Cancelar</button>
           <button type="button" class="bs-ed-btn secondary" id="sal-add">+ Agregar a la lista</button>
-          <button type="button" class="bs-ed-btn green" id="sal-save">Guardar en Redis</button>
+          <button type="button" class="bs-ed-btn purple" id="sal-save">Publicar Salud/Género en vivo</button>
+          <button type="button" class="bs-ed-btn blue" id="sal-reload">Actualizar desde nube</button>
         </div>
       </div>
       <div id="ed-sal-list"></div>
@@ -325,20 +390,21 @@
 
     <!-- PESTAÑA 4: FAQ -->
     <div id="bs-ed-pane-faq" style="display:none;">
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
-        <strong id="faq-form-label" style="display:block; margin-bottom:8px; color:var(--burgundy);">Nueva pregunta frecuente</strong>
+      <div class="bs-ed-panel-box">
+        <strong id="faq-form-label" style="display:block; margin-bottom:8px; color:var(--indigo);">Nueva pregunta frecuente</strong>
         <div class="bs-ed-field"><label for="faq-q">Pregunta *</label><input id="faq-q" type="text"></div>
         <div class="bs-ed-field"><label for="faq-a">Respuesta (admite &lt;strong&gt;) *</label><textarea id="faq-a" rows="3"></textarea></div>
         <div class="bs-ed-actions" style="margin-top:8px; padding-top:8px;">
-          <button type="button" class="bs-ed-btn sm secondary" id="faq-cancel" style="display:none;">Cancelar</button>
+          <button type="button" class="bs-ed-btn sm amber" id="faq-cancel" style="display:none;">Cancelar</button>
           <button type="button" class="bs-ed-btn secondary" id="faq-add">+ Agregar a la lista</button>
-          <button type="button" class="bs-ed-btn green" id="faq-save">Guardar FAQ en Redis</button>
+          <button type="button" class="bs-ed-btn indigo" id="faq-save">Publicar FAQ en vivo</button>
+          <button type="button" class="bs-ed-btn blue" id="faq-reload">Actualizar desde nube</button>
         </div>
       </div>
       <div id="ed-faq-list"></div>
     </div>
 
-    <div class="bs-ed-msg" id="bs-ed-msg" role="status" aria-live="polite"></div>
+    <div class="bs-ed-msg" id="bs-ed-msg" role="status" aria-live="polite">Listo para sincronizar con el portal.</div>
   </div>
 </div>
 
@@ -346,8 +412,11 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
+    const SYNC_CHANNEL_NAME = "oasis-bienestar-live-sync";
+    const POLL_MS = 12000;
 
     const DEFAULT_DATA = {
+      version: 0,
       badge: "Comunidad y cuidado estudiantil • CEFTA",
       title: "Bienestar y servicios",
       lead: "Accedé a la biblioteca física y pañol del Centro, y al espacio de escucha confidencial con acompañamiento del Protocolo UPC.",
@@ -398,13 +467,18 @@
           q: "¿Por dónde puedo hacer una consulta o contactar al CEFTA?",
           a: "Podés escribirnos en cualquier momento a través del <strong>Buzón FTA</strong> haciendo clic en <strong>Contactar por Buzón FTA →</strong>."
         }
-      ]
+      ],
+      updatedBy: null,
+      updatedAt: null
     };
 
     let pageData = JSON.parse(JSON.stringify(DEFAULT_DATA));
     let editSrvIdx = -1;
     let editSalIdx = -1;
     let editFaqIdx = -1;
+    let lastSyncedVersion = -1;
+    let lastSyncedUpdatedAt = "";
+    let syncChannel = null;
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({
@@ -428,6 +502,22 @@
       const text = await res.text().catch(() => "");
       if (!text) return {};
       try { return JSON.parse(text); } catch (_) { return { error: text.slice(0, 180) }; }
+    }
+
+    function formatDateAr(iso) {
+      if (!iso) return "sin fecha";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function updateLiveStrip(stateText = "Sincronizado en vivo con el portal") {
+      const v = Number(pageData.version) || 0;
+      const by = pageData.updatedBy ? ` • ${pageData.updatedBy}` : "";
+      const at = pageData.updatedAt ? ` • ${formatDateAr(pageData.updatedAt)}` : "";
+      document.getElementById("bs-live-status").textContent = stateText;
+      document.getElementById("bs-live-meta").textContent = `v${v}${by}${at}`;
+      document.getElementById("bs-ed-sync-pill").textContent = `Sync v${v}`;
     }
 
     function renderCards(containerId, items) {
@@ -489,22 +579,45 @@
       });
     }
 
-    async function loadData() {
+    function applyServerPayload(json, forceRender = false) {
+      const incoming = json?.data;
+      if (!incoming || typeof incoming !== "object") return false;
+      const ver = Number(json.version ?? incoming.version ?? 0);
+      const upd = String(json.updatedAt ?? incoming.updatedAt ?? "");
+      const changed = forceRender || ver !== lastSyncedVersion || upd !== lastSyncedUpdatedAt;
+      if (!changed) return false;
+
+      pageData = {
+        ...pageData,
+        ...incoming,
+        version: ver,
+        updatedAt: upd || pageData.updatedAt,
+        updatedBy: incoming.updatedBy || pageData.updatedBy,
+        quick: Array.isArray(incoming.quick) && incoming.quick.length ? incoming.quick : pageData.quick,
+        servicios: Array.isArray(incoming.servicios) ? incoming.servicios : pageData.servicios,
+        salud: Array.isArray(incoming.salud) ? incoming.salud : pageData.salud,
+        faq: Array.isArray(incoming.faq) ? incoming.faq : pageData.faq
+      };
+      lastSyncedVersion = ver;
+      lastSyncedUpdatedAt = upd;
+      applyPageData();
+      updateLiveStrip("En vivo • Sincronizado con portal");
+      if (document.getElementById("bs-editor-backdrop").classList.contains("open")) {
+        refreshAllEditorLists();
+      }
+      return true;
+    }
+
+    async function loadData(forceRender = false) {
       try {
         const res = await fetch(`${API_URL}?module=bienestar&_ts=${Date.now()}`, { cache: "no-store" });
         const json = await parseJsonSafe(res);
-        if (res.ok && json.ok && json.data && typeof json.data === "object") {
-          pageData = {
-            ...pageData,
-            ...json.data,
-            quick: Array.isArray(json.data.quick) && json.data.quick.length ? json.data.quick : pageData.quick,
-            servicios: Array.isArray(json.data.servicios) ? json.data.servicios : pageData.servicios,
-            salud: Array.isArray(json.data.salud) ? json.data.salud : pageData.salud,
-            faq: Array.isArray(json.data.faq) ? json.data.faq : pageData.faq
-          };
+        if (res.ok && json.ok) {
+          applyServerPayload(json, forceRender);
         }
-      } catch (_) {}
-      applyPageData();
+      } catch (_) {
+        updateLiveStrip("Reconectando con portal...");
+      }
     }
 
     // --- EDITOR FLOTANTE (101 Y 102) ---
@@ -531,7 +644,7 @@
         <div class="bs-ed-card">
           <div style="flex:1; min-width:0;"><strong>${esc(item.ico ? item.ico + " " : "")}${esc(item.title || item.q)}</strong></div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button type="button" class="bs-ed-btn sm secondary" data-e="${i}">Editar</button>
+            <button type="button" class="bs-ed-btn sm blue" data-e="${i}">Editar</button>
             <button type="button" class="bs-ed-btn sm danger" data-d="${i}">Eliminar</button>
           </div>
         </div>
@@ -572,7 +685,7 @@
         editSrvIdx = i;
         const x = pageData.servicios[i];
         document.getElementById("srv-form-label").textContent = "Editando servicio";
-        document.getElementById("srv-add").textContent = "Guardar en la lista";
+        document.getElementById("srv-add").textContent = "Aplicar en lista";
         document.getElementById("srv-cancel").style.display = "inline-flex";
         document.getElementById("srv-ico").value = x.ico || "";
         document.getElementById("srv-title").value = x.title || "";
@@ -585,13 +698,14 @@
         resetSrvForm();
         refreshAllEditorLists();
         applyPageData();
+        edMsg.textContent = "Servicio quitado de la lista. Tocá 'Publicar servicios en vivo' para guardar.";
       });
 
       renderListEditor("ed-sal-list", pageData.salud, i => {
         editSalIdx = i;
         const x = pageData.salud[i];
         document.getElementById("sal-form-label").textContent = "Editando tarjeta";
-        document.getElementById("sal-add").textContent = "Guardar en la lista";
+        document.getElementById("sal-add").textContent = "Aplicar en lista";
         document.getElementById("sal-cancel").style.display = "inline-flex";
         document.getElementById("sal-ico").value = x.ico || "";
         document.getElementById("sal-title").value = x.title || "";
@@ -604,13 +718,14 @@
         resetSalForm();
         refreshAllEditorLists();
         applyPageData();
+        edMsg.textContent = "Tarjeta quitada de la lista. Tocá 'Publicar Salud/Género en vivo' para guardar.";
       });
 
       renderListEditor("ed-faq-list", pageData.faq, i => {
         editFaqIdx = i;
         const x = pageData.faq[i];
         document.getElementById("faq-form-label").textContent = "Editando pregunta";
-        document.getElementById("faq-add").textContent = "Guardar en la lista";
+        document.getElementById("faq-add").textContent = "Aplicar en lista";
         document.getElementById("faq-cancel").style.display = "inline-flex";
         document.getElementById("faq-q").value = x.q || "";
         document.getElementById("faq-a").value = x.a || "";
@@ -619,6 +734,7 @@
         resetFaqForm();
         refreshAllEditorLists();
         applyPageData();
+        edMsg.textContent = "Pregunta quitada de la lista. Tocá 'Publicar FAQ en vivo' para guardar.";
       });
     }
 
@@ -628,7 +744,7 @@
         if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
         return;
       }
-      edMsg.textContent = "";
+      edMsg.textContent = "Conectado al portal en vivo.";
       document.getElementById("ed-badge").value = pageData.badge || "";
       document.getElementById("ed-title").value = pageData.title || "";
       document.getElementById("ed-lead").value = pageData.lead || "";
@@ -645,12 +761,25 @@
       edBackdrop.classList.add("open");
     }
 
-    async function saveToRedis(nextData, btnEl) {
+    function notifyLivePortalChange() {
+      const detail = {
+        module: "bienestar",
+        version: pageData.version,
+        updatedAt: pageData.updatedAt,
+        updatedBy: pageData.updatedBy
+      };
+      window.dispatchEvent(new CustomEvent("oasis:portal-live-update", { detail }));
+      if (syncChannel) {
+        try { syncChannel.postMessage(detail); } catch (_) {}
+      }
+    }
+
+    async function saveToPortalLive(nextData, btnEl, sectionName = "cambios") {
       const auth = getAuth();
       if (!auth.ok) return;
       if (btnEl) btnEl.disabled = true;
-      edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando en Redis...";
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = `Publicando ${sectionName} en el portal...`;
       try {
         const res = await fetch(API_URL, {
           method: "POST",
@@ -659,18 +788,17 @@
         });
         const json = await parseJsonSafe(res);
         if (!res.ok || !json.ok) {
-          edMsg.style.color = "#b91c1c";
-          edMsg.textContent = json.error || `Error al guardar (HTTP ${res.status}).`;
+          edMsg.style.color = "#991b1b";
+          edMsg.textContent = json.error || `Error al publicar (HTTP ${res.status}).`;
           return;
         }
-        pageData = { ...pageData, ...(json.data || nextData) };
-        applyPageData();
-        refreshAllEditorLists();
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+        applyServerPayload({ ...json, data: json.data || nextData }, true);
+        notifyLivePortalChange();
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `¡Publicado en vivo (v${pageData.version})! Visible en todos los dispositivos.`;
       } catch (_) {
-        edMsg.style.color = "#b91c1c";
-        edMsg.textContent = "Error de red al guardar en Redis.";
+        edMsg.style.color = "#991b1b";
+        edMsg.textContent = "Error de red al guardar en el portal.";
       } finally {
         if (btnEl) btnEl.disabled = false;
       }
@@ -681,7 +809,7 @@
     document.querySelectorAll("#bs-ed-tabs .bs-ed-tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.edtab)));
 
     document.getElementById("bs-save-general").addEventListener("click", e => {
-      saveToRedis({
+      saveToPortalLive({
         ...pageData,
         badge: document.getElementById("ed-badge").value.trim(),
         title: document.getElementById("ed-title").value.trim(),
@@ -691,14 +819,14 @@
         srvTitle: document.getElementById("ed-srv-title").value.trim(),
         salTitle: document.getElementById("ed-sal-title").value.trim(),
         faqTitle: document.getElementById("ed-faq-title").value.trim()
-      }, e.currentTarget);
+      }, e.currentTarget, "Hero y Títulos");
     });
 
     document.getElementById("srv-cancel").addEventListener("click", resetSrvForm);
     document.getElementById("srv-add").addEventListener("click", () => {
       const title = document.getElementById("srv-title").value.trim();
       const desc = document.getElementById("srv-desc").value.trim();
-      if (!title || !desc) { edMsg.style.color = "#b91c1c"; edMsg.textContent = "Completá título y descripción."; return; }
+      if (!title || !desc) { edMsg.style.color = "#991b1b"; edMsg.textContent = "Completá título y descripción."; return; }
       const item = {
         ico: document.getElementById("srv-ico").value.trim() || "✨",
         title, desc,
@@ -711,16 +839,16 @@
       resetSrvForm();
       refreshAllEditorLists();
       applyPageData();
-      edMsg.style.color = "#0d6355";
-      edMsg.textContent = "Servicio actualizado. Tocá 'Guardar servicios en Redis' para publicar.";
+      edMsg.style.color = "#065f46";
+      edMsg.textContent = "Servicio actualizado en la lista. Tocá 'Publicar servicios en vivo' para guardar.";
     });
-    document.getElementById("srv-save").addEventListener("click", e => saveToRedis({ ...pageData }, e.currentTarget));
+    document.getElementById("srv-save").addEventListener("click", e => saveToPortalLive({ ...pageData }, e.currentTarget, "servicios"));
 
     document.getElementById("sal-cancel").addEventListener("click", resetSalForm);
     document.getElementById("sal-add").addEventListener("click", () => {
       const title = document.getElementById("sal-title").value.trim();
       const desc = document.getElementById("sal-desc").value.trim();
-      if (!title || !desc) { edMsg.style.color = "#b91c1c"; edMsg.textContent = "Completá título y descripción."; return; }
+      if (!title || !desc) { edMsg.style.color = "#991b1b"; edMsg.textContent = "Completá título y descripción."; return; }
       const item = {
         ico: document.getElementById("sal-ico").value.trim() || "💜",
         title, desc,
@@ -733,31 +861,43 @@
       resetSalForm();
       refreshAllEditorLists();
       applyPageData();
-      edMsg.style.color = "#0d6355";
-      edMsg.textContent = "Tarjeta actualizada. Tocá 'Guardar en Redis' para publicar.";
+      edMsg.style.color = "#065f46";
+      edMsg.textContent = "Tarjeta actualizada en la lista. Tocá 'Publicar Salud/Género en vivo' para guardar.";
     });
-    document.getElementById("sal-save").addEventListener("click", e => saveToRedis({ ...pageData }, e.currentTarget));
+    document.getElementById("sal-save").addEventListener("click", e => saveToPortalLive({ ...pageData }, e.currentTarget, "Salud y Género"));
 
     document.getElementById("faq-cancel").addEventListener("click", resetFaqForm);
     document.getElementById("faq-add").addEventListener("click", () => {
       const q = document.getElementById("faq-q").value.trim();
       const a = document.getElementById("faq-a").value.trim();
-      if (!q || !a) { edMsg.style.color = "#b91c1c"; edMsg.textContent = "Completá pregunta y respuesta."; return; }
+      if (!q || !a) { edMsg.style.color = "#991b1b"; edMsg.textContent = "Completá pregunta y respuesta."; return; }
       if (editFaqIdx >= 0) pageData.faq[editFaqIdx] = { q, a };
       else pageData.faq.push({ q, a });
       resetFaqForm();
       refreshAllEditorLists();
       applyPageData();
-      edMsg.style.color = "#0d6355";
-      edMsg.textContent = "Pregunta actualizada. Tocá 'Guardar FAQ en Redis' para publicar.";
+      edMsg.style.color = "#065f46";
+      edMsg.textContent = "Pregunta actualizada en la lista. Tocá 'Publicar FAQ en vivo' para guardar.";
     });
-    document.getElementById("faq-save").addEventListener("click", e => saveToRedis({ ...pageData }, e.currentTarget));
+    document.getElementById("faq-save").addEventListener("click", e => saveToPortalLive({ ...pageData }, e.currentTarget, "FAQ"));
+
+    ["bs-reload-general", "srv-reload", "sal-reload", "faq-reload"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = "Consultando última versión en el portal...";
+        await loadData(true);
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `Sincronizado con la nube (v${pageData.version}).`;
+      });
+    });
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
     });
 
-    window.OASIS_BIENESTAR_EDITOR = { open: openEditor };
+    window.OASIS_BIENESTAR_EDITOR = { open: openEditor, reload: () => loadData(true) };
     window.addEventListener("oasis:open-bienestar-editor", () => openEditor("general"));
 
     function ensureEditButton(session) {
@@ -779,8 +919,24 @@
       window.addEventListener("load", () => ensureEditButton());
     }
 
+    if ("BroadcastChannel" in window) {
+      syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+      syncChannel.onmessage = ev => {
+        if (ev?.data?.module === "bienestar") loadData(false);
+      };
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") loadData(false);
+    }, POLL_MS);
+    window.addEventListener("focus", () => loadData(false));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadData(false);
+    });
+
     applyPageData();
-    loadData();
+    updateLiveStrip("Conectando con portal...");
+    loadData(true);
   })();
 </script>
 <div id="oasis-footer-slot"></div>
