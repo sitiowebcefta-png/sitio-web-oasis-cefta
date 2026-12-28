@@ -63,10 +63,7 @@
     background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
     padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.03);
   }
-  .oasis-career-banner {
-    border-top: 4px solid var(--burgundy);
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
-  }
+  .oasis-career-banner { border-top: 4px solid var(--burgundy); }
   .oasis-career-banner h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; }
   .oasis-career-banner p { margin: 0; font-size: 0.86rem; color: var(--muted); }
   .oasis-career-extra { margin-top: 6px; font-size: 0.8rem; color: var(--green); font-weight: 600; }
@@ -76,18 +73,20 @@
   .oasis-field label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
   .oasis-field select, .oasis-field input {
     width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #d1d5db;
-    font-size: 0.92rem; background: #fff; color: var(--text); outline: none;
+    font-size: 0.92rem; background: #fff; color: var(--text); outline: none; font-family: inherit;
   }
   .oasis-field select:focus, .oasis-field input:focus { border-color: var(--burgundy); }
 
   .oasis-btns { display: flex; flex-wrap: wrap; gap: 8px; }
   .oasis-btn {
     padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
-    background: #fff; color: var(--text); font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    background: #fff; color: var(--text); font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .oasis-btn:hover { background: #f3f4f6; }
   .oasis-btn.primary { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
   .oasis-btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+  .oasis-btn.danger { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+  .oasis-btn.small { padding: 6px 11px; font-size: 0.78rem; }
 
   /* KPIs + BARRA */
   .oasis-kpis {
@@ -162,18 +161,76 @@
 
   .oasis-note { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 20px; line-height: 1.5; }
 
+  /* MODAL EDITOR FLOTANTE (101 Y 102) */
+  .sim-ed-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .sim-ed-backdrop.open { display: flex; }
+  .sim-ed-modal {
+    width: 100%; max-width: 1020px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+    padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+  }
+  .sim-ed-close {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .sim-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .sim-ed-tag {
+    display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
+    border-radius: 999px; margin-bottom: 8px;
+  }
+  .sim-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .sim-ed-tab {
+    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .sim-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .sim-ed-tab.green.active { background: var(--green); border-color: var(--green); color: #fff; }
+  .sim-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .sim-ed-field label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .sim-ed-field input, .sim-ed-field select, .sim-ed-field textarea {
+    width: 100%; padding: 8px 11px; border-radius: 10px; border: 1px solid #d1d5db;
+    background: #fff; font-size: 0.88rem; color: var(--text); outline: none; font-family: inherit;
+  }
+  .sim-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sim-ed-sub-card {
+    border: 1px solid #e2e4e8; border-radius: 12px; padding: 12px 14px; background: #f8fafc; margin-bottom: 10px;
+  }
+  .sim-ed-corr-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 8px;
+  }
+  .sim-ed-corr-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 6px 8px; font-size: 0.8rem;
+  }
+  .sim-ed-corr-item select { padding: 3px 6px; font-size: 0.76rem; border-radius: 6px; width: auto; }
+  .sim-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+  .sim-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
+    background: #0d6355 !important; border: 1.5px solid #094a40 !important;
+    color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
+  }
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
+
   @media print {
     .oasis-sim-wrap { width: auto; position: static; margin: 0; background: #fff; }
     .oasis-sim-hero, .oasis-sim-wave, .oasis-controls, .oasis-chips, .oasis-inspector, .oasis-note { display: none; }
     .oasis-card { break-inside: avoid; box-shadow: none; }
   }
+  @media (max-width: 720px) { .sim-ed-row2 { grid-template-columns: 1fr; } }
 </style>
 
-<div class="oasis-sim-wrap">
+<div class="oasis-sim-wrap" id="simulador-root">
   <section class="oasis-sim-hero">
-    <span class="oasis-sim-badge">OASIS • Herramienta Académica FTA</span>
-    <h1>Simulador de avance y correlatividades</h1>
-    <p>
+    <span class="oasis-sim-badge" id="sim-hero-badge">OASIS • Herramienta Académica FTA</span>
+    <h1 id="sim-hero-title">Simulador de avance y correlatividades</h1>
+    <p id="sim-hero-lead">
       Simulá tu cursado en las 6 carreras de la FTA (UPC): marcá materias regulares o aprobadas, filtrá por estado y consultá qué cátedras habilitás.
     </p>
   </section>
@@ -191,9 +248,6 @@
         <p id="sim-career-meta"></p>
         <div class="oasis-career-extra" id="sim-career-extra"></div>
       </div>
-      <div class="oasis-btns">
-        <a href="/carreras" class="oasis-btn" style="text-decoration:none;">Ver planes y Drive</a>
-      </div>
     </div>
 
     <div class="oasis-panel oasis-controls">
@@ -207,7 +261,6 @@
       </div>
       <div class="oasis-btns">
         <button type="button" class="oasis-btn green" id="sim-approve-all">Marcar todo</button>
-        <button type="button" class="oasis-btn" id="sim-export">Exportar JSON</button>
         <button type="button" class="oasis-btn" id="sim-reset">Reiniciar</button>
         <button type="button" class="oasis-btn primary" id="sim-print">Imprimir / PDF</button>
       </div>
@@ -250,15 +303,75 @@
       </div>
     </div>
 
-    <p class="oasis-note">
+    <p class="oasis-note" id="sim-footer-note">
       Un clic cambia el estado (sin cursar → regular → aprobada → sin cursar). Se guarda automáticamente en tu navegador.
       Las correlatividades son orientativas según el plan vigente de la FTA (UPC).
     </p>
   </div>
 </div>
 
+<!-- MODAL EDITOR FLOTANTE (101 Y 102) -->
+<div class="sim-ed-backdrop" id="sim-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="sim-ed-heading">
+  <div class="sim-ed-modal">
+    <button type="button" class="sim-ed-close" id="sim-ed-close" aria-label="Cerrar editor">×</button>
+    <span class="sim-ed-tag">Presidencia &amp; Sec. General</span>
+    <h3 id="sim-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Simulador de Avance y Correlatividades</h3>
+
+    <div class="sim-ed-tabs" id="sim-ed-tabs">
+      <button type="button" class="sim-ed-tab active" data-edtab="general">Hero y Carrera</button>
+      <button type="button" class="sim-ed-tab green" data-edtab="correlativas">Materias y Correlatividades</button>
+    </div>
+
+    <div id="sim-ed-pane-general">
+      <div class="sim-ed-row2">
+        <div class="sim-ed-field"><label for="ed-hero-badge">Badge del hero</label><input id="ed-hero-badge" type="text"></div>
+        <div class="sim-ed-field"><label for="ed-hero-title">Título del hero</label><input id="ed-hero-title" type="text"></div>
+      </div>
+      <div class="sim-ed-field"><label for="ed-hero-lead">Descripción del hero</label><textarea id="ed-hero-lead" rows="2"></textarea></div>
+      <div class="sim-ed-field"><label for="ed-career-name">Nombre de la carrera</label><input id="ed-career-name" type="text"></div>
+      <div class="sim-ed-field"><label for="ed-career-res">Resolución / Carga horaria</label><input id="ed-career-res" type="text"></div>
+      <div class="sim-ed-field"><label for="ed-career-extra">Turnos y contacto</label><input id="ed-career-extra" type="text"></div>
+      <div class="sim-ed-field"><label for="ed-footer-note">Nota inferior</label><textarea id="ed-footer-note" rows="2"></textarea></div>
+      <div class="sim-ed-actions">
+        <button type="button" class="oasis-btn green" id="sim-save-general">Guardar en Redis</button>
+      </div>
+    </div>
+
+    <div id="sim-ed-pane-correlativas" style="display:none;">
+      <div class="sim-ed-row2" style="align-items:end; margin-bottom:12px;">
+        <div class="sim-ed-field" style="margin:0;">
+          <label for="ed-sub-select">Seleccioná materia a editar</label>
+          <select id="ed-sub-select"></select>
+        </div>
+        <div class="oasis-btns">
+          <button type="button" class="oasis-btn green" id="ed-add-sub">+ Nueva materia</button>
+          <button type="button" class="oasis-btn danger" id="ed-del-sub">Eliminar materia</button>
+        </div>
+      </div>
+
+      <div id="ed-sub-editor"></div>
+
+      <div class="sim-ed-actions">
+        <button type="button" class="oasis-btn green" id="sim-save-corr">Guardar correlatividades en Redis</button>
+      </div>
+    </div>
+
+    <div class="sim-ed-msg" id="sim-ed-msg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
 <script>
   (function () {
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const EXEC_SET = new Set([101, 102]);
+
+    const DEFAULT_META = {
+      badge: "OASIS • Herramienta Académica FTA",
+      title: "Simulador de avance y correlatividades",
+      lead: "Simulá tu cursado en las 6 carreras de la FTA (UPC): marcá materias regulares o aprobadas, filtrá por estado y consultá qué cátedras habilitás.",
+      note: "Un clic cambia el estado (sin cursar → regular → aprobada → sin cursar). Se guarda automáticamente en tu navegador. Las correlatividades son orientativas según el plan vigente de la FTA (UPC)."
+    };
+
     const CAREERS = {
       guia: {
         name: "Tecnicatura Universitaria en Guía de Turismo",
@@ -452,6 +565,7 @@
       }
     };
 
+    let meta = { ...DEFAULT_META };
     const STORAGE_KEY = "oasis_fta_simulador_v3";
     let state = {};
     try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch {}
@@ -465,6 +579,31 @@
     const containerEl = document.getElementById("sim-container");
     const inspectorEl = document.getElementById("sim-inspector");
 
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function applyMeta() {
+      document.getElementById("sim-hero-badge").textContent = meta.badge || "";
+      document.getElementById("sim-hero-title").textContent = meta.title || "";
+      document.getElementById("sim-hero-lead").textContent = meta.lead || "";
+      document.getElementById("sim-footer-note").textContent = meta.note || "";
+    }
+
+    function populateSelectOptions() {
+      const prev = currentCareer;
+      selectEl.innerHTML = "";
+      Object.entries(CAREERS).forEach(([k, c]) => {
+        const opt = document.createElement("option");
+        opt.value = k; opt.textContent = c.name;
+        selectEl.appendChild(opt);
+      });
+      currentCareer = CAREERS[prev] ? prev : Object.keys(CAREERS)[0];
+      selectEl.value = currentCareer;
+    }
+
     function getStatus(code) { return (state[currentCareer] && state[currentCareer][code]) || "none"; }
     function setStatus(code, st) {
       if (!state[currentCareer]) state[currentCareer] = {};
@@ -472,8 +611,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
     function isUnlocked(sub) {
-      const regOk = sub.reqCursar.every(r => ["regular", "approved"].includes(getStatus(r)));
-      const aprOk = sub.reqAprob.every(r => getStatus(r) === "approved");
+      const regOk = (sub.reqCursar || []).every(r => ["regular", "approved"].includes(getStatus(r)));
+      const aprOk = (sub.reqAprob || []).every(r => getStatus(r) === "approved");
       return regOk && aprOk;
     }
     function getVisualState(sub) {
@@ -495,11 +634,11 @@
       const sub = career.subjects.find(s => s.code === selectedCode);
       if (!sub) { inspectorEl.classList.remove("open"); return; }
       const unlocks = career.subjects
-        .filter(x => x.reqCursar.includes(sub.code) || x.reqAprob.includes(sub.code))
+        .filter(x => (x.reqCursar || []).includes(sub.code) || (x.reqAprob || []).includes(sub.code))
         .map(x => x.code);
       document.getElementById("ins-title").textContent = `${sub.code} · ${sub.name}`;
       document.getElementById("ins-detail").textContent =
-        `Estado: ${getVisualState(sub)} · Correlativas: ${[...sub.reqCursar, ...sub.reqAprob].join(", ") || "Ninguna"} · Habilita: ${unlocks.join(", ") || "—"}`;
+        `Estado: ${getVisualState(sub)} · Cursar con Reg.: ${(sub.reqCursar || []).join(", ") || "—"} · Cursar con Aprob.: ${(sub.reqAprob || []).join(", ") || "—"} · Habilita: ${unlocks.join(", ") || "—"}`;
       inspectorEl.classList.add("open");
     }
 
@@ -552,18 +691,18 @@
           const vis = getVisualState(sub);
           const labelMap = { approved: "Aprobada", regular: "Regular", unlocked: "Habilitada", locked: "Bloqueada" };
           const reqParts = [];
-          if (sub.reqCursar.length) reqParts.push(`Reg.: ${sub.reqCursar.join(", ")}`);
-          if (sub.reqAprob.length) reqParts.push(`Aprob.: ${sub.reqAprob.join(", ")}`);
+          if ((sub.reqCursar || []).length) reqParts.push(`Reg.: ${sub.reqCursar.join(", ")}`);
+          if ((sub.reqAprob || []).length) reqParts.push(`Aprob.: ${sub.reqAprob.join(", ")}`);
 
           const card = document.createElement("div");
           card.className = `oasis-card st-${vis}`;
           card.innerHTML = `
             <div>
               <div class="oasis-card-top">
-                <span class="oasis-code">${sub.code} · ${sub.term}</span>
+                <span class="oasis-code">${esc(sub.code)} · ${esc(sub.term)}</span>
                 <span class="oasis-badge bd-${vis}">${labelMap[vis]}</span>
               </div>
-              <div class="oasis-name">${sub.name}</div>
+              <div class="oasis-name">${esc(sub.name)}</div>
             </div>
             <div class="oasis-req">${reqParts.join(" · ") || "Sin correlativas previas"}</div>
           `;
@@ -577,12 +716,6 @@
       });
     }
 
-    Object.entries(CAREERS).forEach(([k, c]) => {
-      const opt = document.createElement("option");
-      opt.value = k; opt.textContent = c.name;
-      selectEl.appendChild(opt);
-    });
-    selectEl.value = currentCareer;
     selectEl.addEventListener("change", e => { currentCareer = e.target.value; selectedCode = null; inspectorEl.classList.remove("open"); render(); });
     searchEl.addEventListener("input", render);
 
@@ -596,7 +729,7 @@
     });
 
     document.getElementById("sim-approve-all").addEventListener("click", () => {
-      CAREERS[currentCareer].subjects.forEach(s => setStatus(currentCareer, s.code, "approved"));
+      CAREERS[currentCareer].subjects.forEach(s => setStatus(s.code, "approved"));
       render();
     });
     document.getElementById("sim-reset").addEventListener("click", () => {
@@ -607,17 +740,253 @@
         render();
       }
     });
-    document.getElementById("sim-export").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify({ career: currentCareer, progress: state[currentCareer] || {} }, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `avance-fta-${currentCareer}.json`;
-      a.click();
-    });
     document.getElementById("sim-print").addEventListener("click", () => window.print());
     document.getElementById("ins-cycle").addEventListener("click", () => { if (selectedCode) cycleCode(selectedCode); });
     document.getElementById("ins-close").addEventListener("click", () => { selectedCode = null; inspectorEl.classList.remove("open"); });
 
+    // Carga remota Redis
+    fetch(`${API_URL}?module=simulador&_ts=${Date.now()}`, { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.ok && d.data && typeof d.data === "object") {
+          if (d.data.meta) meta = { ...meta, ...d.data.meta };
+          if (d.data.careers && typeof d.data.careers === "object") {
+            Object.entries(d.data.careers).forEach(([k, v]) => {
+              if (CAREERS[k] && v && typeof v === "object") {
+                CAREERS[k] = { ...CAREERS[k], ...v, subjects: Array.isArray(v.subjects) ? v.subjects : CAREERS[k].subjects };
+              }
+            });
+          }
+          applyMeta();
+          populateSelectOptions();
+          render();
+        }
+      })
+      .catch(() => {});
+
+    // --- EDITOR FLOTANTE (101 Y 102) ---
+    const edBackdrop = document.getElementById("sim-editor-backdrop");
+    const edMsg = document.getElementById("sim-ed-msg");
+    const edSubSelect = document.getElementById("ed-sub-select");
+    const edSubEditor = document.getElementById("ed-sub-editor");
+    let edSubIndex = 0;
+
+    function getAuth() {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      const id = Number(s?.member?.id || 0);
+      const pin = String(s?.pin || "");
+      return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+    }
+
+    function setTab(tab) {
+      document.querySelectorAll("#sim-ed-tabs .sim-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
+      document.getElementById("sim-ed-pane-general").style.display = tab === "general" ? "block" : "none";
+      document.getElementById("sim-ed-pane-correlativas").style.display = tab === "correlativas" ? "block" : "none";
+    }
+
+    function fillGeneralInputs() {
+      const c = CAREERS[currentCareer];
+      document.getElementById("ed-hero-badge").value = meta.badge || "";
+      document.getElementById("ed-hero-title").value = meta.title || "";
+      document.getElementById("ed-hero-lead").value = meta.lead || "";
+      document.getElementById("ed-career-name").value = c.name || "";
+      document.getElementById("ed-career-res").value = c.resolution || "";
+      document.getElementById("ed-career-extra").value = c.extra || "";
+      document.getElementById("ed-footer-note").value = meta.note || "";
+    }
+
+    function renderSubjectEditor() {
+      const career = CAREERS[currentCareer];
+      const subs = career.subjects || [];
+      if (!subs.length) {
+        edSubSelect.innerHTML = "";
+        edSubEditor.innerHTML = `<p style="color:var(--muted);">No hay materias en esta carrera.</p>`;
+        return;
+      }
+      edSubIndex = Math.max(0, Math.min(subs.length - 1, edSubIndex));
+      edSubSelect.innerHTML = subs.map((s, i) =>
+        `<option value="${i}" ${i === edSubIndex ? "selected" : ""}>${esc(s.code)} — ${esc(s.name)}</option>`
+      ).join("");
+
+      const sub = subs[edSubIndex];
+      const others = subs.filter((_, i) => i !== edSubIndex);
+
+      edSubEditor.innerHTML = `
+        <div class="sim-ed-sub-card">
+          <div class="sim-ed-row2">
+            <div class="sim-ed-field"><label>Código</label><input type="text" id="ed-s-code" value="${esc(sub.code)}"></div>
+            <div class="sim-ed-field"><label>Año</label><input type="number" id="ed-s-year" min="1" max="6" value="${esc(sub.year)}"></div>
+          </div>
+          <div class="sim-ed-row2">
+            <div class="sim-ed-field"><label>Nombre de la materia</label><input type="text" id="ed-s-name" value="${esc(sub.name)}"></div>
+            <div class="sim-ed-field"><label>Cursado</label><input type="text" id="ed-s-term" value="${esc(sub.term)}"></div>
+          </div>
+          <div class="sim-ed-field" style="margin-top:8px;">
+            <label>Correlativas y condición exigida para cursar esta materia</label>
+            <div class="sim-ed-corr-grid">
+              ${others.map(o => {
+                const mode = (sub.reqAprob || []).includes(o.code) ? "aprob" : (sub.reqCursar || []).includes(o.code) ? "cursar" : "none";
+                return `
+                  <div class="sim-ed-corr-item">
+                    <span><strong>${esc(o.code)}</strong></span>
+                    <select data-corr-code="${esc(o.code)}">
+                      <option value="none" ${mode === "none" ? "selected" : ""}>No correlativa</option>
+                      <option value="cursar" ${mode === "cursar" ? "selected" : ""}>Regular / cursada</option>
+                      <option value="aprob" ${mode === "aprob" ? "selected" : ""}>Aprobada / final</option>
+                    </select>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const syncCurrentSubjectFromInputs = () => {
+        const oldCode = sub.code;
+        const newCode = (document.getElementById("ed-s-code").value || oldCode).trim();
+        sub.code = newCode;
+        sub.year = Math.max(1, parseInt(document.getElementById("ed-s-year").value, 10) || 1);
+        sub.name = document.getElementById("ed-s-name").value.trim();
+        sub.term = document.getElementById("ed-s-term").value.trim() || "Anual";
+        const reqCursar = [];
+        const reqAprob = [];
+        edSubEditor.querySelectorAll("select[data-corr-code]").forEach(sel => {
+          const code = sel.dataset.corrCode;
+          if (sel.value === "cursar") reqCursar.push(code);
+          if (sel.value === "aprob") reqAprob.push(code);
+        });
+        sub.reqCursar = reqCursar;
+        sub.reqAprob = reqAprob;
+      };
+
+      edSubEditor.querySelectorAll("input, select").forEach(el => {
+        el.addEventListener("change", syncCurrentSubjectFromInputs);
+      });
+    }
+
+    function openEditor(tab = "general") {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      edMsg.textContent = "";
+      edSubIndex = 0;
+      fillGeneralInputs();
+      renderSubjectEditor();
+      setTab(tab);
+      edBackdrop.classList.add("open");
+    }
+
+    async function saveSimulador(btnEl) {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      if (btnEl) btnEl.disabled = true;
+      edMsg.style.color = "#374151";
+      edMsg.textContent = "Guardando en Redis...";
+
+      const career = CAREERS[currentCareer];
+      meta = {
+        badge: document.getElementById("ed-hero-badge").value.trim(),
+        title: document.getElementById("ed-hero-title").value.trim(),
+        lead: document.getElementById("ed-hero-lead").value.trim(),
+        note: document.getElementById("ed-footer-note").value.trim()
+      };
+      career.name = document.getElementById("ed-career-name").value.trim() || career.name;
+      career.resolution = document.getElementById("ed-career-res").value.trim();
+      career.extra = document.getElementById("ed-career-extra").value.trim();
+
+      const payloadData = { meta, careers: { [currentCareer]: career } };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "save_simulador", memberId: auth.memberId, pin: auth.pin, data: payloadData })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = json.error || "Error al guardar.";
+          return;
+        }
+        applyMeta();
+        populateSelectOptions();
+        render();
+        edMsg.style.color = "#0d6355";
+        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+      } catch (_) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    document.getElementById("sim-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+    document.querySelectorAll("#sim-ed-tabs .sim-ed-tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.edtab)));
+
+    edSubSelect.addEventListener("change", e => {
+      edSubIndex = parseInt(e.target.value, 10) || 0;
+      renderSubjectEditor();
+    });
+
+    document.getElementById("ed-add-sub").addEventListener("click", () => {
+      const subs = CAREERS[currentCareer].subjects;
+      const prefix = (subs[0]?.code || "M").replace(/[0-9].*$/, "");
+      const code = `${prefix}${Math.floor(400 + Math.random() * 500)}`;
+      subs.push({ code, name: "Nueva materia", year: 1, term: "1° cuat.", reqCursar: [], reqAprob: [] });
+      edSubIndex = subs.length - 1;
+      renderSubjectEditor();
+    });
+
+    document.getElementById("ed-del-sub").addEventListener("click", () => {
+      const subs = CAREERS[currentCareer].subjects;
+      if (!subs.length) return;
+      const removed = subs.splice(edSubIndex, 1)[0];
+      if (removed) {
+        subs.forEach(s => {
+          s.reqCursar = (s.reqCursar || []).filter(c => c !== removed.code);
+          s.reqAprob = (s.reqAprob || []).filter(c => c !== removed.code);
+        });
+      }
+      edSubIndex = Math.max(0, edSubIndex - 1);
+      renderSubjectEditor();
+    });
+
+    document.getElementById("sim-save-general").addEventListener("click", e => saveSimulador(e.currentTarget));
+    document.getElementById("sim-save-corr").addEventListener("click", e => saveSimulador(e.currentTarget));
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
+    });
+
+    window.OASIS_SIMULADOR_EDITOR = { open: openEditor };
+    window.addEventListener("oasis:open-simulador-editor", () => openEditor("general"));
+
+    function ensureEditButton(session) {
+      const btn = document.getElementById("oh-btn-edit-page");
+      if (!btn) return;
+      const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+      const id = Number(s?.member?.id || 0);
+      btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
+      if (!btn.dataset.simBound) {
+        btn.dataset.simBound = "1";
+        btn.addEventListener("click", () => openEditor("general"));
+      }
+    }
+
+    if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+      window.oasisCD.onSessionChange(ensureEditButton);
+    } else {
+      window.addEventListener("oasis:session-change", e => ensureEditButton(e.detail));
+      window.addEventListener("load", () => ensureEditButton());
+    }
+
+    applyMeta();
+    populateSelectOptions();
     render();
   })();
 </script>
