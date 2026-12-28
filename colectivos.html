@@ -54,7 +54,7 @@
   .oasis-bus-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .oasis-pill {
     display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
-    font-size: 0.9rem; font-weight: 700; text-decoration: none; cursor: pointer; border: none;
+    font-size: 0.9rem; font-weight: 700; text-decoration: none; cursor: pointer; border: none; font-family: inherit;
     transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
   }
   .oasis-pill.solid { background: #fff; color: var(--burgundy); }
@@ -80,7 +80,7 @@
   .oasis-filter-btn {
     padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
     background: var(--surface); color: var(--muted); font-size: 0.82rem; font-weight: 700;
-    cursor: pointer; transition: all 0.15s ease;
+    cursor: pointer; font-family: inherit; transition: all 0.15s ease;
   }
   .oasis-filter-btn.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
 
@@ -146,35 +146,83 @@
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     padding: 12px 18px; background: #171a21; border-bottom: 1px solid #262930; color: #fff;
   }
-  .oasis-map-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-  .oasis-tool-btn {
-    background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.16);
-    padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
-    text-decoration: none; cursor: pointer; transition: background 0.15s ease;
-  }
-  .oasis-tool-btn.active, .oasis-tool-btn:hover { background: var(--burgundy); border-color: var(--burgundy); }
   .oasis-iframe-wrap { width: 100%; height: 440px; background: #111318; }
   .oasis-iframe-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
 
+  /* MODAL EDITOR FLOTANTE (101 Y 102) */
+  .bus-ed-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .bus-ed-backdrop.open { display: flex; }
+  .bus-ed-modal {
+    width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+    padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+  }
+  .bus-ed-close {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .bus-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .bus-ed-tag {
+    display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
+    border-radius: 999px; margin-bottom: 8px;
+  }
+  .bus-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .bus-ed-tab {
+    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .bus-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .bus-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .bus-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bus-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .bus-ed-field label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .bus-ed-input, .bus-ed-select, .bus-ed-textarea {
+    width: 100%; min-height: 40px; padding: 8px 11px; border-radius: 10px;
+    border: 1px solid #d1d5db; font-family: inherit; font-size: 0.88rem; color: var(--text); background: #fff;
+  }
+  .bus-ed-textarea { min-height: 70px; resize: vertical; }
+  .bus-ed-item {
+    border: 1px solid #e2e4e8; border-radius: 12px; padding: 14px; background: #f8fafc; margin-bottom: 10px;
+  }
+  .bus-ed-mini-btn {
+    padding: 7px 12px; border-radius: 9px; border: 1px solid #cbd5e1; background: #fff;
+    color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .bus-ed-mini-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+  .bus-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+  .bus-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
+    background: #0d6355 !important; border: 1.5px solid #094a40 !important;
+    color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
+  }
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
+
   @media (max-width: 720px) {
-    .oasis-lines-grid { grid-template-columns: 1fr; }
+    .oasis-lines-grid, .bus-ed-row2 { grid-template-columns: 1fr; }
     .oasis-iframe-wrap { height: 350px; }
   }
 </style>
 
-<div class="oasis-bus-wrap">
+<div class="oasis-bus-wrap" id="colectivos-root">
   <section class="oasis-bus-hero">
     <div class="oasis-bus-badge">
       <span class="oasis-bus-dot"></span>
-      OASIS • Transporte urbano FTA
+      <span id="bus-badge">OASIS • Transporte urbano FTA</span>
     </div>
-    <h1>Colectivos hacia la FTA</h1>
-    <p>
+    <h1 id="bus-title">Colectivos hacia la FTA</h1>
+    <p id="bus-lead">
       Consultá qué líneas te dejan en el <strong>Montecito</strong> y cuál llega también a la <strong>entrada de la facultad</strong> (Av. Cárcano 3590), con seguimiento en vivo de Tu Bondi.
     </p>
     <div class="oasis-bus-actions">
-      <a class="oasis-pill solid" href="https://micronauta4.dnsalias.net/web/urbano/?conf=cbaciudad" target="_blank" rel="noopener">Abrir Tu Bondi en vivo ↗</a>
-      <a class="oasis-pill outline" href="#ubicacion-fta">Ver mapa de paradas</a>
+      <a class="oasis-pill solid" id="bus-hero-tb" href="https://micronauta4.dnsalias.net/web/urbano/?conf=cbaciudad" target="_blank" rel="noopener">Tu Bondi</a>
+      <a class="oasis-pill outline" href="#ubicacion-fta">Ver ubicación de la FTA</a>
     </div>
   </section>
 
@@ -188,163 +236,426 @@
     <div class="oasis-toolbar">
       <h2 class="oasis-sec-heading">Líneas y puntos de bajada</h2>
       <div class="oasis-filters" id="oasis-bus-filters">
-        <button type="button" class="oasis-filter-btn active" data-filter="all">Todas (3)</button>
+        <button type="button" class="oasis-filter-btn active" data-filter="all">Todas</button>
         <button type="button" class="oasis-filter-btn" data-filter="direct">Entrada facultad</button>
         <button type="button" class="oasis-filter-btn" data-filter="montecito">Solo Montecito</button>
         <button type="button" class="oasis-filter-btn" data-filter="check">Verificar ramal</button>
       </div>
     </div>
 
-    <div class="oasis-lines-grid" id="oasis-bus-grid">
-      <article class="oasis-line-card" data-kind="montecito" data-summary="Línea 71: te deja en el Montecito (no en la entrada de la facultad). Calculá unos minutos extra a pie o combiná.">
-        <div>
-          <div class="oasis-line-top">
-            <span class="oasis-line-num">Línea 71</span>
-            <span class="oasis-tag tag-montecito">Montecito</span>
-          </div>
-          <h3>Corredor 7 • Centro / Colón / Chateau</h3>
-          <p>Te deja en el <strong>Montecito</strong>, no en la entrada de la facultad.</p>
-        </div>
-        <div class="oasis-line-tip">
-          <strong>Parada real:</strong> Bajada en el Montecito. No ingresa hasta la puerta del Campus Norte.
-        </div>
-      </article>
-
-      <article class="oasis-line-card selected" data-kind="direct montecito" data-summary="Línea 72: te deja tanto en el Montecito como en la entrada de la facultad.">
-        <div>
-          <div class="oasis-line-top">
-            <span class="oasis-line-num">Línea 72</span>
-            <span class="oasis-tag tag-direct">Montecito + Entrada</span>
-          </div>
-          <h3>Corredor 7 • Centro / Duarte Quirós / Chateau</h3>
-          <p>Te deja tanto en el <strong>Montecito</strong> como en la <strong>entrada de la facultad</strong>.</p>
-        </div>
-        <div class="oasis-line-tip">
-          <strong>Parada real:</strong> Opción más directa si buscás bajar en el ingreso de FTA / Campus Norte.
-        </div>
-      </article>
-
-      <article class="oasis-line-card" data-kind="check montecito" data-summary="Línea 80 (IPEF): te deja en el Montecito. Confirmá siempre el cartel IPEF antes de subir.">
-        <div>
-          <div class="oasis-line-top">
-            <span class="oasis-line-num">Línea 80 (IPEF)</span>
-            <span class="oasis-tag tag-check">Montecito · Ramal</span>
-          </div>
-          <h3>Corredor 8 • Ramal IPEF</h3>
-          <p>Te deja en el <strong>Montecito</strong>. Chequeá siempre el cartel del ramal antes de abordar.</p>
-        </div>
-        <div class="oasis-line-tip">
-          <strong>Importante:</strong> Verificá que indique <em>IPEF</em> y tené en cuenta la bajada en el Montecito.
-        </div>
-      </article>
-    </div>
+    <div class="oasis-lines-grid" id="oasis-bus-grid"></div>
 
     <div class="oasis-helper-box">
       <div>
         <strong id="oasis-bus-helper-title">Detalle de línea seleccionada</strong>
-        <span id="oasis-bus-helper-text">Línea 72: te deja tanto en el Montecito como en la entrada de la facultad.</span>
+        <span id="oasis-bus-helper-text"></span>
       </div>
-      <div class="oasis-tb-btns">
-        <button type="button" class="oasis-pill outline" style="color:var(--text);border-color:var(--border);" id="oasis-copy-addr">Copiar dirección FTA</button>
-      </div>
+      <button type="button" class="oasis-pill outline" style="color:var(--text);border-color:var(--border);" id="oasis-copy-addr">Copiar dirección FTA</button>
     </div>
 
     <div class="oasis-tb-banner">
       <div>
-        <h3>Seguimiento en tiempo real (Tu Bondi)</h3>
-        <p>
+        <h3 id="bus-tb-title">Seguimiento en tiempo real (Tu Bondi)</h3>
+        <p id="bus-tb-desc">
           Por restricciones de seguridad de la plataforma municipal, el radar en vivo no se puede incrustar dentro de otros sitios. Abrilo en una pestaña nueva para ver frecuencias y demoras.
         </p>
       </div>
       <div class="oasis-tb-btns">
-        <a class="oasis-pill solid" href="https://micronauta4.dnsalias.net/web/urbano/?conf=cbaciudad" target="_blank" rel="noopener">Abrir mapa en vivo ↗</a>
-        <a class="oasis-pill outline" href="https://tubondi.com/" target="_blank" rel="noopener">Web Tu Bondi ↗</a>
+        <a class="oasis-pill outline" id="bus-banner-tb" href="https://tubondi.com/" target="_blank" rel="noopener">Tu Bondi</a>
       </div>
     </div>
 
-    <h2 class="oasis-sec-heading" id="ubicacion-fta" style="margin-bottom:16px;">Ubicación de la facultad y referencias</h2>
+    <h2 class="oasis-sec-heading" id="ubicacion-fta" style="margin-bottom:16px;">Ubicación de la FTA</h2>
     <div class="oasis-screen-card">
       <div class="oasis-screen-topbar">
         <span id="oasis-map-caption" style="font-size:0.86rem;font-weight:600;">
           Campus Norte (UPC) — Av. Ramón J. Cárcano 3590, Córdoba Capital
         </span>
-        <div class="oasis-map-tabs">
-          <button type="button" class="oasis-tool-btn active" data-map="fta">Entrada FTA</button>
-          <button type="button" class="oasis-tool-btn" data-map="montecito">Ref. Montecito</button>
-          <a class="oasis-tool-btn" id="oasis-gmaps-link" href="https://maps.google.com/?q=Facultad+de+Turismo+y+Ambiente+UPC+Ramon+Carcano+3590+Cordoba+Capital" target="_blank" rel="noopener">Google Maps ↗</a>
-        </div>
       </div>
       <div class="oasis-iframe-wrap">
-        <iframe id="oasis-map-frame" src="https://maps.google.com/maps?q=Facultad%20de%20Turismo%20y%20Ambiente%20UPC%20Ramon%20Carcano%203590%20Cordoba%20Capital%20Argentina&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa de paradas y ubicación de la FTA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe id="oasis-map-frame" src="https://maps.google.com/maps?q=Facultad%20de%20Turismo%20y%20Ambiente%20UPC%20Ramon%20Carcano%203590%20Cordoba%20Capital%20Argentina&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Ubicación de la FTA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
   </section>
 </div>
 
+<!-- MODAL EDITOR FLOTANTE (101 Y 102) -->
+<div class="bus-ed-backdrop" id="bus-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="bus-ed-heading">
+  <div class="bus-ed-modal">
+    <button type="button" class="bus-ed-close" id="bus-ed-close" aria-label="Cerrar editor">×</button>
+    <span class="bus-ed-tag">Presidencia &amp; Sec. General</span>
+    <h3 id="bus-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Colectivos hacia la FTA</h3>
+
+    <div class="bus-ed-tabs" id="bus-ed-tabs">
+      <button type="button" class="bus-ed-tab active" data-edtab="lineas">Líneas de colectivo</button>
+      <button type="button" class="bus-ed-tab green" data-edtab="general">Hero, Tu Bondi y mapa</button>
+    </div>
+
+    <div id="bus-ed-pane-lineas">
+      <div id="bus-ed-list"></div>
+      <button type="button" class="bus-ed-mini-btn" id="bus-add-btn" style="margin-bottom:8px;">+ Agregar línea</button>
+    </div>
+
+    <div id="bus-ed-pane-general" style="display:none;">
+      <div class="bus-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text" class="bus-ed-input"></div>
+      <div class="bus-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text" class="bus-ed-input"></div>
+      <div class="bus-ed-field"><label for="ed-lead">Descripción del hero (admite &lt;strong&gt;)</label><textarea id="ed-lead" class="bus-ed-textarea"></textarea></div>
+      <div class="bus-ed-row2">
+        <div class="bus-ed-field"><label for="ed-hero-tb">URL botón Tu Bondi (hero)</label><input id="ed-hero-tb" type="url" class="bus-ed-input"></div>
+        <div class="bus-ed-field"><label for="ed-banner-tb">URL botón Tu Bondi (banner)</label><input id="ed-banner-tb" type="url" class="bus-ed-input"></div>
+      </div>
+      <div class="bus-ed-field"><label for="ed-address">Dirección FTA (botón copiar)</label><input id="ed-address" type="text" class="bus-ed-input"></div>
+      <div class="bus-ed-field"><label for="ed-tb-title">Título banner Tu Bondi</label><input id="ed-tb-title" type="text" class="bus-ed-input"></div>
+      <div class="bus-ed-field"><label for="ed-tb-desc">Texto banner Tu Bondi</label><textarea id="ed-tb-desc" class="bus-ed-textarea"></textarea></div>
+      <div class="bus-ed-field"><label for="ed-map-caption">Epígrafe del mapa</label><input id="ed-map-caption" type="text" class="bus-ed-input"></div>
+      <div class="bus-ed-field"><label for="ed-map-src">URL embed del mapa (Google Maps)</label><input id="ed-map-src" type="url" class="bus-ed-input"></div>
+    </div>
+
+    <div class="bus-ed-actions">
+      <button type="button" class="oasis-pill solid" style="background:var(--emerald);color:#fff;" id="bus-save-btn">Guardar cambios en Redis</button>
+    </div>
+    <div class="bus-ed-msg" id="bus-ed-msg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
 <script>
   (function () {
-    const cards = [...document.querySelectorAll("#oasis-bus-grid .oasis-line-card")];
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const EXEC_SET = new Set([101, 102]);
+    const TAG_CLASSES = ["tag-direct", "tag-montecito", "tag-check"];
+
+    const DEFAULT_META = {
+      badge: "OASIS • Transporte urbano FTA",
+      title: "Colectivos hacia la FTA",
+      lead: "Consultá qué líneas te dejan en el <strong>Montecito</strong> y cuál llega también a la <strong>entrada de la facultad</strong> (Av. Cárcano 3590), con seguimiento en vivo de Tu Bondi.",
+      heroTbUrl: "https://micronauta4.dnsalias.net/web/urbano/?conf=cbaciudad",
+      bannerTbUrl: "https://tubondi.com/",
+      address: "Av. Ramón J. Cárcano 3590, B° Chateau Carreras, Córdoba",
+      tbTitle: "Seguimiento en tiempo real (Tu Bondi)",
+      tbDesc: "Por restricciones de seguridad de la plataforma municipal, el radar en vivo no se puede incrustar dentro de otros sitios. Abrilo en una pestaña nueva para ver frecuencias y demoras.",
+      mapCaption: "Campus Norte (UPC) — Av. Ramón J. Cárcano 3590, Córdoba Capital",
+      mapSrc: "https://maps.google.com/maps?q=Facultad%20de%20Turismo%20y%20Ambiente%20UPC%20Ramon%20Carcano%203590%20Cordoba%20Capital%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed"
+    };
+
+    const DEFAULT_LINES = [
+      {
+        num: "Línea 71",
+        tag: "Montecito",
+        tagClass: "tag-montecito",
+        kind: "montecito",
+        corredor: "Corredor 7 • Centro / Colón / Chateau",
+        desc: "Te deja en el Montecito, no en la entrada de la facultad.",
+        tip: "Parada real: Bajada en el Montecito. No ingresa hasta la puerta del Campus Norte.",
+        summary: "Línea 71: te deja en el Montecito (no en la entrada de la facultad). Calculá unos minutos extra a pie o combiná."
+      },
+      {
+        num: "Línea 72",
+        tag: "Montecito + Entrada",
+        tagClass: "tag-direct",
+        kind: "direct montecito",
+        corredor: "Corredor 7 • Centro / Duarte Quirós / Chateau",
+        desc: "Te deja tanto en el Montecito como en la entrada de la facultad.",
+        tip: "Parada real: Opción más directa si buscás bajar en el ingreso de FTA / Campus Norte.",
+        summary: "Línea 72: te deja tanto en el Montecito como en la entrada de la facultad."
+      },
+      {
+        num: "Línea 80 (IPEF)",
+        tag: "Montecito · Ramal",
+        tagClass: "tag-check",
+        kind: "check montecito",
+        corredor: "Corredor 8 • Ramal IPEF",
+        desc: "Te deja en el Montecito. Chequeá siempre el cartel del ramal antes de abordar.",
+        tip: "Importante: Verificá que indique IPEF y tené en cuenta la bajada en el Montecito.",
+        summary: "Línea 80 (IPEF): te deja en el Montecito. Confirmá siempre el cartel IPEF antes de subir."
+      }
+    ];
+
+    let meta = { ...DEFAULT_META };
+    let lines = DEFAULT_LINES.map(x => ({ ...x }));
+    let selectedIndex = 1;
+    let activeFilter = "all";
+
+    const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const safeUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "#";
+
+    const grid = document.getElementById("oasis-bus-grid");
     const helperText = document.getElementById("oasis-bus-helper-text");
     const filterBtns = [...document.querySelectorAll("#oasis-bus-filters .oasis-filter-btn")];
 
-    cards.forEach(card => {
-      card.addEventListener("click", () => {
-        cards.forEach(c => c.classList.remove("selected"));
-        card.classList.add("selected");
-        helperText.textContent = card.dataset.summary;
+    function applyMeta() {
+      document.getElementById("bus-badge").textContent = meta.badge || "";
+      document.getElementById("bus-title").textContent = meta.title || "";
+      document.getElementById("bus-lead").innerHTML = meta.lead || "";
+      document.getElementById("bus-hero-tb").href = safeUrl(meta.heroTbUrl);
+      document.getElementById("bus-banner-tb").href = safeUrl(meta.bannerTbUrl);
+      document.getElementById("bus-tb-title").textContent = meta.tbTitle || "";
+      document.getElementById("bus-tb-desc").textContent = meta.tbDesc || "";
+      document.getElementById("oasis-map-caption").textContent = meta.mapCaption || "";
+      const frame = document.getElementById("oasis-map-frame");
+      const nextSrc = safeUrl(meta.mapSrc);
+      if (nextSrc !== "#" && frame.src !== nextSrc) frame.src = nextSrc;
+    }
+
+    function renderLines() {
+      if (!lines.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:26px; color:var(--muted); background:#fff; border-radius:14px;">No hay líneas cargadas.</div>`;
+        helperText.textContent = "Sin línea seleccionada.";
+        return;
+      }
+      if (selectedIndex >= lines.length) selectedIndex = 0;
+
+      grid.innerHTML = lines.map((line, i) => {
+        const kinds = String(line.kind || "").split(/\s+/);
+        const visible = activeFilter === "all" || kinds.includes(activeFilter);
+        const cls = TAG_CLASSES.includes(line.tagClass) ? line.tagClass : "tag-check";
+        return `
+          <article class="oasis-line-card ${i === selectedIndex ? "selected" : ""}" data-idx="${i}" style="display:${visible ? "flex" : "none"};">
+            <div>
+              <div class="oasis-line-top">
+                <span class="oasis-line-num">${esc(line.num)}</span>
+                <span class="oasis-tag ${cls}">${esc(line.tag)}</span>
+              </div>
+              <h3>${esc(line.corredor)}</h3>
+              <p>${esc(line.desc)}</p>
+            </div>
+            <div class="oasis-line-tip">${esc(line.tip)}</div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".oasis-line-card").forEach(card => {
+        card.addEventListener("click", () => {
+          selectedIndex = Number(card.dataset.idx);
+          renderLines();
+        });
       });
-    });
+
+      const current = lines[selectedIndex];
+      helperText.textContent = current ? (current.summary || `${current.num}: ${current.desc}`) : "";
+    }
 
     filterBtns.forEach(btn => {
       btn.addEventListener("click", () => {
         filterBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const f = btn.dataset.filter;
-        cards.forEach(card => {
-          const kinds = (card.dataset.kind || "").split(" ");
-          card.style.display = (f === "all" || kinds.includes(f)) ? "flex" : "none";
-        });
+        activeFilter = btn.dataset.filter;
+        renderLines();
       });
     });
 
     const copyBtn = document.getElementById("oasis-copy-addr");
     copyBtn.addEventListener("click", () => {
-      const addr = "Av. Ramón J. Cárcano 3590, B° Chateau Carreras, Córdoba";
+      const addr = meta.address || "Av. Ramón J. Cárcano 3590, B° Chateau Carreras, Córdoba";
       navigator.clipboard?.writeText(addr).then(() => {
         copyBtn.textContent = "¡Copiada!";
         setTimeout(() => { copyBtn.textContent = "Copiar dirección FTA"; }, 1800);
       });
     });
 
-    const mapFrame = document.getElementById("oasis-map-frame");
-    const mapCaption = document.getElementById("oasis-map-caption");
-    const gmapsLink = document.getElementById("oasis-gmaps-link");
-    const mapTabs = [...document.querySelectorAll(".oasis-map-tabs .oasis-tool-btn[data-map]")];
+    // Carga remota Redis
+    fetch(`${API_URL}?module=colectivos&_ts=${Date.now()}`, { cache: "no-store" })
+      .then(r => r.json())
+      .then(j => {
+        if (j && j.ok && j.data && typeof j.data === "object") {
+          if (j.data.meta) meta = { ...meta, ...j.data.meta };
+          if (Array.isArray(j.data.lines)) lines = j.data.lines;
+          applyMeta();
+          renderLines();
+        }
+      })
+      .catch(() => {});
 
-    const MAPS = {
-      fta: {
-        caption: "Campus Norte (UPC) — Av. Ramón J. Cárcano 3590, Córdoba Capital",
-        src: "https://maps.google.com/maps?q=Facultad%20de%20Turismo%20y%20Ambiente%20UPC%20Ramon%20Carcano%203590%20Cordoba%20Capital%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed",
-        url: "https://maps.google.com/?q=Facultad+de+Turismo+y+Ambiente+UPC+Ramon+Carcano+3590+Cordoba+Capital"
-      },
-      montecito: {
-        caption: "Referencia Montecito — Av. Ramón J. Cárcano, Córdoba Capital",
-        src: "https://maps.google.com/maps?q=El%20Montecito%20Ramon%20Carcano%20Cordoba%20Argentina&t=&z=15&ie=UTF8&iwloc=&output=embed",
-        url: "https://maps.google.com/?q=El+Montecito+Ramon+Carcano+Cordoba+Argentina"
+    // --- EDITOR FLOTANTE (101 Y 102) ---
+    const edBackdrop = document.getElementById("bus-editor-backdrop");
+    const edList = document.getElementById("bus-ed-list");
+    const edMsg = document.getElementById("bus-ed-msg");
+
+    function getAuth() {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      const id = Number(s?.member?.id || 0);
+      const pin = String(s?.pin || "");
+      return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+    }
+
+    function setTab(tab) {
+      document.querySelectorAll("#bus-ed-tabs .bus-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
+      document.getElementById("bus-ed-pane-lineas").style.display = tab === "lineas" ? "block" : "none";
+      document.getElementById("bus-ed-pane-general").style.display = tab === "general" ? "block" : "none";
+    }
+
+    function renderLinesEditor() {
+      if (!lines.length) {
+        edList.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">No hay líneas cargadas. Tocá <strong>+ Agregar línea</strong>.</p>`;
+        return;
       }
-    };
+      edList.innerHTML = lines.map((line, i) => `
+        <div class="bus-ed-item" data-idx="${i}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.86rem;">Línea #${i + 1}</strong>
+            <button type="button" class="bus-ed-mini-btn danger" data-del-line="${i}">Borrar</button>
+          </div>
+          <div class="bus-ed-row2">
+            <div class="bus-ed-field"><label>Número / Nombre</label><input type="text" class="bus-ed-input" data-f="num" value="${esc(line.num)}"></div>
+            <div class="bus-ed-field"><label>Etiqueta</label><input type="text" class="bus-ed-input" data-f="tag" value="${esc(line.tag)}"></div>
+          </div>
+          <div class="bus-ed-row2">
+            <div class="bus-ed-field">
+              <label>Estilo de etiqueta</label>
+              <select class="bus-ed-select" data-f="tagClass">
+                <option value="tag-direct" ${line.tagClass === "tag-direct" ? "selected" : ""}>Verde (Entrada)</option>
+                <option value="tag-montecito" ${line.tagClass === "tag-montecito" ? "selected" : ""}>Ámbar (Montecito)</option>
+                <option value="tag-check" ${line.tagClass === "tag-check" ? "selected" : ""}>Bordó (Verificar)</option>
+              </select>
+            </div>
+            <div class="bus-ed-field">
+              <label>Filtro (separado por espacio)</label>
+              <input type="text" class="bus-ed-input" data-f="kind" value="${esc(line.kind)}" placeholder="direct montecito check">
+            </div>
+          </div>
+          <div class="bus-ed-field"><label>Corredor / Ramal</label><input type="text" class="bus-ed-input" data-f="corredor" value="${esc(line.corredor)}"></div>
+          <div class="bus-ed-field"><label>Descripción</label><input type="text" class="bus-ed-input" data-f="desc" value="${esc(line.desc)}"></div>
+          <div class="bus-ed-field"><label>Aviso / Parada real</label><input type="text" class="bus-ed-input" data-f="tip" value="${esc(line.tip)}"></div>
+          <div class="bus-ed-field"><label>Resumen al seleccionar</label><input type="text" class="bus-ed-input" data-f="summary" value="${esc(line.summary)}"></div>
+        </div>
+      `).join("");
 
-    mapTabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        mapTabs.forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const cfg = MAPS[tab.dataset.map];
-        if (!cfg) return;
-        mapFrame.src = cfg.src;
-        mapCaption.textContent = cfg.caption;
-        gmapsLink.href = cfg.url;
+      edList.querySelectorAll("[data-del-line]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          lines.splice(Number(btn.dataset.delLine), 1);
+          renderLinesEditor();
+        });
       });
+      edList.querySelectorAll(".bus-ed-item").forEach(card => {
+        const idx = Number(card.dataset.idx);
+        card.querySelectorAll("[data-f]").forEach(el => {
+          const handler = () => { lines[idx][el.dataset.f] = el.value; };
+          el.addEventListener("input", handler);
+          el.addEventListener("change", handler);
+        });
+      });
+    }
+
+    function openEditor() {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      edMsg.textContent = "";
+      document.getElementById("ed-badge").value = meta.badge || "";
+      document.getElementById("ed-title").value = meta.title || "";
+      document.getElementById("ed-lead").value = meta.lead || "";
+      document.getElementById("ed-hero-tb").value = meta.heroTbUrl || "";
+      document.getElementById("ed-banner-tb").value = meta.bannerTbUrl || "";
+      document.getElementById("ed-address").value = meta.address || "";
+      document.getElementById("ed-tb-title").value = meta.tbTitle || "";
+      document.getElementById("ed-tb-desc").value = meta.tbDesc || "";
+      document.getElementById("ed-map-caption").value = meta.mapCaption || "";
+      document.getElementById("ed-map-src").value = meta.mapSrc || "";
+      renderLinesEditor();
+      setTab("lineas");
+      edBackdrop.classList.add("open");
+    }
+
+    document.getElementById("bus-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+    document.querySelectorAll("#bus-ed-tabs .bus-ed-tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.edtab)));
+
+    document.getElementById("bus-add-btn").addEventListener("click", () => {
+      lines.push({
+        num: "Línea ",
+        tag: "Montecito",
+        tagClass: "tag-montecito",
+        kind: "montecito",
+        corredor: "",
+        desc: "",
+        tip: "",
+        summary: ""
+      });
+      renderLinesEditor();
     });
+
+    document.getElementById("bus-save-btn").addEventListener("click", async e => {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      edMsg.style.color = "#374151";
+      edMsg.textContent = "Guardando en Redis...";
+
+      meta = {
+        badge: document.getElementById("ed-badge").value.trim(),
+        title: document.getElementById("ed-title").value.trim(),
+        lead: document.getElementById("ed-lead").value.trim(),
+        heroTbUrl: document.getElementById("ed-hero-tb").value.trim(),
+        bannerTbUrl: document.getElementById("ed-banner-tb").value.trim(),
+        address: document.getElementById("ed-address").value.trim(),
+        tbTitle: document.getElementById("ed-tb-title").value.trim(),
+        tbDesc: document.getElementById("ed-tb-desc").value.trim(),
+        mapCaption: document.getElementById("ed-map-caption").value.trim(),
+        mapSrc: document.getElementById("ed-map-src").value.trim()
+      };
+
+      const payloadData = { meta, lines };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_colectivos",
+            module: "colectivos",
+            memberId: auth.memberId,
+            pin: auth.pin,
+            data: payloadData
+          })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = json.error || "Error al guardar.";
+          return;
+        }
+        applyMeta();
+        renderLines();
+        edMsg.style.color = "#0d6355";
+        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+      } catch (_) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
+    });
+
+    window.OASIS_COLECTIVOS_EDITOR = { open: openEditor };
+    window.addEventListener("oasis:open-colectivos-editor", openEditor);
+
+    function ensureEditButton(session) {
+      const btn = document.getElementById("oh-btn-edit-page");
+      if (!btn) return;
+      const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+      const id = Number(s?.member?.id || 0);
+      btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
+      if (!btn.dataset.busBound) {
+        btn.dataset.busBound = "1";
+        btn.addEventListener("click", openEditor);
+      }
+    }
+
+    if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+      window.oasisCD.onSessionChange(ensureEditButton);
+    } else {
+      window.addEventListener("oasis:session-change", e => ensureEditButton(e.detail));
+      window.addEventListener("load", () => ensureEditButton());
+    }
+
+    applyMeta();
+    renderLines();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
