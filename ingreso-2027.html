@@ -121,18 +121,23 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 16px; border-radius: 10px; border: 1.5px solid transparent;
       font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; font-family: inherit;
+      transition: all 0.16s ease;
     }
-    .oi-btn-green { background: var(--oasis-green); color: #fff; }
-    .oi-btn-burgundy { background: var(--oasis-burgundy); color: #fff; }
-    .oi-btn-out { background: #fff; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
-    .oi-btn-out-g { background: #fff; border-color: var(--oasis-green); color: var(--oasis-green); }
-    .oi-btn-reset { background: transparent; border: none; color: var(--oasis-muted); font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 4px 6px; font-family: inherit; }
-    .oi-btn-reset:hover { color: var(--oasis-burgundy); }
+    .oi-btn:hover { filter: brightness(0.94); transform: translateY(-1px); }
+    .oi-btn-green { background: #0d6355; color: #fff; border-color: #0d6355; }
+    .oi-btn-burgundy { background: #7a0e19; color: #fff; border-color: #7a0e19; }
+    .oi-btn-amber { background: #d97706; color: #fff; border-color: #d97706; }
+    .oi-btn-blue { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .oi-btn-slate { background: #334155; color: #fff; border-color: #334155; }
+    .oi-btn-out { background: #fef2f2; border-color: #7a0e19; color: #7a0e19; }
+    .oi-btn-out-g { background: #ecfdf5; border-color: #0d6355; color: #065f46; }
+    .oi-btn-reset { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 5px 10px; border-radius: 8px; font-family: inherit; }
+    .oi-btn-reset:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
 
     .oi-profile-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
     .oi-ptab {
       padding: 7px 12px; border-radius: 999px; border: 1px solid var(--oasis-border);
-      background: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      background: #f1f5f9; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
     }
     .oi-ptab.active { background: var(--oasis-burgundy); color: #fff; border-color: var(--oasis-burgundy); }
 
@@ -141,61 +146,94 @@
       padding: 14px 16px; border-radius: 12px; font-size: 0.88rem; line-height: 1.55;
     }
 
+    /* LIVE STATUS BADGE */
+    .oi-live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+    }
+    .oi-live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22,163,74,0.22);
+    }
+    .oi-live-pill.syncing { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .oi-live-pill.syncing .oi-live-dot { background: #d97706; }
+    .oi-live-pill.offline { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .oi-live-pill.offline .oi-live-dot { background: #dc2626; }
+
     /* PANEL FLOTANTE DE EDICIÓN 100% (LÁPIZ DE layout.js) */
     .oi-editor-backdrop {
       position: fixed; inset: 0; z-index: 9998;
-      background: rgba(15, 17, 21, 0.65); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; padding: 18px;
+      background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .oi-editor-backdrop.open { display: flex; }
     .oi-editor-modal {
-      width: 100%; max-width: 920px; max-height: 90vh;
-      background: #fff; border-radius: 20px; border-top: 5px solid #7a0e19;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      width: 100%; max-width: 1060px; max-height: 92vh;
+      background: #f8fafc; border-radius: 22px; border-top: 6px solid #7a0e19;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.42);
       display: flex; flex-direction: column; overflow: hidden;
     }
     .oi-editor-head {
-      padding: 18px 22px; border-bottom: 1px solid #e5e7eb;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: #fdf2f3;
+      padding: 16px 24px; border-bottom: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: linear-gradient(90deg, #7a0e19 0%, #4d0911 100%);
+      color: #fff;
     }
-    .oi-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.2rem; color: #1c1e21; }
-    .oi-editor-head p { margin: 2px 0 0; font-size: 0.82rem; color: #5a6069; }
+    .oi-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.22rem; color: #fff; }
+    .oi-editor-head p { margin: 3px 0 0; font-size: 0.82rem; color: rgba(255,255,255,0.88); }
     .oi-editor-close {
-      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d1d5db;
-      background: #fff; color: #1c1e21; font-size: 1.2rem; font-weight: 700;
+      width: 36px; height: 36px; border-radius: 10px; border: none;
+      background: #ef4444; color: #fff; font-size: 1.25rem; font-weight: 800;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      flex: 0 0 auto;
     }
-    .oi-editor-close:hover { background: #7a0e19; color: #fff; border-color: #7a0e19; }
-    .oi-ed-tabs {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px;
-      border-bottom: 1px solid #e5e7eb; background: #fff;
+    .oi-editor-close:hover { background: #b91c1c; }
+
+    .oi-ed-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 24px; border-bottom: 1px solid #e2e8f0; background: #fff;
     }
+    .oi-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .oi-ed-tab {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
-      background: #f8f9fa; color: #374151; font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; font-family: inherit;
+      padding: 8px 15px; border-radius: 10px; border: 1.5px solid transparent;
+      font-size: 0.83rem; font-weight: 800; cursor: pointer; font-family: inherit;
+      transition: all 0.15s ease;
     }
-    .oi-ed-tab.active { background: #7a0e19; border-color: #7a0e19; color: #fff; }
-    .oi-editor-body { padding: 20px 22px; overflow-y: auto; flex: 1 1 auto; }
+    .oi-ed-tab[data-ed-tab="hero"] { background: #fee2e2; color: #991b1b; }
+    .oi-ed-tab[data-ed-tab="hitos"] { background: #dbeafe; color: #1e40af; }
+    .oi-ed-tab[data-ed-tab="carreras"] { background: #d1fae5; color: #065f46; }
+    .oi-ed-tab[data-ed-tab="checklist"] { background: #fef3c7; color: #92400e; }
+    .oi-ed-tab.active {
+      background: #0d6355; color: #fff; box-shadow: 0 4px 12px rgba(13,99,85,0.28);
+    }
+    .oi-ed-tab[data-ed-tab="hero"].active { background: #7a0e19; color: #fff; }
+    .oi-ed-tab[data-ed-tab="hitos"].active { background: #1d4ed8; color: #fff; }
+    .oi-ed-tab[data-ed-tab="carreras"].active { background: #047857; color: #fff; }
+    .oi-ed-tab[data-ed-tab="checklist"].active { background: #d97706; color: #fff; }
+
+    .oi-ed-actions-top { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .oi-editor-body { padding: 20px 24px; overflow-y: auto; flex: 1 1 auto; }
     .oi-ed-pane { display: none; }
     .oi-ed-pane.active { display: block; }
-    .oi-ed-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .oi-ed-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .oi-ed-full { grid-column: 1 / -1; }
-    .oi-ed-label { display: block; font-size: 0.76rem; font-weight: 700; color: #374151; margin-bottom: 4px; }
+    .oi-ed-label { display: block; font-size: 0.77rem; font-weight: 800; color: #334155; margin-bottom: 5px; }
     .oi-field {
-      width: 100%; padding: 9px 11px; border: 1.5px solid #d1d5db; border-radius: 9px;
-      font-family: inherit; font-size: 0.88rem; background: #fff; color: #1c1e21;
+      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-family: inherit; font-size: 0.89rem; background: #fff; color: #0f172a;
     }
-    .oi-field:focus { outline: none; border-color: #7a0e19; }
+    .oi-field:focus { outline: none; border-color: #0d6355; box-shadow: 0 0 0 3px rgba(13,99,85,0.12); }
     .oi-ed-group {
-      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;
-      padding: 14px; margin-bottom: 14px;
+      background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid #0d6355;
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
     }
-    .oi-ed-group h4 { margin: 0 0 10px; font-size: 0.94rem; color: #7a0e19; }
+    .oi-ed-group:nth-child(even) { border-left-color: #7a0e19; }
+    .oi-ed-group h4 { margin: 0 0 12px; font-size: 0.98rem; color: #0f172a; }
     .oi-editor-foot {
-      padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f8f9fa;
+      padding: 14px 24px; border-top: 1px solid #e2e8f0; background: #fff;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
 
@@ -238,7 +276,10 @@
 
     <section class="oi-sec">
       <div class="oi-container">
-        <h2 style="margin:0 0 6px;" id="oi-timeline-title">Línea de tiempo (Febrero – Marzo 2027)</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px;">
+          <h2 style="margin:0;" id="oi-timeline-title">Línea de tiempo (Febrero – Marzo 2027)</h2>
+          <span class="oi-live-pill" id="oi-live-badge"><span class="oi-live-dot"></span>En vivo</span>
+        </div>
         <p style="margin:0 0 22px; color:var(--oasis-muted);" id="oi-timeline-sub">Hacé clic en cada hito para ver modalidad, sede y enlaces oficiales.</p>
 
         <div class="oi-grid-4" id="oi-milestones">
@@ -352,74 +393,89 @@
     <div class="oi-editor-modal">
       <div class="oi-editor-head">
         <div>
-          <h3 id="oi-editor-title">✏️ Editor 100% — Ingreso 2027</h3>
-          <p id="oi-admin-who">Sesión activa</p>
+          <h3 id="oi-editor-title">✏️ Editor en Vivo — Ingreso 2027</h3>
+          <p id="oi-admin-who">Sesión activa • Sincronización directa con Portal/Redis</p>
         </div>
         <button type="button" class="oi-editor-close" id="oi-editor-close" aria-label="Cerrar">×</button>
       </div>
 
-      <div class="oi-ed-tabs" role="tablist">
-        <button type="button" class="oi-ed-tab active" data-ed-tab="hero">Hero y Textos</button>
-        <button type="button" class="oi-ed-tab" data-ed-tab="hitos">Hitos / Fechas</button>
-        <button type="button" class="oi-ed-tab" data-ed-tab="carreras">Carreras</button>
-        <button type="button" class="oi-ed-tab" data-ed-tab="checklist">Checklist y Perfiles</button>
+      <div class="oi-ed-toolbar">
+        <div class="oi-ed-tabs" role="tablist">
+          <button type="button" class="oi-ed-tab active" data-ed-tab="hero">Hero y Textos</button>
+          <button type="button" class="oi-ed-tab" data-ed-tab="hitos">Hitos / Fechas</button>
+          <button type="button" class="oi-ed-tab" data-ed-tab="carreras">Carreras</button>
+          <button type="button" class="oi-ed-tab" data-ed-tab="checklist">Checklist y Perfiles</button>
+        </div>
+        <div class="oi-ed-actions-top">
+          <button type="button" class="oi-btn oi-btn-blue" id="oi-sync-now">Sincronizar ahora</button>
+          <button type="button" class="oi-btn oi-btn-amber" id="oi-reset-defaults">Restaurar base</button>
+        </div>
       </div>
 
       <div class="oi-editor-body">
         <!-- TAB 1: HERO Y TEXTOS -->
         <div class="oi-ed-pane active" id="ed-pane-hero">
-          <div class="oi-ed-grid2">
-            <div>
-              <label class="oi-ed-label" for="ed-hero-pill">Pill superior</label>
-              <input id="ed-hero-pill" class="oi-field" type="text">
+          <div class="oi-ed-group">
+            <h4>Encabezado principal y enlaces CIEU</h4>
+            <div class="oi-ed-grid2">
+              <div>
+                <label class="oi-ed-label" for="ed-hero-pill">Pill superior</label>
+                <input id="ed-hero-pill" class="oi-field" type="text">
+              </div>
+              <div>
+                <label class="oi-ed-label" for="ed-hero-title">Título principal</label>
+                <input id="ed-hero-title" class="oi-field" type="text">
+              </div>
+              <div class="oi-ed-full">
+                <label class="oi-ed-label" for="ed-hero-desc">Descripción del Hero</label>
+                <textarea id="ed-hero-desc" class="oi-field" rows="2"></textarea>
+              </div>
+              <div>
+                <label class="oi-ed-label" for="ed-cieu-text">Botón Material CIEU</label>
+                <input id="ed-cieu-text" class="oi-field" type="text">
+              </div>
+              <div>
+                <label class="oi-ed-label" for="ed-cieu-url">Enlace Material CIEU</label>
+                <input id="ed-cieu-url" class="oi-field" type="url">
+              </div>
             </div>
-            <div>
-              <label class="oi-ed-label" for="ed-hero-title">Título principal</label>
-              <input id="ed-hero-title" class="oi-field" type="text">
-            </div>
-            <div class="oi-ed-full">
-              <label class="oi-ed-label" for="ed-hero-desc">Descripción del Hero</label>
-              <textarea id="ed-hero-desc" class="oi-field" rows="2"></textarea>
-            </div>
-            <div>
-              <label class="oi-ed-label" for="ed-timeline-title">Línea de tiempo — Título</label>
-              <input id="ed-timeline-title" class="oi-field" type="text">
-            </div>
-            <div>
-              <label class="oi-ed-label" for="ed-timeline-sub">Línea de tiempo — Subtítulo</label>
-              <input id="ed-timeline-sub" class="oi-field" type="text">
-            </div>
-            <div>
-              <label class="oi-ed-label" for="ed-cieu-text">Botón Material CIEU</label>
-              <input id="ed-cieu-text" class="oi-field" type="text">
-            </div>
-            <div>
-              <label class="oi-ed-label" for="ed-cieu-url">Enlace Material CIEU</label>
-              <input id="ed-cieu-url" class="oi-field" type="url">
-            </div>
-            <div>
-              <label class="oi-ed-label" for="ed-chk-title">Checklist — Título</label>
-              <input id="ed-chk-title" class="oi-field" type="text">
-            </div>
-            <div>
-              <label class="oi-ed-label" for="ed-subj-title">Armador de Asunto — Título</label>
-              <input id="ed-subj-title" class="oi-field" type="text">
-            </div>
-            <div class="oi-ed-full">
-              <label class="oi-ed-label" for="ed-subj-desc">Armador de Asunto — Descripción</label>
-              <input id="ed-subj-desc" class="oi-field" type="text">
+          </div>
+
+          <div class="oi-ed-group">
+            <h4>Secciones inferiores</h4>
+            <div class="oi-ed-grid2">
+              <div>
+                <label class="oi-ed-label" for="ed-timeline-title">Línea de tiempo — Título</label>
+                <input id="ed-timeline-title" class="oi-field" type="text">
+              </div>
+              <div>
+                <label class="oi-ed-label" for="ed-timeline-sub">Línea de tiempo — Subtítulo</label>
+                <input id="ed-timeline-sub" class="oi-field" type="text">
+              </div>
+              <div>
+                <label class="oi-ed-label" for="ed-chk-title">Checklist — Título</label>
+                <input id="ed-chk-title" class="oi-field" type="text">
+              </div>
+              <div>
+                <label class="oi-ed-label" for="ed-subj-title">Armador de Asunto — Título</label>
+                <input id="ed-subj-title" class="oi-field" type="text">
+              </div>
+              <div class="oi-ed-full">
+                <label class="oi-ed-label" for="ed-subj-desc">Armador de Asunto — Descripción</label>
+                <input id="ed-subj-desc" class="oi-field" type="text">
+              </div>
             </div>
           </div>
         </div>
 
         <!-- TAB 2: HITOS -->
         <div class="oi-ed-pane" id="ed-pane-hitos">
-          <div id="ed-hitos-container"></div>
+          <div class="oi-ed-grid2" id="ed-hitos-container"></div>
         </div>
 
         <!-- TAB 3: CARRERAS -->
         <div class="oi-ed-pane" id="ed-pane-carreras">
-          <div id="ed-carreras-container"></div>
+          <div class="oi-ed-grid2" id="ed-carreras-container"></div>
         </div>
 
         <!-- TAB 4: CHECKLIST Y PERFILES -->
@@ -436,8 +492,8 @@
           </div>
           <div class="oi-ed-group">
             <h4>Notas por Perfil</h4>
-            <div style="display:grid; gap:10px;">
-              <div><label class="oi-ed-label">Egresado/a AR</label><textarea id="ed-prof-egresado" class="oi-field" rows="2"></textarea></div>
+            <div class="oi-ed-grid2">
+              <div class="oi-ed-full"><label class="oi-ed-label">Egresado/a AR</label><textarea id="ed-prof-egresado" class="oi-field" rows="2"></textarea></div>
               <div><label class="oi-ed-label">Mayores de 25 sin título</label><textarea id="ed-prof-mayores25" class="oi-field" rows="2"></textarea></div>
               <div><label class="oi-ed-label">Título extranjero</label><textarea id="ed-prof-extranjero" class="oi-field" rows="2"></textarea></div>
             </div>
@@ -446,10 +502,13 @@
       </div>
 
       <div class="oi-editor-foot">
-        <span id="oi-admin-msg" style="font-size:0.84rem; font-weight:700; color:#7a0e19;">Listo para editar.</span>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="oi-btn oi-btn-green" id="oi-save-all">Guardar todos los cambios</button>
-          <button type="button" class="oi-btn oi-btn-out-g" id="oi-editor-done">Cerrar</button>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="oi-admin-msg" style="font-size:0.84rem; font-weight:800; color:#0d6355;">Listo para editar en vivo.</span>
+          <span id="oi-version-meta" style="font-size:0.78rem; color:#475569; font-weight:700;">v0</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="oi-btn oi-btn-green" id="oi-save-all">Publicar en vivo</button>
+          <button type="button" class="oi-btn oi-btn-slate" id="oi-editor-done">Cerrar</button>
         </div>
       </div>
     </div>
@@ -466,12 +525,14 @@
       const ALLOWED_IDS = [101, 102];
       const STORAGE_CHK = "oasis_ing27_chk_v2";
       const STORAGE_PAGE = "oasis_ing27_page_v1";
+      const POLL_MS = 12000;
       const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
 
       const FICHA_SIMPLE = "https://ingreso.upc.edu.ar/wp-content/uploads/2026/11/Ficha_Medica_SIMPLE_2027.pdf";
       const FICHA_TUG = "https://ingreso.upc.edu.ar/wp-content/uploads/2026/11/ficha-medica-TUG-FTA-2027.pdf";
 
       const DEFAULT_DATA = {
+        version: 0,
         heroPill: "FTA • UPC • Ciclo Lectivo 2027 (Febrero – Marzo)",
         heroTitle: "Ingreso 2027",
         heroDesc: "Cronograma desde febrero de 2027 (CIEU, matriculación, inscripción a materias e inicio de clases). Elegí tu tecnicatura para ver correos, requisitos y armar tu entrega.",
@@ -509,15 +570,39 @@
         }
       };
 
+      function mergePageData(raw) {
+        const src = raw && typeof raw === "object" ? raw : {};
+        const base = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const careers = { ...base.careers };
+        if (src.careers && typeof src.careers === "object") {
+          Object.keys(careers).forEach((k) => {
+            if (src.careers[k] && typeof src.careers[k] === "object") {
+              careers[k] = { ...careers[k], ...src.careers[k] };
+            }
+          });
+        }
+        return {
+          ...base,
+          ...src,
+          version: Number(src.version) || 0,
+          steps: Array.isArray(src.steps) && src.steps.length === 4 ? src.steps : base.steps,
+          careers,
+          checklist: { ...base.checklist, ...(src.checklist && typeof src.checklist === "object" ? src.checklist : {}) },
+          profiles: { ...base.profiles, ...(src.profiles && typeof src.profiles === "object" ? src.profiles : {}) }
+        };
+      }
+
       let pageData = JSON.parse(JSON.stringify(DEFAULT_DATA));
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_PAGE) || "null");
-        if (saved && typeof saved === "object") pageData = { ...pageData, ...saved };
+        if (saved && typeof saved === "object") pageData = mergePageData(saved);
       } catch (_) {}
 
       let currentCareer = "gastronomia";
       let currentStep = 0;
       let currentProfile = "egresado";
+      let lastVersion = Number(pageData.version) || 0;
+      let isSaving = false;
 
       const panelDate = root.querySelector("#oi-panel-date");
       const panelTitle = root.querySelector("#oi-panel-title");
@@ -526,6 +611,14 @@
       const fichaLabel = root.querySelector("#oi-ficha-label");
       const fichaLink = root.querySelector("#oi-ficha-link");
       const subjectPreview = root.querySelector("#oi-subject-preview");
+      const liveBadge = root.querySelector("#oi-live-badge");
+      const versionMeta = document.getElementById("oi-version-meta");
+
+      function setLiveStatus(state, label) {
+        if (!liveBadge) return;
+        liveBadge.className = `oi-live-pill ${state || ""}`.trim();
+        liveBadge.innerHTML = `<span class="oi-live-dot"></span>${label}`;
+      }
 
       function updateSubject() {
         const ape = (root.querySelector("#oi-apellido").value || "TU APELLIDO").trim();
@@ -576,8 +669,72 @@
           if (el) el.textContent = pageData.checklist[k];
         });
         document.getElementById("oi-profile-note").textContent = pageData.profiles[currentProfile];
+        if (versionMeta) {
+          const upd = pageData.updatedAt ? ` • ${new Date(pageData.updatedAt).toLocaleTimeString("es-AR")}` : "";
+          versionMeta.textContent = `v${Number(pageData.version) || 0}${upd}`;
+        }
         renderCareer();
         renderStep();
+      }
+
+      // BroadcastChannel para reflejar cambios al instante entre pestañas del mismo navegador
+      let bc = null;
+      try {
+        if ("BroadcastChannel" in window) {
+          bc = new BroadcastChannel("oasis_ing27_live");
+          bc.onmessage = (ev) => {
+            if (!ev || !ev.data || !ev.data.page || isSaving) return;
+            const incomingVer = Number(ev.data.version || ev.data.page.version || 0);
+            if (incomingVer >= lastVersion) {
+              pageData = mergePageData(ev.data.page);
+              lastVersion = incomingVer;
+              try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch (_) {}
+              applyAllData();
+              setLiveStatus("", "En vivo");
+            }
+          };
+        }
+      } catch (_) {}
+
+      window.addEventListener("storage", (e) => {
+        if (e.key !== STORAGE_PAGE || !e.newValue || isSaving) return;
+        try {
+          const parsed = mergePageData(JSON.parse(e.newValue));
+          const ver = Number(parsed.version) || 0;
+          if (ver >= lastVersion) {
+            pageData = parsed;
+            lastVersion = ver;
+            applyAllData();
+          }
+        } catch (_) {}
+      });
+
+      // Sincronización en vivo desde el Portal (Redis / Vercel)
+      async function pullLiveData(force) {
+        if (isSaving) return;
+        setLiveStatus("syncing", "Sincronizando...");
+        try {
+          const res = await fetch(`${apiUrl}?module=ing27&_t=${Date.now()}`, {
+            method: "GET",
+            cache: "no-store"
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const payload = await res.json();
+          const remote = payload && (payload.data || payload.page);
+          if (payload && payload.ok && remote && typeof remote === "object") {
+            const remoteVer = Number(payload.version ?? remote.version ?? 0);
+            if (force || remoteVer > lastVersion || remoteVer === 0) {
+              pageData = mergePageData({ ...remote, version: remoteVer || remote.version || 0 });
+              lastVersion = remoteVer;
+              try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch (_) {}
+              applyAllData();
+              if (editorBackdrop.classList.contains("open")) populateEditor();
+            }
+          }
+          setLiveStatus("", "En vivo");
+        } catch (_) {
+          setLiveStatus("offline", "Sin conexión");
+        }
       }
 
       // Eventos públicos
@@ -651,6 +808,10 @@
       const adminWho = document.getElementById("oi-admin-who");
       const adminMsg = document.getElementById("oi-admin-msg");
 
+      function escapeAttr(v) {
+        return String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      }
+
       function populateEditor() {
         document.getElementById("ed-hero-pill").value = pageData.heroPill;
         document.getElementById("ed-hero-title").value = pageData.heroTitle;
@@ -669,11 +830,11 @@
           const g = document.createElement("div"); g.className = "oi-ed-group";
           g.innerHTML = `<h4>Hito ${i + 1}</h4>` +
             `<div class="oi-ed-grid2">` +
-            `<div><label class="oi-ed-label">Fecha</label><input class="oi-field" id="ed-s-date-${i}" value="${s.date.replace(/"/g, '&quot;')}"></div>` +
-            `<div><label class="oi-ed-label">Título en tarjeta</label><input class="oi-field" id="ed-s-st-${i}" value="${s.shortTitle.replace(/"/g, '&quot;')}"></div>` +
-            `<div class="oi-ed-full"><label class="oi-ed-label">Resumen en tarjeta</label><input class="oi-field" id="ed-s-sd-${i}" value="${s.shortDesc.replace(/"/g, '&quot;')}"></div>` +
-            `<div class="oi-ed-full"><label class="oi-ed-label">Título en panel detalle</label><input class="oi-field" id="ed-s-t-${i}" value="${s.title.replace(/"/g, '&quot;')}"></div>` +
-            `<div class="oi-ed-full"><label class="oi-ed-label">Descripción en panel detalle</label><textarea class="oi-field" rows="2" id="ed-s-d-${i}">${s.desc}</textarea></div>` +
+            `<div><label class="oi-ed-label">Fecha</label><input class="oi-field" id="ed-s-date-${i}" value="${escapeAttr(s.date)}"></div>` +
+            `<div><label class="oi-ed-label">Título en tarjeta</label><input class="oi-field" id="ed-s-st-${i}" value="${escapeAttr(s.shortTitle)}"></div>` +
+            `<div class="oi-ed-full"><label class="oi-ed-label">Resumen en tarjeta</label><input class="oi-field" id="ed-s-sd-${i}" value="${escapeAttr(s.shortDesc)}"></div>` +
+            `<div class="oi-ed-full"><label class="oi-ed-label">Título en panel detalle</label><input class="oi-field" id="ed-s-t-${i}" value="${escapeAttr(s.title)}"></div>` +
+            `<div class="oi-ed-full"><label class="oi-ed-label">Descripción en panel detalle</label><textarea class="oi-field" rows="2" id="ed-s-d-${i}">${escapeAttr(s.desc)}</textarea></div>` +
             `</div>`;
           hc.appendChild(g);
         });
@@ -683,13 +844,13 @@
         Object.keys(pageData.careers).forEach(k => {
           const c = pageData.careers[k];
           const g = document.createElement("div"); g.className = "oi-ed-group";
-          g.innerHTML = `<h4>${c.label}</h4>` +
+          g.innerHTML = `<h4>${escapeAttr(c.label)}</h4>` +
             `<div class="oi-ed-grid2">` +
-            `<div><label class="oi-ed-label">Correo</label><input class="oi-field" id="ed-c-email-${k}" value="${c.email}"></div>` +
-            `<div><label class="oi-ed-label">URL Ficha médica</label><input class="oi-field" id="ed-c-furl-${k}" value="${c.fichaUrl}"></div>` +
-            `<div class="oi-ed-full"><label class="oi-ed-label">Oficina</label><input class="oi-field" id="ed-c-off-${k}" value="${c.office.replace(/"/g, '&quot;')}"></div>` +
-            `<div class="oi-ed-full"><label class="oi-ed-label">Nota de cupo</label><input class="oi-field" id="ed-c-q-${k}" value="${c.quotaNote.replace(/"/g, '&quot;')}"></div>` +
-            `<div class="oi-ed-full"><label class="oi-ed-label">Texto de ficha médica</label><textarea class="oi-field" rows="2" id="ed-c-ftxt-${k}">${c.fichaText}</textarea></div>` +
+            `<div><label class="oi-ed-label">Correo</label><input class="oi-field" id="ed-c-email-${k}" value="${escapeAttr(c.email)}"></div>` +
+            `<div><label class="oi-ed-label">URL Ficha médica</label><input class="oi-field" id="ed-c-furl-${k}" value="${escapeAttr(c.fichaUrl)}"></div>` +
+            `<div class="oi-ed-full"><label class="oi-ed-label">Oficina</label><input class="oi-field" id="ed-c-off-${k}" value="${escapeAttr(c.office)}"></div>` +
+            `<div class="oi-ed-full"><label class="oi-ed-label">Nota de cupo</label><input class="oi-field" id="ed-c-q-${k}" value="${escapeAttr(c.quotaNote)}"></div>` +
+            `<div class="oi-ed-full"><label class="oi-ed-label">Texto de ficha médica</label><textarea class="oi-field" rows="2" id="ed-c-ftxt-${k}">${escapeAttr(c.fichaText)}</textarea></div>` +
             `</div>`;
           cc.appendChild(g);
         });
@@ -704,6 +865,48 @@
         document.getElementById("ed-prof-extranjero").value = pageData.profiles.extranjero;
       }
 
+      function collectEditorData() {
+        const next = mergePageData(pageData);
+        next.heroPill = document.getElementById("ed-hero-pill").value.trim();
+        next.heroTitle = document.getElementById("ed-hero-title").value.trim();
+        next.heroDesc = document.getElementById("ed-hero-desc").value.trim();
+        next.timelineTitle = document.getElementById("ed-timeline-title").value.trim();
+        next.timelineSub = document.getElementById("ed-timeline-sub").value.trim();
+        next.cieuText = document.getElementById("ed-cieu-text").value.trim();
+        next.cieuUrl = document.getElementById("ed-cieu-url").value.trim();
+        next.chkTitle = document.getElementById("ed-chk-title").value.trim();
+        next.subjTitle = document.getElementById("ed-subj-title").value.trim();
+        next.subjDesc = document.getElementById("ed-subj-desc").value.trim();
+
+        next.steps = next.steps.map((s, i) => ({
+          date: document.getElementById(`ed-s-date-${i}`).value.trim(),
+          shortTitle: document.getElementById(`ed-s-st-${i}`).value.trim(),
+          shortDesc: document.getElementById(`ed-s-sd-${i}`).value.trim(),
+          title: document.getElementById(`ed-s-t-${i}`).value.trim(),
+          desc: document.getElementById(`ed-s-d-${i}`).value.trim()
+        }));
+        Object.keys(next.careers).forEach(k => {
+          next.careers[k].email = document.getElementById(`ed-c-email-${k}`).value.trim();
+          next.careers[k].fichaUrl = document.getElementById(`ed-c-furl-${k}`).value.trim();
+          next.careers[k].office = document.getElementById(`ed-c-off-${k}`).value.trim();
+          next.careers[k].quotaNote = document.getElementById(`ed-c-q-${k}`).value.trim();
+          next.careers[k].fichaText = document.getElementById(`ed-c-ftxt-${k}`).value.trim();
+        });
+        next.checklist = {
+          dni: document.getElementById("ed-chk-dni").value.trim(),
+          partida: document.getElementById("ed-chk-partida").value.trim(),
+          titulo: document.getElementById("ed-chk-titulo").value.trim(),
+          cue: document.getElementById("ed-chk-cue").value.trim(),
+          cuil: document.getElementById("ed-chk-cuil").value.trim()
+        };
+        next.profiles = {
+          egresado: document.getElementById("ed-prof-egresado").value.trim(),
+          mayores25: document.getElementById("ed-prof-mayores25").value.trim(),
+          extranjero: document.getElementById("ed-prof-extranjero").value.trim()
+        };
+        return next;
+      }
+
       function getSession() { return window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null; }
       function openEditor() {
         const s = getSession();
@@ -712,10 +915,11 @@
           return;
         }
         if (!ALLOWED_IDS.includes(Number(s.member.id))) {
+          adminMsg.style.color = "#b91c1c";
           adminMsg.textContent = "Solo Presidencia y Secretaría General pueden editar.";
           return;
         }
-        adminWho.textContent = `Editando como ${s.member.name} (${s.member.area})`;
+        adminWho.textContent = `Editando como ${s.member.name} (${s.member.area}) • Cambios en vivo`;
         populateEditor();
         editorBackdrop.classList.add("open");
       }
@@ -739,64 +943,81 @@
         });
       });
 
-      document.getElementById("oi-save-all")?.addEventListener("click", async () => {
-        pageData.heroPill = document.getElementById("ed-hero-pill").value.trim();
-        pageData.heroTitle = document.getElementById("ed-hero-title").value.trim();
-        pageData.heroDesc = document.getElementById("ed-hero-desc").value.trim();
-        pageData.timelineTitle = document.getElementById("ed-timeline-title").value.trim();
-        pageData.timelineSub = document.getElementById("ed-timeline-sub").value.trim();
-        pageData.cieuText = document.getElementById("ed-cieu-text").value.trim();
-        pageData.cieuUrl = document.getElementById("ed-cieu-url").value.trim();
-        pageData.chkTitle = document.getElementById("ed-chk-title").value.trim();
-        pageData.subjTitle = document.getElementById("ed-subj-title").value.trim();
-        pageData.subjDesc = document.getElementById("ed-subj-desc").value.trim();
-
-        pageData.steps = pageData.steps.map((s, i) => ({
-          date: document.getElementById(`ed-s-date-${i}`).value.trim(),
-          shortTitle: document.getElementById(`ed-s-st-${i}`).value.trim(),
-          shortDesc: document.getElementById(`ed-s-sd-${i}`).value.trim(),
-          title: document.getElementById(`ed-s-t-${i}`).value.trim(),
-          desc: document.getElementById(`ed-s-d-${i}`).value.trim()
-        }));
-        Object.keys(pageData.careers).forEach(k => {
-          pageData.careers[k].email = document.getElementById(`ed-c-email-${k}`).value.trim();
-          pageData.careers[k].fichaUrl = document.getElementById(`ed-c-furl-${k}`).value.trim();
-          pageData.careers[k].office = document.getElementById(`ed-c-off-${k}`).value.trim();
-          pageData.careers[k].quotaNote = document.getElementById(`ed-c-q-${k}`).value.trim();
-          pageData.careers[k].fichaText = document.getElementById(`ed-c-ftxt-${k}`).value.trim();
+      document.getElementById("oi-sync-now")?.addEventListener("click", () => {
+        adminMsg.style.color = "#1d4ed8";
+        adminMsg.textContent = "Consultando última versión en vivo...";
+        pullLiveData(true).then(() => {
+          adminMsg.style.color = "#0d6355";
+          adminMsg.textContent = "Sincronizado con el servidor.";
         });
-        pageData.checklist = {
-          dni: document.getElementById("ed-chk-dni").value.trim(),
-          partida: document.getElementById("ed-chk-partida").value.trim(),
-          titulo: document.getElementById("ed-chk-titulo").value.trim(),
-          cue: document.getElementById("ed-chk-cue").value.trim(),
-          cuil: document.getElementById("ed-chk-cuil").value.trim()
-        };
-        pageData.profiles = {
-          egresado: document.getElementById("ed-prof-egresado").value.trim(),
-          mayores25: document.getElementById("ed-prof-mayores25").value.trim(),
-          extranjero: document.getElementById("ed-prof-extranjero").value.trim()
-        };
+      });
 
-        try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch (_) {}
+      document.getElementById("oi-reset-defaults")?.addEventListener("click", () => {
+        pageData = mergePageData({ ...DEFAULT_DATA, version: lastVersion });
+        populateEditor();
         applyAllData();
-        adminMsg.textContent = "Guardando...";
+        adminMsg.style.color = "#b45309";
+        adminMsg.textContent = "Valores base cargados. Tocá 'Publicar en vivo' para guardar.";
+      });
 
+      document.getElementById("oi-save-all")?.addEventListener("click", async () => {
         const s = getSession();
-        if (s && s.member) {
-          try {
-            await fetch(apiUrl, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ action: "ing27_save_page", module: "ing27", memberId: s.member.id, pin: s.pin, page: pageData })
-            });
-          } catch (_) {}
+        if (!s || !s.member) {
+          if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+          return;
         }
-        adminMsg.textContent = "¡Cambios guardados y aplicados!";
+
+        isSaving = true;
+        const nextData = collectEditorData();
+        pageData = nextData;
+        applyAllData();
+        adminMsg.style.color = "#1d4ed8";
+        adminMsg.textContent = "Publicando en vivo en Portal...";
+        setLiveStatus("syncing", "Publicando...");
+
+        try {
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "ing27_save_page",
+              module: "ing27",
+              memberId: s.member.id,
+              pin: s.pin,
+              page: nextData,
+              data: nextData
+            })
+          });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.ok === false) {
+            throw new Error(out.error || `Error ${res.status}`);
+          }
+          const savedData = out.data || out.page || nextData;
+          const newVer = Number(out.version ?? savedData.version ?? (lastVersion + 1));
+          pageData = mergePageData({ ...savedData, version: newVer, updatedAt: out.updatedAt || new Date().toISOString() });
+          lastVersion = newVer;
+          try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch (_) {}
+          try { bc && bc.postMessage({ page: pageData, version: newVer }); } catch (_) {}
+          applyAllData();
+          adminMsg.style.color = "#065f46";
+          adminMsg.textContent = `¡Publicado en vivo (v${newVer})! Visible en todos los dispositivos.`;
+          setLiveStatus("", "En vivo");
+        } catch (err) {
+          try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch (_) {}
+          adminMsg.style.color = "#b91c1c";
+          adminMsg.textContent = `Guardado local, pero falló el Portal: ${err.message}`;
+          setLiveStatus("offline", "Error al publicar");
+        } finally {
+          isSaving = false;
+        }
       });
 
       applyAllData();
       syncChecklistUI();
+      pullLiveData(true);
+      setInterval(() => {
+        if (document.visibilityState === "visible") pullLiveData(false);
+      }, POLL_MS);
     })();
   </script>
 </body>
