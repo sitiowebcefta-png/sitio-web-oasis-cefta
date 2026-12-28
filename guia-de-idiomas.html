@@ -5,6 +5,9 @@
     --oasis-burgundy-dark: #5c0912;
     --oasis-green: #0d6355;
     --oasis-green-dark: #073b33;
+    --oasis-blue: #1d4ed8;
+    --oasis-indigo: #4338ca;
+    --oasis-amber: #b45309;
     --oasis-text: #1c1e21;
     --oasis-muted: #5a6069;
     --oasis-border: #e5e7eb;
@@ -31,6 +34,18 @@
   .oidi-sec { padding: 64px 0; }
   .oidi-sec-white { background: #ffffff; }
   .oidi-sec-soft { background: var(--oasis-soft); }
+
+  /* BARRA EN VIVO */
+  .id-live-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    border-radius: 12px; padding: 10px 14px; margin: 20px auto 0; max-width: 1200px;
+    font-size: 0.82rem; font-weight: 600;
+  }
+  .id-live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); display: inline-block; margin-right: 6px;
+  }
 
   /* HERO */
   .oidi-hero {
@@ -80,6 +95,12 @@
   }
   .oidi-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
   .oidi-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
+  .oidi-btn-blue { background: var(--oasis-blue); border-color: #1e3a8a; color: #fff; }
+  .oidi-btn-blue:hover { background: #1e40af; color: #fff; transform: translateY(-2px); }
+  .oidi-btn-amber { background: #d97706; border-color: #92400e; color: #fff; }
+  .oidi-btn-amber:hover { background: #b45309; color: #fff; transform: translateY(-2px); }
+  .oidi-btn-indigo { background: var(--oasis-indigo); border-color: #312e81; color: #fff; }
+  .oidi-btn-indigo:hover { background: #3730a3; color: #fff; transform: translateY(-2px); }
   .oidi-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
   .oidi-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
 
@@ -222,49 +243,72 @@
 
   /* MODAL EDITOR FLOTANTE */
   .id-ed-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .id-ed-backdrop.open { display: flex; }
   .id-ed-modal {
-    width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
-    color: var(--oasis-text); border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
+    width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--oasis-text); border-radius: 20px; border-top: 6px solid var(--oasis-burgundy);
     padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
   .id-ed-close {
-    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid #991b1b; background: #fee2e2; color: #991b1b; font-size: 1.2rem; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
-  .id-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .id-ed-close:hover { background: #dc2626; color: #fff; }
+  .id-ed-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding-right: 48px; margin-bottom: 10px;
+  }
   .id-ed-tag {
-    display: inline-block; background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem;
-    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-    border-radius: 999px; margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px; background: var(--oasis-burgundy); color: #fff;
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 999px;
   }
-  .id-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .id-ed-sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; border: 1px solid #93c5fd;
+    color: #1e3a8a; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  }
+  .id-ed-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px;
+  }
   .id-ed-tab {
-    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 10px 14px; border-radius: 12px; border: 1.5px solid transparent;
+    font-size: 0.85rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
   }
-  .id-ed-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-  .id-ed-tab.green.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .id-ed-tab[data-edtab="hero"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .id-ed-tab[data-edtab="hero"].active { background: #b45309; color: #fff; border-color: #92400e; }
+  .id-ed-tab[data-edtab="comparativa"] { background: #d1fae5; color: #065f46; border-color: #10b981; }
+  .id-ed-tab[data-edtab="comparativa"].active { background: #0d6355; color: #fff; border-color: #064e3b; }
+  .id-ed-tab[data-edtab="presets"] { background: #e0e7ff; color: #3730a3; border-color: #6366f1; }
+  .id-ed-tab[data-edtab="presets"].active { background: #4338ca; color: #fff; border-color: #312e81; }
+
+  .id-ed-panel-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  }
   .id-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
   .id-ed-field label { font-size: 0.75rem; font-weight: 700; color: var(--oasis-muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .id-ed-field input, .id-ed-field textarea {
-    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
     background: #fff; font-size: 0.9rem; color: var(--oasis-text); outline: none; font-family: inherit;
   }
   .id-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .id-ed-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
   .id-ed-card {
-    border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; background: #f8fafc; margin-bottom: 10px;
+    border: 1px solid #cbd5e1; border-left: 4px solid #0d6355; border-radius: 12px;
+    padding: 12px 14px; background: #f0fdf4; margin-bottom: 10px;
   }
   .id-ed-actions {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
   }
-  .id-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+  .id-ed-msg {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    font-size: 0.86rem; font-weight: 700; min-height: 20px;
+  }
 
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
     background: #0d6355 !important; border: 1.5px solid #094a40 !important;
@@ -279,7 +323,7 @@
     .oidi-grid-3 { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
-    .oidi-grid-3, .oidi-grid-2, .id-ed-row2, .id-ed-row3 { grid-template-columns: 1fr; }
+    .oidi-grid-3, .oidi-grid-2, .id-ed-row2, .id-ed-row3, .id-ed-tabs { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -309,6 +353,10 @@
           <p id="id-card-desc">Cada ejemplo, número, pregunta y verbo tiene botón <strong>🔊 Escuchar</strong>. Usá <strong>0.7x</strong> para entrenar el oído y <strong>1.0x</strong> para ritmo real.</p>
           <a href="#comparativa-idiomas" class="oidi-btn oidi-btn-white-out" style="width:100%;" id="id-card-btn">Ver tabla comparativa →</a>
         </div>
+      </div>
+      <div class="id-live-strip" id="id-live-strip">
+        <div><span class="id-live-dot"></span><strong id="id-live-status">Sincronizado en vivo con el portal</strong></div>
+        <div id="id-live-meta">v0 • Esperando actualización</div>
       </div>
     </div>
   </section>
@@ -947,16 +995,21 @@
 <div class="id-ed-backdrop" id="id-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="id-ed-heading">
   <div class="id-ed-modal">
     <button type="button" class="id-ed-close" id="id-ed-close" aria-label="Cerrar editor">×</button>
-    <span class="id-ed-tag">Presidencia &amp; Sec. General</span>
-    <h3 id="id-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Guía de Idiomas</h3>
-
-    <div class="id-ed-tabs" id="id-ed-tabs">
-      <button type="button" class="id-ed-tab active" data-edtab="hero">Hero y Tarjeta</button>
-      <button type="button" class="id-ed-tab green" data-edtab="comparativa">Comparativa</button>
-      <button type="button" class="id-ed-tab" data-edtab="presets">Frases y Rutina</button>
+    <div class="id-ed-top">
+      <div>
+        <span class="id-ed-tag">Presidencia &amp; Sec. General • Live Portal</span>
+        <h3 id="id-ed-heading" style="margin:6px 0 0; font-size:1.3rem; font-weight:800;">Editor — Guía de Idiomas</h3>
+      </div>
+      <span class="id-ed-sync-pill" id="id-ed-sync-pill">Sync v0</span>
     </div>
 
-    <div id="id-ed-pane-hero">
+    <div class="id-ed-tabs" id="id-ed-tabs">
+      <button type="button" class="id-ed-tab active" data-edtab="hero">1. Hero y Tarjeta</button>
+      <button type="button" class="id-ed-tab" data-edtab="comparativa">2. Comparativa</button>
+      <button type="button" class="id-ed-tab" data-edtab="presets">3. Frases y Rutina</button>
+    </div>
+
+    <div id="id-ed-pane-hero" class="id-ed-panel-box">
       <div class="id-ed-row2">
         <div class="id-ed-field"><label for="ed-b1">Badge 1</label><input id="ed-b1" type="text"></div>
         <div class="id-ed-field"><label for="ed-b2">Badge 2</label><input id="ed-b2" type="text"></div>
@@ -970,30 +1023,33 @@
       </div>
       <div class="id-ed-field"><label for="ed-cd">Tarjeta lateral — Texto</label><textarea id="ed-cd" rows="2"></textarea></div>
       <div class="id-ed-actions">
-        <button type="button" class="oidi-btn oidi-btn-green" id="id-save-hero">Guardar cambios en Redis</button>
+        <button type="button" class="oidi-btn oidi-btn-amber" id="id-save-hero">Publicar Hero en vivo</button>
+        <button type="button" class="oidi-btn oidi-btn-blue" id="id-reload-hero">Actualizar desde nube</button>
       </div>
     </div>
 
-    <div id="id-ed-pane-comparativa" style="display:none;">
+    <div id="id-ed-pane-comparativa" class="id-ed-panel-box" style="display:none;">
       <div class="id-ed-field"><label for="ed-comp-title">Título comparativa</label><input id="ed-comp-title" type="text"></div>
       <div class="id-ed-field"><label for="ed-comp-note">Nota de alcance</label><textarea id="ed-comp-note" rows="2"></textarea></div>
       <div id="ed-comp-rows"></div>
       <div class="id-ed-actions">
-        <button type="button" class="oidi-btn oidi-btn-green" id="id-save-comp">Guardar comparativa en Redis</button>
+        <button type="button" class="oidi-btn oidi-btn-green" id="id-save-comp">Publicar comparativa en vivo</button>
+        <button type="button" class="oidi-btn oidi-btn-blue" id="id-reload-comp">Actualizar desde nube</button>
       </div>
     </div>
 
-    <div id="id-ed-pane-presets" style="display:none;">
+    <div id="id-ed-pane-presets" class="id-ed-panel-box" style="display:none;">
       <div class="id-ed-field"><label for="ed-lab-title">Título lector</label><input id="ed-lab-title" type="text"></div>
       <div id="ed-preset-rows"></div>
       <div class="id-ed-field" style="margin-top:12px;"><label for="ed-rut-title">Título rutina</label><input id="ed-rut-title" type="text"></div>
       <div id="ed-rut-rows"></div>
       <div class="id-ed-actions">
-        <button type="button" class="oidi-btn oidi-btn-green" id="id-save-presets">Guardar frases y rutina en Redis</button>
+        <button type="button" class="oidi-btn oidi-btn-indigo" id="id-save-presets">Publicar frases y rutina en vivo</button>
+        <button type="button" class="oidi-btn oidi-btn-blue" id="id-reload-presets">Actualizar desde nube</button>
       </div>
     </div>
 
-    <div class="id-ed-msg" id="id-ed-msg" role="status" aria-live="polite"></div>
+    <div class="id-ed-msg" id="id-ed-msg" role="status" aria-live="polite">Listo para sincronizar con el portal.</div>
   </div>
 </div>
 
@@ -1001,8 +1057,11 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
+    const SYNC_CHANNEL_NAME = "oasis-idiomas-live-sync";
+    const POLL_MS = 12000;
 
     const DEFAULT_DATA = {
+      version: 0,
       badge1: "Recursos Académicos • CEFTA",
       badge2: "Audio TTS + Secciones Ampliadas",
       heroTitle: "Manual de Idiomas para Turismo",
@@ -1032,15 +1091,36 @@
         { pill: "Lunes a Miércoles", title: "30 min por día", desc: "Fonética con audio + 1 fórmula de servicio en voz alta.", theme: "burgundy" },
         { pill: "Jueves", title: "20 min", desc: "Conjugación contrastiva (presente, pasado, futuro y condicional).", theme: "emerald" },
         { pill: "Viernes", title: "25 min", desc: "Simulación de incidencia sin mirar notas.", theme: "burgundy" }
-      ]
+      ],
+      updatedBy: null,
+      updatedAt: null
     };
 
     let pageData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let lastSyncedVersion = -1;
+    let lastSyncedUpdatedAt = "";
+    let syncChannel = null;
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
+    }
+
+    function formatDateAr(iso) {
+      if (!iso) return "sin fecha";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function updateLiveStrip(stateText = "Sincronizado en vivo con el portal") {
+      const v = Number(pageData.version) || 0;
+      const by = pageData.updatedBy ? ` • ${pageData.updatedBy}` : "";
+      const at = pageData.updatedAt ? ` • ${formatDateAr(pageData.updatedAt)}` : "";
+      document.getElementById("id-live-status").textContent = stateText;
+      document.getElementById("id-live-meta").textContent = `v${v}${by}${at}`;
+      document.getElementById("id-ed-sync-pill").textContent = `Sync v${v}`;
     }
 
     function applyPageData() {
@@ -1197,17 +1277,44 @@
       speakText(trInput.value, voiceLang, document.getElementById("oidi-tr-speak"));
     });
 
-    // Carga remota Redis
-    fetch(`${API_URL}?module=idiomas&_ts=${Date.now()}`, { cache: "no-store" })
-      .then(r => r.json())
-      .then(d => {
-        if (d && d.ok && d.data && typeof d.data === "object") {
-          pageData = { ...pageData, ...d.data };
-          applyPageData();
-          updateTranslatorPreview();
+    function applyServerPayload(json, forceRender = false) {
+      const incoming = json?.data;
+      if (!incoming || typeof incoming !== "object") return false;
+      const ver = Number(json.version ?? incoming.version ?? 0);
+      const upd = String(json.updatedAt ?? incoming.updatedAt ?? "");
+      const changed = forceRender || ver !== lastSyncedVersion || upd !== lastSyncedUpdatedAt;
+      if (!changed) return false;
+
+      pageData = {
+        ...pageData,
+        ...incoming,
+        version: ver,
+        updatedAt: upd || pageData.updatedAt,
+        updatedBy: incoming.updatedBy || pageData.updatedBy
+      };
+      lastSyncedVersion = ver;
+      lastSyncedUpdatedAt = upd;
+      applyPageData();
+      updateTranslatorPreview();
+      updateLiveStrip("En vivo • Sincronizado con portal");
+      if (document.getElementById("id-editor-backdrop").classList.contains("open")) {
+        fillEditorInputs();
+        renderEditorSubforms();
+      }
+      return true;
+    }
+
+    async function loadData(forceRender = false) {
+      try {
+        const res = await fetch(`${API_URL}?module=idiomas&_ts=${Date.now()}`, { cache: "no-store" });
+        const d = await res.json();
+        if (res.ok && d && d.ok) {
+          applyServerPayload(d, forceRender);
         }
-      })
-      .catch(() => {});
+      } catch (_) {
+        updateLiveStrip("Reconectando con portal...");
+      }
+    }
 
     // --- EDITOR FLOTANTE (101 Y 102) ---
     const edBackdrop = document.getElementById("id-editor-backdrop");
@@ -1225,6 +1332,21 @@
       ["hero", "comparativa", "presets"].forEach(k => {
         document.getElementById(`id-ed-pane-${k}`).style.display = tab === k ? "block" : "none";
       });
+    }
+
+    function fillEditorInputs() {
+      document.getElementById("ed-b1").value = pageData.badge1 || "";
+      document.getElementById("ed-b2").value = pageData.badge2 || "";
+      document.getElementById("ed-ht").value = pageData.heroTitle || "";
+      document.getElementById("ed-hs").value = pageData.heroSub || "";
+      document.getElementById("ed-hl").value = pageData.heroLead || "";
+      document.getElementById("ed-ct").value = pageData.cardTitle || "";
+      document.getElementById("ed-ctag").value = pageData.cardTag || "";
+      document.getElementById("ed-cd").value = pageData.cardDesc || "";
+      document.getElementById("ed-comp-title").value = pageData.compTitle || "";
+      document.getElementById("ed-comp-note").value = pageData.compNote || "";
+      document.getElementById("ed-lab-title").value = pageData.labTitle || "";
+      document.getElementById("ed-rut-title").value = pageData.rutTitle || "";
     }
 
     function renderEditorSubforms() {
@@ -1265,30 +1387,32 @@
         if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
         return;
       }
-      edMsg.textContent = "";
-      document.getElementById("ed-b1").value = pageData.badge1 || "";
-      document.getElementById("ed-b2").value = pageData.badge2 || "";
-      document.getElementById("ed-ht").value = pageData.heroTitle || "";
-      document.getElementById("ed-hs").value = pageData.heroSub || "";
-      document.getElementById("ed-hl").value = pageData.heroLead || "";
-      document.getElementById("ed-ct").value = pageData.cardTitle || "";
-      document.getElementById("ed-ctag").value = pageData.cardTag || "";
-      document.getElementById("ed-cd").value = pageData.cardDesc || "";
-      document.getElementById("ed-comp-title").value = pageData.compTitle || "";
-      document.getElementById("ed-comp-note").value = pageData.compNote || "";
-      document.getElementById("ed-lab-title").value = pageData.labTitle || "";
-      document.getElementById("ed-rut-title").value = pageData.rutTitle || "";
+      edMsg.textContent = "Conectado al portal en vivo.";
+      fillEditorInputs();
       renderEditorSubforms();
       setTab(tab);
       edBackdrop.classList.add("open");
     }
 
-    async function saveIdiomas(nextData, btnEl) {
+    function notifyLivePortalChange() {
+      const detail = {
+        module: "idiomas",
+        version: pageData.version,
+        updatedAt: pageData.updatedAt,
+        updatedBy: pageData.updatedBy
+      };
+      window.dispatchEvent(new CustomEvent("oasis:portal-live-update", { detail }));
+      if (syncChannel) {
+        try { syncChannel.postMessage(detail); } catch (_) {}
+      }
+    }
+
+    async function saveIdiomas(nextData, btnEl, sectionName = "cambios") {
       const auth = getAuth();
       if (!auth.ok) return;
       if (btnEl) btnEl.disabled = true;
-      edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando en Redis...";
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = `Publicando ${sectionName} en el portal...`;
       try {
         const res = await fetch(API_URL, {
           method: "POST",
@@ -1297,17 +1421,16 @@
         });
         const json = await res.json();
         if (!res.ok || !json.ok) {
-          edMsg.style.color = "#b91c1c";
+          edMsg.style.color = "#991b1b";
           edMsg.textContent = json.error || "Error al guardar.";
           return;
         }
-        pageData = { ...pageData, ...(json.data || nextData) };
-        applyPageData();
-        updateTranslatorPreview();
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+        applyServerPayload({ ...json, data: json.data || nextData }, true);
+        notifyLivePortalChange();
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `¡Publicado en vivo (v${pageData.version})! Visible en todos los dispositivos.`;
       } catch (_) {
-        edMsg.style.color = "#b91c1c";
+        edMsg.style.color = "#991b1b";
         edMsg.textContent = "Error de red al guardar en Redis.";
       } finally {
         if (btnEl) btnEl.disabled = false;
@@ -1329,7 +1452,7 @@
         cardTitle: document.getElementById("ed-ct").value.trim(),
         cardTag: document.getElementById("ed-ctag").value.trim(),
         cardDesc: document.getElementById("ed-cd").value.trim()
-      }, e.currentTarget);
+      }, e.currentTarget, "Hero y Tarjeta");
     });
 
     document.getElementById("id-save-comp").addEventListener("click", e => {
@@ -1344,7 +1467,7 @@
         compTitle: document.getElementById("ed-comp-title").value.trim(),
         compNote: document.getElementById("ed-comp-note").value.trim(),
         comparativa: comp
-      }, e.currentTarget);
+      }, e.currentTarget, "comparativa");
     });
 
     document.getElementById("id-save-presets").addEventListener("click", e => {
@@ -1366,14 +1489,26 @@
         presets,
         rutTitle: document.getElementById("ed-rut-title").value.trim(),
         rutina
-      }, e.currentTarget);
+      }, e.currentTarget, "frases y rutina");
+    });
+
+    ["id-reload-hero", "id-reload-comp", "id-reload-presets"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = "Consultando última versión en el portal...";
+        await loadData(true);
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `Sincronizado con la nube (v${pageData.version}).`;
+      });
     });
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
     });
 
-    window.OASIS_IDIOMAS_EDITOR = { open: openEditor };
+    window.OASIS_IDIOMAS_EDITOR = { open: openEditor, reload: () => loadData(true) };
     window.addEventListener("oasis:open-idiomas-editor", () => openEditor("hero"));
 
     function ensureEditButton(session) {
@@ -1395,8 +1530,25 @@
       window.addEventListener("load", () => ensureEditButton());
     }
 
+    if ("BroadcastChannel" in window) {
+      syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+      syncChannel.onmessage = ev => {
+        if (ev?.data?.module === "idiomas") loadData(false);
+      };
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") loadData(false);
+    }, POLL_MS);
+    window.addEventListener("focus", () => loadData(false));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadData(false);
+    });
+
     applyPageData();
     updateTranslatorPreview();
+    updateLiveStrip("Conectando con portal...");
+    loadData(true);
   })();
 </script>
 <div id="oasis-footer-slot"></div>
