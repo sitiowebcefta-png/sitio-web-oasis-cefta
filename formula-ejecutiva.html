@@ -714,6 +714,8 @@
   <script>
     (function () {
       const STORAGE_KEY = "oasis_formula_v1";
+      const SYNC_CHANNEL = "oasis_formula_live_sync";
+      const POLL_MS = 6000;
       const BUZON_URL = "buzon-fta.html";
       const BASE_EXEC_IDS = [101, 102];
 
@@ -884,8 +886,65 @@
         };
       }
 
+      function parseMeta(raw) {
+        const v = Number(raw?.version);
+        const t = Date.parse(raw?.updatedAt || raw?.serverTime || "");
+        return {
+          version: Number.isFinite(v) ? v : 0,
+          updatedAt: Number.isFinite(t) ? t : 0,
+          rawUpdatedAt: String(raw?.updatedAt || "")
+        };
+      }
+
+      function isRemoteNewer(candidate, current) {
+        if (candidate.version && current.version) return candidate.version > current.version;
+        if (candidate.updatedAt && current.updatedAt) return candidate.updatedAt > current.updatedAt;
+        return Boolean(candidate.version && !current.version) || Boolean(candidate.updatedAt && !current.updatedAt);
+      }
+
       let state = mergeState(DEFAULT_STATE);
+      let stateMeta = { version: 0, updatedAt: 0, rawUpdatedAt: "" };
       let currentSession = null;
+      let isSaving = false;
+      let pendingRemotePayload = null;
+      let fetchInFlight = null;
+
+      function writeCache(data, meta) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            data,
+            version: meta.version,
+            updatedAt: meta.rawUpdatedAt || (meta.updatedAt ? new Date(meta.updatedAt).toISOString() : ""),
+            savedAt: Date.now()
+          }));
+        } catch (_) {}
+      }
+
+      function broadcastState(data, meta) {
+        const packet = {
+          source: "formula-ejecutiva",
+          data,
+          version: meta.version,
+          updatedAt: meta.rawUpdatedAt || (meta.updatedAt ? new Date(meta.updatedAt).toISOString() : ""),
+          ts: Date.now()
+        };
+        try {
+          if ("BroadcastChannel" in window) {
+            const ch = new BroadcastChannel(SYNC_CHANNEL);
+            ch.postMessage(packet);
+            ch.close();
+          }
+        } catch (_) {}
+        try {
+          window.dispatchEvent(new CustomEvent("oasis:formula-updated", { detail: packet }));
+        } catch (_) {}
+      }
+
+      function isUserEditingForm() {
+        const active = document.activeElement;
+        if (!active || !adminBackdrop.classList.contains("show")) return false;
+        return Boolean(active.closest(".oqs-editor-form"));
+      }
 
       function esc(str) {
         return String(str || "")
@@ -1313,7 +1372,14 @@
         }));
       }
 
-      function closeAdminModal() { adminBackdrop.classList.remove("show"); }
+      function closeAdminModal() {
+        adminBackdrop.classList.remove("show");
+        if (pendingRemotePayload) {
+          const next = pendingRemotePayload;
+          pendingRemotePayload = null;
+          applyIncomingState(next.data, next.meta, { silent: true });
+        }
+      }
 
       function openAdminModal() {
         const s = getLiveSession();
@@ -1467,7 +1533,7 @@
       function syncSessionUI(session) {
         currentSession = session || getLiveSession() || null;
         if (!canEdit(currentSession)) closeAdminModal();
-        else if (adminBackdrop.classList.contains("show")) { fillEditorForms(); renderAdminLists(); }
+        else if (adminBackdrop.classList.contains("show") && !isUserEditingForm()) { fillEditorForms(); renderAdminLists(); }
       }
 
       let boundSession = false;
@@ -1515,16 +1581,44 @@
         });
       });
 
+      function applyIncomingState(payload, meta, opts) {
+        const next = mergeState(payload);
+        const nextMeta = meta ? { ...stateMeta, ...meta } : stateMeta;
+        if (opts?.deferIfEditing && isUserEditingForm()) {
+          pendingRemotePayload = { data: next, meta: nextMeta };
+          adminStatus.textContent = "Nueva versión disponible (se aplicará al salir del campo)";
+          return;
+        }
+        state = next;
+        stateMeta = nextMeta;
+        writeCache(state, stateMeta);
+        renderAll();
+        if (adminBackdrop.classList.contains("show") && !isUserEditingForm()) {
+          fillEditorForms();
+          renderAdminLists();
+        }
+        if (opts?.notify) showToast("Fórmula actualizada en vivo");
+      }
+
       async function persistFormula(action, extraPayload) {
         const session = getLiveSession();
         currentSession = session;
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        const localMeta = {
+          version: (stateMeta.version || 0) + 1,
+          updatedAt: Date.now(),
+          rawUpdatedAt: new Date().toISOString()
+        };
+        writeCache(state, localMeta);
+        broadcastState(state, localMeta);
+
         if (!canEdit(session)) return;
-        adminStatus.textContent = "Guardando...";
+        isSaving = true;
+        adminStatus.textContent = "Sincronizando en vivo...";
         try {
           const res = await fetch(getApiUrl(), {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            cache: "no-store",
+            headers: { "Content-Type": "application/json", "Cache-Control": "no-cache" },
             body: JSON.stringify({
               action,
               module: "formula",
@@ -1536,20 +1630,32 @@
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok !== false) {
-            if (data.data && typeof data.data === "object") {
-              state = mergeState(data.data);
-              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-              renderAll();
-              if (adminBackdrop.classList.contains("show")) { fillEditorForms(); renderAdminLists(); }
+            const serverPayload = data.data && typeof data.data === "object" ? data.data : state;
+            const serverMeta = parseMeta({
+              version: data.version ?? serverPayload.version ?? localMeta.version,
+              updatedAt: data.updatedAt ?? serverPayload.updatedAt ?? localMeta.rawUpdatedAt,
+              serverTime: data.serverTime
+            });
+            pendingRemotePayload = null;
+            state = mergeState(serverPayload);
+            stateMeta = serverMeta;
+            writeCache(state, stateMeta);
+            broadcastState(state, stateMeta);
+            renderAll();
+            if (adminBackdrop.classList.contains("show") && !isUserEditingForm()) {
+              fillEditorForms();
+              renderAdminLists();
             }
-            adminStatus.textContent = "Guardado ✓";
-            showToast("Cambios guardados");
+            adminStatus.textContent = "Sincronizado en vivo ✓";
+            showToast("Cambios guardados y publicados");
           } else {
             adminStatus.textContent = data.error || "Guardado local";
             showToast("Guardado local en este navegador");
           }
         } catch (_) {
           adminStatus.textContent = "Sin conexión API (local)";
+        } finally {
+          isSaving = false;
         }
       }
 
@@ -1716,30 +1822,76 @@
         renderContacto();
       }
 
-      async function fetchFormula() {
-        try {
-          const res = await fetch(`${getApiUrl()}?module=formula&_ts=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) return;
-          const json = await res.json();
-          const payload = json && (json.data || json);
-          if (json && json.ok !== false && payload) {
-            state = mergeState(payload);
-            renderAll();
-            if (adminBackdrop.classList.contains("show")) { fillEditorForms(); renderAdminLists(); }
-          }
-        } catch (_) {}
+      async function fetchFormula(force) {
+        if (isSaving && !force) return;
+        if (fetchInFlight && !force) return fetchInFlight;
+        fetchInFlight = (async () => {
+          try {
+            const res = await fetch(`${getApiUrl()}?module=formula&_ts=${Date.now()}`, {
+              cache: "no-store",
+              headers: { "Cache-Control": "no-cache" }
+            });
+            if (!res.ok) return;
+            const json = await res.json();
+            const payload = json && (json.data || json);
+            if (!json || json.ok === false || !payload) return;
+            const incomingMeta = parseMeta({
+              version: json.version ?? payload.version,
+              updatedAt: json.updatedAt ?? payload.updatedAt,
+              serverTime: json.serverTime
+            });
+            const hasChanged = isRemoteNewer(incomingMeta, stateMeta) ||
+              (!incomingMeta.version && !incomingMeta.updatedAt && JSON.stringify(mergeState(payload)) !== JSON.stringify(state));
+            if (hasChanged) {
+              applyIncomingState(payload, incomingMeta, { deferIfEditing: true, notify: stateMeta.version > 0 || stateMeta.updatedAt > 0 });
+            }
+          } catch (_) {}
+        })().finally(() => { fetchInFlight = null; });
+        return fetchInFlight;
       }
 
       try {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (cached && typeof cached === "object") state = mergeState(cached);
+        if (cached && typeof cached === "object") {
+          const cachedData = cached.data && typeof cached.data === "object" ? cached.data : cached;
+          state = mergeState(cachedData);
+          stateMeta = parseMeta(cached);
+        }
+      } catch (_) {}
+
+      window.addEventListener("storage", (e) => {
+        if (e.key !== STORAGE_KEY || !e.newValue) return;
+        try {
+          const parsed = JSON.parse(e.newValue);
+          const payload = parsed?.data || parsed;
+          const meta = parseMeta(parsed);
+          if (payload && isRemoteNewer(meta, stateMeta)) {
+            applyIncomingState(payload, meta, { deferIfEditing: true, notify: true });
+          }
+        } catch (_) {}
+      });
+
+      try {
+        if ("BroadcastChannel" in window) {
+          const bc = new BroadcastChannel(SYNC_CHANNEL);
+          bc.onmessage = (ev) => {
+            const msg = ev?.data;
+            if (!msg || !msg.data) return;
+            const meta = parseMeta(msg);
+            if (isRemoteNewer(meta, stateMeta)) {
+              applyIncomingState(msg.data, meta, { deferIfEditing: true, notify: true });
+            }
+          };
+        }
       } catch (_) {}
 
       renderAll();
-      fetchFormula();
+      fetchFormula(true);
 
-      document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchFormula(); });
-      setInterval(() => { if (!document.hidden) fetchFormula(); }, 15000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchFormula(true); });
+      window.addEventListener("focus", () => fetchFormula(true));
+      window.addEventListener("online", () => fetchFormula(true));
+      setInterval(() => { if (!document.hidden) fetchFormula(false); }, POLL_MS);
     })();
   </script>
 </body>
