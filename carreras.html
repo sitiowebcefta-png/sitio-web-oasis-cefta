@@ -5,6 +5,9 @@
     --oasis-burgundy-dark: #5c0912;
     --oasis-green: #0d6355;
     --oasis-green-dark: #073b33;
+    --oasis-blue: #1d4ed8;
+    --oasis-amber: #b45309;
+    --oasis-indigo: #4338ca;
     --oasis-text: #1c1e21;
     --oasis-muted: #5a6069;
     --oasis-border: #e5e7eb;
@@ -49,8 +52,8 @@
   }
   .oasis-btn-hero.green { background: var(--oasis-green); color: #fff; }
   .oasis-btn-hero.green:hover { background: var(--oasis-green-dark); color: #fff; }
-  .oasis-btn-hero.outline { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.45); color: #fff; }
-  .oasis-btn-hero.outline:hover { background: rgba(255,255,255,0.22); color: #fff; }
+  .oasis-btn-hero.outline { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.45); color: #fff; }
+  .oasis-btn-hero.outline:hover { background: rgba(255,255,255,0.24); color: #fff; }
 
   .oasis-car-wave { width: 100%; line-height: 0; background: #fff; margin-top: -1px; }
   .oasis-car-wave svg { display: block; width: 100%; height: 68px; }
@@ -61,7 +64,7 @@
   /* KPIs */
   .oasis-car-kpis {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px; margin-bottom: 28px;
+    gap: 14px; margin-bottom: 20px;
   }
   .oasis-kpi {
     background: var(--oasis-soft); border: 1px solid var(--oasis-border);
@@ -70,6 +73,17 @@
   .oasis-kpi .ico { font-size: 1.7rem; display: block; margin-bottom: 4px; }
   .oasis-kpi strong { display: block; font-size: 1rem; color: var(--oasis-text); }
   .oasis-kpi span { font-size: 0.82rem; color: var(--oasis-muted); }
+
+  /* BARRA DE SYNC EN VIVO */
+  .oasis-live-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 18px; font-size: 0.82rem; font-weight: 600;
+  }
+  .oasis-live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); display: inline-block; margin-right: 6px;
+  }
 
   /* FILTROS */
   .oasis-car-toolbar {
@@ -86,7 +100,7 @@
   .oasis-car-filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .oasis-fchip {
     padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-    border: 1px solid var(--oasis-border); background: #fff; color: var(--oasis-muted); cursor: pointer;
+    border: 1px solid #cbd5e1; background: #eef2ff; color: #1e3a8a; cursor: pointer;
     font-family: inherit;
   }
   .oasis-fchip.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
@@ -110,8 +124,9 @@
   .oasis-car-ico { font-size: 2.1rem; }
   .oasis-car-tag {
     font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-    background: var(--oasis-soft); border: 1px solid var(--oasis-border); color: var(--oasis-text);
+    background: #fef2f2; border: 1px solid #fecaca; color: #7a0e19;
   }
+  .oasis-car-card.green-top .oasis-car-tag { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
   .oasis-car-card h3 { font-size: 1.28rem; font-weight: 800; margin: 0 0 8px; color: var(--oasis-text); }
   .oasis-car-desc { font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.5; margin: 0 0 14px; }
 
@@ -150,13 +165,13 @@
   .oasis-modal-head h3 { margin: 0 0 4px; font-size: 1.4rem; font-weight: 800; color: #fff; }
   .oasis-modal-head p { margin: 0; font-size: 0.88rem; color: rgba(255,255,255,0.9); }
   .oasis-modal-close {
-    background: rgba(255,255,255,0.18); border: none; color: #fff; width: 34px; height: 34px;
-    border-radius: 50%; font-size: 1.2rem; cursor: pointer; flex-shrink: 0;
+    background: #f59e0b; border: none; color: #111827; width: 34px; height: 34px;
+    border-radius: 50%; font-size: 1.2rem; font-weight: 800; cursor: pointer; flex-shrink: 0;
   }
   .oasis-modal-body { padding: 22px 24px; overflow-y: auto; line-height: 1.5; }
   .oasis-m-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .oasis-m-pill {
-    background: var(--oasis-soft); border: 1px solid var(--oasis-border);
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
     border-radius: 10px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700;
   }
   .oasis-m-section { margin-bottom: 24px; }
@@ -178,8 +193,8 @@
     padding: 12px 16px; font-size: 0.86rem;
   }
   .oasis-hor-empty {
-    background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px;
-    padding: 14px 16px; font-size: 0.88rem; color: var(--oasis-muted);
+    background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 12px;
+    padding: 14px 16px; font-size: 0.88rem; color: #92400e;
   }
   .oasis-hor-table-wrap { overflow-x: auto; border: 1px solid var(--oasis-border); border-radius: 12px; }
   .oasis-hor-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
@@ -206,60 +221,91 @@
 
   /* MODAL EDITOR FLOTANTE CARRERAS (101 Y 102) */
   .oasis-ed-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .oasis-ed-backdrop.open { display: flex; }
   .oasis-ed-modal {
-    width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
-    color: var(--oasis-text); border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
+    width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--oasis-text); border-radius: 20px; border-top: 6px solid var(--oasis-burgundy);
     padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
   .oasis-ed-close {
-    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid #991b1b; background: #fee2e2; color: #991b1b; font-size: 1.2rem; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
-  .oasis-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .oasis-ed-close:hover { background: #dc2626; color: #fff; }
+  .oasis-ed-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding-right: 48px; margin-bottom: 10px;
+  }
   .oasis-ed-tag {
-    display: inline-block; background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem;
-    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-    border-radius: 999px; margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px; background: var(--oasis-burgundy); color: #fff;
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 999px;
   }
-  .oasis-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .oasis-ed-sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; border: 1px solid #93c5fd;
+    color: #1e3a8a; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  }
+  .oasis-ed-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px;
+  }
   .oasis-ed-tab {
-    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 10px 14px; border-radius: 12px; border: 1.5px solid transparent;
+    font-size: 0.86rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
   }
-  .oasis-ed-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-  .oasis-ed-tab.green.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .oasis-ed-tab[data-edtab="general"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .oasis-ed-tab[data-edtab="general"].active { background: #b45309; color: #fff; border-color: #92400e; }
+  .oasis-ed-tab[data-edtab="horarios"] { background: #d1fae5; color: #065f46; border-color: #10b981; }
+  .oasis-ed-tab[data-edtab="horarios"].active { background: #0d6355; color: #fff; border-color: #064e3b; }
+  .oasis-ed-tab[data-edtab="carreras"] { background: #e0e7ff; color: #3730a3; border-color: #6366f1; }
+  .oasis-ed-tab[data-edtab="carreras"].active { background: #4338ca; color: #fff; border-color: #312e81; }
+
+  .oasis-ed-panel-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  }
   .oasis-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
   .oasis-ed-field label { font-size: 0.76rem; font-weight: 700; color: var(--oasis-muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .oasis-ed-field input, .oasis-ed-field select, .oasis-ed-field textarea {
-    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
     background: #fff; font-size: 0.9rem; color: var(--oasis-text); outline: none; font-family: inherit;
   }
   .oasis-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .oasis-ed-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  /* TODOS LOS BOTONES DEL PANEL CON COLOR (NUNCA BLANCO) */
   .oasis-ed-btn {
-    padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--oasis-burgundy);
+    padding: 9px 16px; border-radius: 10px; border: 1.5px solid #5c0912;
     background: var(--oasis-burgundy); color: #fff; font-size: 0.86rem; font-weight: 700;
     cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.12s ease, opacity 0.12s ease;
   }
-  .oasis-ed-btn.sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 8px; }
-  .oasis-ed-btn.green { background: var(--oasis-green); border-color: var(--oasis-green); }
-  .oasis-ed-btn.secondary { background: #fff; color: #1c1e21; border-color: #cbd5e1; }
-  .oasis-ed-btn.danger { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-  .oasis-ed-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+  .oasis-ed-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .oasis-ed-btn.sm { padding: 6px 11px; font-size: 0.76rem; border-radius: 8px; }
+  .oasis-ed-btn.green { background: #0d6355; border-color: #064e3b; color: #fff; }
+  .oasis-ed-btn.blue { background: #1d4ed8; border-color: #1e3a8a; color: #fff; }
+  .oasis-ed-btn.amber { background: #d97706; border-color: #92400e; color: #fff; }
+  .oasis-ed-btn.indigo { background: #4338ca; border-color: #312e81; color: #fff; }
+  .oasis-ed-btn.secondary { background: #dbeafe; border-color: #3b82f6; color: #1e3a8a; }
+  .oasis-ed-btn.danger { background: #dc2626; border-color: #991b1b; color: #fff; }
+  .oasis-ed-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
   .oasis-ed-card {
-    border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; background: #f8fafc;
-    margin-bottom: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    border: 1px solid #cbd5e1; border-left: 4px solid #0d6355; border-radius: 12px;
+    padding: 12px 14px; background: #f0fdf4; margin-bottom: 10px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   }
   .oasis-ed-actions {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
   }
-  .oasis-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+  .oasis-ed-msg {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    font-size: 0.86rem; font-weight: 700; min-height: 20px;
+  }
 
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
     background: #0d6355 !important; border: 1.5px solid #094a40 !important;
@@ -267,7 +313,9 @@
   }
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
-  @media (max-width: 720px) { .oasis-ed-row2, .oasis-ed-row3 { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) {
+    .oasis-ed-row2, .oasis-ed-row3, .oasis-ed-tabs { grid-template-columns: 1fr; }
+  }
   @media (max-width: 640px) { .oasis-car-grid { grid-template-columns: 1fr; } }
 </style>
 
@@ -294,6 +342,11 @@
 
   <section id="ofertas-academicas" class="oasis-car-main">
     <div class="oasis-car-kpis" id="car-kpis"></div>
+
+    <div class="oasis-live-strip" id="car-live-strip">
+      <div><span class="oasis-live-dot"></span><strong id="car-live-status">Sincronizado en vivo con el portal</strong></div>
+      <div id="car-live-meta">Versión v0 • Esperando actualización</div>
+    </div>
 
     <div class="oasis-car-toolbar">
       <input type="text" id="oasis-car-search" class="oasis-car-search" placeholder="Buscar carrera, materia o profesor (ej.: Gastronomía, SIG, Hotelería, Inglés)...">
@@ -329,17 +382,22 @@
 <div class="oasis-ed-backdrop" id="car-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="car-ed-heading">
   <div class="oasis-ed-modal">
     <button type="button" class="oasis-ed-close" id="car-ed-close" aria-label="Cerrar editor">×</button>
-    <span class="oasis-ed-tag">Presidencia &amp; Sec. General</span>
-    <h3 id="car-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Carreras y Horarios</h3>
+    <div class="oasis-ed-top">
+      <div>
+        <span class="oasis-ed-tag">Presidencia &amp; Sec. General • Live Portal</span>
+        <h3 id="car-ed-heading" style="margin:6px 0 0; font-size:1.3rem; font-weight:800;">Editor — Carreras y Horarios</h3>
+      </div>
+      <span class="oasis-ed-sync-pill" id="car-ed-sync-pill">Sync v0</span>
+    </div>
 
     <div class="oasis-ed-tabs" id="car-ed-tabs">
-      <button type="button" class="oasis-ed-tab active" data-edtab="general">Hero y KPIs</button>
-      <button type="button" class="oasis-ed-tab green" data-edtab="horarios">Horarios de cursada</button>
-      <button type="button" class="oasis-ed-tab" data-edtab="carreras">Datos de carreras</button>
+      <button type="button" class="oasis-ed-tab active" data-edtab="general">1. Hero y KPIs</button>
+      <button type="button" class="oasis-ed-tab" data-edtab="horarios">2. Horarios de cursada</button>
+      <button type="button" class="oasis-ed-tab" data-edtab="carreras">3. Datos de carreras</button>
     </div>
 
     <!-- PESTAÑA 1: GENERAL / HERO / KPIS -->
-    <div id="car-ed-pane-general">
+    <div id="car-ed-pane-general" class="oasis-ed-panel-box">
       <div class="oasis-ed-field">
         <label for="ed-badge">Badge del hero</label>
         <input id="ed-badge" type="text">
@@ -369,21 +427,22 @@
       <h4 style="margin:14px 0 8px; font-size:0.95rem; color:var(--oasis-burgundy);">Tarjetas KPI superiores</h4>
       <div id="ed-kpis-wrap"></div>
       <div class="oasis-ed-actions">
-        <button type="button" class="oasis-ed-btn" id="car-ed-save-general">Guardar cambios en Redis</button>
+        <button type="button" class="oasis-ed-btn amber" id="car-ed-save-general">Publicar Hero y KPIs en vivo</button>
+        <button type="button" class="oasis-ed-btn blue" id="car-ed-reload-btn">Actualizar desde nube</button>
       </div>
     </div>
 
     <!-- PESTAÑA 2: HORARIOS DE CURSADA -->
     <div id="car-ed-pane-horarios" style="display:none;">
-      <div class="oasis-ed-field">
-        <label for="hor-carrera">Seleccionar carrera</label>
-        <select id="hor-carrera"></select>
-      </div>
+      <div class="oasis-ed-panel-box">
+        <div class="oasis-ed-field">
+          <label for="hor-carrera">Seleccionar carrera</label>
+          <select id="hor-carrera"></select>
+        </div>
 
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin:10px 0 14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
-          <strong id="hor-form-title" style="font-size:0.92rem; color:var(--oasis-burgundy);">Agregar horario de cursada</strong>
-          <button type="button" class="oasis-ed-btn sm secondary" id="hor-cancel-edit" style="display:none;">Cancelar edición</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0; gap:8px; flex-wrap:wrap;">
+          <strong id="hor-form-title" style="font-size:0.92rem; color:var(--oasis-green);">Agregar horario de cursada</strong>
+          <button type="button" class="oasis-ed-btn sm amber" id="hor-cancel-edit" style="display:none;">Cancelar edición</button>
         </div>
 
         <div class="oasis-ed-row2">
@@ -420,7 +479,8 @@
 
         <div class="oasis-ed-actions">
           <button type="button" class="oasis-ed-btn secondary" id="hor-add-btn">+ Agregar horario</button>
-          <button type="button" class="oasis-ed-btn green" id="hor-save-btn">Guardar horarios en Redis</button>
+          <button type="button" class="oasis-ed-btn green" id="hor-save-btn">Publicar horarios en vivo</button>
+          <button type="button" class="oasis-ed-btn blue" id="hor-reload-btn">Actualizar desde nube</button>
         </div>
       </div>
 
@@ -428,7 +488,7 @@
     </div>
 
     <!-- PESTAÑA 3: DATOS DE CARRERAS -->
-    <div id="car-ed-pane-carreras" style="display:none;">
+    <div id="car-ed-pane-carreras" class="oasis-ed-panel-box" style="display:none;">
       <div class="oasis-ed-field">
         <label for="cd-carrera">Carrera a editar</label>
         <select id="cd-carrera"></select>
@@ -480,11 +540,12 @@
         <input id="cd-res" type="text">
       </div>
       <div class="oasis-ed-actions">
-        <button type="button" class="oasis-ed-btn" id="cd-save-btn">Guardar datos de carrera en Redis</button>
+        <button type="button" class="oasis-ed-btn indigo" id="cd-save-btn">Publicar carrera en vivo</button>
+        <button type="button" class="oasis-ed-btn blue" id="cd-reload-btn">Actualizar desde nube</button>
       </div>
     </div>
 
-    <div class="oasis-ed-msg" id="car-ed-msg" role="status" aria-live="polite"></div>
+    <div class="oasis-ed-msg" id="car-ed-msg" role="status" aria-live="polite">Listo para sincronizar con el portal.</div>
   </div>
 </div>
 
@@ -493,6 +554,8 @@
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
     const TURNO_LABELS = { manana: "Mañana", tarde: "Tarde", noche: "Noche", virtual: "Virtual" };
+    const SYNC_CHANNEL_NAME = "oasis-carreras-live-sync";
+    const POLL_MS = 12000;
 
     const DEFAULT_KPIS = [
       { ico: "🎓", title: "6 carreras", sub: "Pregrado y Ciclo de Grado" },
@@ -502,219 +565,85 @@
 
     const BASE_CARRERAS = [
       {
-        id: "guia",
-        icono: "🗺️",
-        nombre: "Guía de Turismo",
-        titulo: "Técnico/a Universitario/a en Guía de Turismo",
-        tipo: "tecnicatura",
-        etiqueta: "Tecnicatura • 3 años",
-        green: false,
-        modalidad: "Presencial",
-        duracion: "3 años",
-        horas: "1.984 hs reloj",
-        turnos: ["manana", "tarde"],
+        id: "guia", icono: "🗺️", nombre: "Guía de Turismo", titulo: "Técnico/a Universitario/a en Guía de Turismo",
+        tipo: "tecnicatura", etiqueta: "Tecnicatura • 3 años", green: false, modalidad: "Presencial",
+        duracion: "3 años", horas: "1.984 hs reloj", turnos: ["manana", "tarde"],
         desc: "Guiado regional, interpretación del patrimonio cultural y natural, coordinación de grupos y prácticas en territorio.",
-        coordinacion: "Lic. Isabel Irusta (ctugt@upc.edu.ar)",
-        asistencia: "Tec. María de los Ángeles Moreno (asist.tugt@upc.edu.ar)",
+        coordinacion: "Lic. Isabel Irusta (ctugt@upc.edu.ar)", asistencia: "Tec. María de los Ángeles Moreno (asist.tugt@upc.edu.ar)",
         resoluciones: "Res. Ministerial N.º 490/2020 • Res. Rectoral N.º 250/2019",
         plan: [
-          {
-            anio: "Primer año",
-            anuales: ["Lengua extranjera con fines específicos 1", "Lengua extranjera con fines específicos 2", "Práctica profesionalizante 1"],
-            c1: ["Introducción al turismo", "Entornos contemporáneos del turismo", "Espacio turístico cordobés"],
-            c2: ["Seminario electivo institucional", "Lectura y escritura académicas", "Historia de los movimientos artísticos y culturales 1", "Información turística"]
-          },
-          {
-            anio: "Segundo año",
-            anuales: ["Lengua extranjera con fines específicos 3", "Lengua extranjera con fines específicos 4", "Práctica profesionalizante 2"],
-            c1: ["Organización y gestión de empresas de servicios turísticos", "Técnicas de guiado", "Espacio turístico argentino y americano"],
-            c2: ["Ambiente y turismo", "Historia de los movimientos artísticos y culturales 2", "Informática y nuevas tecnologías"]
-          },
-          {
-            anio: "Tercer año",
-            anuales: ["Lengua extranjera con fines específicos 5", "Lengua extranjera con fines específicos 6", "Práctica profesionalizante 3"],
-            c1: ["Roles de emergencia en turismo", "Espacio turístico universal", "Animación turística"],
-            c2: ["Comercialización de servicios de guiado", "Planeamiento turístico", "Diseño de circuitos"]
-          }
+          { anio: "Primer año", anuales: ["Lengua extranjera con fines específicos 1", "Lengua extranjera con fines específicos 2", "Práctica profesionalizante 1"], c1: ["Introducción al turismo", "Entornos contemporáneos del turismo", "Espacio turístico cordobés"], c2: ["Seminario electivo institucional", "Lectura y escritura académicas", "Historia de los movimientos artísticos y culturales 1", "Información turística"] },
+          { anio: "Segundo año", anuales: ["Lengua extranjera con fines específicos 3", "Lengua extranjera con fines específicos 4", "Práctica profesionalizante 2"], c1: ["Organización y gestión de empresas de servicios turísticos", "Técnicas de guiado", "Espacio turístico argentino y americano"], c2: ["Ambiente y turismo", "Historia de los movimientos artísticos y culturales 2", "Informática y nuevas tecnologías"] },
+          { anio: "Tercer año", anuales: ["Lengua extranjera con fines específicos 5", "Lengua extranjera con fines específicos 6", "Práctica profesionalizante 3"], c1: ["Roles de emergencia en turismo", "Espacio turístico universal", "Animación turística"], c2: ["Comercialización de servicios de guiado", "Planeamiento turístico", "Diseño de circuitos"] }
         ]
       },
       {
-        id: "viajes",
-        icono: "✈️",
-        nombre: "Gestión de Viajes y Turismo",
-        titulo: "Técnico/a Universitario/a en Gestión de Viajes y Turismo",
-        tipo: "tecnicatura",
-        etiqueta: "Tecnicatura • 3 años",
-        green: true,
-        modalidad: "Presencial",
-        duracion: "3 años",
-        horas: "1.984 hs reloj",
-        turnos: ["manana", "tarde", "noche"],
+        id: "viajes", icono: "✈️", nombre: "Gestión de Viajes y Turismo", titulo: "Técnico/a Universitario/a en Gestión de Viajes y Turismo",
+        tipo: "tecnicatura", etiqueta: "Tecnicatura • 3 años", green: true, modalidad: "Presencial",
+        duracion: "3 años", horas: "1.984 hs reloj", turnos: ["manana", "tarde", "noche"],
         desc: "Operación y gestión de agencias de viajes, comercialización, diseño de itinerarios y sistemas de distribución global (GDS).",
-        coordinacion: "Lic. Sebastián Pedernera (ctugvt@upc.edu.ar)",
-        asistencia: "Jorge Alaniz (ctugvt@upc.edu.ar)",
+        coordinacion: "Lic. Sebastián Pedernera (ctugvt@upc.edu.ar)", asistencia: "Jorge Alaniz (ctugvt@upc.edu.ar)",
         resoluciones: "Res. Ministerial N.º 851/2020 • Res. Rectoral N.º 256/2019",
         plan: [
-          {
-            anio: "Primer año",
-            anuales: ["Lengua extranjera con fines específicos 1", "Lengua extranjera con fines específicos 2", "Práctica profesionalizante 1"],
-            c1: ["Introducción al turismo", "Entornos contemporáneos del turismo", "Espacio turístico cordobés"],
-            c2: ["Seminario electivo institucional", "Lectura y escritura académicas", "Informática y nuevas tecnologías", "Relaciones laborales"]
-          },
-          {
-            anio: "Segundo año",
-            anuales: ["Lengua extranjera con fines específicos 3", "Lengua extranjera con fines específicos 4", "Práctica profesionalizante 2"],
-            c1: ["Organización y gestión de empresas de servicios turísticos", "Producción y venta de servicios turísticos 1", "Espacio turístico argentino y americano"],
-            c2: ["Organización de empresas de viajes y transporte", "Sistemas de distribución global", "Gestión económica administrativa en empresas de viajes y transporte"]
-          },
-          {
-            anio: "Tercer año",
-            anuales: ["Lengua extranjera con fines específicos 5", "Lengua extranjera con fines específicos 6", "Práctica profesionalizante 3"],
-            c1: ["Comercialización de servicios turísticos", "Espacio turístico universal", "Producción y venta de servicios turísticos 2"],
-            c2: ["Comercialización en empresas de viajes y transporte", "Planeamiento turístico", "Servicios y productos turísticos innovadores"]
-          }
+          { anio: "Primer año", anuales: ["Lengua extranjera con fines específicos 1", "Lengua extranjera con fines específicos 2", "Práctica profesionalizante 1"], c1: ["Introducción al turismo", "Entornos contemporáneos del turismo", "Espacio turístico cordobés"], c2: ["Seminario electivo institucional", "Lectura y escritura académicas", "Informática y nuevas tecnologías", "Relaciones laborales"] },
+          { anio: "Segundo año", anuales: ["Lengua extranjera con fines específicos 3", "Lengua extranjera con fines específicos 4", "Práctica profesionalizante 2"], c1: ["Organización y gestión de empresas de servicios turísticos", "Producción y venta de servicios turísticos 1", "Espacio turístico argentino y americano"], c2: ["Organización de empresas de viajes y transporte", "Sistemas de distribución global", "Gestión económica administrativa en empresas de viajes y transporte"] },
+          { anio: "Tercer año", anuales: ["Lengua extranjera con fines específicos 5", "Lengua extranjera con fines específicos 6", "Práctica profesionalizante 3"], c1: ["Comercialización de servicios turísticos", "Espacio turístico universal", "Producción y venta de servicios turísticos 2"], c2: ["Comercialización en empresas de viajes y transporte", "Planeamiento turístico", "Servicios y productos turísticos innovadores"] }
         ]
       },
       {
-        id: "licenciatura",
-        icono: "🎓",
-        nombre: "Licenciatura en Turismo (CCC)",
-        titulo: "Licenciado/a en Turismo (Ciclo de Complementación Curricular)",
-        tipo: "grado",
-        etiqueta: "Ciclo de Grado • 1½ años",
-        green: false,
-        modalidad: "Semipresencial",
-        duracion: "1½ años (3 cuatrimestres) + TFL",
-        horas: "1.144 hs reloj",
-        turnos: [],
+        id: "licenciatura", icono: "🎓", nombre: "Licenciatura en Turismo (CCC)", titulo: "Licenciado/a en Turismo (Ciclo de Complementación Curricular)",
+        tipo: "grado", etiqueta: "Ciclo de Grado • 1½ años", green: false, modalidad: "Semipresencial",
+        duracion: "1½ años (3 cuatrimestres) + TFL", horas: "1.144 hs reloj", turnos: [],
         desc: "Ciclo de articulación y grado: investigación aplicada, políticas turísticas, calidad, patrimonio y evaluación de proyectos.",
-        coordinacion: "Prof. y Lic. Susana Carrizo (direccionlicenciatura.fta@upc.edu.ar)",
-        asistencia: "Paola Albornoz (licenciatura.fta@upc.edu.ar)",
+        coordinacion: "Prof. y Lic. Susana Carrizo (direccionlicenciatura.fta@upc.edu.ar)", asistencia: "Paola Albornoz (licenciatura.fta@upc.edu.ar)",
         resoluciones: "Res. Ministerial N.º 267/2025 • N.º 1430/2018 • Res. Rectorales 246/2023, 218/2017 y 195/2016",
         plan: [
-          {
-            anio: "Trayecto Curricular (3 cuatrimestres)",
-            anuales: ["Trabajo final de Licenciatura"],
-            c1: ["Sociología del Turismo", "Estadística Aplicada al Turismo", "Derecho del Turismo", "Lengua Extranjera con Fines Específicos I", "Metodología de la Investigación Aplicada al Turismo"],
-            c2: ["Políticas Turísticas", "Gestión de la Calidad en Turismo", "Lengua Extranjera con Fines Específicos II", "Ética Profesional", "Taller de Elaboración del Trabajo Final I"],
-            c3: ["Diseño y Evaluación de Proyectos Turísticos", "Gestión del Patrimonio Turístico", "Lengua Extranjera con Fines Específicos III", "Taller de Elaboración del Trabajo Final II"]
-          }
+          { anio: "Trayecto Curricular (3 cuatrimestres)", anuales: ["Trabajo final de Licenciatura"], c1: ["Sociología del Turismo", "Estadística Aplicada al Turismo", "Derecho del Turismo", "Lengua Extranjera con Fines Específicos I", "Metodología de la Investigación Aplicada al Turismo"], c2: ["Políticas Turísticas", "Gestión de la Calidad en Turismo", "Lengua Extranjera con Fines Específicos II", "Ética Profesional", "Taller de Elaboración del Trabajo Final I"], c3: ["Diseño y Evaluación de Proyectos Turísticos", "Gestión del Patrimonio Turístico", "Lengua Extranjera con Fines Específicos III", "Taller de Elaboración del Trabajo Final II"] }
         ]
       },
       {
-        id: "hoteleria",
-        icono: "🏨",
-        nombre: "Hotelería",
-        titulo: "Técnico/a Universitario/a en Hotelería",
-        tipo: "tecnicatura",
-        etiqueta: "Tecnicatura • 3 años",
-        green: true,
-        modalidad: "Presencial",
-        duracion: "3 años",
-        horas: "1.984 hs reloj",
-        turnos: ["manana", "tarde", "noche"],
+        id: "hoteleria", icono: "🏨", nombre: "Hotelería", titulo: "Técnico/a Universitario/a en Hotelería",
+        tipo: "tecnicatura", etiqueta: "Tecnicatura • 3 años", green: true, modalidad: "Presencial",
+        duracion: "3 años", horas: "1.984 hs reloj", turnos: ["manana", "tarde", "noche"],
         desc: "Recepción, pisos, hospitalidad, alimentos y bebidas, costos, gestión de eventos y comercialización hotelera.",
-        coordinacion: "Lic. María Soledad Cáceres (ctuh@upc.edu.ar)",
-        asistencia: "Ana Laura Delgado (infotuh.fta@upc.edu.ar)",
+        coordinacion: "Lic. María Soledad Cáceres (ctuh@upc.edu.ar)", asistencia: "Ana Laura Delgado (infotuh.fta@upc.edu.ar)",
         resoluciones: "Res. Ministerial N.º 510/2020 • Res. Rectoral N.º 253/2019",
         plan: [
-          {
-            anio: "Primer año",
-            anuales: ["Lengua extranjera con fines específicos 1", "Lengua extranjera con fines específicos 2", "Práctica profesionalizante 1"],
-            c1: ["Introducción al turismo", "Entornos contemporáneos del turismo", "Departamento recepción"],
-            c2: ["Seminario electivo institucional", "Lectura y escritura académicas", "Informática y nuevas tecnologías", "Departamento pisos y mantenimiento"]
-          },
-          {
-            anio: "Segundo año",
-            anuales: ["Lengua extranjera con fines específicos 3", "Lengua extranjera con fines específicos 4", "Práctica profesionalizante 2"],
-            c1: ["Organización y gestión de empresas de servicios turísticos", "Contabilidad de costos y compras en hotelería", "Alimentos y bebidas 1: gestión"],
-            c2: ["Cosmovisión histórica y patrimonio turístico", "Recursos humanos en la hotelería", "Alimentos y bebidas 2: servicios"]
-          },
-          {
-            anio: "Tercer año",
-            anuales: ["Lengua extranjera con fines específicos 5", "Lengua extranjera con fines específicos 6", "Práctica profesionalizante 3"],
-            c1: ["Comercialización de servicios turísticos", "Supervisión en alojamiento", "Gestión integral de eventos"],
-            c2: ["Comercialización en empresas de alojamiento", "Planeamiento turístico", "Emprendimientos sustentables"]
-          }
+          { anio: "Primer año", anuales: ["Lengua extranjera con fines específicos 1", "Lengua extranjera con fines específicos 2", "Práctica profesionalizante 1"], c1: ["Introducción al turismo", "Entornos contemporáneos del turismo", "Departamento recepción"], c2: ["Seminario electivo institucional", "Lectura y escritura académicas", "Informática y nuevas tecnologías", "Departamento pisos y mantenimiento"] },
+          { anio: "Segundo año", anuales: ["Lengua extranjera con fines específicos 3", "Lengua extranjera con fines específicos 4", "Práctica profesionalizante 2"], c1: ["Organización y gestión de empresas de servicios turísticos", "Contabilidad de costos y compras en hotelería", "Alimentos y bebidas 1: gestión"], c2: ["Cosmovisión histórica y patrimonio turístico", "Recursos humanos en la hotelería", "Alimentos y bebidas 2: servicios"] },
+          { anio: "Tercer año", anuales: ["Lengua extranjera con fines específicos 5", "Lengua extranjera con fines específicos 6", "Práctica profesionalizante 3"], c1: ["Comercialización de servicios turísticos", "Supervisión en alojamiento", "Gestión integral de eventos"], c2: ["Comercialización en empresas de alojamiento", "Planeamiento turístico", "Emprendimientos sustentables"] }
         ]
       },
       {
-        id: "gastronomia",
-        icono: "🍳",
-        nombre: "Gastronomía",
-        titulo: "Técnico/a Universitario/a en Gastronomía",
-        tipo: "tecnicatura",
-        etiqueta: "Tecnicatura • 3 años",
-        green: false,
-        modalidad: "Presencial",
-        duracion: "3 años",
-        horas: "1.920 hs reloj",
-        turnos: ["manana", "tarde"],
+        id: "gastronomia", icono: "🍳", nombre: "Gastronomía", titulo: "Técnico/a Universitario/a en Gastronomía",
+        tipo: "tecnicatura", etiqueta: "Tecnicatura • 3 años", green: false, modalidad: "Presencial",
+        duracion: "3 años", horas: "1.920 hs reloj", turnos: ["manana", "tarde"],
         desc: "Panadería, pastelería, cocina regional e internacional, inocuidad alimentaria, nutrición, catering y diseño de menú.",
-        coordinacion: "Lic. Emiliano José Toledo Arévalo (ctug@upc.edu.ar)",
-        asistencia: "Téc. Andrea Raggiotti y Lic. Damiana Quignard (asist.tug@upc.edu.ar)",
+        coordinacion: "Lic. Emiliano José Toledo Arévalo (ctug@upc.edu.ar)", asistencia: "Téc. Andrea Raggiotti y Lic. Damiana Quignard (asist.tug@upc.edu.ar)",
         resoluciones: "Res. Ministerial N.º 361/2020 • Res. Rectoral N.º 259/2019",
         plan: [
-          {
-            anio: "Primer año",
-            anuales: ["Lengua extranjera con fines específicos 1", "Lengua extranjera con fines específicos 2", "Práctica profesionalizante 1"],
-            c1: ["Introducción al turismo", "Seguridad e inocuidad alimentaria", "Panadería"],
-            c2: ["Seminario electivo institucional", "Lectura y escritura académicas", "Composición y propiedades de los alimentos 1", "Pastelería 1"]
-          },
-          {
-            anio: "Segundo año",
-            anuales: ["Lengua extranjera con fines específicos 3", "Lengua extranjera con fines específicos 4", "Práctica profesionalizante 2"],
-            c1: ["Organización y gestión de empresas de servicios turísticos", "Composición y propiedades de los alimentos 2", "Pastelería 2"],
-            c2: ["Historia socio-cultural de la gastronomía", "Cocina regional argentina", "Nutrición y alimentación saludable"]
-          },
-          {
-            anio: "Tercer año",
-            anuales: ["Práctica profesionalizante 3", "Cocina internacional"],
-            c1: ["Servicios y atención al cliente", "Eventos gastronómicos y catering", "Gastronomía científica y creativa"],
-            c2: ["Menú", "Bebidas", "Emprendimientos sustentables"]
-          }
+          { anio: "Primer año", anuales: ["Lengua extranjera con fines específicos 1", "Lengua extranjera con fines específicos 2", "Práctica profesionalizante 1"], c1: ["Introducción al turismo", "Seguridad e inocuidad alimentaria", "Panadería"], c2: ["Seminario electivo institucional", "Lectura y escritura académicas", "Composición y propiedades de los alimentos 1", "Pastelería 1"] },
+          { anio: "Segundo año", anuales: ["Lengua extranjera con fines específicos 3", "Lengua extranjera con fines específicos 4", "Práctica profesionalizante 2"], c1: ["Organización y gestión de empresas de servicios turísticos", "Composición y propiedades de los alimentos 2", "Pastelería 2"], c2: ["Historia socio-cultural de la gastronomía", "Cocina regional argentina", "Nutrición y alimentación saludable"] },
+          { anio: "Tercer año", anuales: ["Práctica profesionalizante 3", "Cocina internacional"], c1: ["Servicios y atención al cliente", "Eventos gastronómicos y catering", "Gastronomía científica y creativa"], c2: ["Menú", "Bebidas", "Emprendimientos sustentables"] }
         ]
       },
       {
-        id: "guardaparque",
-        icono: "🌲",
-        nombre: "Guardaparque",
-        titulo: "Técnico/a Universitario/a en Guardaparque",
-        tipo: "tecnicatura",
-        etiqueta: "Tecnicatura • 3 años",
-        green: true,
-        modalidad: "Presencial",
-        duracion: "3 años",
-        horas: "1.760 hs reloj",
-        turnos: ["tarde", "noche"],
+        id: "guardaparque", icono: "🌲", nombre: "Guardaparque", titulo: "Técnico/a Universitario/a en Guardaparque",
+        tipo: "tecnicatura", etiqueta: "Tecnicatura • 3 años", green: true, modalidad: "Presencial",
+        duracion: "3 años", horas: "1.760 hs reloj", turnos: ["tarde", "noche"],
         desc: "Conservación de áreas protegidas, biodiversidad, manejo del fuego, derecho ambiental, trabajo de campo y SIG.",
-        coordinacion: "Téc. Luciano Planté (guardaparque.fta@upc.edu.ar)",
-        asistencia: "Lic. Celeste Suares (asist.guardaparque@upc.edu.ar)",
+        coordinacion: "Téc. Luciano Planté (guardaparque.fta@upc.edu.ar)", asistencia: "Lic. Celeste Suares (asist.guardaparque@upc.edu.ar)",
         resoluciones: "Res. Rectoral N.º 176/2016 • Res. Ministerial N.º 2586/2017",
         plan: [
-          {
-            anio: "Primer año",
-            anuales: ["Administración y planificación de áreas protegidas I", "Práctica profesionalizante I"],
-            c1: ["Biodiversidad I", "Introducción al turismo", "Lectura y escritura académicas"],
-            c2: ["Educación ambiental", "Primeros auxilios", "Ecología"]
-          },
-          {
-            anio: "Segundo año",
-            anuales: ["Administración y planificación de áreas protegidas II", "Práctica profesionalizante II"],
-            c1: ["Lengua extranjera con fines específicos I", "Derecho ambiental", "Biodiversidad II"],
-            c2: ["Lengua extranjera con fines específicos II", "Contexto social y trabajo comunitario en áreas protegidas", "Técnicas de estudio de campo"]
-          },
-          {
-            anio: "Tercer año",
-            anuales: ["Manejo del Fuego", "Práctica profesionalizante 3"],
-            c1: ["Conservación del patrimonio", "Técnicas de estudio de campo 2"],
-            c2: ["Problemas ambientales en áreas protegidas", "Sistemas de información geográfica"]
-          }
+          { anio: "Primer año", anuales: ["Administración y planificación de áreas protegidas I", "Práctica profesionalizante I"], c1: ["Biodiversidad I", "Introducción al turismo", "Lectura y escritura académicas"], c2: ["Educación ambiental", "Primeros auxilios", "Ecología"] },
+          { anio: "Segundo año", anuales: ["Administración y planificación de áreas protegidas II", "Práctica profesionalizante II"], c1: ["Lengua extranjera con fines específicos I", "Derecho ambiental", "Biodiversidad II"], c2: ["Lengua extranjera con fines específicos II", "Contexto social y trabajo comunitario en áreas protegidas", "Técnicas de estudio de campo"] },
+          { anio: "Tercer año", anuales: ["Manejo del Fuego", "Práctica profesionalizante 3"], c1: ["Conservación del patrimonio", "Técnicas de estudio de campo 2"], c2: ["Problemas ambientales en áreas protegidas", "Sistemas de información geográfica"] }
         ]
       }
     ];
 
     let pageData = {
+      version: 0,
       badge: "Oferta Académica • Comunidades de Aula FTA",
       title: "Carreras, planes de estudio y horarios",
       desc: "Explorá las 6 carreras de la Facultad de Turismo y Ambiente (UPC): consultá el plan de estudio año por año, coordinadores y horarios de cursado.",
@@ -723,7 +652,9 @@
       btn2Href: "simulador-avance-carrera.html",
       kpis: DEFAULT_KPIS.map(k => ({ ...k })),
       overrides: {},
-      horarios: {}
+      horarios: {},
+      updatedBy: null,
+      updatedAt: null
     };
 
     const gridEl = document.getElementById("oasis-car-grid");
@@ -737,6 +668,9 @@
 
     let activeFilter = "todas";
     let editingHorarioId = null;
+    let lastSyncedVersion = -1;
+    let lastSyncedUpdatedAt = "";
+    let syncChannel = null;
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({
@@ -760,6 +694,22 @@
       const text = await res.text().catch(() => "");
       if (!text) return {};
       try { return JSON.parse(text); } catch (_) { return { error: text.slice(0, 180) }; }
+    }
+
+    function formatDateAr(iso) {
+      if (!iso) return "sin fecha";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function updateLiveStrip(stateText = "Sincronizado en vivo con el portal") {
+      const v = Number(pageData.version) || 0;
+      const by = pageData.updatedBy ? ` • ${pageData.updatedBy}` : "";
+      const at = pageData.updatedAt ? ` • ${formatDateAr(pageData.updatedAt)}` : "";
+      document.getElementById("car-live-status").textContent = stateText;
+      document.getElementById("car-live-meta").textContent = `v${v}${by}${at}`;
+      document.getElementById("car-ed-sync-pill").textContent = `Sync v${v}`;
     }
 
     function getMergedCarreras() {
@@ -864,13 +814,7 @@
         ? `<div class="oasis-hor-table-wrap">
             <table class="oasis-hor-table">
               <thead>
-                <tr>
-                  <th>Materia</th>
-                  <th>Turno</th>
-                  <th>Días / Horario</th>
-                  <th>Profesor/a</th>
-                  <th>Aula / Com.</th>
-                </tr>
+                <tr><th>Materia</th><th>Turno</th><th>Días / Horario</th><th>Profesor/a</th><th>Aula / Com.</th></tr>
               </thead>
               <tbody>
                 ${c.horariosList.map(h => `
@@ -906,14 +850,8 @@
           <span class="oasis-m-pill">Carga: ${esc(c.horas)}</span>
           <span class="oasis-m-pill">Horarios: ${c.horariosList.length ? c.horariosList.length + " cargados" : "Próximamente"}</span>
         </div>
-        <div class="oasis-m-section">
-          <h4>Horarios de cursado</h4>
-          ${horHtml}
-        </div>
-        <div class="oasis-m-section">
-          <h4>Plan de Estudio oficial</h4>
-          ${planHtml}
-        </div>
+        <div class="oasis-m-section"><h4>Horarios de cursado</h4>${horHtml}</div>
+        <div class="oasis-m-section"><h4>Plan de Estudio oficial</h4>${planHtml}</div>
         <div class="oasis-m-section">
           <h4>Dirección de Carrera y Resoluciones</h4>
           <div class="oasis-m-contact">
@@ -924,15 +862,12 @@
         </div>
       `;
 
-      mFoot.innerHTML = `
-        <button type="button" class="oasis-btn-plan" style="width:auto; padding:10px 18px;" id="oasis-m-close-btn">Cerrar</button>
-      `;
+      mFoot.innerHTML = `<button type="button" class="oasis-btn-plan" style="width:auto; padding:10px 18px;" id="oasis-m-close-btn">Cerrar</button>`;
       document.getElementById("oasis-m-close-btn").addEventListener("click", closeModal);
       modalBg.classList.add("open");
     }
 
     function closeModal() { modalBg.classList.remove("open"); }
-
     document.getElementById("oasis-m-close").addEventListener("click", closeModal);
     modalBg.addEventListener("click", e => { if (e.target === modalBg) closeModal(); });
 
@@ -944,24 +879,47 @@
         renderGrid();
       });
     });
-
     searchEl.addEventListener("input", renderGrid);
 
-    async function loadData() {
+    function applyServerPayload(json, forceRender = false) {
+      const incoming = json?.data;
+      if (!incoming || typeof incoming !== "object") return false;
+      const ver = Number(json.version ?? incoming.version ?? 0);
+      const upd = String(json.updatedAt ?? incoming.updatedAt ?? "");
+      const changed = forceRender || ver !== lastSyncedVersion || upd !== lastSyncedUpdatedAt;
+      if (!changed) return false;
+
+      pageData = {
+        ...pageData,
+        ...incoming,
+        version: ver,
+        updatedAt: upd || pageData.updatedAt,
+        updatedBy: incoming.updatedBy || pageData.updatedBy,
+        kpis: Array.isArray(incoming.kpis) && incoming.kpis.length ? incoming.kpis : DEFAULT_KPIS,
+        overrides: (incoming.overrides && typeof incoming.overrides === "object") ? incoming.overrides : {},
+        horarios: (incoming.horarios && typeof incoming.horarios === "object") ? incoming.horarios : {}
+      };
+      lastSyncedVersion = ver;
+      lastSyncedUpdatedAt = upd;
+      renderGrid();
+      updateLiveStrip("En vivo • Sincronizado con portal");
+      if (edBackdrop.classList.contains("open")) {
+        renderHorariosEditorList();
+        loadCarreraIntoEditor();
+      }
+      return true;
+    }
+
+    async function loadData(forceRender = false) {
       try {
         const res = await fetch(`${API_URL}?module=carreras&_ts=${Date.now()}`, { cache: "no-store" });
         const json = await parseJsonSafe(res);
-        if (res.ok && json.ok && json.data && typeof json.data === "object") {
-          pageData = {
-            ...pageData,
-            ...json.data,
-            kpis: Array.isArray(json.data.kpis) && json.data.kpis.length ? json.data.kpis : pageData.kpis,
-            overrides: (json.data.overrides && typeof json.data.overrides === "object") ? json.data.overrides : {},
-            horarios: (json.data.horarios && typeof json.data.horarios === "object") ? json.data.horarios : {}
-          };
+        if (res.ok && json.ok) {
+          applyServerPayload(json, forceRender);
         }
-      } catch (_) {}
-      renderGrid();
+      } catch (_) {
+        updateLiveStrip("Reconectando con portal...");
+      }
     }
 
     // --- PANEL DE EDICIÓN FLOTANTE (101 Y 102) ---
@@ -1031,7 +989,7 @@
             </div>
           </div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button type="button" class="oasis-ed-btn sm secondary" data-hor-edit="${esc(h.id)}">Editar</button>
+            <button type="button" class="oasis-ed-btn sm blue" data-hor-edit="${esc(h.id)}">Editar</button>
             <button type="button" class="oasis-ed-btn sm danger" data-hor-del="${esc(h.id)}">Eliminar</button>
           </div>
         </div>
@@ -1043,7 +1001,7 @@
           if (!h) return;
           editingHorarioId = h.id;
           horFormTitle.textContent = `Editando horario: ${h.materia}`;
-          horAddBtn.textContent = "Guardar cambios en la lista";
+          horAddBtn.textContent = "Aplicar en lista";
           horCancelBtn.style.display = "inline-flex";
           document.getElementById("hor-materia").value = h.materia || "";
           document.getElementById("hor-turno").value = h.turno || "manana";
@@ -1063,6 +1021,7 @@
           if (editingHorarioId === id) resetHorarioForm();
           renderHorariosEditorList();
           renderGrid();
+          edMsg.textContent = "Horario quitado de la lista local. Tocá 'Publicar horarios en vivo' para guardar en el portal.";
         });
       });
     }
@@ -1106,7 +1065,7 @@
         if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
         return;
       }
-      edMsg.textContent = "";
+      edMsg.textContent = "Conectado al portal en vivo.";
       document.getElementById("ed-badge").value = pageData.badge || "";
       document.getElementById("ed-title").value = pageData.title || "";
       document.getElementById("ed-desc").value = pageData.desc || "";
@@ -1122,32 +1081,49 @@
       edBackdrop.classList.add("open");
     }
 
-    async function saveToRedis(nextData, btnEl) {
+    function notifyLivePortalChange() {
+      const detail = {
+        module: "carreras",
+        version: pageData.version,
+        updatedAt: pageData.updatedAt,
+        updatedBy: pageData.updatedBy
+      };
+      window.dispatchEvent(new CustomEvent("oasis:portal-live-update", { detail }));
+      if (syncChannel) {
+        try { syncChannel.postMessage(detail); } catch (_) {}
+      }
+    }
+
+    async function saveToPortalLive(nextData, btnEl, sectionName = "cambios") {
       const auth = getAuth();
       if (!auth.ok) return;
       if (btnEl) btnEl.disabled = true;
-      edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando en Redis...";
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = `Publicando ${sectionName} en el portal...`;
       try {
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "save_carreras", memberId: auth.memberId, pin: auth.pin, data: nextData })
+          body: JSON.stringify({
+            action: "save_carreras",
+            memberId: auth.memberId,
+            pin: auth.pin,
+            data: nextData
+          })
         });
         const json = await parseJsonSafe(res);
         if (!res.ok || !json.ok) {
-          edMsg.style.color = "#b91c1c";
-          edMsg.textContent = json.error || `Error al guardar (HTTP ${res.status}).`;
+          edMsg.style.color = "#991b1b";
+          edMsg.textContent = json.error || `Error al publicar (HTTP ${res.status}).`;
           return;
         }
-        pageData = { ...pageData, ...(json.data || nextData) };
-        renderGrid();
-        renderHorariosEditorList();
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+        applyServerPayload({ ...json, data: json.data || nextData }, true);
+        notifyLivePortalChange();
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `¡Publicado en vivo (v${pageData.version})! Visible en todos los dispositivos.`;
       } catch (_) {
-        edMsg.style.color = "#b91c1c";
-        edMsg.textContent = "Error de red al guardar en Redis.";
+        edMsg.style.color = "#991b1b";
+        edMsg.textContent = "Error de red al guardar en el portal.";
       } finally {
         if (btnEl) btnEl.disabled = false;
       }
@@ -1164,7 +1140,7 @@
       renderHorariosEditorList();
     });
     cdCarreraSel.addEventListener("change", loadCarreraIntoEditor);
-    horCancelBtn.addEventListener("click", () => { resetHorarioForm(); edMsg.textContent = ""; });
+    horCancelBtn.addEventListener("click", () => { resetHorarioForm(); edMsg.textContent = "Edición cancelada."; });
 
     horAddBtn.addEventListener("click", () => {
       const cid = horCarreraSel.value;
@@ -1174,7 +1150,7 @@
       const profesor = document.getElementById("hor-profesor").value.trim();
       const aula = document.getElementById("hor-aula").value.trim();
       if (!materia || !dias) {
-        edMsg.style.color = "#b91c1c";
+        edMsg.style.color = "#991b1b";
         edMsg.textContent = "Completá al menos la materia y los días/horarios.";
         return;
       }
@@ -1189,12 +1165,12 @@
       resetHorarioForm();
       renderHorariosEditorList();
       renderGrid();
-      edMsg.style.color = "#0d6355";
-      edMsg.textContent = "Horario actualizado en la lista. Tocá 'Guardar horarios en Redis' para publicar.";
+      edMsg.style.color = "#065f46";
+      edMsg.textContent = "Horario listo en la lista. Tocá 'Publicar horarios en vivo' para guardar en la nube.";
     });
 
     document.getElementById("hor-save-btn").addEventListener("click", e => {
-      saveToRedis({ ...pageData }, e.currentTarget);
+      saveToPortalLive({ ...pageData }, e.currentTarget, "horarios");
     });
 
     document.getElementById("car-ed-save-general").addEventListener("click", e => {
@@ -1204,7 +1180,7 @@
         const f = inp.dataset.kpiField;
         if (kpis[i]) kpis[i][f] = inp.value.trim();
       });
-      saveToRedis({
+      saveToPortalLive({
         ...pageData,
         badge: document.getElementById("ed-badge").value.trim(),
         title: document.getElementById("ed-title").value.trim(),
@@ -1213,7 +1189,7 @@
         btn2: document.getElementById("ed-btn2").value.trim(),
         btn2Href: document.getElementById("ed-btn2-href").value.trim() || "simulador-avance-carrera.html",
         kpis
-      }, e.currentTarget);
+      }, e.currentTarget, "Hero y KPIs");
     });
 
     document.getElementById("cd-save-btn").addEventListener("click", e => {
@@ -1230,10 +1206,22 @@
         asistencia: document.getElementById("cd-asist").value.trim(),
         resoluciones: document.getElementById("cd-res").value.trim()
       };
-      saveToRedis({
+      saveToPortalLive({
         ...pageData,
         overrides: { ...(pageData.overrides || {}), [cid]: ov }
-      }, e.currentTarget);
+      }, e.currentTarget, "datos de carrera");
+    });
+
+    ["car-ed-reload-btn", "hor-reload-btn", "cd-reload-btn"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = "Consultando última versión en el portal...";
+        await loadData(true);
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `Sincronizado con la nube (v${pageData.version}).`;
+      });
     });
 
     document.addEventListener("keydown", e => {
@@ -1243,7 +1231,7 @@
       }
     });
 
-    window.OASIS_CARRERAS_EDITOR = { open: openEditor };
+    window.OASIS_CARRERAS_EDITOR = { open: openEditor, reload: () => loadData(true) };
     window.addEventListener("oasis:open-carreras-editor", () => openEditor("horarios"));
 
     function ensureEditButton(session) {
@@ -1265,8 +1253,24 @@
       window.addEventListener("load", () => ensureEditButton());
     }
 
+    if ("BroadcastChannel" in window) {
+      syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+      syncChannel.onmessage = ev => {
+        if (ev?.data?.module === "carreras") loadData(false);
+      };
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") loadData(false);
+    }, POLL_MS);
+    window.addEventListener("focus", () => loadData(false));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadData(false);
+    });
+
     renderGrid();
-    loadData();
+    updateLiveStrip("Conectando con portal...");
+    loadData(true);
   })();
 </script>
 <div id="oasis-footer-slot"></div>
