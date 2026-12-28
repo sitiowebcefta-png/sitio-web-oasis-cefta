@@ -181,7 +181,6 @@
     .oasis-va-field textarea { min-height: 84px; resize: vertical; }
     .oasis-va-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    /* Todos los botones del panel de edición tienen color (nunca blanco plano) */
     .oasis-va-btn { padding: 9px 15px; border-radius: 10px; border: 0; font-family: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.12s ease, filter 0.15s ease; }
     .oasis-va-btn:hover { filter: brightness(0.95); transform: translateY(-1px); }
     .oasis-va-btn.primary { background: var(--oasis-burgundy); color: #ffffff; }
@@ -199,6 +198,18 @@
     .oasis-va-buzon-item { border: 1px solid #cbd5e1; border-left: 4px solid var(--oasis-amber); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #ffffff; }
     .oasis-va-msg { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; display: none; }
     .oasis-va-msg.show { display: block; }
+
+    /* Botón flotante de respaldo para Presidencia / Secretaría General */
+    .oasis-va-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 9980;
+      display: none; align-items: center; gap: 8px;
+      padding: 12px 18px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.28);
+      background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
+      color: #ffffff; font-family: inherit; font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 12px 28px rgba(122, 14, 25, 0.35);
+    }
+    .oasis-va-fab.visible { display: inline-flex; }
+    .oasis-va-fab:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
     @media (max-width: 960px) { .oasis-guide-grid, .oasis-agenda-grid, .oasis-hemi-grid, .oasis-actas-list, .oasis-va-editor-grid { grid-template-columns: 1fr; } }
     @media (max-width: 720px) { .oasis-iframe-wrap { height: 64vh; min-height: 440px; } .oasis-sim-row, .oasis-hemi-kpis, .oasis-va-row2 { grid-template-columns: 1fr; } }
@@ -357,6 +368,8 @@
       </div>
     </section>
   </div>
+
+  <button type="button" class="oasis-va-fab" id="va-fab-edit" aria-label="Editar Votaciones y Asambleas">✎ Editar página</button>
 
   <div class="hemi-tip" id="hemi-tip"></div>
 
@@ -567,3 +580,382 @@
       }
       function updateSyncBadge() {
         const b = document.getElementById("va-sync-badge");
+        if (!b) return;
+        const v = Number(votData.version) || 0;
+        b.textContent = v > 0 ? `v${v} • Sincronizado en Redis` : "Sin versión • Local";
+        b.className = v > 0 ? "oasis-va-sync-pill" : "oasis-va-sync-pill warn";
+      }
+
+      // Controles del visor
+      const iframe = document.getElementById("oasis-live-iframe");
+      document.getElementById("oasis-btn-reload")?.addEventListener("click", () => { iframe.src = iframe.src; });
+      document.getElementById("oasis-btn-fullscreen")?.addEventListener("click", () => {
+        const box = document.getElementById("pantalla-vivo");
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        else box?.requestFullscreen?.().catch(() => {});
+      });
+
+      // Hemiciclo
+      const CAREERS = [
+        { key: "TUGVyT", name: "Gestión de Viajes y Turismo", color: "#2563eb", range: "Bancas 07–13", seats: ["B.07","B.08","B.09","B.10","B.11","B.12","B.13"] },
+        { key: "TUGT",   name: "Guía de Turismo",             color: "#0d6355", range: "Bancas 01–06", seats: ["B.01","B.02","B.03","B.04","B.05","B.06"] },
+        { key: "TUGA",   name: "Gastronomía",                 color: "#ea580c", range: "Bancas 14–19", seats: ["B.14","B.15","B.16","B.17","B.18","B.19"] },
+        { key: "TUH",    name: "Hotelería",                   color: "#7a0e19", range: "Bancas 25–30", seats: ["B.25","B.26","B.27","B.28","B.29","B.30"] },
+        { key: "TUGP",   name: "Guardaparque",                color: "#16a34a", range: "Bancas 20–24", seats: ["B.20","B.21","B.22","B.23","B.24"] },
+        { key: "CCC",    name: "Licenciatura en Turismo",     color: "#7c3aed", range: "Bancas 31–33", seats: ["B.31","B.32","B.33"] }
+      ];
+      let activeCareer = null;
+      const svg = document.getElementById("oasis-carreras-svg");
+      const tip = document.getElementById("hemi-tip");
+      const blocList = document.getElementById("oasis-bloc-list");
+      const blocDetail = document.getElementById("oasis-bloc-detail");
+
+      function svgNode(tag, attrs = {}) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        return el;
+      }
+      function updateHighlight() {
+        svg.querySelectorAll(".hemi-seat[data-career]").forEach(el => el.classList.toggle("dimmed", Boolean(activeCareer && el.dataset.career !== activeCareer)));
+        blocList.querySelectorAll(".oasis-bloc-item").forEach(el => el.classList.toggle("active", activeCareer === el.dataset.career));
+        if (!activeCareer) { blocDetail.textContent = "Seleccioná una carrera o banca para ver su peso electoral."; return; }
+        const c = CAREERS.find(x => x.key === activeCareer);
+        blocDetail.innerHTML = `<strong>${esc(c.key)} — ${esc(c.name)}</strong> · ${c.seats.length} de 33 bancas (${((c.seats.length / 33) * 100).toFixed(1)}%) · ${esc(c.range)}`;
+      }
+      (function buildHemi() {
+        const seats = [];
+        CAREERS.forEach(c => c.seats.forEach(lbl => seats.push({ career: c.key, name: c.name, color: c.color, lbl })));
+        const rings = [{ r: 245, count: 14 }, { r: 192, count: 11 }, { r: 140, count: 8 }];
+        const coords = [];
+        const cx = 380, cy = 330;
+        rings.forEach(({ r, count }) => {
+          for (let i = 0; i < count; i++) {
+            const a = Math.PI - ((i + 0.5) / count) * Math.PI;
+            coords.push({ a, x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) });
+          }
+        });
+        coords.sort((a, b) => b.a - a.a);
+        seats.forEach((s, i) => {
+          const p = coords[i];
+          const g = svgNode("g", { class: "hemi-seat", "data-career": s.career });
+          g.appendChild(svgNode("circle", { cx: p.x, cy: p.y, r: 17, fill: s.color, stroke: "#fff", "stroke-width": "2" }));
+          const t = svgNode("text", { x: p.x, y: p.y + 3.5, "text-anchor": "middle", fill: "#fff", "font-size": "8.2", "font-weight": "800" });
+          t.textContent = s.lbl;
+          g.appendChild(t);
+          g.addEventListener("mousemove", e => { tip.textContent = `${s.career} · ${s.lbl}`; tip.style.display = "block"; tip.style.left = `${e.clientX + 12}px`; tip.style.top = `${e.clientY - 28}px`; });
+          g.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+          g.addEventListener("click", () => { activeCareer = activeCareer === s.career ? null : s.career; updateHighlight(); });
+          svg.appendChild(g);
+        });
+        blocList.innerHTML = CAREERS.map(c => {
+          const pct = ((c.seats.length / 33) * 100).toFixed(1);
+          return `<div class="oasis-bloc-item" data-career="${esc(c.key)}"><div class="oasis-bloc-top"><span><span class="oasis-bloc-dot" style="background:${esc(c.color)};"></span>${esc(c.key)} · ${esc(c.name)}</span><span>${c.seats.length} (${pct}%)</span></div><div class="oasis-bloc-bar"><div class="oasis-bloc-fill" style="width:${pct}%; background:${esc(c.color)};"></div></div><div class="oasis-bloc-meta"><span>${esc(c.range)}</span><span>Faltan ${Math.max(0, 17 - c.seats.length)}</span></div></div>`;
+        }).join("");
+        blocList.querySelectorAll(".oasis-bloc-item").forEach(el => el.addEventListener("click", () => { activeCareer = activeCareer === el.dataset.career ? null : el.dataset.career; updateHighlight(); }));
+        document.getElementById("hemi-reset-btn")?.addEventListener("click", () => { activeCareer = null; updateHighlight(); });
+      })();
+
+      // Guía y simulador
+      const GUIDES = {
+        como: { title: "Dinámica de votación", desc: "Cada moción se presenta con un enunciado claro antes de abrir el recuento.", items: ["Lectura del temario.", "Ronda de intervenciones.", "Cierre y votación.", "Proclamación en Acta."] },
+        quorum: { title: "Quórum y mayorías", desc: "La validez depende del tipo de moción.", items: ["Mayoría simple.", "Mayoría absoluta (más de la mitad).", "Dos tercios (2/3) para reformas."] },
+        mociones: { title: "Mociones y réplicas", desc: "Herramientas para ordenar el debate.", items: ["Moción de orden.", "Aplazamiento.", "Rectificación breve."] },
+        actas: { title: "Registro en Actas", desc: "Todo lo votado queda asentado en Secretaría de Actas.", items: ["Fecha, hora y resultado.", "Seguimiento por CD.", "Consulta en actas.html."] }
+      };
+      function renderGuide(key) {
+        const g = GUIDES[key];
+        document.getElementById("oasis-guide-content").innerHTML = `<h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p><ol class="oasis-steps">${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ol>`;
+      }
+      document.querySelectorAll("#oasis-guide-tabs .oasis-tab").forEach(btn => btn.addEventListener("click", () => {
+        document.querySelectorAll("#oasis-guide-tabs .oasis-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGuide(btn.dataset.tab);
+      }));
+      renderGuide("como");
+
+      const simTotal = document.getElementById("sim-total"), simAf = document.getElementById("sim-af"), simRule = document.getElementById("sim-rule"), simOut = document.getElementById("sim-out");
+      function calcSim() {
+        const total = Math.max(1, parseInt(simTotal.value, 10) || 1);
+        const af = Math.max(0, Math.min(total, parseInt(simAf.value, 10) || 0));
+        const needed = simRule.value === "simple" ? 1 : simRule.value === "dos-tercios" ? Math.ceil((total * 2) / 3) : Math.floor(total / 2) + 1;
+        const ok = af >= needed;
+        simOut.className = "oasis-sim-result" + (ok ? " ok" : "");
+        simOut.innerHTML = `<strong>${ok ? "✓ APROBARÍA" : "✕ NO ALCANZA"}</strong>: se requieren al menos <strong>${needed}</strong> sobre ${total}. Actuales: <strong>${af}</strong>.`;
+      }
+      [simTotal, simAf, simRule].forEach(el => el.addEventListener("input", calcSim));
+      calcSim();
+
+      // Render principal
+      function renderActasCards(actas, libro) {
+        const list = Array.isArray(actas) && actas.length ? actas : DEFAULT_ACTAS;
+        const folioRaw = cleanFolio(libro?.folio || votData.folio || list[0]?.folio || "");
+        document.getElementById("va-libro-folio").textContent = `Folio: ${folioRaw || "Sin folio"}`;
+
+        const sesionChip = document.getElementById("va-libro-sesion");
+        if (libro?.sesionActiva) {
+          sesionChip.textContent = `Sesión activa${libro.sesionFecha ? ` · ${libro.sesionFecha}` : ""}`;
+          sesionChip.className = "oasis-actas-chip live";
+        } else {
+          sesionChip.textContent = "Archivo sincronizado";
+          sesionChip.className = "oasis-actas-chip";
+        }
+
+        const temario = libro?.sesionTemario || votData.temario || (list[0] ? `Última sesión registrada: ${list[0].title} (${list[0].fecha}).` : "");
+        document.getElementById("va-libro-temario").textContent = temario;
+
+        document.getElementById("va-actas-list").innerHTML = list.map(a => {
+          const f = cleanFolio(a.folio);
+          return `<article class="oasis-acta-item"><small>${esc(a.fecha || "")}${f ? ` · Folio ${esc(f)}` : ""} · Asamblea General</small><strong>${esc(a.title || "Acta")}</strong><p>${esc(a.body || "")}</p></article>`;
+        }).join("");
+      }
+
+      function renderVotPage() {
+        document.getElementById("va-hero-badge").textContent = votData.badge || "OASIS • Asamblea General en vivo";
+        document.getElementById("va-hero-title").textContent = votData.title || "Asambleas Generales de Estudiantes • Votaciones";
+        document.getElementById("va-hero-sub").textContent = votData.subtitle || "";
+        const sb = votData.statusBanner || {};
+        const banner = document.getElementById("va-status-banner");
+        banner.style.display = sb.active === false ? "none" : "flex";
+        document.getElementById("va-banner-pill").textContent = sb.pill || "Próximamente";
+        document.getElementById("va-banner-title").textContent = sb.title || "";
+        document.getElementById("va-banner-desc").textContent = sb.desc || "";
+
+        const items = (Array.isArray(votData[activeAgendaTab]) && votData[activeAgendaTab].length) ? votData[activeAgendaTab] : DEFAULT_AGENDA[activeAgendaTab];
+        document.getElementById("oasis-agenda-grid").innerHTML = items.map(it => `<article class="oasis-agenda-card"><span class="oasis-tag-soon">${esc(it.tag || "Oficial")}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></article>`).join("");
+        renderActasCards(votData.actas, { folio: votData.folio, sesionTemario: votData.temario });
+        updateSyncBadge();
+      }
+
+      document.querySelectorAll("#oasis-agenda-tabs .oasis-tab").forEach(btn => btn.addEventListener("click", () => {
+        document.querySelectorAll("#oasis-agenda-tabs .oasis-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeAgendaTab = btn.dataset.agenda;
+        renderVotPage();
+      }));
+
+      // Sincronización en vivo desde Redis (todos los dispositivos)
+      async function pullLiveVotData(force = false) {
+        try {
+          const res = await fetch(`${API_URL}?module=vot_asamblea&_ts=${Date.now()}`, { cache: "no-store" });
+          const json = await parseJsonSafe(res);
+          const remote = json?.data;
+          if (!remote || typeof remote !== "object") return;
+          const remoteVer = Number(remote.version ?? json.version) || 0;
+          if (force || remoteVer > lastVersion || (remote.updatedAt && remote.updatedAt !== votData.updatedAt)) {
+            votData = { ...votData, ...remote, version: remoteVer };
+            lastVersion = remoteVer;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(votData)); } catch (_) {}
+            renderVotPage();
+            fillEditorInputs();
+          }
+        } catch (_) {}
+      }
+
+      async function loadActasLinked() {
+        const sesionChip = document.getElementById("va-libro-sesion");
+        sesionChip.textContent = "Sincronizando…";
+        try {
+          const res = await fetch(`${API_URL}?module=actas&_ts=${Date.now()}`, { cache: "no-store" });
+          const json = await parseJsonSafe(res);
+          const data = json?.data || json || {};
+          const libro = data.libro || {};
+          const allActas = Array.isArray(data.actas) ? data.actas : [];
+          const filtered = allActas.filter(a => !a.gestion || a.gestion === "Asamblea General");
+          if (filtered.length) votData.actas = filtered;
+          if (libro.folio) votData.folio = libro.folio;
+          if (libro.sesionTemario) votData.temario = libro.sesionTemario;
+          renderActasCards(votData.actas, libro);
+        } catch (_) {
+          renderActasCards(votData.actas, { folio: votData.folio, sesionTemario: votData.temario });
+        }
+      }
+      document.getElementById("va-actas-retry")?.addEventListener("click", loadActasLinked);
+
+      // Modal proponer tema
+      const propBackdrop = document.getElementById("va-proponer-backdrop");
+      const openProp = () => propBackdrop.classList.add("open");
+      const closeProp = () => propBackdrop.classList.remove("open");
+      document.getElementById("va-open-proponer-hero")?.addEventListener("click", openProp);
+      document.getElementById("va-open-proponer-banner")?.addEventListener("click", openProp);
+      document.getElementById("va-prop-close")?.addEventListener("click", closeProp);
+      document.getElementById("va-prop-cancel")?.addEventListener("click", closeProp);
+      document.getElementById("va-prop-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const msg = document.getElementById("va-prop-msg");
+        const title = document.getElementById("va-prop-tema").value.trim();
+        const desc = document.getElementById("va-prop-desc").value.trim();
+        if (!title || !desc) { msg.style.color = "#b91c1c"; msg.textContent = "Completá título y fundamento."; return; }
+        try {
+          const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "submit_vot_tema", tema: { title, desc, author: document.getElementById("va-prop-autor").value.trim(), career: document.getElementById("va-prop-carrera").value.trim() } }) });
+          const json = await parseJsonSafe(res);
+          msg.style.color = json.ok ? "#0d6355" : "#b91c1c";
+          msg.textContent = json.ok ? "¡Propuesta enviada en vivo al buzón!" : (json.error || "No se pudo enviar.");
+          if (json.ok) { e.target.reset(); setTimeout(closeProp, 1200); }
+        } catch (_) { msg.style.color = "#b91c1c"; msg.textContent = "Error de red."; }
+      });
+
+      // Panel flotante de edición 100% vinculado al lápiz de layout.js + FAB de respaldo
+      const edBackdrop = document.getElementById("va-editor-backdrop");
+      const edCol = document.getElementById("va-ed-col");
+      const fabEdit = document.getElementById("va-fab-edit");
+
+      function getAuth() {
+        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+        const id = Number(s?.member?.id || 0);
+        const pin = String(s?.pin || "");
+        return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+      }
+      function syncFabVisibility() {
+        if (!fabEdit) return;
+        fabEdit.classList.toggle("visible", getAuth().ok);
+      }
+      function syncDraftCards() {
+        draftCards = Array.isArray(votData[edCol.value]) ? votData[edCol.value].map(x => ({ ...x })) : [];
+        document.getElementById("va-ed-cards-list").innerHTML = draftCards.length
+          ? draftCards.map((c, i) => `<div class="oasis-va-card-item"><div><strong>${esc(c.title)}</strong> <span class="oasis-tag-soon">${esc(c.tag || "Oficial")}</span><p style="margin:4px 0 0; font-size:0.84rem; color:#475569;">${esc(c.text)}</p></div><button type="button" class="oasis-va-btn danger" data-delcard="${i}">✕</button></div>`).join("")
+          : `<p style="font-size:0.84rem; color:#64748b;">No hay tarjetas cargadas en esta pestaña (se muestran las de ejemplo).</p>`;
+        document.querySelectorAll("[data-delcard]").forEach(b => b.addEventListener("click", () => { draftCards.splice(Number(b.dataset.delcard), 1); syncDraftCards(); }));
+      }
+      function fillEditorInputs() {
+        document.getElementById("va-ed-badge").value = votData.badge || "";
+        document.getElementById("va-ed-title").value = votData.title || "";
+        document.getElementById("va-ed-sub").value = votData.subtitle || "";
+        document.getElementById("va-ed-pill").value = votData.statusBanner?.pill || "Próximamente";
+        document.getElementById("va-ed-banner-active").value = String(votData.statusBanner?.active !== false);
+        document.getElementById("va-ed-banner-title").value = votData.statusBanner?.title || "";
+        document.getElementById("va-ed-banner-desc").value = votData.statusBanner?.desc || "";
+        document.getElementById("va-ed-folio").value = votData.folio || "";
+        document.getElementById("va-ed-temario").value = votData.temario || "";
+        document.getElementById("va-ed-actas-json").value = JSON.stringify(votData.actas || DEFAULT_ACTAS, null, 2);
+        syncDraftCards();
+        updateSyncBadge();
+      }
+      async function loadBuzon() {
+        const auth = getAuth();
+        const box = document.getElementById("va-buzon-list");
+        if (!auth.ok) { box.textContent = "Iniciá sesión para ver el buzón."; return; }
+        box.textContent = "Consultando propuestas…";
+        try {
+          const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "list_vot_temas", memberId: auth.memberId, pin: auth.pin }) });
+          const json = await parseJsonSafe(res);
+          const items = Array.isArray(json.items) ? json.items : [];
+          document.getElementById("va-buzon-count").textContent = `(${items.length})`;
+          if (!items.length) { box.innerHTML = `<p style="color:#64748b; font-size:0.86rem;">No hay propuestas recibidas todavía.</p>`; return; }
+          box.innerHTML = items.map(it => `<div class="oasis-va-buzon-item"><div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;"><strong>${esc(it.title)}</strong><span class="oasis-tag-soon">${esc(it.status || "Pendiente")}</span></div><p style="margin:6px 0; font-size:0.85rem; color:#334155;">${esc(it.desc)}</p><small style="color:#64748b; display:block; margin-bottom:8px;">Autor: ${esc(it.author || "Anónimo")} · ${esc(it.career || "Sin carrera")}</small><div style="display:flex; gap:6px; flex-wrap:wrap;"><button type="button" class="oasis-va-btn soft-green" data-buzon-st="${esc(it.id)}" data-st="Aceptado">✓ Aceptar</button><button type="button" class="oasis-va-btn soft-amber" data-buzon-st="${esc(it.id)}" data-st="Descartado">Descartar</button><button type="button" class="oasis-va-btn danger" data-buzon-del="${esc(it.id)}">Eliminar</button></div></div>`).join("");
+          box.querySelectorAll("[data-buzon-st]").forEach(btn => btn.addEventListener("click", async () => {
+            await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "update_vot_tema", memberId: auth.memberId, pin: auth.pin, id: btn.dataset.buzonSt, status: btn.dataset.st }) });
+            loadBuzon();
+          }));
+          box.querySelectorAll("[data-buzon-del]").forEach(btn => btn.addEventListener("click", async () => {
+            await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "delete_vot_tema", memberId: auth.memberId, pin: auth.pin, id: btn.dataset.buzonDel }) });
+            loadBuzon();
+          }));
+        } catch (_) { box.textContent = "Error al cargar el buzón."; }
+      }
+      function openEditor() {
+        const auth = getAuth();
+        if (!auth.ok) { window.oasisCD?.openModal?.(); return; }
+        document.getElementById("va-ed-msg").className = "oasis-va-msg";
+        fillEditorInputs();
+        loadBuzon();
+        edBackdrop.classList.add("open");
+      }
+      window.OASIS_VOT_ASAMBLEA_EDITOR = { open: openEditor };
+      window.addEventListener("oasis:open-page-editor", e => { if (!e.detail || e.detail.slug === "votaciones-asambleas-generales") openEditor(); });
+      window.addEventListener("oasis:open-vot-asamblea-editor", openEditor);
+      window.addEventListener("oasis:session-changed", syncFabVisibility);
+      window.addEventListener("storage", syncFabVisibility);
+      fabEdit?.addEventListener("click", openEditor);
+      document.getElementById("va-ed-close")?.addEventListener("click", () => edBackdrop.classList.remove("open"));
+      document.getElementById("va-ed-refresh-now")?.addEventListener("click", async () => { await pullLiveVotData(true); showEditorMsg("Datos actualizados desde Redis.", true); });
+      document.getElementById("va-buzon-reload")?.addEventListener("click", loadBuzon);
+      edCol?.addEventListener("change", syncDraftCards);
+      document.querySelectorAll("#va-ed-tabs .oasis-tab").forEach(btn => btn.addEventListener("click", () => {
+        document.querySelectorAll("#va-ed-tabs .oasis-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.edtab;
+        ["general", "cards", "actas", "buzon"].forEach(k => { document.getElementById(`va-ed-pane-${k}`).style.display = k === t ? "block" : "none"; });
+      }));
+      document.getElementById("va-add-card-btn")?.addEventListener("click", () => {
+        const title = document.getElementById("va-new-title").value.trim(), text = document.getElementById("va-new-text").value.trim();
+        if (!title || !text) { showEditorMsg("Completá título y texto de la tarjeta.", false); return; }
+        draftCards.push({ tag: document.getElementById("va-new-tag").value.trim() || "Oficial", title, text });
+        document.getElementById("va-new-tag").value = ""; document.getElementById("va-new-title").value = ""; document.getElementById("va-new-text").value = "";
+        syncDraftCards();
+        showEditorMsg("Tarjeta agregada al borrador. Recordá publicar en vivo.", true);
+      });
+      async function saveVot(next) {
+        const auth = getAuth();
+        if (!auth.ok) { showEditorMsg("Sesión expirada o sin permisos.", false); return; }
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "save_vot_asamblea", memberId: auth.memberId, pin: auth.pin, data: next })
+          });
+          const json = await parseJsonSafe(res);
+          if (!json.ok) { showEditorMsg(json.error || "No se pudo guardar en Redis.", false); return; }
+          const saved = json.data || next;
+          const nextVer = Number(saved.version ?? json.version) || (lastVersion + 1);
+          votData = { ...votData, ...saved, version: nextVer };
+          lastVersion = nextVer;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(votData)); } catch (_) {}
+          renderVotPage();
+          fillEditorInputs();
+          showEditorMsg(`¡Publicado en vivo en todos los dispositivos! (v${votData.version})`, true);
+        } catch (_) {
+          showEditorMsg("Error de red al guardar en vivo.", false);
+        }
+      }
+      document.getElementById("va-ed-save-general")?.addEventListener("click", () => saveVot({
+        ...votData,
+        badge: document.getElementById("va-ed-badge").value.trim(),
+        title: document.getElementById("va-ed-title").value.trim(),
+        subtitle: document.getElementById("va-ed-sub").value.trim(),
+        statusBanner: { active: document.getElementById("va-ed-banner-active").value === "true", pill: document.getElementById("va-ed-pill").value.trim(), title: document.getElementById("va-ed-banner-title").value.trim(), desc: document.getElementById("va-ed-banner-desc").value.trim() }
+      }));
+      document.getElementById("va-ed-reset-default")?.addEventListener("click", () => {
+        votData = {
+          ...votData,
+          badge: "OASIS • Asamblea General en vivo",
+          title: "Asambleas Generales de Estudiantes • Votaciones",
+          subtitle: "Seguí en vivo el recuento de votos, conocé cómo se reparten las bancas por carrera, proponé temas de debate y consultá las actas vinculadas.",
+          statusBanner: { active: true, pill: "Próximamente", title: "Aún no se realizaron Asambleas Generales en esta gestión", desc: "Cuando se convoque la primera Asamblea General, aquí se publicarán su orden del día, los temas a tratar y lo aprobado." },
+          aprobado: DEFAULT_AGENDA.aprobado.slice(),
+          orden: DEFAULT_AGENDA.orden.slice(),
+          temas: DEFAULT_AGENDA.temas.slice(),
+          actas: DEFAULT_ACTAS.slice()
+        };
+        fillEditorInputs();
+        showEditorMsg("Valores por defecto cargados en el editor. Pulsá Guardar y publicar en vivo.", true);
+      });
+      document.getElementById("va-save-cards-btn")?.addEventListener("click", () => saveVot({ ...votData, [edCol.value]: draftCards }));
+      document.getElementById("va-save-actas-btn")?.addEventListener("click", () => {
+        let parsed = votData.actas;
+        try {
+          const arr = JSON.parse(document.getElementById("va-ed-actas-json").value);
+          if (!Array.isArray(arr)) { showEditorMsg("El JSON de actas debe ser un array.", false); return; }
+          parsed = arr;
+        } catch (_) { showEditorMsg("JSON inválido en Actas.", false); return; }
+        saveVot({ ...votData, folio: document.getElementById("va-ed-folio").value.trim(), temario: document.getElementById("va-ed-temario").value.trim(), actas: parsed });
+      });
+      document.getElementById("va-sync-actas-redis")?.addEventListener("click", async () => {
+        await loadActasLinked();
+        document.getElementById("va-ed-folio").value = votData.folio || "";
+        document.getElementById("va-ed-temario").value = votData.temario || "";
+        document.getElementById("va-ed-actas-json").value = JSON.stringify(votData.actas || DEFAULT_ACTAS, null, 2);
+        showEditorMsg("Actas importadas desde Secretaría de Actas.", true);
+      });
+
+      renderVotPage();
+      syncFabVisibility();
+      pullLiveVotData(true);
+      loadActasLinked();
+      setInterval(() => {
+        syncFabVisibility();
+        if (!document.hidden) pullLiveVotData(false);
+      }, POLL_MS);
+    })();
+  </script>
+</body>
+</html>
