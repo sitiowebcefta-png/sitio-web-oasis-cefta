@@ -10,7 +10,6 @@
     --oasis-border: #e5e7eb;
     --oasis-bg: #ffffff;
     --oasis-soft: #f8f9fa;
-    --oasis-dark: #1a1a1a;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     color: var(--oasis-text);
     background: var(--oasis-bg);
@@ -39,7 +38,7 @@
     background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
     color: #ffffff;
     padding: 72px 24px 64px 24px;
-    text-align: left !important;
+    text-align: left;
   }
   .oidi-hero-grid {
     display: grid; grid-template-columns: 1.35fr 0.78fr; gap: 40px; align-items: center;
@@ -77,14 +76,12 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     border-radius: 10px; font-weight: 700; text-decoration: none;
     padding: 11px 20px; font-size: 0.9rem; transition: all 0.18s ease;
-    border: 1.5px solid transparent; cursor: pointer;
+    border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
   }
   .oidi-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
   .oidi-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
   .oidi-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
   .oidi-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
-  .oidi-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-  .oidi-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
 
   /* AUDIO BUTTONS */
   .oidi-audio-bar {
@@ -187,7 +184,7 @@
   .oidi-sub-title.green { border-left-color: var(--oasis-green); }
   .oidi-block-search.hidden { display: none; }
 
-  /* LABORATORIO DE TRADUCCIÓN */
+  /* LABORATORIO DE AUDIO */
   .oidi-tr-box {
     background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 18px;
     padding: 24px; max-width: 980px; margin: 0 auto;
@@ -209,7 +206,7 @@
     background: #fff; border: 1px solid var(--oasis-border); color: var(--oasis-muted);
     padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
   }
-  .oidi-preset-btn:hover { border-color: var(--oasis-green); color: var(--oasis-green); }
+  .oidi-preset-btn:hover, .oidi-preset-btn.active-preset { border-color: var(--oasis-green); color: var(--oasis-green); }
   .oidi-tr-result {
     margin-top: 14px; background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
     border-radius: 12px; padding: 14px 18px; font-size: 0.94rem; color: var(--oasis-text);
@@ -223,42 +220,94 @@
   }
   .oidi-card.green .oidi-day-pill { background: #eaf4f2; color: var(--oasis-green); }
 
+  /* MODAL EDITOR FLOTANTE */
+  .id-ed-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .id-ed-backdrop.open { display: flex; }
+  .id-ed-modal {
+    width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--oasis-text); border-radius: 18px; border-top: 5px solid var(--oasis-burgundy);
+    padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
+  }
+  .id-ed-close {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .id-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .id-ed-tag {
+    display: inline-block; background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
+    border-radius: 999px; margin-bottom: 8px;
+  }
+  .id-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .id-ed-tab {
+    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .id-ed-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+  .id-ed-tab.green.active { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+  .id-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .id-ed-field label { font-size: 0.75rem; font-weight: 700; color: var(--oasis-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .id-ed-field input, .id-ed-field textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
+    background: #fff; font-size: 0.9rem; color: var(--oasis-text); outline: none; font-family: inherit;
+  }
+  .id-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .id-ed-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .id-ed-card {
+    border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; background: #f8fafc; margin-bottom: 10px;
+  }
+  .id-ed-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;
+  }
+  .id-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
+    background: #0d6355 !important; border: 1.5px solid #094a40 !important;
+    color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
+  }
+  #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
+
   @media (max-width: 960px) {
-    .oidi-hero { text-align: center !important; }
+    .oidi-hero { text-align: center; }
     .oidi-hero-grid { grid-template-columns: 1fr; }
-    .oidi-badges, .oidi-hero-btns { justify-content: center !important; }
+    .oidi-badges, .oidi-hero-btns { justify-content: center; }
     .oidi-grid-3 { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
-    .oidi-grid-3, .oidi-grid-2 { grid-template-columns: 1fr; }
+    .oidi-grid-3, .oidi-grid-2, .id-ed-row2, .id-ed-row3 { grid-template-columns: 1fr; }
   }
 </style>
 
-<div class="oasis-idiomas-full">
+<div class="oasis-idiomas-full" id="idiomas-root">
   <!-- HERO -->
   <section class="oidi-hero">
     <div class="oidi-container">
       <div class="oidi-hero-grid">
         <div>
           <div class="oidi-badges">
-            <span class="oidi-badge">Recursos Académicos • CEFTA</span>
-            <span class="oidi-badge">Audio TTS + Secciones Ampliadas</span>
+            <span class="oidi-badge" id="id-badge-1">Recursos Académicos • CEFTA</span>
+            <span class="oidi-badge" id="id-badge-2">Audio TTS + Secciones Ampliadas</span>
           </div>
-          <h1>Manual de Idiomas para Turismo</h1>
-          <p class="oidi-hero-sub">Fonética con audio, tiempos verbales, saludos, números ampliados, preguntas, vocabulario y verbos separados</p>
-          <p class="oidi-hero-lead">
+          <h1 id="id-hero-title">Manual de Idiomas para Turismo</h1>
+          <p class="oidi-hero-sub" id="id-hero-sub">Fonética con audio, tiempos verbales, saludos, números ampliados, preguntas, vocabulario y verbos separados</p>
+          <p class="oidi-hero-lead" id="id-hero-lead">
             Escuchá la pronunciación en voz alta en inglés, portugués y francés, regulá la velocidad de práctica y consultá cada bloque por separado (regulares, irregulares, cardinales, ordinales, horas, tarifas y más).
           </p>
           <div class="oidi-hero-btns">
-            <a href="#manual-idiomas" class="oidi-btn oidi-btn-green">Practicar fonética con audio</a>
-            <a href="#laboratorio-traduccion" class="oidi-btn oidi-btn-white-out">Abrir traductor y frases</a>
+            <a href="#manual-idiomas" class="oidi-btn oidi-btn-green" id="id-btn-1">Practicar fonética con audio</a>
+            <a href="#laboratorio-traduccion" class="oidi-btn oidi-btn-white-out" id="id-btn-2">Abrir lector de frases</a>
           </div>
         </div>
         <div class="oidi-hero-card">
-          <span class="oidi-hero-card-tag">Práctica auditiva</span>
-          <h3>Voz nativa del navegador</h3>
-          <p>Cada ejemplo, número, pregunta y verbo tiene botón <strong>🔊 Escuchar</strong>. Usá <strong>0.7x</strong> para entrenar el oído y <strong>1.0x</strong> para ritmo real.</p>
-          <a href="#comparativa-idiomas" class="oidi-btn oidi-btn-white-out" style="width:100%;">Ver tabla comparativa →</a>
+          <span class="oidi-hero-card-tag" id="id-card-tag">Práctica auditiva</span>
+          <h3 id="id-card-title">Voz nativa del navegador</h3>
+          <p id="id-card-desc">Cada ejemplo, número, pregunta y verbo tiene botón <strong>🔊 Escuchar</strong>. Usá <strong>0.7x</strong> para entrenar el oído y <strong>1.0x</strong> para ritmo real.</p>
+          <a href="#comparativa-idiomas" class="oidi-btn oidi-btn-white-out" style="width:100%;" id="id-card-btn">Ver tabla comparativa →</a>
         </div>
       </div>
     </div>
@@ -275,11 +324,11 @@
     <div class="oidi-container">
       <div class="oidi-head">
         <span class="oidi-eyebrow">Visión panorámica</span>
-        <h2 class="oidi-title">Tabla comparativa rápida de uso en turismo</h2>
-        <p class="oidi-sub">Qué priorizar en la atención diaria y qué formas reservar para registros formales o escritos.</p>
+        <h2 class="oidi-title" id="id-comp-title">Tabla comparativa rápida de uso en turismo</h2>
+        <p class="oidi-sub" id="id-comp-sub">Qué priorizar en la atención diaria y qué formas reservar para registros formales o escritos.</p>
       </div>
 
-      <div class="oidi-note">
+      <div class="oidi-note" id="id-comp-note">
         <strong>Nota de alcance:</strong> En los tres idiomas se listan tanto los tiempos activos de uso cotidiano/profesional como los literarios, formales o arcaicos (por ejemplo, pretérito anterior o futuro del subjuntivo en portugués, <em>passé simple</em> o <em>imparfait du subjonctif</em> en francés, y formas <em>perfect progressive / subjunctive</em> en inglés).
       </div>
 
@@ -293,26 +342,7 @@
               <th>Tiempos pasivos / formales / literarios</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>🇬🇧 Inglés</strong></td>
-              <td>Present Simple, Present Continuous, Past Simple, modales</td>
-              <td>Present Continuous (reservas/agenda), Past Simple (historia), Present Perfect (experiencias), Future (going to / will)</td>
-              <td>Past Perfect Continuous, Future Perfect Continuous, Subjunctive formal</td>
-            </tr>
-            <tr>
-              <td><strong>🇧🇷 Portugués</strong></td>
-              <td>Presente, Pretérito Perfeito, Imperfeito, Futuro (ir + inf.)</td>
-              <td>Pretérito Perfeito (cierres), Imperfeito (descripción/cortesía), Futuro do Pretérito (<em>gostaria</em>)</td>
-              <td>Mais-que-perfeito simples, Futuro do Subjuntivo (muy vivo en Brasil), Pretérito Imperfeito do Subjuntivo</td>
-            </tr>
-            <tr>
-              <td><strong>🇫🇷 Francés</strong></td>
-              <td>Présent, Passé Composé, Imparfait, Futur Proche</td>
-              <td>Présent, Conditionnel présent (<em>je voudrais</em>), Impératif (<em>vous</em>), Passé Composé / Imparfait</td>
-              <td>Passé Simple, Subjonctif imparfait, Passé antérieur, Conditionnel passé 2e forme</td>
-            </tr>
-          </tbody>
+          <tbody id="id-comp-tbody"></tbody>
         </table>
       </div>
     </div>
@@ -345,7 +375,7 @@
         <input type="text" id="oidi-search" class="oidi-search-input" placeholder="Buscar dentro de este idioma (ej: ordinales, regular, irregular, saludos, voucher)...">
       </div>
 
-      <!-- ================= PANEL 1: INGLÉS ================= -->
+      <!-- PANEL 1: INGLÉS -->
       <div class="oidi-panel active" id="panel-en">
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Fonética ampliada (con audio)</h3>
@@ -382,9 +412,7 @@
           <h3 class="oidi-sub-title green">Todos los tiempos verbales y fórmulas (Indicativo)</h3>
           <div class="oidi-table-wrap">
             <table class="oidi-table green">
-              <thead>
-                <tr><th>Aspecto / Tiempo</th><th>Fórmula (Af / Neg / Int)</th><th>Uso turístico y ejemplo</th></tr>
-              </thead>
+              <thead><tr><th>Aspecto / Tiempo</th><th>Fórmula (Af / Neg / Int)</th><th>Uso turístico y ejemplo</th></tr></thead>
               <tbody>
                 <tr><td><strong>Present Simple</strong></td><td><span class="oidi-code">S + V(s/es) / do/does</span></td><td><em>"The shuttle leaves at 6:00 AM."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="The shuttle leaves at 6:00 AM.">🔊</button></td></tr>
                 <tr><td><strong>Past Simple</strong></td><td><span class="oidi-code">S + V2/ed / did</span></td><td><em>"The museum opened in 1924."</em> <button type="button" class="oidi-speak-btn" data-lang="en-US" data-text="The museum opened in 1924.">🔊</button></td></tr>
@@ -433,7 +461,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: SALUDOS -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title green">Saludos y cortesía (Inglés)</h3>
           <div class="oidi-card green">
@@ -446,7 +473,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: NÚMEROS AMPLIADOS -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Números ampliados, ordinales, horas y tarifas (Inglés)</h3>
           <div class="oidi-table-wrap">
@@ -464,7 +490,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: PREGUNTAS COTIDIANAS -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title green">Preguntas cotidianas en turismo (Inglés)</h3>
           <div class="oidi-card green">
@@ -478,7 +503,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: VOCABULARIO -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Vocabulario turístico por rubro (Inglés)</h3>
           <div class="oidi-grid-2">
@@ -499,7 +523,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: VERBOS REGULARES -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title green">Verbos cotidianos REGULARES más usados (Inglés)</h3>
           <div class="oidi-table-wrap">
@@ -523,7 +546,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: VERBOS IRREGULARES -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Verbos cotidianos IRREGULARES más usados (Inglés)</h3>
           <div class="oidi-table-wrap">
@@ -548,7 +570,7 @@
         </div>
       </div>
 
-      <!-- ================= PANEL 2: PORTUGUÉS ================= -->
+      <!-- PANEL 2: PORTUGUÉS -->
       <div class="oidi-panel" id="panel-pt">
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Fonética ampliada (con audio)</h3>
@@ -607,7 +629,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: SALUDOS PT -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title green">Saludos y cortesía (Portugués)</h3>
           <div class="oidi-card green">
@@ -620,7 +641,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: NÚMEROS PT -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Números ampliados, ordinales, horas y tarifas (Portugués)</h3>
           <div class="oidi-table-wrap">
@@ -638,7 +658,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: PREGUNTAS PT -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title green">Preguntas cotidianas en turismo (Portugués)</h3>
           <div class="oidi-card green">
@@ -652,7 +671,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: VOCABULARIO PT -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Vocabulario turístico por rubro (Portugués)</h3>
           <div class="oidi-grid-2">
@@ -673,7 +691,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: VERBOS REGULARES PT -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title green">Verbos cotidianos REGULARES más usados (Portugués)</h3>
           <div class="oidi-table-wrap">
@@ -695,7 +712,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: VERBOS IRREGULARES PT -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Verbos cotidianos IRREGULARES más usados (Portugués)</h3>
           <div class="oidi-table-wrap">
@@ -718,7 +734,7 @@
         </div>
       </div>
 
-      <!-- ================= PANEL 3: FRANCÉS ================= -->
+      <!-- PANEL 3: FRANCÉS -->
       <div class="oidi-panel" id="panel-fr">
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Fonética ampliada (con audio)</h3>
@@ -775,7 +791,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: SALUDOS FR -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title green">Saludos y cortesía (Francés)</h3>
           <div class="oidi-card green">
@@ -788,7 +803,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: NÚMEROS FR -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Números ampliados, ordinales, horas y tarifas (Francés)</h3>
           <div class="oidi-table-wrap">
@@ -806,7 +820,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: PREGUNTAS FR -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title green">Preguntas cotidianas en turismo (Francés)</h3>
           <div class="oidi-card green">
@@ -820,7 +833,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: VOCABULARIO FR -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Vocabulario turístico por rubro (Francés)</h3>
           <div class="oidi-grid-2">
@@ -841,7 +853,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: VERBOS REGULARES FR -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title green">Verbos cotidianos REGULARES más usados (Francés)</h3>
           <div class="oidi-table-wrap">
@@ -863,7 +874,6 @@
           </div>
         </div>
 
-        <!-- SEPARADO: VERBOS IRREGULARES FR -->
         <div class="oidi-block-search">
           <h3 class="oidi-sub-title">Verbos cotidianos IRREGULARES más usados (Francés)</h3>
           <div class="oidi-table-wrap">
@@ -888,39 +898,31 @@
     </div>
   </section>
 
-  <!-- LABORATORIO DE TRADUCCIÓN Y AUDIO -->
+  <!-- LABORATORIO DE AUDIO -->
   <section class="oidi-sec oidi-sec-white" id="laboratorio-traduccion">
     <div class="oidi-container">
       <div class="oidi-head">
         <span class="oidi-eyebrow">Herramienta interactiva</span>
-        <h2 class="oidi-title">Traductor rápido y lector en voz alta</h2>
-        <p class="oidi-sub">Elegí una frase base de turismo o escribí la tuya, escuchala en el idioma destino y abrila en Google Translate o DeepL.</p>
+        <h2 class="oidi-title" id="id-lab-title">Lector de frases en voz alta</h2>
+        <p class="oidi-sub" id="id-lab-sub">Elegí una frase base de turismo o escribí la tuya y escuchala en el idioma seleccionado.</p>
       </div>
 
       <div class="oidi-tr-box">
         <div class="oidi-tr-controls">
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <label for="oidi-tr-lang" style="font-size:0.88rem;font-weight:700;">Destino:</label>
+            <label for="oidi-tr-lang" style="font-size:0.88rem;font-weight:700;">Idioma:</label>
             <select id="oidi-tr-lang" class="oidi-select">
               <option value="en-US|en">🇬🇧 Inglés</option>
               <option value="pt-BR|pt">🇧🇷 Portugués</option>
               <option value="fr-FR|fr">🇫🇷 Francés</option>
             </select>
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="oidi-btn oidi-btn-green" id="oidi-tr-speak">🔊 Escuchar texto</button>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="oidi-btn oidi-btn-burgundy" id="oidi-tr-gtranslate">Abrir en Google Translate →</a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="oidi-btn" style="background:#1f2937;color:#fff;" id="oidi-tr-deepl">Abrir en DeepL →</a>
-          </div>
+          <button type="button" class="oidi-btn oidi-btn-green" id="oidi-tr-speak">🔊 Escuchar texto</button>
         </div>
 
         <textarea id="oidi-tr-input" class="oidi-textarea" placeholder="Escribí una consulta o frase turística para practicar...">Good morning, welcome to our hotel. Your reservation is confirmed.</textarea>
 
-        <div class="oidi-tr-presets">
-          <button type="button" class="oidi-preset-btn" data-en="Good morning, welcome to our hotel. How may I help you?" data-pt="Bom dia, sejam bem-vindos ao nosso hotel. Em que posso ajudar?" data-fr="Bonjour, bienvenue à notre hôtel. Puis-je vous renseigner ?">Recepción</button>
-          <button type="button" class="oidi-preset-btn" data-en="The tour bus departs in ten minutes from the main entrance." data-pt="O ônibus do passeio sai em dez minutos da entrada principal." data-fr="Le bus de l'excursion part dans dix minutes de l'entrée principale.">Salida de tour</button>
-          <button type="button" class="oidi-preset-btn" data-en="I sincerely apologize for the delay. Let me check your booking." data-pt="Peço desculpas pelo atraso. Vou verificar sua reserva agora." data-fr="Je vous prie de nous excuser pour le retard. Je vérifie votre réservation.">Incidencia</button>
-        </div>
+        <div class="oidi-tr-presets" id="oidi-tr-presets"></div>
 
         <div class="oidi-tr-result" id="oidi-tr-preview">
           <strong>Texto (en-US):</strong> <span>Good morning, welcome to our hotel. Your reservation is confirmed.</span>
@@ -934,31 +936,163 @@
     <div class="oidi-container">
       <div class="oidi-head">
         <span class="oidi-eyebrow green">Plan de estudio</span>
-        <h2 class="oidi-title">Rutina semanal sugerida</h2>
+        <h2 class="oidi-title" id="id-rut-title">Rutina semanal sugerida</h2>
       </div>
-      <div class="oidi-grid-3">
-        <div class="oidi-card">
-          <span class="oidi-day-pill">Lunes a Miércoles</span>
-          <h3>30 min por día</h3>
-          <p>Fonética con audio + 1 fórmula de servicio en voz alta.</p>
-        </div>
-        <div class="oidi-card green">
-          <span class="oidi-day-pill">Jueves</span>
-          <h3>20 min</h3>
-          <p>Conjugación contrastiva (presente, pasado, futuro y condicional).</p>
-        </div>
-        <div class="oidi-card">
-          <span class="oidi-day-pill">Viernes</span>
-          <h3>25 min</h3>
-          <p>Simulación de incidencia sin mirar notas.</p>
-        </div>
-      </div>
+      <div class="oidi-grid-3" id="id-rut-grid"></div>
     </div>
   </section>
 </div>
 
+<!-- MODAL EDITOR FLOTANTE (101 Y 102) -->
+<div class="id-ed-backdrop" id="id-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="id-ed-heading">
+  <div class="id-ed-modal">
+    <button type="button" class="id-ed-close" id="id-ed-close" aria-label="Cerrar editor">×</button>
+    <span class="id-ed-tag">Presidencia &amp; Sec. General</span>
+    <h3 id="id-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Guía de Idiomas</h3>
+
+    <div class="id-ed-tabs" id="id-ed-tabs">
+      <button type="button" class="id-ed-tab active" data-edtab="hero">Hero y Tarjeta</button>
+      <button type="button" class="id-ed-tab green" data-edtab="comparativa">Comparativa</button>
+      <button type="button" class="id-ed-tab" data-edtab="presets">Frases y Rutina</button>
+    </div>
+
+    <div id="id-ed-pane-hero">
+      <div class="id-ed-row2">
+        <div class="id-ed-field"><label for="ed-b1">Badge 1</label><input id="ed-b1" type="text"></div>
+        <div class="id-ed-field"><label for="ed-b2">Badge 2</label><input id="ed-b2" type="text"></div>
+      </div>
+      <div class="id-ed-field"><label for="ed-ht">Título principal</label><input id="ed-ht" type="text"></div>
+      <div class="id-ed-field"><label for="ed-hs">Subtítulo</label><input id="ed-hs" type="text"></div>
+      <div class="id-ed-field"><label for="ed-hl">Descripción</label><textarea id="ed-hl" rows="2"></textarea></div>
+      <div class="id-ed-row2">
+        <div class="id-ed-field"><label for="ed-ct">Tarjeta lateral — Título</label><input id="ed-ct" type="text"></div>
+        <div class="id-ed-field"><label for="ed-ctag">Tarjeta lateral — Tag</label><input id="ed-ctag" type="text"></div>
+      </div>
+      <div class="id-ed-field"><label for="ed-cd">Tarjeta lateral — Texto</label><textarea id="ed-cd" rows="2"></textarea></div>
+      <div class="id-ed-actions">
+        <button type="button" class="oidi-btn oidi-btn-green" id="id-save-hero">Guardar cambios en Redis</button>
+      </div>
+    </div>
+
+    <div id="id-ed-pane-comparativa" style="display:none;">
+      <div class="id-ed-field"><label for="ed-comp-title">Título comparativa</label><input id="ed-comp-title" type="text"></div>
+      <div class="id-ed-field"><label for="ed-comp-note">Nota de alcance</label><textarea id="ed-comp-note" rows="2"></textarea></div>
+      <div id="ed-comp-rows"></div>
+      <div class="id-ed-actions">
+        <button type="button" class="oidi-btn oidi-btn-green" id="id-save-comp">Guardar comparativa en Redis</button>
+      </div>
+    </div>
+
+    <div id="id-ed-pane-presets" style="display:none;">
+      <div class="id-ed-field"><label for="ed-lab-title">Título lector</label><input id="ed-lab-title" type="text"></div>
+      <div id="ed-preset-rows"></div>
+      <div class="id-ed-field" style="margin-top:12px;"><label for="ed-rut-title">Título rutina</label><input id="ed-rut-title" type="text"></div>
+      <div id="ed-rut-rows"></div>
+      <div class="id-ed-actions">
+        <button type="button" class="oidi-btn oidi-btn-green" id="id-save-presets">Guardar frases y rutina en Redis</button>
+      </div>
+    </div>
+
+    <div class="id-ed-msg" id="id-ed-msg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
 <script>
   (function () {
+    const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+    const EXEC_SET = new Set([101, 102]);
+
+    const DEFAULT_DATA = {
+      badge1: "Recursos Académicos • CEFTA",
+      badge2: "Audio TTS + Secciones Ampliadas",
+      heroTitle: "Manual de Idiomas para Turismo",
+      heroSub: "Fonética con audio, tiempos verbales, saludos, números ampliados, preguntas, vocabulario y verbos separados",
+      heroLead: "Escuchá la pronunciación en voz alta en inglés, portugués y francés, regulá la velocidad de práctica y consultá cada bloque por separado (regulares, irregulares, cardinales, ordinales, horas, tarifas y más).",
+      btn1: "Practicar fonética con audio",
+      btn2: "Abrir lector de frases",
+      cardTag: "Práctica auditiva",
+      cardTitle: "Voz nativa del navegador",
+      cardDesc: "Cada ejemplo, número, pregunta y verbo tiene botón <strong>🔊 Escuchar</strong>. Usá <strong>0.7x</strong> para entrenar el oído y <strong>1.0x</strong> para ritmo real.",
+      cardBtn: "Ver tabla comparativa →",
+      compTitle: "Tabla comparativa rápida de uso en turismo",
+      compNote: "<strong>Nota de alcance:</strong> En los tres idiomas se listan tanto los tiempos activos de uso cotidiano/profesional como los literarios, formales o arcaicos (por ejemplo, pretérito anterior o futuro del subjuntivo en portugués, <em>passé simple</em> o <em>imparfait du subjonctif</em> en francés, y formas <em>perfect progressive / subjunctive</em> en inglés).",
+      comparativa: [
+        { lang: "🇬🇧 Inglés", base: "Present Simple, Present Continuous, Past Simple, modales", peso: "Present Continuous (reservas/agenda), Past Simple (historia), Present Perfect (experiencias), Future (going to / will)", formales: "Past Perfect Continuous, Future Perfect Continuous, Subjunctive formal" },
+        { lang: "🇧🇷 Portugués", base: "Presente, Pretérito Perfeito, Imperfeito, Futuro (ir + inf.)", peso: "Pretérito Perfeito (cierres), Imperfeito (descripción/cortesía), Futuro do Pretérito (<em>gostaria</em>)", formales: "Mais-que-perfeito simples, Futuro do Subjuntivo (muy vivo en Brasil), Pretérito Imperfeito do Subjuntivo" },
+        { lang: "🇫🇷 Francés", base: "Présent, Passé Composé, Imparfait, Futur Proche", peso: "Présent, Conditionnel présent (<em>je voudrais</em>), Impératif (<em>vous</em>), Passé Composé / Imparfait", formales: "Passé Simple, Subjonctif imparfait, Passé antérieur, Conditionnel passé 2e forme" }
+      ],
+      labTitle: "Lector de frases en voz alta",
+      presets: [
+        { label: "Recepción", en: "Good morning, welcome to our hotel. How may I help you?", pt: "Bom dia, sejam bem-vindos ao nosso hotel. Em que posso ajudar?", fr: "Bonjour, bienvenue à notre hôtel. Puis-je vous renseigner ?" },
+        { label: "Salida de tour", en: "The tour bus departs in ten minutes from the main entrance.", pt: "O ônibus do passeio sai em dez minutos da entrada principal.", fr: "Le bus de l'excursion part dans dix minutes de l'entrée principale." },
+        { label: "Incidencia", en: "I sincerely apologize for the delay. Let me check your booking.", pt: "Peço desculpas pelo atraso. Vou verificar sua reserva agora.", fr: "Je vous prie de nous excuser pour le retard. Je vérifie votre réservation." }
+      ],
+      rutTitle: "Rutina semanal sugerida",
+      rutina: [
+        { pill: "Lunes a Miércoles", title: "30 min por día", desc: "Fonética con audio + 1 fórmula de servicio en voz alta.", theme: "burgundy" },
+        { pill: "Jueves", title: "20 min", desc: "Conjugación contrastiva (presente, pasado, futuro y condicional).", theme: "emerald" },
+        { pill: "Viernes", title: "25 min", desc: "Simulación de incidencia sin mirar notas.", theme: "burgundy" }
+      ]
+    };
+
+    let pageData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function applyPageData() {
+      document.getElementById("id-badge-1").textContent = pageData.badge1 || "";
+      document.getElementById("id-badge-2").textContent = pageData.badge2 || "";
+      document.getElementById("id-hero-title").textContent = pageData.heroTitle || "";
+      document.getElementById("id-hero-sub").textContent = pageData.heroSub || "";
+      document.getElementById("id-hero-lead").textContent = pageData.heroLead || "";
+      document.getElementById("id-btn-1").textContent = pageData.btn1 || "";
+      document.getElementById("id-btn-2").textContent = pageData.btn2 || "";
+      document.getElementById("id-card-tag").textContent = pageData.cardTag || "";
+      document.getElementById("id-card-title").textContent = pageData.cardTitle || "";
+      document.getElementById("id-card-desc").innerHTML = pageData.cardDesc || "";
+      document.getElementById("id-card-btn").textContent = pageData.cardBtn || "";
+      document.getElementById("id-comp-title").textContent = pageData.compTitle || "";
+      document.getElementById("id-comp-note").innerHTML = pageData.compNote || "";
+      document.getElementById("id-lab-title").textContent = pageData.labTitle || "";
+      document.getElementById("id-rut-title").textContent = pageData.rutTitle || "";
+
+      document.getElementById("id-comp-tbody").innerHTML = (pageData.comparativa || []).map(r => `
+        <tr>
+          <td><strong>${esc(r.lang)}</strong></td>
+          <td>${esc(r.base)}</td>
+          <td>${r.peso || ""}</td>
+          <td>${esc(r.formales)}</td>
+        </tr>
+      `).join("");
+
+      const presetsWrap = document.getElementById("oidi-tr-presets");
+      presetsWrap.innerHTML = (pageData.presets || []).map(p => `
+        <button type="button" class="oidi-preset-btn" data-en="${esc(p.en)}" data-pt="${esc(p.pt)}" data-fr="${esc(p.fr)}">${esc(p.label)}</button>
+      `).join("");
+      presetsWrap.querySelectorAll(".oidi-preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          presetsWrap.querySelectorAll(".oidi-preset-btn").forEach(b => b.classList.remove("active-preset"));
+          btn.classList.add("active-preset");
+          const [, code] = document.getElementById("oidi-tr-lang").value.split("|");
+          document.getElementById("oidi-tr-input").value = btn.dataset[code] || btn.dataset.en;
+          updateTranslatorPreview();
+        });
+      });
+
+      document.getElementById("id-rut-grid").innerHTML = (pageData.rutina || []).map(r => `
+        <div class="oidi-card ${r.theme === "emerald" ? "green" : ""}">
+          <span class="oidi-day-pill">${esc(r.pill)}</span>
+          <h3>${esc(r.title)}</h3>
+          <p>${esc(r.desc)}</p>
+        </div>
+      `).join("");
+    }
+
+    // Audio TTS
     let speechRate = 1;
     let activeBtn = null;
 
@@ -968,10 +1102,7 @@
     }
 
     function speakText(text, lang, btn) {
-      if (!("speechSynthesis" in window)) {
-        alert("Tu navegador no soporta síntesis de voz.");
-        return;
-      }
+      if (!("speechSynthesis" in window)) return;
       stopSpeech();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang;
@@ -997,15 +1128,15 @@
       });
     });
 
-    const stopBtn = document.getElementById("oidi-stop-audio");
-    if (stopBtn) stopBtn.addEventListener("click", stopSpeech);
+    document.getElementById("oidi-stop-audio").addEventListener("click", stopSpeech);
 
+    // Tabs y buscador
     const tabs = document.querySelectorAll("#oidi-tabs .oidi-tab");
     const panels = document.querySelectorAll(".oidi-panel");
     const searchInput = document.getElementById("oidi-search");
 
     function applyFilter() {
-      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const q = (searchInput.value || "").trim().toLowerCase();
       const activePanel = document.querySelector(".oidi-panel.active");
       if (!activePanel) return;
       activePanel.querySelectorAll(".oidi-block-search").forEach(block => {
@@ -1038,54 +1169,234 @@
       });
     });
 
-    if (searchInput) searchInput.addEventListener("input", applyFilter);
+    searchInput.addEventListener("input", applyFilter);
 
+    // Lector de frases
     const trInput = document.getElementById("oidi-tr-input");
     const trLang = document.getElementById("oidi-tr-lang");
-    const trSpeak = document.getElementById("oidi-tr-speak");
-    const trGoogle = document.getElementById("oidi-tr-gtranslate");
-    const trDeepL = document.getElementById("oidi-tr-deepl");
     const trPreview = document.getElementById("oidi-tr-preview");
 
-    function updateTranslatorLinks() {
-      if (!trInput || !trLang) return;
-      const text = trInput.value.trim();
-      const [voiceLang, code] = trLang.value.split("|");
-      const enc = encodeURIComponent(text);
-      if (trGoogle) trGoogle.href = `https://translate.google.com/?sl=auto&tl=${code}&text=${enc}&op=translate`;
-      if (trDeepL) trDeepL.href = `https://www.deepl.com/translator#auto/${code}/${enc}`;
-      if (trPreview) trPreview.innerHTML = `<strong>Texto (${voiceLang}):</strong> <span>${text || "—"}</span>`;
+    function updateTranslatorPreview() {
+      const [voiceLang] = trLang.value.split("|");
+      trPreview.innerHTML = `<strong>Texto (${esc(voiceLang)}):</strong> <span>${esc(trInput.value.trim() || "—")}</span>`;
     }
 
-    if (trInput) trInput.addEventListener("input", updateTranslatorLinks);
-    if (trLang) trLang.addEventListener("change", () => {
-      updateTranslatorLinks();
+    trInput.addEventListener("input", updateTranslatorPreview);
+    trLang.addEventListener("change", () => {
+      updateTranslatorPreview();
       const [, code] = trLang.value.split("|");
       const activePreset = document.querySelector(".oidi-preset-btn.active-preset");
       if (activePreset && activePreset.dataset[code]) {
         trInput.value = activePreset.dataset[code];
-        updateTranslatorLinks();
+        updateTranslatorPreview();
       }
     });
 
-    if (trSpeak) {
-      trSpeak.addEventListener("click", () => {
-        const [voiceLang] = trLang.value.split("|");
-        speakText(trInput.value, voiceLang, trSpeak);
+    document.getElementById("oidi-tr-speak").addEventListener("click", () => {
+      const [voiceLang] = trLang.value.split("|");
+      speakText(trInput.value, voiceLang, document.getElementById("oidi-tr-speak"));
+    });
+
+    // Carga remota Redis
+    fetch(`${API_URL}?module=idiomas&_ts=${Date.now()}`, { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.ok && d.data && typeof d.data === "object") {
+          pageData = { ...pageData, ...d.data };
+          applyPageData();
+          updateTranslatorPreview();
+        }
+      })
+      .catch(() => {});
+
+    // --- EDITOR FLOTANTE (101 Y 102) ---
+    const edBackdrop = document.getElementById("id-editor-backdrop");
+    const edMsg = document.getElementById("id-ed-msg");
+
+    function getAuth() {
+      const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+      const id = Number(s?.member?.id || 0);
+      const pin = String(s?.pin || "");
+      return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+    }
+
+    function setTab(tab) {
+      document.querySelectorAll("#id-ed-tabs .id-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
+      ["hero", "comparativa", "presets"].forEach(k => {
+        document.getElementById(`id-ed-pane-${k}`).style.display = tab === k ? "block" : "none";
       });
     }
 
-    document.querySelectorAll(".oidi-preset-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".oidi-preset-btn").forEach(b => b.classList.remove("active-preset"));
-        btn.classList.add("active-preset");
-        const [, code] = trLang.value.split("|");
-        trInput.value = btn.dataset[code] || btn.dataset.en;
-        updateTranslatorLinks();
-      });
+    function renderEditorSubforms() {
+      document.getElementById("ed-comp-rows").innerHTML = (pageData.comparativa || []).map((r, i) => `
+        <div class="id-ed-card">
+          <div class="id-ed-field"><label>Idioma</label><input type="text" data-c-lang="${i}" value="${esc(r.lang)}"></div>
+          <div class="id-ed-field"><label>Base operativa</label><input type="text" data-c-base="${i}" value="${esc(r.base)}"></div>
+          <div class="id-ed-field"><label>Mayor peso</label><input type="text" data-c-peso="${i}" value="${esc(r.peso)}"></div>
+          <div class="id-ed-field"><label>Formales / literarios</label><input type="text" data-c-for="${i}" value="${esc(r.formales)}"></div>
+        </div>
+      `).join("");
+
+      document.getElementById("ed-preset-rows").innerHTML = (pageData.presets || []).map((p, i) => `
+        <div class="id-ed-card">
+          <div class="id-ed-field"><label>Etiqueta</label><input type="text" data-p-lbl="${i}" value="${esc(p.label)}"></div>
+          <div class="id-ed-row3">
+            <div class="id-ed-field"><label>EN</label><input type="text" data-p-en="${i}" value="${esc(p.en)}"></div>
+            <div class="id-ed-field"><label>PT</label><input type="text" data-p-pt="${i}" value="${esc(p.pt)}"></div>
+            <div class="id-ed-field"><label>FR</label><input type="text" data-p-fr="${i}" value="${esc(p.fr)}"></div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("ed-rut-rows").innerHTML = (pageData.rutina || []).map((r, i) => `
+        <div class="id-ed-card">
+          <div class="id-ed-row2">
+            <div class="id-ed-field"><label>Días</label><input type="text" data-r-pill="${i}" value="${esc(r.pill)}"></div>
+            <div class="id-ed-field"><label>Tiempo</label><input type="text" data-r-title="${i}" value="${esc(r.title)}"></div>
+          </div>
+          <div class="id-ed-field"><label>Descripción</label><input type="text" data-r-desc="${i}" value="${esc(r.desc)}"></div>
+        </div>
+      `).join("");
+    }
+
+    function openEditor(tab = "hero") {
+      const auth = getAuth();
+      if (!auth.ok) {
+        if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+        return;
+      }
+      edMsg.textContent = "";
+      document.getElementById("ed-b1").value = pageData.badge1 || "";
+      document.getElementById("ed-b2").value = pageData.badge2 || "";
+      document.getElementById("ed-ht").value = pageData.heroTitle || "";
+      document.getElementById("ed-hs").value = pageData.heroSub || "";
+      document.getElementById("ed-hl").value = pageData.heroLead || "";
+      document.getElementById("ed-ct").value = pageData.cardTitle || "";
+      document.getElementById("ed-ctag").value = pageData.cardTag || "";
+      document.getElementById("ed-cd").value = pageData.cardDesc || "";
+      document.getElementById("ed-comp-title").value = pageData.compTitle || "";
+      document.getElementById("ed-comp-note").value = pageData.compNote || "";
+      document.getElementById("ed-lab-title").value = pageData.labTitle || "";
+      document.getElementById("ed-rut-title").value = pageData.rutTitle || "";
+      renderEditorSubforms();
+      setTab(tab);
+      edBackdrop.classList.add("open");
+    }
+
+    async function saveIdiomas(nextData, btnEl) {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      if (btnEl) btnEl.disabled = true;
+      edMsg.style.color = "#374151";
+      edMsg.textContent = "Guardando en Redis...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "save_idiomas", memberId: auth.memberId, pin: auth.pin, data: nextData })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = json.error || "Error al guardar.";
+          return;
+        }
+        pageData = { ...pageData, ...(json.data || nextData) };
+        applyPageData();
+        updateTranslatorPreview();
+        edMsg.style.color = "#0d6355";
+        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+      } catch (_) {
+        edMsg.style.color = "#b91c1c";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    document.getElementById("id-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+    edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+    document.querySelectorAll("#id-ed-tabs .id-ed-tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.edtab)));
+
+    document.getElementById("id-save-hero").addEventListener("click", e => {
+      saveIdiomas({
+        ...pageData,
+        badge1: document.getElementById("ed-b1").value.trim(),
+        badge2: document.getElementById("ed-b2").value.trim(),
+        heroTitle: document.getElementById("ed-ht").value.trim(),
+        heroSub: document.getElementById("ed-hs").value.trim(),
+        heroLead: document.getElementById("ed-hl").value.trim(),
+        cardTitle: document.getElementById("ed-ct").value.trim(),
+        cardTag: document.getElementById("ed-ctag").value.trim(),
+        cardDesc: document.getElementById("ed-cd").value.trim()
+      }, e.currentTarget);
     });
 
-    updateTranslatorLinks();
+    document.getElementById("id-save-comp").addEventListener("click", e => {
+      const comp = (pageData.comparativa || []).map((r, i) => ({
+        lang: document.querySelector(`[data-c-lang="${i}"]`).value.trim(),
+        base: document.querySelector(`[data-c-base="${i}"]`).value.trim(),
+        peso: document.querySelector(`[data-c-peso="${i}"]`).value.trim(),
+        formales: document.querySelector(`[data-c-for="${i}"]`).value.trim()
+      }));
+      saveIdiomas({
+        ...pageData,
+        compTitle: document.getElementById("ed-comp-title").value.trim(),
+        compNote: document.getElementById("ed-comp-note").value.trim(),
+        comparativa: comp
+      }, e.currentTarget);
+    });
+
+    document.getElementById("id-save-presets").addEventListener("click", e => {
+      const presets = (pageData.presets || []).map((p, i) => ({
+        label: document.querySelector(`[data-p-lbl="${i}"]`).value.trim(),
+        en: document.querySelector(`[data-p-en="${i}"]`).value.trim(),
+        pt: document.querySelector(`[data-p-pt="${i}"]`).value.trim(),
+        fr: document.querySelector(`[data-p-fr="${i}"]`).value.trim()
+      }));
+      const rutina = (pageData.rutina || []).map((r, i) => ({
+        ...r,
+        pill: document.querySelector(`[data-r-pill="${i}"]`).value.trim(),
+        title: document.querySelector(`[data-r-title="${i}"]`).value.trim(),
+        desc: document.querySelector(`[data-r-desc="${i}"]`).value.trim()
+      }));
+      saveIdiomas({
+        ...pageData,
+        labTitle: document.getElementById("ed-lab-title").value.trim(),
+        presets,
+        rutTitle: document.getElementById("ed-rut-title").value.trim(),
+        rutina
+      }, e.currentTarget);
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
+    });
+
+    window.OASIS_IDIOMAS_EDITOR = { open: openEditor };
+    window.addEventListener("oasis:open-idiomas-editor", () => openEditor("hero"));
+
+    function ensureEditButton(session) {
+      const btn = document.getElementById("oh-btn-edit-page");
+      if (!btn) return;
+      const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+      const id = Number(s?.member?.id || 0);
+      btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
+      if (!btn.dataset.idBound) {
+        btn.dataset.idBound = "1";
+        btn.addEventListener("click", () => openEditor("hero"));
+      }
+    }
+
+    if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+      window.oasisCD.onSessionChange(ensureEditButton);
+    } else {
+      window.addEventListener("oasis:session-change", e => ensureEditButton(e.detail));
+      window.addEventListener("load", () => ensureEditButton());
+    }
+
+    applyPageData();
+    updateTranslatorPreview();
   })();
 </script>
 <div id="oasis-footer-slot"></div>
