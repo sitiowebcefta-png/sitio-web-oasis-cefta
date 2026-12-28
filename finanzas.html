@@ -144,14 +144,22 @@
     .ofin-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
     .ofin-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
     .ofin-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
+    .ofin-btn-blue { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    .ofin-btn-blue:hover { background: #1e40af; color: #fff; transform: translateY(-2px); }
+    .ofin-btn-amber { background: #d97706; border-color: #d97706; color: #fff; }
+    .ofin-btn-amber:hover { background: #b45309; color: #fff; transform: translateY(-2px); }
+    .ofin-btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .ofin-btn-danger:hover { background: #b91c1c; color: #fff; transform: translateY(-2px); }
+    .ofin-btn-slate { background: #475569; border-color: #475569; color: #fff; }
+    .ofin-btn-slate:hover { background: #334155; color: #fff; transform: translateY(-2px); }
     .ofin-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
     .ofin-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
-    .ofin-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 15px; font-size: 0.85rem; }
+    .ofin-btn-out-b { background: #fdf2f3; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 15px; font-size: 0.85rem; }
     .ofin-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
-    .ofin-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.85rem; }
+    .ofin-btn-out-g { background: #eaf4f2; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.85rem; }
     .ofin-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
-    .ofin-btn-danger-out { background: transparent; border-color: #b91c1c; color: #b91c1c; padding: 7px 12px; font-size: 0.82rem; }
-    .ofin-btn-danger-out:hover { background: #b91c1c; color: #fff; }
+    .ofin-btn-danger-out { background: #fef2f2; border-color: #dc2626; color: #b91c1c; padding: 7px 12px; font-size: 0.82rem; }
+    .ofin-btn-danger-out:hover { background: #dc2626; color: #fff; }
 
     /* ENCABEZADOS */
     .ofin-head { text-align: center; max-width: 760px; margin: 0 auto 28px auto; }
@@ -247,84 +255,117 @@
 
     .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .act-btn {
-      border: 1px solid #d1d5db; background: #fff; color: #1c1e21;
-      border-radius: 7px; padding: 5px 8px; font-size: 0.74rem; font-weight: 700;
+      border: 1.5px solid #2563eb; background: #2563eb; color: #fff;
+      border-radius: 8px; padding: 6px 10px; font-size: 0.74rem; font-weight: 700;
       cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.15s ease;
     }
-    .act-btn:hover { background: #f3f4f6; }
-    .act-btn.approve { border-color: #16a34a; color: #166534; background: #f0fdf4; }
-    .act-btn.approve:hover { background: #16a34a; color: #fff; }
-    .act-btn.review { border-color: #d97706; color: #92400e; background: #fffbeb; }
-    .act-btn.review:hover { background: #d97706; color: #fff; }
-    .act-btn.deny { border-color: #dc2626; color: #991b1b; background: #fef2f2; }
-    .act-btn.deny:hover { background: #dc2626; color: #fff; }
+    .act-btn:hover { background: #1d4ed8; border-color: #1d4ed8; }
+    .act-btn.approve { border-color: #16a34a; color: #fff; background: #16a34a; }
+    .act-btn.approve:hover { background: #15803d; border-color: #15803d; }
+    .act-btn.review { border-color: #d97706; color: #fff; background: #d97706; }
+    .act-btn.review:hover { background: #b45309; border-color: #b45309; }
+    .act-btn.deny { border-color: #dc2626; color: #fff; background: #dc2626; }
+    .act-btn.deny:hover { background: #b91c1c; border-color: #b91c1c; }
 
     .ledger-note { display: block; font-size: 0.76rem; color: #6b7280; margin-top: 3px; font-style: italic; }
 
     /* PANEL FLOTANTE DE EDICIÓN (CONECTADO AL LÁPIZ DE layout.js) */
     .ofin-editor-backdrop {
       position: fixed; inset: 0; z-index: 9998;
-      background: rgba(15, 17, 21, 0.65); backdrop-filter: blur(4px);
+      background: rgba(15, 17, 21, 0.7); backdrop-filter: blur(5px);
       display: none; align-items: center; justify-content: center; padding: 18px;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .ofin-editor-backdrop.open { display: flex; }
     .ofin-editor-modal {
-      width: 100%; max-width: 920px; max-height: 90vh;
-      background: #fff; border-radius: 20px; border-top: 5px solid #7a0e19;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      width: 100%; max-width: 960px; max-height: 92vh;
+      background: #f4f6f8; border-radius: 22px; border-top: 6px solid #7a0e19;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.4);
       display: flex; flex-direction: column; overflow: hidden;
-      animation: ofin-fade 0.2s ease;
+      animation: ofin-fade 0.22s ease;
     }
     .ofin-editor-head {
-      padding: 18px 22px; border-bottom: 1px solid #e5e7eb;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: #fdf2f3;
+      padding: 18px 24px; border-bottom: 1px solid #e5e7eb;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: linear-gradient(135deg, #7a0e19 0%, #5c0912 100%); color: #fff;
     }
-    .ofin-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.2rem; color: #1c1e21; }
-    .ofin-editor-head p { margin: 2px 0 0; font-size: 0.82rem; color: #5a6069; }
+    .ofin-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.25rem; color: #fff; }
+    .ofin-editor-head p { margin: 3px 0 0; font-size: 0.82rem; color: rgba(255,255,255,0.88); }
+    .ofin-live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 5px 11px; border-radius: 999px; background: #16a34a; color: #fff;
+    }
+    .ofin-live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #bbf7d0;
+      box-shadow: 0 0 0 3px rgba(187,247,208,0.35);
+    }
     .ofin-editor-close {
-      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d1d5db;
-      background: #fff; color: #1c1e21; font-size: 1.2rem; font-weight: 700;
+      width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.16); color: #fff; font-size: 1.3rem; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.16s ease;
     }
-    .ofin-editor-close:hover { background: #7a0e19; color: #fff; border-color: #7a0e19; }
+    .ofin-editor-close:hover { background: #dc2626; border-color: #dc2626; transform: rotate(90deg); }
     .ofin-editor-tabs {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px;
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px;
       border-bottom: 1px solid #e5e7eb; background: #fff;
     }
     .ofin-ed-tab {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
-      background: #f8f9fa; color: #374151; font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; font-family: inherit;
+      padding: 9px 16px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      background: #f1f5f9; color: #1e293b; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all 0.16s ease;
     }
-    .ofin-ed-tab.active { background: #7a0e19; border-color: #7a0e19; color: #fff; }
+    .ofin-ed-tab:hover { background: #e2e8f0; border-color: #94a3b8; }
+    .ofin-ed-tab.active {
+      background: #0d6355; border-color: #0d6355; color: #fff;
+      box-shadow: 0 4px 12px rgba(13,99,85,0.28);
+    }
     .ofin-editor-body {
-      padding: 20px 22px; overflow-y: auto; flex: 1 1 auto;
+      padding: 20px 24px; overflow-y: auto; flex: 1 1 auto;
     }
     .ofin-ed-pane { display: none; }
-    .ofin-ed-pane.active { display: block; }
+    .ofin-ed-pane.active { display: block; animation: ofin-fade 0.18s ease; }
+    .ofin-ed-card {
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .ofin-ed-card:last-child { margin-bottom: 0; }
+    .ofin-ed-card-title {
+      margin: 0 0 14px 0; font-size: 0.98rem; font-weight: 800; color: #1c1e21;
+      padding-bottom: 8px; border-bottom: 1px solid #f1f5f9;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .ofin-ed-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px;
+    }
     .ledger-form-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
     }
     .ledger-form-grid label, .ofin-ed-label {
-      display: block; font-size: 0.76rem; font-weight: 700; color: #374151; margin-bottom: 4px;
+      display: block; font-size: 0.76rem; font-weight: 700; color: #374151; margin-bottom: 5px;
     }
     .ledger-form-grid input, .ledger-form-grid select, .ofin-field {
-      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1.5px solid #d1d5db;
-      font-family: inherit; font-size: 0.88rem; background: #fff; color: #1c1e21;
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      font-family: inherit; font-size: 0.88rem; background: #f8fafc; color: #1c1e21;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .ledger-form-grid input:focus, .ledger-form-grid select:focus, .ofin-field:focus {
+      outline: none; border-color: #0d6355; background: #fff;
+      box-shadow: 0 0 0 3px rgba(13,99,85,0.12);
     }
     .ledger-form-grid .span-2 { grid-column: span 2; }
-    .ofin-ed-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .ofin-ed-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .ofin-ed-full { grid-column: 1 / -1; }
     .ofin-admin-list { margin-top: 14px; display: grid; gap: 10px; }
     .ofin-admin-row {
-      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;
-      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between;
-      gap: 10px; align-items: center;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0d6355;
+      border-radius: 12px; padding: 12px 14px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px; align-items: center;
     }
     .ofin-editor-foot {
-      padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f8f9fa;
+      padding: 14px 24px; border-top: 1px solid #e5e7eb; background: #fff;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
 
@@ -436,6 +477,7 @@
       .ofin-hero-btns .ofin-btn { width: 100%; }
       .ofin-poster { max-width: 290px; }
       .ledger-stat strong { font-size: 1.35rem; }
+      .ofin-editor-head, .ofin-editor-tabs, .ofin-editor-body, .ofin-editor-foot { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
@@ -746,188 +788,221 @@
     <div class="ofin-editor-modal">
       <div class="ofin-editor-head">
         <div>
-          <h3 id="ofin-editor-title">✏️ Editor 100% — Finanzas y Balances</h3>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <h3 id="ofin-editor-title">✏️ Editor en Vivo — Finanzas y Balances</h3>
+            <span class="ofin-live-pill"><span class="ofin-live-dot"></span> Sync en vivo</span>
+          </div>
           <p id="ofin-editor-who">Sesión activa</p>
         </div>
         <button type="button" class="ofin-editor-close" id="ofin-editor-close" aria-label="Cerrar panel de edición">×</button>
       </div>
 
       <div class="ofin-editor-tabs" role="tablist">
-        <button type="button" class="ofin-ed-tab active" data-ed-tab="balances">Movimientos (Balances)</button>
-        <button type="button" class="ofin-ed-tab" data-ed-tab="hero">Hero y KPIs</button>
-        <button type="button" class="ofin-ed-tab" data-ed-tab="modulos">Módulos y contacto</button>
-        <button type="button" class="ofin-ed-tab" data-ed-tab="faqs">FAQs</button>
+        <button type="button" class="ofin-ed-tab active" data-ed-tab="balances">💰 Movimientos</button>
+        <button type="button" class="ofin-ed-tab" data-ed-tab="hero">🏛️ Hero y KPIs</button>
+        <button type="button" class="ofin-ed-tab" data-ed-tab="modulos">📦 Módulos y Contacto</button>
+        <button type="button" class="ofin-ed-tab" data-ed-tab="faqs">❓ FAQs</button>
       </div>
 
       <div class="ofin-editor-body">
         <!-- TAB 1: MOVIMIENTOS -->
         <div class="ofin-ed-pane active" id="ed-pane-balances">
-          <h4 id="ledger-form-title" style="margin:0 0 12px 0; font-size:1.05rem;">➕ Nuevo movimiento contable</h4>
-          <input type="hidden" id="lf-id">
-          <div class="ledger-form-grid">
-            <div>
-              <label for="lf-fecha">Fecha</label>
-              <input type="date" id="lf-fecha" required>
+          <div class="ofin-ed-card">
+            <h4 class="ofin-ed-card-title" id="ledger-form-title">➕ Nuevo movimiento contable</h4>
+            <input type="hidden" id="lf-id">
+            <div class="ledger-form-grid">
+              <div>
+                <label for="lf-fecha">Fecha</label>
+                <input type="date" id="lf-fecha" required>
+              </div>
+              <div>
+                <label for="lf-tipo">Tipo</label>
+                <select id="lf-tipo">
+                  <option value="INGRESO">Ingreso (+)</option>
+                  <option value="EGRESO">Egreso (−)</option>
+                </select>
+              </div>
+              <div>
+                <label for="lf-monto">Monto (ARS)</label>
+                <input type="number" id="lf-monto" min="0" step="0.01" placeholder="Ej: 15000.50">
+              </div>
+              <div>
+                <label for="lf-cat">Categoría</label>
+                <select id="lf-cat">
+                  <option value="Eventos / Peñas">Eventos / Peñas</option>
+                  <option value="Concesiones">Concesiones</option>
+                  <option value="Insumos de oficina">Insumos de oficina</option>
+                  <option value="Botiquín / Higiene">Botiquín / Higiene</option>
+                  <option value="Actividades / Cultura">Actividades / Cultura</option>
+                  <option value="Otros">Otros</option>
+                </select>
+              </div>
+              <div class="span-2">
+                <label for="lf-concepto">Concepto / Detalle</label>
+                <input type="text" id="lf-concepto" placeholder="Ej: Compra de yerba, vasos y servilletas">
+              </div>
+              <div class="span-2">
+                <label for="lf-comprobante">Comprobante / Nº Factura o enlace (opcional)</label>
+                <input type="text" id="lf-comprobante" placeholder="Ej: Factura B 0002-000145 o URL">
+              </div>
+              <div>
+                <label for="lf-nota">Observación (opcional)</label>
+                <input type="text" id="lf-nota" placeholder="Nota interna o de revisión">
+              </div>
             </div>
-            <div>
-              <label for="lf-tipo">Tipo</label>
-              <select id="lf-tipo">
-                <option value="INGRESO">Ingreso (+)</option>
-                <option value="EGRESO">Egreso (−)</option>
-              </select>
+            <div class="ofin-ed-actions">
+              <button type="button" class="ofin-btn ofin-btn-green" id="lf-save-btn">💾 Guardar movimiento</button>
+              <button type="button" class="ofin-btn ofin-btn-amber" id="lf-reset-btn">🧹 Limpiar formulario</button>
             </div>
-            <div>
-              <label for="lf-monto">Monto (ARS)</label>
-              <input type="number" id="lf-monto" min="0" step="0.01" placeholder="Ej: 15000.50">
-            </div>
-            <div>
-              <label for="lf-cat">Categoría</label>
-              <select id="lf-cat">
-                <option value="Eventos / Peñas">Eventos / Peñas</option>
-                <option value="Concesiones">Concesiones</option>
-                <option value="Insumos de oficina">Insumos de oficina</option>
-                <option value="Botiquín / Higiene">Botiquín / Higiene</option>
-                <option value="Actividades / Cultura">Actividades / Cultura</option>
-                <option value="Otros">Otros</option>
-              </select>
-            </div>
-            <div class="span-2">
-              <label for="lf-concepto">Concepto / Detalle</label>
-              <input type="text" id="lf-concepto" placeholder="Ej: Compra de yerba, vasos y servilletas">
-            </div>
-            <div class="span-2">
-              <label for="lf-comprobante">Comprobante / Nº Factura o enlace (opcional)</label>
-              <input type="text" id="lf-comprobante" placeholder="Ej: Factura B 0002-000145 o URL">
-            </div>
-            <div>
-              <label for="lf-nota">Observación (opcional)</label>
-              <input type="text" id="lf-nota" placeholder="Nota interna o de revisión">
-            </div>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="ofin-btn ofin-btn-burgundy" id="lf-save-btn">Guardar movimiento</button>
-            <button type="button" class="ofin-btn ofin-btn-out-b" id="lf-reset-btn">Limpiar</button>
           </div>
         </div>
 
         <!-- TAB 2: HERO Y KPIS -->
         <div class="ofin-ed-pane" id="ed-pane-hero">
-          <div class="ofin-ed-grid2">
-            <div>
-              <label class="ofin-ed-label" for="ed-hero-badge">Badge superior</label>
-              <input id="ed-hero-badge" class="ofin-field" type="text">
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-hero-title">Título principal</label>
-              <input id="ed-hero-title" class="ofin-field" type="text">
-            </div>
-            <div class="ofin-ed-full">
-              <label class="ofin-ed-label" for="ed-hero-sub">Subtítulo</label>
-              <input id="ed-hero-sub" class="ofin-field" type="text">
-            </div>
-            <div class="ofin-ed-full">
-              <label class="ofin-ed-label" for="ed-hero-lead">Descripción</label>
-              <textarea id="ed-hero-lead" class="ofin-field" rows="3"></textarea>
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-poster-name">Nombre en póster</label>
-              <input id="ed-poster-name" class="ofin-field" type="text">
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-poster-meta">Subtítulo póster</label>
-              <input id="ed-poster-meta" class="ofin-field" type="text">
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-kpi1-val">KPI 1 valor</label>
-              <input id="ed-kpi1-val" class="ofin-field" type="text">
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-kpi1-lbl">KPI 1 etiqueta</label>
-              <input id="ed-kpi1-lbl" class="ofin-field" type="text">
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-kpi2-val">KPI 2 valor</label>
-              <input id="ed-kpi2-val" class="ofin-field" type="text">
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-kpi2-lbl">KPI 2 etiqueta</label>
-              <input id="ed-kpi2-lbl" class="ofin-field" type="text">
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-kpi3-val">KPI 3 valor</label>
-              <input id="ed-kpi3-val" class="ofin-field" type="text">
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-kpi3-lbl">KPI 3 etiqueta</label>
-              <input id="ed-kpi3-lbl" class="ofin-field" type="text">
+          <div class="ofin-ed-card">
+            <h4 class="ofin-ed-card-title">🏛️ Encabezado y Póster</h4>
+            <div class="ofin-ed-grid2">
+              <div>
+                <label class="ofin-ed-label" for="ed-hero-badge">Badge superior</label>
+                <input id="ed-hero-badge" class="ofin-field" type="text">
+              </div>
+              <div>
+                <label class="ofin-ed-label" for="ed-hero-title">Título principal</label>
+                <input id="ed-hero-title" class="ofin-field" type="text">
+              </div>
+              <div class="ofin-ed-full">
+                <label class="ofin-ed-label" for="ed-hero-sub">Subtítulo</label>
+                <input id="ed-hero-sub" class="ofin-field" type="text">
+              </div>
+              <div class="ofin-ed-full">
+                <label class="ofin-ed-label" for="ed-hero-lead">Descripción</label>
+                <textarea id="ed-hero-lead" class="ofin-field" rows="3"></textarea>
+              </div>
+              <div>
+                <label class="ofin-ed-label" for="ed-poster-name">Nombre en póster</label>
+                <input id="ed-poster-name" class="ofin-field" type="text">
+              </div>
+              <div>
+                <label class="ofin-ed-label" for="ed-poster-meta">Subtítulo póster</label>
+                <input id="ed-poster-meta" class="ofin-field" type="text">
+              </div>
             </div>
           </div>
-          <div style="margin-top:14px;">
-            <button type="button" class="ofin-btn ofin-btn-green" id="ed-save-page-1">Guardar cambios de Hero y KPIs</button>
+
+          <div class="ofin-ed-card">
+            <h4 class="ofin-ed-card-title">📊 Indicadores (KPIs)</h4>
+            <div class="ofin-ed-grid2">
+              <div>
+                <label class="ofin-ed-label" for="ed-kpi1-val">KPI 1 valor</label>
+                <input id="ed-kpi1-val" class="ofin-field" type="text">
+              </div>
+              <div>
+                <label class="ofin-ed-label" for="ed-kpi1-lbl">KPI 1 etiqueta</label>
+                <input id="ed-kpi1-lbl" class="ofin-field" type="text">
+              </div>
+              <div>
+                <label class="ofin-ed-label" for="ed-kpi2-val">KPI 2 valor</label>
+                <input id="ed-kpi2-val" class="ofin-field" type="text">
+              </div>
+              <div>
+                <label class="ofin-ed-label" for="ed-kpi2-lbl">KPI 2 etiqueta</label>
+                <input id="ed-kpi2-lbl" class="ofin-field" type="text">
+              </div>
+              <div>
+                <label class="ofin-ed-label" for="ed-kpi3-val">KPI 3 valor</label>
+                <input id="ed-kpi3-val" class="ofin-field" type="text">
+              </div>
+              <div>
+                <label class="ofin-ed-label" for="ed-kpi3-lbl">KPI 3 etiqueta</label>
+                <input id="ed-kpi3-lbl" class="ofin-field" type="text">
+              </div>
+            </div>
+            <div class="ofin-ed-actions">
+              <button type="button" class="ofin-btn ofin-btn-green" id="ed-save-page-1">💾 Guardar Hero y KPIs en vivo</button>
+            </div>
           </div>
         </div>
 
         <!-- TAB 3: MÓDULOS Y CONTACTO -->
         <div class="ofin-ed-pane" id="ed-pane-modulos">
-          <div class="ofin-ed-grid2">
-            <div>
-              <label class="ofin-ed-label" for="ed-mod-a-title">Módulo A — Título</label>
-              <input id="ed-mod-a-title" class="ofin-field" type="text">
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-mod-b-title">Módulo B — Título</label>
-              <input id="ed-mod-b-title" class="ofin-field" type="text">
-            </div>
-            <div class="ofin-ed-full">
-              <label class="ofin-ed-label" for="ed-mod-a-desc">Módulo A — Descripción</label>
-              <textarea id="ed-mod-a-desc" class="ofin-field" rows="2"></textarea>
-            </div>
-            <div class="ofin-ed-full">
-              <label class="ofin-ed-label" for="ed-mod-b-desc">Módulo B — Descripción</label>
-              <textarea id="ed-mod-b-desc" class="ofin-field" rows="2"></textarea>
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-contact-title">Contacto — Título</label>
-              <input id="ed-contact-title" class="ofin-field" type="text">
-            </div>
-            <div>
-              <label class="ofin-ed-label" for="ed-contact-addr">Contacto — Dirección</label>
-              <input id="ed-contact-addr" class="ofin-field" type="text">
-            </div>
-            <div class="ofin-ed-full">
-              <label class="ofin-ed-label" for="ed-contact-desc">Contacto — Descripción</label>
-              <textarea id="ed-contact-desc" class="ofin-field" rows="2"></textarea>
+          <div class="ofin-ed-card">
+            <h4 class="ofin-ed-card-title">📦 Módulos Operativos</h4>
+            <div class="ofin-ed-grid2">
+              <div>
+                <label class="ofin-ed-label" for="ed-mod-a-title">Módulo A — Título</label>
+                <input id="ed-mod-a-title" class="ofin-field" type="text">
+              </div>
+              <div>
+                <label class="ofin-ed-label" for="ed-mod-b-title">Módulo B — Título</label>
+                <input id="ed-mod-b-title" class="ofin-field" type="text">
+              </div>
+              <div class="ofin-ed-full">
+                <label class="ofin-ed-label" for="ed-mod-a-desc">Módulo A — Descripción</label>
+                <textarea id="ed-mod-a-desc" class="ofin-field" rows="2"></textarea>
+              </div>
+              <div class="ofin-ed-full">
+                <label class="ofin-ed-label" for="ed-mod-b-desc">Módulo B — Descripción</label>
+                <textarea id="ed-mod-b-desc" class="ofin-field" rows="2"></textarea>
+              </div>
             </div>
           </div>
-          <div style="margin-top:14px;">
-            <button type="button" class="ofin-btn ofin-btn-green" id="ed-save-page-2">Guardar Módulos y Contacto</button>
+
+          <div class="ofin-ed-card">
+            <h4 class="ofin-ed-card-title">📍 Bloque de Contacto</h4>
+            <div class="ofin-ed-grid2">
+              <div>
+                <label class="ofin-ed-label" for="ed-contact-title">Contacto — Título</label>
+                <input id="ed-contact-title" class="ofin-field" type="text">
+              </div>
+              <div>
+                <label class="ofin-ed-label" for="ed-contact-addr">Contacto — Dirección</label>
+                <input id="ed-contact-addr" class="ofin-field" type="text">
+              </div>
+              <div class="ofin-ed-full">
+                <label class="ofin-ed-label" for="ed-contact-desc">Contacto — Descripción</label>
+                <textarea id="ed-contact-desc" class="ofin-field" rows="2"></textarea>
+              </div>
+            </div>
+            <div class="ofin-ed-actions">
+              <button type="button" class="ofin-btn ofin-btn-green" id="ed-save-page-2">💾 Guardar Módulos y Contacto en vivo</button>
+            </div>
           </div>
         </div>
 
         <!-- TAB 4: FAQS -->
         <div class="ofin-ed-pane" id="ed-pane-faqs">
-          <input type="hidden" id="ed-faq-idx" value="">
-          <div class="ofin-ed-grid2">
-            <div class="ofin-ed-full">
-              <label class="ofin-ed-label" for="ed-faq-q">Pregunta</label>
-              <input id="ed-faq-q" class="ofin-field" type="text" placeholder="Ej: ¿Cómo se rinden los gastos?">
+          <div class="ofin-ed-card">
+            <h4 class="ofin-ed-card-title">❓ Agregar o editar pregunta frecuente</h4>
+            <input type="hidden" id="ed-faq-idx" value="">
+            <div class="ofin-ed-grid2">
+              <div class="ofin-ed-full">
+                <label class="ofin-ed-label" for="ed-faq-q">Pregunta</label>
+                <input id="ed-faq-q" class="ofin-field" type="text" placeholder="Ej: ¿Cómo se rinden los gastos?">
+              </div>
+              <div class="ofin-ed-full">
+                <label class="ofin-ed-label" for="ed-faq-a">Respuesta</label>
+                <textarea id="ed-faq-a" class="ofin-field" rows="2" placeholder="Respuesta..."></textarea>
+              </div>
             </div>
-            <div class="ofin-ed-full">
-              <label class="ofin-ed-label" for="ed-faq-a">Respuesta</label>
-              <textarea id="ed-faq-a" class="ofin-field" rows="2" placeholder="Respuesta..."></textarea>
+            <div class="ofin-ed-actions">
+              <button type="button" class="ofin-btn ofin-btn-blue" id="ed-faq-save">💾 Guardar FAQ</button>
+              <button type="button" class="ofin-btn ofin-btn-amber" id="ed-faq-cancel" style="display:none;">✖ Cancelar edición</button>
             </div>
           </div>
-          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
-            <button type="button" class="ofin-btn ofin-btn-burgundy" id="ed-faq-save">Guardar FAQ</button>
-            <button type="button" class="ofin-btn ofin-btn-out-b" id="ed-faq-cancel" style="display:none;">Cancelar</button>
+
+          <div class="ofin-ed-card">
+            <h4 class="ofin-ed-card-title">📋 Preguntas publicadas</h4>
+            <div class="ofin-admin-list" id="ed-faq-list"></div>
           </div>
-          <div class="ofin-admin-list" id="ed-faq-list"></div>
         </div>
       </div>
 
       <div class="ofin-editor-foot">
-        <span id="ofin-editor-msg" style="font-size:0.84rem; font-weight:700; color:#7a0e19;">Listo para editar.</span>
-        <button type="button" class="ofin-btn ofin-btn-out-g" id="ofin-editor-done">Cerrar</button>
+        <span id="ofin-editor-msg" style="font-size:0.84rem; font-weight:700; color:#0d6355;">● Listo para editar y sincronizar en vivo.</span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="ofin-btn ofin-btn-blue" id="ofin-editor-sync">🔄 Sincronizar ahora</button>
+          <button type="button" class="ofin-btn ofin-btn-burgundy" id="ofin-editor-done">Cerrar panel</button>
+        </div>
       </div>
     </div>
   </div>
@@ -950,7 +1025,7 @@
         toast.textContent = msg;
         toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
       }
 
       // 1. Scroll Reveal
@@ -1011,7 +1086,7 @@
       });
 
       // ============================================================
-      // 5. CONTENIDO 100% EDITABLE DE LA PÁGINA
+      // 5. CONTENIDO 100% EDITABLE Y SINCRONIZADO EN VIVO
       // ============================================================
       const DEFAULT_FAQS = [
         { q: "¿De dónde provienen los fondos que administra el CEFTA?", a: "Según el Artículo 45º del Estatuto, provienen de contribuciones voluntarias, eventos (festivales, peñas, campeonatos), derechos de concesión de cantina/fotocopiadora y todo medio lícito." },
@@ -1045,6 +1120,9 @@
       }
 
       let pageData = getDefaultPageData();
+      let lastPageVersion = -1;
+      let isFetchingPage = false;
+
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_PAGE) || "null");
         if (saved && typeof saved === "object") pageData = { ...pageData, ...saved };
@@ -1120,11 +1198,11 @@
         list.forEach((f, idx) => {
           const row = document.createElement("div");
           row.className = "ofin-admin-row";
-          row.innerHTML = `<div><strong>${f.q || ""}</strong><div style="font-size:0.78rem;color:#5a6069;">${f.a || ""}</div></div>`;
+          row.innerHTML = `<div style="flex:1 1 240px;"><strong>${f.q || ""}</strong><div style="font-size:0.78rem;color:#5a6069;margin-top:2px;">${f.a || ""}</div></div>`;
           const act = document.createElement("div");
           act.style.display = "flex"; act.style.gap = "8px";
           const bEdit = document.createElement("button");
-          bEdit.type = "button"; bEdit.className = "ofin-btn ofin-btn-out-g"; bEdit.textContent = "Editar";
+          bEdit.type = "button"; bEdit.className = "ofin-btn ofin-btn-blue"; bEdit.style.padding = "7px 12px"; bEdit.style.fontSize = "0.8rem"; bEdit.textContent = "✏️ Editar";
           bEdit.addEventListener("click", () => {
             document.getElementById("ed-faq-idx").value = String(idx);
             document.getElementById("ed-faq-q").value = f.q || "";
@@ -1132,7 +1210,7 @@
             document.getElementById("ed-faq-cancel").style.display = "inline-flex";
           });
           const bDel = document.createElement("button");
-          bDel.type = "button"; bDel.className = "ofin-btn ofin-btn-danger-out"; bDel.textContent = "Borrar";
+          bDel.type = "button"; bDel.className = "ofin-btn ofin-btn-danger"; bDel.style.padding = "7px 12px"; bDel.style.fontSize = "0.8rem"; bDel.textContent = "🗑️ Borrar";
           bDel.addEventListener("click", async () => {
             const next = list.filter((_, i) => i !== idx);
             pageData.faqs = next.length ? next : DEFAULT_FAQS.slice();
@@ -1144,15 +1222,42 @@
         });
       }
 
+      async function fetchPageData(force = false) {
+        if (isFetchingPage) return;
+        isFetchingPage = true;
+        try {
+          const res = await fetch(`${getApiUrl()}?module=finanzas&_ts=${Date.now()}`, {
+            method: "GET",
+            cache: "no-store"
+          });
+          if (!res.ok) return;
+          const json = await res.json();
+          if (json && json.ok && json.data && typeof json.data === "object") {
+            const incomingVer = Number(json.version ?? json.data.version ?? 0);
+            if (force || incomingVer !== lastPageVersion) {
+              lastPageVersion = incomingVer;
+              pageData = { ...getDefaultPageData(), ...json.data };
+              try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch {}
+              applyPageData();
+            }
+          }
+        } catch {}
+        finally {
+          isFetchingPage = false;
+        }
+      }
+
       async function persistPageData() {
         try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch {}
         applyPageData();
         const session = getSession();
         const msg = document.getElementById("ofin-editor-msg");
         if (session && session.member) {
+          if (msg) msg.textContent = "⏳ Guardando cambios en vivo...";
           try {
             const res = await fetch(getApiUrl(), {
               method: "POST",
+              cache: "no-store",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 action: "finanzas_save_page",
@@ -1164,13 +1269,18 @@
             });
             const data = await res.json();
             if (res.ok && data && data.ok) {
-              if (msg) msg.textContent = "Guardado en vivo.";
-              showToast("Cambios guardados.");
+              if (typeof data.version !== "undefined") lastPageVersion = Number(data.version);
+              if (msg) msg.textContent = "✅ Cambios publicados en vivo para todos los dispositivos.";
+              showToast("¡Cambios publicados en vivo!");
               return;
             }
-          } catch {}
+            if (msg) msg.textContent = `⚠️ ${data?.error || "No se pudo sincronizar con el servidor."}`;
+          } catch {
+            if (msg) msg.textContent = "⚠️ Error de conexión. Guardado localmente.";
+          }
+        } else {
+          if (msg) msg.textContent = "ℹ️ Guardado local en este navegador.";
         }
-        if (msg) msg.textContent = "Guardado local en este navegador.";
         showToast("Guardado local.");
       }
 
@@ -1263,6 +1373,11 @@
           lfConcepto.value = item.concepto || "";
           lfComprobante.value = item.comprobante || "";
           lfNota.value = item.nota || "";
+          // Activar pestaña de movimientos
+          document.querySelectorAll(".ofin-ed-tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".ofin-ed-pane").forEach(p => p.classList.remove("active"));
+          document.querySelector('.ofin-ed-tab[data-ed-tab="balances"]')?.classList.add("active");
+          document.getElementById("ed-pane-balances")?.classList.add("active");
         } else {
           resetBalanceForm();
         }
@@ -1280,6 +1395,13 @@
 
       document.getElementById("ofin-editor-close")?.addEventListener("click", closeEditor);
       document.getElementById("ofin-editor-done")?.addEventListener("click", closeEditor);
+      document.getElementById("ofin-editor-sync")?.addEventListener("click", async () => {
+        const msg = document.getElementById("ofin-editor-msg");
+        if (msg) msg.textContent = "⏳ Sincronizando datos...";
+        await Promise.all([fetchBalances(true), fetchPageData(true)]);
+        if (msg) msg.textContent = "✅ Datos actualizados desde el servidor.";
+        showToast("¡Sincronizado!");
+      });
       editorBackdrop?.addEventListener("click", (e) => { if (e.target === editorBackdrop) closeEditor(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && editorBackdrop.classList.contains("open")) closeEditor(); });
 
@@ -1561,12 +1683,19 @@
       filterTipo?.addEventListener("change", renderLedger);
       filterStatus?.addEventListener("change", renderLedger);
 
-      window.addEventListener("oasis:session-change", () => { lastSignature = ""; fetchBalances(true); });
-      document.addEventListener("visibilitychange", () => { if (!document.hidden && !editorBackdrop.classList.contains("open")) fetchBalances(false); });
-      window.addEventListener("online", () => fetchBalances(false));
+      function syncAllLive(force = false) {
+        if (document.hidden || editorBackdrop.classList.contains("open")) return;
+        fetchBalances(force);
+        fetchPageData(force);
+      }
+
+      window.addEventListener("oasis:session-change", () => { lastSignature = ""; fetchBalances(true); fetchPageData(true); });
+      document.addEventListener("visibilitychange", () => syncAllLive(false));
+      window.addEventListener("online", () => syncAllLive(false));
 
       fetchBalances(true);
-      setInterval(() => { if (!document.hidden && !editorBackdrop.classList.contains("open")) fetchBalances(false); }, POLL_INTERVAL_MS);
+      fetchPageData(true);
+      setInterval(() => syncAllLive(false), POLL_INTERVAL_MS);
     })();
   </script>
 </body>
