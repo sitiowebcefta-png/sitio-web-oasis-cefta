@@ -176,7 +176,7 @@
     .opre-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
     .opre-wave svg { display: block; width: 100%; height: 72px; }
 
-    /* BOTONES */
+    /* BOTONES GENERALES */
     .opre-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border-radius: 10px; font-weight: 700; text-decoration: none;
@@ -302,15 +302,15 @@
     /* PANEL FLOTANTE DE EDICIÓN (CONECTADO AL LÁPIZ DE layout.js) */
     .opre-editor-backdrop {
       position: fixed; inset: 0; z-index: 9998;
-      background: rgba(15, 17, 21, 0.65); backdrop-filter: blur(4px);
+      background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center; padding: 18px;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .opre-editor-backdrop.open { display: flex; }
     .opre-editor-modal {
       width: 100%; max-width: 920px; max-height: 90vh;
-      background: #fff; border-radius: 20px; border-top: 5px solid #7a0e19;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      background: #fff; border-radius: 20px; border-top: 6px solid #7a0e19;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
       display: flex; flex-direction: column; overflow: hidden;
       animation: opre-fade 0.2s ease;
     }
@@ -319,24 +319,27 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       background: #fdf2f3;
     }
-    .opre-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.2rem; color: #1c1e21; }
-    .opre-editor-head p { margin: 2px 0 0; font-size: 0.82rem; color: #5a6069; }
+    .opre-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.2rem; color: #0f172a; }
+    .opre-editor-head p { margin: 2px 0 0; font-size: 0.82rem; color: #334155; }
     .opre-editor-close {
-      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d1d5db;
-      background: #fff; color: #1c1e21; font-size: 1.2rem; font-weight: 700;
+      width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #1f2937;
+      background: #374151 !important; color: #ffffff !important; font-size: 1.2rem; font-weight: 800;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .opre-editor-close:hover { background: #7a0e19; color: #fff; border-color: #7a0e19; }
+    .opre-editor-close:hover { background: #dc2626 !important; border-color: #991b1b !important; }
     .opre-editor-tabs {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px;
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 22px;
       border-bottom: 1px solid #e5e7eb; background: #fff;
     }
     .opre-ed-tab {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
-      background: #f8f9fa; color: #374151; font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; font-family: inherit;
+      padding: 8px 15px; border-radius: 999px; border: 1.5px solid #64748b !important;
+      background: #e2e8f0 !important; color: #0f172a !important; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; font-family: inherit; transition: filter 0.15s ease;
     }
-    .opre-ed-tab.active { background: #7a0e19; border-color: #7a0e19; color: #fff; }
+    .opre-ed-tab:hover { background: #cbd5e1 !important; }
+    .opre-ed-tab.active {
+      background: #7a0e19 !important; border-color: #5c0912 !important; color: #ffffff !important;
+    }
     .opre-editor-body {
       padding: 20px 22px; overflow-y: auto; flex: 1 1 auto;
     }
@@ -365,10 +368,27 @@
     }
     .opre-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .opre-editor-foot {
-      padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f8f9fa;
+      padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f3f4f6;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       font-size: 0.85rem; font-weight: 700; color: #7a0e19;
     }
+
+    /* BOTONES DE COLORES DE ALTO CONTRASTE DENTRO DEL PANEL */
+    .opre-ed-btn {
+      display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+      line-height: 1; cursor: pointer; border: 1.5px solid transparent;
+      font-family: inherit; box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+      opacity: 1 !important; visibility: visible !important;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .opre-ed-btn:hover { filter: brightness(0.92); }
+    .opre-ed-btn:active { transform: translateY(1px); }
+    .opre-ed-btn-burgundy { background: #7a0e19 !important; color: #ffffff !important; border-color: #5c0912 !important; }
+    .opre-ed-btn-green { background: #0d6355 !important; color: #ffffff !important; border-color: #073b33 !important; }
+    .opre-ed-btn-edit { background: #1d4ed8 !important; color: #ffffff !important; border-color: #1e40af !important; }
+    .opre-ed-btn-del { background: #dc2626 !important; color: #ffffff !important; border-color: #991b1b !important; }
+    .opre-ed-btn-sec { background: #374151 !important; color: #ffffff !important; border-color: #1f2937 !important; }
 
     /* TOAST */
     .opre-toast {
@@ -694,8 +714,8 @@
             <textarea id="prensa-aviso-body" class="opre-field" rows="2" placeholder="Texto breve del aviso"></textarea>
             <input id="prensa-aviso-link" class="opre-field" type="url" placeholder="Enlace opcional (https://...)">
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="opre-btn opre-btn-burgundy" id="prensa-aviso-save">Guardar aviso</button>
-              <button type="button" class="opre-btn opre-btn-out-b" id="prensa-aviso-cancel" style="display:none;">Cancelar</button>
+              <button type="button" class="opre-ed-btn opre-ed-btn-burgundy" id="prensa-aviso-save">💾 Guardar aviso</button>
+              <button type="button" class="opre-ed-btn opre-ed-btn-sec" id="prensa-aviso-cancel" style="display:none;">Cancelar</button>
             </div>
           </div>
           <div class="opre-admin-list" id="prensa-aviso-admin-list"></div>
@@ -713,7 +733,7 @@
             <input id="prensa-alert-text-inp" class="opre-field" type="text" placeholder="Mensaje corto del comunicado">
             <input id="prensa-alert-link-inp" class="opre-field" type="url" placeholder="Enlace opcional (https://...)">
             <div>
-              <button type="button" class="opre-btn opre-btn-green" id="prensa-alert-save">Guardar banner</button>
+              <button type="button" class="opre-ed-btn opre-ed-btn-green" id="prensa-alert-save">💾 Guardar banner</button>
             </div>
           </div>
         </div>
@@ -727,8 +747,8 @@
             <input id="prensa-faq-q" class="opre-field" type="text" placeholder="Pregunta">
             <textarea id="prensa-faq-a" class="opre-field" rows="2" placeholder="Respuesta"></textarea>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="opre-btn opre-btn-out-b" id="prensa-faq-save">Publicar FAQ</button>
-              <button type="button" class="opre-btn opre-btn-out-g" id="prensa-faq-cancel" style="display:none;">Cancelar</button>
+              <button type="button" class="opre-ed-btn opre-ed-btn-burgundy" id="prensa-faq-save">💾 Publicar FAQ</button>
+              <button type="button" class="opre-ed-btn opre-ed-btn-sec" id="prensa-faq-cancel" style="display:none;">Cancelar</button>
             </div>
           </div>
           <div class="opre-admin-list" id="prensa-faq-admin-list"></div>
@@ -736,8 +756,8 @@
       </div>
 
       <div class="opre-editor-foot">
-        <span id="prensa-admin-msg">Listo para editar.</span>
-        <button type="button" class="opre-btn opre-btn-out-b" id="opre-editor-done">Cerrar</button>
+        <span id="prensa-admin-msg">Sincronizado en vivo</span>
+        <button type="button" class="opre-ed-btn opre-ed-btn-sec" id="opre-editor-done">Cerrar</button>
       </div>
     </div>
   </div>
@@ -749,6 +769,13 @@
     (function () {
       const ALLOWED_IDS = [101, 102, 107]; // Presidencia, Secretaría General y Prensa
       const apiUrl = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+      const SYNC_INTERVAL_MS = 10000;
+      const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("oasis_prensa_live") : null;
+      let lastSig = "";
+
+      function dataSignature(obj) {
+        try { return JSON.stringify(obj || {}); } catch (_) { return ""; }
+      }
 
       const toast = document.getElementById("opre-toast");
       let toastTimer;
@@ -894,10 +921,10 @@
         info.append(st, sub);
         const act = document.createElement("div"); act.className = "opre-admin-actions";
         if (onEdit) {
-          const bEdit = document.createElement("button"); bEdit.type = "button"; bEdit.className = "opre-btn opre-btn-out-g"; bEdit.textContent = "Editar";
+          const bEdit = document.createElement("button"); bEdit.type = "button"; bEdit.className = "opre-ed-btn opre-ed-btn-edit"; bEdit.textContent = "✎ Editar";
           bEdit.addEventListener("click", onEdit); act.appendChild(bEdit);
         }
-        const bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "opre-btn opre-btn-danger-out"; bDel.textContent = "Borrar";
+        const bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "opre-ed-btn opre-ed-btn-del"; bDel.textContent = "🗑 Borrar";
         bDel.addEventListener("click", onDelete); act.appendChild(bDel);
         row.append(info, act);
         return row;
@@ -912,7 +939,7 @@
         document.getElementById("prensa-aviso-link").value = "";
         document.getElementById("prensa-aviso-pill").textContent = "Nuevo aviso";
         document.getElementById("prensa-aviso-heading").textContent = "Avisos oficiales";
-        document.getElementById("prensa-aviso-save").textContent = "Guardar aviso";
+        document.getElementById("prensa-aviso-save").textContent = "💾 Guardar aviso";
         document.getElementById("prensa-aviso-cancel").style.display = "none";
       }
 
@@ -922,7 +949,7 @@
         document.getElementById("prensa-faq-a").value = "";
         document.getElementById("prensa-faq-pill").textContent = "Nueva FAQ";
         document.getElementById("prensa-faq-heading").textContent = "Preguntas frecuentes";
-        document.getElementById("prensa-faq-save").textContent = "Publicar FAQ";
+        document.getElementById("prensa-faq-save").textContent = "💾 Publicar FAQ";
         document.getElementById("prensa-faq-cancel").style.display = "none";
       }
 
@@ -990,7 +1017,7 @@
               document.getElementById("prensa-aviso-link").value = av.link || "";
               document.getElementById("prensa-aviso-pill").textContent = "Editando";
               document.getElementById("prensa-aviso-heading").textContent = "Reeditar aviso";
-              document.getElementById("prensa-aviso-save").textContent = "Guardar cambios";
+              document.getElementById("prensa-aviso-save").textContent = "💾 Guardar cambios";
               document.getElementById("prensa-aviso-cancel").style.display = "inline-flex";
             },
             async () => {
@@ -1014,7 +1041,7 @@
               document.getElementById("prensa-faq-a").value = f.a || "";
               document.getElementById("prensa-faq-pill").textContent = "Editando";
               document.getElementById("prensa-faq-heading").textContent = "Reeditar FAQ";
-              document.getElementById("prensa-faq-save").textContent = "Guardar cambios";
+              document.getElementById("prensa-faq-save").textContent = "💾 Guardar cambios";
               document.getElementById("prensa-faq-cancel").style.display = "inline-flex";
             },
             async () => {
@@ -1039,13 +1066,24 @@
         }
       }
 
-      async function loadPrensa() {
+      async function pollRemote(silent) {
         try {
-          const res = await fetch(`${apiUrl}?module=prensa`);
+          const res = await fetch(`${apiUrl}?module=prensa&_ts=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) return;
           const data = await res.json();
-          if (data && data.ok) renderPrensa(data.data || {});
+          if (data && data.ok && data.data) {
+            const sig = dataSignature(data.data);
+            if (sig && sig !== lastSig) {
+              lastSig = sig;
+              renderPrensa(data.data);
+              if (!silent) showToast("Prensa actualizada en vivo.");
+            }
+          }
         } catch (_) {}
+      }
+
+      async function loadPrensa() {
+        await pollRemote(true);
       }
 
       async function savePrensa(action, extra) {
@@ -1055,7 +1093,7 @@
           showToast("Sin sesión activa.");
           return false;
         }
-        if (adminMsg) adminMsg.textContent = "Guardando...";
+        if (adminMsg) adminMsg.textContent = "Guardando en vivo...";
         try {
           const res = await fetch(apiUrl, {
             method: "POST",
@@ -1068,15 +1106,34 @@
             showToast(data.error || "Error al guardar.");
             return false;
           }
-          if (adminMsg) adminMsg.textContent = "Publicado en vivo.";
-          showToast("Cambios guardados en vivo.");
-          await loadPrensa();
+          if (data.data) {
+            lastSig = dataSignature(data.data);
+            renderPrensa(data.data);
+            if (bc) bc.postMessage({ type: "sync", data: data.data });
+          } else {
+            await pollRemote(true);
+          }
+          if (adminMsg) adminMsg.textContent = "Publicado en vivo ✓";
+          showToast("¡Cambios publicados en vivo en todos los dispositivos!");
           return true;
         } catch (_) {
           if (adminMsg) adminMsg.textContent = "Error de red al guardar.";
           showToast("Error de red.");
           return false;
         }
+      }
+
+      // Sincronización en vivo entre dispositivos y pestañas
+      setInterval(() => { if (!document.hidden) pollRemote(true); }, SYNC_INTERVAL_MS);
+      window.addEventListener("focus", () => pollRemote(true));
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) pollRemote(true); });
+      if (bc) {
+        bc.onmessage = (e) => {
+          if (e && e.data && e.data.type === "sync" && e.data.data) {
+            lastSig = dataSignature(e.data.data);
+            renderPrensa(e.data.data);
+          }
+        };
       }
 
       document.getElementById("prensa-aviso-save")?.addEventListener("click", async () => {
