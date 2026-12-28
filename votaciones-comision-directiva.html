@@ -247,7 +247,7 @@
   }
   .oasis-cd-vote-cap span.ext { color: var(--oasis-green); font-weight: 800; white-space: nowrap; }
 
-  /* LIBRO DE ACTAS VINCULADO EN VIVO */
+  /* LIBRO DE ACTAS VINCULADO EN VIVO (MISMO ESTILO QUE ASAMBLEAS) */
   .oasis-cd-actas-live-box {
     margin-top: 28px; background: #ffffff; border: 1px solid var(--oasis-border);
     border-top: 4px solid var(--oasis-green); border-radius: 18px; padding: 22px 24px;
@@ -269,19 +269,6 @@
   .oasis-cd-acta-item strong { display: block; font-size: 0.96rem; color: var(--oasis-text); margin-bottom: 4px; }
   .oasis-cd-acta-item small { display: block; font-size: 0.75rem; color: var(--oasis-muted); margin-bottom: 6px; font-weight: 700; }
   .oasis-cd-acta-item p { margin: 0 0 8px 0; font-size: 0.85rem; color: var(--oasis-muted); line-height: 1.45; }
-
-  /* BOTÓN FLOTANTE DE EDICIÓN (SOLO 101 Y 102) */
-  .oasis-cd-fab {
-    position: fixed; right: 20px; bottom: 20px; z-index: 9990;
-    display: none; align-items: center; gap: 8px;
-    padding: 12px 18px; border-radius: 999px; border: 0;
-    background: var(--oasis-burgundy); color: #ffffff;
-    font-family: inherit; font-size: 0.88rem; font-weight: 800;
-    box-shadow: 0 10px 26px rgba(122, 14, 25, 0.38); cursor: pointer;
-    transition: transform 0.18s ease, background 0.18s ease;
-  }
-  .oasis-cd-fab.show { display: inline-flex; }
-  .oasis-cd-fab:hover { background: var(--oasis-burgundy-dark); transform: translateY(-2px); }
 
   /* MODAL EDITOR CD (SOLO 101 Y 102) */
   .oasis-cd-ed-backdrop {
@@ -482,16 +469,15 @@
         <div class="oasis-cd-actas-meta">
           <div>
             <span class="oasis-cd-sec-eyebrow" style="margin-bottom:2px;">Vinculación en vivo</span>
-            <h3 style="margin:0; font-size:1.2rem; font-weight:800; color:var(--oasis-green-dark);">Actas de Comisión Directiva</h3>
+            <h3 style="margin:0; font-size:1.2rem; font-weight:800; color:var(--oasis-green-dark);">Actas de Comisión Directiva (Secretaría de Actas)</h3>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <span class="oasis-cd-actas-chip" id="vcd-libro-folio">Folio: —</span>
             <span class="oasis-cd-actas-chip" id="vcd-libro-sesion">Sincronizando...</span>
-            <button type="button" class="oasis-cd-tool-btn" style="color:#1c1e21; background:#f1f5f9; border-color:#cbd5e1;" id="vcd-actas-retry">↻ Actualizar</button>
-            <a class="oasis-cd-tool-btn" style="color:#073b33; background:#eaf4f2; border-color:#bfe3dc;" href="actas.html">Ver todas en Actas →</a>
+            <button type="button" class="oasis-cd-tool-btn" style="color:#1c1e21; background:#f1f5f9; border-color:#cbd5e1;" id="vcd-actas-retry">↻ Reintentar</button>
           </div>
         </div>
-        <p id="vcd-libro-temario" style="margin:0 0 14px 0; font-size:0.88rem; color:var(--oasis-muted);">Consultando registro oficial...</p>
+        <p id="vcd-libro-temario" style="margin:0 0 14px 0; font-size:0.88rem; color:var(--oasis-muted);">Sincronizado con el Libro de Actas oficial.</p>
         <div class="oasis-cd-actas-list" id="vcd-actas-list"></div>
       </div>
     </div>
@@ -516,10 +502,7 @@
   </div>
 </div>
 
-<!-- BOTÓN FLOTANTE PARA EDICIÓN (SOLO 101 Y 102) -->
-<button type="button" class="oasis-cd-fab" id="vcd-fab-edit" aria-label="Editar esta página">✏️ Editar página</button>
-
-<!-- MODAL EDITOR COMPLETO CD (SOLO 101 Y 102) -->
+<!-- MODAL EDITOR COMPLETO CD (SOLO 101 Y 102 — SE ABRE DESDE EL LÁPIZ DEL LAYOUT) -->
 <div class="oasis-cd-ed-backdrop" id="vcd-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="vcd-ed-title">
   <div class="oasis-cd-ed-modal">
     <button type="button" class="oasis-cd-ed-close" id="vcd-ed-close" aria-label="Cerrar editor">×</button>
@@ -532,7 +515,6 @@
       <button type="button" class="oasis-cd-tab" data-edtab="cards">Tarjetas y Sesiones</button>
     </div>
 
-    <!-- PESTAÑA 1: HERO Y TABLERO -->
     <div id="vcd-ed-pane-hero">
       <div class="oasis-cd-ed-field">
         <label for="vcd-ed-badge">Badge del hero</label>
@@ -559,7 +541,6 @@
       <button type="button" class="oasis-cd-ed-btn primary" id="vcd-ed-save-hero">Guardar Hero y Tablero</button>
     </div>
 
-    <!-- PESTAÑA 2: BANNER -->
     <div id="vcd-ed-pane-banner" style="display:none;">
       <div class="oasis-cd-ed-row2">
         <div class="oasis-cd-ed-field">
@@ -585,7 +566,6 @@
       <button type="button" class="oasis-cd-ed-btn primary" id="vcd-ed-save-banner">Guardar Banner de Estado</button>
     </div>
 
-    <!-- PESTAÑA 3: TARJETAS -->
     <div id="vcd-ed-pane-cards" style="display:none;">
       <p style="font-size:0.84rem; color:var(--oasis-muted); margin:0 0 12px 0;">
         Administrá las tarjetas de cada sección. Podés agregar nuevas, editar las existentes o quitar las que ya no correspondan.
@@ -660,17 +640,9 @@
       }
     }
 
-    function truncateWords(text, maxLen) {
-      const clean = String(text || "").replace(/\s+/g, " ").trim();
-      if (clean.length <= maxLen) return clean;
-      const sliced = clean.slice(0, maxLen);
-      const lastSpace = sliced.lastIndexOf(" ");
-      return (lastSpace > 40 ? sliced.slice(0, lastSpace) : sliced) + "…";
-    }
-
     function formatFolio(raw) {
       const f = String(raw || "").trim();
-      if (!f) return "";
+      if (!f) return "Sin folio";
       return /^folios?\b/i.test(f) ? f : `Folio ${f}`;
     }
 
@@ -816,7 +788,7 @@
       simOut.className = "oasis-cd-sim-result" + (passed ? " ok" : "");
       simOut.innerHTML = `<strong>${passed ? "✓ APROBARÍA" : "✕ NO ALCANZA"}</strong> (${label}): se requieren al menos <strong>${needed}</strong> votos afirmativos sobre ${total} presentes. Actuales: <strong>${af}</strong>.`;
     }
-    [simTotal, simAf, simRule].forEach(el => el.addEventListener("input", calcSim));
+    [simTotal, simAf, simRule].forEach(el => el && el.addEventListener("input", calcSim));
     calcSim();
 
     const galleryHtml = `
@@ -1110,7 +1082,7 @@
       renderCdPage();
     }
 
-    // --- VINCULACIÓN EN VIVO CON ACTAS (?module=actas) ---
+    // --- VINCULACIÓN EN VIVO CON ACTAS (?module=actas) — ESTILO ASAMBLEAS GENERALES ---
     async function loadActasLinked() {
       const folioEl = document.getElementById("vcd-libro-folio");
       const sesionEl = document.getElementById("vcd-libro-sesion");
@@ -1125,46 +1097,45 @@
         const allActas = Array.isArray(data.actas) ? data.actas : (Array.isArray(json?.actas) ? json.actas : []);
         const actas = allActas.filter(a => a.gestion === "Comisión Directiva");
 
-        folioEl.textContent = libro.folio ? formatFolio(libro.folio) : "Sin folio asignado";
+        folioEl.textContent = formatFolio(libro.folio);
         if (libro.sesionActiva) {
           sesionEl.textContent = `Sesión activa${libro.sesionFecha ? ` · ${libro.sesionFecha}` : ""}`;
           sesionEl.className = "oasis-cd-actas-chip live";
         } else {
-          sesionEl.textContent = "En receso / Sin sesión activa";
+          sesionEl.textContent = "Archivo sincronizado";
           sesionEl.className = "oasis-cd-actas-chip";
         }
         temarioEl.textContent = libro.sesionTemario
-          ? `Temario registrado: ${libro.sesionTemario}`
-          : "No hay un temario activo cargado en este momento.";
+          ? `Sincronizado con el Libro de Actas oficial • Temario: ${libro.sesionTemario}`
+          : "Sincronizado con el Libro de Actas oficial • Sin temario activo cargado.";
 
         if (!actas.length) {
-          listEl.innerHTML = `<div class="oasis-cd-acta-item"><strong>Sin actas de Comisión Directiva aún</strong><p>Las actas cargadas como <em>Comisión Directiva</em> en <a href="actas.html">Secretaría de Actas</a> aparecerán acá automáticamente.</p></div>`;
+          listEl.innerHTML = `<div class="oasis-cd-acta-item"><strong>Sin actas de Comisión Directiva aún</strong><p>Las actas cargadas como <em>Comisión Directiva</em> en Secretaría de Actas aparecerán acá automáticamente.</p></div>`;
           return;
         }
         listEl.innerHTML = actas.map(a => {
           const href = safeUrl(a.link);
-          const metaParts = [a.fecha, formatFolio(a.folio), a.gestion || "Comisión Directiva"].filter(Boolean);
+          const metaParts = [a.fecha, a.folio ? formatFolio(a.folio) : "", a.gestion || "Comisión Directiva"].filter(Boolean);
           return `
             <article class="oasis-cd-acta-item">
               <small>${esc(metaParts.join(" · "))}</small>
-              <strong>${esc(a.title || "Acta de Comisión Directiva")}</strong>
-              <p>${esc(truncateWords(a.body, 165))}</p>
-              ${href ? `<a class="oasis-cd-card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Abrir acta ↗</a>` : `<a class="oasis-cd-card-link" href="actas.html">Ver en Actas →</a>`}
+              <strong>${esc(a.title || "Acta")}</strong>
+              <p>${esc(a.body || "")}</p>
+              ${href ? `<a class="oasis-cd-card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Abrir acta ↗</a>` : ""}
             </article>`;
         }).join("");
       } catch (_) {
-        sesionEl.textContent = "Sin conexión";
-        temarioEl.textContent = "No se pudo sincronizar el registro de Actas en este momento.";
-        listEl.innerHTML = `<div class="oasis-cd-acta-item"><strong>Error de conexión</strong><p>Verificá tu conexión y tocá Actualizar.</p></div>`;
+        sesionEl.textContent = "No disponible";
+        temarioEl.textContent = "No se pudo sincronizar el Libro de Actas en este momento.";
+        listEl.innerHTML = `<div class="oasis-cd-acta-item"><strong>Error de conexión</strong><p>Verificá que la API esté activa y tocá Reintentar.</p></div>`;
       }
     }
     document.getElementById("vcd-actas-retry").addEventListener("click", loadActasLinked);
 
-    // --- EDITOR COMPLETO CD (SOLO 101 Y 102) ---
+    // --- EDITOR COMPLETO CD (SOLO 101 Y 102 — DESDE LÁPIZ DEL LAYOUT) ---
     const edBackdrop = document.getElementById("vcd-editor-backdrop");
     const edMsg = document.getElementById("vcd-ed-msg");
     const edColSelect = document.getElementById("vcd-ed-col");
-    const fabBtn = document.getElementById("vcd-fab-edit");
     const addCardBtn = document.getElementById("vcd-add-card-btn");
     const cancelEditCardBtn = document.getElementById("vcd-cancel-edit-card-btn");
     const formHeading = document.getElementById("vcd-card-form-heading");
@@ -1204,7 +1175,7 @@
       wrap.innerHTML = draftCards.map((c, i) => `
         <div class="oasis-cd-ed-item-card">
           <strong>${esc(c.title)}</strong> <span class="oasis-cd-tag-soon">${esc(c.tag || "Oficial")}</span>
-          <p style="margin:6px 0 0 0; font-size:0.84rem; color:#4b5563;">${esc(truncateWords(c.text, 140))}</p>
+          <p style="margin:6px 0 0 0; font-size:0.84rem; color:#4b5563;">${esc(c.text || "")}</p>
           <div class="oasis-cd-ed-item-actions">
             <button type="button" class="oasis-cd-ed-btn ghost" data-editcard="${i}">Editar</button>
             <button type="button" class="oasis-cd-ed-btn danger" data-delcard="${i}">Quitar</button>
@@ -1260,7 +1231,6 @@
 
     document.getElementById("vcd-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
     edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
-    fabBtn.addEventListener("click", openEditor);
     cancelEditCardBtn.addEventListener("click", resetCardForm);
 
     document.querySelectorAll("#vcd-ed-tabs .oasis-cd-tab").forEach(btn => {
@@ -1313,7 +1283,7 @@
       if (!auth.ok) return;
       if (btnEl) btnEl.disabled = true;
       edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando cambios...";
+      edMsg.textContent = "Guardando en Redis...";
       try {
         const res = await fetch(API_URL, {
           method: "POST",
@@ -1334,10 +1304,10 @@
         cdVotData = { ...cdVotData, ...(json.data || nextData) };
         renderCdPage();
         edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+        edMsg.textContent = "¡Guardado y publicado en vivo!";
       } catch (_) {
         edMsg.style.color = "#b91c1c";
-        edMsg.textContent = "Error de red al guardar los cambios.";
+        edMsg.textContent = "Error de red al guardar en Redis.";
       } finally {
         if (btnEl) btnEl.disabled = false;
       }
@@ -1388,25 +1358,26 @@
       }
     });
 
-    function syncEditAccess(session) {
-      const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
-      const id = Number(s?.member?.id || 0);
-      const allowed = EXEC_SET.has(id);
-      fabBtn.classList.toggle("show", allowed);
-      const headerEditBtn = document.getElementById("oh-btn-edit-page");
-      if (headerEditBtn) {
-        headerEditBtn.style.display = allowed ? "inline-flex" : "none";
-      }
-    }
-
     window.OASIS_VOT_CD_EDITOR = { open: openEditor };
     window.addEventListener("oasis:open-vot-cd-editor", openEditor);
 
+    function syncHeaderEditBtn(session) {
+      const btn = document.getElementById("oh-btn-edit-page");
+      if (!btn) return;
+      const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+      const id = Number(s?.member?.id || 0);
+      btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
+      if (!btn.dataset.vcdBound) {
+        btn.dataset.vcdBound = "1";
+        btn.addEventListener("click", openEditor);
+      }
+    }
+
     if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
-      window.oasisCD.onSessionChange(syncEditAccess);
+      window.oasisCD.onSessionChange(syncHeaderEditBtn);
     } else {
-      window.addEventListener("oasis:session-change", (e) => syncEditAccess(e.detail));
-      window.addEventListener("load", () => syncEditAccess());
+      window.addEventListener("oasis:session-change", (e) => syncHeaderEditBtn(e.detail));
+      window.addEventListener("load", () => syncHeaderEditBtn());
     }
 
     renderCdPage();
