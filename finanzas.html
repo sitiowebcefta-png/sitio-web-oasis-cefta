@@ -150,6 +150,8 @@
     .ofin-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
     .ofin-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.85rem; }
     .ofin-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
+    .ofin-btn-danger-out { background: transparent; border-color: #b91c1c; color: #b91c1c; padding: 7px 12px; font-size: 0.82rem; }
+    .ofin-btn-danger-out:hover { background: #b91c1c; color: #fff; }
 
     /* ENCABEZADOS */
     .ofin-head { text-align: center; max-width: 760px; margin: 0 auto 28px auto; }
@@ -176,7 +178,7 @@
     .ofin-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .ofin-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 
-    /* ===== LIBRO DE BALANCES PROPIO ===== */
+    /* LIBRO DE BALANCES */
     .ledger-summary {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px;
     }
@@ -268,7 +270,7 @@
     }
     .ofin-editor-backdrop.open { display: flex; }
     .ofin-editor-modal {
-      width: 100%; max-width: 820px; max-height: 90vh;
+      width: 100%; max-width: 920px; max-height: 90vh;
       background: #fff; border-radius: 20px; border-top: 5px solid #7a0e19;
       box-shadow: 0 24px 60px rgba(0,0,0,0.35);
       display: flex; flex-direction: column; overflow: hidden;
@@ -287,20 +289,40 @@
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
     .ofin-editor-close:hover { background: #7a0e19; color: #fff; border-color: #7a0e19; }
+    .ofin-editor-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px;
+      border-bottom: 1px solid #e5e7eb; background: #fff;
+    }
+    .ofin-ed-tab {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #d1d5db;
+      background: #f8f9fa; color: #374151; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .ofin-ed-tab.active { background: #7a0e19; border-color: #7a0e19; color: #fff; }
     .ofin-editor-body {
       padding: 20px 22px; overflow-y: auto; flex: 1 1 auto;
     }
+    .ofin-ed-pane { display: none; }
+    .ofin-ed-pane.active { display: block; }
     .ledger-form-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px;
     }
-    .ledger-form-grid label {
+    .ledger-form-grid label, .ofin-ed-label {
       display: block; font-size: 0.76rem; font-weight: 700; color: #374151; margin-bottom: 4px;
     }
-    .ledger-form-grid input, .ledger-form-grid select {
+    .ledger-form-grid input, .ledger-form-grid select, .ofin-field {
       width: 100%; padding: 9px 11px; border-radius: 9px; border: 1.5px solid #d1d5db;
-      font-family: inherit; font-size: 0.88rem; background: #fff;
+      font-family: inherit; font-size: 0.88rem; background: #fff; color: #1c1e21;
     }
     .ledger-form-grid .span-2 { grid-column: span 2; }
+    .ofin-ed-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .ofin-ed-full { grid-column: 1 / -1; }
+    .ofin-admin-list { margin-top: 14px; display: grid; gap: 10px; }
+    .ofin-admin-row {
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 10px; align-items: center;
+    }
     .ofin-editor-foot {
       padding: 12px 22px; border-top: 1px solid #e5e7eb; background: #f8f9fa;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
@@ -404,13 +426,13 @@
       .ofin-hero-grid, .ofin-dark-grid { grid-template-columns: 1fr; gap: 26px; }
       .ofin-badges, .ofin-hero-btns { justify-content: center !important; }
       .ofin-grid-3, .ledger-summary { grid-template-columns: repeat(2, 1fr); }
-      .ledger-form-grid { grid-template-columns: repeat(2, 1fr); }
+      .ledger-form-grid, .ofin-ed-grid2 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
       .ofin-hero { padding: 44px 0 40px 0; }
       .ofin-sec { padding: 44px 0; }
-      .ofin-grid-3, .ofin-grid-2, .ledger-summary, .ledger-form-grid { grid-template-columns: 1fr; }
-      .ledger-form-grid .span-2 { grid-column: span 1; }
+      .ofin-grid-3, .ofin-grid-2, .ledger-summary, .ledger-form-grid, .ofin-ed-grid2 { grid-template-columns: 1fr; }
+      .ledger-form-grid .span-2, .ofin-ed-full { grid-column: span 1; }
       .ofin-hero-btns .ofin-btn { width: 100%; }
       .ofin-poster { max-width: 290px; }
       .ledger-stat strong { font-size: 1.35rem; }
@@ -428,11 +450,11 @@
         <div class="ofin-hero-grid">
           <div>
             <div class="ofin-badges">
-              <span class="ofin-badge">Secretaría de Área • CEFTA</span>
+              <span class="ofin-badge" id="fin-hero-badge">Secretaría de Área • CEFTA</span>
             </div>
-            <h1>Secretaría de Finanzas</h1>
-            <p class="ofin-hero-sub">Administración rigurosa de fondos, contabilidad al día, firma conjunta y rendición pública de cuentas</p>
-            <p class="ofin-hero-lead">
+            <h1 id="fin-hero-title">Secretaría de Finanzas</h1>
+            <p class="ofin-hero-sub" id="fin-hero-sub">Administración rigurosa de fondos, contabilidad al día, firma conjunta y rendición pública de cuentas</p>
+            <p class="ofin-hero-lead" id="fin-hero-lead">
               Dependencia ejecutiva de la Comisión Directiva encargada de la custodia, el control contable, la administración patrimonial y la transparencia en el manejo de los recursos económicos del Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC).
             </p>
             <div class="ofin-hero-btns">
@@ -444,12 +466,12 @@
           <!-- PÓSTER VERTICAL BRAIAN BOISSONNET -->
           <div>
             <div class="ofin-poster">
-              <span class="ofin-poster-badge">Estatuto: Art. 20º inc. f / Art. 29º y 45º</span>
-              <img src="https://drive.google.com/thumbnail?id=1GaSZrAakq5AXRrbXhO3saQBDfspJ2Sto&sz=w1000" alt="Braian Boissonnet - Secretario de Finanzas" loading="lazy" referrerpolicy="no-referrer">
+              <span class="ofin-poster-badge" id="fin-poster-badge">Estatuto: Art. 20º inc. f / Art. 29º y 45º</span>
+              <img id="fin-poster-img" src="https://drive.google.com/thumbnail?id=1GaSZrAakq5AXRrbXhO3saQBDfspJ2Sto&sz=w1000" alt="Braian Boissonnet - Secretario de Finanzas" loading="lazy" referrerpolicy="no-referrer">
               <div class="ofin-poster-overlay">
                 <span class="ofin-poster-role">Secretaría de Área</span>
-                <h3 class="ofin-poster-name">Braian Boissonnet</h3>
-                <p class="ofin-poster-meta">Secretario de Finanzas • Custodia y control patrimonial</p>
+                <h3 class="ofin-poster-name" id="fin-poster-name">Braian Boissonnet</h3>
+                <p class="ofin-poster-meta" id="fin-poster-meta">Secretario de Finanzas • Custodia y control patrimonial</p>
               </div>
             </div>
           </div>
@@ -469,18 +491,18 @@
         <div class="ofin-grid-3 ofin-reveal">
           <div class="ofin-kpi-card">
             <div class="ofin-kpi-icon">🧾</div>
-            <div class="ofin-kpi-val">100%</div>
-            <div class="ofin-kpi-lbl">Comprobantes fiscales y facturas</div>
+            <div class="ofin-kpi-val" id="fin-kpi1-val">100%</div>
+            <div class="ofin-kpi-lbl" id="fin-kpi1-lbl">Comprobantes fiscales y facturas</div>
           </div>
           <div class="ofin-kpi-card">
             <div class="ofin-kpi-icon green">✍️</div>
-            <div class="ofin-kpi-val">Firma Conjunta</div>
-            <div class="ofin-kpi-lbl">Aval indivisible con Presidencia</div>
+            <div class="ofin-kpi-val" id="fin-kpi2-val">Firma Conjunta</div>
+            <div class="ofin-kpi-lbl" id="fin-kpi2-lbl">Aval indivisible con Presidencia</div>
           </div>
           <div class="ofin-kpi-card">
             <div class="ofin-kpi-icon">📊</div>
-            <div class="ofin-kpi-val">Auditable</div>
-            <div class="ofin-kpi-lbl">Libro de balances en vivo</div>
+            <div class="ofin-kpi-val" id="fin-kpi3-val">Auditable</div>
+            <div class="ofin-kpi-lbl" id="fin-kpi3-lbl">Libro de balances en vivo</div>
           </div>
         </div>
       </div>
@@ -601,9 +623,6 @@
               </div>
             </div>
           </div>
-          <div style="text-align:center; margin-top:24px;">
-            <a href="https://drive.google.com/file/d/1bw9AnISU8pPgtxGnBOlxstrMBijb85dJ/view" target="_blank" rel="noopener noreferrer" class="ofin-btn ofin-btn-out-b">Leer Estatuto completo del CEFTA →</a>
-          </div>
         </div>
 
         <div class="ofin-panel" id="panel-lineamientos">
@@ -642,8 +661,8 @@
           <div class="ofin-card" id="balances-reportes">
             <div>
               <span class="ofin-pill">Módulo A • Transparencia</span>
-              <h3>Libro de balances en línea</h3>
-              <p>Cada movimiento aprobado por Presidencia o Secretaría General se refleja en tiempo real en la tabla contable de esta página.</p>
+              <h3 id="fin-mod-a-title">Libro de balances en línea</h3>
+              <p id="fin-mod-a-desc">Cada movimiento aprobado por Presidencia o Secretaría General se refleja en tiempo real en la tabla contable de esta página.</p>
             </div>
             <div>
               <a href="#libro-balances" class="ofin-btn ofin-btn-burgundy" style="width:100%;">Ir al Libro de Balances ↑</a>
@@ -653,8 +672,8 @@
           <div class="ofin-card green">
             <div>
               <span class="ofin-pill green">Módulo B • Autogestión</span>
-              <h3>Fondo comunitario e inversiones</h3>
-              <p>Los ingresos de peñas, ferias, torneos y concesiones lícitas se destinan al mantenimiento de la oficina, botiquín solidario, higiene, pavas, bandejas y proyectos estudiantiles.</p>
+              <h3 id="fin-mod-b-title">Fondo comunitario e inversiones</h3>
+              <p id="fin-mod-b-desc">Los ingresos de peñas, ferias, torneos y concesiones lícitas se destinan al mantenimiento de la oficina, botiquín solidario, higiene, pavas, bandejas y proyectos estudiantiles.</p>
             </div>
             <div>
               <a href="bienestar-y-servicios.html" class="ofin-btn ofin-btn-out-g" style="width:100%;">Ver bienestar y servicios →</a>
@@ -701,12 +720,12 @@
         <div class="ofin-dark-grid ofin-reveal">
           <div>
             <span class="ofin-badge" style="margin-bottom:12px;">Transparencia abierta</span>
-            <h2 class="ofin-title" style="color:#fff;">Consultas financieras y atención</h2>
-            <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;">
+            <h2 class="ofin-title" style="color:#fff;" id="fin-contact-title">Consultas financieras y atención</h2>
+            <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;" id="fin-contact-desc">
               Cualquier estudiante de la FTA tiene derecho a conocer el destino y administración de cada recurso del gremio.
             </p>
             <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
-              📍 <strong>Oficina gremial:</strong> FTA (Av. Cárcano 3590).
+              📍 <strong>Oficina gremial:</strong> <span id="fin-contact-addr">FTA (Av. Cárcano 3590).</span>
               <button type="button" class="ofin-copy-link" id="ofin-copy-addr">Copiar dirección</button>
             </p>
             <p style="margin:0; font-size:0.9rem; color:#fff;">💼 <strong>Consultas y proveedores:</strong> Mesa de entrada virtual vía Buzón FTA.</p>
@@ -722,67 +741,192 @@
     <div class="ofin-toast" id="ofin-toast">¡Copiado!</div>
   </div>
 
-  <!-- PANEL FLOTANTE DE EDICIÓN (CONECTADO AL LÁPIZ DE layout.js) -->
+  <!-- PANEL FLOTANTE DE EDICIÓN 100% (CONECTADO AL LÁPIZ DE layout.js) -->
   <div class="ofin-editor-backdrop" id="ofin-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="ofin-editor-title">
     <div class="ofin-editor-modal">
       <div class="ofin-editor-head">
         <div>
-          <h3 id="ofin-editor-title">✏️ Editar Finanzas y Libro de Balances</h3>
+          <h3 id="ofin-editor-title">✏️ Editor 100% — Finanzas y Balances</h3>
           <p id="ofin-editor-who">Sesión activa</p>
         </div>
         <button type="button" class="ofin-editor-close" id="ofin-editor-close" aria-label="Cerrar panel de edición">×</button>
       </div>
 
+      <div class="ofin-editor-tabs" role="tablist">
+        <button type="button" class="ofin-ed-tab active" data-ed-tab="balances">Movimientos (Balances)</button>
+        <button type="button" class="ofin-ed-tab" data-ed-tab="hero">Hero y KPIs</button>
+        <button type="button" class="ofin-ed-tab" data-ed-tab="modulos">Módulos y contacto</button>
+        <button type="button" class="ofin-ed-tab" data-ed-tab="faqs">FAQs</button>
+      </div>
+
       <div class="ofin-editor-body">
-        <h4 id="ledger-form-title" style="margin:0 0 12px 0; font-size:1.05rem;">➕ Nuevo movimiento contable</h4>
-        <input type="hidden" id="lf-id">
-        <div class="ledger-form-grid">
-          <div>
-            <label for="lf-fecha">Fecha</label>
-            <input type="date" id="lf-fecha" required>
+        <!-- TAB 1: MOVIMIENTOS -->
+        <div class="ofin-ed-pane active" id="ed-pane-balances">
+          <h4 id="ledger-form-title" style="margin:0 0 12px 0; font-size:1.05rem;">➕ Nuevo movimiento contable</h4>
+          <input type="hidden" id="lf-id">
+          <div class="ledger-form-grid">
+            <div>
+              <label for="lf-fecha">Fecha</label>
+              <input type="date" id="lf-fecha" required>
+            </div>
+            <div>
+              <label for="lf-tipo">Tipo</label>
+              <select id="lf-tipo">
+                <option value="INGRESO">Ingreso (+)</option>
+                <option value="EGRESO">Egreso (−)</option>
+              </select>
+            </div>
+            <div>
+              <label for="lf-monto">Monto (ARS)</label>
+              <input type="number" id="lf-monto" min="0" step="0.01" placeholder="Ej: 15000.50">
+            </div>
+            <div>
+              <label for="lf-cat">Categoría</label>
+              <select id="lf-cat">
+                <option value="Eventos / Peñas">Eventos / Peñas</option>
+                <option value="Concesiones">Concesiones</option>
+                <option value="Insumos de oficina">Insumos de oficina</option>
+                <option value="Botiquín / Higiene">Botiquín / Higiene</option>
+                <option value="Actividades / Cultura">Actividades / Cultura</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </div>
+            <div class="span-2">
+              <label for="lf-concepto">Concepto / Detalle</label>
+              <input type="text" id="lf-concepto" placeholder="Ej: Compra de yerba, vasos y servilletas">
+            </div>
+            <div class="span-2">
+              <label for="lf-comprobante">Comprobante / Nº Factura o enlace (opcional)</label>
+              <input type="text" id="lf-comprobante" placeholder="Ej: Factura B 0002-000145 o URL">
+            </div>
+            <div>
+              <label for="lf-nota">Observación (opcional)</label>
+              <input type="text" id="lf-nota" placeholder="Nota interna o de revisión">
+            </div>
           </div>
-          <div>
-            <label for="lf-tipo">Tipo</label>
-            <select id="lf-tipo">
-              <option value="INGRESO">Ingreso (+)</option>
-              <option value="EGRESO">Egreso (−)</option>
-            </select>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="ofin-btn ofin-btn-burgundy" id="lf-save-btn">Guardar movimiento</button>
+            <button type="button" class="ofin-btn ofin-btn-out-b" id="lf-reset-btn">Limpiar</button>
           </div>
-          <div>
-            <label for="lf-monto">Monto (ARS)</label>
-            <input type="number" id="lf-monto" min="0" step="0.01" placeholder="Ej: 15000.50">
+        </div>
+
+        <!-- TAB 2: HERO Y KPIS -->
+        <div class="ofin-ed-pane" id="ed-pane-hero">
+          <div class="ofin-ed-grid2">
+            <div>
+              <label class="ofin-ed-label" for="ed-hero-badge">Badge superior</label>
+              <input id="ed-hero-badge" class="ofin-field" type="text">
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-hero-title">Título principal</label>
+              <input id="ed-hero-title" class="ofin-field" type="text">
+            </div>
+            <div class="ofin-ed-full">
+              <label class="ofin-ed-label" for="ed-hero-sub">Subtítulo</label>
+              <input id="ed-hero-sub" class="ofin-field" type="text">
+            </div>
+            <div class="ofin-ed-full">
+              <label class="ofin-ed-label" for="ed-hero-lead">Descripción</label>
+              <textarea id="ed-hero-lead" class="ofin-field" rows="3"></textarea>
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-poster-name">Nombre en póster</label>
+              <input id="ed-poster-name" class="ofin-field" type="text">
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-poster-meta">Subtítulo póster</label>
+              <input id="ed-poster-meta" class="ofin-field" type="text">
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-kpi1-val">KPI 1 valor</label>
+              <input id="ed-kpi1-val" class="ofin-field" type="text">
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-kpi1-lbl">KPI 1 etiqueta</label>
+              <input id="ed-kpi1-lbl" class="ofin-field" type="text">
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-kpi2-val">KPI 2 valor</label>
+              <input id="ed-kpi2-val" class="ofin-field" type="text">
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-kpi2-lbl">KPI 2 etiqueta</label>
+              <input id="ed-kpi2-lbl" class="ofin-field" type="text">
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-kpi3-val">KPI 3 valor</label>
+              <input id="ed-kpi3-val" class="ofin-field" type="text">
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-kpi3-lbl">KPI 3 etiqueta</label>
+              <input id="ed-kpi3-lbl" class="ofin-field" type="text">
+            </div>
           </div>
-          <div>
-            <label for="lf-cat">Categoría</label>
-            <select id="lf-cat">
-              <option value="Eventos / Peñas">Eventos / Peñas</option>
-              <option value="Concesiones">Concesiones</option>
-              <option value="Insumos de oficina">Insumos de oficina</option>
-              <option value="Botiquín / Higiene">Botiquín / Higiene</option>
-              <option value="Actividades / Cultura">Actividades / Cultura</option>
-              <option value="Otros">Otros</option>
-            </select>
+          <div style="margin-top:14px;">
+            <button type="button" class="ofin-btn ofin-btn-green" id="ed-save-page-1">Guardar cambios de Hero y KPIs</button>
           </div>
-          <div class="span-2">
-            <label for="lf-concepto">Concepto / Detalle</label>
-            <input type="text" id="lf-concepto" placeholder="Ej: Compra de yerba, vasos y servilletas">
+        </div>
+
+        <!-- TAB 3: MÓDULOS Y CONTACTO -->
+        <div class="ofin-ed-pane" id="ed-pane-modulos">
+          <div class="ofin-ed-grid2">
+            <div>
+              <label class="ofin-ed-label" for="ed-mod-a-title">Módulo A — Título</label>
+              <input id="ed-mod-a-title" class="ofin-field" type="text">
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-mod-b-title">Módulo B — Título</label>
+              <input id="ed-mod-b-title" class="ofin-field" type="text">
+            </div>
+            <div class="ofin-ed-full">
+              <label class="ofin-ed-label" for="ed-mod-a-desc">Módulo A — Descripción</label>
+              <textarea id="ed-mod-a-desc" class="ofin-field" rows="2"></textarea>
+            </div>
+            <div class="ofin-ed-full">
+              <label class="ofin-ed-label" for="ed-mod-b-desc">Módulo B — Descripción</label>
+              <textarea id="ed-mod-b-desc" class="ofin-field" rows="2"></textarea>
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-contact-title">Contacto — Título</label>
+              <input id="ed-contact-title" class="ofin-field" type="text">
+            </div>
+            <div>
+              <label class="ofin-ed-label" for="ed-contact-addr">Contacto — Dirección</label>
+              <input id="ed-contact-addr" class="ofin-field" type="text">
+            </div>
+            <div class="ofin-ed-full">
+              <label class="ofin-ed-label" for="ed-contact-desc">Contacto — Descripción</label>
+              <textarea id="ed-contact-desc" class="ofin-field" rows="2"></textarea>
+            </div>
           </div>
-          <div class="span-2">
-            <label for="lf-comprobante">Comprobante / Nº Factura o enlace (opcional)</label>
-            <input type="text" id="lf-comprobante" placeholder="Ej: Factura B 0002-000145 o URL">
+          <div style="margin-top:14px;">
+            <button type="button" class="ofin-btn ofin-btn-green" id="ed-save-page-2">Guardar Módulos y Contacto</button>
           </div>
-          <div>
-            <label for="lf-nota">Observación (opcional)</label>
-            <input type="text" id="lf-nota" placeholder="Nota interna o de revisión">
+        </div>
+
+        <!-- TAB 4: FAQS -->
+        <div class="ofin-ed-pane" id="ed-pane-faqs">
+          <input type="hidden" id="ed-faq-idx" value="">
+          <div class="ofin-ed-grid2">
+            <div class="ofin-ed-full">
+              <label class="ofin-ed-label" for="ed-faq-q">Pregunta</label>
+              <input id="ed-faq-q" class="ofin-field" type="text" placeholder="Ej: ¿Cómo se rinden los gastos?">
+            </div>
+            <div class="ofin-ed-full">
+              <label class="ofin-ed-label" for="ed-faq-a">Respuesta</label>
+              <textarea id="ed-faq-a" class="ofin-field" rows="2" placeholder="Respuesta..."></textarea>
+            </div>
           </div>
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+            <button type="button" class="ofin-btn ofin-btn-burgundy" id="ed-faq-save">Guardar FAQ</button>
+            <button type="button" class="ofin-btn ofin-btn-out-b" id="ed-faq-cancel" style="display:none;">Cancelar</button>
+          </div>
+          <div class="ofin-admin-list" id="ed-faq-list"></div>
         </div>
       </div>
 
       <div class="ofin-editor-foot">
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="ofin-btn ofin-btn-burgundy" id="lf-save-btn">Guardar movimiento</button>
-          <button type="button" class="ofin-btn ofin-btn-out-b" id="lf-reset-btn">Limpiar</button>
-        </div>
+        <span id="ofin-editor-msg" style="font-size:0.84rem; font-weight:700; color:#7a0e19;">Listo para editar.</span>
         <button type="button" class="ofin-btn ofin-btn-out-g" id="ofin-editor-done">Cerrar</button>
       </div>
     </div>
@@ -793,7 +937,8 @@
   <script src="layout.js?v=4"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "oasis_balances_local_v1";
+      const STORAGE_BALANCES = "oasis_balances_local_v1";
+      const STORAGE_PAGE = "oasis_finanzas_page_v1";
       const POLL_INTERVAL_MS = 15000;
       const CAN_EDIT_IDS = [101, 102, 106];     // Presidencia, Sec. General, Finanzas
       const CAN_APPROVE_IDS = [101, 102];       // Presidencia, Sec. General
@@ -841,30 +986,198 @@
       });
 
       // 3. Acordeón FAQ + Buscador
-      document.querySelectorAll(".ofin-faq-q").forEach(btn => {
-        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
-      });
+      const faqListEl = document.getElementById("ofin-faq-list");
+      function bindFaq(item) {
+        const btn = item.querySelector(".ofin-faq-q");
+        if (btn) btn.addEventListener("click", () => item.classList.toggle("open"));
+      }
+      faqListEl.querySelectorAll(".ofin-faq-item").forEach(bindFaq);
       const faqInput = document.getElementById("ofin-faq-input");
-      const faqItems = document.querySelectorAll("#ofin-faq-list .ofin-faq-item");
       if (faqInput) {
         faqInput.addEventListener("input", () => {
           const q = faqInput.value.trim().toLowerCase();
-          faqItems.forEach(item => {
-            const match = !q || item.textContent.toLowerCase().includes(q);
-            item.classList.toggle("hidden", !match);
+          faqListEl.querySelectorAll(".ofin-faq-item").forEach(item => {
+            item.classList.toggle("hidden", Boolean(q) && !item.textContent.toLowerCase().includes(q));
           });
         });
       }
 
       // 4. Copiar Dirección
       document.getElementById("ofin-copy-addr")?.addEventListener("click", () => {
+        const addr = document.getElementById("fin-contact-addr")?.textContent || "Av. Cárcano 3590, Córdoba";
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba").then(() => showToast("¡Dirección copiada!"));
+          navigator.clipboard.writeText(addr).then(() => showToast("¡Dirección copiada!"));
         }
       });
 
       // ============================================================
-      // 5. LIBRO DE BALANCES + PANEL FLOTANTE (LÁPIZ DE layout.js)
+      // 5. CONTENIDO 100% EDITABLE DE LA PÁGINA
+      // ============================================================
+      const DEFAULT_FAQS = [
+        { q: "¿De dónde provienen los fondos que administra el CEFTA?", a: "Según el Artículo 45º del Estatuto, provienen de contribuciones voluntarias, eventos (festivales, peñas, campeonatos), derechos de concesión de cantina/fotocopiadora y todo medio lícito." },
+        { q: "¿Cómo se aprueba un movimiento en el Libro de Balances?", a: "La Secretaría de Finanzas carga el movimiento con su comprobante respaldatorio. Queda en revisión hasta que Presidencia o Secretaría General lo aprueben para su publicación pública, lo mantengan en revisión o lo denieguen." },
+        { q: "¿Qué pasa si tengo una duda sobre un gasto o quiero proponer una actividad para recaudar?", a: "Podés escribirnos por el Buzón FTA o acercarte a la oficina gremial en los horarios de atención." }
+      ];
+
+      function getDefaultPageData() {
+        return {
+          heroBadge: document.getElementById("fin-hero-badge").textContent,
+          heroTitle: document.getElementById("fin-hero-title").textContent,
+          heroSub: document.getElementById("fin-hero-sub").textContent,
+          heroLead: document.getElementById("fin-hero-lead").textContent.trim(),
+          posterName: document.getElementById("fin-poster-name").textContent,
+          posterMeta: document.getElementById("fin-poster-meta").textContent,
+          kpi1Val: document.getElementById("fin-kpi1-val").textContent,
+          kpi1Lbl: document.getElementById("fin-kpi1-lbl").textContent,
+          kpi2Val: document.getElementById("fin-kpi2-val").textContent,
+          kpi2Lbl: document.getElementById("fin-kpi2-lbl").textContent,
+          kpi3Val: document.getElementById("fin-kpi3-val").textContent,
+          kpi3Lbl: document.getElementById("fin-kpi3-lbl").textContent,
+          modATitle: document.getElementById("fin-mod-a-title").textContent,
+          modADesc: document.getElementById("fin-mod-a-desc").textContent,
+          modBTitle: document.getElementById("fin-mod-b-title").textContent,
+          modBDesc: document.getElementById("fin-mod-b-desc").textContent,
+          contactTitle: document.getElementById("fin-contact-title").textContent,
+          contactDesc: document.getElementById("fin-contact-desc").textContent.trim(),
+          contactAddr: document.getElementById("fin-contact-addr").textContent,
+          faqs: DEFAULT_FAQS.slice()
+        };
+      }
+
+      let pageData = getDefaultPageData();
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_PAGE) || "null");
+        if (saved && typeof saved === "object") pageData = { ...pageData, ...saved };
+      } catch {}
+
+      function applyPageData() {
+        document.getElementById("fin-hero-badge").textContent = pageData.heroBadge || "";
+        document.getElementById("fin-hero-title").textContent = pageData.heroTitle || "";
+        document.getElementById("fin-hero-sub").textContent = pageData.heroSub || "";
+        document.getElementById("fin-hero-lead").textContent = pageData.heroLead || "";
+        document.getElementById("fin-poster-name").textContent = pageData.posterName || "";
+        document.getElementById("fin-poster-meta").textContent = pageData.posterMeta || "";
+        document.getElementById("fin-kpi1-val").textContent = pageData.kpi1Val || "";
+        document.getElementById("fin-kpi1-lbl").textContent = pageData.kpi1Lbl || "";
+        document.getElementById("fin-kpi2-val").textContent = pageData.kpi2Val || "";
+        document.getElementById("fin-kpi2-lbl").textContent = pageData.kpi2Lbl || "";
+        document.getElementById("fin-kpi3-val").textContent = pageData.kpi3Val || "";
+        document.getElementById("fin-kpi3-lbl").textContent = pageData.kpi3Lbl || "";
+        document.getElementById("fin-mod-a-title").textContent = pageData.modATitle || "";
+        document.getElementById("fin-mod-a-desc").textContent = pageData.modADesc || "";
+        document.getElementById("fin-mod-b-title").textContent = pageData.modBTitle || "";
+        document.getElementById("fin-mod-b-desc").textContent = pageData.modBDesc || "";
+        document.getElementById("fin-contact-title").textContent = pageData.contactTitle || "";
+        document.getElementById("fin-contact-desc").textContent = pageData.contactDesc || "";
+        document.getElementById("fin-contact-addr").textContent = pageData.contactAddr || "";
+
+        // Sincronizar inputs del editor
+        document.getElementById("ed-hero-badge").value = pageData.heroBadge || "";
+        document.getElementById("ed-hero-title").value = pageData.heroTitle || "";
+        document.getElementById("ed-hero-sub").value = pageData.heroSub || "";
+        document.getElementById("ed-hero-lead").value = pageData.heroLead || "";
+        document.getElementById("ed-poster-name").value = pageData.posterName || "";
+        document.getElementById("ed-poster-meta").value = pageData.posterMeta || "";
+        document.getElementById("ed-kpi1-val").value = pageData.kpi1Val || "";
+        document.getElementById("ed-kpi1-lbl").value = pageData.kpi1Lbl || "";
+        document.getElementById("ed-kpi2-val").value = pageData.kpi2Val || "";
+        document.getElementById("ed-kpi2-lbl").value = pageData.kpi2Lbl || "";
+        document.getElementById("ed-kpi3-val").value = pageData.kpi3Val || "";
+        document.getElementById("ed-kpi3-lbl").value = pageData.kpi3Lbl || "";
+        document.getElementById("ed-mod-a-title").value = pageData.modATitle || "";
+        document.getElementById("ed-mod-a-desc").value = pageData.modADesc || "";
+        document.getElementById("ed-mod-b-title").value = pageData.modBTitle || "";
+        document.getElementById("ed-mod-b-desc").value = pageData.modBDesc || "";
+        document.getElementById("ed-contact-title").value = pageData.contactTitle || "";
+        document.getElementById("ed-contact-desc").value = pageData.contactDesc || "";
+        document.getElementById("ed-contact-addr").value = pageData.contactAddr || "";
+
+        // Render FAQs públicas
+        const list = Array.isArray(pageData.faqs) && pageData.faqs.length ? pageData.faqs : DEFAULT_FAQS;
+        faqListEl.innerHTML = "";
+        list.forEach(f => {
+          const item = document.createElement("div");
+          item.className = "ofin-faq-item";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ofin-faq-q";
+          btn.append(document.createTextNode((f.q || "") + " "));
+          const icon = document.createElement("span");
+          icon.className = "icon";
+          icon.textContent = "+";
+          btn.appendChild(icon);
+          const ans = document.createElement("div");
+          ans.className = "ofin-faq-a";
+          ans.textContent = f.a || "";
+          item.append(btn, ans);
+          bindFaq(item);
+          faqListEl.appendChild(item);
+        });
+
+        // Render FAQs en editor
+        const edFaqList = document.getElementById("ed-faq-list");
+        edFaqList.innerHTML = "";
+        list.forEach((f, idx) => {
+          const row = document.createElement("div");
+          row.className = "ofin-admin-row";
+          row.innerHTML = `<div><strong>${f.q || ""}</strong><div style="font-size:0.78rem;color:#5a6069;">${f.a || ""}</div></div>`;
+          const act = document.createElement("div");
+          act.style.display = "flex"; act.style.gap = "8px";
+          const bEdit = document.createElement("button");
+          bEdit.type = "button"; bEdit.className = "ofin-btn ofin-btn-out-g"; bEdit.textContent = "Editar";
+          bEdit.addEventListener("click", () => {
+            document.getElementById("ed-faq-idx").value = String(idx);
+            document.getElementById("ed-faq-q").value = f.q || "";
+            document.getElementById("ed-faq-a").value = f.a || "";
+            document.getElementById("ed-faq-cancel").style.display = "inline-flex";
+          });
+          const bDel = document.createElement("button");
+          bDel.type = "button"; bDel.className = "ofin-btn ofin-btn-danger-out"; bDel.textContent = "Borrar";
+          bDel.addEventListener("click", async () => {
+            const next = list.filter((_, i) => i !== idx);
+            pageData.faqs = next.length ? next : DEFAULT_FAQS.slice();
+            await persistPageData();
+          });
+          act.append(bEdit, bDel);
+          row.appendChild(act);
+          edFaqList.appendChild(row);
+        });
+      }
+
+      async function persistPageData() {
+        try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch {}
+        applyPageData();
+        const session = getSession();
+        const msg = document.getElementById("ofin-editor-msg");
+        if (session && session.member) {
+          try {
+            const res = await fetch(getApiUrl(), {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "finanzas_save_page",
+                module: "finanzas",
+                memberId: session.member.id,
+                pin: session.pin,
+                page: pageData
+              })
+            });
+            const data = await res.json();
+            if (res.ok && data && data.ok) {
+              if (msg) msg.textContent = "Guardado en vivo.";
+              showToast("Cambios guardados.");
+              return;
+            }
+          } catch {}
+        }
+        if (msg) msg.textContent = "Guardado local en este navegador.";
+        showToast("Guardado local.");
+      }
+
+      applyPageData();
+
+      // ============================================================
+      // 6. LIBRO DE BALANCES + PANEL FLOTANTE (LÁPIZ DE layout.js)
       // ============================================================
       let allEntries = [];
       let usingServer = false;
@@ -891,31 +1204,18 @@
       }
       function fmtARS(n) {
         return new Intl.NumberFormat("es-AR", {
-          style: "currency",
-          currency: "ARS",
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
+          style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2
         }).format(roundCents(n));
       }
       function statusLabel(st) {
-        const map = {
-          APROBADO: "✅ Aprobado",
-          EN_REVISION: "🟡 En revisión",
-          PENDIENTE: "🔵 Pendiente",
-          DENEGADO: "🔴 Denegado"
-        };
-        return map[st] || st;
+        return ({ APROBADO: "✅ Aprobado", EN_REVISION: "🟡 En revisión", PENDIENTE: "🔵 Pendiente", DENEGADO: "🔴 Denegado" })[st] || st;
       }
-
-      function loadLocal() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) return JSON.parse(raw);
-        } catch {}
+      function loadLocalBalances() {
+        try { const raw = localStorage.getItem(STORAGE_BALANCES); if (raw) return JSON.parse(raw); } catch {}
         return [];
       }
-      function saveLocal(list) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+      function saveLocalBalances(list) {
+        try { localStorage.setItem(STORAGE_BALANCES, JSON.stringify(list)); } catch {}
       }
 
       const editorBackdrop = document.getElementById("ofin-editor-backdrop");
@@ -929,10 +1229,8 @@
       const lfConcepto = document.getElementById("lf-concepto");
       const lfComprobante = document.getElementById("lf-comprobante");
       const lfNota = document.getElementById("lf-nota");
-      const lfSaveBtn = document.getElementById("lf-save-btn");
-      const lfResetBtn = document.getElementById("lf-reset-btn");
 
-      function resetForm() {
+      function resetBalanceForm() {
         formTitle.textContent = "➕ Nuevo movimiento contable";
         lfId.value = "";
         lfFecha.value = new Date().toISOString().slice(0, 10);
@@ -966,10 +1264,9 @@
           lfComprobante.value = item.comprobante || "";
           lfNota.value = item.nota || "";
         } else {
-          resetForm();
+          resetBalanceForm();
         }
         editorBackdrop.classList.add("open");
-        lfConcepto.focus();
       }
 
       function closeEditor() {
@@ -983,11 +1280,66 @@
 
       document.getElementById("ofin-editor-close")?.addEventListener("click", closeEditor);
       document.getElementById("ofin-editor-done")?.addEventListener("click", closeEditor);
-      editorBackdrop?.addEventListener("click", (e) => {
-        if (e.target === editorBackdrop) closeEditor();
+      editorBackdrop?.addEventListener("click", (e) => { if (e.target === editorBackdrop) closeEditor(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && editorBackdrop.classList.contains("open")) closeEditor(); });
+
+      document.querySelectorAll(".ofin-ed-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".ofin-ed-tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".ofin-ed-pane").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(`ed-pane-${btn.dataset.edTab}`)?.classList.add("active");
+        });
       });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && editorBackdrop.classList.contains("open")) closeEditor();
+
+      document.getElementById("ed-save-page-1")?.addEventListener("click", async () => {
+        pageData.heroBadge = document.getElementById("ed-hero-badge").value.trim();
+        pageData.heroTitle = document.getElementById("ed-hero-title").value.trim();
+        pageData.heroSub = document.getElementById("ed-hero-sub").value.trim();
+        pageData.heroLead = document.getElementById("ed-hero-lead").value.trim();
+        pageData.posterName = document.getElementById("ed-poster-name").value.trim();
+        pageData.posterMeta = document.getElementById("ed-poster-meta").value.trim();
+        pageData.kpi1Val = document.getElementById("ed-kpi1-val").value.trim();
+        pageData.kpi1Lbl = document.getElementById("ed-kpi1-lbl").value.trim();
+        pageData.kpi2Val = document.getElementById("ed-kpi2-val").value.trim();
+        pageData.kpi2Lbl = document.getElementById("ed-kpi2-lbl").value.trim();
+        pageData.kpi3Val = document.getElementById("ed-kpi3-val").value.trim();
+        pageData.kpi3Lbl = document.getElementById("ed-kpi3-lbl").value.trim();
+        await persistPageData();
+      });
+
+      document.getElementById("ed-save-page-2")?.addEventListener("click", async () => {
+        pageData.modATitle = document.getElementById("ed-mod-a-title").value.trim();
+        pageData.modADesc = document.getElementById("ed-mod-a-desc").value.trim();
+        pageData.modBTitle = document.getElementById("ed-mod-b-title").value.trim();
+        pageData.modBDesc = document.getElementById("ed-mod-b-desc").value.trim();
+        pageData.contactTitle = document.getElementById("ed-contact-title").value.trim();
+        pageData.contactDesc = document.getElementById("ed-contact-desc").value.trim();
+        pageData.contactAddr = document.getElementById("ed-contact-addr").value.trim();
+        await persistPageData();
+      });
+
+      document.getElementById("ed-faq-save")?.addEventListener("click", async () => {
+        const q = document.getElementById("ed-faq-q").value.trim();
+        const a = document.getElementById("ed-faq-a").value.trim();
+        if (!q || !a) { showToast("Completá pregunta y respuesta."); return; }
+        const idxRaw = document.getElementById("ed-faq-idx").value;
+        const list = Array.isArray(pageData.faqs) ? pageData.faqs.slice() : DEFAULT_FAQS.slice();
+        if (idxRaw !== "" && list[Number(idxRaw)]) list[Number(idxRaw)] = { q, a };
+        else list.push({ q, a });
+        pageData.faqs = list;
+        document.getElementById("ed-faq-idx").value = "";
+        document.getElementById("ed-faq-q").value = "";
+        document.getElementById("ed-faq-a").value = "";
+        document.getElementById("ed-faq-cancel").style.display = "none";
+        await persistPageData();
+      });
+
+      document.getElementById("ed-faq-cancel")?.addEventListener("click", () => {
+        document.getElementById("ed-faq-idx").value = "";
+        document.getElementById("ed-faq-q").value = "";
+        document.getElementById("ed-faq-a").value = "";
+        document.getElementById("ed-faq-cancel").style.display = "none";
       });
 
       async function fetchBalances(forceRender = false) {
@@ -995,17 +1347,10 @@
         isFetching = true;
         const session = getSession();
         const roleKey = `${getMemberId(session)}:${canEdit(session)}`;
-
         try {
           const res = await fetch(`${getApiUrl()}?_ts=${Date.now()}`, {
-            method: "POST",
-            cache: "no-store",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "list_balances",
-              memberId: getMemberId(session),
-              pin: session ? session.pin : ""
-            })
+            method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "list_balances", memberId: getMemberId(session), pin: session ? session.pin : "" })
           });
           if (!res.ok) throw new Error("not ok");
           const data = await res.json();
@@ -1013,19 +1358,14 @@
             const nextSig = `${roleKey}|${JSON.stringify(data.items)}`;
             allEntries = data.items;
             usingServer = true;
-            if (forceRender || nextSig !== lastSignature) {
-              lastSignature = nextSig;
-              renderLedger();
-            }
+            if (forceRender || nextSig !== lastSignature) { lastSignature = nextSig; renderLedger(); }
             return;
           }
           throw new Error("no items");
         } catch {
-          allEntries = loadLocal();
+          allEntries = loadLocalBalances();
           usingServer = false;
-          if (forceRender || allEntries.length === 0) {
-            renderLedger();
-          }
+          if (forceRender || allEntries.length === 0) renderLedger();
         } finally {
           isFetching = false;
         }
@@ -1044,14 +1384,11 @@
         const editable = canEdit(session);
         const approver = canApprove(session);
 
-        if (approver) {
+        if (editable) {
           roleBanner.className = "ledger-role-banner active";
-          roleTxt.innerHTML = `👑 Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Usá el botón ✏️ <strong>Editar</strong> del menú para cargar nuevos movimientos o gestioná estados desde la tabla.`;
-          filterStatus.style.display = "inline-block";
-          thActions.style.display = "table-cell";
-        } else if (editable) {
-          roleBanner.className = "ledger-role-banner active";
-          roleTxt.innerHTML = `✏️ Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Usá el botón ✏️ <strong>Editar</strong> del menú para cargar movimientos. Quedan <em>En revisión</em> hasta aprobación.`;
+          roleTxt.innerHTML = approver
+            ? `👑 Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Usá ✏️ <strong>Editar</strong> del menú para cargar movimientos o editar toda la página.`
+            : `✏️ Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Usá ✏️ <strong>Editar</strong> del menú. Quedan <em>En revisión</em> hasta aprobación.`;
           filterStatus.style.display = "inline-block";
           thActions.style.display = "table-cell";
         } else {
@@ -1092,20 +1429,17 @@
           .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
 
         tbody.innerHTML = "";
-        if (filtered.length === 0) {
+        if (!filtered.length) {
           const tr = document.createElement("tr");
           const td = document.createElement("td");
           td.colSpan = editable ? 8 : 7;
           td.style.cssText = "text-align:center; padding:26px; color:#6b7280;";
           td.textContent = "No hay movimientos cargados todavía.";
-          tr.appendChild(td);
-          tbody.appendChild(tr);
-          return;
+          tr.appendChild(td); tbody.appendChild(tr); return;
         }
 
         filtered.forEach(item => {
           const tr = document.createElement("tr");
-
           const comp = item.comprobante
             ? (/^https?:\/\//i.test(item.comprobante)
                 ? `<a href="${item.comprobante}" target="_blank" rel="noopener noreferrer" style="color:#0d6355;font-weight:700;">Ver archivo ↗</a>`
@@ -1116,10 +1450,7 @@
             <td style="white-space:nowrap;">${item.fecha || "—"}</td>
             <td><strong>${item.tipo === "INGRESO" ? "Ingreso" : "Egreso"}</strong></td>
             <td>${item.categoria || "—"}</td>
-            <td>
-              <strong>${item.concepto || ""}</strong>
-              ${item.nota ? `<span class="ledger-note">Nota: ${item.nota}</span>` : ""}
-            </td>
+            <td><strong>${item.concepto || ""}</strong>${item.nota ? `<span class="ledger-note">Nota: ${item.nota}</span>` : ""}</td>
             <td class="${item.tipo === "INGRESO" ? "amt-in" : "amt-out"}">${item.tipo === "INGRESO" ? "+" : "−"}${fmtARS(item.monto)}</td>
             <td><span class="st-pill st-${item.status}">${statusLabel(item.status)}</span></td>
             <td>${comp}</td>
@@ -1127,54 +1458,28 @@
 
           if (editable) {
             const tdAct = document.createElement("td");
-            const wrap = document.createElement("div");
-            wrap.className = "row-actions";
-
-            const editB = document.createElement("button");
-            editB.type = "button";
-            editB.className = "act-btn";
-            editB.textContent = "✏️ Editar";
-            editB.addEventListener("click", () => openEditor(item));
-            wrap.appendChild(editB);
-
-            const delB = document.createElement("button");
-            delB.type = "button";
-            delB.className = "act-btn deny";
-            delB.textContent = "🗑️ Borrar";
-            delB.addEventListener("click", () => deleteEntry(item.id, item.concepto));
-            wrap.appendChild(delB);
+            const wrap = document.createElement("div"); wrap.className = "row-actions";
+            const editB = document.createElement("button"); editB.type = "button"; editB.className = "act-btn"; editB.textContent = "✏️ Editar";
+            editB.addEventListener("click", () => openEditor(item)); wrap.appendChild(editB);
+            const delB = document.createElement("button"); delB.type = "button"; delB.className = "act-btn deny"; delB.textContent = "🗑️ Borrar";
+            delB.addEventListener("click", () => deleteEntry(item.id, item.concepto)); wrap.appendChild(delB);
 
             if (approver) {
               if (item.status !== "APROBADO") {
-                const appB = document.createElement("button");
-                appB.type = "button";
-                appB.className = "act-btn approve";
-                appB.textContent = "✅ Aprobar";
-                appB.addEventListener("click", () => changeStatus(item.id, "APROBADO"));
-                wrap.appendChild(appB);
+                const appB = document.createElement("button"); appB.type = "button"; appB.className = "act-btn approve"; appB.textContent = "✅ Aprobar";
+                appB.addEventListener("click", () => changeStatus(item.id, "APROBADO")); wrap.appendChild(appB);
               }
               if (item.status !== "EN_REVISION") {
-                const revB = document.createElement("button");
-                revB.type = "button";
-                revB.className = "act-btn review";
-                revB.textContent = "🟡 Revisión";
-                revB.addEventListener("click", () => changeStatus(item.id, "EN_REVISION"));
-                wrap.appendChild(revB);
+                const revB = document.createElement("button"); revB.type = "button"; revB.className = "act-btn review"; revB.textContent = "🟡 Revisión";
+                revB.addEventListener("click", () => changeStatus(item.id, "EN_REVISION")); wrap.appendChild(revB);
               }
               if (item.status !== "DENEGADO") {
-                const denB = document.createElement("button");
-                denB.type = "button";
-                denB.className = "act-btn deny";
-                denB.textContent = "🔴 Denegar";
-                denB.addEventListener("click", () => changeStatus(item.id, "DENEGADO"));
-                wrap.appendChild(denB);
+                const denB = document.createElement("button"); denB.type = "button"; denB.className = "act-btn deny"; denB.textContent = "🔴 Denegar";
+                denB.addEventListener("click", () => changeStatus(item.id, "DENEGADO")); wrap.appendChild(denB);
               }
             }
-
-            tdAct.appendChild(wrap);
-            tr.appendChild(tdAct);
+            tdAct.appendChild(wrap); tr.appendChild(tdAct);
           }
-
           tbody.appendChild(tr);
         });
       }
@@ -1184,177 +1489,84 @@
         if (!canEdit(session)) return;
         const concepto = lfConcepto.value.trim();
         const monto = roundCents(lfMonto.value);
-        if (!lfFecha.value || !concepto || !(monto > 0)) {
-          showToast("Completá fecha, concepto y un monto válido.");
-          return;
-        }
-        const existingId = lfId.value;
+        if (!lfFecha.value || !concepto || !(monto > 0)) { showToast("Completá fecha, concepto y un monto válido."); return; }
         const payloadItem = {
-          id: existingId || ("mov-" + Date.now()),
-          fecha: lfFecha.value,
-          tipo: lfTipo.value,
-          categoria: lfCat.value,
-          concepto,
-          monto,
-          comprobante: lfComprobante.value.trim(),
-          nota: lfNota.value.trim(),
-          status: "EN_REVISION",
-          updatedBy: session.member.name
+          id: lfId.value || ("mov-" + Date.now()),
+          fecha: lfFecha.value, tipo: lfTipo.value, categoria: lfCat.value,
+          concepto, monto, comprobante: lfComprobante.value.trim(), nota: lfNota.value.trim(),
+          status: "EN_REVISION", updatedBy: session.member.name
         };
-
         if (usingServer) {
           try {
             const res = await fetch(getApiUrl(), {
-              method: "POST",
-              cache: "no-store",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                action: "save_balance",
-                memberId: getMemberId(session),
-                pin: session.pin,
-                item: payloadItem
-              })
+              method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "save_balance", memberId: getMemberId(session), pin: session.pin, item: payloadItem })
             });
             const data = await res.json();
-            if (!res.ok || !data.ok) {
-              showToast(data.error || "No se pudo guardar en el servidor.");
-              return;
-            }
-            closeEditor();
-            showToast("Movimiento guardado (En revisión).");
-            lastSignature = "";
-            await fetchBalances(true);
-            return;
-          } catch {
-            showToast("Error de conexión al guardar.");
-            return;
-          }
+            if (!res.ok || !data.ok) { showToast(data.error || "No se pudo guardar."); return; }
+            closeEditor(); showToast("Movimiento guardado (En revisión)."); lastSignature = ""; await fetchBalances(true); return;
+          } catch { showToast("Error de conexión."); return; }
         }
-
         const idx = allEntries.findIndex(e => String(e.id) === String(payloadItem.id));
-        if (idx >= 0) allEntries[idx] = payloadItem;
-        else allEntries.unshift(payloadItem);
-        saveLocal(allEntries);
-        closeEditor();
-        showToast("Movimiento guardado (En revisión).");
-        renderLedger();
+        if (idx >= 0) allEntries[idx] = payloadItem; else allEntries.unshift(payloadItem);
+        saveLocalBalances(allEntries); closeEditor(); showToast("Movimiento guardado (En revisión)."); renderLedger();
       }
 
       async function changeStatus(id, newStatus) {
         const session = getSession();
         if (!canApprove(session)) return;
-
         let nota = "";
         if (newStatus === "DENEGADO" || newStatus === "EN_REVISION") {
           const input = prompt(newStatus === "DENEGADO" ? "Motivo de denegación (opcional):" : "Nota de revisión (opcional):", "");
           if (input === null) return;
           nota = input.trim();
         }
-
         if (usingServer) {
           try {
             const res = await fetch(getApiUrl(), {
-              method: "POST",
-              cache: "no-store",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                action: "review_balance",
-                memberId: getMemberId(session),
-                pin: session.pin,
-                id,
-                status: newStatus,
-                note: nota
-              })
+              method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "review_balance", memberId: getMemberId(session), pin: session.pin, id, status: newStatus, note: nota })
             });
             const data = await res.json();
-            if (!res.ok || !data.ok) {
-              showToast(data.error || "No se pudo actualizar el estado.");
-              return;
-            }
-            showToast(`Estado actualizado a ${newStatus.replace("_", " ")}.`);
-            lastSignature = "";
-            await fetchBalances(true);
-            return;
-          } catch {
-            showToast("Error de conexión al cambiar estado.");
-            return;
-          }
+            if (!res.ok || !data.ok) { showToast(data.error || "No se pudo actualizar."); return; }
+            showToast(`Estado actualizado a ${newStatus.replace("_", " ")}.`); lastSignature = ""; await fetchBalances(true); return;
+          } catch { showToast("Error de conexión."); return; }
         }
-
         const item = allEntries.find(e => String(e.id) === String(id));
-        if (item) {
-          item.status = newStatus;
-          if (nota) item.nota = nota;
-          item.updatedBy = session.member.name;
-          saveLocal(allEntries);
-          showToast(`Estado actualizado a ${newStatus.replace("_", " ")}.`);
-          renderLedger();
-        }
+        if (item) { item.status = newStatus; if (nota) item.nota = nota; item.updatedBy = session.member.name; saveLocalBalances(allEntries); renderLedger(); }
       }
 
       async function deleteEntry(id, concepto) {
         const session = getSession();
         if (!canEdit(session)) return;
-        const ok = confirm(`¿Seguro que querés borrar el movimiento "${concepto}"?`);
-        if (!ok) return;
-
+        if (!confirm(`¿Seguro que querés borrar el movimiento "${concepto}"?`)) return;
         if (usingServer) {
           try {
             const res = await fetch(getApiUrl(), {
-              method: "POST",
-              cache: "no-store",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                action: "delete_balance",
-                memberId: getMemberId(session),
-                pin: session.pin,
-                id
-              })
+              method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "delete_balance", memberId: getMemberId(session), pin: session.pin, id })
             });
             const data = await res.json();
-            if (!res.ok || !data.ok) {
-              showToast(data.error || "No se pudo borrar en el servidor.");
-              return;
-            }
-            showToast("Movimiento eliminado.");
-            lastSignature = "";
-            await fetchBalances(true);
-            return;
-          } catch {
-            showToast("Error de conexión al borrar.");
-            return;
-          }
+            if (!res.ok || !data.ok) { showToast(data.error || "No se pudo borrar."); return; }
+            showToast("Movimiento eliminado."); lastSignature = ""; await fetchBalances(true); return;
+          } catch { showToast("Error de conexión."); return; }
         }
-
         allEntries = allEntries.filter(e => String(e.id) !== String(id));
-        saveLocal(allEntries);
-        showToast("Movimiento eliminado.");
-        renderLedger();
+        saveLocalBalances(allEntries); showToast("Movimiento eliminado."); renderLedger();
       }
 
-      lfSaveBtn?.addEventListener("click", saveEntry);
-      lfResetBtn?.addEventListener("click", resetForm);
+      document.getElementById("lf-save-btn")?.addEventListener("click", saveEntry);
+      document.getElementById("lf-reset-btn")?.addEventListener("click", resetBalanceForm);
       searchEl?.addEventListener("input", renderLedger);
       filterTipo?.addEventListener("change", renderLedger);
       filterStatus?.addEventListener("change", renderLedger);
 
-      window.addEventListener("oasis:session-change", () => {
-        lastSignature = "";
-        fetchBalances(true);
-      });
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && !editorBackdrop.classList.contains("open")) {
-          fetchBalances(false);
-        }
-      });
+      window.addEventListener("oasis:session-change", () => { lastSignature = ""; fetchBalances(true); });
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && !editorBackdrop.classList.contains("open")) fetchBalances(false); });
       window.addEventListener("online", () => fetchBalances(false));
 
       fetchBalances(true);
-      setInterval(() => {
-        if (!document.hidden && !editorBackdrop.classList.contains("open")) {
-          fetchBalances(false);
-        }
-      }, POLL_INTERVAL_MS);
+      setInterval(() => { if (!document.hidden && !editorBackdrop.classList.contains("open")) fetchBalances(false); }, POLL_INTERVAL_MS);
     })();
   </script>
 </body>
