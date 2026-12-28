@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulador Estilo Amadeus (Completo + Impresión de Tickets) — CEFTA • OASIS</title>
+  <title>Rumbo GDS — CEFTA • OASIS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root, .oasis-ama-wrap {
+    :root, .rumbo-gds-wrap {
       --oasis-burgundy: #7a0e19;
       --oasis-burgundy-dark: #5c0912;
       --oasis-green: #0d6355;
@@ -19,53 +19,52 @@
       --oasis-soft: #f7f7f8;
     }
     html, body { margin: 0; padding: 0; overflow-x: hidden; font-family: "Plus Jakarta Sans", sans-serif; background: #fff; color: var(--oasis-text); }
-    .oasis-ama-wrap *, .oasis-ama-wrap *::before, .oasis-ama-wrap *::after { box-sizing: border-box; }
-    .oasis-ama-wrap h1, .oasis-ama-wrap h2, .oasis-ama-wrap h3 { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; }
+    .rumbo-gds-wrap *, .rumbo-gds-wrap *::before, .rumbo-gds-wrap *::after { box-sizing: border-box; }
+    .rumbo-gds-wrap h1, .rumbo-gds-wrap h2, .rumbo-gds-wrap h3 { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; }
 
-    .oasis-ama-hero { background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%); color: #fff; text-align: center; padding: 54px 24px 46px; }
-    .oasis-ama-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 999px; margin-bottom: 12px; }
-    .oasis-ama-hero h1 { font-size: clamp(1.85rem, 3.8vw, 2.65rem); font-weight: 800; margin: 0 0 10px; }
-    .oasis-ama-hero p { max-width: 800px; margin: 0 auto; color: rgba(255,255,255,0.92); line-height: 1.5; }
-    .oasis-wave-divider { width: 100%; line-height: 0; background: #fff; }
-    .oasis-wave-divider svg { display: block; width: 100%; height: 60px; }
+    .rumbo-hero { background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%); color: #fff; text-align: center; padding: 54px 24px 46px; }
+    .rumbo-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 999px; margin-bottom: 12px; }
+    .rumbo-hero h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 800; margin: 0 0 10px; }
+    .rumbo-hero p { max-width: 820px; margin: 0 auto; color: rgba(255,255,255,0.94); line-height: 1.55; }
+    .rumbo-wave { width: 100%; line-height: 0; background: #fff; }
+    .rumbo-wave svg { display: block; width: 100%; height: 60px; }
 
-    .oasis-ama-content { max-width: 1260px; margin: 0 auto; padding: 26px 24px 72px; }
+    .rumbo-content { max-width: 1260px; margin: 0 auto; padding: 26px 24px 72px; }
 
-    /* GUÍA ESTUDIANTIL */
-    .ama-guide-banner { background: #eaf4f2; border: 1px solid #bfe3dc; border-left: 5px solid var(--oasis-green); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; }
-    .ama-guide-banner h2 { margin: 0 0 6px; font-size: 1.18rem; color: var(--oasis-green-dark); }
-    .ama-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
-    .ama-step { background: #fff; border: 1px solid #cde5df; border-radius: 12px; padding: 9px 10px; font-size: 0.78rem; }
-    .ama-step strong { display: block; color: var(--oasis-burgundy); font-size: 0.76rem; margin-bottom: 2px; }
-    .ama-step code { display: inline-block; margin-top: 4px; background: var(--oasis-soft); padding: 2px 5px; border-radius: 5px; font-weight: 700; color: var(--oasis-green-dark); }
+    .rumbo-topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy); border-radius: 14px; padding: 11px 16px; margin-bottom: 16px; font-size: 0.84rem; }
+    .rumbo-areas { display: flex; gap: 6px; }
+    .rumbo-area-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-weight: 800; font-size: 0.76rem; cursor: pointer; }
+    .rumbo-area-pill.active { background: var(--oasis-green); color: #fff; border-color: var(--oasis-green); }
 
-    .ama-topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy); border-radius: 14px; padding: 11px 16px; margin-bottom: 16px; font-size: 0.84rem; }
-    .ama-areas { display: flex; gap: 6px; }
-    .ama-area-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-weight: 800; font-size: 0.76rem; cursor: pointer; }
-    .ama-area-pill.active { background: var(--oasis-green); color: #fff; border-color: var(--oasis-green); }
+    .rumbo-grid { display: grid; grid-template-columns: 1.45fr 0.88fr; gap: 18px; align-items: start; }
+    .rumbo-card { background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-green); border-radius: 16px; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+    .rumbo-card.burgundy { border-top-color: var(--oasis-burgundy); }
 
-    .ama-grid { display: grid; grid-template-columns: 1.45fr 0.88fr; gap: 18px; align-items: start; }
-    .ama-card { background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-green); border-radius: 16px; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
-    .ama-card.burgundy { border-top-color: var(--oasis-burgundy); }
+    .rumbo-screen { background: #0c1220; color: #dbeafe; border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.79rem; line-height: 1.46; min-height: 350px; max-height: 450px; overflow-y: auto; white-space: pre-wrap; border: 1px solid #1e293b; }
+    .rumbo-cmd-row { display: flex; gap: 8px; margin-top: 10px; }
+    .rumbo-cmd-row input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: ui-monospace, monospace; font-size: 0.9rem; text-transform: uppercase; }
+    .rumbo-btn { padding: 9px 14px; border-radius: 10px; border: 0; font-weight: 800; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+    .rumbo-btn.primary { background: var(--oasis-burgundy); color: #fff; }
+    .rumbo-btn.green { background: var(--oasis-green); color: #fff; }
+    .rumbo-btn.ghost { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
 
-    .ama-screen { background: #0c1220; color: #dbeafe; border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.79rem; line-height: 1.46; min-height: 350px; max-height: 450px; overflow-y: auto; white-space: pre-wrap; border: 1px solid #1e293b; }
-    .ama-cmd-row { display: flex; gap: 8px; margin-top: 10px; }
-    .ama-cmd-row input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: ui-monospace, monospace; font-size: 0.9rem; text-transform: uppercase; }
-    .ama-btn { padding: 9px 14px; border-radius: 10px; border: 0; font-weight: 800; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
-    .ama-btn.primary { background: var(--oasis-burgundy); color: #fff; }
-    .ama-btn.green { background: var(--oasis-green); color: #fff; }
-    .ama-btn.ghost { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .rumbo-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .rumbo-chip { padding: 5px 9px; border-radius: 8px; border: 1px solid #d1d5db; background: var(--oasis-soft); font-family: monospace; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
 
-    .ama-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .ama-chip { padding: 5px 9px; border-radius: 8px; border: 1px solid #d1d5db; background: var(--oasis-soft); font-family: monospace; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .rumbo-pnr-meta { font-size: 0.82rem; background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 12px; padding: 12px; margin-bottom: 10px; line-height: 1.5; }
+    .rumbo-quote { font-size: 0.82rem; background: #eaf4f2; border: 1px solid #bfe3dc; border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; }
 
-    .ama-pnr-meta { font-size: 0.82rem; background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 12px; padding: 12px; margin-bottom: 10px; line-height: 1.5; }
-    .ama-quote { font-size: 0.82rem; background: #eaf4f2; border: 1px solid #bfe3dc; border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; }
-    .ama-history { max-height: 140px; overflow-y: auto; font-size: 0.77rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; }
-
-    .ama-ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
-    .ama-ref-card { background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 14px; padding: 14px; font-size: 0.83rem; line-height: 1.5; }
-    .ama-ref-card code { background: #fff; border: 1px solid #d1d5db; padding: 1px 5px; border-radius: 5px; font-weight: 700; color: var(--oasis-burgundy); }
+    /* GUÍA PASO A PASO */
+    .rumbo-guide { margin-top: 26px; background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-green); border-radius: 16px; padding: 22px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); }
+    .rumbo-guide h2 { margin: 0 0 4px; font-size: 1.35rem; color: var(--oasis-burgundy); }
+    .rumbo-guide h3 { margin: 18px 0 8px; font-size: 1.05rem; color: var(--oasis-green-dark); }
+    .rumbo-guide p, .rumbo-guide li { font-size: 0.9rem; line-height: 1.55; color: var(--oasis-text); }
+    .rumbo-guide code { background: var(--oasis-soft); border: 1px solid #d1d5db; padding: 1px 6px; border-radius: 5px; font-weight: 700; color: var(--oasis-burgundy); }
+    .rumbo-guide-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.86rem; }
+    .rumbo-guide-table th, .rumbo-guide-table td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; }
+    .rumbo-guide-table th { background: var(--oasis-soft); color: var(--oasis-text); }
+    .rumbo-step-box { background: var(--oasis-soft); border-left: 4px solid var(--oasis-burgundy); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+    .rumbo-step-box strong { color: var(--oasis-burgundy); display: block; margin-bottom: 4px; }
 
     /* MODAL TICKET IMPRIMIBLE */
     .tkt-backdrop { position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 10050; }
@@ -82,91 +81,155 @@
     .tkt-barcode { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #9ca3af; font-family: monospace; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; color: #374151; }
     .tkt-bars { letter-spacing: -1px; font-size: 1.25rem; font-weight: 900; color: #111827; }
 
-    @media (max-width: 1080px) { .ama-steps { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 980px) { .ama-grid, .ama-ref-grid { grid-template-columns: 1fr; } }
+    /* MODAL EDITOR FLOTANTE (101 Y 102) */
+    .rg-ed-backdrop { position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020; }
+    .rg-ed-backdrop.open { display: flex; }
+    .rg-ed-modal { width: 100%; max-width: 820px; max-height: 92vh; overflow-y: auto; background: #fff; color: var(--oasis-text); border-radius: 18px; border-top: 5px solid var(--oasis-burgundy); padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left; }
+    .rg-ed-close { position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .rg-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .rg-ed-field label { font-size: 0.74rem; font-weight: 700; color: var(--oasis-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .rg-ed-field input, .rg-ed-field textarea { width: 100%; padding: 8px 11px; border-radius: 10px; border: 1px solid #d1d5db; background: #fff; font-size: 0.88rem; color: var(--oasis-text); outline: none; font-family: inherit; }
+    .rg-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+
+    #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
+      background: #0d6355 !important; border: 1.5px solid #094a40 !important;
+      color: #ffffff !important; opacity: 1 !important; visibility: visible !important;
+    }
+    #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
+
+    @media (max-width: 980px) { .rumbo-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div id="oasis-header-slot"></div>
 
-  <div class="oasis-ama-wrap">
-    <section class="oasis-ama-hero">
-      <div class="oasis-ama-badge">Entorno académico • Sin relación con Amadeus ni Sabre</div>
-      <h1>Terminal Estilo Amadeus + Impresión de Tickets</h1>
-      <p>Simulador educativo completo para Gestión de Viajes y Turismo: disponibilidad dinámica, cupos reales por clase, armado y validación de PNR, cotización <code>FXP</code>, emisión <code>TTP</code> e impresión de boleto electrónico de práctica (<code>IEP</code> / <code>IBP</code>).</p>
+  <div class="rumbo-gds-wrap" id="rumbo-root">
+    <section class="rumbo-hero">
+      <div class="rumbo-badge" id="rg-badge">CEFTA • OASIS</div>
+      <h1 id="rg-title">Rumbo GDS</h1>
+      <p id="rg-lead">Reservá, cotizá y emití como en una agencia de viajes · Simulador educativo de CEFTA.</p>
     </section>
 
-    <div class="oasis-wave-divider" aria-hidden="true">
+    <div class="rumbo-wave" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
       </svg>
     </div>
 
-    <section class="oasis-ama-content">
-      <div class="ama-guide-banner">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-          <h2>Cómo usar este simulador (usá flechas ↑/↓ para repetir comandos)</h2>
-          <button type="button" class="ama-btn green" id="btn-demo-flow">Probar ejemplo completo + Ticket</button>
-        </div>
-        <div class="ama-steps">
-          <div class="ama-step"><strong>1. Firmarte</strong>Entrá en entrenamiento.<code>JJ2001SC/SU</code></div>
-          <div class="ama-step"><strong>2. Disponibilidad</strong>Ruta y fecha real.<code>AN15MARCORMAD</code></div>
-          <div class="ama-step"><strong>3. Vender</strong>Descuenta cupo.<code>SS1Y1</code></div>
-          <div class="ama-step"><strong>4. PNR obligatorio</strong>Nombre, AP, TK, RF.<code>NM1PEREZ/JUAN</code></div>
-          <div class="ama-step"><strong>5. Cerrar y cotizar</strong>RLOC + tarifa/tasas.<code>ER</code> · <code>FXP</code></div>
-          <div class="ama-step"><strong>6. Emitir/Imprimir</strong>Boleto imprimible.<code>TTP</code> · <code>IEP</code></div>
-        </div>
-      </div>
-
-      <div class="ama-topbar">
+    <section class="rumbo-content">
+      <div class="rumbo-topbar">
         <div>
           <strong>Office ID:</strong> <span id="ama-office">CORXB26ES</span> ·
           <strong>Sign:</strong> <span id="ama-sign">NO FIRMADO</span> ·
           <strong>Modo:</strong> <span id="ama-mode">-</span>
         </div>
-        <div class="ama-areas" id="ama-areas"></div>
+        <div class="rumbo-areas" id="ama-areas"></div>
       </div>
 
-      <div class="ama-grid">
-        <div class="ama-card burgundy">
-          <div class="ama-screen" id="ama-screen"></div>
-          <form class="ama-cmd-row" id="ama-cmd-form">
+      <div class="rumbo-grid">
+        <div class="rumbo-card burgundy">
+          <div class="rumbo-screen" id="ama-screen"></div>
+          <form class="rumbo-cmd-row" id="ama-cmd-form">
             <input type="text" id="ama-cmd-input" placeholder="Ej: JJ2001SC/SU | AN15MARCORMAD | SS1Y1 | FXP | TTP | IEP" autocomplete="off">
-            <button type="submit" class="ama-btn primary">Enter</button>
+            <button type="submit" class="rumbo-btn primary">Enter</button>
           </form>
-          <div class="ama-quick" id="ama-quick"></div>
+          <div class="rumbo-quick" id="ama-quick"></div>
         </div>
 
-        <aside class="ama-card">
+        <aside class="rumbo-card">
           <h3 style="margin:0 0 8px; color:var(--oasis-green-dark);">Estado PNR (Área <span id="ama-cur-area">A</span>)</h3>
-          <div class="ama-pnr-meta" id="ama-pnr-summary">Sin PNR activo.</div>
-          <div class="ama-quote" id="ama-quote-box">Tarifa base: USD 0 · Impuestos (28% sim.): USD 0 · <strong>Total: USD 0</strong></div>
+          <div class="rumbo-pnr-meta" id="ama-pnr-summary">Sin PNR activo.</div>
+          <div class="rumbo-quote" id="ama-quote-box">Tarifa base: USD 0 · Impuestos (28% sim.): USD 0 · <strong>Total: USD 0</strong></div>
 
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-            <button type="button" class="ama-btn green" id="btn-er">ER (Cerrar)</button>
-            <button type="button" class="ama-btn primary" id="btn-ttp">TTP (Emitir Ticket)</button>
-            <button type="button" class="ama-btn ghost" id="btn-iep">IEP (Ver / Imprimir)</button>
-            <button type="button" class="ama-btn ghost" id="btn-ig">IG</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="rumbo-btn green" id="btn-er">ER (Cerrar)</button>
+            <button type="button" class="rumbo-btn primary" id="btn-ttp">TTP (Emitir Ticket)</button>
+            <button type="button" class="rumbo-btn ghost" id="btn-iep">IEP (Ver / Imprimir)</button>
+            <button type="button" class="rumbo-btn ghost" id="btn-ig">IG</button>
           </div>
-          <strong style="font-size:0.81rem;">Historia del PNR (RH)</strong>
-          <div class="ama-history" id="ama-history">Sin movimientos.</div>
         </aside>
       </div>
 
-      <div class="ama-ref-grid">
-        <div class="ama-ref-card">
-          <strong>Impresión y emisión</strong><br>
-          <code>FXP</code> cotizar · <code>TTP</code> emitir boleto simulado · <code>IEP</code> itinerario extendido imprimible · <code>IBP</code> itinerario básico · <code>WRA/RT</code> vista impresión PNR.
+      <!-- GUÍA PASO A PASO -->
+      <article class="rumbo-guide" id="rg-guide">
+        <h2 id="rg-guide-title">Rumbo GDS: guía paso a paso</h2>
+        <p id="rg-guide-sub"><strong>Material para estudiantes de Gestión de Viajes y Turismo.</strong> Simulador educativo.</p>
+
+        <h3>Antes de empezar</h3>
+        <ul>
+          <li>Escribí cada comando en la terminal y presioná <strong>Enter</strong> (o usá las flechas ↑/↓ para repetir).</li>
+          <li>Las fechas van con día y mes en inglés: <code>15MAR</code>, <code>20APR</code>, <code>05AUG</code>, <code>24DEC</code>.</li>
+          <li>Las ciudades van con código de tres letras: <code>COR</code> (Córdoba), <code>BUE</code> (Buenos Aires), <code>MAD</code> (Madrid), <code>MIA</code> (Miami).</li>
+          <li>En los nombres no se usan acentos ni apóstrofes, y la Ñ se escribe como <code>N</code>.</li>
+        </ul>
+
+        <h3>Caso de práctica</h3>
+        <p>Un pasajero, <strong>Juan Pérez</strong>, quiere volar de Córdoba a Madrid el 15 de marzo en clase económica.</p>
+
+        <div class="rumbo-step-box">
+          <strong>Paso 1: firmarte</strong>
+          <code>JJ2001SC/SU</code> — Ingresás en modo entrenamiento.
         </div>
-        <div class="ama-ref-card">
-          <strong>Rutas cargadas (dinámicas)</strong><br>
-          <code>CORMAD</code> · <code>CORAEP</code> · <code>CORLIM</code> · <code>CORGRU</code> · <code>BUEMIA</code> · <code>BUECDG</code>. Usá <code>AN15MARCORMAD</code> o filtrá aerolínea <code>/AIB</code>.
+
+        <div class="rumbo-step-box">
+          <strong>Paso 2: buscar disponibilidad</strong>
+          <code>AN15MARCORMAD</code> — <code>AN</code> pide disponibilidad, <code>15MAR</code> es la fecha, <code>COR</code> el origen y <code>MAD</code> el destino. Cada vuelo aparece con un número de línea y sus clases. El número junto a cada clase indica los asientos disponibles: <code>Y4</code> significa cuatro lugares en clase Y, y <code>9</code> significa nueve o más.
         </div>
-        <div class="ama-ref-card">
-          <strong>Ayuda rápida</strong><br>
-          <code>HE</code> índice · <code>HE/</code> último comando · <code>HEPNR</code> · <code>DANMADRID</code> · <code>DNAIB</code> · <code>QT</code> colas · <code>XE1</code> cancelar · <code>RTXXXXXX</code> recuperar.
+
+        <div class="rumbo-step-box">
+          <strong>Paso 3: vender el asiento</strong>
+          <code>SS1Y1</code> — <code>SS</code> vende, el primer <code>1</code> es la cantidad de asientos, <code>Y</code> la clase y el último <code>1</code> la línea del vuelo elegido.
         </div>
-      </div>
+
+        <div class="rumbo-step-box">
+          <strong>Paso 4: completar el PNR</strong>
+          El PNR es la ficha de la reserva. Además del itinerario del paso 3, necesita estos cuatro datos:
+          <table class="rumbo-guide-table">
+            <thead>
+              <tr><th>Dato</th><th>Comando</th><th>Qué carga</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nombre</td><td><code>NM1PEREZ/JUAN MR</code></td><td>Apellido, nombre y tratamiento</td></tr>
+              <tr><td>Contacto</td><td><code>AP 3515550000</code></td><td>Teléfono</td></tr>
+              <tr><td>Ticket</td><td><code>TKOK</code></td><td>Elemento de emisión</td></tr>
+              <tr><td>Recibido de</td><td><code>RF PROFE</code></td><td>Quién pidió o hizo la reserva</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rumbo-step-box">
+          <strong>Paso 5: cerrar la reserva</strong>
+          <code>ER</code> — Graba el PNR, lo vuelve a mostrar y genera el localizador, un código de seis caracteres. Anotalo. Si el sistema lo rechaza, revisá qué dato falta.
+        </div>
+
+        <div class="rumbo-step-box">
+          <strong>Paso 6: cotizar</strong>
+          <code>FXP</code> — Muestra la tarifa, los impuestos y el total.
+        </div>
+
+        <div class="rumbo-step-box">
+          <strong>Paso 7: emitir</strong>
+          <code>TTP</code> — Genera el boleto de práctica.
+        </div>
+
+        <div class="rumbo-step-box">
+          <strong>Paso 8: imprimir el itinerario</strong>
+          <code>IEP</code> imprime el itinerario extendido y <code>IBP</code> el básico.
+        </div>
+
+        <h3>Comandos para revisar o corregir</h3>
+        <table class="rumbo-guide-table">
+          <thead>
+            <tr><th>Comando</th><th>Para qué sirve</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>HELP</code></td><td>Ver los comandos del simulador</td></tr>
+            <tr><td><code>RT</code> seguido del localizador</td><td>Recuperar una reserva</td></tr>
+            <tr><td><code>XE</code> seguido de un número</td><td>Cancelar ese elemento</td></tr>
+          </tbody>
+        </table>
+        <p>Después de una corrección, volvé a cargar <code>RF</code> y cerrá con <code>ER</code>.</p>
+      </article>
     </section>
   </div>
 
@@ -177,11 +240,30 @@
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
         <h3 style="margin:0;">Vista previa de boleto / itinerario</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="ama-btn ghost" id="tkt-tab-btn">Abrir en pestaña</button>
-          <button type="button" class="ama-btn green" id="tkt-print-btn">Imprimir / Guardar PDF</button>
+          <button type="button" class="rumbo-btn ghost" id="tkt-tab-btn">Abrir en pestaña</button>
+          <button type="button" class="rumbo-btn green" id="tkt-print-btn">Imprimir / Guardar PDF</button>
         </div>
       </div>
       <div class="tkt-paper" id="tkt-paper"></div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITOR FLOTANTE (101 Y 102) -->
+  <div class="rg-ed-backdrop" id="rg-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="rg-ed-heading">
+    <div class="rg-ed-modal">
+      <button type="button" class="rg-ed-close" id="rg-ed-close" aria-label="Cerrar editor">×</button>
+      <h3 id="rg-ed-heading" style="margin:0 0 12px; font-size:1.3rem; font-weight:800;">Editor — Rumbo GDS</h3>
+
+      <div class="rg-ed-field"><label for="ed-badge">Badge superior</label><input id="ed-badge" type="text"></div>
+      <div class="rg-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text"></div>
+      <div class="rg-ed-field"><label for="ed-lead">Encabezado / descripción</label><textarea id="ed-lead" rows="2"></textarea></div>
+      <div class="rg-ed-field"><label for="ed-guide-title">Título de la guía</label><input id="ed-guide-title" type="text"></div>
+      <div class="rg-ed-field"><label for="ed-quick">Comandos rápidos (separados por coma)</label><input id="ed-quick" type="text"></div>
+
+      <div style="display:flex; gap:10px; margin-top:14px;">
+        <button type="button" class="rumbo-btn green" id="rg-save-btn">Guardar cambios en Redis</button>
+      </div>
+      <div class="rg-ed-msg" id="rg-ed-msg" role="status" aria-live="polite"></div>
     </div>
   </div>
 
@@ -189,9 +271,20 @@
   <script src="layout.js"></script>
   <script>
     (function () {
+      const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
+      const EXEC_SET = new Set([101, 102]);
       const AREAS = ["A", "B", "C", "D", "E", "F"];
-      const STORAGE_KEY = "oasis_amadeus_sim_full_v1";
+      const STORAGE_KEY = "oasis_rumbo_gds_v1";
       const TAX_RATE = 0.28;
+
+      const DEFAULT_META = {
+        badge: "CEFTA • OASIS",
+        title: "Rumbo GDS",
+        lead: "Reservá, cotizá y emití como en una agencia de viajes · Simulador educativo de CEFTA.",
+        guideTitle: "Rumbo GDS: guía paso a paso",
+        quick: ["JJ2001SC/SU", "AN15MARCORMAD", "SS1Y1", "NM1PEREZ/JUAN MR", "AP 3515550000", "TKOK", "RF PROFE", "ER", "FXP", "TTP", "IEP", "IBP", "HELP"]
+      };
+      let meta = { ...DEFAULT_META };
 
       const DICT = {
         cities: { MADRID: "MAD", MIAMI: "MIA", BUENOSAIRES: "BUE", CORDOBA: "COR", LIMA: "LIM", PARIS: "CDG", SAOPAULO: "GRU", ROMA: "FCO", TOKIO: "HND" },
@@ -221,7 +314,6 @@
         queues: { "2": ["KL-CONF-01"], "3": ["OP-PASAPORTE"] },
         lastAvail: [],
         lastDate: "15MAR",
-        lastCmd: "HE",
         cmdHistory: [],
         cmdIdx: -1
       };
@@ -232,6 +324,16 @@
       function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sim)); } catch (_) {} }
       function cur() { return sim.areas[sim.activeArea]; }
       function randRloc() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; return Array.from({ length: 6 }, () => c[Math.floor(Math.random() * c.length)]).join(""); }
+
+      function applyMeta() {
+        document.getElementById("rg-badge").textContent = meta.badge || "";
+        document.getElementById("rg-title").textContent = meta.title || "Rumbo GDS";
+        document.getElementById("rg-lead").textContent = meta.lead || "";
+        document.getElementById("rg-guide-title").textContent = meta.guideTitle || "Rumbo GDS: guía paso a paso";
+        const quickList = Array.isArray(meta.quick) && meta.quick.length ? meta.quick : DEFAULT_META.quick;
+        document.getElementById("ama-quick").innerHTML = quickList.map(c => `<button type="button" class="rumbo-chip" data-q="${c}">${c}</button>`).join("");
+        document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => exec(b.dataset.q)));
+      }
 
       function calcQuote(d) {
         const base = d.segs.reduce((a, s) => a + s.baseUsd * s.pax, 0);
@@ -245,7 +347,7 @@
         document.getElementById("ama-sign").textContent = a.signedIn ? a.sign : "NO FIRMADO";
         document.getElementById("ama-mode").textContent = a.signedIn ? a.mode : "-";
         document.getElementById("ama-cur-area").textContent = sim.activeArea;
-        document.getElementById("ama-areas").innerHTML = AREAS.map(k => `<button type="button" class="ama-area-pill ${k === sim.activeArea ? "active" : ""}" data-area="${k}">${k} ${sim.areas[k].signedIn ? "●" : "○"}</button>`).join("");
+        document.getElementById("ama-areas").innerHTML = AREAS.map(k => `<button type="button" class="rumbo-area-pill ${k === sim.activeArea ? "active" : ""}" data-area="${k}">${k} ${sim.areas[k].signedIn ? "●" : "○"}</button>`).join("");
         document.querySelectorAll("[data-area]").forEach(b => b.addEventListener("click", () => { sim.activeArea = b.dataset.area; renderTopbar(); renderPnrPanel(); }));
       }
 
@@ -261,7 +363,6 @@
           <div><strong>SSR/OSI/RM:</strong> ${[...d.ssr, ...d.osi, ...d.rm].join(" | ") || "—"}</div>
         `;
         document.getElementById("ama-quote-box").innerHTML = `Tarifa base: USD ${q.base} · Impuestos (28% sim.): USD ${q.tax} · <strong>Total: USD ${q.total}</strong>`;
-        document.getElementById("ama-history").innerHTML = d.history.length ? d.history.map((h, i) => `<div>${i + 1}. ${h}</div>`).join("") : "Sin movimientos.";
       }
 
       function openTicketModal(mode) {
@@ -324,7 +425,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Boleto Electrónico — CEFTA • OASIS</title>
+  <title>Boleto Electrónico — Rumbo GDS</title>
   <style>
     @page { size: A4 portrait; margin: 14mm; }
     * { box-sizing: border-box; }
@@ -357,25 +458,17 @@
         const paper = document.getElementById("tkt-paper");
         if (!paper) return;
         const html = buildTicketHtml(paper.innerHTML);
-
         const win = window.open("", "_blank", "width=860,height=700");
         if (win && win.document) {
-          win.document.open();
-          win.document.write(html);
-          win.document.close();
-          win.focus();
+          win.document.open(); win.document.write(html); win.document.close(); win.focus();
           setTimeout(() => { win.print(); win.close(); }, 250);
           return;
         }
-
         const frame = document.createElement("iframe");
         frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
         document.body.appendChild(frame);
         const doc = frame.contentWindow.document;
-        doc.open();
-        doc.write(html);
-        doc.close();
-        frame.contentWindow.focus();
+        doc.open(); doc.write(html); doc.close(); frame.contentWindow.focus();
         setTimeout(() => { frame.contentWindow.print(); setTimeout(() => frame.remove(), 500); }, 250);
       }
 
@@ -423,28 +516,24 @@
 
         if (!cur().signedIn) { print("SEC Firmate primero con JJ2001SC/SU"); return; }
 
-        if (cmd === "HE" || cmd === "HE/") { print("Comandos: AN15MARCORMAD | SS1Y1 | NM1PEREZ/JUAN | AP 3515550000 | TKOK | RF ALU | ER | FXP | TTP | IEP | IBP | WRA/RT | RH | QT"); return; }
+        if (cmd === "HELP" || cmd === "HE" || cmd === "HE/") {
+          print("Comandos: JJ2001SC/SU | AN15MARCORMAD | SS1Y1 | NM1PEREZ/JUAN MR | AP 3515550000 | TKOK | RF PROFE | ER | FXP | TTP | IEP | IBP | RT<RLOC> | XE1 | IG");
+          return;
+        }
         if (cmd.startsWith("DAN")) { const k = cmd.slice(3).replace(/[^A-Z]/g, ""); print(`CITY ${k} = ${DICT.cities[k] || "XXX"}`); return; }
         if (cmd.startsWith("DNA")) { const k = cmd.slice(3); print(`AIRLINE ${k} = ${DICT.airlines[k] || "XX"}`); return; }
 
         const anM = cmd.match(/^(AN|SN|TN)([0-9]{2}[A-Z]{3})?([A-Z]{3})([A-Z]{3})(?:\/A([A-Z]{2}))?/);
         if (anM) {
-          const kind = anM[1];
-          const date = anM[2] || "15MAR";
-          const from = anM[3], to = anM[4], alFilter = anM[5] || "";
+          const kind = anM[1], date = anM[2] || "15MAR", from = anM[3], to = anM[4], alFilter = anM[5] || "";
           sim.lastDate = date;
           const matches = FLIGHT_DB.filter(f => f.from === from && f.to === to && (!alFilter || f.al === alFilter));
           sim.lastAvail = matches.length ? matches : FLIGHT_DB.slice(0, 3);
-          print(`** AMADEUS ${kind} ** ${from}${to}  ${date}`);
+          print(`** RUMBO ${kind} ** ${from}${to}  ${date}`);
           sim.lastAvail.forEach((f, idx) => {
             const clsStr = Object.entries(f.seats).map(([c, n]) => `${c}${n > 0 ? n : "C"}`).join(" ");
             print(`${idx + 1}  ${f.al} ${f.flt}  ${clsStr}  ${f.from} ${f.dep} ${f.to} ${f.arr}  ${f.eqp}  USD${f.baseUsd}`);
           });
-          return;
-        }
-        if (/^DO[1-9]$/.test(cmd)) {
-          const f = sim.lastAvail[Number(cmd[2]) - 1] || FLIGHT_DB[0];
-          print(`FLIFO ${f.al}${f.flt} ${f.from}-${f.to} DEP ${f.dep} ARR ${f.arr} EQP ${f.eqp} ${f.stops}`);
           return;
         }
 
@@ -462,12 +551,12 @@
           renderPnrPanel(); persist(); return;
         }
         if (cmd.startsWith("NM")) { d.pax.push(cmd.slice(2)); d.history.push(cmd); print(`NM OK: ${cmd.slice(2)}`); renderPnrPanel(); persist(); return; }
-        if (cmd.startsWith("AP")) { d.ap.push(cmd.slice(2).trim()); d.history.push(cmd); print(`AP OK`); renderPnrPanel(); persist(); return; }
+        if (cmd.startsWith("AP")) { d.ap.push(cmd.slice(2).trim()); d.history.push(cmd); print("AP OK"); renderPnrPanel(); persist(); return; }
         if (/^TK(OK|TL|XL)/.test(cmd)) { d.tk = cmd; d.history.push(cmd); print(`TK OK: ${cmd}`); renderPnrPanel(); persist(); return; }
-        if (cmd.startsWith("RF")) { d.rf = cmd.slice(2).trim() || "ALU"; d.history.push(cmd); print(`RF OK: ${d.rf}`); renderPnrPanel(); persist(); return; }
-        if (cmd.startsWith("SR")) { d.ssr.push(cmd); d.history.push(cmd); print(`SSR OK`); renderPnrPanel(); persist(); return; }
-        if (cmd.startsWith("OS")) { d.osi.push(cmd); d.history.push(cmd); print(`OSI OK`); renderPnrPanel(); persist(); return; }
-        if (cmd.startsWith("RM") || cmd.startsWith("RC") || cmd.startsWith("RIR")) { d.rm.push(cmd); d.history.push(cmd); print(`REMARK OK`); renderPnrPanel(); persist(); return; }
+        if (cmd.startsWith("RF")) { d.rf = cmd.slice(2).trim() || "PROFE"; d.history.push(cmd); print(`RF OK: ${d.rf}`); renderPnrPanel(); persist(); return; }
+        if (cmd.startsWith("SR")) { d.ssr.push(cmd); d.history.push(cmd); print("SSR OK"); renderPnrPanel(); persist(); return; }
+        if (cmd.startsWith("OS")) { d.osi.push(cmd); d.history.push(cmd); print("OSI OK"); renderPnrPanel(); persist(); return; }
+        if (cmd.startsWith("RM") || cmd.startsWith("RC") || cmd.startsWith("RIR")) { d.rm.push(cmd); d.history.push(cmd); print("REMARK OK"); renderPnrPanel(); persist(); return; }
         if (cmd === "ER") { closePnr(true); return; }
         if (cmd === "ET") { closePnr(false); return; }
         if (cmd === "IG") { cur().draft = emptyDraft(); renderPnrPanel(); print("IGNORED"); return; }
@@ -497,34 +586,19 @@
           else print("NO PNR FOUND");
           return;
         }
-        if (cmd.startsWith("RH")) { print("HISTORIA:\n" + (d.history.join("\n") || "VACIA")); return; }
-        if (cmd === "QT" || cmd === "QTQ") { print("QUEUES: " + Object.entries(sim.queues).map(([q, a]) => `Q${q}(${a.length})`).join("  ")); return; }
-        print("ERR Comando no reconocido. Probá HE.");
+        print("ERR Comando no reconocido. Probá HELP.");
       }
-
-      const QUICK = ["JJ2001SC/SU", "AN15MARCORMAD", "SS1Y1", "NM1PEREZ/JUAN", "AP 3515550000", "TKOK", "RF ALU", "ER", "FXP", "TTP", "IEP", "IBP"];
-      document.getElementById("ama-quick").innerHTML = QUICK.map(c => `<button type="button" class="ama-chip" data-q="${c}">${c}</button>`).join("");
-      document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => exec(b.dataset.q)));
 
       const cmdInput = document.getElementById("ama-cmd-input");
       cmdInput.addEventListener("keydown", e => {
         if (e.key === "ArrowUp" && sim.cmdHistory.length) {
-          e.preventDefault();
-          sim.cmdIdx = Math.max(0, sim.cmdIdx - 1);
-          cmdInput.value = sim.cmdHistory[sim.cmdIdx] || "";
+          e.preventDefault(); sim.cmdIdx = Math.max(0, sim.cmdIdx - 1); cmdInput.value = sim.cmdHistory[sim.cmdIdx] || "";
         } else if (e.key === "ArrowDown" && sim.cmdHistory.length) {
-          e.preventDefault();
-          sim.cmdIdx = Math.min(sim.cmdHistory.length, sim.cmdIdx + 1);
-          cmdInput.value = sim.cmdHistory[sim.cmdIdx] || "";
+          e.preventDefault(); sim.cmdIdx = Math.min(sim.cmdHistory.length, sim.cmdIdx + 1); cmdInput.value = sim.cmdHistory[sim.cmdIdx] || "";
         }
       });
 
-      document.getElementById("ama-cmd-form").addEventListener("submit", e => {
-        e.preventDefault();
-        exec(cmdInput.value);
-        cmdInput.value = "";
-      });
-
+      document.getElementById("ama-cmd-form").addEventListener("submit", e => { e.preventDefault(); exec(cmdInput.value); cmdInput.value = ""; });
       document.getElementById("btn-er").addEventListener("click", () => exec("ER"));
       document.getElementById("btn-ttp").addEventListener("click", () => exec("TTP"));
       document.getElementById("btn-iep").addEventListener("click", () => exec("IEP"));
@@ -533,15 +607,115 @@
       document.getElementById("tkt-print-btn").addEventListener("click", printTicket);
       document.getElementById("tkt-tab-btn").addEventListener("click", openTicketInTab);
 
-      document.getElementById("btn-demo-flow").addEventListener("click", () => {
-        ["JJ2001SC/SU", "AN15MARCORMAD", "SS1Y1", "NM1PEREZ/JUAN", "AP 3515550000", "TKOK", "RF ALU", "ER", "FXP", "TTP", "IEP"].forEach((c, i) => {
-          setTimeout(() => exec(c), i * 140);
-        });
+      // Carga remota Redis
+      fetch(`${API_URL}?module=rumbo&_ts=${Date.now()}`, { cache: "no-store" })
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.ok && d.data && typeof d.data === "object") {
+            meta = { ...meta, ...d.data };
+            applyMeta();
+          }
+        })
+        .catch(() => {});
+
+      // --- EDITOR FLOTANTE (101 Y 102) ---
+      const edBackdrop = document.getElementById("rg-editor-backdrop");
+      const edMsg = document.getElementById("rg-ed-msg");
+
+      function getAuth() {
+        const s = window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
+        const id = Number(s?.member?.id || 0);
+        const pin = String(s?.pin || "");
+        return { ok: EXEC_SET.has(id) && Boolean(pin), memberId: id, pin };
+      }
+
+      function openEditor() {
+        const auth = getAuth();
+        if (!auth.ok) {
+          if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
+          return;
+        }
+        edMsg.textContent = "";
+        document.getElementById("ed-badge").value = meta.badge || "";
+        document.getElementById("ed-title").value = meta.title || "";
+        document.getElementById("ed-lead").value = meta.lead || "";
+        document.getElementById("ed-guide-title").value = meta.guideTitle || "";
+        document.getElementById("ed-quick").value = (meta.quick || DEFAULT_META.quick).join(", ");
+        edBackdrop.classList.add("open");
+      }
+
+      document.getElementById("rg-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
+      edBackdrop.addEventListener("click", e => { if (e.target === edBackdrop) edBackdrop.classList.remove("open"); });
+
+      document.getElementById("rg-save-btn").addEventListener("click", async e => {
+        const auth = getAuth();
+        if (!auth.ok) return;
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        edMsg.style.color = "#374151";
+        edMsg.textContent = "Guardando en Redis...";
+
+        const nextData = {
+          badge: document.getElementById("ed-badge").value.trim(),
+          title: document.getElementById("ed-title").value.trim(),
+          lead: document.getElementById("ed-lead").value.trim(),
+          guideTitle: document.getElementById("ed-guide-title").value.trim(),
+          quick: document.getElementById("ed-quick").value.split(",").map(s => s.trim().toUpperCase()).filter(Boolean)
+        };
+
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "save_rumbo", memberId: auth.memberId, pin: auth.pin, data: nextData })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) {
+            edMsg.style.color = "#b91c1c";
+            edMsg.textContent = json.error || "Error al guardar.";
+            return;
+          }
+          meta = { ...meta, ...(json.data || nextData) };
+          applyMeta();
+          edMsg.style.color = "#0d6355";
+          edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
+        } catch (_) {
+          edMsg.style.color = "#b91c1c";
+          edMsg.textContent = "Error de red al guardar en Redis.";
+        } finally {
+          btn.disabled = false;
+        }
       });
 
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
+      });
+
+      window.OASIS_RUMBO_EDITOR = { open: openEditor };
+      window.addEventListener("oasis:open-rumbo-editor", openEditor);
+
+      function ensureEditButton(session) {
+        const btn = document.getElementById("oh-btn-edit-page");
+        if (!btn) return;
+        const s = session !== undefined ? session : (window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null);
+        const id = Number(s?.member?.id || 0);
+        btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
+        if (!btn.dataset.rgBound) {
+          btn.dataset.rgBound = "1";
+          btn.addEventListener("click", openEditor);
+        }
+      }
+
+      if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+        window.oasisCD.onSessionChange(ensureEditButton);
+      } else {
+        window.addEventListener("oasis:session-change", e => ensureEditButton(e.detail));
+        window.addEventListener("load", () => ensureEditButton());
+      }
+
+      applyMeta();
       renderTopbar();
       renderPnrPanel();
-      print("OASIS-AMA listo. Probá 'Probar ejemplo completo + Ticket' para ver todo el flujo hasta la impresión.");
     })();
   </script>
 </body>
