@@ -247,7 +247,7 @@
   }
   .oasis-cd-vote-cap span.ext { color: var(--oasis-green); font-weight: 800; white-space: nowrap; }
 
-  /* LIBRO DE ACTAS VINCULADO EN VIVO (MISMO ESTILO QUE ASAMBLEAS) */
+  /* LIBRO DE ACTAS VINCULADO EN VIVO */
   .oasis-cd-actas-live-box {
     margin-top: 28px; background: #ffffff; border: 1px solid var(--oasis-border);
     border-top: 4px solid var(--oasis-green); border-radius: 18px; padding: 22px 24px;
@@ -262,15 +262,15 @@
     padding: 5px 11px; border-radius: 999px; background: #eaf4f2; color: var(--oasis-green-dark);
   }
   .oasis-cd-actas-chip.live { background: #fdf2f3; color: var(--oasis-burgundy); border: 1px solid #f4d0d4; }
-  .oasis-cd-actas-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .oasis-cd-actas-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
   .oasis-cd-acta-item {
     border: 1px solid var(--oasis-border); border-radius: 12px; padding: 14px 16px; background: var(--oasis-soft);
   }
   .oasis-cd-acta-item strong { display: block; font-size: 0.96rem; color: var(--oasis-text); margin-bottom: 4px; }
   .oasis-cd-acta-item small { display: block; font-size: 0.75rem; color: var(--oasis-muted); margin-bottom: 6px; font-weight: 700; }
-  .oasis-cd-acta-item p { margin: 0 0 8px 0; font-size: 0.85rem; color: var(--oasis-muted); line-height: 1.45; }
+  .oasis-cd-acta-item p { margin: 0; font-size: 0.85rem; color: var(--oasis-text); line-height: 1.55; white-space: pre-line; }
 
-  /* MODAL EDITOR CD (SOLO 101 Y 102) */
+  /* MODAL EDITOR CD (SOLO 101 Y 102 — DESDE EL LÁPIZ DEL LAYOUT) */
   .oasis-cd-ed-backdrop {
     position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 18px; z-index: 10020;
@@ -469,15 +469,16 @@
         <div class="oasis-cd-actas-meta">
           <div>
             <span class="oasis-cd-sec-eyebrow" style="margin-bottom:2px;">Vinculación en vivo</span>
-            <h3 style="margin:0; font-size:1.2rem; font-weight:800; color:var(--oasis-green-dark);">Actas de Comisión Directiva (Secretaría de Actas)</h3>
+            <h3 style="margin:0; font-size:1.2rem; font-weight:800; color:var(--oasis-green-dark);">Actas de Comisión Directiva</h3>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <span class="oasis-cd-actas-chip" id="vcd-libro-folio">Folio: —</span>
             <span class="oasis-cd-actas-chip" id="vcd-libro-sesion">Sincronizando...</span>
-            <button type="button" class="oasis-cd-tool-btn" style="color:#1c1e21; background:#f1f5f9; border-color:#cbd5e1;" id="vcd-actas-retry">↻ Reintentar</button>
+            <button type="button" class="oasis-cd-tool-btn" style="color:#1c1e21; background:#f1f5f9; border-color:#cbd5e1;" id="vcd-actas-retry">↻ Actualizar</button>
+            <a class="oasis-cd-tool-btn" style="color:#073b33; background:#eaf4f2; border-color:#bfe3dc;" href="actas.html">Ver todas en Actas →</a>
           </div>
         </div>
-        <p id="vcd-libro-temario" style="margin:0 0 14px 0; font-size:0.88rem; color:var(--oasis-muted);">Sincronizado con el Libro de Actas oficial.</p>
+        <p id="vcd-libro-temario" style="display:none; margin:0 0 14px 0; font-size:0.88rem; color:var(--oasis-muted);"></p>
         <div class="oasis-cd-actas-list" id="vcd-actas-list"></div>
       </div>
     </div>
@@ -502,7 +503,7 @@
   </div>
 </div>
 
-<!-- MODAL EDITOR COMPLETO CD (SOLO 101 Y 102 — SE ABRE DESDE EL LÁPIZ DEL LAYOUT) -->
+<!-- MODAL EDITOR COMPLETO CD (SOLO 101 Y 102 — DESDE EL LÁPIZ DEL LAYOUT) -->
 <div class="oasis-cd-ed-backdrop" id="vcd-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="vcd-ed-title">
   <div class="oasis-cd-ed-modal">
     <button type="button" class="oasis-cd-ed-close" id="vcd-ed-close" aria-label="Cerrar editor">×</button>
@@ -642,7 +643,7 @@
 
     function formatFolio(raw) {
       const f = String(raw || "").trim();
-      if (!f) return "Sin folio";
+      if (!f) return "";
       return /^folios?\b/i.test(f) ? f : `Folio ${f}`;
     }
 
@@ -1082,7 +1083,7 @@
       renderCdPage();
     }
 
-    // --- VINCULACIÓN EN VIVO CON ACTAS (?module=actas) — ESTILO ASAMBLEAS GENERALES ---
+    // --- VINCULACIÓN EN VIVO CON ACTAS (?module=actas) ---
     async function loadActasLinked() {
       const folioEl = document.getElementById("vcd-libro-folio");
       const sesionEl = document.getElementById("vcd-libro-sesion");
@@ -1097,42 +1098,52 @@
         const allActas = Array.isArray(data.actas) ? data.actas : (Array.isArray(json?.actas) ? json.actas : []);
         const actas = allActas.filter(a => a.gestion === "Comisión Directiva");
 
-        folioEl.textContent = formatFolio(libro.folio);
+        const folioSource = libro.folio || (actas[0] && actas[0].folio) || "";
+        const formattedFolio = formatFolio(folioSource);
+        folioEl.style.display = formattedFolio ? "inline-flex" : "none";
+        folioEl.textContent = formattedFolio;
+
         if (libro.sesionActiva) {
+          sesionEl.style.display = "inline-flex";
           sesionEl.textContent = `Sesión activa${libro.sesionFecha ? ` · ${libro.sesionFecha}` : ""}`;
           sesionEl.className = "oasis-cd-actas-chip live";
         } else {
-          sesionEl.textContent = "Archivo sincronizado";
-          sesionEl.className = "oasis-cd-actas-chip";
+          sesionEl.style.display = "none";
         }
-        temarioEl.textContent = libro.sesionTemario
-          ? `Sincronizado con el Libro de Actas oficial • Temario: ${libro.sesionTemario}`
-          : "Sincronizado con el Libro de Actas oficial • Sin temario activo cargado.";
+
+        const temario = String(libro.sesionTemario || "").trim();
+        if (temario) {
+          temarioEl.style.display = "block";
+          temarioEl.textContent = `Temario activo: ${temario}`;
+        } else {
+          temarioEl.style.display = "none";
+          temarioEl.textContent = "";
+        }
 
         if (!actas.length) {
-          listEl.innerHTML = `<div class="oasis-cd-acta-item"><strong>Sin actas de Comisión Directiva aún</strong><p>Las actas cargadas como <em>Comisión Directiva</em> en Secretaría de Actas aparecerán acá automáticamente.</p></div>`;
+          listEl.innerHTML = `<div class="oasis-cd-acta-item"><strong>Sin actas de Comisión Directiva aún</strong><p>Las actas cargadas como Comisión Directiva en Actas aparecerán acá automáticamente.</p></div>`;
           return;
         }
         listEl.innerHTML = actas.map(a => {
-          const href = safeUrl(a.link);
-          const metaParts = [a.fecha, a.folio ? formatFolio(a.folio) : "", a.gestion || "Comisión Directiva"].filter(Boolean);
+          const metaParts = [a.fecha, formatFolio(a.folio), a.gestion || "Comisión Directiva"].filter(Boolean);
           return `
             <article class="oasis-cd-acta-item">
               <small>${esc(metaParts.join(" · "))}</small>
-              <strong>${esc(a.title || "Acta")}</strong>
+              <strong>${esc(a.title || "Acta de Comisión Directiva")}</strong>
               <p>${esc(a.body || "")}</p>
-              ${href ? `<a class="oasis-cd-card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Abrir acta ↗</a>` : ""}
             </article>`;
         }).join("");
       } catch (_) {
-        sesionEl.textContent = "No disponible";
-        temarioEl.textContent = "No se pudo sincronizar el Libro de Actas en este momento.";
-        listEl.innerHTML = `<div class="oasis-cd-acta-item"><strong>Error de conexión</strong><p>Verificá que la API esté activa y tocá Reintentar.</p></div>`;
+        sesionEl.style.display = "inline-flex";
+        sesionEl.className = "oasis-cd-actas-chip";
+        sesionEl.textContent = "Sin conexión";
+        temarioEl.style.display = "none";
+        listEl.innerHTML = `<div class="oasis-cd-acta-item"><strong>Error de conexión</strong><p>Verificá tu conexión y tocá Actualizar.</p></div>`;
       }
     }
     document.getElementById("vcd-actas-retry").addEventListener("click", loadActasLinked);
 
-    // --- EDITOR COMPLETO CD (SOLO 101 Y 102 — DESDE LÁPIZ DEL LAYOUT) ---
+    // --- EDITOR COMPLETO CD (SOLO 101 Y 102 — DESDE EL LÁPIZ DEL LAYOUT) ---
     const edBackdrop = document.getElementById("vcd-editor-backdrop");
     const edMsg = document.getElementById("vcd-ed-msg");
     const edColSelect = document.getElementById("vcd-ed-col");
@@ -1175,7 +1186,7 @@
       wrap.innerHTML = draftCards.map((c, i) => `
         <div class="oasis-cd-ed-item-card">
           <strong>${esc(c.title)}</strong> <span class="oasis-cd-tag-soon">${esc(c.tag || "Oficial")}</span>
-          <p style="margin:6px 0 0 0; font-size:0.84rem; color:#4b5563;">${esc(c.text || "")}</p>
+          <p style="margin:6px 0 0 0; font-size:0.84rem; color:#4b5563; white-space:pre-line;">${esc(c.text || "")}</p>
           <div class="oasis-cd-ed-item-actions">
             <button type="button" class="oasis-cd-ed-btn ghost" data-editcard="${i}">Editar</button>
             <button type="button" class="oasis-cd-ed-btn danger" data-delcard="${i}">Quitar</button>
@@ -1283,7 +1294,7 @@
       if (!auth.ok) return;
       if (btnEl) btnEl.disabled = true;
       edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando en Redis...";
+      edMsg.textContent = "Guardando en la nube...";
       try {
         const res = await fetch(API_URL, {
           method: "POST",
@@ -1307,7 +1318,7 @@
         edMsg.textContent = "¡Guardado y publicado en vivo!";
       } catch (_) {
         edMsg.style.color = "#b91c1c";
-        edMsg.textContent = "Error de red al guardar en Redis.";
+        edMsg.textContent = "Error de red al guardar en la nube.";
       } finally {
         if (btnEl) btnEl.disabled = false;
       }
