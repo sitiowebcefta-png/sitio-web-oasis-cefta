@@ -397,9 +397,10 @@
       padding: 9px 15px; border-radius: 9px; font-size: 0.84rem; font-weight: 800;
       line-height: 1; cursor: pointer; border: 1.5px solid transparent; text-decoration: none;
     }
+    .ofe-btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .ofe-btn-sm { padding: 7px 12px; font-size: 0.78rem; }
     .ofe-btn-save { background: #0d6355 !important; color: #ffffff !important; border-color: #094a40 !important; }
-    .ofe-btn-save:hover { background: #094a40 !important; }
+    .ofe-btn-save:hover:not(:disabled) { background: #094a40 !important; }
     .ofe-btn-sec { background: #e5e7eb !important; color: #111827 !important; border-color: #9ca3af !important; }
     .ofe-btn-del { background: #fee2e2 !important; color: #7f1d1d !important; border-color: #f87171 !important; }
 
@@ -461,6 +462,7 @@
       <div class="ofe-foot">
         <span class="ofe-status" id="ofe-status">Sincronizado</span>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-sync-now">↻ Sincronizar ahora</button>
           <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-reset">↺ Restaurar base</button>
           <button type="button" class="ofe-btn ofe-btn-sec ofe-btn-sm" id="ofe-close-btn">Cerrar</button>
           <button type="button" class="ofe-btn ofe-btn-save ofe-btn-sm" id="ofe-save">💾 Guardar cambios</button>
@@ -708,6 +710,7 @@
       const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
       const STORAGE_KEY = "oasis_inicio_v5";
       const BEC_STORAGE_KEY = "oasis_bec_steps_v1";
+      const POLL_MS = 30000;
 
       const ESTATUTO_ARTS = [
         { t: "T1", cap: "Título 1° • Capítulo Primero: Constitución", num: "Art. 1º", body: "Constitúyese el Centro de Estudiantes de la Facultad de Turismo y Ambiente (CEFTA) de la Universidad Provincial de Córdoba, con sede donde ésta establezca su domicilio. El CEFTA es único y representa a todos los estudiantes del establecimiento." },
@@ -778,6 +781,8 @@
       ];
 
       const DEFAULT_STATE = {
+        updatedAt: 0,
+        version: 0,
         hero: {
           logo: "https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png",
           badge: "CEFTA • Gestión OASIS 2026-2027",
@@ -882,24 +887,54 @@
         return fallback;
       }
 
+      function normalizePayload(incoming) {
+        if (!incoming || typeof incoming !== "object") return null;
+        if (incoming.data && typeof incoming.data === "object") {
+          return {
+            ...incoming.data,
+            updatedAt: Number(incoming.updatedAt ?? incoming.data.updatedAt ?? 0) || 0,
+            version: Number(incoming.version ?? incoming.data.version ?? 0) || 0
+          };
+        }
+        return incoming;
+      }
+
       function mergeState(base, incoming) {
         const out = JSON.parse(JSON.stringify(base));
-        if (!incoming || typeof incoming !== "object") return out;
-        if (incoming.hero) out.hero = { ...out.hero, ...incoming.hero };
-        if (incoming.alert) out.alert = { ...out.alert, ...incoming.alert };
-        if (Array.isArray(incoming.services) && incoming.services.length) out.services = incoming.services;
-        if (incoming.feria) out.feria = { ...out.feria, ...incoming.feria };
-        if (Array.isArray(incoming.formula) && incoming.formula.length) out.formula = incoming.formula;
-        if (Array.isArray(incoming.delegates) && incoming.delegates.length) out.delegates = incoming.delegates;
-        if (Array.isArray(incoming.secretarias) && incoming.secretarias.length) out.secretarias = incoming.secretarias;
-        if (Array.isArray(incoming.transparencia) && incoming.transparencia.length) out.transparencia = incoming.transparencia;
-        if (incoming.sections) out.sections = { ...out.sections, ...incoming.sections };
-        if (Array.isArray(incoming.becSteps) && incoming.becSteps.length) out.becSteps = incoming.becSteps;
-        if (incoming.contact) out.contact = { ...out.contact, ...incoming.contact };
+        const src = normalizePayload(incoming);
+        if (!src || typeof src !== "object") return out;
+        if (typeof src.updatedAt === "number") out.updatedAt = src.updatedAt;
+        if (typeof src.version === "number") out.version = src.version;
+        if (src.hero) out.hero = { ...out.hero, ...src.hero };
+        if (src.alert) out.alert = { ...out.alert, ...src.alert };
+        if (Array.isArray(src.services) && src.services.length) out.services = src.services;
+        if (src.feria) out.feria = { ...out.feria, ...src.feria };
+        if (Array.isArray(src.formula) && src.formula.length) out.formula = src.formula;
+        if (Array.isArray(src.delegates) && src.delegates.length) out.delegates = src.delegates;
+        if (Array.isArray(src.secretarias) && src.secretarias.length) out.secretarias = src.secretarias;
+        if (Array.isArray(src.transparencia) && src.transparencia.length) out.transparencia = src.transparencia;
+        if (src.sections) out.sections = { ...out.sections, ...src.sections };
+        if (Array.isArray(src.becSteps) && src.becSteps.length) out.becSteps = src.becSteps;
+        if (src.contact) out.contact = { ...out.contact, ...src.contact };
         return out;
       }
 
+      function applyPostRules(merged) {
+        const becSrv = merged.services.find(s => /BEC/i.test(s.title || ""));
+        if (becSrv && !becSrv.btnText2) {
+          becSrv.btnText2 = "Cómo tramitarlo (paso a paso)";
+          becSrv.btnUrl2 = "#bec";
+        }
+        const resCard = merged.transparencia.find(t => /resoluciones/i.test(t.title || ""));
+        if (resCard && resCard.btnUrl !== "votaciones-comision-directiva.html") {
+          resCard.btnUrl = "votaciones-comision-directiva.html";
+        }
+        return merged;
+      }
+
       let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      let isDirty = false;
+      let lastRemoteSig = "";
       let activeTab = "hero";
       let statuteTitulo = "todos";
       let becTab = "pasos";
@@ -910,7 +945,7 @@
       let tTimer;
       function showToast(msg) {
         toast.textContent = msg; toast.classList.add("show");
-        clearTimeout(tTimer); tTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+        clearTimeout(tTimer); tTimer = setTimeout(() => toast.classList.remove("show"), 2400);
       }
 
       const isEstatutoUrl = u => String(u || "").trim().toLowerCase() === "#estatuto";
@@ -1206,7 +1241,7 @@
       const backdrop = document.getElementById("ofe-backdrop");
       const bodyEl = document.getElementById("ofe-body");
       const statusEl = document.getElementById("ofe-status");
-      const markDirty = () => { statusEl.textContent = "Cambios sin guardar"; };
+      const markDirty = () => { isDirty = true; statusEl.textContent = "Cambios sin guardar"; };
 
       function renderEditorTab() {
         if (activeTab === "hero") {
@@ -1431,28 +1466,103 @@
 
       document.getElementById("ofe-reset").addEventListener("click", () => {
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-        markDirty(); renderPublic(); renderEditorTab(); showToast("Base restaurada.");
+        markDirty(); renderPublic(); renderEditorTab(); showToast("Base restaurada (guardá para publicar).");
+      });
+
+      async function syncFromPortal({ force = false } = {}) {
+        if (isDirty && !force) return false;
+        try {
+          const url = `${API_URL}?module=inicio&_ts=${Date.now()}&nocache=1`;
+          const r = await fetch(url, { cache: "no-store" });
+          if (!r.ok) return false;
+          const json = await r.json();
+          if (!json || json.ok === false) return false;
+
+          const rawPayload = json.data !== undefined ? json.data : json;
+          if (!rawPayload || typeof rawPayload !== "object") return false;
+
+          const sig = JSON.stringify({
+            v: json.version ?? rawPayload.version ?? 0,
+            u: json.updatedAt ?? rawPayload.updatedAt ?? 0,
+            d: rawPayload
+          });
+          if (!force && sig === lastRemoteSig) return true;
+
+          const merged = applyPostRules(mergeState(DEFAULT_STATE, {
+            data: rawPayload,
+            version: json.version,
+            updatedAt: json.updatedAt
+          }));
+          state = merged;
+          lastRemoteSig = sig;
+          isDirty = false;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+          renderPublic();
+          if (backdrop.classList.contains("show")) {
+            renderEditorTab();
+            statusEl.textContent = "Sincronizado en vivo ✓";
+          }
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      document.getElementById("ofe-sync-now").addEventListener("click", async () => {
+        statusEl.textContent = "Sincronizando...";
+        const ok = await syncFromPortal({ force: true });
+        statusEl.textContent = ok ? "Sincronizado en vivo ✓" : "Sin conexión con el portal";
+        showToast(ok ? "Actualizado desde el portal." : "No se pudo sincronizar.");
       });
 
       document.getElementById("ofe-save").addEventListener("click", async () => {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-        statusEl.textContent = "Guardado ✓";
-        showToast("¡Cambios guardados!");
+        const saveBtn = document.getElementById("ofe-save");
+        saveBtn.disabled = true;
+        statusEl.textContent = "Guardando en el portal...";
+
+        const cd = window.oasisCD;
+        const memberId = cd && cd.getMemberId ? cd.getMemberId() : NaN;
+        const pin = cd && cd.getPin ? cd.getPin() : "";
+
+        const nextPayload = JSON.parse(JSON.stringify(state));
+        nextPayload.updatedAt = Date.now();
+        nextPayload.version = (Number(state.version) || 0) + 1;
+
         try {
-          const cd = window.oasisCD;
-          const memberId = cd && cd.getMemberId ? cd.getMemberId() : NaN;
-          await fetch(API_URL, {
+          const res = await fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               action: "save_inicio",
               module: "inicio",
               memberId: Number.isFinite(memberId) ? memberId : undefined,
-              pin: cd && cd.getPin ? cd.getPin() : "",
-              data: state
+              pin: pin || undefined,
+              data: nextPayload
             })
           });
-        } catch (_) {}
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.error || data.message || `HTTP ${res.status}`);
+          }
+
+          state = applyPostRules(mergeState(DEFAULT_STATE, {
+            data: data.data || nextPayload,
+            version: data.version ?? nextPayload.version,
+            updatedAt: data.updatedAt ?? nextPayload.updatedAt
+          }));
+          isDirty = false;
+          lastRemoteSig = JSON.stringify({ v: state.version, u: state.updatedAt, d: state });
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+          renderPublic();
+          statusEl.textContent = "Publicado en vivo ✓";
+          showToast("¡Cambios guardados y publicados!");
+        } catch (err) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextPayload)); } catch (_) {}
+          statusEl.textContent = `Error al publicar: ${err.message || "conexión"}`;
+          showToast("Guardado local; falló el envío al portal.");
+        } finally {
+          saveBtn.disabled = false;
+        }
       });
 
       document.querySelectorAll("#ohf-service-tabs .ohf-tab").forEach(tab => {
@@ -1509,30 +1619,19 @@
 
       try {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (cached && typeof cached === "object") state = mergeState(DEFAULT_STATE, cached);
+        if (cached && typeof cached === "object") state = applyPostRules(mergeState(DEFAULT_STATE, cached));
       } catch (_) {}
       renderPublic();
 
-      fetch(`${API_URL}?module=inicio`, { cache: "no-store" })
-        .then(r => r.ok ? r.json() : null)
-        .then(json => {
-          if (json && json.ok && json.data && typeof json.data === "object") {
-            const merged = mergeState(DEFAULT_STATE, json.data);
-            const becSrv = merged.services.find(s => /BEC/i.test(s.title || ""));
-            if (becSrv && !becSrv.btnText2) {
-              becSrv.btnText2 = "Cómo tramitarlo (paso a paso)";
-              becSrv.btnUrl2 = "#bec";
-            }
-            const resCard = merged.transparencia.find(t => /resoluciones/i.test(t.title || ""));
-            if (resCard && resCard.btnUrl !== "votaciones-comision-directiva.html") {
-              resCard.btnUrl = "votaciones-comision-directiva.html";
-            }
-            state = merged;
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-            renderPublic();
-          }
-        })
-        .catch(() => {});
+      syncFromPortal({ force: true });
+      setInterval(() => {
+        if (document.visibilityState === "visible") syncFromPortal();
+      }, POLL_MS);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") syncFromPortal();
+      });
+      window.addEventListener("focus", () => syncFromPortal());
+      window.addEventListener("pageshow", () => syncFromPortal());
     })();
   </script>
 </body>
