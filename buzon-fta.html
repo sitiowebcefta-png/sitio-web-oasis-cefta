@@ -22,6 +22,9 @@
       --burgundy-dark: #5c0912;
       --emerald: #0d6355;
       --emerald-dark: #094a3f;
+      --blue: #1d4ed8;
+      --indigo: #4338ca;
+      --amber: #b45309;
       --bg: #f7f7f8;
       --surface: #ffffff;
       --border: #e3e5e9;
@@ -91,23 +94,40 @@
       gap: 8px;
       min-height: 44px;
       padding: 10px 22px;
-      border-radius: 999px;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      border: 1.5px solid transparent;
+      border: 0;
       font-family: inherit;
       transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
     .oasis-btn:disabled { opacity: 0.7; cursor: not-allowed; }
     .oasis-btn.emerald { background: var(--emerald); color: #fff; }
     .oasis-btn.emerald:hover:not(:disabled) { background: var(--emerald-dark); transform: translateY(-1px); }
+    .oasis-btn.blue { background: var(--blue); color: #fff; }
+    .oasis-btn.blue:hover:not(:disabled) { background: #1e40af; }
+    .oasis-btn.indigo { background: var(--indigo); color: #fff; }
+    .oasis-btn.indigo:hover:not(:disabled) { background: #3730a3; }
+    .oasis-btn.amber { background: #d97706; color: #fff; }
+    .oasis-btn.amber:hover:not(:disabled) { background: var(--amber); }
 
     .oasis-buzon-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
     .oasis-buzon-wave svg { display: block; width: 100%; height: 64px; }
 
     .oasis-buzon-main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 72px; }
+
+    /* BARRA EN VIVO */
+    .bz-live-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.82rem; font-weight: 700;
+    }
+    .bz-live-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); display: inline-block; margin-right: 6px;
+    }
 
     .oasis-status-bar {
       background: var(--surface);
@@ -182,13 +202,13 @@
       min-height: 44px;
       padding: 10px 14px;
       border-radius: 12px;
-      border: 1.5px solid #cfd5dd;
+      border: 1.5px solid #cbd5e1;
       font-family: inherit;
       font-size: 0.94rem;
       color: var(--text);
       background: #fff;
     }
-    .buzon-textarea { min-height: 130px; resize: vertical; }
+    .buzon-textarea { min-height: 110px; resize: vertical; }
 
     .buzon-choice-list { display: flex; flex-direction: column; gap: 8px; }
     .buzon-choice {
@@ -267,18 +287,23 @@
       margin-top: 12px;
     }
     .buzon-mini-btn {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #f8f9fa;
-      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 0;
+      background: #1e293b;
+      color: #fff;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
     }
-    .buzon-mini-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
-    .buzon-mini-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .buzon-mini-btn:hover { background: #0f172a; }
+    .buzon-mini-btn.green { background: var(--emerald); color: #fff; }
+    .buzon-mini-btn.green:hover { background: var(--emerald-dark); }
+    .buzon-mini-btn.blue { background: var(--blue); color: #fff; }
+    .buzon-mini-btn.blue:hover { background: #1e40af; }
+    .buzon-mini-btn.danger { background: #b91c1c; color: #fff; }
+    .buzon-mini-btn.danger:hover { background: #991b1b; }
 
     /* FAQ */
     .oasis-faq {
@@ -317,41 +342,66 @@
 
     /* MODAL EDITOR FLOTANTE (101 Y 102) */
     .bz-ed-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .bz-ed-backdrop.open { display: flex; }
     .bz-ed-modal {
-      width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
-      color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+      width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; background: #fff;
+      color: var(--text); border-radius: 20px; border-top: 6px solid var(--burgundy);
       padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
     }
     .bz-ed-close {
-      position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+      position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+      border: 1.5px solid #991b1b; background: #fee2e2; color: #991b1b; font-size: 1.2rem; font-weight: 800;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .bz-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+    .bz-ed-close:hover { background: #dc2626; color: #fff; }
+    .bz-ed-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-right: 48px; margin-bottom: 8px;
+    }
     .bz-ed-tag {
-      display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
-      font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-      border-radius: 999px; margin-bottom: 8px;
+      display: inline-flex; align-items: center; gap: 6px; background: var(--burgundy); color: #fff;
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 4px 12px; border-radius: 999px;
     }
-    .bz-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .bz-ed-sync-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; border: 1px solid #93c5fd;
+      color: #1e3a8a; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    }
+    .bz-ed-tabs {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px;
+    }
     .bz-ed-tab {
-      padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-      background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      padding: 10px 14px; border-radius: 12px; border: 1.5px solid transparent;
+      font-size: 0.85rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
     }
-    .bz-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-    .bz-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .bz-ed-tab[data-edtab="hero"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .bz-ed-tab[data-edtab="hero"].active { background: #b45309; color: #fff; border-color: #92400e; }
+    .bz-ed-tab[data-edtab="form"] { background: #dbeafe; color: #1e40af; border-color: #3b82f6; }
+    .bz-ed-tab[data-edtab="form"].active { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
+    .bz-ed-tab[data-edtab="faq"] { background: #d1fae5; color: #065f46; border-color: #10b981; }
+    .bz-ed-tab[data-edtab="faq"].active { background: #0d6355; color: #fff; border-color: #064e3b; }
+
+    .bz-ed-box {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .bz-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .bz-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
     .bz-ed-field label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .bz-ed-item {
-      border: 1px solid #e2e4e8; border-radius: 12px; padding: 14px; background: #f8fafc; margin-bottom: 10px;
+      border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; background: #ffffff; margin-bottom: 10px;
     }
-    .bz-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
-    .bz-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+    .bz-ed-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
+    }
+    .bz-ed-msg {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+      font-size: 0.86rem; font-weight: 700; min-height: 20px;
+    }
 
     #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
       background: #0d6355 !important; border: 1.5px solid #094a40 !important;
@@ -359,6 +409,9 @@
     }
     #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
+    @media (max-width: 760px) {
+      .bz-ed-row2, .bz-ed-tabs { grid-template-columns: 1fr; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .oasis-btn, .oasis-faq-icon { transition: none !important; transform: none !important; }
     }
@@ -375,7 +428,7 @@
         Canal oficial, directo y confidencial (con opción de anonimato real) para consultas académicas, reclamos de cursada, becas, infraestructura y propuestas en la FTA – UPC.
       </p>
       <div class="oasis-buzon-cta">
-        <a href="#form-buzon-fta" class="oasis-btn emerald">Completar Buzón FTA</a>
+        <a href="#form-buzon-fta" class="oasis-btn emerald" style="border-radius:999px;">Completar Buzón FTA</a>
       </div>
     </section>
 
@@ -386,6 +439,11 @@
     </div>
 
     <div class="oasis-buzon-main">
+      <div class="bz-live-strip" id="bz-live-strip">
+        <div><span class="bz-live-dot"></span><strong id="bz-live-status">Sincronizado en vivo con el portal</strong></div>
+        <div id="bz-live-meta">v0 • Esperando actualización</div>
+      </div>
+
       <div class="oasis-status-bar">
         <div style="font-size:0.9rem;font-weight:700;">
           <span class="oasis-dot" aria-hidden="true"></span><span id="bz-status-text">Buzón FTA activo las 24 hs • Respuesta estimada: 24 a 48 hs hábiles</span>
@@ -464,7 +522,7 @@
             </div>
           </fieldset>
 
-          <button type="submit" class="oasis-btn emerald" id="bz-submit">Enviar al Buzón FTA</button>
+          <button type="submit" class="oasis-btn emerald" id="bz-submit" style="border-radius:999px;">Enviar al Buzón FTA</button>
           <div class="buzon-feedback" id="bz-feedback" role="status" aria-live="polite"></div>
         </form>
       </section>
@@ -485,39 +543,66 @@
   <div class="bz-ed-backdrop" id="bz-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="bz-ed-heading">
     <div class="bz-ed-modal">
       <button type="button" class="bz-ed-close" id="bz-ed-close" aria-label="Cerrar editor">×</button>
-      <span class="bz-ed-tag">Presidencia &amp; Sec. General</span>
-      <h3 id="bz-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Buzón FTA</h3>
+      <div class="bz-ed-top">
+        <div>
+          <span class="bz-ed-tag">Presidencia &amp; Sec. General • Live Portal</span>
+          <h3 id="bz-ed-heading" style="margin:6px 0 0; font-size:1.3rem; font-weight:800;">Editor — Buzón FTA</h3>
+        </div>
+        <span class="bz-ed-sync-pill" id="bz-ed-sync-pill">Sync v0</span>
+      </div>
 
       <div class="bz-ed-tabs" id="bz-ed-tabs">
-        <button type="button" class="bz-ed-tab active" data-edtab="general">Hero, estado y FAQ</button>
-        <button type="button" class="bz-ed-tab green" data-edtab="form">Opciones del formulario</button>
+        <button type="button" class="bz-ed-tab active" data-edtab="hero">1. Hero y Estado</button>
+        <button type="button" class="bz-ed-tab" data-edtab="form">2. Opciones del formulario</button>
+        <button type="button" class="bz-ed-tab" data-edtab="faq">3. Preguntas frecuentes</button>
       </div>
 
-      <div id="bz-ed-pane-general">
-        <div class="bz-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text" class="buzon-input"></div>
-        <div class="bz-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text" class="buzon-input"></div>
+      <div id="bz-ed-pane-hero" class="bz-ed-box">
+        <div class="bz-ed-row2">
+          <div class="bz-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text" class="buzon-input"></div>
+          <div class="bz-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text" class="buzon-input"></div>
+        </div>
         <div class="bz-ed-field"><label for="ed-lead">Descripción del hero</label><textarea id="ed-lead" class="buzon-textarea"></textarea></div>
-        <div class="bz-ed-field"><label for="ed-status">Texto barra de estado</label><input id="ed-status" type="text" class="buzon-input"></div>
-        <div class="bz-ed-field"><label for="ed-pill">Etiqueta bandeja compartida</label><input id="ed-pill" type="text" class="buzon-input"></div>
+        <div class="bz-ed-row2">
+          <div class="bz-ed-field"><label for="ed-status">Texto barra de estado</label><input id="ed-status" type="text" class="buzon-input"></div>
+          <div class="bz-ed-field"><label for="ed-pill">Etiqueta bandeja compartida</label><input id="ed-pill" type="text" class="buzon-input"></div>
+        </div>
         <div class="bz-ed-field"><label for="ed-form-title">Título del formulario</label><input id="ed-form-title" type="text" class="buzon-input"></div>
         <div class="bz-ed-field"><label for="ed-form-desc">Bajada del formulario (admite &lt;strong&gt;)</label><textarea id="ed-form-desc" class="buzon-textarea"></textarea></div>
-        <h4 style="margin:14px 0 8px; font-size:0.95rem;">Preguntas frecuentes (FAQ)</h4>
-        <div id="bz-ed-faq-list"></div>
-        <button type="button" class="buzon-mini-btn" id="bz-add-faq-btn">+ Agregar pregunta</button>
+        <div class="bz-ed-actions">
+          <button type="button" class="oasis-btn amber" id="bz-save-hero">Publicar Hero en vivo</button>
+          <button type="button" class="oasis-btn blue" id="bz-reload-hero">Actualizar desde nube</button>
+        </div>
       </div>
 
-      <div id="bz-ed-pane-form" style="display:none;">
-        <div class="bz-ed-field"><label for="ed-carreras">Carreras (una por línea)</label><textarea id="ed-carreras" class="buzon-textarea"></textarea></div>
-        <div class="bz-ed-field"><label for="ed-turnos">Turnos (uno por línea)</label><textarea id="ed-turnos" class="buzon-textarea"></textarea></div>
-        <h4 style="margin:14px 0 8px; font-size:0.95rem;">Motivos principales (checkboxes)</h4>
+      <div id="bz-ed-pane-form" class="bz-ed-box" style="display:none;">
+        <div class="bz-ed-row2">
+          <div class="bz-ed-field"><label for="ed-carreras">Carreras (una por línea)</label><textarea id="ed-carreras" class="buzon-textarea"></textarea></div>
+          <div class="bz-ed-field"><label for="ed-turnos">Turnos (uno por línea)</label><textarea id="ed-turnos" class="buzon-textarea"></textarea></div>
+        </div>
+        <h4 style="margin:12px 0 8px; font-size:0.95rem;">Motivos principales (checkboxes)</h4>
         <div id="bz-ed-motivos-list"></div>
-        <button type="button" class="buzon-mini-btn" id="bz-add-motivo-btn">+ Agregar motivo</button>
+        <div style="margin-bottom:8px;">
+          <button type="button" class="buzon-mini-btn green" id="bz-add-motivo-btn">+ Agregar motivo</button>
+        </div>
+        <div class="bz-ed-actions">
+          <button type="button" class="oasis-btn blue" id="bz-save-form">Publicar Formulario en vivo</button>
+          <button type="button" class="oasis-btn indigo" id="bz-reload-form">Actualizar desde nube</button>
+        </div>
       </div>
 
-      <div class="bz-ed-actions">
-        <button type="button" class="oasis-btn emerald" id="bz-save-btn">Guardar cambios en Redis</button>
+      <div id="bz-ed-pane-faq" class="bz-ed-box" style="display:none;">
+        <div id="bz-ed-faq-list"></div>
+        <div style="margin-bottom:8px;">
+          <button type="button" class="buzon-mini-btn green" id="bz-add-faq-btn">+ Agregar pregunta</button>
+        </div>
+        <div class="bz-ed-actions">
+          <button type="button" class="oasis-btn emerald" id="bz-save-faq">Publicar FAQ en vivo</button>
+          <button type="button" class="oasis-btn indigo" id="bz-reload-faq">Actualizar desde nube</button>
+        </div>
       </div>
-      <div class="bz-ed-msg" id="bz-ed-msg" role="status" aria-live="polite"></div>
+
+      <div class="bz-ed-msg" id="bz-ed-msg" role="status" aria-live="polite">Listo para sincronizar con el portal.</div>
     </div>
   </div>
 
@@ -529,8 +614,11 @@
       const SHARED_LABEL = "Presidencia, Secretaría General y Asuntos Estudiantiles";
       const BUZON_VIEWERS = new Set([101, 102, 103]);
       const EXEC_SET = new Set([101, 102]);
+      const SYNC_CHANNEL_NAME = "oasis-buzon-live-sync";
+      const POLL_MS = 12000;
 
       const DEFAULT_CONFIG = {
+        version: 0,
         badge: "✉️ Mesa de ayuda virtual • CEFTA OASIS",
         title: "Buzón FTA",
         lead: "Canal oficial, directo y confidencial (con opción de anonimato real) para consultas académicas, reclamos de cursada, becas, infraestructura y propuestas en la FTA – UPC.",
@@ -572,10 +660,15 @@
             q: "¿Qué hago ante una urgencia en cursado o examen?",
             a: "Acercate a la oficina del Centro en el Campus Norte durante los turnos de atención o escribinos por el Buzón FTA."
           }
-        ]
+        ],
+        updatedBy: null,
+        updatedAt: null
       };
 
       let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      let lastSyncedVersion = -1;
+      let lastSyncedUpdatedAt = "";
+      let syncChannel = null;
 
       const form = document.getElementById("buzon-form");
       const contactBox = document.getElementById("buzon-contact-fields");
@@ -585,6 +678,22 @@
 
       const esc = str => String(str || "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      function formatDateAr(iso) {
+        if (!iso) return "sin fecha";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+      }
+
+      function updateLiveStrip(stateText = "Sincronizado en vivo con el portal") {
+        const v = Number(config.version) || 0;
+        const by = config.updatedBy ? ` • ${config.updatedBy}` : "";
+        const at = config.updatedAt ? ` • ${formatDateAr(config.updatedAt)}` : "";
+        document.getElementById("bz-live-status").textContent = stateText;
+        document.getElementById("bz-live-meta").textContent = `v${v}${by}${at}`;
+        document.getElementById("bz-ed-sync-pill").textContent = `Sync v${v}`;
+      }
 
       function applyConfig() {
         document.getElementById("bz-badge").textContent = config.badge || "";
@@ -757,8 +866,8 @@
               <p style="margin:0 0 6px;font-size:0.9rem;white-space:pre-wrap;">${esc(t.detalle)}</p>
               <div style="font-size:0.8rem;color:var(--muted);">${esc((t.motivos || []).join(" • "))}</div>
               <div class="buzon-ticket-actions">
-                <button type="button" class="buzon-mini-btn" data-act="status" data-status="En gestión">En gestión</button>
-                <button type="button" class="buzon-mini-btn" data-act="status" data-status="Resuelto">Resuelto</button>
+                <button type="button" class="buzon-mini-btn blue" data-act="status" data-status="En gestión">En gestión</button>
+                <button type="button" class="buzon-mini-btn green" data-act="status" data-status="Resuelto">Resuelto</button>
                 <button type="button" class="buzon-mini-btn danger" data-act="delete">Eliminar</button>
               </div>
             </article>
@@ -804,19 +913,6 @@
         }
       }
 
-      // Carga remota de configuración del Buzón
-      fetch(`${PORTAL_API}?module=buzon_config&_ts=${Date.now()}`, { cache: "no-store" })
-        .then(r => r.json())
-        .then(j => {
-          if (j && j.ok && j.data && typeof j.data === "object") {
-            config = { ...config, ...j.data };
-            if (!Array.isArray(config.faqs) || !config.faqs.length) config.faqs = DEFAULT_CONFIG.faqs.slice();
-            if (!Array.isArray(config.motivos) || !config.motivos.length) config.motivos = DEFAULT_CONFIG.motivos.slice();
-            applyConfig();
-          }
-        })
-        .catch(() => {});
-
       // --- EDITOR FLOTANTE (101 Y 102) ---
       const edBackdrop = document.getElementById("bz-editor-backdrop");
       const edFaqList = document.getElementById("bz-ed-faq-list");
@@ -830,8 +926,21 @@
 
       function setTab(tab) {
         document.querySelectorAll("#bz-ed-tabs .bz-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
-        document.getElementById("bz-ed-pane-general").style.display = tab === "general" ? "block" : "none";
-        document.getElementById("bz-ed-pane-form").style.display = tab === "form" ? "block" : "none";
+        ["hero", "form", "faq"].forEach(k => {
+          document.getElementById(`bz-ed-pane-${k}`).style.display = tab === k ? "block" : "none";
+        });
+      }
+
+      function fillEditorInputs() {
+        document.getElementById("ed-badge").value = config.badge || "";
+        document.getElementById("ed-title").value = config.title || "";
+        document.getElementById("ed-lead").value = config.lead || "";
+        document.getElementById("ed-status").value = config.statusText || "";
+        document.getElementById("ed-pill").value = config.sharedPill || "";
+        document.getElementById("ed-form-title").value = config.formTitle || "";
+        document.getElementById("ed-form-desc").value = config.formDesc || "";
+        document.getElementById("ed-carreras").value = (config.carreras || []).join("\n");
+        document.getElementById("ed-turnos").value = (config.turnos || []).join("\n");
       }
 
       function renderFaqEditor() {
@@ -872,26 +981,116 @@
         });
       }
 
-      function openEditor() {
+      function applyServerData(json, forceRender = false) {
+        const data = json?.data;
+        if (!data || typeof data !== "object") return false;
+        const ver = Number(json.version ?? data.version ?? 0);
+        const upd = String(json.updatedAt ?? data.updatedAt ?? "");
+        const changed = forceRender || ver !== lastSyncedVersion || upd !== lastSyncedUpdatedAt;
+        if (!changed) return false;
+
+        config = { ...config, ...data, version: ver, updatedAt: upd || config.updatedAt };
+        if (!Array.isArray(config.faqs) || !config.faqs.length) config.faqs = DEFAULT_CONFIG.faqs.slice();
+        if (!Array.isArray(config.motivos) || !config.motivos.length) config.motivos = DEFAULT_CONFIG.motivos.slice();
+        lastSyncedVersion = ver;
+        lastSyncedUpdatedAt = upd;
+        applyConfig();
+        updateLiveStrip("En vivo • Sincronizado con portal");
+        if (edBackdrop.classList.contains("open")) {
+          fillEditorInputs();
+          renderFaqEditor();
+          renderMotivosEditor();
+        }
+        return true;
+      }
+
+      async function loadBuzonConfig(forceRender = false) {
+        try {
+          const res = await fetch(`${PORTAL_API}?module=buzon_config&_ts=${Date.now()}`, { cache: "no-store" });
+          const j = await res.json();
+          if (res.ok && j && j.ok) applyServerData(j, forceRender);
+        } catch (_) {
+          updateLiveStrip("Reconectando con portal...");
+        }
+      }
+
+      function notifyLivePortalChange() {
+        const detail = {
+          module: "buzon_config",
+          version: config.version,
+          updatedAt: config.updatedAt,
+          updatedBy: config.updatedBy
+        };
+        window.dispatchEvent(new CustomEvent("oasis:portal-live-update", { detail }));
+        if (syncChannel) {
+          try { syncChannel.postMessage(detail); } catch (_) {}
+        }
+      }
+
+      function openEditor(tab = "hero") {
         const session = window.oasisCD?.getSession?.();
         if (!canEdit(session)) {
           if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
           return;
         }
-        edMsg.textContent = "";
-        document.getElementById("ed-badge").value = config.badge || "";
-        document.getElementById("ed-title").value = config.title || "";
-        document.getElementById("ed-lead").value = config.lead || "";
-        document.getElementById("ed-status").value = config.statusText || "";
-        document.getElementById("ed-pill").value = config.sharedPill || "";
-        document.getElementById("ed-form-title").value = config.formTitle || "";
-        document.getElementById("ed-form-desc").value = config.formDesc || "";
-        document.getElementById("ed-carreras").value = (config.carreras || []).join("\n");
-        document.getElementById("ed-turnos").value = (config.turnos || []).join("\n");
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = "Conectado al portal en vivo.";
+        fillEditorInputs();
         renderFaqEditor();
         renderMotivosEditor();
-        setTab("general");
+        setTab(tab);
         edBackdrop.classList.add("open");
+      }
+
+      async function saveBuzonConfig(btnEl, sectionName = "cambios") {
+        const session = window.oasisCD?.getSession?.();
+        if (!canEdit(session)) return;
+        const { memberId, pin } = extractAuth(session);
+        if (btnEl) btnEl.disabled = true;
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = `Publicando ${sectionName} en el portal...`;
+
+        const nextConfig = {
+          ...config,
+          badge: document.getElementById("ed-badge").value.trim(),
+          title: document.getElementById("ed-title").value.trim(),
+          lead: document.getElementById("ed-lead").value.trim(),
+          statusText: document.getElementById("ed-status").value.trim(),
+          sharedPill: document.getElementById("ed-pill").value.trim(),
+          formTitle: document.getElementById("ed-form-title").value.trim(),
+          formDesc: document.getElementById("ed-form-desc").value.trim(),
+          carreras: document.getElementById("ed-carreras").value.split("\n").map(s => s.trim()).filter(Boolean),
+          turnos: document.getElementById("ed-turnos").value.split("\n").map(s => s.trim()).filter(Boolean)
+        };
+
+        try {
+          const res = await fetch(PORTAL_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "save_buzon_config",
+              module: "buzon_config",
+              memberId,
+              pin,
+              data: nextConfig
+            })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) {
+            edMsg.style.color = "#991b1b";
+            edMsg.textContent = json.error || "Error al guardar.";
+            return;
+          }
+          applyServerData({ ...json, data: json.data || nextConfig }, true);
+          notifyLivePortalChange();
+          edMsg.style.color = "#065f46";
+          edMsg.textContent = `¡Publicado en vivo (v${config.version})! Visible en todos los dispositivos.`;
+        } catch (_) {
+          edMsg.style.color = "#991b1b";
+          edMsg.textContent = "Error de red al guardar en Redis.";
+        } finally {
+          if (btnEl) btnEl.disabled = false;
+        }
       }
 
       document.getElementById("bz-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
@@ -907,52 +1106,20 @@
         renderMotivosEditor();
       });
 
-      document.getElementById("bz-save-btn").addEventListener("click", async e => {
-        const session = window.oasisCD?.getSession?.();
-        if (!canEdit(session)) return;
-        const { memberId, pin } = extractAuth(session);
-        const btn = e.currentTarget;
-        btn.disabled = true;
-        edMsg.style.color = "#374151";
-        edMsg.textContent = "Guardando en Redis...";
+      document.getElementById("bz-save-hero").addEventListener("click", e => saveBuzonConfig(e.currentTarget, "Hero y Estado"));
+      document.getElementById("bz-save-form").addEventListener("click", e => saveBuzonConfig(e.currentTarget, "Opciones del formulario"));
+      document.getElementById("bz-save-faq").addEventListener("click", e => saveBuzonConfig(e.currentTarget, "FAQ"));
 
-        config.badge = document.getElementById("ed-badge").value.trim();
-        config.title = document.getElementById("ed-title").value.trim();
-        config.lead = document.getElementById("ed-lead").value.trim();
-        config.statusText = document.getElementById("ed-status").value.trim();
-        config.sharedPill = document.getElementById("ed-pill").value.trim();
-        config.formTitle = document.getElementById("ed-form-title").value.trim();
-        config.formDesc = document.getElementById("ed-form-desc").value.trim();
-        config.carreras = document.getElementById("ed-carreras").value.split("\n").map(s => s.trim()).filter(Boolean);
-        config.turnos = document.getElementById("ed-turnos").value.split("\n").map(s => s.trim()).filter(Boolean);
-
-        try {
-          const res = await fetch(PORTAL_API, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "save_buzon_config",
-              module: "buzon_config",
-              memberId,
-              pin,
-              data: config
-            })
-          });
-          const json = await res.json();
-          if (!res.ok || !json.ok) {
-            edMsg.style.color = "#b91c1c";
-            edMsg.textContent = json.error || "Error al guardar.";
-            return;
-          }
-          applyConfig();
-          edMsg.style.color = "#0d6355";
-          edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
-        } catch (_) {
-          edMsg.style.color = "#b91c1c";
-          edMsg.textContent = "Error de red al guardar en Redis.";
-        } finally {
-          btn.disabled = false;
-        }
+      ["bz-reload-hero", "bz-reload-form", "bz-reload-faq"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener("click", async () => {
+          edMsg.style.color = "#1e3a8a";
+          edMsg.textContent = "Consultando última versión en el portal...";
+          await loadBuzonConfig(true);
+          edMsg.style.color = "#065f46";
+          edMsg.textContent = `Sincronizado con la nube (v${config.version}).`;
+        });
       });
 
       document.addEventListener("keydown", e => {
@@ -965,9 +1132,9 @@
           inbox.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       };
-      window.OASIS_BUZON_EDITOR = { open: openEditor };
+      window.OASIS_BUZON_EDITOR = { open: () => openEditor("hero"), reload: () => loadBuzonConfig(true) };
       window.addEventListener("oasis:open-buzon-panel", () => window.OASIS_BUZON_PANEL.open());
-      window.addEventListener("oasis:open-buzon-editor", openEditor);
+      window.addEventListener("oasis:open-buzon-editor", () => openEditor("hero"));
 
       function ensureEditButton(session) {
         const btn = document.getElementById("oh-btn-edit-page");
@@ -977,7 +1144,7 @@
         btn.style.display = EXEC_SET.has(memberId) ? "inline-flex" : "none";
         if (!btn.dataset.bzBound) {
           btn.dataset.bzBound = "1";
-          btn.addEventListener("click", openEditor);
+          btn.addEventListener("click", () => openEditor("hero"));
         }
       }
 
@@ -986,8 +1153,25 @@
         ensureEditButton(e.detail);
       });
 
+      if ("BroadcastChannel" in window) {
+        syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+        syncChannel.onmessage = ev => {
+          if (ev?.data?.module === "buzon_config") loadBuzonConfig(false);
+        };
+      }
+
+      setInterval(() => {
+        if (document.visibilityState === "visible") loadBuzonConfig(false);
+      }, POLL_MS);
+      window.addEventListener("focus", () => loadBuzonConfig(false));
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") loadBuzonConfig(false);
+      });
+
       function boot() {
         applyConfig();
+        updateLiveStrip("Conectando con portal...");
+        loadBuzonConfig(true);
         const s = window.oasisCD?.getSession?.();
         if (s) {
           tryLoadInbox(s);
