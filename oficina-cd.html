@@ -355,15 +355,16 @@
             <div id="list-firmas"></div>
           </div>
 
-          <!-- PANEL: CAJA -->
+          <!-- PANEL: CAJA (BIDIRECCIONAL CON FINANZAS) -->
           <div class="oqs-panel" id="panel-caja">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
               <div>
-                <span class="oqs-eyebrow green">Control patrimonial</span>
-                <h2 class="oqs-title">Caja del CEFTA</h2>
-                <p class="oqs-subtitle">Visible solo para Presidencia, Secretaría General y Finanzas. Los movimientos no se borran: se anulan con registro.</p>
+                <span class="oqs-eyebrow green">Control patrimonial • Bidireccional con Finanzas</span>
+                <h2 class="oqs-title">Caja del CEFTA / Libro de Balances</h2>
+                <p class="oqs-subtitle">Todo lo que Finanzas cargue en su pestaña se refleja acá en vivo, y Finanzas puede editarlo tanto acá como en Finanzas.</p>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="finanzas.html#libro-balances" class="oqs-btn oqs-btn-out-b">Ver Libro público ↗</a>
                 <button type="button" class="oqs-btn oqs-btn-out-g" id="btn-export-caja">📥 Exportar Excel (CSV)</button>
                 <button type="button" class="oqs-btn oqs-btn-green" id="btn-new-mov">+ Cargar movimiento</button>
               </div>
@@ -449,7 +450,8 @@
   <script>
     (function () {
       const DEFAULT_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
-      const POLL_MS = 20000;
+      const STORAGE_BALANCES = "oasis_balances_local_v1";
+      const POLL_MS = 10000;
 
       const OFICINAS = [
         "Presidencia",
@@ -491,7 +493,6 @@
         { id: 108, email: "melisazoerobledo@upc.edu.ar", office: "Actas", name: "Melisa Robledo", gestion: "2026-2027", admin: false }
       ];
 
-      // ESTADO INICIAL CERO KILÓMETRO
       const EMPTY_DB = () => ({
         users: USERS_SEED,
         counters: { ACTA: 0, RES: 0, year: 2027 },
@@ -510,6 +511,7 @@
       let activeGestion = "2026-2027";
       let modalConfirmHandler = null;
       let pollTimer = null;
+      let usingBalancesServer = false;
 
       const apiUrl = () => (window.oasisCD && window.oasisCD.apiUrl) || DEFAULT_API_URL;
       const getAuth = () => ({
@@ -549,7 +551,44 @@
         return false;
       };
       const canSeeCaja = () => session && ["Presidencia", "Secretaría General", "Finanzas"].includes(session.office);
+      const canEditBalances = () => session && ["Presidencia", "Secretaría General", "Finanzas"].includes(session.office);
+      const canApproveBalances = () => session && ["Presidencia", "Secretaría General"].includes(session.office);
       const nowStamp = () => new Date().toISOString().slice(0, 16).replace("T", " ");
+      const roundCents = (n) => Math.round((Number(n) || 0) * 100) / 100;
+      const fmtARS = (n) => new Intl.NumberFormat("es-AR", {
+        style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2
+      }).format(roundCents(n));
+      const statusLabelCaja = (st) => ({
+        APROBADO: "✅ Aprobado",
+        EN_REVISION: "🟡 En revisión",
+        PENDIENTE: "🔵 Pendiente",
+        DENEGADO: "🔴 Denegado"
+      })[st] || st;
+
+      function loadLocalBalances() {
+        try {
+          const raw = localStorage.getItem(STORAGE_BALANCES);
+          if (raw) return JSON.parse(raw);
+        } catch {}
+        return [];
+      }
+      function saveLocalBalances(list) {
+        try { localStorage.setItem(STORAGE_BALANCES, JSON.stringify(list)); } catch {}
+      }
+      function normalizeBalance(item) {
+        return {
+          id: item.id,
+          fecha: item.fecha || "",
+          tipo: String(item.tipo || "INGRESO").toUpperCase(),
+          categoria: item.categoria || "General",
+          concepto: item.concepto || "",
+          monto: roundCents(item.monto),
+          comprobante: item.comprobante || "",
+          nota: item.nota || "",
+          status: String(item.status || "EN_REVISION").toUpperCase(),
+          updatedBy: item.updatedBy || ""
+        };
+      }
 
       // CONEXIÓN EN VIVO CON portal.js (/api/portal)
       async function portalCall(action, payload = {}) {
@@ -579,6 +618,7 @@
       function applyServerState(state) {
         if (!state || typeof state !== "object") return;
         const base = EMPTY_DB();
+        const prevCaja = db.caja;
         db = {
           users: Array.isArray(state.users) && state.users.length ? state.users : base.users,
           counters: state.counters && typeof state.counters === "object" ? { ...base.counters, ...state.counters } : base.counters,
@@ -586,28 +626,61 @@
           directivas: Array.isArray(state.directivas) ? state.directivas : [],
           peticiones: Array.isArray(state.peticiones) ? state.peticiones : [],
           firmas: Array.isArray(state.firmas) ? state.firmas : [],
-          caja: Array.isArray(state.caja) ? state.caja : [],
+          caja: Array.isArray(prevCaja) && prevCaja.length ? prevCaja : (Array.isArray(state.caja) ? state.caja : []),
           agenda: Array.isArray(state.agenda) ? state.agenda : [],
           cuadernos: state.cuadernos && typeof state.cuadernos === "object" ? state.cuadernos : {},
           audit: Array.isArray(state.audit) ? state.audit : []
         };
       }
 
+      async function syncBalancesFromFinanzas() {
+        if (!session) return;
+        try {
+          const auth = getAuth();
+          const res = await fetch(`${apiUrl()}?_ts=${Date.now()}`, {
+            method: "POST",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "list_balances",
+              memberId: auth.memberId,
+              pin: auth.pin
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.items)) {
+            db.caja = data.items.map(normalizeBalance);
+            usingBalancesServer = true;
+            saveLocalBalances(db.caja);
+            renderCaja();
+            return;
+          }
+          throw new Error("Sin items");
+        } catch (_) {
+          db.caja = loadLocalBalances().map(normalizeBalance);
+          usingBalancesServer = false;
+          renderCaja();
+        }
+      }
+
       async function syncFromPortal(silent = false) {
         if (!session) return;
         if (!silent) setSyncStatus("", "⏳ Sincronizando…");
+        let portalOk = false;
         try {
           const data = await portalCall("oficina_get");
           if (data.state || data.data) {
             applyServerState(data.state || data.data);
           }
-          setSyncStatus("live", "● En vivo");
-          loadCuaderno();
-          renderAll();
+          portalOk = true;
         } catch (err) {
-          setSyncStatus("err", "○ Sin conexión al backend");
           if (!silent) toast("Falta conectar oficina_get en portal.js (" + err.message + ")");
         }
+        await syncBalancesFromFinanzas();
+        setSyncStatus(portalOk || usingBalancesServer ? "live" : "err", portalOk || usingBalancesServer ? "● En vivo" : "○ Sin conexión al backend");
+        loadCuaderno();
+        renderAll();
       }
 
       async function sendPortalAction(action, payload, emailMeta) {
@@ -743,6 +816,12 @@
       };
 
       window.addEventListener("oasis:session-change", (e) => syncWithLayoutSession(e.detail));
+      window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_BALANCES && session) {
+          db.caja = loadLocalBalances().map(normalizeBalance);
+          renderCaja();
+        }
+      });
       window.addEventListener("DOMContentLoaded", () => {
         if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
           window.oasisCD.onSessionChange((s) => syncWithLayoutSession(s), { immediate: true });
@@ -1064,82 +1143,239 @@
         });
       };
 
-      function renderCaja() {
-        if (!canSeeCaja()) return;
-        const canLoad = session.office === "Finanzas" && !isReadOnly();
-        document.getElementById("btn-new-mov").disabled = !canLoad;
-        const movs = db.caja.filter(m => m.gestion === activeGestion);
-        let ing = 0, egr = 0;
-        movs.forEach(m => { if (!m.voided) { if (m.type === "Ingreso") ing += Number(m.amount || 0); else egr += Number(m.amount || 0); } });
-        const saldo = ing - egr;
-        document.getElementById("caja-kpis").innerHTML = `
-          <div class="oqs-kpi green"><strong>$${ing.toLocaleString("es-AR")}</strong><span>Ingresos</span></div>
-          <div class="oqs-kpi"><strong>$${egr.toLocaleString("es-AR")}</strong><span>Egresos</span></div>
-          <div class="oqs-kpi green"><strong>$${saldo.toLocaleString("es-AR")}</strong><span>Saldo actual</span></div>
-          <div class="oqs-kpi"><strong>${movs.filter(m => m.voided).length}</strong><span>Movimientos anulados</span></div>
-        `;
-        document.getElementById("tbody-caja").innerHTML = movs.length
-          ? movs.map(m => `
-            <tr class="${m.voided ? "anulado" : ""}">
-              <td>${esc(m.date)}</td>
-              <td><span class="oqs-pill ${m.type === "Ingreso" ? "green" : ""}">${esc(m.type)}</span></td>
-              <td>${esc(m.concept)}</td>
-              <td>${esc(m.category)}</td>
-              <td><strong>$${Number(m.amount || 0).toLocaleString("es-AR")}</strong></td>
-              <td>${m.voided ? `Anulado: ${esc(m.voidReason)}` : `📎 ${esc(m.receipt || "Sin adjunto")}`}</td>
-              <td>${canLoad && !m.voided ? `<button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__anular('${esc(m.id)}')">Anular</button>` : "—"}</td>
-            </tr>`).join("")
-          : `<tr><td colspan="7" style="text-align:center; color:var(--oasis-muted); padding:20px;">Sin movimientos registrados en esta gestión.</td></tr>`;
+      function openBalanceModal(existing = null) {
+        if (!canEditBalances() || isReadOnly()) return;
+        const cats = ["Eventos / Peñas", "Concesiones", "Insumos de oficina", "Botiquín / Higiene", "Actividades / Cultura", "Otros"];
+        const curCat = existing?.categoria || "Eventos / Peñas";
+        const catOpts = cats.map(c => `<option value="${esc(c)}" ${c === curCat ? "selected" : ""}>${esc(c)}</option>`).join("");
+        const curTipo = existing?.tipo || "INGRESO";
+
+        openModal(existing ? "Editar movimiento (Libro de Balances)" : "Cargar movimiento (Libro de Balances)", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field"><label>Fecha</label><input type="date" id="c-date" class="oqs-input" value="${esc(existing?.fecha || new Date().toISOString().slice(0,10))}"></div>
+            <div class="oqs-field"><label>Tipo</label><select id="c-type" class="oqs-select">
+              <option value="INGRESO" ${curTipo === "INGRESO" ? "selected" : ""}>Ingreso (+)</option>
+              <option value="EGRESO" ${curTipo === "EGRESO" ? "selected" : ""}>Egreso (−)</option>
+            </select></div>
+            <div class="oqs-field oqs-form-full"><label>Concepto</label><input id="c-con" class="oqs-input" value="${esc(existing?.concepto || "")}" placeholder="Ej: Compra de insumos"></div>
+            <div class="oqs-field"><label>Categoría</label><select id="c-cat" class="oqs-select">${catOpts}</select></div>
+            <div class="oqs-field"><label>Monto (ARS)</label><input type="number" step="0.01" min="0" id="c-amt" class="oqs-input" value="${esc(existing?.monto ?? "")}"></div>
+            <div class="oqs-field oqs-form-full"><label>Comprobante (Nº factura o URL)</label><input id="c-rec" class="oqs-input" value="${esc(existing?.comprobante || "")}" placeholder="Factura B 0002-000145 o https://..."></div>
+            <div class="oqs-field oqs-form-full"><label>Observación (opcional)</label><input id="c-nota" class="oqs-input" value="${esc(existing?.nota || "")}" placeholder="Nota interna o de revisión"></div>
+          </div>`, async () => {
+          const concepto = document.getElementById("c-con").value.trim();
+          const monto = roundCents(document.getElementById("c-amt").value);
+          if (!concepto || !(monto > 0)) return false;
+
+          const item = {
+            id: existing?.id || ("mov-" + Date.now()),
+            fecha: document.getElementById("c-date").value,
+            tipo: document.getElementById("c-type").value,
+            categoria: document.getElementById("c-cat").value || "Otros",
+            concepto,
+            monto,
+            comprobante: document.getElementById("c-rec").value.trim(),
+            nota: document.getElementById("c-nota").value.trim(),
+            status: existing?.status || "EN_REVISION",
+            updatedBy: session.name
+          };
+
+          const auth = getAuth();
+          if (usingBalancesServer) {
+            try {
+              const res = await fetch(apiUrl(), {
+                method: "POST",
+                cache: "no-store",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "save_balance",
+                  memberId: auth.memberId,
+                  pin: auth.pin,
+                  item
+                })
+              });
+              const data = await res.json();
+              if (!res.ok || !data.ok) { toast(data.error || "No se pudo guardar."); return false; }
+              logLocalAudit("Caja", `${existing ? "Editó" : "Cargó"} movimiento: ${concepto} (${fmtARS(monto)})`);
+              toast(existing ? "Movimiento actualizado." : "Movimiento guardado (En revisión).");
+              await syncBalancesFromFinanzas();
+              return;
+            } catch {
+              toast("Error de conexión con Finanzas.");
+              return false;
+            }
+          }
+
+          const idx = db.caja.findIndex(e => String(e.id) === String(item.id));
+          if (idx >= 0) db.caja[idx] = item; else db.caja.unshift(item);
+          saveLocalBalances(db.caja);
+          renderCaja();
+          toast("Movimiento guardado localmente.");
+        });
       }
 
-      window.__anular = async (id) => {
-        const m = db.caja.find(x => x.id === id);
-        if (!m) return;
-        const r = prompt("Motivo de anulación:");
-        if (!r) return;
-        m.voided = true;
-        m.voidReason = r;
-        logLocalAudit("Caja", `Movimiento anulado (${m.concept}): ${r}`);
-        renderCaja();
-        await sendPortalAction("oficina_void_mov", { id, reason: r }, {
-          to: emailOf("Presidencia y Secretaría General"),
-          subject: `[Oficina CD] Movimiento anulado en Caja: ${m.concept}`,
-          text: `Finanzas anuló un movimiento en Caja. Motivo: ${r}`
+      function renderCaja() {
+        if (!canSeeCaja()) return;
+        const canEdit = canEditBalances() && !isReadOnly();
+        const canApprove = canApproveBalances() && !isReadOnly();
+        document.getElementById("btn-new-mov").disabled = !canEdit;
+
+        const movs = (db.caja || [])
+          .slice()
+          .sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")));
+
+        let ingAprob = 0, egrAprob = 0, totalCargado = 0, rev = 0;
+        movs.forEach(m => {
+          if (m.status !== "DENEGADO") {
+            totalCargado = roundCents(totalCargado + (m.tipo === "INGRESO" ? m.monto : -m.monto));
+          }
+          if (m.status === "APROBADO") {
+            if (m.tipo === "INGRESO") ingAprob = roundCents(ingAprob + m.monto);
+            else egrAprob = roundCents(egrAprob + m.monto);
+          } else if (m.status === "EN_REVISION" || m.status === "PENDIENTE") {
+            rev++;
+          }
         });
+        const saldoAprob = roundCents(ingAprob - egrAprob);
+
+        document.getElementById("caja-kpis").innerHTML = `
+          <div class="oqs-kpi green"><strong>${fmtARS(ingAprob)}</strong><span>Ingresos aprobados</span></div>
+          <div class="oqs-kpi"><strong>${fmtARS(egrAprob)}</strong><span>Egresos aprobados</span></div>
+          <div class="oqs-kpi green"><strong>${fmtARS(saldoAprob)}</strong><span>Saldo aprobado</span></div>
+          <div class="oqs-kpi"><strong>${fmtARS(totalCargado)}</strong><span>Neto cargado (${rev} rev.)</span></div>
+        `;
+
+        document.getElementById("tbody-caja").innerHTML = movs.length
+          ? movs.map(m => {
+            const comp = m.comprobante
+              ? (/^https?:\/\//i.test(m.comprobante)
+                  ? `<a href="${esc(m.comprobante)}" target="_blank" rel="noopener noreferrer" style="color:var(--oasis-green);font-weight:700;">Ver comprobante ↗</a>`
+                  : `📎 ${esc(m.comprobante)}`)
+              : "Sin adjunto";
+            const pillCls = m.status === "APROBADO" ? "green" : m.status === "DENEGADO" ? "red" : "amber";
+            const actions = [];
+            if (canEdit) {
+              actions.push(`<button class="oqs-btn oqs-btn-out-g oqs-btn-sm" onclick="window.__cajaEdit('${esc(m.id)}')">Editar</button>`);
+              actions.push(`<button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__cajaDelete('${esc(m.id)}')">Borrar</button>`);
+            }
+            if (canApprove) {
+              if (m.status !== "APROBADO") {
+                actions.push(`<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__cajaStatus('${esc(m.id)}','APROBADO')">Aprobar</button>`);
+              }
+              if (m.status !== "EN_REVISION") {
+                actions.push(`<button class="oqs-btn oqs-btn-out-b oqs-btn-sm" onclick="window.__cajaStatus('${esc(m.id)}','EN_REVISION')">Revisión</button>`);
+              }
+              if (m.status !== "DENEGADO") {
+                actions.push(`<button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__cajaStatus('${esc(m.id)}','DENEGADO')">Denegar</button>`);
+              }
+            }
+
+            return `
+              <tr class="${m.status === "DENEGADO" ? "anulado" : ""}">
+                <td style="white-space:nowrap;">${esc(m.fecha)}</td>
+                <td><span class="oqs-pill ${m.tipo === "INGRESO" ? "green" : ""}">${m.tipo === "INGRESO" ? "Ingreso" : "Egreso"}</span></td>
+                <td><strong>${esc(m.concepto)}</strong>${m.nota ? `<div style="font-size:0.74rem;color:var(--oasis-muted);margin-top:2px;">Nota: ${esc(m.nota)}</div>` : ""}</td>
+                <td>${esc(m.categoria)}</td>
+                <td><strong>${m.tipo === "INGRESO" ? "+" : "−"}${fmtARS(m.monto)}</strong></td>
+                <td><span class="oqs-pill ${pillCls}">${statusLabelCaja(m.status)}</span><div style="font-size:0.75rem;margin-top:3px;">${comp}</div></td>
+                <td><div style="display:flex;flex-wrap:wrap;gap:4px;">${actions.join("") || "—"}</div></td>
+              </tr>`;
+          }).join("")
+          : `<tr><td colspan="7" style="text-align:center; color:var(--oasis-muted); padding:20px;">Sin movimientos registrados en el Libro de Balances.</td></tr>`;
+      }
+
+      window.__cajaEdit = (id) => {
+        const m = db.caja.find(x => String(x.id) === String(id));
+        if (m) openBalanceModal(m);
       };
 
-      document.getElementById("btn-new-mov").onclick = () => {
-        openModal("Cargar movimiento de caja", `
-          <div class="oqs-form-grid">
-            <div class="oqs-field"><label>Fecha</label><input type="date" id="c-date" class="oqs-input" value="${new Date().toISOString().slice(0,10)}"></div>
-            <div class="oqs-field"><label>Tipo</label><select id="c-type" class="oqs-select"><option>Ingreso</option><option>Egreso</option></select></div>
-            <div class="oqs-field oqs-form-full"><label>Concepto</label><input id="c-con" class="oqs-input"></div>
-            <div class="oqs-field"><label>Categoría</label><input id="c-cat" class="oqs-input" placeholder="Librería, Eventos..."></div>
-            <div class="oqs-field"><label>Monto ($)</label><input type="number" id="c-amt" class="oqs-input"></div>
-            <div class="oqs-field oqs-form-full"><label>Comprobante (PDF o imagen)</label><input id="c-rec" class="oqs-input" placeholder="factura.pdf"></div>
-          </div>`, async () => {
-          const concept = document.getElementById("c-con").value.trim();
-          const amount = Number(document.getElementById("c-amt").value);
-          if (!concept || !amount) return false;
-          const item = { id: "c" + Date.now(), date: document.getElementById("c-date").value, type: document.getElementById("c-type").value, concept, category: document.getElementById("c-cat").value || "General", amount, receipt: document.getElementById("c-rec").value, voided: false, voidReason: "", gestion: activeGestion };
-          db.caja.unshift(item);
-          logLocalAudit("Caja", `Nuevo movimiento: ${concept} ($${amount})`);
-          await sendPortalAction("oficina_create_mov", { item }, {
-            to: emailOf("Presidencia y Secretaría General"),
-            subject: `[Oficina CD] Nuevo ${item.type} en Caja: ${concept}`,
-            text: `Se registró un ${item.type} de $${amount} en Caja.`
-          });
-          toast("Movimiento registrado.");
-        });
+      window.__cajaDelete = async (id) => {
+        const m = db.caja.find(x => String(x.id) === String(id));
+        if (!m || !confirm(`¿Seguro que querés borrar el movimiento "${m.concepto}"?`)) return;
+        const auth = getAuth();
+        if (usingBalancesServer) {
+          try {
+            const res = await fetch(apiUrl(), {
+              method: "POST",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "delete_balance",
+                memberId: auth.memberId,
+                pin: auth.pin,
+                id
+              })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) return toast(data.error || "No se pudo borrar.");
+            logLocalAudit("Caja", `Borró movimiento: ${m.concepto}`);
+            toast("Movimiento eliminado.");
+            await syncBalancesFromFinanzas();
+            return;
+          } catch {
+            toast("Error de conexión con Finanzas.");
+            return;
+          }
+        }
+        db.caja = db.caja.filter(x => String(x.id) !== String(id));
+        saveLocalBalances(db.caja);
+        renderCaja();
+        toast("Movimiento eliminado localmente.");
       };
+
+      window.__cajaStatus = async (id, newStatus) => {
+        const m = db.caja.find(x => String(x.id) === String(id));
+        if (!m) return;
+        let note = "";
+        if (newStatus === "DENEGADO" || newStatus === "EN_REVISION") {
+          const input = prompt(newStatus === "DENEGADO" ? "Motivo de denegación/anulación:" : "Nota de revisión:", "");
+          if (input === null) return;
+          note = input.trim();
+        }
+        const auth = getAuth();
+        if (usingBalancesServer) {
+          try {
+            const res = await fetch(apiUrl(), {
+              method: "POST",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "review_balance",
+                memberId: auth.memberId,
+                pin: auth.pin,
+                id,
+                status: newStatus,
+                note
+              })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) return toast(data.error || "No se pudo actualizar.");
+            logLocalAudit("Caja", `Movimiento "${m.concepto}" → ${newStatus}${note ? " (" + note + ")" : ""}`);
+            toast(`Estado actualizado a ${newStatus.replace("_", " ")}.`);
+            await syncBalancesFromFinanzas();
+            return;
+          } catch {
+            toast("Error de conexión con Finanzas.");
+            return;
+          }
+        }
+        m.status = newStatus;
+        if (note) m.nota = note;
+        m.updatedBy = session.name;
+        saveLocalBalances(db.caja);
+        renderCaja();
+        toast("Estado actualizado localmente.");
+      };
+
+      document.getElementById("btn-new-mov").onclick = () => openBalanceModal(null);
 
       document.getElementById("btn-export-caja").onclick = () => {
-        const rows = [["Fecha","Tipo","Concepto","Categoria","Monto","Estado","Comprobante"]];
-        db.caja.forEach(m => rows.push([m.date, m.type, m.concept, m.category, m.amount, m.voided ? "Anulado" : "Vigente", m.receipt]));
+        const rows = [["Fecha","Tipo","Concepto","Categoria","Monto","Estado","Comprobante","Nota"]];
+        (db.caja || []).forEach(m => rows.push([m.fecha, m.tipo, m.concepto, m.categoria, m.monto, m.status, m.comprobante, m.nota]));
         const csv = rows.map(r => r.map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-        a.download = `caja-cefta-${activeGestion}.csv`;
+        a.download = `libro-balances-cefta-${activeGestion}.csv`;
         a.click();
       };
 
