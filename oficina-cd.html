@@ -368,7 +368,7 @@
               <div>
                 <span class="oqs-eyebrow">Expedientes y numeración correlativa</span>
                 <h2 class="oqs-title">Firmas en cadena</h2>
-                <p class="oqs-subtitle">Orden estricto sobre PDF fijo. Al completarse la cadena se asigna ACTA-XXX/2026 o RES-XXX/2026 (arranca en RES-004/2026) sin repeticiones.</p>
+                <p class="oqs-subtitle">Orden estricto sobre PDF fijo. Al completarse la cadena se asigna ACTA-XX/2027 o RES-XX/2027 (arranca en RES-04/2027) sin repeticiones.</p>
               </div>
               <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-firma">+ Iniciar cadena de firma</button>
             </div>
@@ -472,7 +472,8 @@
       const DEFAULT_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
       const STORAGE_BALANCES = "oasis_balances_local_v1";
       const POLL_MS = 8000;
-      const MIN_RES_2026 = 3; // Ya existen 3 resoluciones en 2026; la próxima arranca en 4
+      const MIN_RES_2027 = 3; // Arranca en RES-04/2027, luego 05/2027, etc.
+      const DEFAULT_RES_YEAR = 2027;
 
       const OFICINAS = [
         "Presidencia",
@@ -526,7 +527,7 @@
 
       const EMPTY_DB = () => ({
         users: USERS_SEED,
-        counters: { ACTA: 0, RES: MIN_RES_2026, year: 2026 },
+        counters: { ACTA: 0, RES: MIN_RES_2027, year: DEFAULT_RES_YEAR },
         mensajes: [],
         directivas: [],
         peticiones: [],
@@ -643,9 +644,9 @@
         const incomingCounters = state.counters && typeof state.counters === "object"
           ? { ...base.counters, ...state.counters }
           : base.counters;
-        const counterYear = Number(incomingCounters.year) || 2026;
-        if (counterYear === 2026) {
-          incomingCounters.RES = Math.max(Number(incomingCounters.RES) || 0, MIN_RES_2026);
+        const counterYear = Number(incomingCounters.year) || DEFAULT_RES_YEAR;
+        if (counterYear === DEFAULT_RES_YEAR) {
+          incomingCounters.RES = Math.max(Number(incomingCounters.RES) || 0, MIN_RES_2027);
         }
         db = {
           users: Array.isArray(state.users) && state.users.length ? state.users : base.users,
@@ -1073,6 +1074,11 @@
         if (!db.firmas.length) { wrap.innerHTML = `<div class="oqs-card"><p>No hay cadenas de firma iniciadas.</p></div>`; return; }
         wrap.innerHTML = db.firmas.map(f => {
           const myTurn = f.status === "En curso" && hasOffice(f.chain[f.step]) && !isReadOnly();
+          const canDelete = !isReadOnly() && (
+            session.office === "Presidencia" ||
+            session.office === "Secretaría General" ||
+            hasOffice(f.initiator)
+          );
           const steps = f.chain.map((role, idx) => {
             const cls = idx < f.step ? "done" : (idx === f.step && f.status === "En curso" ? "current" : (f.status === "Rechazada" && idx === f.step ? "rejected" : ""));
             return `<span class="oqs-chain-step ${cls}">${idx + 1}. ${esc(role)}</span>`;
@@ -1090,6 +1096,7 @@
               </div>
               <div class="oqs-item-row-actions">
                 ${myTurn ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__firmaAct('${esc(f.id)}','sign')">Firmar (tu turno)</button><button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__firmaAct('${esc(f.id)}','reject')">Rechazar</button>` : ""}
+                ${canDelete ? `<button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__firmaDelete('${esc(f.id)}')">Borrar</button>` : ""}
               </div>
             </div>`;
         }).join("");
@@ -1107,12 +1114,12 @@
           if (f.step >= f.chain.length) {
             f.status = "Completada";
             const k = f.type === "ACTA" ? "ACTA" : "RES";
-            const yr = Number(db.counters.year) || 2026;
-            if (k === "RES" && yr === 2026) {
-              db.counters[k] = Math.max(Number(db.counters[k]) || 0, MIN_RES_2026);
+            const yr = Number(db.counters.year) || DEFAULT_RES_YEAR;
+            if (k === "RES" && yr === DEFAULT_RES_YEAR) {
+              db.counters[k] = Math.max(Number(db.counters[k]) || 0, MIN_RES_2027);
             }
             db.counters[k] = (Number(db.counters[k]) || 0) + 1;
-            const num = String(db.counters[k]).padStart(3, "0");
+            const num = String(db.counters[k]).padStart(2, "0");
             f.number = `${k}-${num}/${yr}`;
             logLocalAudit("Numeración", `Asignado ${f.number} a ${f.title}`);
           }
@@ -1125,11 +1132,21 @@
         await sendPortalAction("oficina_update_firma", { id, act, item: f });
       };
 
+      window.__firmaDelete = async (id) => {
+        const f = db.firmas.find(x => x.id === id);
+        if (!f || !confirm(`¿Seguro que querés borrar la cadena de firma "${f.title}"?`)) return;
+        db.firmas = db.firmas.filter(x => x.id !== id);
+        logLocalAudit("Firma", `${session.office} borró la cadena "${f.title}"`);
+        renderAll();
+        const ok = await sendPortalAction("oficina_delete_firma", { id });
+        if (ok) toast("Cadena de firma borrada.");
+      };
+
       document.getElementById("btn-new-firma").onclick = () => {
         const motivos = Object.keys(CADENAS_FIRMA).map(m => `<option>${m}</option>`).join("");
-        const nextRes = String(Math.max(Number(db.counters.RES) || 0, (Number(db.counters.year) || 2026) === 2026 ? MIN_RES_2026 : 0) + 1).padStart(3, "0");
-        const nextActa = String((Number(db.counters.ACTA) || 0) + 1).padStart(3, "0");
-        const yr = Number(db.counters.year) || 2026;
+        const yr = Number(db.counters.year) || DEFAULT_RES_YEAR;
+        const nextRes = String(Math.max(Number(db.counters.RES) || 0, yr === DEFAULT_RES_YEAR ? MIN_RES_2027 : 0) + 1).padStart(2, "0");
+        const nextActa = String((Number(db.counters.ACTA) || 0) + 1).padStart(2, "0");
         openModal("Iniciar cadena de firma (PDF fijo)", `
           <div class="oqs-form-grid">
             <div class="oqs-field oqs-form-full"><label>Título del documento</label><input id="f-title" class="oqs-input"></div>
