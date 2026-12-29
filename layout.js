@@ -124,14 +124,14 @@
       }
 
       .oasis-header-inner {
-        max-width: 1400px;
+        max-width: 1440px;
         width: 100%;
         margin: 0 auto;
-        padding: 8px 18px;
+        padding: 8px 16px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 18px;
+        gap: 14px;
         min-width: 0;
         transition: padding 0.2s ease;
       }
@@ -145,7 +145,7 @@
         align-items: center;
         gap: 8px;
         text-decoration: none;
-        flex-shrink: 0;
+        flex: 0 1 auto;
         min-width: 0;
         border-radius: 10px;
         padding: 2px 4px;
@@ -164,6 +164,7 @@
         flex-direction: column;
         line-height: 1.08;
         min-width: 0;
+        overflow: hidden;
       }
       .oasis-h-brand strong {
         font-family: "Outfit", "Inter", sans-serif;
@@ -172,6 +173,8 @@
         color: var(--oh-burgundy);
         letter-spacing: -0.01em;
         white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .oasis-h-brand span {
         font-size: 0.64rem;
@@ -180,6 +183,8 @@
         text-transform: uppercase;
         letter-spacing: 0.04em;
         white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .oasis-nav {
@@ -193,7 +198,7 @@
       .oasis-nav-list {
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: 4px;
         list-style: none;
         margin: 0;
         padding: 0;
@@ -204,13 +209,13 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        padding: 6px 10px;
+        padding: 6px 9px;
         border-radius: 9px;
         border: 1px solid #eef0f2;
         background: #f8f9fa;
         color: var(--oh-text);
         font-family: inherit;
-        font-size: 0.8rem;
+        font-size: 0.79rem;
         font-weight: 700;
         text-decoration: none;
         cursor: pointer;
@@ -238,6 +243,21 @@
       }
       .oasis-nav-item.open > .oasis-nav-link .oasis-caret {
         transform: rotate(180deg);
+      }
+
+      /* Accesos rápidos de CD dentro del menú desplegable (solo mobile / drawer) */
+      .oasis-mobile-cd-actions {
+        display: none;
+        gap: 8px;
+        margin-top: 10px;
+        padding-top: 12px;
+        border-top: 1px solid var(--oh-border);
+      }
+      .oasis-mobile-cd-actions .oasis-cd-btn {
+        flex: 1 1 0;
+        width: auto;
+        height: 38px;
+        padding: 0 12px;
       }
 
       .oasis-dropdown {
@@ -330,8 +350,9 @@
       .oasis-h-actions {
         display: flex;
         align-items: center;
-        gap: 8px;
-        flex-shrink: 0;
+        gap: 6px;
+        flex: 0 0 auto;
+        min-width: 0;
       }
       .oasis-icon-btn {
         width: 34px;
@@ -416,17 +437,28 @@
       }
 
       @media (max-width: 1440px) {
-        .oasis-header-inner { gap: 12px; padding: 8px 14px; }
+        .oasis-header-inner { gap: 10px; padding: 8px 14px; }
         .oasis-h-brand span { display: none; }
         .oasis-nav-list { gap: 3px; }
-        .oasis-nav-link { padding: 6px 8px; font-size: 0.77rem; }
-        .oasis-h-actions { gap: 6px; }
+        .oasis-nav-link { padding: 6px 7px; font-size: 0.76rem; }
+        .oasis-h-actions { gap: 5px; }
       }
 
+      /* Cuando hay sesión CD, compactamos los botones de acción en desktop para evitar encimados */
       .oasis-header-wrap.has-edit-btn .oasis-h-brand span { display: none; }
       @media (max-width: 1520px) {
-        .oasis-header-wrap.has-edit-btn .oasis-nav-link { padding: 6px 7px; font-size: 0.76rem; }
-        .oasis-header-wrap.has-edit-btn .oasis-header-inner { gap: 10px; }
+        .oasis-header-wrap.has-edit-btn .oasis-nav-link { padding: 6px 6px; font-size: 0.75rem; }
+        .oasis-header-wrap.has-edit-btn .oasis-header-inner { gap: 8px; }
+        .oasis-header-wrap.has-edit-btn #oh-btn-oficina-cd .cd-txt,
+        .oasis-header-wrap.has-edit-btn #oh-btn-edit-page .cd-txt {
+          display: none;
+        }
+        .oasis-header-wrap.has-edit-btn #oh-btn-oficina-cd,
+        .oasis-header-wrap.has-edit-btn #oh-btn-edit-page {
+          width: 34px;
+          height: 34px;
+          padding: 0;
+        }
       }
 
       @media (max-width: 1260px) {
@@ -551,6 +583,30 @@
         clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
       }
 
+      /* Menú hamburguesa unificado: <= 1200px para todos, y <= 1320px si hay sesión CD activa */
+      @media (max-width: 1320px) {
+        .oasis-header-wrap.has-edit-btn .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
+        .oasis-header-wrap.has-edit-btn .oasis-cd-btn .cd-txt { display: none; }
+        .oasis-header-wrap.has-edit-btn .oasis-nav {
+          display: none; position: absolute; top: 100%; left: 0; right: 0; width: 100%; max-width: 100%;
+          background: #ffffff; border-top: 1px solid var(--oh-border); border-bottom: 2px solid var(--oh-burgundy);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14); padding: 12px 16px 22px;
+          max-height: calc(100vh - 68px); overflow-y: auto; overflow-x: hidden; justify-content: flex-start;
+        }
+        .oasis-header-wrap.has-edit-btn .oasis-nav.open { display: block; animation: oh-slide 0.2s ease; }
+        .oasis-header-wrap.has-edit-btn .oasis-nav-list { flex-direction: column; align-items: stretch; gap: 4px; width: 100%; }
+        .oasis-header-wrap.has-edit-btn .oasis-nav-item { width: 100%; min-width: 0; }
+        .oasis-header-wrap.has-edit-btn .oasis-nav-link { width: 100%; justify-content: space-between; padding: 11px 10px; font-size: 0.95rem; white-space: normal; }
+        .oasis-header-wrap.has-edit-btn .oasis-dropdown,
+        .oasis-header-wrap.has-edit-btn .oasis-dropdown.cols-2 {
+          position: static; width: auto; min-width: 0; max-width: 100%; display: none; grid-template-columns: 1fr;
+          box-shadow: none; border: 0; border-left: 3px solid var(--oh-burgundy); border-radius: 0;
+          margin: 4px 0 8px 10px; padding: 4px 0 4px 10px; opacity: 1; visibility: visible; transform: none;
+        }
+        .oasis-header-wrap.has-edit-btn .oasis-dropdown.green-accent { border-left-color: var(--oh-green); }
+        .oasis-header-wrap.has-edit-btn .oasis-nav-item.open > .oasis-dropdown { display: grid; }
+      }
+
       @media (max-width: 1200px) {
         .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
         .oasis-h-brand span { display: none; }
@@ -574,24 +630,41 @@
         .oasis-nav-item.open > .oasis-dropdown { display: grid; }
       }
 
+      /* En celular: evitamos que Oficina CD y Editar saturen el header; van al menú desplegable */
       @media (max-width: 768px) {
         .oasis-header-inner { padding: 8px 10px; gap: 6px; }
+        .oasis-h-logo { gap: 6px; padding: 0; }
         .oasis-h-logo img { height: 30px; }
         .oasis-h-brand strong { font-size: 0.82rem; }
         .oasis-h-actions { gap: 4px; }
-        .oasis-icon-btn { width: 30px; height: 30px; font-size: 0.78rem; }
-        .oasis-cd-btn { width: 30px; height: 30px; padding: 0; border: 1px solid var(--oh-border); background: #ffffff; box-shadow: none; }
-        .oasis-cd-btn.oasis-edit-btn { background: #eaf4f2; border-color: var(--oh-green); color: var(--oh-green); }
+        .oasis-icon-btn { width: 32px; height: 32px; font-size: 0.8rem; }
+        .oasis-cd-btn { width: 32px; height: 32px; padding: 0; border: 1px solid var(--oh-border); background: #ffffff; box-shadow: none; }
+        .oasis-cd-btn.is-logged { background: var(--oh-burgundy); border-color: var(--oh-burgundy); color: #ffffff; }
         .oasis-cd-btn .cd-txt { display: none; }
-        .oasis-cta-buzon { padding: 6px 8px; font-size: 0.72rem; }
-        .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; width: 32px; height: 32px; font-size: 1.05rem; }
+
+        /* Ocultamos los dos botones extra en la barra superior móvil para no desbordar */
+        #oh-btn-oficina-cd,
+        #oh-btn-edit-page,
+        #oh-btn-edit-page.is-allowed {
+          display: none !important;
+        }
+        .oasis-header-wrap.has-edit-btn .oasis-mobile-cd-actions {
+          display: flex;
+        }
+
+        .oasis-cta-buzon { padding: 7px 9px; font-size: 0.74rem; }
+        .oasis-cta-buzon .cta-txt { display: none; }
+        .oasis-cta-buzon::after { content: "Buzón"; }
+        .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; width: 34px; height: 34px; font-size: 1.05rem; }
         main [style*="grid-template-columns"], section [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
       }
 
       @media (max-width: 400px) {
-        .oasis-h-brand strong { font-size: 0.74rem; }
-        .oasis-cta-buzon .cta-txt { display: none; }
-        .oasis-cta-buzon::after { content: "Buzón"; }
+        .oasis-h-brand strong { font-size: 0.76rem; }
+        .oasis-icon-btn { width: 29px; height: 29px; font-size: 0.74rem; }
+        .oasis-cd-btn { width: 29px; height: 29px; }
+        .oasis-cta-buzon { padding: 6px 8px; font-size: 0.72rem; }
+        .oasis-menu-toggle { width: 30px; height: 30px; font-size: 1rem; }
       }
 
       /* ===== FOOTER / PIE DE PÁGINA INTERACTIVO ===== */
@@ -879,6 +952,16 @@
               </ul>
             </li>
           </ul>
+          <div class="oasis-mobile-cd-actions" id="oh-mobile-cd-actions">
+            <a href="oficina-cd.html" class="oasis-cd-btn" title="Ir a Oficina CD">
+              <span aria-hidden="true">🏢</span>
+              <span>Oficina CD</span>
+            </a>
+            <button type="button" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-edit-page-mobile" title="Editar esta página">
+              <span aria-hidden="true">✏️</span>
+              <span>Editar página</span>
+            </button>
+          </div>
         </nav>
 
         <div class="oasis-h-actions">
@@ -1100,6 +1183,7 @@
   onScrollHeader();
 
   const editPageBtn = document.getElementById("oh-btn-edit-page");
+  const editPageBtnMobile = document.getElementById("oh-btn-edit-page-mobile");
   const oficinaCdBtn = document.getElementById("oh-btn-oficina-cd");
   const navOficinaCdItem = document.getElementById("oh-nav-oficina-cd");
   const navLinktreeItem = document.getElementById("oh-nav-linktree");
@@ -1264,6 +1348,15 @@
   }
 
   if (editPageBtn) editPageBtn.addEventListener("click", openEditorFromHeader);
+  if (editPageBtnMobile) {
+    editPageBtnMobile.addEventListener("click", () => {
+      const nav = document.getElementById("oasis-nav");
+      const menuToggle = document.getElementById("oh-menu-toggle");
+      if (nav) nav.classList.remove("open");
+      if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+      openEditorFromHeader();
+    });
+  }
 
   if (header) {
     const nav = document.getElementById("oasis-nav");
