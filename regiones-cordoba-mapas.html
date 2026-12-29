@@ -336,6 +336,7 @@
       const REGIONES_META = {
         "capital": {
           name: "Área Capital",
+          region: "Región Capital",
           axis: "cultural",
           axisLabel: "Patrimonio y cultura",
           color: "#f9a825",
@@ -346,6 +347,7 @@
         },
         "punilla": {
           name: "Área Punilla",
+          region: "Región Punilla",
           axis: "naturaleza",
           axisLabel: "Sierras y naturaleza",
           color: "#263238",
@@ -356,6 +358,7 @@
         },
         "sierras-chicas": {
           name: "Área Sierras Chicas",
+          region: "Región de la Historia",
           axis: "naturaleza",
           axisLabel: "Sierras y naturaleza",
           color: "#a52714",
@@ -366,6 +369,7 @@
         },
         "paravachasca": {
           name: "Área Paravachasca",
+          region: "Región de los Grandes Lagos",
           axis: "naturaleza",
           axisLabel: "Sierras y naturaleza",
           color: "#097138",
@@ -376,6 +380,7 @@
         },
         "traslasierras": {
           name: "Área Traslasierras",
+          region: "Región de Traslasierras",
           axis: "naturaleza",
           axisLabel: "Sierras y naturaleza",
           color: "#1a237e",
@@ -386,6 +391,7 @@
         },
         "calamuchita": {
           name: "Área Calamuchita",
+          region: "Región de los Grandes Lagos",
           axis: "naturaleza",
           axisLabel: "Sierras y naturaleza",
           color: "#eda29b",
@@ -396,6 +402,7 @@
         },
         "sierras-del-sur": {
           name: "Área Sierras del Sur",
+          region: "Región de los Grandes Lagos",
           axis: "naturaleza",
           axisLabel: "Sierras y naturaleza",
           color: "#ffea00",
@@ -406,6 +413,7 @@
         },
         "ansenuza": {
           name: "Área Mar de Ansenuza",
+          region: "Región del Mar de Ansenuza",
           axis: "humedales",
           axisLabel: "Humedales y llanura",
           color: "#e65100",
@@ -416,6 +424,7 @@
         },
         "lagunas-y-fortines": {
           name: "Área Lagunas y Fortines",
+          region: "Región de la Llanura",
           axis: "humedales",
           axisLabel: "Humedales y llanura",
           color: "#9c27b0",
@@ -426,6 +435,7 @@
         },
         "pampa-agropecuaria": {
           name: "Área Pampa Agropecuaria",
+          region: "Región de la Llanura",
           axis: "humedales",
           axisLabel: "Humedales y llanura",
           color: "#b2ebf2",
@@ -436,6 +446,7 @@
         },
         "norte": {
           name: "Área Norte",
+          region: "Región de la Historia",
           axis: "cultural",
           axisLabel: "Patrimonio y cultura",
           color: "#ff5252",
@@ -446,6 +457,7 @@
         },
         "noroeste": {
           name: "Área Noroeste",
+          region: "Región de Traslasierras",
           axis: "cultural",
           axisLabel: "Patrimonio y cultura",
           color: "#817717",
@@ -455,6 +467,44 @@
           notesHref: "portal-academico-y-apuntes.html?region=noroeste"
         }
       };
+
+      // Respaldo esquemático para evitar mapa vacío si data/regiones-cordoba.geojson falta o está truncado.
+      const FALLBACK_GEOJSON = {
+        type: "FeatureCollection",
+        features: [
+          poly("capital", "Área Capital", [[-64.35,-31.28],[-64.08,-31.28],[-64.08,-31.55],[-64.35,-31.55],[-64.35,-31.28]]),
+          poly("punilla", "Área Punilla", [[-64.95,-30.65],[-64.45,-30.65],[-64.42,-31.52],[-64.78,-31.56],[-64.95,-30.65]]),
+          poly("sierras-chicas", "Área Sierras Chicas", [[-64.45,-30.88],[-64.05,-30.88],[-64.08,-31.28],[-64.42,-31.28],[-64.45,-30.88]]),
+          poly("paravachasca", "Área Paravachasca", [[-64.78,-31.56],[-64.35,-31.55],[-64.35,-31.88],[-64.78,-31.85],[-64.78,-31.56]]),
+          poly("traslasierras", "Área Traslasierras", [[-65.65,-31.25],[-64.95,-31.25],[-64.92,-32.45],[-65.65,-32.45],[-65.65,-31.25]]),
+          poly("calamuchita", "Área Calamuchita", [[-64.92,-31.85],[-64.25,-31.85],[-64.25,-32.78],[-64.92,-32.78],[-64.92,-31.85]]),
+          multiPoly("sierras-del-sur", "Área Sierras del Sur", [
+            [[[-65.15,-32.78],[-64.25,-32.78],[-64.25,-33.65],[-65.15,-33.65],[-65.15,-32.78]]],
+            [[[-64.75,-33.65],[-64.05,-33.65],[-64.05,-34.25],[-64.75,-34.25],[-64.75,-33.65]]]
+          ]),
+          poly("ansenuza", "Área Mar de Ansenuza", [[-63.55,-29.95],[-62.05,-29.95],[-62.05,-31.25],[-63.55,-31.25],[-63.55,-29.95]]),
+          poly("lagunas-y-fortines", "Área Lagunas y Fortines", [[-64.75,-33.65],[-62.25,-33.65],[-62.25,-34.98],[-64.75,-34.98],[-64.75,-33.65]]),
+          poly("pampa-agropecuaria", "Área Pampa Agropecuaria", [[-64.05,-31.55],[-61.85,-31.55],[-61.85,-33.65],[-64.05,-33.65],[-64.05,-31.55]]),
+          poly("norte", "Área Norte", [[-64.95,-29.55],[-63.15,-29.55],[-63.15,-30.88],[-64.95,-30.88],[-64.95,-29.55]]),
+          poly("noroeste", "Área Noroeste", [[-65.75,-29.75],[-64.95,-29.75],[-64.95,-31.25],[-65.75,-31.25],[-65.75,-29.75]])
+        ]
+      };
+
+      function poly(id, name, ring) {
+        return {
+          type: "Feature",
+          properties: { id, name, fill: REGIONES_META[id].color },
+          geometry: { type: "Polygon", coordinates: [ring] }
+        };
+      }
+
+      function multiPoly(id, name, coords) {
+        return {
+          type: "Feature",
+          properties: { id, name, fill: REGIONES_META[id].color },
+          geometry: { type: "MultiPolygon", coordinates: coords }
+        };
+      }
 
       const NAME_TO_ID = {
         "area capital": "capital",
@@ -487,7 +537,13 @@
         return null;
       }
 
-      const map = L.map("cordoba-map", { scrollWheelZoom: false }).setView([-31.42, -64.18], 7);
+      const canvasRenderer = L.canvas({ padding: 0.45 });
+      const map = L.map("cordoba-map", {
+        scrollWheelZoom: false,
+        renderer: canvasRenderer,
+        preferCanvas: true
+      }).setView([-31.42, -64.18], 7);
+
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 16,
         attribution: "&copy; OpenStreetMap"
@@ -523,11 +579,12 @@
         const fillColor = (feature && feature.properties && feature.properties.fill) || meta.color;
 
         return {
+          renderer: canvasRenderer,
           color: isSelected ? "#111318" : "#ffffff",
-          weight: isSelected ? 4 : 2,
+          weight: isSelected ? 3.5 : 1.8,
           fillColor,
-          fillOpacity: !enabled ? 0.1 : (isSelected ? 0.88 : 0.58),
-          opacity: !enabled ? 0.35 : 1
+          fillOpacity: !enabled ? 0.1 : (isSelected ? 0.85 : 0.54),
+          opacity: !enabled ? 0.35 : 0.95
         };
       }
 
@@ -540,10 +597,10 @@
           const isSelected = layer === selectedLayer && enabled;
 
           layer.setStyle(getFeatureStyle(layer.feature, isSelected));
-          if (meta) {
+          if (meta && layer.getTooltip()) {
             const label = !enabled
               ? `${meta.name} (fuera del filtro)`
-              : (quizMode ? "Área de Córdoba (repaso)" : meta.name);
+              : (quizMode ? "Área de Córdoba (repaso)" : `${meta.name} · ${meta.region}`);
             layer.setTooltipContent(label);
           }
         });
@@ -564,7 +621,7 @@
       function renderPanel(id) {
         const meta = REGIONES_META[id];
         if (!meta) return;
-        document.getElementById("panel-axis").textContent = quizMode ? "Modo repaso" : meta.axisLabel;
+        document.getElementById("panel-axis").textContent = quizMode ? "Modo repaso" : `${meta.region} · ${meta.axisLabel}`;
         document.getElementById("panel-title").textContent = quizMode ? "¿Qué área es esta?" : meta.name;
         document.getElementById("panel-desc").textContent = quizMode
           ? "Revisá sus características o desactivá el modo práctica para ver el nombre."
@@ -628,7 +685,7 @@
 
       function fitMapToLayer() {
         if (geoLayer && geoLayer.getBounds().isValid()) {
-          map.fitBounds(geoLayer.getBounds().pad(0.08));
+          map.fitBounds(geoLayer.getBounds().pad(0.06));
         }
       }
 
@@ -640,6 +697,8 @@
         let loadedCount = 0;
 
         geoLayer = L.geoJSON(data, {
+          renderer: canvasRenderer,
+          smoothFactor: 0.75,
           style: (feature) => getFeatureStyle(feature, false),
           onEachFeature: (feature, layer) => {
             const id = resolveRegionId(feature && feature.properties);
@@ -649,12 +708,12 @@
             layersByRegionId[id] = layer;
             loadedCount += 1;
 
-            layer.bindTooltip(meta.name, { sticky: true });
+            layer.bindTooltip(`${meta.name} · ${meta.region}`, { sticky: true });
             layer.on({
               mouseover: () => {
                 if (!isRegionActive(id)) return;
                 if (layer !== selectedLayer) {
-                  layer.setStyle({ weight: 3, fillOpacity: 0.82 });
+                  layer.setStyle({ weight: 2.8, fillOpacity: 0.78 });
                 }
               },
               mouseout: () => {
@@ -688,6 +747,7 @@
         renderLegend(loadedCount);
         fitMapToLayer();
         applyStylesToAll();
+        setTimeout(() => map.invalidateSize(), 120);
       }
 
       const geojsonUrl = new URL("data/regiones-cordoba.geojson", window.location.href).toString();
@@ -698,19 +758,21 @@
           return res.json();
         })
         .then((data) => {
-          if (!data || data.type !== "FeatureCollection" || !Array.isArray(data.features)) {
-            throw new Error("GeoJSON inválido");
+          if (!data || data.type !== "FeatureCollection" || !Array.isArray(data.features) || !data.features.length) {
+            throw new Error("GeoJSON inválido o vacío");
           }
           buildLayer(data);
           const count = Object.keys(layersByRegionId).length;
           statusEl.textContent = `GeoJSON oficial cargado (${count} áreas)`;
         })
         .catch((err) => {
-          console.error("Error cargando GeoJSON:", err);
-          renderLegend(0);
-          renderDefaultPanel();
-          statusEl.textContent = `Sin polígonos (${err.message}). Verificá data/regiones-cordoba.geojson`;
+          console.warn("Usando respaldo embebido de GeoJSON:", err);
+          buildLayer(FALLBACK_GEOJSON);
+          const count = Object.keys(layersByRegionId).length;
+          statusEl.textContent = `Respaldo embebido activo (${count} áreas)`;
         });
+
+      window.addEventListener("resize", () => map.invalidateSize());
 
       document.querySelectorAll("#oasis-filters .oasis-chip").forEach((btn) => {
         btn.addEventListener("click", () => {
