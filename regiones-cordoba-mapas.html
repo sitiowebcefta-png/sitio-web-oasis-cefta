@@ -168,6 +168,9 @@
       gap: 6px;
       cursor: pointer;
       color: var(--oasis-text);
+      background: none;
+      border: none;
+      padding: 0;
     }
 
     .oasis-swatch {
@@ -484,24 +487,6 @@
         return null;
       }
 
-      const FALLBACK_GEOJSON = {
-        type: "FeatureCollection",
-        features: [
-          { type: "Feature", properties: { id: "capital" }, geometry: { type: "Polygon", coordinates: [[[-64.31, -31.31], [-64.06, -31.31], [-64.06, -31.53], [-64.31, -31.53], [-64.31, -31.31]]] } },
-          { type: "Feature", properties: { id: "punilla" }, geometry: { type: "Polygon", coordinates: [[[-64.92, -30.78], [-64.42, -30.78], [-64.42, -31.52], [-64.92, -31.52], [-64.92, -30.78]]] } },
-          { type: "Feature", properties: { id: "sierras-chicas" }, geometry: { type: "Polygon", coordinates: [[[-64.42, -30.86], [-64.05, -30.86], [-64.05, -31.28], [-64.42, -31.28], [-64.42, -30.86]]] } },
-          { type: "Feature", properties: { id: "paravachasca" }, geometry: { type: "Polygon", coordinates: [[[-64.58, -31.53], [-64.15, -31.53], [-64.15, -31.88], [-64.58, -31.88], [-64.58, -31.53]]] } },
-          { type: "Feature", properties: { id: "traslasierras" }, geometry: { type: "Polygon", coordinates: [[[-65.45, -31.25], [-64.92, -31.25], [-64.92, -32.25], [-65.45, -32.25], [-65.45, -31.25]]] } },
-          { type: "Feature", properties: { id: "calamuchita" }, geometry: { type: "Polygon", coordinates: [[[-64.92, -31.65], [-64.25, -31.65], [-64.25, -32.55], [-64.92, -32.55], [-64.92, -31.65]]] } },
-          { type: "Feature", properties: { id: "sierras-del-sur" }, geometry: { type: "Polygon", coordinates: [[[-65.10, -32.55], [-63.70, -32.55], [-63.70, -33.60], [-65.10, -33.60], [-65.10, -32.55]]] } },
-          { type: "Feature", properties: { id: "ansenuza" }, geometry: { type: "Polygon", coordinates: [[[-63.35, -30.35], [-62.05, -30.35], [-62.05, -31.25], [-63.35, -31.25], [-63.35, -30.35]]] } },
-          { type: "Feature", properties: { id: "lagunas-y-fortines" }, geometry: { type: "Polygon", coordinates: [[[-64.95, -33.60], [-62.70, -33.60], [-62.70, -34.95], [-64.95, -34.95], [-64.95, -33.60]]] } },
-          { type: "Feature", properties: { id: "pampa-agropecuaria" }, geometry: { type: "Polygon", coordinates: [[[-63.70, -31.65], [-62.05, -31.65], [-62.05, -33.60], [-63.70, -33.60], [-63.70, -31.65]]] } },
-          { type: "Feature", properties: { id: "norte" }, geometry: { type: "Polygon", coordinates: [[[-64.95, -29.60], [-63.45, -29.60], [-63.45, -30.65], [-64.95, -30.65], [-64.95, -29.60]]] } },
-          { type: "Feature", properties: { id: "noroeste" }, geometry: { type: "Polygon", coordinates: [[[-65.75, -29.75], [-64.95, -29.75], [-64.95, -31.25], [-65.75, -31.25], [-65.75, -29.75]]] } }
-        ]
-      };
-
       const map = L.map("cordoba-map", { scrollWheelZoom: false }).setView([-31.42, -64.18], 7);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 16,
@@ -614,9 +599,6 @@
           const item = document.createElement("button");
           item.type = "button";
           item.className = "oasis-legend-item";
-          item.style.background = "none";
-          item.style.border = "none";
-          item.style.padding = "0";
           item.style.opacity = isLoaded ? "1" : "0.45";
           item.title = isLoaded ? `Enfocar ${meta.name}` : `${meta.name} (sin polígono en el GeoJSON)`;
 
@@ -708,20 +690,26 @@
         applyStylesToAll();
       }
 
-      fetch("data/regiones-cordoba.geojson")
+      const geojsonUrl = new URL("data/regiones-cordoba.geojson", window.location.href).toString();
+
+      fetch(geojsonUrl, { cache: "no-store" })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
         })
         .then((data) => {
+          if (!data || data.type !== "FeatureCollection" || !Array.isArray(data.features)) {
+            throw new Error("GeoJSON inválido");
+          }
           buildLayer(data);
           const count = Object.keys(layersByRegionId).length;
-          statusEl.textContent = `GeoJSON cargado (${count} áreas)`;
+          statusEl.textContent = `GeoJSON oficial cargado (${count} áreas)`;
         })
         .catch((err) => {
-          console.warn("Fallback GeoJSON activo:", err);
-          buildLayer(FALLBACK_GEOJSON);
-          statusEl.textContent = "Base esquemática activa (12 áreas)";
+          console.error("Error cargando GeoJSON:", err);
+          renderLegend(0);
+          renderDefaultPanel();
+          statusEl.textContent = `Sin polígonos (${err.message}). Verificá data/regiones-cordoba.geojson`;
         });
 
       document.querySelectorAll("#oasis-filters .oasis-chip").forEach((btn) => {
