@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oficina CD • CEFTA OASIS (UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #ffffff;
+    }
+
+    .oasis-qs-full {
+      --oasis-burgundy: #7a0e19;
+      --oasis-burgundy-dark: #5c0912;
+      --oasis-green: #0d6355;
+      --oasis-green-dark: #094a40;
+      --oasis-text: #1c1e21;
+      --oasis-muted: #5a6069;
+      --oasis-border: #e5e7eb;
+      --oasis-bg: #ffffff;
+      --oasis-soft: #f7f7f8;
+      --oasis-dark: #1a1a1a;
+      color: var(--oasis-text);
+      background: var(--oasis-bg);
+      width: 100%;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .oasis-qs-full * { box-sizing: border-box; }
+    .oasis-qs-full h1, .oasis-qs-full h2, .oasis-qs-full h3, .oasis-qs-full h4 {
+      font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+    }
+
+    .oqs-container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    .oqs-sec { padding: 48px 0 72px 0; }
+    .oqs-sec-soft { background: #f8f9fa; }
+
+    /* HERO */
+    .oqs-hero {
+      width: 100%; background: var(--oasis-burgundy); color: #ffffff;
+      text-align: center; padding: 56px 24px 48px 24px;
+    }
+    .oqs-hero-inner { max-width: 920px; margin: 0 auto; }
+    .oqs-badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
+    .oqs-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #ffffff; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 15px; border-radius: 999px;
+    }
+    .oqs-badge.green { background: var(--oasis-green); border-color: rgba(255,255,255,0.35); }
+    .oqs-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.14; margin: 0 0 10px 0; color: #fff; }
+    .oqs-hero-sub { font-size: 1.08rem; font-weight: 600; color: #f1f5fe; margin: 0 0 8px 0; }
+    .oqs-hero-lead { font-size: 0.96rem; line-height: 1.5; color: rgba(255,255,255,0.9); max-width: 720px; margin: 0 auto; }
+
+    .oqs-wave { width: 100%; line-height: 0; background: #f8f9fa; margin-top: -1px; overflow: hidden; }
+    .oqs-wave svg { display: block; width: 100%; height: 64px; }
+
+    /* SESSION BAR */
+    .oqs-session-bar {
+      background: #fdf2f3;
+      border-bottom: 1px solid #f1c6cb;
+      padding: 12px 24px;
+    }
+    .oqs-session-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 0.88rem;
+    }
+    .oqs-session-tag {
+      background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; margin-right: 6px;
+    }
+    .oqs-session-tag.green { background: var(--oasis-green); }
+
+    /* BOTONES */
+    .oqs-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 10px; font-weight: 700; text-decoration: none;
+      padding: 10px 18px; font-size: 0.88rem; transition: all 0.18s ease;
+      border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
+    }
+    .oqs-btn:active { transform: scale(0.97); }
+    .oqs-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+    .oqs-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+    .oqs-btn-green:hover:not(:disabled) { background: var(--oasis-green-dark); }
+    .oqs-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+    .oqs-btn-burgundy:hover:not(:disabled) { background: var(--oasis-burgundy-dark); }
+    .oqs-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+    .oqs-btn-out-b:hover:not(:disabled) { background: var(--oasis-burgundy); color: #fff; }
+    .oqs-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); }
+    .oqs-btn-out-g:hover:not(:disabled) { background: var(--oasis-green); color: #fff; }
+    .oqs-btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
+    .oqs-btn-danger { background: #fff; border-color: #dc2626; color: #dc2626; }
+    .oqs-btn-danger:hover:not(:disabled) { background: #dc2626; color: #fff; }
+
+    /* PILLS & TYPO */
+    .oqs-pill { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); }
+    .oqs-pill.green { background: #eaf4f2; color: var(--oasis-green); }
+    .oqs-pill.amber { background: #fef3c7; color: #92400e; }
+    .oqs-pill.gray { background: #eef0f3; color: #4b5563; }
+    .oqs-pill.red { background: #fee2e2; color: #991b1b; }
+
+    .oqs-eyebrow { display: block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 4px; }
+    .oqs-eyebrow.green { color: var(--oasis-green); }
+    .oqs-title { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
+    .oqs-subtitle { font-size: 0.94rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
+
+    /* LOGIN CARD */
+    .oqs-login-wrap { max-width: 560px; margin: 40px auto; padding: 0 20px; }
+    .oqs-card {
+      background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
+      border-radius: 16px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .oqs-card.green { border-top-color: var(--oasis-green); }
+    .oqs-card h3 { margin: 0; font-size: 1.08rem; font-weight: 800; color: var(--oasis-text); }
+    .oqs-card p { margin: 0; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.5; }
+
+    /* TABS */
+    .oqs-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    .oqs-tab {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
+      background: #fff; color: var(--oasis-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+    }
+    .oqs-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+    .oqs-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+    .oqs-tab.locked { opacity: 0.45; cursor: not-allowed; }
+
+    .oqs-panel { display: none; animation: oqs-fade 0.22s ease; }
+    .oqs-panel.active { display: block; }
+    @keyframes oqs-fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* LAYOUT GRIDS */
+    .oqs-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .oqs-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .oqs-kpi {
+      background: #fff; border: 1px solid var(--oasis-border); border-radius: 14px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .oqs-kpi strong { font-family: "Outfit", sans-serif; font-size: 1.55rem; color: var(--oasis-burgundy); }
+    .oqs-kpi.green strong { color: var(--oasis-green); }
+    .oqs-kpi span { font-size: 0.8rem; color: var(--oasis-muted); font-weight: 600; }
+
+    /* LIST ITEMS */
+    .oqs-item-row {
+      background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
+      border-radius: 14px; padding: 16px 18px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .oqs-item-row.green { border-left-color: var(--oasis-green); }
+    .oqs-item-row-main { flex: 1 1 320px; }
+    .oqs-item-row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* FORMS */
+    .oqs-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .oqs-form-full { grid-column: 1 / -1; }
+    .oqs-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--oasis-text); margin-bottom: 4px; }
+    .oqs-input, .oqs-select, .oqs-textarea {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      font-family: inherit; font-size: 0.88rem; color: var(--oasis-text); background: #fff;
+    }
+    .oqs-input:focus, .oqs-select:focus, .oqs-textarea:focus {
+      outline: none; border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.1);
+    }
+    .oqs-textarea { min-height: 84px; resize: vertical; }
+
+    /* SIGN CHAIN STEPS */
+    .oqs-chain { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .oqs-chain-step {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      border: 1px solid var(--oasis-border); background: #f8f9fa; color: var(--oasis-muted);
+    }
+    .oqs-chain-step.done { background: #eaf4f2; border-color: var(--oasis-green); color: var(--oasis-green); }
+    .oqs-chain-step.current { background: #fdf2f3; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+    .oqs-chain-step.rejected { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* TABLE */
+    .oqs-table-wrap { overflow-x: auto; border: 1px solid var(--oasis-border); border-radius: 14px; background: #fff; }
+    .oqs-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+    .oqs-table th { background: #f8f9fa; padding: 12px 14px; font-weight: 700; border-bottom: 1px solid var(--oasis-border); color: var(--oasis-text); white-space: nowrap; }
+    .oqs-table td { padding: 11px 14px; border-bottom: 1px solid var(--oasis-border); vertical-align: middle; }
+    .oqs-table tr:last-child td { border-bottom: 0; }
+    .oqs-table tr.anulado td { text-decoration: line-through; color: #6b7280; background: #f9fafb; }
+
+    /* MODAL */
+    .oqs-modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15,17,21,0.68);
+      z-index: 9999; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(3px);
+    }
+    .oqs-modal-backdrop.show { display: flex; }
+    .oqs-modal {
+      background: #fff; border-top: 5px solid var(--oasis-burgundy); border-radius: 18px;
+      width: 100%; max-width: 680px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .oqs-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3; }
+    .oqs-modal-head h3 { margin: 0; font-size: 1.05rem; color: var(--oasis-burgundy); }
+    .oqs-modal-close { border: 0; background: transparent; font-size: 1.5rem; font-weight: 800; color: var(--oasis-text); cursor: pointer; }
+    .oqs-modal-body { flex: 1; overflow-y: auto; padding: 20px; }
+    .oqs-modal-foot { padding: 12px 20px; border-top: 1px solid var(--oasis-border); background: #f8f9fa; display: flex; justify-content: flex-end; gap: 10px; }
+
+    .oqs-toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 10000;
+    }
+    .oqs-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) { .oqs-kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .oqs-grid-2, .oqs-form-grid { grid-template-columns: 1fr; } .oqs-kpi-row { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="oasis-header-slot"></div>
+
+  <main class="oasis-qs-full">
+    <!-- HERO -->
+    <section class="oqs-hero">
+      <div class="oqs-hero-inner">
+        <div class="oqs-badges-row">
+          <span class="oqs-badge">🔒 Acceso Privado • Comisión Directiva</span>
+          <span class="oqs-badge green" id="badge-gestion">Gestión 2026-2027</span>
+        </div>
+        <h1>Oficina CD • CEFTA OASIS (UPC)</h1>
+        <p class="oqs-hero-sub">Sistema interno de gestión, directivas, peticiones, caja y firmas en cadena</p>
+        <p class="oqs-hero-lead">Espacio restringido exclusivamente a las 8 oficinas autorizadas con correo institucional @upc.edu.ar. Los permisos se validan por cargo y gestión.</p>
+      </div>
+    </section>
+
+    <div class="oqs-wave" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+      </svg>
+    </div>
+
+    <!-- PANTALLA DE ACCESO (SI NO HAY SESIÓN EN LAYOUT) -->
+    <section id="view-login" class="oqs-login-wrap">
+      <div class="oqs-card">
+        <span class="oqs-eyebrow">Autenticación institucional</span>
+        <h3>Acceso restringido a la Comisión Directiva</h3>
+        <p>Iniciá sesión con tu perfil de Comisión Directiva desde el botón <strong>Acceso CD</strong> del menú superior para habilitar la pestaña y las funciones de tu oficina.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+          <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-open-layout-login">🔐 Abrir Acceso CD</button>
+          <a href="index.html" class="oqs-btn oqs-btn-out-g">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- APLICACIÓN PRIVADA -->
+    <div id="view-app" style="display:none;">
+      <div class="oqs-session-bar">
+        <div class="oqs-session-inner">
+          <div>
+            <span class="oqs-session-tag" id="ses-office">Oficina</span>
+            <span class="oqs-session-tag green" id="ses-gestion">Gestión 2026-2027</span>
+            <strong id="ses-email" style="margin-left:6px;"></strong>
+            <span id="ses-interino" style="font-size:0.8rem; color:var(--oasis-muted); margin-left:6px;"></span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="switch-gestion" class="oqs-select" style="width:auto; padding:5px 10px; font-size:0.8rem;">
+              <option value="2026-2027">Gestión 2026-2027 (Activa)</option>
+              <option value="2025-2026">Gestión 2025-2026 (Solo lectura)</option>
+            </select>
+            <button type="button" class="oqs-btn oqs-btn-out-b oqs-btn-sm" id="btn-logout">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="oqs-sec oqs-sec-soft">
+        <div class="oqs-container">
+          <!-- KPIs -->
+          <div class="oqs-kpi-row" id="kpi-row"></div>
+
+          <!-- NAV TABS -->
+          <div class="oqs-tabs" id="main-tabs">
+            <button type="button" class="oqs-tab active" data-tab="mensajeria">💬 Mensajería</button>
+            <button type="button" class="oqs-tab" data-tab="directivas">📋 Directivas</button>
+            <button type="button" class="oqs-tab" data-tab="peticiones">📨 Peticiones</button>
+            <button type="button" class="oqs-tab" data-tab="firmas">✍️ Firmas en cadena</button>
+            <button type="button" class="oqs-tab" data-tab="caja" id="tab-btn-caja">💰 Caja</button>
+            <button type="button" class="oqs-tab" data-tab="agenda">📅 Agenda</button>
+            <button type="button" class="oqs-tab" data-tab="cuaderno">📓 Cuaderno</button>
+            <button type="button" class="oqs-tab" data-tab="auditoria">🛡️ Admin y Avisos</button>
+          </div>
+
+          <!-- PANEL: MENSAJERÍA -->
+          <div class="oqs-panel active" id="panel-mensajeria">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow">Comunicación interna privada</span>
+                <h2 class="oqs-title">Mensajería entre oficinas</h2>
+                <p class="oqs-subtitle">Cada mensaje es visible únicamente para la oficina emisora y la destinataria.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-msg">+ Nuevo mensaje</button>
+            </div>
+            <div id="list-mensajes"></div>
+          </div>
+
+          <!-- PANEL: DIRECTIVAS -->
+          <div class="oqs-panel" id="panel-directivas">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow">Seguimiento ejecutivo</span>
+                <h2 class="oqs-title">Directivas</h2>
+                <p class="oqs-subtitle">Presidencia crea, Secretaría General delega y la secretaría asignada marca como cumplida.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-dir">+ Crear directiva</button>
+            </div>
+            <div id="list-directivas"></div>
+          </div>
+
+          <!-- PANEL: PETICIONES -->
+          <div class="oqs-panel" id="panel-peticiones">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow green">Circuito formal</span>
+                <h2 class="oqs-title">Peticiones</h2>
+                <p class="oqs-subtitle">Las 8 oficinas presentan → Secretaría General eleva o devuelve → Presidencia aprueba o rechaza.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-green" id="btn-new-pet">+ Presentar petición</button>
+            </div>
+            <div id="list-peticiones"></div>
+          </div>
+
+          <!-- PANEL: FIRMAS EN CADENA -->
+          <div class="oqs-panel" id="panel-firmas">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow">Expedientes y numeración correlativa</span>
+                <h2 class="oqs-title">Firmas en cadena</h2>
+                <p class="oqs-subtitle">Orden estricto sobre PDF fijo. Al completarse la cadena se asigna ACTA-XXX/2027 o RES-XXX/2027 sin repeticiones.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-firma">+ Iniciar cadena de firma</button>
+            </div>
+            <div id="list-firmas"></div>
+          </div>
+
+          <!-- PANEL: CAJA -->
+          <div class="oqs-panel" id="panel-caja">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow green">Control patrimonial</span>
+                <h2 class="oqs-title">Caja del CEFTA</h2>
+                <p class="oqs-subtitle">Visible solo para Presidencia, Secretaría General y Finanzas. Los movimientos no se borran: se anulan con registro.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="oqs-btn oqs-btn-out-g" id="btn-export-caja">📥 Exportar Excel (CSV)</button>
+                <button type="button" class="oqs-btn oqs-btn-green" id="btn-new-mov">+ Cargar movimiento</button>
+              </div>
+            </div>
+            <div class="oqs-kpi-row" id="caja-kpis"></div>
+            <div class="oqs-table-wrap">
+              <table class="oqs-table">
+                <thead>
+                  <tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Categoría</th><th>Monto</th><th>Estado / Comprobante</th><th>Acción</th></tr>
+                </thead>
+                <tbody id="tbody-caja"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL: AGENDA -->
+          <div class="oqs-panel" id="panel-agenda">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow">Calendario compartido</span>
+                <h2 class="oqs-title">Agenda de la Comisión</h2>
+                <p class="oqs-subtitle">Eventos compartidos con aviso automático por correo 24 horas antes a los participantes.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-ev">+ Nuevo evento</button>
+            </div>
+            <div class="oqs-grid-2" id="list-agenda"></div>
+          </div>
+
+          <!-- PANEL: CUADERNO -->
+          <div class="oqs-panel" id="panel-cuaderno">
+            <div class="oqs-card green">
+              <span class="oqs-eyebrow green">Privado de tu oficina</span>
+              <h2 class="oqs-title">Cuaderno de notas</h2>
+              <p class="oqs-subtitle">Guardado automático en el navegador (en producción: base de datos privada). No se transfiere al cambiar de gestión.</p>
+              <textarea id="cuaderno-text" class="oqs-textarea" style="min-height:220px; margin-top:8px;" placeholder="Escribí acá las notas internas de tu secretaría..."></textarea>
+              <div style="font-size:0.8rem; color:var(--oasis-green); font-weight:700;" id="cuaderno-status">Listo</div>
+            </div>
+          </div>
+
+          <!-- PANEL: ADMIN, AVISOS Y AUDITORÍA -->
+          <div class="oqs-panel" id="panel-auditoria">
+            <div class="oqs-grid-2">
+              <div class="oqs-card">
+                <span class="oqs-eyebrow">Gestión de usuarios (Admin)</span>
+                <h3>Padrón de oficinas autorizadas</h3>
+                <div id="admin-users-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+                <button type="button" class="oqs-btn oqs-btn-out-b oqs-btn-sm" id="btn-traspaso" style="margin-top:8px;">🔄 Simular traspaso de gestión</button>
+              </div>
+              <div class="oqs-card green">
+                <span class="oqs-eyebrow green">Trazabilidad y notificaciones</span>
+                <h3>Cola de avisos por correo y registro de actividad</h3>
+                <div id="audit-log" style="max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MODAL GENÉRICO -->
+    <div class="oqs-modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="oqs-modal">
+        <div class="oqs-modal-head">
+          <h3 id="modal-title">Acción</h3>
+          <button type="button" class="oqs-modal-close" id="modal-close">×</button>
+        </div>
+        <div class="oqs-modal-body" id="modal-body"></div>
+        <div class="oqs-modal-foot">
+          <button type="button" class="oqs-btn oqs-btn-out-b oqs-btn-sm" id="modal-cancel">Cancelar</button>
+          <button type="button" class="oqs-btn oqs-btn-green oqs-btn-sm" id="modal-submit">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="oqs-toast" id="oqs-toast"></div>
+  </main>
+
+  <div id="oasis-footer-slot"></div>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      const OFICINAS = [
+        "Presidencia",
+        "Secretaría General",
+        "Asuntos Estudiantiles",
+        "Actas",
+        "Ambiente",
+        "Finanzas",
+        "Prensa y Difusión",
+        "Recreación y Cultura"
+      ];
+
+      const ID_TO_OFFICE = {
+        101: "Presidencia",
+        102: "Secretaría General",
+        103: "Asuntos Estudiantiles",
+        104: "Recreación y Cultura",
+        105: "Ambiente",
+        106: "Finanzas",
+        107: "Prensa y Difusión",
+        108: "Actas"
+      };
+
+      const CADENAS_FIRMA = {
+        "General": ["Presidencia", "Secretaría General"],
+        "Institucional con acta": ["Presidencia", "Secretaría General", "Actas"],
+        "Gasto": ["Presidencia", "Secretaría General", "Finanzas"],
+        "Gasto con acta": ["Presidencia", "Secretaría General", "Actas", "Finanzas"]
+      };
+
+      const USERS_SEED = [
+        { id: 101, email: "lucianojosevillarreal@upc.edu.ar", office: "Presidencia", name: "Luciano Villarreal", gestion: "2026-2027", admin: true },
+        { id: 102, email: "florenciaabigailsalguero@upc.edu.ar", office: "Secretaría General", name: "Florencia Salguero", gestion: "2026-2027", admin: true },
+        { id: 103, email: "asuntos.estudiantiles@upc.edu.ar", office: "Asuntos Estudiantiles", name: "Vacante (Interinato)", gestion: "2026-2027", admin: false },
+        { id: 104, email: "guillermoramirososacanseco@upc.edu.ar", office: "Recreación y Cultura", name: "Guillermo Sosa", gestion: "2026-2027", admin: false },
+        { id: 105, email: "giselle.echegaray@upc.edu.ar", office: "Ambiente", name: "Giselle Echegaray", gestion: "2026-2027", admin: false },
+        { id: 106, email: "braianezequielboissonnetboscatto@upc.edu.ar", office: "Finanzas", name: "Braian Boissonnet", gestion: "2026-2027", admin: false },
+        { id: 107, email: "abigaildeboragomez@upc.edu.ar", office: "Prensa y Difusión", name: "Abigail Gómez", gestion: "2026-2027", admin: false },
+        { id: 108, email: "melisazoerobledo@upc.edu.ar", office: "Actas", name: "Melisa Robledo", gestion: "2026-2027", admin: false }
+      ];
+
+      const KEY = "oasis_oficina_cd_state_v1";
+      const DEFAULT_DATA = {
+        users: USERS_SEED,
+        counters: { ACTA: 0, RES: 0, year: 2027 },
+        mensajes: [
+          { id: "m1", from: "Secretaría General", to: "Presidencia", subject: "Orden del día próxima reunión", body: "Adjunto borrador del temario para revisar antes del viernes.", attachment: "temario-cd.pdf", date: "2026-12-28 16:10", read: false }
+        ],
+        directivas: [
+          { id: "d1", title: "Plan Anual de Trabajo 2027", desc: "Presentar cronograma tentativo de actividades por secretaría.", assigned: "Ambiente", status: "En ejecución", due: "2027-01-15", comments: ["Delegada por Secretaría General."], gestion: "2026-2027" }
+        ],
+        peticiones: [
+          { id: "p1", from: "Recreación y Cultura", title: "Compra de insumos torneo bienvenida", desc: "Solicitamos aprobación de presupuesto estimado.", status: "En Secretaría General", observation: "", reason: "", gestion: "2026-2027" }
+        ],
+        firmas: [
+          { id: "f1", title: "Acta Sesión Ordinaria N.º 01", type: "ACTA", motivo: "Institucional con acta", docUrl: "https://docs.google.com/document/d/ejemplo", version: 1, initiator: "Actas", chain: ["Presidencia", "Secretaría General", "Actas"], step: 0, status: "En curso", number: "", history: [], rejectReason: "", gestion: "2026-2027" }
+        ],
+        caja: [
+          { id: "c1", date: "2026-12-10", type: "Ingreso", concept: "Aporte fondo inicial gestión", category: "Institucional", amount: 150000, receipt: "comprobante-001.pdf", voided: false, voidReason: "", gestion: "2026-2027" },
+          { id: "c2", date: "2026-12-18", type: "Egreso", concept: "Resmas e impresiones mesa de entrada", category: "Librería", amount: 18500, receipt: "factura-b-102.jpg", voided: false, voidReason: "", gestion: "2026-2027" }
+        ],
+        agenda: [
+          { id: "e1", title: "Reunión Ordinaria de CD", date: "2027-01-05", time: "18:00", place: "Oficina CEFTA (FTA)", responsible: "Presidencia y Secretaría General", gestion: "2026-2027" }
+        ],
+        cuadernos: {},
+        audit: [
+          { date: "2026-12-29 10:00", type: "Sistema", text: "Entorno Oficina CD vinculado al logueo del layout (101–108)." }
+        ]
+      };
+
+      let db = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(DEFAULT_DATA);
+      let session = null;
+      let activeGestion = "2026-2027";
+      let modalConfirmHandler = null;
+
+      const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+      const logAudit = (type, text) => {
+        const now = new Date().toISOString().slice(0, 16).replace("T", " ");
+        db.audit.unshift({ date: now, type, text });
+        save();
+      };
+      const notifyEmail = (to, subject) => logAudit("Aviso Correo", `Para: ${to} • ${subject} (sin contenido sensible)`);
+      const toast = (msg) => {
+        const el = document.getElementById("oqs-toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+      };
+      const isReadOnly = () => activeGestion !== "2026-2027";
+      const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      const hasOffice = (office) => {
+        if (!session) return false;
+        if (session.office === office) return true;
+        if (office === "Asuntos Estudiantiles" && (session.office === "Presidencia" || session.office === "Secretaría General")) return true;
+        return false;
+      };
+      const canSeeCaja = () => session && ["Presidencia", "Secretaría General", "Finanzas"].includes(session.office);
+
+      // MODAL
+      const modalBackdrop = document.getElementById("modal-backdrop");
+      const openModal = (title, html, onSubmit) => {
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-body").innerHTML = html;
+        modalConfirmHandler = onSubmit;
+        modalBackdrop.classList.add("show");
+      };
+      const closeModal = () => { modalBackdrop.classList.remove("show"); modalConfirmHandler = null; };
+      document.getElementById("modal-close").onclick = closeModal;
+      document.getElementById("modal-cancel").onclick = closeModal;
+      document.getElementById("modal-submit").onclick = () => {
+        if (modalConfirmHandler && modalConfirmHandler() !== false) { closeModal(); renderAll(); }
+      };
+
+      // SINCRONIZACIÓN CON EL LOGUEO DEL LAYOUT
+      function syncWithLayoutSession(rawSession) {
+        const cd = window.oasisCD;
+        const s = rawSession !== undefined ? rawSession : (cd && typeof cd.getSession === "function" ? cd.getSession() : null);
+
+        if (!s || !s.member) {
+          session = null;
+          document.getElementById("view-app").style.display = "none";
+          document.getElementById("view-login").style.display = "block";
+          return;
+        }
+
+        const memberId = Number(s.member.id);
+        const office = ID_TO_OFFICE[memberId] || s.member.area || "Comisión Directiva";
+        const matched = db.users.find(u => u.id === memberId || u.office === office) || {
+          id: memberId,
+          email: `${office.toLowerCase().replace(/\s+/g, ".")}@upc.edu.ar`,
+          office,
+          name: s.member.name,
+          gestion: "2026-2027",
+          admin: memberId === 101 || memberId === 102
+        };
+
+        session = { ...matched, name: s.member.name || matched.name };
+
+        document.getElementById("view-login").style.display = "none";
+        document.getElementById("view-app").style.display = "block";
+        document.getElementById("ses-office").textContent = session.office;
+        document.getElementById("ses-email").textContent = session.email;
+        document.getElementById("ses-interino").textContent =
+          (session.office === "Presidencia" || session.office === "Secretaría General")
+            ? "(+ interinato Asuntos Estudiantiles)" : "";
+        document.getElementById("tab-btn-caja").classList.toggle("locked", !canSeeCaja());
+        loadCuaderno();
+        renderAll();
+      }
+
+      window.OASIS_OFICINA_CD_EDITOR = {
+        open: () => {
+          if (!session && window.oasisCD && typeof window.oasisCD.openModal === "function") {
+            window.oasisCD.openModal();
+          } else {
+            document.getElementById("main-tabs")?.scrollIntoView({ behavior: "smooth" });
+          }
+        }
+      };
+
+      document.getElementById("btn-open-layout-login").onclick = () => {
+        if (window.oasisCD && typeof window.oasisCD.openModal === "function") {
+          window.oasisCD.openModal();
+        }
+      };
+
+      document.getElementById("btn-logout").onclick = () => {
+        if (window.oasisCD && typeof window.oasisCD.clearSession === "function") {
+          window.oasisCD.clearSession();
+        } else {
+          syncWithLayoutSession(null);
+        }
+      };
+
+      document.getElementById("switch-gestion").onchange = (e) => {
+        activeGestion = e.target.value;
+        document.getElementById("ses-gestion").textContent = `Gestión ${activeGestion}${isReadOnly() ? " (Solo lectura)" : ""}`;
+        document.getElementById("badge-gestion").textContent = `Gestión ${activeGestion}`;
+        renderAll();
+      };
+
+      window.addEventListener("oasis:session-change", (e) => syncWithLayoutSession(e.detail));
+      window.addEventListener("DOMContentLoaded", () => {
+        if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+          window.oasisCD.onSessionChange((s) => syncWithLayoutSession(s), { immediate: true });
+        } else {
+          syncWithLayoutSession();
+        }
+      });
+
+      // TABS
+      document.querySelectorAll("#main-tabs .oqs-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.tab === "caja" && !canSeeCaja()) {
+            toast("Acceso restringido: Caja visible solo para Presidencia, Sec. General y Finanzas.");
+            return;
+          }
+          document.querySelectorAll("#main-tabs .oqs-tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".oqs-panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      // RENDERS
+      function renderKPIs() {
+        const unread = db.mensajes.filter(m => m.to === session.office && !m.read).length;
+        const myDirs = db.directivas.filter(d => d.status !== "Cumplida" && (session.office === "Presidencia" || session.office === "Secretaría General" || hasOffice(d.assigned))).length;
+        const pendFirmas = db.firmas.filter(f => f.status === "En curso" && hasOffice(f.chain[f.step])).length;
+        const pendPets = db.peticiones.filter(p => p.status.includes("Secretaría") || p.status.includes("Elevada")).length;
+        document.getElementById("kpi-row").innerHTML = `
+          <div class="oqs-kpi"><strong>${unread}</strong><span>Mensajes sin leer</span></div>
+          <div class="oqs-kpi green"><strong>${myDirs}</strong><span>Directivas activas</span></div>
+          <div class="oqs-kpi"><strong>${pendFirmas}</strong><span>Firmas en tu turno</span></div>
+          <div class="oqs-kpi green"><strong>${pendPets}</strong><span>Peticiones en trámite</span></div>
+        `;
+      }
+
+      function renderMensajes() {
+        const visible = db.mensajes.filter(m => hasOffice(m.from) || hasOffice(m.to));
+        const wrap = document.getElementById("list-mensajes");
+        if (!visible.length) { wrap.innerHTML = `<div class="oqs-card"><p>No hay mensajes para tu oficina.</p></div>`; return; }
+        wrap.innerHTML = visible.map(m => `
+          <div class="oqs-item-row ${m.to === session.office && !m.read ? "" : "green"}">
+            <div class="oqs-item-row-main">
+              <span class="oqs-pill ${m.read ? "green" : "amber"}">${m.read ? "Leído" : "No leído"}</span>
+              <span class="oqs-pill gray">${esc(m.from)} → ${esc(m.to)}</span>
+              <span style="font-size:0.78rem; color:var(--oasis-muted); margin-left:6px;">${esc(m.date)}</span>
+              <h3 style="margin:6px 0 4px 0; font-size:1rem;">${esc(m.subject)}</h3>
+              <p style="margin:0; font-size:0.88rem; color:var(--oasis-muted);">${esc(m.body)}</p>
+              ${m.attachment ? `<div style="margin-top:6px; font-size:0.8rem; color:var(--oasis-green); font-weight:700;">📎 ${esc(m.attachment)}</div>` : ""}
+            </div>
+            <div class="oqs-item-row-actions">
+              ${hasOffice(m.to) && !m.read ? `<button class="oqs-btn oqs-btn-out-g oqs-btn-sm" onclick="window.__markRead('${m.id}')">Marcar leído</button>` : ""}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      window.__markRead = (id) => {
+        const m = db.mensajes.find(x => x.id === id);
+        if (m) { m.read = true; save(); renderAll(); }
+      };
+
+      document.getElementById("btn-new-msg").onclick = () => {
+        if (isReadOnly()) return toast("Gestión archivada en solo lectura.");
+        const opts = OFICINAS.filter(o => o !== session.office).map(o => `<option>${o}</option>`).join("");
+        openModal("Nuevo mensaje interno", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Para</label><select id="m-to" class="oqs-select">${opts}</select></div>
+            <div class="oqs-field oqs-form-full"><label>Asunto</label><input id="m-sub" class="oqs-input" required></div>
+            <div class="oqs-field oqs-form-full"><label>Mensaje</label><textarea id="m-body" class="oqs-textarea"></textarea></div>
+            <div class="oqs-field oqs-form-full"><label>Adjunto (nombre de archivo)</label><input id="m-att" class="oqs-input" placeholder="documento.pdf"></div>
+          </div>`, () => {
+          const to = document.getElementById("m-to").value;
+          const subject = document.getElementById("m-sub").value.trim();
+          const body = document.getElementById("m-body").value.trim();
+          const attachment = document.getElementById("m-att").value.trim();
+          if (!subject || !body) return false;
+          db.mensajes.unshift({ id: "m" + Date.now(), from: session.office, to, subject, body, attachment, date: new Date().toISOString().slice(0,16).replace("T"," "), read: false });
+          notifyEmail(to, `Mensaje nuevo de ${session.office}`);
+          save(); toast("Mensaje enviado y aviso generado.");
+        });
+      };
+
+      function renderDirectivas() {
+        const canCreate = session.office === "Presidencia";
+        document.getElementById("btn-new-dir").disabled = !canCreate || isReadOnly();
+        const visible = db.directivas.filter(d => d.gestion === activeGestion && (session.office === "Presidencia" || session.office === "Secretaría General" || hasOffice(d.assigned)));
+        const wrap = document.getElementById("list-directivas");
+        if (!visible.length) { wrap.innerHTML = `<div class="oqs-card"><p>Sin directivas visibles para tu oficina.</p></div>`; return; }
+        wrap.innerHTML = visible.map(d => {
+          const stCls = d.status === "Cumplida" ? "green" : d.status === "Atrasada" ? "red" : d.status === "En ejecución" ? "amber" : "";
+          const canDel = session.office === "Secretaría General" && d.status === "Enviada" && !isReadOnly();
+          const canDone = hasOffice(d.assigned) && d.status !== "Cumplida" && !isReadOnly();
+          return `
+            <div class="oqs-item-row ${d.status === "Cumplida" ? "green" : ""}">
+              <div class="oqs-item-row-main">
+                <span class="oqs-pill ${stCls}">${esc(d.status)}</span>
+                <span class="oqs-pill gray">Asignada: ${esc(d.assigned)}</span>
+                <span class="oqs-pill gray">Vence: ${esc(d.due)}</span>
+                <h3 style="margin:6px 0 4px 0; font-size:1rem;">${esc(d.title)}</h3>
+                <p style="margin:0; font-size:0.88rem; color:var(--oasis-muted);">${esc(d.desc)}</p>
+              </div>
+              <div class="oqs-item-row-actions">
+                ${canDel ? `<button class="oqs-btn oqs-btn-out-b oqs-btn-sm" onclick="window.__dirAction('${d.id}','delegar')">Delegar</button>` : ""}
+                ${canDone ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__dirAction('${d.id}','cumplir')">Marcar cumplida</button>` : ""}
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      window.__dirAction = (id, act) => {
+        const d = db.directivas.find(x => x.id === id);
+        if (!d) return;
+        if (act === "delegar") { d.status = "En ejecución"; notifyEmail(d.assigned, `Directiva delegada: ${d.title}`); }
+        if (act === "cumplir") { d.status = "Cumplida"; notifyEmail("Presidencia y Secretaría General", `Directiva cumplida: ${d.title}`); }
+        save(); renderAll(); toast("Estado actualizado.");
+      };
+
+      document.getElementById("btn-new-dir").onclick = () => {
+        const opts = OFICINAS.map(o => `<option>${o}</option>`).join("");
+        openModal("Crear nueva directiva", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Título</label><input id="d-title" class="oqs-input"></div>
+            <div class="oqs-field"><label>Secretaría asignada</label><select id="d-ass" class="oqs-select">${opts}</select></div>
+            <div class="oqs-field"><label>Fecha límite</label><input type="date" id="d-due" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Descripción</label><textarea id="d-desc" class="oqs-textarea"></textarea></div>
+          </div>`, () => {
+          const title = document.getElementById("d-title").value.trim();
+          const assigned = document.getElementById("d-ass").value;
+          const due = document.getElementById("d-due").value || "2027-01-31";
+          const desc = document.getElementById("d-desc").value.trim();
+          if (!title) return false;
+          db.directivas.unshift({ id: "d" + Date.now(), title, desc, assigned, status: "Enviada", due, comments: [], gestion: "2026-2027" });
+          notifyEmail("Secretaría General", `Directiva nueva: ${title}`);
+          save(); toast("Directiva creada.");
+        });
+      };
+
+      function renderPeticiones() {
+        document.getElementById("btn-new-pet").disabled = isReadOnly();
+        const wrap = document.getElementById("list-peticiones");
+        const list = db.peticiones.filter(p => p.gestion === activeGestion);
+        wrap.innerHTML = list.map(p => {
+          const canSG = session.office === "Secretaría General" && p.status === "En Secretaría General" && !isReadOnly();
+          const canPR = session.office === "Presidencia" && p.status === "Elevada a Presidencia" && !isReadOnly();
+          const cls = p.status === "Aprobada" ? "green" : p.status === "Rechazada" ? "red" : "amber";
+          return `
+            <div class="oqs-item-row ${p.status === "Aprobada" ? "green" : ""}">
+              <div class="oqs-item-row-main">
+                <span class="oqs-pill ${cls}">${esc(p.status)}</span>
+                <span class="oqs-pill gray">Presenta: ${esc(p.from)}</span>
+                <h3 style="margin:6px 0 4px 0; font-size:1rem;">${esc(p.title)}</h3>
+                <p style="margin:0; font-size:0.88rem; color:var(--oasis-muted);">${esc(p.desc)}</p>
+                ${p.observation ? `<p style="margin:4px 0 0 0; font-size:0.82rem; color:#92400e;"><strong>Obs. Sec. General:</strong> ${esc(p.observation)}</p>` : ""}
+                ${p.reason ? `<p style="margin:4px 0 0 0; font-size:0.82rem; color:var(--oasis-burgundy);"><strong>Resolución Presidencia:</strong> ${esc(p.reason)}</p>` : ""}
+              </div>
+              <div class="oqs-item-row-actions">
+                ${canSG ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__petAct('${p.id}','elevar')">Elevar</button><button class="oqs-btn oqs-btn-out-b oqs-btn-sm" onclick="window.__petAct('${p.id}','devolver')">Devolver</button>` : ""}
+                ${canPR ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__petAct('${p.id}','aprobar')">Aprobar</button><button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__petAct('${p.id}','rechazar')">Rechazar</button>` : ""}
+              </div>
+            </div>`;
+        }).join("") || `<div class="oqs-card"><p>Sin peticiones registradas.</p></div>`;
+      }
+
+      window.__petAct = (id, act) => {
+        const p = db.peticiones.find(x => x.id === id);
+        if (!p) return;
+        if (act === "elevar") { p.status = "Elevada a Presidencia"; notifyEmail("Presidencia", `Petición elevada: ${p.title}`); }
+        if (act === "devolver") { p.status = "Devuelta con observación"; p.observation = prompt("Observación para la oficina:") || "Revisar detalle"; notifyEmail(p.from, `Petición devuelta: ${p.title}`); }
+        if (act === "aprobar") { p.status = "Aprobada"; p.reason = prompt("Comentario de aprobación (opcional):") || "Aprobada"; notifyEmail(p.from, `Petición aprobada: ${p.title}`); }
+        if (act === "rechazar") { p.status = "Rechazada"; p.reason = prompt("Motivo del rechazo:") || "No procede"; notifyEmail(p.from, `Petición rechazada: ${p.title}`); }
+        save(); renderAll();
+      };
+
+      document.getElementById("btn-new-pet").onclick = () => {
+        openModal("Presentar petición", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Título</label><input id="p-title" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Detalle de la petición</label><textarea id="p-desc" class="oqs-textarea"></textarea></div>
+          </div>`, () => {
+          const title = document.getElementById("p-title").value.trim();
+          const desc = document.getElementById("p-desc").value.trim();
+          if (!title) return false;
+          db.peticiones.unshift({ id: "p" + Date.now(), from: session.office, title, desc, status: "En Secretaría General", observation: "", reason: "", gestion: "2026-2027" });
+          notifyEmail("Secretaría General", `Petición nueva de ${session.office}`);
+          save(); toast("Petición enviada a Secretaría General.");
+        });
+      };
+
+      function renderFirmas() {
+        document.getElementById("btn-new-firma").disabled = isReadOnly();
+        const wrap = document.getElementById("list-firmas");
+        wrap.innerHTML = db.firmas.map(f => {
+          const myTurn = f.status === "En curso" && hasOffice(f.chain[f.step]) && !isReadOnly();
+          const steps = f.chain.map((role, idx) => {
+            const cls = idx < f.step ? "done" : (idx === f.step && f.status === "En curso" ? "current" : (f.status === "Rechazada" && idx === f.step ? "rejected" : ""));
+            return `<span class="oqs-chain-step ${cls}">${idx + 1}. ${esc(role)}</span>`;
+          }).join("");
+          return `
+            <div class="oqs-item-row ${f.status === "Completada" ? "green" : ""}">
+              <div class="oqs-item-row-main">
+                <span class="oqs-pill ${f.status === "Completada" ? "green" : f.status === "Rechazada" ? "red" : "amber"}">${esc(f.status)}</span>
+                <span class="oqs-pill gray">${esc(f.motivo)} • v${f.version}</span>
+                ${f.number ? `<span class="oqs-pill green">N.º ${esc(f.number)}</span>` : ""}
+                <h3 style="margin:6px 0 4px 0; font-size:1rem;">${esc(f.title)}</h3>
+                <div class="oqs-chain">${steps}</div>
+                ${f.rejectReason ? `<p style="margin:6px 0 0 0; font-size:0.82rem; color:#991b1b;"><strong>Motivo rechazo:</strong> ${esc(f.rejectReason)}</p>` : ""}
+              </div>
+              <div class="oqs-item-row-actions">
+                ${myTurn ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__firmaAct('${f.id}','sign')">Firmar (tu turno)</button><button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__firmaAct('${f.id}','reject')">Rechazar</button>` : ""}
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      window.__firmaAct = (id, act) => {
+        const f = db.firmas.find(x => x.id === id);
+        if (!f || f.status !== "En curso") return;
+        const expected = f.chain[f.step];
+        if (!hasOffice(expected)) return toast("No podés firmar fuera de tu turno.");
+        if (act === "sign") {
+          f.history.push({ by: session.email, office: expected, version: f.version, at: new Date().toISOString() });
+          logAudit("Firma", `${session.office} firmó ${f.title} (v${f.version})`);
+          f.step++;
+          if (f.step >= f.chain.length) {
+            f.status = "Completada";
+            const k = f.type === "ACTA" ? "ACTA" : "RES";
+            db.counters[k]++;
+            const num = String(db.counters[k]).padStart(3, "0");
+            f.number = `${k}-${num}/${db.counters.year}`;
+            notifyEmail(f.initiator, `Cadena completa: ${f.number}`);
+            logAudit("Numeración", `Asignado ${f.number} a ${f.title}`);
+          } else {
+            notifyEmail(f.chain[f.step], `Turno de firma: ${f.title}`);
+          }
+        } else {
+          f.status = "Rechazada";
+          f.rejectReason = prompt("Motivo del rechazo:") || "Observaciones en el documento";
+          notifyEmail(f.initiator, `Firma rechazada en ${f.title}`);
+          logAudit("Firma rechazada", `${session.office} rechazó ${f.title}: ${f.rejectReason}`);
+        }
+        save(); renderAll();
+      };
+
+      document.getElementById("btn-new-firma").onclick = () => {
+        const motivos = Object.keys(CADENAS_FIRMA).map(m => `<option>${m}</option>`).join("");
+        openModal("Iniciar cadena de firma (PDF fijo)", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Título del documento</label><input id="f-title" class="oqs-input"></div>
+            <div class="oqs-field"><label>Tipo de numeración</label><select id="f-type" class="oqs-select"><option value="RES">Resolución (RES)</option><option value="ACTA">Acta (ACTA)</option></select></div>
+            <div class="oqs-field"><label>Motivo / Cadena</label><select id="f-motivo" class="oqs-select">${motivos}</select></div>
+            <div class="oqs-field oqs-form-full"><label>Enlace Google Docs origen</label><input id="f-url" class="oqs-input" placeholder="https://docs.google.com/document/d/..."></div>
+          </div>`, () => {
+          const title = document.getElementById("f-title").value.trim();
+          const type = document.getElementById("f-type").value;
+          const motivo = document.getElementById("f-motivo").value;
+          const docUrl = document.getElementById("f-url").value.trim();
+          if (!title) return false;
+          const chain = CADENAS_FIRMA[motivo];
+          db.firmas.unshift({ id: "f" + Date.now(), title, type, motivo, docUrl, version: 1, initiator: session.office, chain, step: 0, status: "En curso", number: "", history: [], rejectReason: "", gestion: "2026-2027" });
+          notifyEmail(chain[0], `Turno de firma: ${title}`);
+          save(); toast("Cadena iniciada. Aviso enviado al primer firmante.");
+        });
+      };
+
+      function renderCaja() {
+        if (!canSeeCaja()) return;
+        const canLoad = session.office === "Finanzas" && !isReadOnly();
+        document.getElementById("btn-new-mov").disabled = !canLoad;
+        const movs = db.caja.filter(m => m.gestion === activeGestion);
+        let ing = 0, egr = 0;
+        movs.forEach(m => { if (!m.voided) { if (m.type === "Ingreso") ing += m.amount; else egr += m.amount; } });
+        const saldo = ing - egr;
+        document.getElementById("caja-kpis").innerHTML = `
+          <div class="oqs-kpi green"><strong>$${ing.toLocaleString("es-AR")}</strong><span>Ingresos</span></div>
+          <div class="oqs-kpi"><strong>$${egr.toLocaleString("es-AR")}</strong><span>Egresos</span></div>
+          <div class="oqs-kpi green"><strong>$${saldo.toLocaleString("es-AR")}</strong><span>Saldo actual</span></div>
+          <div class="oqs-kpi"><strong>${movs.filter(m => m.voided).length}</strong><span>Movimientos anulados</span></div>
+        `;
+        document.getElementById("tbody-caja").innerHTML = movs.map(m => `
+          <tr class="${m.voided ? "anulado" : ""}">
+            <td>${esc(m.date)}</td>
+            <td><span class="oqs-pill ${m.type === "Ingreso" ? "green" : ""}">${esc(m.type)}</span></td>
+            <td>${esc(m.concept)}</td>
+            <td>${esc(m.category)}</td>
+            <td><strong>$${m.amount.toLocaleString("es-AR")}</strong></td>
+            <td>${m.voided ? `Anulado: ${esc(m.voidReason)}` : `📎 ${esc(m.receipt || "Sin adjunto")}`}</td>
+            <td>${canLoad && !m.voided ? `<button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__anular('${m.id}')">Anular</button>` : "—"}</td>
+          </tr>`).join("");
+      }
+
+      window.__anular = (id) => {
+        const m = db.caja.find(x => x.id === id);
+        if (!m) return;
+        const r = prompt("Motivo de anulación:");
+        if (!r) return;
+        m.voided = true;
+        m.voidReason = r;
+        logAudit("Caja", `Movimiento anulado (${m.concept}): ${r}`);
+        save(); renderCaja();
+      };
+
+      document.getElementById("btn-new-mov").onclick = () => {
+        openModal("Cargar movimiento de caja", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field"><label>Fecha</label><input type="date" id="c-date" class="oqs-input" value="2026-12-29"></div>
+            <div class="oqs-field"><label>Tipo</label><select id="c-type" class="oqs-select"><option>Ingreso</option><option>Egreso</option></select></div>
+            <div class="oqs-field oqs-form-full"><label>Concepto</label><input id="c-con" class="oqs-input"></div>
+            <div class="oqs-field"><label>Categoría</label><input id="c-cat" class="oqs-input" placeholder="Librería, Eventos..."></div>
+            <div class="oqs-field"><label>Monto ($)</label><input type="number" id="c-amt" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Comprobante (PDF o imagen)</label><input id="c-rec" class="oqs-input" placeholder="factura.pdf"></div>
+          </div>`, () => {
+          const concept = document.getElementById("c-con").value.trim();
+          const amount = Number(document.getElementById("c-amt").value);
+          if (!concept || !amount) return false;
+          db.caja.unshift({ id: "c" + Date.now(), date: document.getElementById("c-date").value, type: document.getElementById("c-type").value, concept, category: document.getElementById("c-cat").value || "General", amount, receipt: document.getElementById("c-rec").value, voided: false, voidReason: "", gestion: "2026-2027" });
+          logAudit("Caja", `Nuevo movimiento: ${concept} ($${amount})`);
+          save(); toast("Movimiento registrado.");
+        });
+      };
+
+      document.getElementById("btn-export-caja").onclick = () => {
+        const rows = [["Fecha","Tipo","Concepto","Categoria","Monto","Estado","Comprobante"]];
+        db.caja.forEach(m => rows.push([m.date, m.type, m.concept, m.category, m.amount, m.voided ? "Anulado" : "Vigente", m.receipt]));
+        const csv = rows.map(r => r.map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+        a.download = `caja-cefta-${activeGestion}.csv`;
+        a.click();
+      };
+
+      function renderAgenda() {
+        document.getElementById("btn-new-ev").disabled = isReadOnly();
+        document.getElementById("list-agenda").innerHTML = db.agenda.map(e => `
+          <div class="oqs-card green">
+            <span class="oqs-pill green">📅 ${esc(e.date)} • ${esc(e.time)}</span>
+            <h3>${esc(e.title)}</h3>
+            <p><strong>Lugar:</strong> ${esc(e.place)}<br><strong>Responsables:</strong> ${esc(e.responsible)}</p>
+          </div>`).join("");
+      }
+
+      document.getElementById("btn-new-ev").onclick = () => {
+        openModal("Nuevo evento en Agenda", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Título</label><input id="e-title" class="oqs-input"></div>
+            <div class="oqs-field"><label>Fecha</label><input type="date" id="e-date" class="oqs-input"></div>
+            <div class="oqs-field"><label>Hora</label><input type="time" id="e-time" class="oqs-input"></div>
+            <div class="oqs-field"><label>Lugar</label><input id="e-place" class="oqs-input"></div>
+            <div class="oqs-field"><label>Responsables</label><input id="e-resp" class="oqs-input"></div>
+          </div>`, () => {
+          const title = document.getElementById("e-title").value.trim();
+          if (!title) return false;
+          db.agenda.unshift({ id: "e" + Date.now(), title, date: document.getElementById("e-date").value, time: document.getElementById("e-time").value, place: document.getElementById("e-place").value, responsible: document.getElementById("e-resp").value, gestion: "2026-2027" });
+          notifyEmail("Participantes", `Evento agendado (aviso 24h antes): ${title}`);
+          save(); toast("Evento agregado a la Agenda.");
+        });
+      };
+
+      function loadCuaderno() {
+        const el = document.getElementById("cuaderno-text");
+        el.value = db.cuadernos[session.office] || "";
+        el.oninput = () => {
+          db.cuadernos[session.office] = el.value;
+          save();
+          document.getElementById("cuaderno-status").textContent = "Guardado automático ✓";
+        };
+      }
+
+      function renderAuditoria() {
+        document.getElementById("admin-users-list").innerHTML = db.users.map(u => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#f8f9fa; border:1px solid var(--oasis-border); border-radius:8px; font-size:0.82rem;">
+            <div><strong>${esc(u.office)}</strong><br><span style="color:var(--oasis-muted);">${esc(u.email)}</span></div>
+            <span class="oqs-pill green">${esc(u.gestion)}</span>
+          </div>`).join("");
+        document.getElementById("audit-log").innerHTML = db.audit.slice(0, 30).map(a => `
+          <div style="font-size:0.82rem; padding:8px 10px; background:#f8f9fa; border-left:3px solid var(--oasis-green); border-radius:6px;">
+            <strong>[${esc(a.type)}]</strong> ${esc(a.text)} <div style="font-size:0.72rem; color:var(--oasis-muted);">${esc(a.date)}</div>
+          </div>`).join("");
+      }
+
+      document.getElementById("btn-traspaso").onclick = () => {
+        if (!session.admin) return toast("Solo el administrador designado puede ejecutar el traspaso.");
+        logAudit("Traspaso", "Simulación: registros actuales archivados en solo lectura; directivas y peticiones pendientes transferidas.");
+        toast("Traspaso simulado (ver registro de actividad).");
+        renderAuditoria();
+      };
+
+      function renderAll() {
+        if (!session) return;
+        renderKPIs();
+        renderMensajes();
+        renderDirectivas();
+        renderPeticiones();
+        renderFirmas();
+        renderCaja();
+        renderAgenda();
+        renderAuditoria();
+      }
+    })();
+  </script>
+</body>
+</html>
