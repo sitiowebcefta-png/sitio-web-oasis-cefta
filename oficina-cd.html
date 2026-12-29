@@ -406,7 +406,7 @@
               <div>
                 <span class="oqs-eyebrow">Calendario compartido</span>
                 <h2 class="oqs-title">Agenda de la Comisión</h2>
-                <p class="oqs-subtitle">Eventos compartidos visibles en vivo para toda la Comisión Directiva.</p>
+                <p class="oqs-subtitle">Eventos compartidos visibles en vivo para toda la Comisión Directiva, ordenados por proximidad en el calendario.</p>
               </div>
               <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-ev">+ Nuevo evento</button>
             </div>
@@ -1404,7 +1404,7 @@
         a.click();
       };
 
-      // AGENDA (EDITABLE + TIPOS + ORDEN DEL DÍA)
+      // AGENDA (EDITABLE + TIPOS + ORDEN DEL DÍA + ORDEN POR PROXIMIDAD)
       function openAgendaModal(existing = null) {
         if (isReadOnly()) return toast("Gestión archivada en solo lectura.");
         const curType = existing?.type || "Evento";
@@ -1476,7 +1476,31 @@
 
       function renderAgenda() {
         document.getElementById("btn-new-ev").disabled = isReadOnly();
-        const list = db.agenda.filter(e => e.gestion === activeGestion);
+
+        const now = Date.now();
+        const parseEventTs = (e) => {
+          if (!e.date) return null;
+          const time = e.time && /^\d{2}:\d{2}$/.test(e.time) ? e.time : "23:59";
+          const ts = new Date(`${e.date}T${time}:00`).getTime();
+          return Number.isNaN(ts) ? null : ts;
+        };
+
+        const list = db.agenda
+          .filter(e => e.gestion === activeGestion)
+          .slice()
+          .sort((a, b) => {
+            const ta = parseEventTs(a);
+            const tb = parseEventTs(b);
+            if (ta === null && tb === null) return 0;
+            if (ta === null) return 1;
+            if (tb === null) return -1;
+
+            const aUpcoming = ta >= now;
+            const bUpcoming = tb >= now;
+            if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1; // Próximos primero
+            return aUpcoming ? ta - tb : tb - ta; // Próximos: más cercano primero | Pasados: más reciente primero
+          });
+
         const canEdit = !isReadOnly();
         document.getElementById("list-agenda").innerHTML = list.length
           ? list.map(e => {
