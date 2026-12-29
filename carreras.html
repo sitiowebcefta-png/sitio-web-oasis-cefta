@@ -153,7 +153,7 @@
   }
   .oasis-modal-bg.open { display: flex; }
   .oasis-modal {
-    background: #fff; width: 100%; max-width: 1020px; max-height: 92vh;
+    background: #fff; width: 100%; max-width: 1080px; max-height: 92vh;
     border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;
     box-shadow: 0 24px 60px rgba(0,0,0,0.28); text-align: left;
   }
@@ -169,7 +169,7 @@
     border-radius: 50%; font-size: 1.2rem; font-weight: 800; cursor: pointer; flex-shrink: 0;
   }
   .oasis-modal-body { padding: 22px 24px; overflow-y: auto; line-height: 1.5; }
-  .oasis-m-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .oasis-m-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .oasis-m-pill {
     background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
     border-radius: 10px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700;
@@ -184,7 +184,7 @@
     padding: 14px 16px; margin-bottom: 12px;
   }
   .oasis-m-year h5 { margin: 0 0 8px; font-size: 0.96rem; font-weight: 800; color: var(--oasis-text); }
-  .oasis-m-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .oasis-m-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
   .oasis-m-col strong { display: block; font-size: 0.78rem; text-transform: uppercase; color: var(--oasis-green); margin-bottom: 4px; }
   .oasis-m-col ul { margin: 0; padding-left: 18px; font-size: 0.85rem; color: var(--oasis-text); }
   .oasis-m-col li { margin-bottom: 3px; }
@@ -196,14 +196,64 @@
     background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 12px;
     padding: 14px 16px; font-size: 0.88rem; color: #92400e;
   }
-  .oasis-hor-table-wrap { overflow-x: auto; border: 1px solid var(--oasis-border); border-radius: 12px; }
-  .oasis-hor-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+
+  /* AGENDA SEMANAL POR AÑO */
+  .oasis-agenda-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+  }
+  .oasis-agenda-tab {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid #cbd5e1;
+    background: #f8fafc; color: #334155; font-size: 0.8rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .oasis-agenda-tab.active {
+    background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff;
+  }
+  .oasis-periodo-strip {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+  }
+  .oasis-periodo-badge {
+    font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    display: inline-block;
+  }
+  .per-anual { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .per-c1 { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+  .per-c2 { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
+  .per-c3 { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+
+  .oasis-agenda-grid {
+    display: grid; grid-template-columns: repeat(6, minmax(145px, 1fr));
+    gap: 10px; overflow-x: auto; padding-bottom: 6px;
+  }
+  .oasis-agenda-day {
+    background: #f8fafc; border: 1px solid var(--oasis-border); border-radius: 14px;
+    padding: 10px; min-height: 150px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .oasis-agenda-day-head {
+    font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--oasis-burgundy); border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;
+    text-align: center;
+  }
+  .oasis-agenda-slot {
+    background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid var(--oasis-green);
+    border-radius: 10px; padding: 8px 9px; font-size: 0.78rem; box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  }
+  .oasis-agenda-slot.per-anual-slot { border-left-color: #d97706; }
+  .oasis-agenda-slot.per-c1-slot { border-left-color: #0284c7; }
+  .oasis-agenda-slot.per-c2-slot { border-left-color: #7c3aed; }
+  .oasis-agenda-slot.per-c3-slot { border-left-color: #16a34a; }
+  .oasis-agenda-slot strong { display: block; color: var(--oasis-text); font-size: 0.81rem; margin-bottom: 2px; }
+  .oasis-agenda-slot .meta { color: var(--oasis-muted); font-size: 0.72rem; line-height: 1.35; }
+  .oasis-agenda-empty { color: #94a3b8; font-size: 0.75rem; text-align: center; margin: auto 0; }
+
+  .oasis-hor-table-wrap { overflow-x: auto; border: 1px solid var(--oasis-border); border-radius: 12px; margin-top: 12px; }
+  .oasis-hor-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
   .oasis-hor-table th {
-    background: #f8fafc; text-align: left; padding: 10px 12px; font-size: 0.75rem;
+    background: #f8fafc; text-align: left; padding: 9px 11px; font-size: 0.74rem;
     text-transform: uppercase; letter-spacing: 0.04em; color: var(--oasis-muted);
     border-bottom: 1px solid var(--oasis-border);
   }
-  .oasis-hor-table td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  .oasis-hor-table td { padding: 9px 11px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
   .oasis-hor-table tr:last-child td { border-bottom: none; }
   .oasis-turno-badge {
     display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 3px 9px;
@@ -227,7 +277,7 @@
   }
   .oasis-ed-backdrop.open { display: flex; }
   .oasis-ed-modal {
-    width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; background: #fff;
+    width: 100%; max-width: 1020px; max-height: 92vh; overflow-y: auto; background: #fff;
     color: var(--oasis-text); border-radius: 20px; border-top: 6px solid var(--oasis-burgundy);
     padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
@@ -276,7 +326,6 @@
   .oasis-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .oasis-ed-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 
-  /* TODOS LOS BOTONES DEL PANEL CON COLOR (NUNCA BLANCO) */
   .oasis-ed-btn {
     padding: 9px 16px; border-radius: 10px; border: 1.5px solid #5c0912;
     background: var(--oasis-burgundy); color: #fff; font-size: 0.86rem; font-weight: 700;
@@ -435,9 +484,19 @@
     <!-- PESTAÑA 2: HORARIOS DE CURSADA -->
     <div id="car-ed-pane-horarios" style="display:none;">
       <div class="oasis-ed-panel-box">
-        <div class="oasis-ed-field">
-          <label for="hor-carrera">Seleccionar carrera</label>
-          <select id="hor-carrera"></select>
+        <div class="oasis-ed-row3">
+          <div class="oasis-ed-field">
+            <label for="hor-carrera">Seleccionar carrera</label>
+            <select id="hor-carrera"></select>
+          </div>
+          <div class="oasis-ed-field">
+            <label for="hor-anio">Año / Tramo *</label>
+            <select id="hor-anio"></select>
+          </div>
+          <div class="oasis-ed-field">
+            <label for="hor-periodo">Régimen / Cuatrimestre *</label>
+            <select id="hor-periodo"></select>
+          </div>
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0; gap:8px; flex-wrap:wrap;">
@@ -558,6 +617,20 @@
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
     const TURNO_LABELS = { manana: "Mañana", tarde: "Tarde", noche: "Noche", virtual: "Virtual" };
+    const PERIODO_LABELS = {
+      anual: "Anual",
+      c1: "1.º Cuatrimestre",
+      c2: "2.º Cuatrimestre",
+      c3: "3.º Cuatrimestre"
+    };
+    const DIAS_SEMANA = [
+      { key: "lun", label: "Lunes", match: /\b(lun|lunes)\b/i },
+      { key: "mar", label: "Martes", match: /\b(mar|martes)\b/i },
+      { key: "mie", label: "Miércoles", match: /\b(mi[eé]|mi[eé]rcoles)\b/i },
+      { key: "jue", label: "Jueves", match: /\b(jue|jueves)\b/i },
+      { key: "vie", label: "Viernes", match: /\b(vie|viernes)\b/i },
+      { key: "sab", label: "Sábado", match: /\b(s[aá]b|s[aá]bado)\b/i }
+    ];
     const SYNC_CHANNEL_NAME = "oasis-carreras-live-sync";
     const POLL_MS = 12000;
 
@@ -568,31 +641,12 @@
     ];
 
     const IDIOMAS_POR_CARRERA = {
-      guia: [
-        "Inglés 1", "Inglés 2", "Inglés 3",
-        "Portugués 1", "Portugués 2", "Portugués 3",
-        "Francés 1", "Francés 2", "Francés 3"
-      ],
-      viajes: [
-        "Inglés 1", "Inglés 2", "Inglés 3",
-        "Portugués 1", "Portugués 2", "Portugués 3",
-        "Francés 1", "Francés 2", "Francés 3"
-      ],
-      hoteleria: [
-        "Inglés 1", "Inglés 2", "Inglés 3",
-        "Portugués 1", "Portugués 2", "Portugués 3",
-        "Francés 1", "Francés 2", "Francés 3"
-      ],
-      gastronomia: [
-        "Inglés 1", "Inglés 2", "Inglés 3",
-        "Francés 1", "Francés 2", "Francés 3"
-      ],
-      guardaparque: [
-        "Inglés 1", "Inglés 2", "Inglés 3"
-      ],
-      licenciatura: [
-        "Inglés 1", "Inglés 2", "Inglés 3"
-      ]
+      guia: ["Inglés 1", "Inglés 2", "Inglés 3", "Portugués 1", "Portugués 2", "Portugués 3", "Francés 1", "Francés 2", "Francés 3"],
+      viajes: ["Inglés 1", "Inglés 2", "Inglés 3", "Portugués 1", "Portugués 2", "Portugués 3", "Francés 1", "Francés 2", "Francés 3"],
+      hoteleria: ["Inglés 1", "Inglés 2", "Inglés 3", "Portugués 1", "Portugués 2", "Portugués 3", "Francés 1", "Francés 2", "Francés 3"],
+      gastronomia: ["Inglés 1", "Inglés 2", "Inglés 3", "Francés 1", "Francés 2", "Francés 3"],
+      guardaparque: ["Inglés 1", "Inglés 2", "Inglés 3"],
+      licenciatura: ["Inglés 1", "Inglés 2", "Inglés 3"]
     };
 
     const BASE_CARRERAS = [
@@ -699,6 +753,9 @@
     const mFoot = document.getElementById("oasis-m-foot");
 
     let activeFilter = "todas";
+    let activeModalCareerId = null;
+    let activeModalAnioIdx = 0;
+    let activeModalPeriodo = "todos";
     let editingHorarioId = null;
     let lastSyncedVersion = -1;
     let lastSyncedUpdatedAt = "";
@@ -744,10 +801,46 @@
       document.getElementById("car-ed-sync-pill").textContent = `Sync v${v}`;
     }
 
+    function inferPeriodoFromPlan(carrera, materia) {
+      const m = String(materia || "").trim().toLowerCase();
+      if (!m) return "c1";
+      for (const p of (carrera.plan || [])) {
+        if ((p.anuales || []).some(x => x.toLowerCase() === m)) return "anual";
+        if ((p.c1 || []).some(x => x.toLowerCase() === m)) return "c1";
+        if ((p.c2 || []).some(x => x.toLowerCase() === m)) return "c2";
+        if ((p.c3 || []).some(x => x.toLowerCase() === m)) return "c3";
+      }
+      return "c1";
+    }
+
+    function inferAnioFromPlan(carrera, materia) {
+      const m = String(materia || "").trim().toLowerCase();
+      if (m) {
+        for (const p of (carrera.plan || [])) {
+          const all = [...(p.anuales || []), ...(p.c1 || []), ...(p.c2 || []), ...(p.c3 || [])];
+          if (all.some(x => x.toLowerCase() === m)) return p.anio;
+        }
+      }
+      return carrera.plan?.[0]?.anio || "Primer año";
+    }
+
+    function normalizeHorarioItem(carrera, h) {
+      const periodo = ["anual", "c1", "c2", "c3"].includes(h?.periodo)
+        ? h.periodo
+        : inferPeriodoFromPlan(carrera, h?.materia);
+      const anio = String(h?.anio || "").trim() || inferAnioFromPlan(carrera, h?.materia);
+      return {
+        ...h,
+        anio,
+        periodo
+      };
+    }
+
     function getMergedCarreras() {
       return BASE_CARRERAS.map(base => {
         const ov = (pageData.overrides && pageData.overrides[base.id]) || {};
-        const horarios = Array.isArray(pageData.horarios?.[base.id]) ? pageData.horarios[base.id] : [];
+        const rawHorarios = Array.isArray(pageData.horarios?.[base.id]) ? pageData.horarios[base.id] : [];
+        const horarios = rawHorarios.map(h => normalizeHorarioItem(base, h));
         const turnosFromHorarios = [...new Set(horarios.map(h => h.turno).filter(Boolean))];
         return {
           ...base,
@@ -783,7 +876,7 @@
           .some(m => m.toLowerCase().includes(q))
       );
       const inHorarios = (c.horariosList || []).some(h =>
-        `${h.materia} ${h.idioma || ""} ${h.profesor || ""} ${h.dias || ""} ${TURNO_LABELS[h.turno] || ""} ${h.aula || ""}`.toLowerCase().includes(q)
+        `${h.materia} ${h.anio || ""} ${PERIODO_LABELS[h.periodo] || ""} ${h.idioma || ""} ${h.profesor || ""} ${h.dias || ""} ${TURNO_LABELS[h.turno] || ""} ${h.aula || ""}`.toLowerCase().includes(q)
       );
       return c.nombre.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || inIdiomas || inPlan || inHorarios;
     }
@@ -837,34 +930,111 @@
       });
     }
 
-    function openModal(id) {
-      const c = getMergedCarreras().find(x => x.id === id);
+    function buildAgendaHtml(c) {
+      if (!c.horariosList.length) {
+        return `<div class="oasis-hor-empty">Próximamente. Se publicarán cuando estén confirmados por la Facultad o cargados desde el editor.</div>`;
+      }
+
+      const anios = c.plan.map(p => p.anio);
+      const anioActual = anios[activeModalAnioIdx] || anios[0];
+
+      const periodosDisponibles = c.id === "licenciatura"
+        ? ["todos", "anual", "c1", "c2", "c3"]
+        : ["todos", "anual", "c1", "c2"];
+
+      const porAnio = c.horariosList.filter(h => (h.anio || anioActual) === anioActual);
+      const filtrados = activeModalPeriodo === "todos"
+        ? porAnio
+        : porAnio.filter(h => h.periodo === activeModalPeriodo);
+
+      const tabsHtml = `
+        <div class="oasis-agenda-tabs">
+          ${anios.map((a, idx) => `
+            <button type="button" class="oasis-agenda-tab ${idx === activeModalAnioIdx ? "active" : ""}" data-m-anio="${idx}">${esc(a)}</button>
+          `).join("")}
+        </div>
+        <div class="oasis-periodo-strip">
+          ${periodosDisponibles.map(per => {
+            const label = per === "todos" ? "Todo el año" : PERIODO_LABELS[per];
+            const cls = per === "todos" ? "oasis-agenda-tab" : `oasis-agenda-tab`;
+            return `<button type="button" class="${cls} ${activeModalPeriodo === per ? "active" : ""}" data-m-per="${per}">${esc(label)}</button>`;
+          }).join("")}
+        </div>
+      `;
+
+      const cols = DIAS_SEMANA.map(d => {
+        const items = filtrados.filter(h => d.match.test(String(h.dias || "")));
+        const slotsHtml = items.length
+          ? items.map(h => `
+              <div class="oasis-agenda-slot per-${esc(h.periodo)}-slot">
+                <span class="oasis-periodo-badge per-${esc(h.periodo)}" style="margin-bottom:4px;">${esc(PERIODO_LABELS[h.periodo] || "Cursada")}</span>
+                <strong>${esc(h.materia)}</strong>
+                <div class="meta">
+                  ${h.idioma ? `<div>Idioma: ${esc(h.idioma)}</div>` : ""}
+                  <div>${esc(h.dias)} • ${esc(TURNO_LABELS[h.turno] || h.turno)}</div>
+                  ${h.profesor ? `<div>Prof.: ${esc(h.profesor)}</div>` : ""}
+                  ${h.aula ? `<div>${esc(h.aula)}</div>` : ""}
+                </div>
+              </div>
+            `).join("")
+          : `<div class="oasis-agenda-empty">Sin clases cargadas</div>`;
+        return `
+          <div class="oasis-agenda-day">
+            <div class="oasis-agenda-day-head">${esc(d.label)}</div>
+            ${slotsHtml}
+          </div>
+        `;
+      }).join("");
+
+      const sinDia = filtrados.filter(h => !DIAS_SEMANA.some(d => d.match.test(String(h.dias || ""))));
+      const tableSource = filtrados.length ? filtrados : porAnio;
+
+      const tableHtml = `
+        <div class="oasis-hor-table-wrap">
+          <table class="oasis-hor-table">
+            <thead>
+              <tr>
+                <th>Año / Tramo</th>
+                <th>Régimen</th>
+                <th>Materia</th>
+                <th>Idioma</th>
+                <th>Turno</th>
+                <th>Días / Horario</th>
+                <th>Profesor/a</th>
+                <th>Aula / Com.</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableSource.map(h => `
+                <tr>
+                  <td>${esc(h.anio || anioActual)}</td>
+                  <td><span class="oasis-periodo-badge per-${esc(h.periodo)}">${esc(PERIODO_LABELS[h.periodo] || h.periodo)}</span></td>
+                  <td><strong>${esc(h.materia)}</strong></td>
+                  <td>${esc(h.idioma || "—")}</td>
+                  <td><span class="oasis-turno-badge turno-${esc(h.turno)}">${esc(TURNO_LABELS[h.turno] || h.turno)}</span></td>
+                  <td>${esc(h.dias)}</td>
+                  <td>${esc(h.profesor || "A confirmar")}</td>
+                  <td>${esc(h.aula || "—")}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const sinDiaNote = sinDia.length
+        ? `<div class="oasis-hor-empty" style="margin-top:10px;">Hay ${sinDia.length} horario(s) sin día de semana reconocible (por ejemplo, cursado virtual o a coordinar); figuran en el listado de abajo.</div>`
+        : "";
+
+      return `${tabsHtml}<div class="oasis-agenda-grid">${cols}</div>${sinDiaNote}${tableHtml}`;
+    }
+
+    function renderModalContent() {
+      const c = getMergedCarreras().find(x => x.id === activeModalCareerId);
       if (!c) return;
       mHead.className = "oasis-modal-head" + (c.green ? " green" : "");
       mTitle.textContent = `${c.icono} ${c.nombre}`;
       mSub.textContent = c.titulo;
-
-      const horHtml = c.horariosList.length
-        ? `<div class="oasis-hor-table-wrap">
-            <table class="oasis-hor-table">
-              <thead>
-                <tr><th>Materia</th><th>Idioma / Nivel</th><th>Turno</th><th>Días / Horario</th><th>Profesor/a</th><th>Aula / Com.</th></tr>
-              </thead>
-              <tbody>
-                ${c.horariosList.map(h => `
-                  <tr>
-                    <td><strong>${esc(h.materia)}</strong></td>
-                    <td>${esc(h.idioma || "—")}</td>
-                    <td><span class="oasis-turno-badge turno-${esc(h.turno)}">${esc(TURNO_LABELS[h.turno] || h.turno)}</span></td>
-                    <td>${esc(h.dias)}</td>
-                    <td>${esc(h.profesor || "A confirmar")}</td>
-                    <td>${esc(h.aula || "—")}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>`
-        : `<div class="oasis-hor-empty">Próximamente. Se publicarán cuando estén confirmados por la Facultad o cargados desde el editor.</div>`;
 
       const idiomasLabel = (IDIOMAS_POR_CARRERA[c.id] || []).join(" • ");
       const planHtml = c.plan.map(p => `
@@ -886,7 +1056,7 @@
           <span class="oasis-m-pill">Carga: ${esc(c.horas)}</span>
           <span class="oasis-m-pill">Horarios: ${c.horariosList.length ? c.horariosList.length + " cargados" : "Próximamente"}</span>
         </div>
-        <div class="oasis-m-section"><h4>Horarios de cursado</h4>${horHtml}</div>
+        <div class="oasis-m-section"><h4>Agenda semanal y horarios de cursado</h4>${buildAgendaHtml(c)}</div>
         <div class="oasis-m-section">
           <h4>Plan de Estudio oficial</h4>
           ${idiomasLabel ? `<div class="oasis-m-contact" style="margin-bottom:12px;"><strong>Idiomas habilitados en esta carrera:</strong> ${esc(idiomasLabel)}</div>` : ""}
@@ -902,8 +1072,28 @@
         </div>
       `;
 
+      mBody.querySelectorAll("[data-m-anio]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeModalAnioIdx = Number(btn.dataset.mAnio) || 0;
+          renderModalContent();
+        });
+      });
+      mBody.querySelectorAll("[data-m-per]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeModalPeriodo = btn.dataset.mPer || "todos";
+          renderModalContent();
+        });
+      });
+
       mFoot.innerHTML = `<button type="button" class="oasis-btn-plan" style="width:auto; padding:10px 18px;" id="oasis-m-close-btn">Cerrar</button>`;
       document.getElementById("oasis-m-close-btn").addEventListener("click", closeModal);
+    }
+
+    function openModal(id) {
+      activeModalCareerId = id;
+      activeModalAnioIdx = 0;
+      activeModalPeriodo = "todos";
+      renderModalContent();
       modalBg.classList.add("open");
     }
 
@@ -943,6 +1133,7 @@
       lastSyncedUpdatedAt = upd;
       renderGrid();
       updateLiveStrip("En vivo • Sincronizado con portal");
+      if (modalBg.classList.contains("open")) renderModalContent();
       if (edBackdrop.classList.contains("open")) {
         renderHorariosEditorList();
         loadCarreraIntoEditor();
@@ -966,6 +1157,8 @@
     const edBackdrop = document.getElementById("car-editor-backdrop");
     const edMsg = document.getElementById("car-ed-msg");
     const horCarreraSel = document.getElementById("hor-carrera");
+    const horAnioSel = document.getElementById("hor-anio");
+    const horPeriodoSel = document.getElementById("hor-periodo");
     const horIdiomaSel = document.getElementById("hor-idioma");
     const cdCarreraSel = document.getElementById("cd-carrera");
     const horAddBtn = document.getElementById("hor-add-btn");
@@ -997,6 +1190,17 @@
 
     function updateMateriasAndIdiomas() {
       const cid = horCarreraSel.value;
+      const c = BASE_CARRERAS.find(x => x.id === cid);
+
+      horAnioSel.innerHTML = (c?.plan || [])
+        .map(p => `<option value="${esc(p.anio)}">${esc(p.anio)}</option>`)
+        .join("");
+
+      const periodos = cid === "licenciatura"
+        ? [["anual", "Anual"], ["c1", "1.º Cuatrimestre"], ["c2", "2.º Cuatrimestre"], ["c3", "3.º Cuatrimestre"]]
+        : [["anual", "Anual"], ["c1", "1.º Cuatrimestre"], ["c2", "2.º Cuatrimestre"]];
+      horPeriodoSel.innerHTML = periodos.map(([k, lbl]) => `<option value="${k}">${lbl}</option>`).join("");
+
       const materias = getMateriasOfCarrera(cid);
       document.getElementById("hor-materias-datalist").innerHTML = materias.map(m => `<option value="${esc(m)}">`).join("");
 
@@ -1011,6 +1215,8 @@
       horFormTitle.textContent = "Agregar horario de cursada";
       horAddBtn.textContent = "+ Agregar horario";
       horCancelBtn.style.display = "none";
+      if (horAnioSel.options.length) horAnioSel.selectedIndex = 0;
+      if (horPeriodoSel.options.length) horPeriodoSel.selectedIndex = 0;
       document.getElementById("hor-materia").value = "";
       horIdiomaSel.value = "";
       document.getElementById("hor-turno").value = "manana";
@@ -1021,7 +1227,9 @@
 
     function renderHorariosEditorList() {
       const cid = horCarreraSel.value;
-      const list = Array.isArray(pageData.horarios?.[cid]) ? pageData.horarios[cid] : [];
+      const c = BASE_CARRERAS.find(x => x.id === cid);
+      const rawList = Array.isArray(pageData.horarios?.[cid]) ? pageData.horarios[cid] : [];
+      const list = c ? rawList.map(h => normalizeHorarioItem(c, h)) : rawList;
       const wrap = document.getElementById("hor-list-wrap");
       if (!list.length) {
         wrap.innerHTML = `<p style="font-size:0.85rem; color:var(--oasis-muted);">Aún no hay horarios cargados para esta carrera.</p>`;
@@ -1031,8 +1239,10 @@
         <div class="oasis-ed-card">
           <div style="flex:1; min-width:0;">
             <strong>${esc(h.materia)}</strong>
-            ${h.idioma ? `<span class="oasis-m-pill" style="margin-left:6px; padding:2px 8px;">${esc(h.idioma)}</span>` : ""}
-            <span class="oasis-turno-badge turno-${esc(h.turno)}" style="margin-left:6px;">${esc(TURNO_LABELS[h.turno] || h.turno)}</span>
+            <span class="oasis-m-pill" style="margin-left:6px; padding:2px 8px;">${esc(h.anio || "")}</span>
+            <span class="oasis-periodo-badge per-${esc(h.periodo)}" style="margin-left:4px;">${esc(PERIODO_LABELS[h.periodo] || h.periodo)}</span>
+            ${h.idioma ? `<span class="oasis-m-pill" style="margin-left:4px; padding:2px 8px;">${esc(h.idioma)}</span>` : ""}
+            <span class="oasis-turno-badge turno-${esc(h.turno)}" style="margin-left:4px;">${esc(TURNO_LABELS[h.turno] || h.turno)}</span>
             <div style="font-size:0.82rem; color:#374151; margin-top:3px;">
               ${esc(h.dias)} ${h.profesor ? `• Prof.: ${esc(h.profesor)}` : ""} ${h.aula ? `• ${esc(h.aula)}` : ""}
             </div>
@@ -1052,6 +1262,8 @@
           horFormTitle.textContent = `Editando horario: ${h.materia}`;
           horAddBtn.textContent = "Aplicar en lista";
           horCancelBtn.style.display = "inline-flex";
+          horAnioSel.value = h.anio || (horAnioSel.options[0]?.value || "");
+          horPeriodoSel.value = h.periodo || "c1";
           document.getElementById("hor-materia").value = h.materia || "";
           horIdiomaSel.value = h.idioma || "";
           document.getElementById("hor-turno").value = h.turno || "manana";
@@ -1066,7 +1278,7 @@
           const id = btn.dataset.horDel;
           pageData.horarios = {
             ...(pageData.horarios || {}),
-            [cid]: list.filter(x => String(x.id) !== String(id))
+            [cid]: rawList.filter(x => String(x.id) !== String(id))
           };
           if (editingHorarioId === id) resetHorarioForm();
           renderHorariosEditorList();
@@ -1194,6 +1406,8 @@
 
     horAddBtn.addEventListener("click", () => {
       const cid = horCarreraSel.value;
+      const anio = horAnioSel.value;
+      const periodo = horPeriodoSel.value;
       const materia = document.getElementById("hor-materia").value.trim();
       const idioma = horIdiomaSel.value.trim();
       const turno = document.getElementById("hor-turno").value;
@@ -1208,9 +1422,9 @@
       const list = Array.isArray(pageData.horarios?.[cid]) ? pageData.horarios[cid].slice() : [];
       if (editingHorarioId) {
         const idx = list.findIndex(x => String(x.id) === String(editingHorarioId));
-        if (idx >= 0) list[idx] = { ...list[idx], materia, idioma, turno, dias, profesor, aula };
+        if (idx >= 0) list[idx] = { ...list[idx], anio, periodo, materia, idioma, turno, dias, profesor, aula };
       } else {
-        list.push({ id: `hor-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, materia, idioma, turno, dias, profesor, aula });
+        list.push({ id: `hor-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, anio, periodo, materia, idioma, turno, dias, profesor, aula });
       }
       pageData.horarios = { ...(pageData.horarios || {}), [cid]: list };
       resetHorarioForm();
