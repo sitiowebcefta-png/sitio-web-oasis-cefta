@@ -5,6 +5,8 @@
     --burgundy-dark: #5c0912;
     --emerald: #0d6355;
     --emerald-dark: #094a3f;
+    --blue: #1d4ed8;
+    --indigo: #4338ca;
     --amber: #b45309;
     --amber-bg: #fef3c7;
     --bg: #f7f7f8;
@@ -49,17 +51,34 @@
   }
   .oasis-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 11px 22px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
+    padding: 11px 22px; border-radius: 10px; font-size: 0.9rem; font-weight: 700;
     text-decoration: none; cursor: pointer; border: none; font-family: inherit;
     transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
   }
   .oasis-btn.emerald { background: var(--emerald); color: #fff; }
   .oasis-btn.emerald:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
+  .oasis-btn.blue { background: var(--blue); color: #fff; }
+  .oasis-btn.blue:hover { background: #1e40af; }
+  .oasis-btn.indigo { background: var(--indigo); color: #fff; }
+  .oasis-btn.indigo:hover { background: #3730a3; }
+  .oasis-btn.amber { background: #d97706; color: #fff; }
+  .oasis-btn.amber:hover { background: var(--amber); }
 
   .oasis-bib-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
   .oasis-bib-wave svg { display: block; width: 100%; height: 66px; }
 
   .oasis-bib-main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+
+  /* BARRA EN VIVO */
+  .bib-live-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 18px; font-size: 0.82rem; font-weight: 700;
+  }
+  .bib-live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); display: inline-block; margin-right: 6px;
+  }
 
   /* INVENTARIO */
   .oasis-inv-box {
@@ -72,7 +91,7 @@
   }
   .oasis-inv-input, .oasis-inv-select, .oasis-inv-textarea {
     width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 10px;
-    border: 1px solid #d1d5db; font-family: inherit; font-size: 0.9rem; color: var(--text); background: #fff;
+    border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.9rem; color: var(--text); background: #fff;
   }
   .oasis-inv-textarea { min-height: 74px; resize: vertical; }
   .oasis-inv-grid {
@@ -142,51 +161,80 @@
   .oasis-faq-icon { font-size: 1.2rem; color: var(--burgundy); transition: transform 0.15s ease; }
 
   .oasis-btn-mini {
-    padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background: #fff;
-    color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 8px 12px; border-radius: 9px; border: 0; background: #1e293b;
+    color: #fff; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
-  .oasis-btn-mini:hover { border-color: var(--burgundy); color: var(--burgundy); }
-  .oasis-btn-mini.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+  .oasis-btn-mini:hover { background: #0f172a; }
+  .oasis-btn-mini.green { background: var(--emerald); color: #fff; }
+  .oasis-btn-mini.green:hover { background: var(--emerald-dark); }
+  .oasis-btn-mini.amber { background: #d97706; color: #fff; }
+  .oasis-btn-mini.amber:hover { background: var(--amber); }
+  .oasis-btn-mini.danger { background: #b91c1c; color: #fff; }
+  .oasis-btn-mini.danger:hover { background: #991b1b; }
 
   /* MODAL EDITOR FLOTANTE (101 Y 102) */
   .bib-ed-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .bib-ed-backdrop.open { display: flex; }
   .bib-ed-modal {
-    width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
-    color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+    width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--text); border-radius: 20px; border-top: 6px solid var(--burgundy);
     padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
   .bib-ed-close {
-    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid #991b1b; background: #fee2e2; color: #991b1b; font-size: 1.2rem; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
-  .bib-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .bib-ed-close:hover { background: #dc2626; color: #fff; }
+  .bib-ed-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding-right: 48px; margin-bottom: 8px;
+  }
   .bib-ed-tag {
-    display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
-    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-    border-radius: 999px; margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px; background: var(--burgundy); color: #fff;
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 999px;
   }
-  .bib-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .bib-ed-sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; border: 1px solid #93c5fd;
+    color: #1e3a8a; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  }
+  .bib-ed-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px;
+  }
   .bib-ed-tab {
-    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 10px 14px; border-radius: 12px; border: 1.5px solid transparent;
+    font-size: 0.85rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
   }
-  .bib-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-  .bib-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .bib-ed-tab[data-edtab="hero"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .bib-ed-tab[data-edtab="hero"].active { background: #b45309; color: #fff; border-color: #92400e; }
+  .bib-ed-tab[data-edtab="inventario"] { background: #dbeafe; color: #1e40af; border-color: #3b82f6; }
+  .bib-ed-tab[data-edtab="inventario"].active { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
+  .bib-ed-tab[data-edtab="faq"] { background: #d1fae5; color: #065f46; border-color: #10b981; }
+  .bib-ed-tab[data-edtab="faq"].active { background: #0d6355; color: #fff; border-color: #064e3b; }
+
+  .bib-ed-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  }
   .bib-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .bib-ed-row3 { display: grid; grid-template-columns: 1.4fr 1fr 0.7fr; gap: 12px; }
   .bib-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
   .bib-ed-field label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .bib-ed-item {
-    border: 1px solid #e2e4e8; border-radius: 12px; padding: 14px; background: #f8fafc; margin-bottom: 10px;
+    border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; background: #ffffff; margin-bottom: 10px;
   }
-  .bib-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
-  .bib-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+  .bib-ed-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
+  }
+  .bib-ed-msg {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    font-size: 0.86rem; font-weight: 700; min-height: 20px;
+  }
 
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
     background: #0d6355 !important; border: 1.5px solid #094a40 !important;
@@ -195,7 +243,7 @@
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
   @media (max-width: 900px) {
-    .oasis-inv-toolbar, .bib-ed-row2, .bib-ed-row3, .oasis-donate-box { grid-template-columns: 1fr; }
+    .oasis-inv-toolbar, .bib-ed-row2, .bib-ed-row3, .bib-ed-tabs, .oasis-donate-box { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -206,7 +254,7 @@
     <p class="lead" id="bib-lead">
       Un espacio comunitario de apuntes <strong>donados por estudiantes</strong> de la Facultad de Turismo y Ambiente para que puedan consultarlos y utilizarlos durante la cursada.
     </p>
-    <a href="#como-donar" class="oasis-btn emerald">Quiero donar apuntes</a>
+    <a href="#como-donar" class="oasis-btn emerald" style="border-radius:999px;">Quiero donar apuntes</a>
   </section>
 
   <div class="oasis-bib-wave" aria-hidden="true">
@@ -216,6 +264,11 @@
   </div>
 
   <div class="oasis-bib-main">
+    <div class="bib-live-strip" id="bib-live-strip">
+      <div><span class="bib-live-dot"></span><strong id="bib-live-status">Sincronizado en vivo con el portal</strong></div>
+      <div id="bib-live-meta">v0 • Esperando actualización</div>
+    </div>
+
     <!-- INVENTARIO FÍSICO -->
     <section class="oasis-inv-box" id="inventario-biblioteca">
       <div class="oasis-sec-head" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px;">
@@ -246,7 +299,7 @@
           <option value="Ciclo CCC">Ciclo CCC</option>
           <option value="General">General</option>
         </select>
-        <button type="button" id="bib-clear" class="oasis-btn-mini" style="min-height:42px; padding:0 14px;">Limpiar</button>
+        <button type="button" id="bib-clear" class="oasis-btn-mini amber" style="min-height:42px; padding:0 16px;">Limpiar</button>
       </div>
 
       <div class="oasis-inv-grid" id="bib-inv-grid"></div>
@@ -306,34 +359,55 @@
 <div class="bib-ed-backdrop" id="bib-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="bib-ed-heading">
   <div class="bib-ed-modal">
     <button type="button" class="bib-ed-close" id="bib-ed-close" aria-label="Cerrar editor">×</button>
-    <span class="bib-ed-tag">Presidencia &amp; Sec. General</span>
-    <h3 id="bib-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Biblioteca del Centro</h3>
+    <div class="bib-ed-top">
+      <div>
+        <span class="bib-ed-tag">Presidencia &amp; Sec. General • Live Portal</span>
+        <h3 id="bib-ed-heading" style="margin:6px 0 0; font-size:1.3rem; font-weight:800;">Editor — Biblioteca del Centro</h3>
+      </div>
+      <span class="bib-ed-sync-pill" id="bib-ed-sync-pill">Sync v0</span>
+    </div>
 
     <div class="bib-ed-tabs" id="bib-ed-tabs">
-      <button type="button" class="bib-ed-tab active" data-edtab="inventario">Inventario por carrera y materia</button>
-      <button type="button" class="bib-ed-tab green" data-edtab="general">Hero, donación y FAQ</button>
+      <button type="button" class="bib-ed-tab" data-edtab="hero">1. Hero y Donación</button>
+      <button type="button" class="bib-ed-tab active" data-edtab="inventario">2. Inventario físico</button>
+      <button type="button" class="bib-ed-tab" data-edtab="faq">3. Preguntas frecuentes</button>
     </div>
 
-    <div id="bib-ed-pane-inventario">
-      <div id="bib-ed-list"></div>
-      <button type="button" class="oasis-btn-mini" id="bib-add-item-btn" style="margin-bottom:8px;">+ Agregar apunte al inventario</button>
-    </div>
-
-    <div id="bib-ed-pane-general" style="display:none;">
+    <div id="bib-ed-pane-hero" class="bib-ed-box" style="display:none;">
       <div class="bib-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text" class="oasis-inv-input"></div>
       <div class="bib-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text" class="oasis-inv-input"></div>
       <div class="bib-ed-field"><label for="ed-lead">Descripción del hero (admite &lt;strong&gt;)</label><textarea id="ed-lead" class="oasis-inv-textarea"></textarea></div>
       <div class="bib-ed-field"><label for="ed-donate-title">Título de donación</label><input id="ed-donate-title" type="text" class="oasis-inv-input"></div>
       <div class="bib-ed-field"><label for="ed-donate-desc">Texto de donación</label><textarea id="ed-donate-desc" class="oasis-inv-textarea"></textarea></div>
-      <h4 style="margin:14px 0 8px; font-size:0.95rem;">Preguntas frecuentes (FAQ)</h4>
-      <div id="bib-ed-faq-list"></div>
-      <button type="button" class="oasis-btn-mini" id="bib-add-faq-btn">+ Agregar pregunta</button>
+      <div class="bib-ed-actions">
+        <button type="button" class="oasis-btn amber" id="bib-save-hero">Publicar Hero en vivo</button>
+        <button type="button" class="oasis-btn blue" id="bib-reload-hero">Actualizar desde nube</button>
+      </div>
     </div>
 
-    <div class="bib-ed-actions">
-      <button type="button" class="oasis-btn emerald" id="bib-save-btn">Guardar cambios en Redis</button>
+    <div id="bib-ed-pane-inventario" class="bib-ed-box">
+      <div id="bib-ed-list"></div>
+      <div style="margin-bottom:8px;">
+        <button type="button" class="oasis-btn-mini green" id="bib-add-item-btn">+ Agregar apunte al inventario</button>
+      </div>
+      <div class="bib-ed-actions">
+        <button type="button" class="oasis-btn blue" id="bib-save-inventario">Publicar inventario en vivo</button>
+        <button type="button" class="oasis-btn indigo" id="bib-reload-inventario">Actualizar desde nube</button>
+      </div>
     </div>
-    <div class="bib-ed-msg" id="bib-ed-msg" role="status" aria-live="polite"></div>
+
+    <div id="bib-ed-pane-faq" class="bib-ed-box" style="display:none;">
+      <div id="bib-ed-faq-list"></div>
+      <div style="margin-bottom:8px;">
+        <button type="button" class="oasis-btn-mini green" id="bib-add-faq-btn">+ Agregar pregunta</button>
+      </div>
+      <div class="bib-ed-actions">
+        <button type="button" class="oasis-btn emerald" id="bib-save-faq">Publicar FAQ en vivo</button>
+        <button type="button" class="oasis-btn indigo" id="bib-reload-faq">Actualizar desde nube</button>
+      </div>
+    </div>
+
+    <div class="bib-ed-msg" id="bib-ed-msg" role="status" aria-live="polite">Listo para sincronizar con el portal.</div>
   </div>
 </div>
 
@@ -341,6 +415,9 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
+    const SYNC_CHANNEL_NAME = "oasis-biblioteca-live-sync";
+    const POLL_MS = 12000;
+
     const CARRERAS = [
       "Guía de Turismo", "Gestión de Viajes", "Hotelería",
       "Gastronomía", "Guardaparque", "Licenciatura en Turismo", "Ingreso / General"
@@ -348,11 +425,14 @@
     const ANIOS = ["1º Año", "2º Año", "3º Año", "Ciclo CCC", "General"];
 
     const DEFAULT_META = {
+      version: 0,
       badge: "📚 Biblioteca solidaria • CEFTA OASIS",
       title: "Biblioteca de apuntes del Centro",
       lead: "Un espacio comunitario de apuntes <strong>donados por estudiantes</strong> de la Facultad de Turismo y Ambiente para que puedan consultarlos y utilizarlos durante la cursada.",
       donateTitle: "¿Ya rendiste? Doná tus apuntes",
-      donateDesc: "Si terminaste una materia y tenés apuntes impresos o material que ya no usás, podés dejarlos en la oficina del CEFTA. Nosotros los vamos a sumar al inventario para que otros estudiantes puedan utilizarlos."
+      donateDesc: "Si terminaste una materia y tenés apuntes impresos o material que ya no usás, podés dejarlos en la oficina del CEFTA. Nosotros los vamos a sumar al inventario para que otros estudiantes puedan utilizarlos.",
+      updatedBy: null,
+      updatedAt: null
     };
 
     const DEFAULT_FAQ = [
@@ -373,6 +453,9 @@
     let meta = { ...DEFAULT_META };
     let faqs = DEFAULT_FAQ.slice();
     let inventory = [];
+    let lastSyncedVersion = -1;
+    let lastSyncedUpdatedAt = "";
+    let syncChannel = null;
 
     const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -382,6 +465,22 @@
     const carreraSel = document.getElementById("bib-carrera");
     const anioSel = document.getElementById("bib-anio");
     const faqContainer = document.getElementById("bib-faq");
+
+    function formatDateAr(iso) {
+      if (!iso) return "sin fecha";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function updateLiveStrip(stateText = "Sincronizado en vivo con el portal") {
+      const v = Number(meta.version) || 0;
+      const by = meta.updatedBy ? ` • ${meta.updatedBy}` : "";
+      const at = meta.updatedAt ? ` • ${formatDateAr(meta.updatedAt)}` : "";
+      document.getElementById("bib-live-status").textContent = stateText;
+      document.getElementById("bib-live-meta").textContent = `v${v}${by}${at}`;
+      document.getElementById("bib-ed-sync-pill").textContent = `Sync v${v}`;
+    }
 
     function applyMeta() {
       document.getElementById("bib-badge").textContent = meta.badge || "";
@@ -458,21 +557,6 @@
       renderInventory();
     });
 
-    // Carga remota Redis
-    fetch(`${API_URL}?module=biblioteca&_ts=${Date.now()}`, { cache: "no-store" })
-      .then(r => r.json())
-      .then(j => {
-        if (j && j.ok && j.data && typeof j.data === "object") {
-          if (j.data.meta) meta = { ...meta, ...j.data.meta };
-          if (Array.isArray(j.data.faqs) && j.data.faqs.length) faqs = j.data.faqs;
-          if (Array.isArray(j.data.inventory)) inventory = j.data.inventory;
-          applyMeta();
-          renderFaq();
-          renderInventory();
-        }
-      })
-      .catch(() => {});
-
     // --- EDITOR FLOTANTE (101 Y 102) ---
     const edBackdrop = document.getElementById("bib-editor-backdrop");
     const edList = document.getElementById("bib-ed-list");
@@ -488,8 +572,17 @@
 
     function setTab(tab) {
       document.querySelectorAll("#bib-ed-tabs .bib-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
-      document.getElementById("bib-ed-pane-inventario").style.display = tab === "inventario" ? "block" : "none";
-      document.getElementById("bib-ed-pane-general").style.display = tab === "general" ? "block" : "none";
+      ["hero", "inventario", "faq"].forEach(k => {
+        document.getElementById(`bib-ed-pane-${k}`).style.display = tab === k ? "block" : "none";
+      });
+    }
+
+    function fillHeroInputs() {
+      document.getElementById("ed-badge").value = meta.badge || "";
+      document.getElementById("ed-title").value = meta.title || "";
+      document.getElementById("ed-lead").value = meta.lead || "";
+      document.getElementById("ed-donate-title").value = meta.donateTitle || "";
+      document.getElementById("ed-donate-desc").value = meta.donateDesc || "";
     }
 
     function renderInventoryEditor() {
@@ -573,22 +666,122 @@
       });
     }
 
-    function openEditor() {
+    function applyServerData(json, forceRender = false) {
+      const data = json?.data;
+      if (!data || typeof data !== "object") return false;
+
+      const ver = Number(json.version ?? data?.meta?.version ?? 0);
+      const upd = String(json.updatedAt ?? data?.meta?.updatedAt ?? "");
+      const changed = forceRender || ver !== lastSyncedVersion || upd !== lastSyncedUpdatedAt;
+      if (!changed) return false;
+
+      if (data.meta && typeof data.meta === "object") {
+        meta = { ...meta, ...data.meta, version: ver, updatedAt: upd || meta.updatedAt };
+      } else {
+        meta.version = ver;
+        meta.updatedAt = upd || meta.updatedAt;
+      }
+      if (Array.isArray(data.faqs) && data.faqs.length) faqs = data.faqs;
+      if (Array.isArray(data.inventory)) inventory = data.inventory;
+
+      lastSyncedVersion = ver;
+      lastSyncedUpdatedAt = upd;
+      applyMeta();
+      renderFaq();
+      renderInventory();
+      updateLiveStrip("En vivo • Sincronizado con portal");
+      if (edBackdrop.classList.contains("open")) {
+        fillHeroInputs();
+        renderInventoryEditor();
+        renderFaqEditor();
+      }
+      return true;
+    }
+
+    async function loadBiblioteca(forceRender = false) {
+      try {
+        const res = await fetch(`${API_URL}?module=biblioteca&_ts=${Date.now()}`, { cache: "no-store" });
+        const j = await res.json();
+        if (res.ok && j && j.ok) applyServerData(j, forceRender);
+      } catch (_) {
+        updateLiveStrip("Reconectando con portal...");
+      }
+    }
+
+    function notifyLivePortalChange() {
+      const detail = {
+        module: "biblioteca",
+        version: meta.version,
+        updatedAt: meta.updatedAt,
+        updatedBy: meta.updatedBy
+      };
+      window.dispatchEvent(new CustomEvent("oasis:portal-live-update", { detail }));
+      if (syncChannel) {
+        try { syncChannel.postMessage(detail); } catch (_) {}
+      }
+    }
+
+    function openEditor(tab = "inventario") {
       const auth = getAuth();
       if (!auth.ok) {
         if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
         return;
       }
-      edMsg.textContent = "";
-      document.getElementById("ed-badge").value = meta.badge || "";
-      document.getElementById("ed-title").value = meta.title || "";
-      document.getElementById("ed-lead").value = meta.lead || "";
-      document.getElementById("ed-donate-title").value = meta.donateTitle || "";
-      document.getElementById("ed-donate-desc").value = meta.donateDesc || "";
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = "Conectado al portal en vivo.";
+      fillHeroInputs();
       renderInventoryEditor();
       renderFaqEditor();
-      setTab("inventario");
+      setTab(tab);
       edBackdrop.classList.add("open");
+    }
+
+    async function saveBiblioteca(btnEl, sectionName = "cambios") {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      if (btnEl) btnEl.disabled = true;
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = `Publicando ${sectionName} en el portal...`;
+
+      const nextMeta = {
+        ...meta,
+        badge: document.getElementById("ed-badge").value.trim(),
+        title: document.getElementById("ed-title").value.trim(),
+        lead: document.getElementById("ed-lead").value.trim(),
+        donateTitle: document.getElementById("ed-donate-title").value.trim(),
+        donateDesc: document.getElementById("ed-donate-desc").value.trim()
+      };
+
+      const payloadData = { meta: nextMeta, faqs, inventory };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_biblioteca",
+            module: "biblioteca",
+            memberId: auth.memberId,
+            pin: auth.pin,
+            data: payloadData
+          })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#991b1b";
+          edMsg.textContent = json.error || "Error al guardar.";
+          return;
+        }
+        applyServerData({ ...json, data: json.data || payloadData }, true);
+        notifyLivePortalChange();
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `¡Publicado en vivo (v${meta.version})! Visible en todos los dispositivos.`;
+      } catch (_) {
+        edMsg.style.color = "#991b1b";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
     }
 
     document.getElementById("bib-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
@@ -613,61 +806,28 @@
       renderFaqEditor();
     });
 
-    document.getElementById("bib-save-btn").addEventListener("click", async e => {
-      const auth = getAuth();
-      if (!auth.ok) return;
-      const btn = e.currentTarget;
-      btn.disabled = true;
-      edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando en Redis...";
+    document.getElementById("bib-save-hero").addEventListener("click", e => saveBiblioteca(e.currentTarget, "Hero y Donación"));
+    document.getElementById("bib-save-inventario").addEventListener("click", e => saveBiblioteca(e.currentTarget, "Inventario"));
+    document.getElementById("bib-save-faq").addEventListener("click", e => saveBiblioteca(e.currentTarget, "FAQ"));
 
-      meta = {
-        badge: document.getElementById("ed-badge").value.trim(),
-        title: document.getElementById("ed-title").value.trim(),
-        lead: document.getElementById("ed-lead").value.trim(),
-        donateTitle: document.getElementById("ed-donate-title").value.trim(),
-        donateDesc: document.getElementById("ed-donate-desc").value.trim()
-      };
-
-      const payloadData = { meta, faqs, inventory };
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "save_biblioteca",
-            module: "biblioteca",
-            memberId: auth.memberId,
-            pin: auth.pin,
-            data: payloadData
-          })
-        });
-        const json = await res.json();
-        if (!res.ok || !json.ok) {
-          edMsg.style.color = "#b91c1c";
-          edMsg.textContent = json.error || "Error al guardar.";
-          return;
-        }
-        applyMeta();
-        renderFaq();
-        renderInventory();
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
-      } catch (_) {
-        edMsg.style.color = "#b91c1c";
-        edMsg.textContent = "Error de red al guardar en Redis.";
-      } finally {
-        btn.disabled = false;
-      }
+    ["bib-reload-hero", "bib-reload-inventario", "bib-reload-faq"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = "Consultando última versión en el portal...";
+        await loadBiblioteca(true);
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `Sincronizado con la nube (v${meta.version}).`;
+      });
     });
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
     });
 
-    window.OASIS_BIBLIOTECA_EDITOR = { open: openEditor };
-    window.addEventListener("oasis:open-biblioteca-editor", openEditor);
+    window.OASIS_BIBLIOTECA_EDITOR = { open: () => openEditor("inventario"), reload: () => loadBiblioteca(true) };
+    window.addEventListener("oasis:open-biblioteca-editor", () => openEditor("inventario"));
 
     function ensureEditButton(session) {
       const btn = document.getElementById("oh-btn-edit-page");
@@ -677,7 +837,7 @@
       btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
       if (!btn.dataset.bibBound) {
         btn.dataset.bibBound = "1";
-        btn.addEventListener("click", openEditor);
+        btn.addEventListener("click", () => openEditor("inventario"));
       }
     }
 
@@ -688,9 +848,26 @@
       window.addEventListener("load", () => ensureEditButton());
     }
 
+    if ("BroadcastChannel" in window) {
+      syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+      syncChannel.onmessage = ev => {
+        if (ev?.data?.module === "biblioteca") loadBiblioteca(false);
+      };
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") loadBiblioteca(false);
+    }, POLL_MS);
+    window.addEventListener("focus", () => loadBiblioteca(false));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadBiblioteca(false);
+    });
+
     applyMeta();
     renderFaq();
     renderInventory();
+    updateLiveStrip("Conectando con portal...");
+    loadBiblioteca(true);
   })();
 </script>
 <div id="oasis-footer-slot"></div>
