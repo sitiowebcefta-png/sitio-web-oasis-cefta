@@ -241,7 +241,7 @@
         </div>
         <h1>Oficina CD • CEFTA OASIS (UPC)</h1>
         <p class="oqs-hero-sub">Sistema interno de gestión, directivas, peticiones, caja y firmas en cadena</p>
-        <p class="oqs-hero-lead">Espacio restringido exclusivamente a las 8 oficinas autorizadas con correo institucional @upc.edu.ar. Sincronizado en vivo con el portal y notificaciones por correo.</p>
+        <p class="oqs-hero-lead">Espacio restringido a las 8 oficinas de Comisión Directiva. Chequeo continuo en vivo al entrar y mientras trabajás en la oficina.</p>
       </div>
     </section>
 
@@ -256,7 +256,7 @@
       <div class="oqs-card">
         <span class="oqs-eyebrow">Autenticación institucional</span>
         <h3>Acceso restringido a la Comisión Directiva</h3>
-        <p>Iniciá sesión con tu perfil de Comisión Directiva desde el botón <strong>Acceso CD</strong> del menú superior para habilitar tu oficina y recibir actualizaciones en vivo.</p>
+        <p>Iniciá sesión con tu perfil de Comisión Directiva desde el botón <strong>Acceso CD</strong> del menú superior para habilitar tu oficina y ver todo en vivo.</p>
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
           <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-open-layout-login">🔐 Abrir Acceso CD</button>
           <a href="index.html" class="oqs-btn oqs-btn-out-g">Volver al inicio</a>
@@ -276,7 +276,7 @@
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <span class="oqs-sync-pill" id="sync-status">⏳ Conectando…</span>
-            <button type="button" class="oqs-btn oqs-btn-out-g oqs-btn-sm" id="btn-sync-now" title="Actualizar ahora desde portal.js">↻ Sincronizar</button>
+            <button type="button" class="oqs-btn oqs-btn-out-g oqs-btn-sm" id="btn-sync-now" title="Chequear ahora">↻ Sincronizar</button>
             <select id="switch-gestion" class="oqs-select" style="width:auto; padding:5px 10px; font-size:0.8rem;">
               <option value="2026-2027">Gestión 2026-2027 (Activa)</option>
               <option value="2025-2026">Gestión 2025-2026 (Solo lectura)</option>
@@ -300,7 +300,7 @@
             <button type="button" class="oqs-tab" data-tab="caja" id="tab-btn-caja">💰 Caja</button>
             <button type="button" class="oqs-tab" data-tab="agenda">📅 Agenda</button>
             <button type="button" class="oqs-tab" data-tab="cuaderno">📓 Cuaderno</button>
-            <button type="button" class="oqs-tab" data-tab="auditoria">🛡️ Admin y Avisos</button>
+            <button type="button" class="oqs-tab" data-tab="auditoria">🛡️ Admin y Registro</button>
           </div>
 
           <!-- PANEL: MENSAJERÍA -->
@@ -309,7 +309,7 @@
               <div>
                 <span class="oqs-eyebrow">Comunicación interna privada</span>
                 <h2 class="oqs-title">Mensajería entre oficinas</h2>
-                <p class="oqs-subtitle">Cada mensaje es visible únicamente para la oficina emisora y la destinataria, con aviso al correo institucional.</p>
+                <p class="oqs-subtitle">Cada mensaje es visible únicamente para la oficina emisora y la destinataria.</p>
               </div>
               <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-msg">+ Nuevo mensaje</button>
             </div>
@@ -386,7 +386,7 @@
               <div>
                 <span class="oqs-eyebrow">Calendario compartido</span>
                 <h2 class="oqs-title">Agenda de la Comisión</h2>
-                <p class="oqs-subtitle">Eventos compartidos con aviso automático por correo 24 horas antes a los participantes.</p>
+                <p class="oqs-subtitle">Eventos compartidos visibles en vivo para toda la Comisión Directiva.</p>
               </div>
               <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-ev">+ Nuevo evento</button>
             </div>
@@ -407,7 +407,7 @@
             </div>
           </div>
 
-          <!-- PANEL: ADMIN, AVISOS Y AUDITORÍA -->
+          <!-- PANEL: ADMIN Y REGISTRO -->
           <div class="oqs-panel" id="panel-auditoria">
             <div class="oqs-grid-2">
               <div class="oqs-card">
@@ -417,8 +417,8 @@
                 <button type="button" class="oqs-btn oqs-btn-out-b oqs-btn-sm" id="btn-traspaso" style="margin-top:8px;">🔄 Traspaso de gestión</button>
               </div>
               <div class="oqs-card green">
-                <span class="oqs-eyebrow green">Trazabilidad y notificaciones</span>
-                <h3>Cola de avisos por correo y registro de actividad</h3>
+                <span class="oqs-eyebrow green">Trazabilidad interna</span>
+                <h3>Registro de actividad de la oficina</h3>
                 <div id="audit-log" style="max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
               </div>
             </div>
@@ -451,7 +451,7 @@
     (function () {
       const DEFAULT_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
       const STORAGE_BALANCES = "oasis_balances_local_v1";
-      const POLL_MS = 10000;
+      const POLL_MS = 8000;
 
       const OFICINAS = [
         "Presidencia",
@@ -518,16 +518,6 @@
         memberId: Number(session?.id || window.oasisCD?.getMemberId?.() || 0),
         pin: String(window.oasisCD?.getPin?.() || "")
       });
-      const emailOf = (office) => {
-        if (office === "Presidencia y Secretaría General") {
-          return [emailOf("Presidencia"), emailOf("Secretaría General")].filter(Boolean);
-        }
-        if (office === "Participantes" || office === "Todas") {
-          return db.users.map(u => u.email).filter(Boolean);
-        }
-        const u = db.users.find(x => x.office === office);
-        return u ? u.email : "";
-      };
 
       const setSyncStatus = (mode, text) => {
         const el = document.getElementById("sync-status");
@@ -666,7 +656,7 @@
 
       async function syncFromPortal(silent = false) {
         if (!session) return;
-        if (!silent) setSyncStatus("", "⏳ Sincronizando…");
+        if (!silent) setSyncStatus("", "⏳ Chequeando…");
         let portalOk = false;
         try {
           const data = await portalCall("oficina_get");
@@ -683,19 +673,13 @@
         renderAll();
       }
 
-      async function sendPortalAction(action, payload, emailMeta) {
+      async function sendPortalAction(action, payload) {
         const body = {
           ...payload,
           actorOffice: session.office,
-          actorEmail: session.email
+          actorEmail: session.email,
+          skipEmail: true
         };
-        if (emailMeta) {
-          body.notify = {
-            to: Array.isArray(emailMeta.to) ? emailMeta.to : [emailMeta.to].filter(Boolean),
-            subject: emailMeta.subject,
-            text: emailMeta.text || ""
-          };
-        }
         try {
           const data = await portalCall(action, body);
           if (data.state || data.data) {
@@ -822,6 +806,9 @@
           renderCaja();
         }
       });
+      document.addEventListener("visibilitychange", () => {
+        if (session && !document.hidden) syncFromPortal(true);
+      });
       window.addEventListener("DOMContentLoaded", () => {
         if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
           window.oasisCD.onSessionChange((s) => syncWithLayoutSession(s), { immediate: true });
@@ -841,6 +828,7 @@
           document.querySelectorAll(".oqs-panel").forEach(p => p.classList.remove("active"));
           btn.classList.add("active");
           document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+          if (session) syncFromPortal(true);
         });
       });
 
@@ -904,12 +892,8 @@
           if (!subject || !body) return false;
           const item = { id: "m" + Date.now(), from: session.office, to, subject, body, attachment, date: nowStamp(), read: false };
           db.mensajes.unshift(item);
-          logLocalAudit("Aviso Correo", `Para: ${emailOf(to)} • Mensaje nuevo de ${session.office}`);
-          await sendPortalAction("oficina_create_msg", { item }, {
-            to: emailOf(to),
-            subject: `[Oficina CD] Nuevo mensaje de ${session.office}: ${subject}`,
-            text: `Tenés un nuevo mensaje interno de ${session.office} en Oficina CD. Ingresá al portal para leerlo.`
-          });
+          logLocalAudit("Mensajería", `${session.office} envió a ${to}: ${subject}`);
+          await sendPortalAction("oficina_create_msg", { item });
           toast("Mensaje enviado.");
         });
       };
@@ -944,17 +928,11 @@
       window.__dirAction = async (id, act) => {
         const d = db.directivas.find(x => x.id === id);
         if (!d) return;
-        let to = "";
-        let subj = "";
-        if (act === "delegar") { d.status = "En ejecución"; to = d.assigned; subj = `Directiva delegada: ${d.title}`; }
-        if (act === "cumplir") { d.status = "Cumplida"; to = "Presidencia y Secretaría General"; subj = `Directiva cumplida: ${d.title}`; }
-        logLocalAudit("Aviso Correo", `Para: ${to} • ${subj}`);
+        if (act === "delegar") d.status = "En ejecución";
+        if (act === "cumplir") d.status = "Cumplida";
+        logLocalAudit("Directiva", `${session.office} → ${d.status}: ${d.title}`);
         renderAll();
-        await sendPortalAction("oficina_update_dir", { id, act, status: d.status }, {
-          to: emailOf(to),
-          subject: `[Oficina CD] ${subj}`,
-          text: `Actualización de directiva en Oficina CD (${d.title}). Estado actual: ${d.status}.`
-        });
+        await sendPortalAction("oficina_update_dir", { id, act, status: d.status });
         toast("Estado actualizado.");
       };
 
@@ -974,12 +952,8 @@
           if (!title) return false;
           const item = { id: "d" + Date.now(), title, desc, assigned, status: "Enviada", due, comments: [], gestion: activeGestion };
           db.directivas.unshift(item);
-          logLocalAudit("Aviso Correo", `Para: ${emailOf("Secretaría General")} • Directiva nueva: ${title}`);
-          await sendPortalAction("oficina_create_dir", { item }, {
-            to: emailOf("Secretaría General"),
-            subject: `[Oficina CD] Nueva directiva: ${title}`,
-            text: `Presidencia creó una nueva directiva asignada a ${assigned}. Ingresá a Oficina CD para gestionarla.`
-          });
+          logLocalAudit("Directiva", `Nueva directiva para ${assigned}: ${title}`);
+          await sendPortalAction("oficina_create_dir", { item });
           toast("Directiva creada.");
         });
       };
@@ -1019,19 +993,13 @@
       window.__petAct = async (id, act) => {
         const p = db.peticiones.find(x => x.id === id);
         if (!p) return;
-        let to = "";
-        let subj = "";
-        if (act === "elevar") { p.status = "Elevada a Presidencia"; to = "Presidencia"; subj = `Petición elevada: ${p.title}`; }
-        if (act === "devolver") { p.status = "Devuelta con observación"; p.observation = prompt("Observación para la oficina:") || "Revisar detalle"; to = p.from; subj = `Petición devuelta: ${p.title}`; }
-        if (act === "aprobar") { p.status = "Aprobada"; p.reason = prompt("Comentario de aprobación (opcional):") || "Aprobada"; to = p.from; subj = `Petición aprobada: ${p.title}`; }
-        if (act === "rechazar") { p.status = "Rechazada"; p.reason = prompt("Motivo del rechazo:") || "No procede"; to = p.from; subj = `Petición rechazada: ${p.title}`; }
-        logLocalAudit("Aviso Correo", `Para: ${emailOf(to)} • ${subj}`);
+        if (act === "elevar") p.status = "Elevada a Presidencia";
+        if (act === "devolver") { p.status = "Devuelta con observación"; p.observation = prompt("Observación para la oficina:") || "Revisar detalle"; }
+        if (act === "aprobar") { p.status = "Aprobada"; p.reason = prompt("Comentario de aprobación (opcional):") || "Aprobada"; }
+        if (act === "rechazar") { p.status = "Rechazada"; p.reason = prompt("Motivo del rechazo:") || "No procede"; }
+        logLocalAudit("Petición", `${session.office} → ${p.status}: ${p.title}`);
         renderAll();
-        await sendPortalAction("oficina_update_pet", { id, act, status: p.status, observation: p.observation, reason: p.reason }, {
-          to: emailOf(to),
-          subject: `[Oficina CD] ${subj}`,
-          text: `Actualización sobre la petición "${p.title}". Estado: ${p.status}.`
-        });
+        await sendPortalAction("oficina_update_pet", { id, act, status: p.status, observation: p.observation, reason: p.reason });
       };
 
       window.__petDelete = async (id) => {
@@ -1055,12 +1023,8 @@
           if (!title) return false;
           const item = { id: "p" + Date.now(), from: session.office, title, desc, status: "En Secretaría General", observation: "", reason: "", gestion: activeGestion };
           db.peticiones.unshift(item);
-          logLocalAudit("Aviso Correo", `Para: ${emailOf("Secretaría General")} • Petición nueva de ${session.office}`);
-          await sendPortalAction("oficina_create_pet", { item }, {
-            to: emailOf("Secretaría General"),
-            subject: `[Oficina CD] Nueva petición de ${session.office}: ${title}`,
-            text: `La oficina ${session.office} presentó una nueva petición para revisión.`
-          });
+          logLocalAudit("Petición", `${session.office} presentó "${title}"`);
+          await sendPortalAction("oficina_create_pet", { item });
           toast("Petición enviada a Secretaría General.");
         });
       };
@@ -1098,8 +1062,6 @@
         if (!f || f.status !== "En curso") return;
         const expected = f.chain[f.step];
         if (!hasOffice(expected)) return toast("No podés firmar fuera de tu turno.");
-        let notifyTo = "";
-        let notifySubj = "";
         if (act === "sign") {
           f.history.push({ by: session.email, office: expected, version: f.version, at: new Date().toISOString() });
           logLocalAudit("Firma", `${session.office} firmó ${f.title} (v${f.version})`);
@@ -1110,26 +1072,15 @@
             db.counters[k]++;
             const num = String(db.counters[k]).padStart(3, "0");
             f.number = `${k}-${num}/${db.counters.year}`;
-            notifyTo = f.initiator;
-            notifySubj = `Cadena completa: ${f.number}`;
             logLocalAudit("Numeración", `Asignado ${f.number} a ${f.title}`);
-          } else {
-            notifyTo = f.chain[f.step];
-            notifySubj = `Turno de firma: ${f.title}`;
           }
         } else {
           f.status = "Rechazada";
           f.rejectReason = prompt("Motivo del rechazo:") || "Observaciones en el documento";
-          notifyTo = f.initiator;
-          notifySubj = `Firma rechazada en ${f.title}`;
           logLocalAudit("Firma rechazada", `${session.office} rechazó ${f.title}: ${f.rejectReason}`);
         }
         renderAll();
-        await sendPortalAction("oficina_update_firma", { id, act, item: f }, {
-          to: emailOf(notifyTo),
-          subject: `[Oficina CD] ${notifySubj}`,
-          text: `Actualización de cadena de firma "${f.title}".`
-        });
+        await sendPortalAction("oficina_update_firma", { id, act, item: f });
       };
 
       document.getElementById("btn-new-firma").onclick = () => {
@@ -1149,12 +1100,8 @@
           const chain = CADENAS_FIRMA[motivo];
           const item = { id: "f" + Date.now(), title, type, motivo, docUrl, version: 1, initiator: session.office, chain, step: 0, status: "En curso", number: "", history: [], rejectReason: "", gestion: activeGestion };
           db.firmas.unshift(item);
-          logLocalAudit("Aviso Correo", `Para: ${emailOf(chain[0])} • Turno de firma: ${title}`);
-          await sendPortalAction("oficina_create_firma", { item }, {
-            to: emailOf(chain[0]),
-            subject: `[Oficina CD] Turno de firma: ${title}`,
-            text: `Tenés un documento pendiente de firma en Oficina CD (${motivo}).`
-          });
+          logLocalAudit("Firma", `Cadena iniciada por ${session.office}: ${title}`);
+          await sendPortalAction("oficina_create_firma", { item });
           toast("Cadena iniciada.");
         });
       };
@@ -1421,12 +1368,8 @@
           if (!title) return false;
           const item = { id: "e" + Date.now(), title, date: document.getElementById("e-date").value, time: document.getElementById("e-time").value, place: document.getElementById("e-place").value, responsible: document.getElementById("e-resp").value, gestion: activeGestion };
           db.agenda.unshift(item);
-          logLocalAudit("Aviso Correo", `Para: Todas las oficinas • Evento agendado: ${title}`);
-          await sendPortalAction("oficina_create_ev", { item }, {
-            to: emailOf("Todas"),
-            subject: `[Oficina CD] Nuevo evento en Agenda: ${title}`,
-            text: `Se agendó "${title}" para el ${item.date} ${item.time} en ${item.place}.`
-          });
+          logLocalAudit("Agenda", `Nuevo evento: ${title}`);
+          await sendPortalAction("oficina_create_ev", { item });
           toast("Evento agregado a la Agenda.");
         });
       };
@@ -1458,16 +1401,12 @@
             <div style="font-size:0.82rem; padding:8px 10px; background:#f8f9fa; border-left:3px solid var(--oasis-green); border-radius:6px;">
               <strong>[${esc(a.type)}]</strong> ${esc(a.text)} <div style="font-size:0.72rem; color:var(--oasis-muted);">${esc(a.date)}</div>
             </div>`).join("")
-          : `<p style="font-size:0.84rem; color:var(--oasis-muted);">Sin movimientos ni avisos registrados todavía.</p>`;
+          : `<p style="font-size:0.84rem; color:var(--oasis-muted);">Sin movimientos registrados todavía.</p>`;
       }
 
       document.getElementById("btn-traspaso").onclick = async () => {
         if (!session.admin) return toast("Solo el administrador designado puede ejecutar el traspaso.");
-        await sendPortalAction("oficina_traspaso", {}, {
-          to: emailOf("Todas"),
-          subject: "[Oficina CD] Traspaso de gestión",
-          text: "Se ejecutó el traspaso de gestión en Oficina CD."
-        });
+        await sendPortalAction("oficina_traspaso", {});
         toast("Solicitud de traspaso enviada a portal.js.");
       };
 
