@@ -445,11 +445,15 @@
           <button type="button" class="oasis-ed-btn sm amber" id="hor-cancel-edit" style="display:none;">Cancelar edición</button>
         </div>
 
-        <div class="oasis-ed-row2">
+        <div class="oasis-ed-row3">
           <div class="oasis-ed-field">
             <label for="hor-materia">Materia *</label>
             <input id="hor-materia" type="text" list="hor-materias-datalist" placeholder="Elegí del plan o escribí la materia">
             <datalist id="hor-materias-datalist"></datalist>
+          </div>
+          <div class="oasis-ed-field">
+            <label for="hor-idioma">Idioma / Nivel (opcional)</label>
+            <select id="hor-idioma"></select>
           </div>
           <div class="oasis-ed-field">
             <label for="hor-turno">Turno *</label>
@@ -562,6 +566,34 @@
       { ico: "📚", title: "Planes oficiales", sub: "Año por año y cuatrimestre" },
       { ico: "🗓️", title: "Horarios", sub: "Mañana, tarde, noche y virtual" }
     ];
+
+    const IDIOMAS_POR_CARRERA = {
+      guia: [
+        "Inglés 1", "Inglés 2", "Inglés 3",
+        "Portugués 1", "Portugués 2", "Portugués 3",
+        "Francés 1", "Francés 2", "Francés 3"
+      ],
+      viajes: [
+        "Inglés 1", "Inglés 2", "Inglés 3",
+        "Portugués 1", "Portugués 2", "Portugués 3",
+        "Francés 1", "Francés 2", "Francés 3"
+      ],
+      hoteleria: [
+        "Inglés 1", "Inglés 2", "Inglés 3",
+        "Portugués 1", "Portugués 2", "Portugués 3",
+        "Francés 1", "Francés 2", "Francés 3"
+      ],
+      gastronomia: [
+        "Inglés 1", "Inglés 2", "Inglés 3",
+        "Francés 1", "Francés 2", "Francés 3"
+      ],
+      guardaparque: [
+        "Inglés 1", "Inglés 2", "Inglés 3"
+      ],
+      licenciatura: [
+        "Inglés 1", "Inglés 2", "Inglés 3"
+      ]
+    };
 
     const BASE_CARRERAS = [
       {
@@ -744,14 +776,16 @@
 
     function matchesSearch(c, q) {
       if (!q) return true;
+      const idiomas = IDIOMAS_POR_CARRERA[c.id] || [];
+      const inIdiomas = idiomas.some(i => i.toLowerCase().includes(q));
       const inPlan = c.plan.some(p =>
         [...(p.anuales || []), ...(p.c1 || []), ...(p.c2 || []), ...(p.c3 || [])]
           .some(m => m.toLowerCase().includes(q))
       );
       const inHorarios = (c.horariosList || []).some(h =>
-        `${h.materia} ${h.profesor || ""} ${h.dias || ""} ${TURNO_LABELS[h.turno] || ""} ${h.aula || ""}`.toLowerCase().includes(q)
+        `${h.materia} ${h.idioma || ""} ${h.profesor || ""} ${h.dias || ""} ${TURNO_LABELS[h.turno] || ""} ${h.aula || ""}`.toLowerCase().includes(q)
       );
-      return c.nombre.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || inPlan || inHorarios;
+      return c.nombre.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || inIdiomas || inPlan || inHorarios;
     }
 
     function renderGrid() {
@@ -814,12 +848,13 @@
         ? `<div class="oasis-hor-table-wrap">
             <table class="oasis-hor-table">
               <thead>
-                <tr><th>Materia</th><th>Turno</th><th>Días / Horario</th><th>Profesor/a</th><th>Aula / Com.</th></tr>
+                <tr><th>Materia</th><th>Idioma / Nivel</th><th>Turno</th><th>Días / Horario</th><th>Profesor/a</th><th>Aula / Com.</th></tr>
               </thead>
               <tbody>
                 ${c.horariosList.map(h => `
                   <tr>
                     <td><strong>${esc(h.materia)}</strong></td>
+                    <td>${esc(h.idioma || "—")}</td>
                     <td><span class="oasis-turno-badge turno-${esc(h.turno)}">${esc(TURNO_LABELS[h.turno] || h.turno)}</span></td>
                     <td>${esc(h.dias)}</td>
                     <td>${esc(h.profesor || "A confirmar")}</td>
@@ -831,6 +866,7 @@
           </div>`
         : `<div class="oasis-hor-empty">Próximamente. Se publicarán cuando estén confirmados por la Facultad o cargados desde el editor.</div>`;
 
+      const idiomasLabel = (IDIOMAS_POR_CARRERA[c.id] || []).join(" • ");
       const planHtml = c.plan.map(p => `
         <div class="oasis-m-year">
           <h5>${esc(p.anio)}</h5>
@@ -851,7 +887,11 @@
           <span class="oasis-m-pill">Horarios: ${c.horariosList.length ? c.horariosList.length + " cargados" : "Próximamente"}</span>
         </div>
         <div class="oasis-m-section"><h4>Horarios de cursado</h4>${horHtml}</div>
-        <div class="oasis-m-section"><h4>Plan de Estudio oficial</h4>${planHtml}</div>
+        <div class="oasis-m-section">
+          <h4>Plan de Estudio oficial</h4>
+          ${idiomasLabel ? `<div class="oasis-m-contact" style="margin-bottom:12px;"><strong>Idiomas habilitados en esta carrera:</strong> ${esc(idiomasLabel)}</div>` : ""}
+          ${planHtml}
+        </div>
         <div class="oasis-m-section">
           <h4>Dirección de Carrera y Resoluciones</h4>
           <div class="oasis-m-contact">
@@ -926,6 +966,7 @@
     const edBackdrop = document.getElementById("car-editor-backdrop");
     const edMsg = document.getElementById("car-ed-msg");
     const horCarreraSel = document.getElementById("hor-carrera");
+    const horIdiomaSel = document.getElementById("hor-idioma");
     const cdCarreraSel = document.getElementById("cd-carrera");
     const horAddBtn = document.getElementById("hor-add-btn");
     const horCancelBtn = document.getElementById("hor-cancel-edit");
@@ -954,9 +995,15 @@
       return [...set];
     }
 
-    function updateMateriasDatalist() {
-      const materias = getMateriasOfCarrera(horCarreraSel.value);
+    function updateMateriasAndIdiomas() {
+      const cid = horCarreraSel.value;
+      const materias = getMateriasOfCarrera(cid);
       document.getElementById("hor-materias-datalist").innerHTML = materias.map(m => `<option value="${esc(m)}">`).join("");
+
+      const idiomas = IDIOMAS_POR_CARRERA[cid] || [];
+      horIdiomaSel.innerHTML =
+        `<option value="">No aplica / General</option>` +
+        idiomas.map(i => `<option value="${esc(i)}">${esc(i)}</option>`).join("");
     }
 
     function resetHorarioForm() {
@@ -965,6 +1012,7 @@
       horAddBtn.textContent = "+ Agregar horario";
       horCancelBtn.style.display = "none";
       document.getElementById("hor-materia").value = "";
+      horIdiomaSel.value = "";
       document.getElementById("hor-turno").value = "manana";
       document.getElementById("hor-dias").value = "";
       document.getElementById("hor-profesor").value = "";
@@ -983,6 +1031,7 @@
         <div class="oasis-ed-card">
           <div style="flex:1; min-width:0;">
             <strong>${esc(h.materia)}</strong>
+            ${h.idioma ? `<span class="oasis-m-pill" style="margin-left:6px; padding:2px 8px;">${esc(h.idioma)}</span>` : ""}
             <span class="oasis-turno-badge turno-${esc(h.turno)}" style="margin-left:6px;">${esc(TURNO_LABELS[h.turno] || h.turno)}</span>
             <div style="font-size:0.82rem; color:#374151; margin-top:3px;">
               ${esc(h.dias)} ${h.profesor ? `• Prof.: ${esc(h.profesor)}` : ""} ${h.aula ? `• ${esc(h.aula)}` : ""}
@@ -1004,6 +1053,7 @@
           horAddBtn.textContent = "Aplicar en lista";
           horCancelBtn.style.display = "inline-flex";
           document.getElementById("hor-materia").value = h.materia || "";
+          horIdiomaSel.value = h.idioma || "";
           document.getElementById("hor-turno").value = h.turno || "manana";
           document.getElementById("hor-dias").value = h.dias || "";
           document.getElementById("hor-profesor").value = h.profesor || "";
@@ -1073,7 +1123,7 @@
       document.getElementById("ed-btn2").value = pageData.btn2 || "";
       document.getElementById("ed-btn2-href").value = pageData.btn2Href || "simulador-avance-carrera.html";
       renderKpisEditor();
-      updateMateriasDatalist();
+      updateMateriasAndIdiomas();
       resetHorarioForm();
       renderHorariosEditorList();
       loadCarreraIntoEditor();
@@ -1135,7 +1185,7 @@
     document.querySelectorAll("#car-ed-tabs .oasis-ed-tab").forEach(btn => btn.addEventListener("click", () => setEditorTab(btn.dataset.edtab)));
 
     horCarreraSel.addEventListener("change", () => {
-      updateMateriasDatalist();
+      updateMateriasAndIdiomas();
       resetHorarioForm();
       renderHorariosEditorList();
     });
@@ -1145,6 +1195,7 @@
     horAddBtn.addEventListener("click", () => {
       const cid = horCarreraSel.value;
       const materia = document.getElementById("hor-materia").value.trim();
+      const idioma = horIdiomaSel.value.trim();
       const turno = document.getElementById("hor-turno").value;
       const dias = document.getElementById("hor-dias").value.trim();
       const profesor = document.getElementById("hor-profesor").value.trim();
@@ -1157,9 +1208,9 @@
       const list = Array.isArray(pageData.horarios?.[cid]) ? pageData.horarios[cid].slice() : [];
       if (editingHorarioId) {
         const idx = list.findIndex(x => String(x.id) === String(editingHorarioId));
-        if (idx >= 0) list[idx] = { ...list[idx], materia, turno, dias, profesor, aula };
+        if (idx >= 0) list[idx] = { ...list[idx], materia, idioma, turno, dias, profesor, aula };
       } else {
-        list.push({ id: `hor-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, materia, turno, dias, profesor, aula });
+        list.push({ id: `hor-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, materia, idioma, turno, dias, profesor, aula });
       }
       pageData.horarios = { ...(pageData.horarios || {}), [cid]: list };
       resetHorarioForm();
