@@ -3,1699 +3,1419 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Secretaría de Finanzas — CEFTA • OASIS</title>
+  <title>Oficina CD • CEFTA OASIS (UPC)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     html, body {
       margin: 0;
       padding: 0;
-      max-width: 100%;
+      overflow-x: hidden;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: #ffffff;
     }
 
-    .oasis-finanzas-full {
+    .oasis-qs-full {
       --oasis-burgundy: #7a0e19;
       --oasis-burgundy-dark: #5c0912;
       --oasis-green: #0d6355;
-      --oasis-green-dark: #073b33;
+      --oasis-green-dark: #094a40;
       --oasis-text: #1c1e21;
       --oasis-muted: #5a6069;
       --oasis-border: #e5e7eb;
       --oasis-bg: #ffffff;
-      --oasis-soft: #f8f9fa;
+      --oasis-soft: #f7f7f8;
       --oasis-dark: #1a1a1a;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--oasis-text);
       background: var(--oasis-bg);
       width: 100%;
       position: relative;
-      overflow-x: clip;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    .oasis-finanzas-full * { box-sizing: border-box; }
-    .oasis-finanzas-full h1, .oasis-finanzas-full h2, .oasis-finanzas-full h3, .oasis-finanzas-full h4 {
+    .oasis-qs-full * { box-sizing: border-box; }
+    .oasis-qs-full h1, .oasis-qs-full h2, .oasis-qs-full h3, .oasis-qs-full h4 {
       font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
     }
 
-    .ofin-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; width: 100%; }
-    .ofin-sec { padding: 60px 0; }
-    .ofin-sec-white { background: #ffffff; }
-    .ofin-sec-soft { background: var(--oasis-soft); }
-    .ofin-sec-dark { background: var(--oasis-dark); color: #ffffff; }
-
-    /* SCROLL REVEAL */
-    .ofin-reveal {
-      opacity: 0; transform: translateY(22px);
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .ofin-reveal.visible { opacity: 1; transform: translateY(0); }
+    .oqs-container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    .oqs-sec { padding: 48px 0 72px 0; }
+    .oqs-sec-soft { background: #f8f9fa; }
 
     /* HERO */
-    .ofin-hero {
-      width: 100%;
-      background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 100%);
-      color: #ffffff;
-      padding: 64px 0 56px 0;
-      text-align: left !important;
+    .oqs-hero {
+      width: 100%; background: var(--oasis-burgundy); color: #ffffff;
+      text-align: center; padding: 56px 24px 48px 24px;
     }
-    .ofin-hero-grid {
-      display: grid; grid-template-columns: 1.35fr 0.78fr; gap: 36px; align-items: center;
-    }
-    .ofin-hero-grid > div:first-child { text-align: left !important; min-width: 0; }
-    .ofin-badges {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
-      justify-content: flex-start !important;
-    }
-    .ofin-badge {
+    .oqs-hero-inner { max-width: 920px; margin: 0 auto; }
+    .oqs-badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
+    .oqs-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #ffffff; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 15px; border-radius: 999px;
     }
+    .oqs-badge.green { background: var(--oasis-green); border-color: rgba(255,255,255,0.35); }
+    .oqs-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.14; margin: 0 0 10px 0; color: #fff; }
+    .oqs-hero-sub { font-size: 1.08rem; font-weight: 600; color: #f1f5fe; margin: 0 0 8px 0; }
+    .oqs-hero-lead { font-size: 0.96rem; line-height: 1.5; color: rgba(255,255,255,0.9); max-width: 720px; margin: 0 auto; }
 
-    .ofin-hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; line-height: 1.14; margin: 0 0 12px 0; color: #fff; }
-    .ofin-hero-sub { font-size: 1.08rem; font-weight: 600; color: #f1f5fe; margin: 0 0 12px 0; }
-    .ofin-hero-lead { font-size: 0.98rem; line-height: 1.55; color: rgba(255,255,255,0.9); margin: 0 0 24px 0; max-width: 640px; }
+    .oqs-wave { width: 100%; line-height: 0; background: #f8f9fa; margin-top: -1px; overflow: hidden; }
+    .oqs-wave svg { display: block; width: 100%; height: 64px; }
 
-    .ofin-hero-btns {
-      display: flex; flex-wrap: wrap; gap: 12px;
-      justify-content: flex-start !important;
+    /* SESSION BAR */
+    .oqs-session-bar {
+      background: #fdf2f3;
+      border-bottom: 1px solid #f1c6cb;
+      padding: 12px 24px;
     }
+    .oqs-session-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 0.88rem;
+    }
+    .oqs-session-tag {
+      background: var(--oasis-burgundy); color: #fff; font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; margin-right: 6px;
+    }
+    .oqs-session-tag.green { background: var(--oasis-green); }
 
-    /* PÓSTER VERTICAL BRAIAN */
-    .ofin-poster {
-      display: block; position: relative; border-radius: 18px; overflow: hidden;
-      background: #241114; aspect-ratio: 4 / 5; width: 100%; max-width: 340px; margin: 0 auto;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-      text-align: left;
+    .oqs-sync-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #eef0f3; color: #4b5563;
     }
-    .ofin-poster::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-      background: var(--oasis-green); transform: scaleX(0); transform-origin: left;
-      transition: transform 0.32s ease; z-index: 3;
-    }
-    .ofin-poster:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.44); }
-    .ofin-poster:hover::after { transform: scaleX(1); }
-    .ofin-poster img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
-    }
-    .ofin-poster:hover img { transform: scale(1.06); filter: brightness(0.92); }
-    .ofin-poster-badge {
-      position: absolute; top: 14px; left: 14px; background: rgba(92,9,18,0.9);
-      color: #fff; font-size: 0.7rem; font-weight: 700; padding: 6px 12px;
-      border-radius: 999px; letter-spacing: 0.03em; z-index: 3;
-      border: 1px solid rgba(255,255,255,0.25);
-    }
-    .ofin-poster-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(20, 8, 10, 0.94) 0%,
-        rgba(20, 8, 10, 0.48) 45%,
-        rgba(20, 8, 10, 0.04) 100%
-      );
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 22px 18px; color: #ffffff; z-index: 2;
-    }
-    .ofin-poster-role {
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.08em; color: #ff9ea6; margin-bottom: 4px;
-    }
-    .ofin-poster-name { font-size: 1.32rem; font-weight: 700; margin: 0 0 6px 0; line-height: 1.25; color: #fff; }
-    .ofin-poster-meta { font-size: 0.82rem; color: rgba(255,255,255,0.88); margin: 0; line-height: 1.45; }
-
-    .ofin-wave { width: 100%; line-height: 0; background: #ffffff; margin-top: -1px; overflow: hidden; }
-    .ofin-wave svg { display: block; width: 100%; height: 64px; }
+    .oqs-sync-pill.live { background: #eaf4f2; color: var(--oasis-green); }
+    .oqs-sync-pill.err { background: #fee2e2; color: #991b1b; }
 
     /* BOTONES */
-    .ofin-btn {
+    .oqs-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border-radius: 10px; font-weight: 700; text-decoration: none;
-      padding: 11px 18px; font-size: 0.9rem; transition: all 0.18s ease;
+      padding: 10px 18px; font-size: 0.88rem; transition: all 0.18s ease;
       border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
     }
-    .ofin-btn:active { transform: scale(0.97); }
-    .ofin-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
-    .ofin-btn-green:hover { background: var(--oasis-green-dark); color: #fff; transform: translateY(-2px); }
-    .ofin-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-    .ofin-btn-burgundy:hover { background: var(--oasis-burgundy-dark); color: #fff; transform: translateY(-2px); }
-    .ofin-btn-blue { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
-    .ofin-btn-blue:hover { background: #1e40af; color: #fff; transform: translateY(-2px); }
-    .ofin-btn-amber { background: #d97706; border-color: #d97706; color: #fff; }
-    .ofin-btn-amber:hover { background: #b45309; color: #fff; transform: translateY(-2px); }
-    .ofin-btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
-    .ofin-btn-danger:hover { background: #b91c1c; color: #fff; transform: translateY(-2px); }
-    .ofin-btn-slate { background: #475569; border-color: #475569; color: #fff; }
-    .ofin-btn-slate:hover { background: #334155; color: #fff; transform: translateY(-2px); }
-    .ofin-btn-white-out { background: transparent; border-color: #fff; color: #fff; }
-    .ofin-btn-white-out:hover { background: rgba(255,255,255,0.14); color: #fff; transform: translateY(-2px); }
-    .ofin-btn-out-b { background: #fdf2f3; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 15px; font-size: 0.85rem; }
-    .ofin-btn-out-b:hover { background: var(--oasis-burgundy); color: #fff; }
-    .ofin-btn-out-g { background: #eaf4f2; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.85rem; }
-    .ofin-btn-out-g:hover { background: var(--oasis-green); color: #fff; }
-    .ofin-btn-danger-out { background: #fef2f2; border-color: #dc2626; color: #b91c1c; padding: 7px 12px; font-size: 0.82rem; }
-    .ofin-btn-danger-out:hover { background: #dc2626; color: #fff; }
+    .oqs-btn:active { transform: scale(0.97); }
+    .oqs-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+    .oqs-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #fff; }
+    .oqs-btn-green:hover:not(:disabled) { background: var(--oasis-green-dark); }
+    .oqs-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+    .oqs-btn-burgundy:hover:not(:disabled) { background: var(--oasis-burgundy-dark); }
+    .oqs-btn-out-b { background: transparent; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+    .oqs-btn-out-b:hover:not(:disabled) { background: var(--oasis-burgundy); color: #fff; }
+    .oqs-btn-out-g { background: transparent; border-color: var(--oasis-green); color: var(--oasis-green); }
+    .oqs-btn-out-g:hover:not(:disabled) { background: var(--oasis-green); color: #fff; }
+    .oqs-btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
+    .oqs-btn-danger { background: #fff; border-color: #dc2626; color: #dc2626; }
+    .oqs-btn-danger:hover:not(:disabled) { background: #dc2626; color: #fff; }
 
-    /* ENCABEZADOS */
-    .ofin-head { text-align: center; max-width: 760px; margin: 0 auto 28px auto; }
-    .ofin-eyebrow { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 6px; }
-    .ofin-eyebrow.green { color: var(--oasis-green); }
-    .ofin-title { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
-    .ofin-sub { font-size: 0.96rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
+    /* PILLS & TYPO */
+    .oqs-pill { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); }
+    .oqs-pill.green { background: #eaf4f2; color: var(--oasis-green); }
+    .oqs-pill.amber { background: #fef3c7; color: #92400e; }
+    .oqs-pill.gray { background: #eef0f3; color: #4b5563; }
+    .oqs-pill.red { background: #fee2e2; color: #991b1b; }
 
-    /* KPIS */
-    .ofin-kpi-card {
-      background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 18px;
-      padding: 24px 18px; text-align: center; transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .ofin-kpi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
-    .ofin-kpi-icon {
-      width: 48px; height: 48px; border-radius: 50%; display: inline-flex; align-items: center;
-      justify-content: center; font-size: 1.3rem; color: #fff; background: var(--oasis-burgundy); margin-bottom: 10px;
-    }
-    .ofin-kpi-icon.green { background: var(--oasis-green); }
-    .ofin-kpi-val { font-family: "Outfit", sans-serif; font-size: 1.85rem; font-weight: 800; color: var(--oasis-text); line-height: 1.1; margin-bottom: 4px; }
-    .ofin-kpi-lbl { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--oasis-muted); }
+    .oqs-eyebrow { display: block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--oasis-burgundy); margin-bottom: 4px; }
+    .oqs-eyebrow.green { color: var(--oasis-green); }
+    .oqs-title { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); line-height: 1.2; }
+    .oqs-subtitle { font-size: 0.94rem; color: var(--oasis-muted); margin: 0; line-height: 1.5; }
 
-    /* GRILLAS */
-    .ofin-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .ofin-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-
-    /* LIBRO DE BALANCES */
-    .ledger-summary {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px;
-    }
-    .ledger-stat {
-      background: #fff; border: 1px solid var(--oasis-border); border-radius: 16px;
-      padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;
-      border-left: 5px solid var(--oasis-green); min-width: 0;
-    }
-    .ledger-stat.egreso { border-left-color: var(--oasis-burgundy); }
-    .ledger-stat.saldo { border-left-color: #1f2937; background: #16171b; color: #fff; border-color: #16171b; }
-    .ledger-stat span { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--oasis-muted); }
-    .ledger-stat.saldo span { color: #9eead9; }
-    .ledger-stat strong { font-family: "Outfit", sans-serif; font-size: 1.5rem; font-weight: 800; word-break: break-word; }
-
-    .ledger-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 14px; background: #fff; border: 1px solid var(--oasis-border);
-      padding: 12px 14px; border-radius: 14px;
-    }
-    .ledger-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1 1 260px; }
-    .ledger-input, .ledger-select {
-      padding: 9px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
-      font-family: inherit; font-size: 0.86rem; background: #f9fafb; color: var(--oasis-text);
-      min-width: 0; flex: 1 1 150px;
-    }
-    .ledger-input:focus, .ledger-select:focus {
-      outline: none; border-color: var(--oasis-burgundy); background: #fff;
-    }
-    .ledger-role-banner {
-      display: none; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; background: #eaf4f2; border: 1px solid #b6e0d6; color: #073b33;
-      padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; font-size: 0.86rem;
-    }
-    .ledger-role-banner.active { display: flex; }
-    .ledger-table-wrap {
-      background: #fff; border: 1px solid var(--oasis-border); border-radius: 16px;
-      overflow-x: auto; -webkit-overflow-scrolling: touch;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.035); max-width: 100%;
-    }
-    .ledger-table {
-      width: 100%; border-collapse: collapse; min-width: 720px; text-align: left; font-size: 0.86rem;
-    }
-    .ledger-table th {
-      background: #f8f9fa; color: #374151; font-size: 0.74rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.05em; padding: 12px 13px;
-      border-bottom: 1px solid var(--oasis-border); white-space: nowrap;
-    }
-    .ledger-table td {
-      padding: 12px 13px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
-    }
-    .ledger-table tr:last-child td { border-bottom: 0; }
-    .ledger-table tr:hover td { background: #fafafa; }
-
-    .amt-in { color: #0d6355; font-weight: 800; white-space: nowrap; }
-    .amt-out { color: #7a0e19; font-weight: 800; white-space: nowrap; }
-
-    .st-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-      white-space: nowrap; text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .st-APROBADO { background: #dcfce7; color: #166534; }
-    .st-EN_REVISION { background: #fef3c7; color: #92400e; }
-    .st-PENDIENTE { background: #e0f2fe; color: #075985; }
-    .st-DENEGADO { background: #fee2e2; color: #991b1b; }
-
-    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-    .act-btn {
-      border: 1.5px solid #2563eb; background: #2563eb; color: #fff;
-      border-radius: 8px; padding: 6px 10px; font-size: 0.74rem; font-weight: 700;
-      cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.15s ease;
-    }
-    .act-btn:hover { background: #1d4ed8; border-color: #1d4ed8; }
-    .act-btn.approve { border-color: #16a34a; color: #fff; background: #16a34a; }
-    .act-btn.approve:hover { background: #15803d; border-color: #15803d; }
-    .act-btn.review { border-color: #d97706; color: #fff; background: #d97706; }
-    .act-btn.review:hover { background: #b45309; border-color: #b45309; }
-    .act-btn.deny { border-color: #dc2626; color: #fff; background: #dc2626; }
-    .act-btn.deny:hover { background: #b91c1c; border-color: #b91c1c; }
-
-    .ledger-note { display: block; font-size: 0.76rem; color: #6b7280; margin-top: 3px; font-style: italic; }
-
-    /* PANEL FLOTANTE DE EDICIÓN (CONECTADO AL LÁPIZ DE layout.js) */
-    .ofin-editor-backdrop {
-      position: fixed; inset: 0; z-index: 9998;
-      background: rgba(15, 17, 21, 0.7); backdrop-filter: blur(5px);
-      display: none; align-items: center; justify-content: center; padding: 18px;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    .ofin-editor-backdrop.open { display: flex; }
-    .ofin-editor-modal {
-      width: 100%; max-width: 960px; max-height: 92vh;
-      background: #f4f6f8; border-radius: 22px; border-top: 6px solid #7a0e19;
-      box-shadow: 0 28px 70px rgba(0,0,0,0.4);
-      display: flex; flex-direction: column; overflow: hidden;
-      animation: ofin-fade 0.22s ease;
-    }
-    .ofin-editor-head {
-      padding: 18px 24px; border-bottom: 1px solid #e5e7eb;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      background: linear-gradient(135deg, #7a0e19 0%, #5c0912 100%); color: #fff;
-    }
-    .ofin-editor-head h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 1.25rem; color: #fff; }
-    .ofin-editor-head p { margin: 3px 0 0; font-size: 0.82rem; color: rgba(255,255,255,0.88); }
-    .ofin-live-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
-      padding: 5px 11px; border-radius: 999px; background: #16a34a; color: #fff;
-    }
-    .ofin-live-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #bbf7d0;
-      box-shadow: 0 0 0 3px rgba(187,247,208,0.35);
-    }
-    .ofin-editor-close {
-      width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.4);
-      background: rgba(255,255,255,0.16); color: #fff; font-size: 1.3rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-      transition: all 0.16s ease;
-    }
-    .ofin-editor-close:hover { background: #dc2626; border-color: #dc2626; transform: rotate(90deg); }
-    .ofin-editor-tabs {
-      display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px;
-      border-bottom: 1px solid #e5e7eb; background: #fff;
-    }
-    .ofin-ed-tab {
-      padding: 9px 16px; border-radius: 10px; border: 1.5px solid #cbd5e1;
-      background: #f1f5f9; color: #1e293b; font-size: 0.84rem; font-weight: 700;
-      cursor: pointer; font-family: inherit; transition: all 0.16s ease;
-    }
-    .ofin-ed-tab:hover { background: #e2e8f0; border-color: #94a3b8; }
-    .ofin-ed-tab.active {
-      background: #0d6355; border-color: #0d6355; color: #fff;
-      box-shadow: 0 4px 12px rgba(13,99,85,0.28);
-    }
-    .ofin-editor-body {
-      padding: 20px 24px; overflow-y: auto; flex: 1 1 auto;
-    }
-    .ofin-ed-pane { display: none; }
-    .ofin-ed-pane.active { display: block; animation: ofin-fade 0.18s ease; }
-    .ofin-ed-card {
-      background: #fff; border: 1px solid #e5e7eb; border-radius: 16px;
-      padding: 18px 20px; margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-    }
-    .ofin-ed-card:last-child { margin-bottom: 0; }
-    .ofin-ed-card-title {
-      margin: 0 0 14px 0; font-size: 0.98rem; font-weight: 800; color: #1c1e21;
-      padding-bottom: 8px; border-bottom: 1px solid #f1f5f9;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .ofin-ed-actions {
-      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px;
-    }
-    .ledger-form-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-    }
-    .ledger-form-grid label, .ofin-ed-label {
-      display: block; font-size: 0.76rem; font-weight: 700; color: #374151; margin-bottom: 5px;
-    }
-    .ledger-form-grid input, .ledger-form-grid select, .ofin-field {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
-      font-family: inherit; font-size: 0.88rem; background: #f8fafc; color: #1c1e21;
-      transition: border-color 0.16s ease, background 0.16s ease;
-    }
-    .ledger-form-grid input:focus, .ledger-form-grid select:focus, .ofin-field:focus {
-      outline: none; border-color: #0d6355; background: #fff;
-      box-shadow: 0 0 0 3px rgba(13,99,85,0.12);
-    }
-    .ledger-form-grid .span-2 { grid-column: span 2; }
-    .ofin-ed-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .ofin-ed-full { grid-column: 1 / -1; }
-    .ofin-admin-list { margin-top: 14px; display: grid; gap: 10px; }
-    .ofin-admin-row {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0d6355;
-      border-radius: 12px; padding: 12px 14px; display: flex; flex-wrap: wrap;
-      justify-content: space-between; gap: 12px; align-items: center;
-    }
-    .ofin-editor-foot {
-      padding: 14px 24px; border-top: 1px solid #e5e7eb; background: #fff;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-    }
-
-    /* TARJETAS */
-    .ofin-card {
+    /* LOGIN CARD */
+    .oqs-login-wrap { max-width: 560px; margin: 40px auto; padding: 0 20px; }
+    .oqs-card {
       background: #fff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
-      border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      text-align: left; transition: transform 0.22s ease, box-shadow 0.22s ease;
+      border-radius: 16px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .ofin-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
-    .ofin-card.green { border-top-color: var(--oasis-green); }
-    .ofin-card.left-b { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy); }
-    .ofin-card.left-g { border-top: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-green); }
-    .ofin-card h3 { margin: 0 0 8px 0; font-size: 1.1rem; font-weight: 800; color: var(--oasis-text); }
-    .ofin-card p { margin: 0; font-size: 0.9rem; color: var(--oasis-muted); line-height: 1.55; }
-    .ofin-list { margin: 8px 0 0 0; padding-left: 18px; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.55; }
-    .ofin-list li { margin-bottom: 5px; }
+    .oqs-card.green { border-top-color: var(--oasis-green); }
+    .oqs-card h3 { margin: 0; font-size: 1.08rem; font-weight: 800; color: var(--oasis-text); }
+    .oqs-card p { margin: 0; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.5; }
 
-    .ofin-icon-circle {
-      width: 46px; height: 46px; border-radius: 50%; display: inline-flex;
-      align-items: center; justify-content: center; font-size: 1.25rem;
-      background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 10px;
+    /* TABS */
+    .oqs-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    .oqs-tab {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
+      background: #fff; color: var(--oasis-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
     }
-    .ofin-card.green .ofin-icon-circle { background: #eaf4f2; color: var(--oasis-green); }
+    .oqs-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+    .oqs-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
+    .oqs-tab.locked { opacity: 0.45; cursor: not-allowed; }
 
-    .ofin-pill {
-      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 11px;
-      border-radius: 999px; background: #fdf2f3; color: var(--oasis-burgundy); margin-bottom: 8px;
-    }
-    .ofin-pill.green { background: #eaf4f2; color: var(--oasis-green); }
+    .oqs-panel { display: none; animation: oqs-fade 0.22s ease; }
+    .oqs-panel.active { display: block; }
+    @keyframes oqs-fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* PESTAÑAS INTERACTIVAS */
-    .ofin-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
-    .ofin-tab {
-      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--oasis-border);
-      background: #fff; color: var(--oasis-muted); font-size: 0.88rem; font-weight: 700;
-      cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+    /* LAYOUT GRIDS */
+    .oqs-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .oqs-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .oqs-kpi {
+      background: #fff; border: 1px solid var(--oasis-border); border-radius: 14px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;
     }
-    .ofin-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
-    .ofin-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #fff; }
-    .ofin-panel { display: none; animation: ofin-fade 0.25s ease; }
-    .ofin-panel.active { display: block; }
-    @keyframes ofin-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .oqs-kpi strong { font-family: "Outfit", sans-serif; font-size: 1.55rem; color: var(--oasis-burgundy); }
+    .oqs-kpi.green strong { color: var(--oasis-green); }
+    .oqs-kpi span { font-size: 0.8rem; color: var(--oasis-muted); font-weight: 600; }
 
-    /* BUSCADOR + FAQ */
-    .ofin-faq-search { max-width: 820px; margin: 0 auto 18px auto; position: relative; }
-    .ofin-faq-input {
-      width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px;
-      border: 1px solid #d1d5db; font-size: 0.92rem; outline: none; background: #fff;
-      font-family: inherit; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    /* LIST ITEMS */
+    .oqs-item-row {
+      background: #fff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
+      border-radius: 14px; padding: 16px 18px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
     }
-    .ofin-faq-input:focus { border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.12); }
-    .ofin-faq-search-icon {
-      position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-      font-size: 0.9rem; color: var(--oasis-muted); pointer-events: none;
-    }
-    .ofin-faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .ofin-faq-item {
-      background: #fff; border: 1px solid var(--oasis-border); border-radius: 14px; overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-    .ofin-faq-item.hidden { display: none; }
-    .ofin-faq-item.open { border-color: var(--oasis-burgundy); }
-    .ofin-faq-q {
-      width: 100%; background: transparent; border: 0; padding: 16px 18px;
-      text-align: left; font-size: 0.95rem; font-weight: 700; color: var(--oasis-text);
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px;
-      font-family: inherit;
-    }
-    .ofin-faq-q span.icon { font-size: 1.25rem; color: var(--oasis-burgundy); transition: transform 0.2s ease; flex-shrink: 0; }
-    .ofin-faq-item.open .ofin-faq-q span.icon { transform: rotate(45deg); }
-    .ofin-faq-a {
-      max-height: 0; overflow: hidden; transition: max-height 0.28s ease;
-      padding: 0 18px; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.55;
-    }
-    .ofin-faq-item.open .ofin-faq-a { max-height: 240px; padding: 0 18px 16px 18px; }
+    .oqs-item-row.green { border-left-color: var(--oasis-green); }
+    .oqs-item-row-main { flex: 1 1 320px; }
+    .oqs-item-row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-    /* CONTACTO */
-    .ofin-dark-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; text-align: left; }
-    .ofin-copy-link {
-      background: transparent; border: 0; padding: 0; color: #7ee3d2; font-size: 0.84rem;
-      font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; font-family: inherit;
+    /* FORMS */
+    .oqs-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .oqs-form-full { grid-column: 1 / -1; }
+    .oqs-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--oasis-text); margin-bottom: 4px; }
+    .oqs-input, .oqs-select, .oqs-textarea {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      font-family: inherit; font-size: 0.88rem; color: var(--oasis-text); background: #fff;
     }
+    .oqs-input:focus, .oqs-select:focus, .oqs-textarea:focus {
+      outline: none; border-color: var(--oasis-burgundy); box-shadow: 0 0 0 3px rgba(122,14,25,0.1);
+    }
+    .oqs-textarea { min-height: 84px; resize: vertical; }
 
-    /* TOAST */
-    .ofin-toast {
+    /* SIGN CHAIN STEPS */
+    .oqs-chain { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .oqs-chain-step {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      border: 1px solid var(--oasis-border); background: #f8f9fa; color: var(--oasis-muted);
+    }
+    .oqs-chain-step.done { background: #eaf4f2; border-color: var(--oasis-green); color: var(--oasis-green); }
+    .oqs-chain-step.current { background: #fdf2f3; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
+    .oqs-chain-step.rejected { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* TABLE */
+    .oqs-table-wrap { overflow-x: auto; border: 1px solid var(--oasis-border); border-radius: 14px; background: #fff; }
+    .oqs-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+    .oqs-table th { background: #f8f9fa; padding: 12px 14px; font-weight: 700; border-bottom: 1px solid var(--oasis-border); color: var(--oasis-text); white-space: nowrap; }
+    .oqs-table td { padding: 11px 14px; border-bottom: 1px solid var(--oasis-border); vertical-align: middle; }
+    .oqs-table tr:last-child td { border-bottom: 0; }
+    .oqs-table tr.anulado td { text-decoration: line-through; color: #6b7280; background: #f9fafb; }
+
+    /* MODAL */
+    .oqs-modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15,17,21,0.68);
+      z-index: 9999; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(3px);
+    }
+    .oqs-modal-backdrop.show { display: flex; }
+    .oqs-modal {
+      background: #fff; border-top: 5px solid var(--oasis-burgundy); border-radius: 18px;
+      width: 100%; max-width: 680px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .oqs-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--oasis-border); background: #fdf2f3; }
+    .oqs-modal-head h3 { margin: 0; font-size: 1.05rem; color: var(--oasis-burgundy); }
+    .oqs-modal-close { border: 0; background: transparent; font-size: 1.5rem; font-weight: 800; color: var(--oasis-text); cursor: pointer; }
+    .oqs-modal-body { flex: 1; overflow-y: auto; padding: 20px; }
+    .oqs-modal-foot { padding: 12px 20px; border-top: 1px solid var(--oasis-border); background: #f8f9fa; display: flex; justify-content: flex-end; gap: 10px; }
+
+    .oqs-toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: #1a1a1a; color: #fff; padding: 10px 20px; border-radius: 999px;
-      font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
-      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10000;
+      font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 10000;
     }
-    .ofin-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .oqs-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 960px) {
-      .ofin-hero,
-      .ofin-hero-grid > div:first-child,
-      .ofin-dark-grid { text-align: center !important; }
-      .ofin-hero-grid, .ofin-dark-grid { grid-template-columns: 1fr; gap: 26px; }
-      .ofin-badges, .ofin-hero-btns { justify-content: center !important; }
-      .ofin-grid-3, .ledger-summary { grid-template-columns: repeat(2, 1fr); }
-      .ledger-form-grid, .ofin-ed-grid2 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-      .ofin-hero { padding: 44px 0 40px 0; }
-      .ofin-sec { padding: 44px 0; }
-      .ofin-grid-3, .ofin-grid-2, .ledger-summary, .ledger-form-grid, .ofin-ed-grid2 { grid-template-columns: 1fr; }
-      .ledger-form-grid .span-2, .ofin-ed-full { grid-column: span 1; }
-      .ofin-hero-btns .ofin-btn { width: 100%; }
-      .ofin-poster { max-width: 290px; }
-      .ledger-stat strong { font-size: 1.35rem; }
-      .ofin-editor-head, .ofin-editor-tabs, .ofin-editor-body, .ofin-editor-foot { padding-left: 16px; padding-right: 16px; }
-    }
+    @media (max-width: 900px) { .oqs-kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .oqs-grid-2, .oqs-form-grid { grid-template-columns: 1fr; } .oqs-kpi-row { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
-
   <div id="oasis-header-slot"></div>
 
-  <div class="oasis-finanzas-full">
+  <main class="oasis-qs-full">
     <!-- HERO -->
-    <section class="ofin-hero">
-      <div class="ofin-container">
-        <div class="ofin-hero-grid">
-          <div>
-            <div class="ofin-badges">
-              <span class="ofin-badge" id="fin-hero-badge">Secretaría de Área • CEFTA</span>
-            </div>
-            <h1 id="fin-hero-title">Secretaría de Finanzas</h1>
-            <p class="ofin-hero-sub" id="fin-hero-sub">Administración rigurosa de fondos, contabilidad al día, firma conjunta y rendición pública de cuentas</p>
-            <p class="ofin-hero-lead" id="fin-hero-lead">
-              Dependencia ejecutiva de la Comisión Directiva encargada de la custodia, el control contable, la administración patrimonial y la transparencia en el manejo de los recursos económicos del Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC).
-            </p>
-            <div class="ofin-hero-btns">
-              <a href="#libro-balances" class="ofin-btn ofin-btn-green">Ver Libro de Balances</a>
-              <a href="#modulos-operativos" class="ofin-btn ofin-btn-white-out">¿En qué se invierte?</a>
-            </div>
-          </div>
-
-          <!-- PÓSTER VERTICAL BRAIAN BOISSONNET -->
-          <div>
-            <div class="ofin-poster">
-              <span class="ofin-poster-badge" id="fin-poster-badge">Estatuto: Art. 20º inc. f / Art. 29º y 45º</span>
-              <img id="fin-poster-img" src="https://drive.google.com/thumbnail?id=1GaSZrAakq5AXRrbXhO3saQBDfspJ2Sto&sz=w1000" alt="Braian Boissonnet - Secretario de Finanzas" loading="lazy" referrerpolicy="no-referrer">
-              <div class="ofin-poster-overlay">
-                <span class="ofin-poster-role">Secretaría de Área</span>
-                <h3 class="ofin-poster-name" id="fin-poster-name">Braian Boissonnet</h3>
-                <p class="ofin-poster-meta" id="fin-poster-meta">Secretario de Finanzas • Custodia y control patrimonial</p>
-              </div>
-            </div>
-          </div>
+    <section class="oqs-hero">
+      <div class="oqs-hero-inner">
+        <div class="oqs-badges-row">
+          <span class="oqs-badge">🔒 Acceso Privado • Comisión Directiva</span>
+          <span class="oqs-badge green" id="badge-gestion">Gestión 2026-2027</span>
         </div>
+        <h1>Oficina CD • CEFTA OASIS (UPC)</h1>
+        <p class="oqs-hero-sub">Sistema interno de gestión, directivas, peticiones, caja y firmas en cadena</p>
+        <p class="oqs-hero-lead">Espacio restringido exclusivamente a las 8 oficinas autorizadas con correo institucional @upc.edu.ar. Sincronizado en vivo con el portal y notificaciones por correo.</p>
       </div>
     </section>
 
-    <div class="ofin-wave" aria-hidden="true">
+    <div class="oqs-wave" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path fill="#5c0912" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
+        <path fill="#7a0e19" d="M0,0 L1440,0 L1440,56 C1200,4 960,18 720,64 C480,110 240,114 0,68 Z"></path>
       </svg>
     </div>
 
-    <!-- DASHBOARD KPIS -->
-    <section class="ofin-sec ofin-sec-white">
-      <div class="ofin-container">
-        <div class="ofin-grid-3 ofin-reveal">
-          <div class="ofin-kpi-card">
-            <div class="ofin-kpi-icon">🧾</div>
-            <div class="ofin-kpi-val" id="fin-kpi1-val">100%</div>
-            <div class="ofin-kpi-lbl" id="fin-kpi1-lbl">Comprobantes fiscales y facturas</div>
-          </div>
-          <div class="ofin-kpi-card">
-            <div class="ofin-kpi-icon green">✍️</div>
-            <div class="ofin-kpi-val" id="fin-kpi2-val">Firma Conjunta</div>
-            <div class="ofin-kpi-lbl" id="fin-kpi2-lbl">Aval indivisible con Presidencia</div>
-          </div>
-          <div class="ofin-kpi-card">
-            <div class="ofin-kpi-icon">📊</div>
-            <div class="ofin-kpi-val" id="fin-kpi3-val">Auditable</div>
-            <div class="ofin-kpi-lbl" id="fin-kpi3-lbl">Libro de balances en vivo</div>
-          </div>
+    <!-- PANTALLA DE ACCESO -->
+    <section id="view-login" class="oqs-login-wrap">
+      <div class="oqs-card">
+        <span class="oqs-eyebrow">Autenticación institucional</span>
+        <h3>Acceso restringido a la Comisión Directiva</h3>
+        <p>Iniciá sesión con tu perfil de Comisión Directiva desde el botón <strong>Acceso CD</strong> del menú superior para habilitar tu oficina y recibir actualizaciones en vivo.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+          <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-open-layout-login">🔐 Abrir Acceso CD</button>
+          <a href="index.html" class="oqs-btn oqs-btn-out-g">Volver al inicio</a>
         </div>
       </div>
     </section>
 
-    <!-- LIBRO DE BALANCES PROPIO -->
-    <section class="ofin-sec ofin-sec-soft" id="libro-balances">
-      <div class="ofin-container">
-        <div class="ofin-head ofin-reveal">
-          <span class="ofin-eyebrow green">Contabilidad abierta y firma conjunta</span>
-          <h2 class="ofin-title">Libro de Balances del CEFTA</h2>
-          <p class="ofin-sub">Todos los movimientos aprobados por Presidencia o Secretaría General se publican automáticamente aquí.</p>
-        </div>
-
-        <div class="ledger-role-banner" id="ledger-role-banner">
-          <span id="ledger-role-txt"></span>
-        </div>
-
-        <div class="ledger-summary">
-          <div class="ledger-stat">
-            <span>Total Ingresos Aprobados</span>
-            <strong id="sum-ingresos">$0,00</strong>
-          </div>
-          <div class="ledger-stat egreso">
-            <span>Total Egresos Aprobados</span>
-            <strong id="sum-egresos">$0,00</strong>
-          </div>
-          <div class="ledger-stat saldo">
-            <span>Saldo Actual en Caja</span>
-            <strong id="sum-saldo">$0,00</strong>
-          </div>
-        </div>
-
-        <div class="ledger-toolbar">
-          <div class="ledger-filters">
-            <input type="search" id="ledger-search" class="ledger-input" placeholder="Buscar concepto o categoría...">
-            <select id="ledger-filter-tipo" class="ledger-select">
-              <option value="">Todos los tipos</option>
-              <option value="INGRESO">Solo Ingresos</option>
-              <option value="EGRESO">Solo Egresos</option>
-            </select>
-            <select id="ledger-filter-status" class="ledger-select" style="display:none;">
-              <option value="">Todos los estados</option>
-              <option value="APROBADO">Aprobados</option>
-              <option value="EN_REVISION">En revisión</option>
-              <option value="PENDIENTE">Pendientes</option>
-              <option value="DENEGADO">Denegados</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="ledger-table-wrap">
-          <table class="ledger-table">
-            <thead>
-              <tr>
-                <th>Fecha</th>
-                <th>Tipo</th>
-                <th>Categoría</th>
-                <th>Concepto</th>
-                <th>Monto</th>
-                <th>Estado</th>
-                <th>Comprobante</th>
-                <th id="th-actions" style="display:none;">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="ledger-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- MARCO ESTATUTARIO Y LINEAMIENTOS CON PESTAÑAS -->
-    <section class="ofin-sec ofin-sec-white">
-      <div class="ofin-container">
-        <div class="ofin-head ofin-reveal">
-          <span class="ofin-eyebrow green">Atribuciones y mandato estatutario</span>
-          <h2 class="ofin-title">Marco estatutario y control financiero</h2>
-          <p class="ofin-sub">Alterná entre las competencias fijadas por el Estatuto del CEFTA y los estándares de control vigentes.</p>
-        </div>
-
-        <div class="ofin-tabs ofin-reveal" id="ofin-tabs">
-          <button type="button" class="ofin-tab active" data-tab="estatuto">Marco estatutario (Art. 20º, 29º y 45º)</button>
-          <button type="button" class="ofin-tab" data-tab="lineamientos">Garantías de control (Res. 01/2026)</button>
-        </div>
-
-        <div class="ofin-panel active ofin-reveal" id="panel-estatuto">
-          <div class="ofin-grid-3">
-            <div class="ofin-card">
-              <div>
-                <div class="ofin-icon-circle">🏛️</div>
-                <h3>Comisión Directiva (Art. 20º, inc. f)</h3>
-                <p>Formada y elegida formalmente como una de las secretarías de área del órgano ejecutivo y administrativo del CEFTA.</p>
-              </div>
-            </div>
-
-            <div class="ofin-card green">
-              <div>
-                <div class="ofin-icon-circle">⚖️</div>
-                <h3>Funciones específicas (Art. 29º)</h3>
-                <ul class="ofin-list">
-                  <li><strong>a)</strong> Administrar los fondos del CEFTA.</li>
-                  <li><strong>b)</strong> Autorizar toda utilización de fondos con firma de Finanzas.</li>
-                  <li><strong>c)</strong> Llevar la contabilidad y confeccionar balances periódicos.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="ofin-card">
-              <div>
-                <div class="ofin-icon-circle">💰</div>
-                <h3>Patrimonio y recaudación (Art. 45º)</h3>
-                <ul class="ofin-list">
-                  <li>Contribución mensual voluntaria del alumnado.</li>
-                  <li>Festivales, peñas y campeonatos.</li>
-                  <li>Derechos de concesión de cantina y fotocopiadora.</li>
-                  <li>Todo otro medio lícito.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="ofin-panel" id="panel-lineamientos">
-          <div class="ofin-grid-2">
-            <div class="ofin-card left-b">
-              <h3>✍️ Autorización conjunta e indivisible</h3>
-              <p>Todo gasto o contratación requiere la autorización de la Secretaría de Finanzas acompañada del aval escrito de Presidencia o Secretaría General.</p>
-            </div>
-            <div class="ofin-card left-g">
-              <h3>🧾 Comprobantes fiscales obligatorios</h3>
-              <p>Queda prohibido cualquier desembolso a nombre del CEFTA sin las firmas autorizantes y la factura o comprobante fiscal respaldatorio.</p>
-            </div>
-            <div class="ofin-card left-g">
-              <h3>📒 Contabilidad al día</h3>
-              <p>Los libros y registros contables se mantienen permanentemente actualizados para su fiscalización periódica ante Comisión Directiva y Delegados.</p>
-            </div>
-            <div class="ofin-card left-b">
-              <h3>🗂️ Planificación y legajo de área</h3>
-              <p>Elabora su <strong>Plan Anual</strong>, eleva <strong>Informes Mensuales</strong> con el detalle del uso de recursos y custodia su <strong>Legajo de Área</strong>.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MÓDULOS OPERATIVOS -->
-    <section class="ofin-sec ofin-sec-soft" id="modulos-operativos">
-      <div class="ofin-container">
-        <div class="ofin-head ofin-reveal">
-          <span class="ofin-eyebrow">Fiscalización y transparencia</span>
-          <h2 class="ofin-title">Rendición pública y destino de los fondos</h2>
-          <p class="ofin-sub">Herramientas de acceso abierto para que toda la comunidad estudiantil conozca cómo se administran los recursos.</p>
-        </div>
-
-        <div class="ofin-grid-2 ofin-reveal">
-          <div class="ofin-card" id="balances-reportes">
-            <div>
-              <span class="ofin-pill">Módulo A • Transparencia</span>
-              <h3 id="fin-mod-a-title">Libro de balances en línea</h3>
-              <p id="fin-mod-a-desc">Cada movimiento aprobado por Presidencia o Secretaría General se refleja en tiempo real en la tabla contable de esta página.</p>
-            </div>
-            <div>
-              <a href="#libro-balances" class="ofin-btn ofin-btn-burgundy" style="width:100%;">Ir al Libro de Balances ↑</a>
-            </div>
-          </div>
-
-          <div class="ofin-card green">
-            <div>
-              <span class="ofin-pill green">Módulo B • Autogestión</span>
-              <h3 id="fin-mod-b-title">Fondo comunitario e inversiones</h3>
-              <p id="fin-mod-b-desc">Los ingresos de peñas, ferias, torneos y concesiones lícitas se destinan al mantenimiento de la oficina, botiquín solidario, higiene, pavas, bandejas y proyectos estudiantiles.</p>
-            </div>
-            <div>
-              <a href="bienestar-y-servicios.html" class="ofin-btn ofin-btn-out-g" style="width:100%;">Ver bienestar y servicios →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PREGUNTAS FRECUENTES CON BUSCADOR -->
-    <section class="ofin-sec ofin-sec-white">
-      <div class="ofin-container">
-        <div class="ofin-head ofin-reveal">
-          <span class="ofin-eyebrow green">Dudas rápidas</span>
-          <h2 class="ofin-title">Preguntas frecuentes</h2>
-          <p class="ofin-sub">Buscá o desplegá respuestas sobre el manejo de los recursos y la rendición de cuentas.</p>
-        </div>
-
-        <div class="ofin-faq-search ofin-reveal">
-          <span class="ofin-faq-search-icon">🔍</span>
-          <input type="text" id="ofin-faq-input" class="ofin-faq-input" placeholder="Buscar pregunta (ej: balances, factura, ingresos)...">
-        </div>
-
-        <div class="ofin-faq-list ofin-reveal" id="ofin-faq-list">
-          <div class="ofin-faq-item">
-            <button type="button" class="ofin-faq-q">¿De dónde provienen los fondos que administra el CEFTA? <span class="icon">+</span></button>
-            <div class="ofin-faq-a">Según el Artículo 45º del Estatuto, provienen de contribuciones voluntarias, eventos (festivales, peñas, campeonatos), derechos de concesión de cantina/fotocopiadora y todo medio lícito.</div>
-          </div>
-          <div class="ofin-faq-item">
-            <button type="button" class="ofin-faq-q">¿Cómo se aprueba un movimiento en el Libro de Balances? <span class="icon">+</span></button>
-            <div class="ofin-faq-a">La Secretaría de Finanzas carga el movimiento con su comprobante respaldatorio. Queda en revisión hasta que <strong>Presidencia</strong> o <strong>Secretaría General</strong> lo aprueben para su publicación pública, lo mantengan en revisión o lo denieguen.</div>
-          </div>
-          <div class="ofin-faq-item">
-            <button type="button" class="ofin-faq-q">¿Qué pasa si tengo una duda sobre un gasto o quiero proponer una actividad para recaudar? <span class="icon">+</span></button>
-            <div class="ofin-faq-a">Podés escribirnos por el <strong>Buzón FTA</strong> o acercarte a la oficina gremial en los horarios de atención.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section class="ofin-sec ofin-sec-dark">
-      <div class="ofin-container">
-        <div class="ofin-dark-grid ofin-reveal">
+    <!-- APLICACIÓN PRIVADA -->
+    <div id="view-app" style="display:none;">
+      <div class="oqs-session-bar">
+        <div class="oqs-session-inner">
           <div>
-            <span class="ofin-badge" style="margin-bottom:12px;">Transparencia abierta</span>
-            <h2 class="ofin-title" style="color:#fff;" id="fin-contact-title">Consultas financieras y atención</h2>
-            <p style="color:rgba(255,255,255,0.85); margin:0 0 16px 0; font-size:0.96rem;" id="fin-contact-desc">
-              Cualquier estudiante de la FTA tiene derecho a conocer el destino y administración de cada recurso del gremio.
-            </p>
-            <p style="margin:0 0 8px 0; font-size:0.9rem; color:#fff;">
-              📍 <strong>Oficina gremial:</strong> <span id="fin-contact-addr">FTA (Av. Cárcano 3590).</span>
-              <button type="button" class="ofin-copy-link" id="ofin-copy-addr">Copiar dirección</button>
-            </p>
-            <p style="margin:0; font-size:0.9rem; color:#fff;">💼 <strong>Consultas y proveedores:</strong> Mesa de entrada virtual vía Buzón FTA.</p>
+            <span class="oqs-session-tag" id="ses-office">Oficina</span>
+            <span class="oqs-session-tag green" id="ses-gestion">Gestión 2026-2027</span>
+            <strong id="ses-email" style="margin-left:6px;"></strong>
+            <span id="ses-interino" style="font-size:0.8rem; color:var(--oasis-muted); margin-left:6px;"></span>
           </div>
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <a href="buzon-fta.html" class="ofin-btn ofin-btn-burgundy" style="padding:14px 20px;">Buzón FTA</a>
-            <a href="#libro-balances" class="ofin-btn ofin-btn-green" style="padding:12px 20px; width:100%;">Ver Libro de Balances</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="ofin-toast" id="ofin-toast">¡Copiado!</div>
-  </div>
-
-  <!-- PANEL FLOTANTE DE EDICIÓN 100% (CONECTADO AL LÁPIZ DE layout.js) -->
-  <div class="ofin-editor-backdrop" id="ofin-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="ofin-editor-title">
-    <div class="ofin-editor-modal">
-      <div class="ofin-editor-head">
-        <div>
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <h3 id="ofin-editor-title">✏️ Editor en Vivo — Finanzas y Balances</h3>
-            <span class="ofin-live-pill"><span class="ofin-live-dot"></span> Sync en vivo</span>
-          </div>
-          <p id="ofin-editor-who">Sesión activa</p>
-        </div>
-        <button type="button" class="ofin-editor-close" id="ofin-editor-close" aria-label="Cerrar panel de edición">×</button>
-      </div>
-
-      <div class="ofin-editor-tabs" role="tablist">
-        <button type="button" class="ofin-ed-tab active" data-ed-tab="balances">💰 Movimientos</button>
-        <button type="button" class="ofin-ed-tab" data-ed-tab="hero">🏛️ Hero y KPIs</button>
-        <button type="button" class="ofin-ed-tab" data-ed-tab="modulos">📦 Módulos y Contacto</button>
-        <button type="button" class="ofin-ed-tab" data-ed-tab="faqs">❓ FAQs</button>
-      </div>
-
-      <div class="ofin-editor-body">
-        <!-- TAB 1: MOVIMIENTOS -->
-        <div class="ofin-ed-pane active" id="ed-pane-balances">
-          <div class="ofin-ed-card">
-            <h4 class="ofin-ed-card-title" id="ledger-form-title">➕ Nuevo movimiento contable</h4>
-            <input type="hidden" id="lf-id">
-            <div class="ledger-form-grid">
-              <div>
-                <label for="lf-fecha">Fecha</label>
-                <input type="date" id="lf-fecha" required>
-              </div>
-              <div>
-                <label for="lf-tipo">Tipo</label>
-                <select id="lf-tipo">
-                  <option value="INGRESO">Ingreso (+)</option>
-                  <option value="EGRESO">Egreso (−)</option>
-                </select>
-              </div>
-              <div>
-                <label for="lf-monto">Monto (ARS)</label>
-                <input type="number" id="lf-monto" min="0" step="0.01" placeholder="Ej: 15000.50">
-              </div>
-              <div>
-                <label for="lf-cat">Categoría</label>
-                <select id="lf-cat">
-                  <option value="Eventos / Peñas">Eventos / Peñas</option>
-                  <option value="Concesiones">Concesiones</option>
-                  <option value="Insumos de oficina">Insumos de oficina</option>
-                  <option value="Botiquín / Higiene">Botiquín / Higiene</option>
-                  <option value="Actividades / Cultura">Actividades / Cultura</option>
-                  <option value="Otros">Otros</option>
-                </select>
-              </div>
-              <div class="span-2">
-                <label for="lf-concepto">Concepto / Detalle</label>
-                <input type="text" id="lf-concepto" placeholder="Ej: Compra de yerba, vasos y servilletas">
-              </div>
-              <div class="span-2">
-                <label for="lf-comprobante">Comprobante / Nº Factura o enlace (opcional)</label>
-                <input type="text" id="lf-comprobante" placeholder="Ej: Factura B 0002-000145 o URL">
-              </div>
-              <div>
-                <label for="lf-nota">Observación (opcional)</label>
-                <input type="text" id="lf-nota" placeholder="Nota interna o de revisión">
-              </div>
-            </div>
-            <div class="ofin-ed-actions">
-              <button type="button" class="ofin-btn ofin-btn-green" id="lf-save-btn">💾 Guardar movimiento</button>
-              <button type="button" class="ofin-btn ofin-btn-amber" id="lf-reset-btn">🧹 Limpiar formulario</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 2: HERO Y KPIS -->
-        <div class="ofin-ed-pane" id="ed-pane-hero">
-          <div class="ofin-ed-card">
-            <h4 class="ofin-ed-card-title">🏛️ Encabezado y Póster</h4>
-            <div class="ofin-ed-grid2">
-              <div>
-                <label class="ofin-ed-label" for="ed-hero-badge">Badge superior</label>
-                <input id="ed-hero-badge" class="ofin-field" type="text">
-              </div>
-              <div>
-                <label class="ofin-ed-label" for="ed-hero-title">Título principal</label>
-                <input id="ed-hero-title" class="ofin-field" type="text">
-              </div>
-              <div class="ofin-ed-full">
-                <label class="ofin-ed-label" for="ed-hero-sub">Subtítulo</label>
-                <input id="ed-hero-sub" class="ofin-field" type="text">
-              </div>
-              <div class="ofin-ed-full">
-                <label class="ofin-ed-label" for="ed-hero-lead">Descripción</label>
-                <textarea id="ed-hero-lead" class="ofin-field" rows="3"></textarea>
-              </div>
-              <div>
-                <label class="ofin-ed-label" for="ed-poster-name">Nombre en póster</label>
-                <input id="ed-poster-name" class="ofin-field" type="text">
-              </div>
-              <div>
-                <label class="ofin-ed-label" for="ed-poster-meta">Subtítulo póster</label>
-                <input id="ed-poster-meta" class="ofin-field" type="text">
-              </div>
-            </div>
-          </div>
-
-          <div class="ofin-ed-card">
-            <h4 class="ofin-ed-card-title">📊 Indicadores (KPIs)</h4>
-            <div class="ofin-ed-grid2">
-              <div>
-                <label class="ofin-ed-label" for="ed-kpi1-val">KPI 1 valor</label>
-                <input id="ed-kpi1-val" class="ofin-field" type="text">
-              </div>
-              <div>
-                <label class="ofin-ed-label" for="ed-kpi1-lbl">KPI 1 etiqueta</label>
-                <input id="ed-kpi1-lbl" class="ofin-field" type="text">
-              </div>
-              <div>
-                <label class="ofin-ed-label" for="ed-kpi2-val">KPI 2 valor</label>
-                <input id="ed-kpi2-val" class="ofin-field" type="text">
-              </div>
-              <div>
-                <label class="ofin-ed-label" for="ed-kpi2-lbl">KPI 2 etiqueta</label>
-                <input id="ed-kpi2-lbl" class="ofin-field" type="text">
-              </div>
-              <div>
-                <label class="ofin-ed-label" for="ed-kpi3-val">KPI 3 valor</label>
-                <input id="ed-kpi3-val" class="ofin-field" type="text">
-              </div>
-              <div>
-                <label class="ofin-ed-label" for="ed-kpi3-lbl">KPI 3 etiqueta</label>
-                <input id="ed-kpi3-lbl" class="ofin-field" type="text">
-              </div>
-            </div>
-            <div class="ofin-ed-actions">
-              <button type="button" class="ofin-btn ofin-btn-green" id="ed-save-page-1">💾 Guardar Hero y KPIs en vivo</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 3: MÓDULOS Y CONTACTO -->
-        <div class="ofin-ed-pane" id="ed-pane-modulos">
-          <div class="ofin-ed-card">
-            <h4 class="ofin-ed-card-title">📦 Módulos Operativos</h4>
-            <div class="ofin-ed-grid2">
-              <div>
-                <label class="ofin-ed-label" for="ed-mod-a-title">Módulo A — Título</label>
-                <input id="ed-mod-a-title" class="ofin-field" type="text">
-              </div>
-              <div>
-                <label class="ofin-ed-label" for="ed-mod-b-title">Módulo B — Título</label>
-                <input id="ed-mod-b-title" class="ofin-field" type="text">
-              </div>
-              <div class="ofin-ed-full">
-                <label class="ofin-ed-label" for="ed-mod-a-desc">Módulo A — Descripción</label>
-                <textarea id="ed-mod-a-desc" class="ofin-field" rows="2"></textarea>
-              </div>
-              <div class="ofin-ed-full">
-                <label class="ofin-ed-label" for="ed-mod-b-desc">Módulo B — Descripción</label>
-                <textarea id="ed-mod-b-desc" class="ofin-field" rows="2"></textarea>
-              </div>
-            </div>
-          </div>
-
-          <div class="ofin-ed-card">
-            <h4 class="ofin-ed-card-title">📍 Bloque de Contacto</h4>
-            <div class="ofin-ed-grid2">
-              <div>
-                <label class="ofin-ed-label" for="ed-contact-title">Contacto — Título</label>
-                <input id="ed-contact-title" class="ofin-field" type="text">
-              </div>
-              <div>
-                <label class="ofin-ed-label" for="ed-contact-addr">Contacto — Dirección</label>
-                <input id="ed-contact-addr" class="ofin-field" type="text">
-              </div>
-              <div class="ofin-ed-full">
-                <label class="ofin-ed-label" for="ed-contact-desc">Contacto — Descripción</label>
-                <textarea id="ed-contact-desc" class="ofin-field" rows="2"></textarea>
-              </div>
-            </div>
-            <div class="ofin-ed-actions">
-              <button type="button" class="ofin-btn ofin-btn-green" id="ed-save-page-2">💾 Guardar Módulos y Contacto en vivo</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 4: FAQS -->
-        <div class="ofin-ed-pane" id="ed-pane-faqs">
-          <div class="ofin-ed-card">
-            <h4 class="ofin-ed-card-title">❓ Agregar o editar pregunta frecuente</h4>
-            <input type="hidden" id="ed-faq-idx" value="">
-            <div class="ofin-ed-grid2">
-              <div class="ofin-ed-full">
-                <label class="ofin-ed-label" for="ed-faq-q">Pregunta</label>
-                <input id="ed-faq-q" class="ofin-field" type="text" placeholder="Ej: ¿Cómo se rinden los gastos?">
-              </div>
-              <div class="ofin-ed-full">
-                <label class="ofin-ed-label" for="ed-faq-a">Respuesta</label>
-                <textarea id="ed-faq-a" class="ofin-field" rows="2" placeholder="Respuesta..."></textarea>
-              </div>
-            </div>
-            <div class="ofin-ed-actions">
-              <button type="button" class="ofin-btn ofin-btn-blue" id="ed-faq-save">💾 Guardar FAQ</button>
-              <button type="button" class="ofin-btn ofin-btn-amber" id="ed-faq-cancel" style="display:none;">✖ Cancelar edición</button>
-            </div>
-          </div>
-
-          <div class="ofin-ed-card">
-            <h4 class="ofin-ed-card-title">📋 Preguntas publicadas</h4>
-            <div class="ofin-admin-list" id="ed-faq-list"></div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="oqs-sync-pill" id="sync-status">⏳ Conectando…</span>
+            <button type="button" class="oqs-btn oqs-btn-out-g oqs-btn-sm" id="btn-sync-now" title="Actualizar ahora desde portal.js">↻ Sincronizar</button>
+            <select id="switch-gestion" class="oqs-select" style="width:auto; padding:5px 10px; font-size:0.8rem;">
+              <option value="2026-2027">Gestión 2026-2027 (Activa)</option>
+              <option value="2025-2026">Gestión 2025-2026 (Solo lectura)</option>
+            </select>
+            <button type="button" class="oqs-btn oqs-btn-out-b oqs-btn-sm" id="btn-logout">Cerrar sesión</button>
           </div>
         </div>
       </div>
 
-      <div class="ofin-editor-foot">
-        <span id="ofin-editor-msg" style="font-size:0.84rem; font-weight:700; color:#0d6355;">● Listo para editar y sincronizar en vivo.</span>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="ofin-btn ofin-btn-blue" id="ofin-editor-sync">🔄 Sincronizar ahora</button>
-          <button type="button" class="ofin-btn ofin-btn-burgundy" id="ofin-editor-done">Cerrar panel</button>
+      <section class="oqs-sec oqs-sec-soft">
+        <div class="oqs-container">
+          <!-- KPIs -->
+          <div class="oqs-kpi-row" id="kpi-row"></div>
+
+          <!-- NAV TABS -->
+          <div class="oqs-tabs" id="main-tabs">
+            <button type="button" class="oqs-tab active" data-tab="mensajeria">💬 Mensajería</button>
+            <button type="button" class="oqs-tab" data-tab="directivas">📋 Directivas</button>
+            <button type="button" class="oqs-tab" data-tab="peticiones">📨 Peticiones</button>
+            <button type="button" class="oqs-tab" data-tab="firmas">✍️ Firmas en cadena</button>
+            <button type="button" class="oqs-tab" data-tab="caja" id="tab-btn-caja">💰 Caja</button>
+            <button type="button" class="oqs-tab" data-tab="agenda">📅 Agenda</button>
+            <button type="button" class="oqs-tab" data-tab="cuaderno">📓 Cuaderno</button>
+            <button type="button" class="oqs-tab" data-tab="auditoria">🛡️ Admin y Avisos</button>
+          </div>
+
+          <!-- PANEL: MENSAJERÍA -->
+          <div class="oqs-panel active" id="panel-mensajeria">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow">Comunicación interna privada</span>
+                <h2 class="oqs-title">Mensajería entre oficinas</h2>
+                <p class="oqs-subtitle">Cada mensaje es visible únicamente para la oficina emisora y la destinataria, con aviso al correo institucional.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-msg">+ Nuevo mensaje</button>
+            </div>
+            <div id="list-mensajes"></div>
+          </div>
+
+          <!-- PANEL: DIRECTIVAS -->
+          <div class="oqs-panel" id="panel-directivas">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow">Seguimiento ejecutivo</span>
+                <h2 class="oqs-title">Directivas</h2>
+                <p class="oqs-subtitle">Presidencia crea, Secretaría General delega y la secretaría asignada marca como cumplida.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-dir">+ Crear directiva</button>
+            </div>
+            <div id="list-directivas"></div>
+          </div>
+
+          <!-- PANEL: PETICIONES -->
+          <div class="oqs-panel" id="panel-peticiones">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow green">Circuito formal</span>
+                <h2 class="oqs-title">Peticiones</h2>
+                <p class="oqs-subtitle">Las 8 oficinas presentan → Secretaría General eleva o devuelve → Presidencia aprueba o rechaza.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-green" id="btn-new-pet">+ Presentar petición</button>
+            </div>
+            <div id="list-peticiones"></div>
+          </div>
+
+          <!-- PANEL: FIRMAS EN CADENA -->
+          <div class="oqs-panel" id="panel-firmas">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow">Expedientes y numeración correlativa</span>
+                <h2 class="oqs-title">Firmas en cadena</h2>
+                <p class="oqs-subtitle">Orden estricto sobre PDF fijo. Al completarse la cadena se asigna ACTA-XXX/2027 o RES-XXX/2027 sin repeticiones.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-firma">+ Iniciar cadena de firma</button>
+            </div>
+            <div id="list-firmas"></div>
+          </div>
+
+          <!-- PANEL: CAJA (VINCULADO EN VIVO CON FINANZAS) -->
+          <div class="oqs-panel" id="panel-caja">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow green">Control patrimonial • En vivo con Finanzas</span>
+                <h2 class="oqs-title">Caja del CEFTA / Libro de Balances</h2>
+                <p class="oqs-subtitle">Sincronizado en tiempo real con el Libro de Balances público de Finanzas. Los movimientos cargados quedan en revisión hasta aprobación.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="finanzas.html#libro-balances" class="oqs-btn oqs-btn-out-b">Ver Libro público ↗</a>
+                <button type="button" class="oqs-btn oqs-btn-out-g" id="btn-export-caja">📥 Exportar Excel (CSV)</button>
+                <button type="button" class="oqs-btn oqs-btn-green" id="btn-new-mov">+ Cargar movimiento</button>
+              </div>
+            </div>
+            <div class="oqs-kpi-row" id="caja-kpis"></div>
+            <div class="oqs-table-wrap">
+              <table class="oqs-table">
+                <thead>
+                  <tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Categoría</th><th>Monto</th><th>Estado / Comprobante</th><th>Acción</th></tr>
+                </thead>
+                <tbody id="tbody-caja"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL: AGENDA -->
+          <div class="oqs-panel" id="panel-agenda">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow">Calendario compartido</span>
+                <h2 class="oqs-title">Agenda de la Comisión</h2>
+                <p class="oqs-subtitle">Eventos compartidos con aviso automático por correo 24 horas antes a los participantes.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-ev">+ Nuevo evento</button>
+            </div>
+            <div class="oqs-grid-2" id="list-agenda"></div>
+          </div>
+
+          <!-- PANEL: CUADERNO -->
+          <div class="oqs-panel" id="panel-cuaderno">
+            <div class="oqs-card green">
+              <span class="oqs-eyebrow green">Privado de tu oficina</span>
+              <h2 class="oqs-title">Cuaderno de notas</h2>
+              <p class="oqs-subtitle">Sincronizado con el servidor para tu oficina. No se transfiere al cambiar de gestión.</p>
+              <textarea id="cuaderno-text" class="oqs-textarea" style="min-height:220px; margin-top:8px;" placeholder="Escribí acá las notas internas de tu secretaría..."></textarea>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div style="font-size:0.8rem; color:var(--oasis-green); font-weight:700;" id="cuaderno-status">Listo</div>
+                <button type="button" class="oqs-btn oqs-btn-green oqs-btn-sm" id="btn-save-cuaderno">Guardar nota</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL: ADMIN, AVISOS Y AUDITORÍA -->
+          <div class="oqs-panel" id="panel-auditoria">
+            <div class="oqs-grid-2">
+              <div class="oqs-card">
+                <span class="oqs-eyebrow">Gestión de usuarios (Admin)</span>
+                <h3>Padrón de oficinas autorizadas</h3>
+                <div id="admin-users-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+                <button type="button" class="oqs-btn oqs-btn-out-b oqs-btn-sm" id="btn-traspaso" style="margin-top:8px;">🔄 Traspaso de gestión</button>
+              </div>
+              <div class="oqs-card green">
+                <span class="oqs-eyebrow green">Trazabilidad y notificaciones</span>
+                <h3>Cola de avisos por correo y registro de actividad</h3>
+                <div id="audit-log" style="max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MODAL GENÉRICO -->
+    <div class="oqs-modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="oqs-modal">
+        <div class="oqs-modal-head">
+          <h3 id="modal-title">Acción</h3>
+          <button type="button" class="oqs-modal-close" id="modal-close">×</button>
+        </div>
+        <div class="oqs-modal-body" id="modal-body"></div>
+        <div class="oqs-modal-foot">
+          <button type="button" class="oqs-btn oqs-btn-out-b oqs-btn-sm" id="modal-cancel">Cancelar</button>
+          <button type="button" class="oqs-btn oqs-btn-green oqs-btn-sm" id="modal-submit">Confirmar</button>
         </div>
       </div>
     </div>
-  </div>
+
+    <div class="oqs-toast" id="oqs-toast"></div>
+  </main>
 
   <div id="oasis-footer-slot"></div>
-
-  <script src="layout.js?v=4"></script>
+  <script src="layout.js"></script>
   <script>
     (function () {
+      const DEFAULT_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
       const STORAGE_BALANCES = "oasis_balances_local_v1";
-      const STORAGE_PAGE = "oasis_finanzas_page_v1";
-      const POLL_INTERVAL_MS = 15000;
-      const CAN_EDIT_IDS = [101, 102, 106];     // Presidencia, Sec. General, Finanzas
-      const CAN_APPROVE_IDS = [101, 102];       // Presidencia, Sec. General
+      const POLL_MS = 20000;
 
-      const toast = document.getElementById("ofin-toast");
-      let toastTimer;
-      function showToast(msg) {
-        if (!toast) return;
-        toast.textContent = msg;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-      }
-
-      // 1. Scroll Reveal
-      const reveals = document.querySelectorAll(".ofin-reveal");
-      if ("IntersectionObserver" in window) {
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-        reveals.forEach(el => obs.observe(el));
-      } else {
-        reveals.forEach(el => el.classList.add("visible"));
-      }
-
-      // 2. Pestañas (Estatuto / Lineamientos)
-      const tabs = document.querySelectorAll("#ofin-tabs .ofin-tab");
-      const panels = {
-        estatuto: document.getElementById("panel-estatuto"),
-        lineamientos: document.getElementById("panel-lineamientos")
-      };
-      tabs.forEach(tab => {
-        tab.addEventListener("click", () => {
-          tabs.forEach(t => t.classList.remove("active"));
-          tab.classList.add("active");
-          Object.values(panels).forEach(p => p && p.classList.remove("active"));
-          const target = panels[tab.dataset.tab];
-          if (target) target.classList.add("active");
-        });
-      });
-
-      // 3. Acordeón FAQ + Buscador
-      const faqListEl = document.getElementById("ofin-faq-list");
-      function bindFaq(item) {
-        const btn = item.querySelector(".ofin-faq-q");
-        if (btn) btn.addEventListener("click", () => item.classList.toggle("open"));
-      }
-      faqListEl.querySelectorAll(".ofin-faq-item").forEach(bindFaq);
-      const faqInput = document.getElementById("ofin-faq-input");
-      if (faqInput) {
-        faqInput.addEventListener("input", () => {
-          const q = faqInput.value.trim().toLowerCase();
-          faqListEl.querySelectorAll(".ofin-faq-item").forEach(item => {
-            item.classList.toggle("hidden", Boolean(q) && !item.textContent.toLowerCase().includes(q));
-          });
-        });
-      }
-
-      // 4. Copiar Dirección
-      document.getElementById("ofin-copy-addr")?.addEventListener("click", () => {
-        const addr = document.getElementById("fin-contact-addr")?.textContent || "Av. Cárcano 3590, Córdoba";
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(addr).then(() => showToast("¡Dirección copiada!"));
-        }
-      });
-
-      // ============================================================
-      // 5. CONTENIDO 100% EDITABLE Y SINCRONIZADO EN VIVO
-      // ============================================================
-      const DEFAULT_FAQS = [
-        { q: "¿De dónde provienen los fondos que administra el CEFTA?", a: "Según el Artículo 45º del Estatuto, provienen de contribuciones voluntarias, eventos (festivales, peñas, campeonatos), derechos de concesión de cantina/fotocopiadora y todo medio lícito." },
-        { q: "¿Cómo se aprueba un movimiento en el Libro de Balances?", a: "La Secretaría de Finanzas carga el movimiento con su comprobante respaldatorio. Queda en revisión hasta que Presidencia o Secretaría General lo aprueben para su publicación pública, lo mantengan en revisión o lo denieguen." },
-        { q: "¿Qué pasa si tengo una duda sobre un gasto o quiero proponer una actividad para recaudar?", a: "Podés escribirnos por el Buzón FTA o acercarte a la oficina gremial en los horarios de atención." }
+      const OFICINAS = [
+        "Presidencia",
+        "Secretaría General",
+        "Asuntos Estudiantiles",
+        "Actas",
+        "Ambiente",
+        "Finanzas",
+        "Prensa y Difusión",
+        "Recreación y Cultura"
       ];
 
-      function getDefaultPageData() {
-        return {
-          heroBadge: document.getElementById("fin-hero-badge").textContent,
-          heroTitle: document.getElementById("fin-hero-title").textContent,
-          heroSub: document.getElementById("fin-hero-sub").textContent,
-          heroLead: document.getElementById("fin-hero-lead").textContent.trim(),
-          posterName: document.getElementById("fin-poster-name").textContent,
-          posterMeta: document.getElementById("fin-poster-meta").textContent,
-          kpi1Val: document.getElementById("fin-kpi1-val").textContent,
-          kpi1Lbl: document.getElementById("fin-kpi1-lbl").textContent,
-          kpi2Val: document.getElementById("fin-kpi2-val").textContent,
-          kpi2Lbl: document.getElementById("fin-kpi2-lbl").textContent,
-          kpi3Val: document.getElementById("fin-kpi3-val").textContent,
-          kpi3Lbl: document.getElementById("fin-kpi3-lbl").textContent,
-          modATitle: document.getElementById("fin-mod-a-title").textContent,
-          modADesc: document.getElementById("fin-mod-a-desc").textContent,
-          modBTitle: document.getElementById("fin-mod-b-title").textContent,
-          modBDesc: document.getElementById("fin-mod-b-desc").textContent,
-          contactTitle: document.getElementById("fin-contact-title").textContent,
-          contactDesc: document.getElementById("fin-contact-desc").textContent.trim(),
-          contactAddr: document.getElementById("fin-contact-addr").textContent,
-          faqs: DEFAULT_FAQS.slice()
-        };
-      }
+      const ID_TO_OFFICE = {
+        101: "Presidencia",
+        102: "Secretaría General",
+        103: "Asuntos Estudiantiles",
+        104: "Recreación y Cultura",
+        105: "Ambiente",
+        106: "Finanzas",
+        107: "Prensa y Difusión",
+        108: "Actas"
+      };
 
-      let pageData = getDefaultPageData();
-      let lastPageVersion = -1;
-      let isFetchingPage = false;
+      const CADENAS_FIRMA = {
+        "General": ["Presidencia", "Secretaría General"],
+        "Institucional con acta": ["Presidencia", "Secretaría General", "Actas"],
+        "Gasto": ["Presidencia", "Secretaría General", "Finanzas"],
+        "Gasto con acta": ["Presidencia", "Secretaría General", "Actas", "Finanzas"]
+      };
 
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_PAGE) || "null");
-        if (saved && typeof saved === "object") pageData = { ...pageData, ...saved };
-      } catch {}
+      const USERS_SEED = [
+        { id: 101, email: "lucianojosevillarreal@upc.edu.ar", office: "Presidencia", name: "Luciano Villarreal", gestion: "2026-2027", admin: true },
+        { id: 102, email: "florenciaabigailsalguero@upc.edu.ar", office: "Secretaría General", name: "Florencia Salguero", gestion: "2026-2027", admin: true },
+        { id: 103, email: "asuntos.estudiantiles@upc.edu.ar", office: "Asuntos Estudiantiles", name: "Vacante (Interinato)", gestion: "2026-2027", admin: false },
+        { id: 104, email: "guillermoramirososacanseco@upc.edu.ar", office: "Recreación y Cultura", name: "Guillermo Sosa", gestion: "2026-2027", admin: false },
+        { id: 105, email: "giselle.echegaray@upc.edu.ar", office: "Ambiente", name: "Giselle Echegaray", gestion: "2026-2027", admin: false },
+        { id: 106, email: "braianezequielboissonnetboscatto@upc.edu.ar", office: "Finanzas", name: "Braian Boissonnet", gestion: "2026-2027", admin: false },
+        { id: 107, email: "abigaildeboragomez@upc.edu.ar", office: "Prensa y Difusión", name: "Abigail Gómez", gestion: "2026-2027", admin: false },
+        { id: 108, email: "melisazoerobledo@upc.edu.ar", office: "Actas", name: "Melisa Robledo", gestion: "2026-2027", admin: false }
+      ];
 
-      function applyPageData() {
-        document.getElementById("fin-hero-badge").textContent = pageData.heroBadge || "";
-        document.getElementById("fin-hero-title").textContent = pageData.heroTitle || "";
-        document.getElementById("fin-hero-sub").textContent = pageData.heroSub || "";
-        document.getElementById("fin-hero-lead").textContent = pageData.heroLead || "";
-        document.getElementById("fin-poster-name").textContent = pageData.posterName || "";
-        document.getElementById("fin-poster-meta").textContent = pageData.posterMeta || "";
-        document.getElementById("fin-kpi1-val").textContent = pageData.kpi1Val || "";
-        document.getElementById("fin-kpi1-lbl").textContent = pageData.kpi1Lbl || "";
-        document.getElementById("fin-kpi2-val").textContent = pageData.kpi2Val || "";
-        document.getElementById("fin-kpi2-lbl").textContent = pageData.kpi2Lbl || "";
-        document.getElementById("fin-kpi3-val").textContent = pageData.kpi3Val || "";
-        document.getElementById("fin-kpi3-lbl").textContent = pageData.kpi3Lbl || "";
-        document.getElementById("fin-mod-a-title").textContent = pageData.modATitle || "";
-        document.getElementById("fin-mod-a-desc").textContent = pageData.modADesc || "";
-        document.getElementById("fin-mod-b-title").textContent = pageData.modBTitle || "";
-        document.getElementById("fin-mod-b-desc").textContent = pageData.modBDesc || "";
-        document.getElementById("fin-contact-title").textContent = pageData.contactTitle || "";
-        document.getElementById("fin-contact-desc").textContent = pageData.contactDesc || "";
-        document.getElementById("fin-contact-addr").textContent = pageData.contactAddr || "";
+      const EMPTY_DB = () => ({
+        users: USERS_SEED,
+        counters: { ACTA: 0, RES: 0, year: 2027 },
+        mensajes: [],
+        directivas: [],
+        peticiones: [],
+        firmas: [],
+        caja: [],
+        agenda: [],
+        cuadernos: {},
+        audit: []
+      });
 
-        // Sincronizar inputs del editor
-        document.getElementById("ed-hero-badge").value = pageData.heroBadge || "";
-        document.getElementById("ed-hero-title").value = pageData.heroTitle || "";
-        document.getElementById("ed-hero-sub").value = pageData.heroSub || "";
-        document.getElementById("ed-hero-lead").value = pageData.heroLead || "";
-        document.getElementById("ed-poster-name").value = pageData.posterName || "";
-        document.getElementById("ed-poster-meta").value = pageData.posterMeta || "";
-        document.getElementById("ed-kpi1-val").value = pageData.kpi1Val || "";
-        document.getElementById("ed-kpi1-lbl").value = pageData.kpi1Lbl || "";
-        document.getElementById("ed-kpi2-val").value = pageData.kpi2Val || "";
-        document.getElementById("ed-kpi2-lbl").value = pageData.kpi2Lbl || "";
-        document.getElementById("ed-kpi3-val").value = pageData.kpi3Val || "";
-        document.getElementById("ed-kpi3-lbl").value = pageData.kpi3Lbl || "";
-        document.getElementById("ed-mod-a-title").value = pageData.modATitle || "";
-        document.getElementById("ed-mod-a-desc").value = pageData.modADesc || "";
-        document.getElementById("ed-mod-b-title").value = pageData.modBTitle || "";
-        document.getElementById("ed-mod-b-desc").value = pageData.modBDesc || "";
-        document.getElementById("ed-contact-title").value = pageData.contactTitle || "";
-        document.getElementById("ed-contact-desc").value = pageData.contactDesc || "";
-        document.getElementById("ed-contact-addr").value = pageData.contactAddr || "";
+      let db = EMPTY_DB();
+      let session = null;
+      let activeGestion = "2026-2027";
+      let modalConfirmHandler = null;
+      let pollTimer = null;
+      let usingBalancesServer = false;
 
-        // Render FAQs públicas
-        const list = Array.isArray(pageData.faqs) && pageData.faqs.length ? pageData.faqs : DEFAULT_FAQS;
-        faqListEl.innerHTML = "";
-        list.forEach(f => {
-          const item = document.createElement("div");
-          item.className = "ofin-faq-item";
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "ofin-faq-q";
-          btn.append(document.createTextNode((f.q || "") + " "));
-          const icon = document.createElement("span");
-          icon.className = "icon";
-          icon.textContent = "+";
-          btn.appendChild(icon);
-          const ans = document.createElement("div");
-          ans.className = "ofin-faq-a";
-          ans.textContent = f.a || "";
-          item.append(btn, ans);
-          bindFaq(item);
-          faqListEl.appendChild(item);
-        });
-
-        // Render FAQs en editor
-        const edFaqList = document.getElementById("ed-faq-list");
-        edFaqList.innerHTML = "";
-        list.forEach((f, idx) => {
-          const row = document.createElement("div");
-          row.className = "ofin-admin-row";
-          row.innerHTML = `<div style="flex:1 1 240px;"><strong>${f.q || ""}</strong><div style="font-size:0.78rem;color:#5a6069;margin-top:2px;">${f.a || ""}</div></div>`;
-          const act = document.createElement("div");
-          act.style.display = "flex"; act.style.gap = "8px";
-          const bEdit = document.createElement("button");
-          bEdit.type = "button"; bEdit.className = "ofin-btn ofin-btn-blue"; bEdit.style.padding = "7px 12px"; bEdit.style.fontSize = "0.8rem"; bEdit.textContent = "✏️ Editar";
-          bEdit.addEventListener("click", () => {
-            document.getElementById("ed-faq-idx").value = String(idx);
-            document.getElementById("ed-faq-q").value = f.q || "";
-            document.getElementById("ed-faq-a").value = f.a || "";
-            document.getElementById("ed-faq-cancel").style.display = "inline-flex";
-          });
-          const bDel = document.createElement("button");
-          bDel.type = "button"; bDel.className = "ofin-btn ofin-btn-danger"; bDel.style.padding = "7px 12px"; bDel.style.fontSize = "0.8rem"; bDel.textContent = "🗑️ Borrar";
-          bDel.addEventListener("click", async () => {
-            const next = list.filter((_, i) => i !== idx);
-            pageData.faqs = next.length ? next : DEFAULT_FAQS.slice();
-            await persistPageData();
-          });
-          act.append(bEdit, bDel);
-          row.appendChild(act);
-          edFaqList.appendChild(row);
-        });
-      }
-
-      async function fetchPageData(force = false) {
-        if (isFetchingPage) return;
-        isFetchingPage = true;
-        try {
-          const res = await fetch(`${getApiUrl()}?module=finanzas&_ts=${Date.now()}`, {
-            method: "GET",
-            cache: "no-store"
-          });
-          if (!res.ok) return;
-          const json = await res.json();
-          if (json && json.ok && json.data && typeof json.data === "object") {
-            const incomingVer = Number(json.version ?? json.data.version ?? 0);
-            if (force || incomingVer !== lastPageVersion) {
-              lastPageVersion = incomingVer;
-              pageData = { ...getDefaultPageData(), ...json.data };
-              try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch {}
-              applyPageData();
-            }
-          }
-        } catch {}
-        finally {
-          isFetchingPage = false;
+      const apiUrl = () => (window.oasisCD && window.oasisCD.apiUrl) || DEFAULT_API_URL;
+      const getAuth = () => ({
+        memberId: Number(session?.id || window.oasisCD?.getMemberId?.() || 0),
+        pin: String(window.oasisCD?.getPin?.() || "")
+      });
+      const emailOf = (office) => {
+        if (office === "Presidencia y Secretaría General") {
+          return [emailOf("Presidencia"), emailOf("Secretaría General")].filter(Boolean);
         }
-      }
-
-      async function persistPageData() {
-        try { localStorage.setItem(STORAGE_PAGE, JSON.stringify(pageData)); } catch {}
-        applyPageData();
-        const session = getSession();
-        const msg = document.getElementById("ofin-editor-msg");
-        if (session && session.member) {
-          if (msg) msg.textContent = "⏳ Guardando cambios en vivo...";
-          try {
-            const res = await fetch(getApiUrl(), {
-              method: "POST",
-              cache: "no-store",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                action: "finanzas_save_page",
-                module: "finanzas",
-                memberId: session.member.id,
-                pin: session.pin,
-                page: pageData
-              })
-            });
-            const data = await res.json();
-            if (res.ok && data && data.ok) {
-              if (typeof data.version !== "undefined") lastPageVersion = Number(data.version);
-              if (msg) msg.textContent = "✅ Cambios publicados en vivo para todos los dispositivos.";
-              showToast("¡Cambios publicados en vivo!");
-              return;
-            }
-            if (msg) msg.textContent = `⚠️ ${data?.error || "No se pudo sincronizar con el servidor."}`;
-          } catch {
-            if (msg) msg.textContent = "⚠️ Error de conexión. Guardado localmente.";
-          }
-        } else {
-          if (msg) msg.textContent = "ℹ️ Guardado local en este navegador.";
+        if (office === "Participantes" || office === "Todas") {
+          return db.users.map(u => u.email).filter(Boolean);
         }
-        showToast("Guardado local.");
-      }
+        const u = db.users.find(x => x.office === office);
+        return u ? u.email : "";
+      };
 
-      applyPageData();
+      const setSyncStatus = (mode, text) => {
+        const el = document.getElementById("sync-status");
+        if (!el) return;
+        el.className = "oqs-sync-pill" + (mode === "live" ? " live" : mode === "err" ? " err" : "");
+        el.textContent = text;
+      };
 
-      // ============================================================
-      // 6. LIBRO DE BALANCES + PANEL FLOTANTE (LÁPIZ DE layout.js)
-      // ============================================================
-      let allEntries = [];
-      let usingServer = false;
-      let isFetching = false;
-      let lastSignature = "";
+      const toast = (msg) => {
+        const el = document.getElementById("oqs-toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+      };
+      const isReadOnly = () => activeGestion !== "2026-2027";
+      const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      const hasOffice = (office) => {
+        if (!session) return false;
+        if (session.office === office) return true;
+        if (office === "Asuntos Estudiantiles" && (session.office === "Presidencia" || session.office === "Secretaría General")) return true;
+        return false;
+      };
+      const canSeeCaja = () => session && ["Presidencia", "Secretaría General", "Finanzas"].includes(session.office);
+      const canApproveBalances = () => session && ["Presidencia", "Secretaría General"].includes(session.office);
+      const nowStamp = () => new Date().toISOString().slice(0, 16).replace("T", " ");
+      const roundCents = (n) => Math.round((Number(n) || 0) * 100) / 100;
+      const fmtARS = (n) => new Intl.NumberFormat("es-AR", {
+        style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2
+      }).format(roundCents(n));
+      const statusLabelCaja = (st) => ({
+        APROBADO: "✅ Aprobado",
+        EN_REVISION: "🟡 En revisión",
+        PENDIENTE: "🔵 Pendiente",
+        DENEGADO: "🔴 Denegado"
+      })[st] || st;
 
-      function getSession() {
-        return window.oasisCD && window.oasisCD.getSession ? window.oasisCD.getSession() : null;
-      }
-      function getApiUrl() {
-        return window.oasisCD && window.oasisCD.apiUrl ? window.oasisCD.apiUrl : "https://oasis-portal-cd.vercel.app/api/portal";
-      }
-      function getMemberId(session) {
-        return session && session.member ? Number(session.member.id) : 0;
-      }
-      function canEdit(session) {
-        return CAN_EDIT_IDS.includes(getMemberId(session));
-      }
-      function canApprove(session) {
-        return CAN_APPROVE_IDS.includes(getMemberId(session));
-      }
-      function roundCents(n) {
-        return Math.round((Number(n) || 0) * 100) / 100;
-      }
-      function fmtARS(n) {
-        return new Intl.NumberFormat("es-AR", {
-          style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2
-        }).format(roundCents(n));
-      }
-      function statusLabel(st) {
-        return ({ APROBADO: "✅ Aprobado", EN_REVISION: "🟡 En revisión", PENDIENTE: "🔵 Pendiente", DENEGADO: "🔴 Denegado" })[st] || st;
-      }
       function loadLocalBalances() {
-        try { const raw = localStorage.getItem(STORAGE_BALANCES); if (raw) return JSON.parse(raw); } catch {}
+        try {
+          const raw = localStorage.getItem(STORAGE_BALANCES);
+          if (raw) return JSON.parse(raw);
+        } catch {}
         return [];
       }
       function saveLocalBalances(list) {
         try { localStorage.setItem(STORAGE_BALANCES, JSON.stringify(list)); } catch {}
       }
-
-      const editorBackdrop = document.getElementById("ofin-editor-backdrop");
-      const editorWho = document.getElementById("ofin-editor-who");
-      const formTitle = document.getElementById("ledger-form-title");
-      const lfId = document.getElementById("lf-id");
-      const lfFecha = document.getElementById("lf-fecha");
-      const lfTipo = document.getElementById("lf-tipo");
-      const lfMonto = document.getElementById("lf-monto");
-      const lfCat = document.getElementById("lf-cat");
-      const lfConcepto = document.getElementById("lf-concepto");
-      const lfComprobante = document.getElementById("lf-comprobante");
-      const lfNota = document.getElementById("lf-nota");
-
-      function resetBalanceForm() {
-        formTitle.textContent = "➕ Nuevo movimiento contable";
-        lfId.value = "";
-        lfFecha.value = new Date().toISOString().slice(0, 10);
-        lfTipo.value = "INGRESO";
-        lfMonto.value = "";
-        lfCat.value = "Eventos / Peñas";
-        lfConcepto.value = "";
-        lfComprobante.value = "";
-        lfNota.value = "";
+      function normalizeBalance(item) {
+        return {
+          id: item.id,
+          fecha: item.fecha || "",
+          tipo: String(item.tipo || "INGRESO").toUpperCase(),
+          categoria: item.categoria || "General",
+          concepto: item.concepto || "",
+          monto: roundCents(item.monto),
+          comprobante: item.comprobante || "",
+          nota: item.nota || "",
+          status: String(item.status || "EN_REVISION").toUpperCase(),
+          updatedBy: item.updatedBy || ""
+        };
       }
 
-      function openEditor(item = null) {
-        const session = getSession();
-        if (!session || !session.member) {
-          if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
-          return;
+      // CONEXIÓN EN VIVO CON portal.js (/api/portal)
+      async function portalCall(action, payload = {}) {
+        const auth = getAuth();
+        if (!auth.memberId || !auth.pin) {
+          throw new Error("Sesión sin PIN válido.");
         }
-        if (!canEdit(session)) {
-          showToast("Solo Presidencia, Secretaría General y Finanzas pueden editar.");
-          return;
-        }
-        if (editorWho) editorWho.textContent = `Editando como ${session.member.name} (${session.member.area})`;
-        if (item) {
-          formTitle.textContent = "✏️ Editar movimiento contable";
-          lfId.value = item.id;
-          lfFecha.value = item.fecha || "";
-          lfTipo.value = item.tipo || "INGRESO";
-          lfMonto.value = item.monto ?? "";
-          lfCat.value = item.categoria || "Eventos / Peñas";
-          lfConcepto.value = item.concepto || "";
-          lfComprobante.value = item.comprobante || "";
-          lfNota.value = item.nota || "";
-          // Activar pestaña de movimientos
-          document.querySelectorAll(".ofin-ed-tab").forEach(b => b.classList.remove("active"));
-          document.querySelectorAll(".ofin-ed-pane").forEach(p => p.classList.remove("active"));
-          document.querySelector('.ofin-ed-tab[data-ed-tab="balances"]')?.classList.add("active");
-          document.getElementById("ed-pane-balances")?.classList.add("active");
-        } else {
-          resetBalanceForm();
-        }
-        editorBackdrop.classList.add("open");
-      }
-
-      function closeEditor() {
-        editorBackdrop.classList.remove("open");
-      }
-
-      window.OASIS_FINANZAS_EDITOR = { open: openEditor, close: closeEditor };
-      window.addEventListener("oasis:open-page-editor", (e) => {
-        if (!e.detail || e.detail.slug === "finanzas") openEditor(null);
-      });
-
-      document.getElementById("ofin-editor-close")?.addEventListener("click", closeEditor);
-      document.getElementById("ofin-editor-done")?.addEventListener("click", closeEditor);
-      document.getElementById("ofin-editor-sync")?.addEventListener("click", async () => {
-        const msg = document.getElementById("ofin-editor-msg");
-        if (msg) msg.textContent = "⏳ Sincronizando datos...";
-        await Promise.all([fetchBalances(true), fetchPageData(true)]);
-        if (msg) msg.textContent = "✅ Datos actualizados desde el servidor.";
-        showToast("¡Sincronizado!");
-      });
-      editorBackdrop?.addEventListener("click", (e) => { if (e.target === editorBackdrop) closeEditor(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && editorBackdrop.classList.contains("open")) closeEditor(); });
-
-      document.querySelectorAll(".ofin-ed-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".ofin-ed-tab").forEach(b => b.classList.remove("active"));
-          document.querySelectorAll(".ofin-ed-pane").forEach(p => p.classList.remove("active"));
-          btn.classList.add("active");
-          document.getElementById(`ed-pane-${btn.dataset.edTab}`)?.classList.add("active");
+        const res = await fetch(apiUrl(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action,
+            memberId: auth.memberId,
+            pin: auth.pin,
+            gestion: activeGestion,
+            ...payload
+          })
         });
-      });
+        let data = null;
+        try { data = await res.json(); } catch (_) {}
+        if (!res.ok || !data || data.ok === false) {
+          throw new Error((data && data.error) || `HTTP ${res.status}`);
+        }
+        return data;
+      }
 
-      document.getElementById("ed-save-page-1")?.addEventListener("click", async () => {
-        pageData.heroBadge = document.getElementById("ed-hero-badge").value.trim();
-        pageData.heroTitle = document.getElementById("ed-hero-title").value.trim();
-        pageData.heroSub = document.getElementById("ed-hero-sub").value.trim();
-        pageData.heroLead = document.getElementById("ed-hero-lead").value.trim();
-        pageData.posterName = document.getElementById("ed-poster-name").value.trim();
-        pageData.posterMeta = document.getElementById("ed-poster-meta").value.trim();
-        pageData.kpi1Val = document.getElementById("ed-kpi1-val").value.trim();
-        pageData.kpi1Lbl = document.getElementById("ed-kpi1-lbl").value.trim();
-        pageData.kpi2Val = document.getElementById("ed-kpi2-val").value.trim();
-        pageData.kpi2Lbl = document.getElementById("ed-kpi2-lbl").value.trim();
-        pageData.kpi3Val = document.getElementById("ed-kpi3-val").value.trim();
-        pageData.kpi3Lbl = document.getElementById("ed-kpi3-lbl").value.trim();
-        await persistPageData();
-      });
+      function applyServerState(state) {
+        if (!state || typeof state !== "object") return;
+        const base = EMPTY_DB();
+        const prevCaja = db.caja;
+        db = {
+          users: Array.isArray(state.users) && state.users.length ? state.users : base.users,
+          counters: state.counters && typeof state.counters === "object" ? { ...base.counters, ...state.counters } : base.counters,
+          mensajes: Array.isArray(state.mensajes) ? state.mensajes : [],
+          directivas: Array.isArray(state.directivas) ? state.directivas : [],
+          peticiones: Array.isArray(state.peticiones) ? state.peticiones : [],
+          firmas: Array.isArray(state.firmas) ? state.firmas : [],
+          caja: Array.isArray(prevCaja) && prevCaja.length ? prevCaja : (Array.isArray(state.caja) ? state.caja : []),
+          agenda: Array.isArray(state.agenda) ? state.agenda : [],
+          cuadernos: state.cuadernos && typeof state.cuadernos === "object" ? state.cuadernos : {},
+          audit: Array.isArray(state.audit) ? state.audit : []
+        };
+      }
 
-      document.getElementById("ed-save-page-2")?.addEventListener("click", async () => {
-        pageData.modATitle = document.getElementById("ed-mod-a-title").value.trim();
-        pageData.modADesc = document.getElementById("ed-mod-a-desc").value.trim();
-        pageData.modBTitle = document.getElementById("ed-mod-b-title").value.trim();
-        pageData.modBDesc = document.getElementById("ed-mod-b-desc").value.trim();
-        pageData.contactTitle = document.getElementById("ed-contact-title").value.trim();
-        pageData.contactDesc = document.getElementById("ed-contact-desc").value.trim();
-        pageData.contactAddr = document.getElementById("ed-contact-addr").value.trim();
-        await persistPageData();
-      });
-
-      document.getElementById("ed-faq-save")?.addEventListener("click", async () => {
-        const q = document.getElementById("ed-faq-q").value.trim();
-        const a = document.getElementById("ed-faq-a").value.trim();
-        if (!q || !a) { showToast("Completá pregunta y respuesta."); return; }
-        const idxRaw = document.getElementById("ed-faq-idx").value;
-        const list = Array.isArray(pageData.faqs) ? pageData.faqs.slice() : DEFAULT_FAQS.slice();
-        if (idxRaw !== "" && list[Number(idxRaw)]) list[Number(idxRaw)] = { q, a };
-        else list.push({ q, a });
-        pageData.faqs = list;
-        document.getElementById("ed-faq-idx").value = "";
-        document.getElementById("ed-faq-q").value = "";
-        document.getElementById("ed-faq-a").value = "";
-        document.getElementById("ed-faq-cancel").style.display = "none";
-        await persistPageData();
-      });
-
-      document.getElementById("ed-faq-cancel")?.addEventListener("click", () => {
-        document.getElementById("ed-faq-idx").value = "";
-        document.getElementById("ed-faq-q").value = "";
-        document.getElementById("ed-faq-a").value = "";
-        document.getElementById("ed-faq-cancel").style.display = "none";
-      });
-
-      async function fetchBalances(forceRender = false) {
-        if (isFetching) return;
-        isFetching = true;
-        const session = getSession();
-        const roleKey = `${getMemberId(session)}:${canEdit(session)}`;
+      async function syncBalancesFromFinanzas() {
+        if (!session) return;
         try {
-          const res = await fetch(`${getApiUrl()}?_ts=${Date.now()}`, {
-            method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "list_balances", memberId: getMemberId(session), pin: session ? session.pin : "" })
+          const auth = getAuth();
+          const res = await fetch(`${apiUrl()}?_ts=${Date.now()}`, {
+            method: "POST",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "list_balances",
+              memberId: auth.memberId,
+              pin: auth.pin
+            })
           });
-          if (!res.ok) throw new Error("not ok");
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           if (data && data.ok && Array.isArray(data.items)) {
-            const nextSig = `${roleKey}|${JSON.stringify(data.items)}`;
-            allEntries = data.items;
-            usingServer = true;
-            if (forceRender || nextSig !== lastSignature) { lastSignature = nextSig; renderLedger(); }
+            db.caja = data.items.map(normalizeBalance);
+            usingBalancesServer = true;
+            saveLocalBalances(db.caja);
+            renderCaja();
             return;
           }
-          throw new Error("no items");
-        } catch {
-          allEntries = loadLocalBalances();
-          usingServer = false;
-          if (forceRender || allEntries.length === 0) renderLedger();
-        } finally {
-          isFetching = false;
+          throw new Error("Sin items");
+        } catch (_) {
+          db.caja = loadLocalBalances().map(normalizeBalance);
+          usingBalancesServer = false;
+          renderCaja();
         }
       }
 
-      const roleBanner = document.getElementById("ledger-role-banner");
-      const roleTxt = document.getElementById("ledger-role-txt");
-      const filterStatus = document.getElementById("ledger-filter-status");
-      const thActions = document.getElementById("th-actions");
-      const tbody = document.getElementById("ledger-tbody");
-      const searchEl = document.getElementById("ledger-search");
-      const filterTipo = document.getElementById("ledger-filter-tipo");
-
-      function renderLedger() {
-        const session = getSession();
-        const editable = canEdit(session);
-        const approver = canApprove(session);
-
-        if (editable) {
-          roleBanner.className = "ledger-role-banner active";
-          roleTxt.innerHTML = approver
-            ? `👑 Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Usá ✏️ <strong>Editar</strong> del menú para cargar movimientos o editar toda la página.`
-            : `✏️ Sesión: <strong>${session.member.name}</strong> (${session.member.area}) — Usá ✏️ <strong>Editar</strong> del menú. Quedan <em>En revisión</em> hasta aprobación.`;
-          filterStatus.style.display = "inline-block";
-          thActions.style.display = "table-cell";
-        } else {
-          roleBanner.className = "ledger-role-banner";
-          roleTxt.textContent = "";
-          filterStatus.style.display = "none";
-          thActions.style.display = "none";
-          closeEditor();
-        }
-
-        let ingresos = 0, egresos = 0;
-        allEntries.forEach(item => {
-          if (item.status === "APROBADO") {
-            const m = roundCents(item.monto);
-            if (item.tipo === "INGRESO") ingresos = roundCents(ingresos + m);
-            else egresos = roundCents(egresos + m);
+      async function syncFromPortal(silent = false) {
+        if (!session) return;
+        if (!silent) setSyncStatus("", "⏳ Sincronizando…");
+        let portalOk = false;
+        try {
+          const data = await portalCall("oficina_get");
+          if (data.state || data.data) {
+            applyServerState(data.state || data.data);
           }
-        });
-        document.getElementById("sum-ingresos").textContent = fmtARS(ingresos);
-        document.getElementById("sum-egresos").textContent = fmtARS(egresos);
-        document.getElementById("sum-saldo").textContent = fmtARS(roundCents(ingresos - egresos));
-
-        const q = (searchEl.value || "").trim().toLowerCase();
-        const tFilter = filterTipo.value;
-        const sFilter = editable ? filterStatus.value : "APROBADO";
-
-        const filtered = allEntries
-          .filter(item => {
-            if (!editable && item.status !== "APROBADO") return false;
-            if (sFilter && item.status !== sFilter) return false;
-            if (tFilter && item.tipo !== tFilter) return false;
-            if (q) {
-              const hay = `${item.concepto} ${item.categoria} ${item.comprobante || ""} ${item.nota || ""}`.toLowerCase();
-              if (!hay.includes(q)) return false;
-            }
-            return true;
-          })
-          .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
-
-        tbody.innerHTML = "";
-        if (!filtered.length) {
-          const tr = document.createElement("tr");
-          const td = document.createElement("td");
-          td.colSpan = editable ? 8 : 7;
-          td.style.cssText = "text-align:center; padding:26px; color:#6b7280;";
-          td.textContent = "No hay movimientos cargados todavía.";
-          tr.appendChild(td); tbody.appendChild(tr); return;
+          portalOk = true;
+        } catch (err) {
+          if (!silent) toast("Falta conectar oficina_get en portal.js (" + err.message + ")");
         }
-
-        filtered.forEach(item => {
-          const tr = document.createElement("tr");
-          const comp = item.comprobante
-            ? (/^https?:\/\//i.test(item.comprobante)
-                ? `<a href="${item.comprobante}" target="_blank" rel="noopener noreferrer" style="color:#0d6355;font-weight:700;">Ver archivo ↗</a>`
-                : item.comprobante)
-            : "—";
-
-          tr.innerHTML = `
-            <td style="white-space:nowrap;">${item.fecha || "—"}</td>
-            <td><strong>${item.tipo === "INGRESO" ? "Ingreso" : "Egreso"}</strong></td>
-            <td>${item.categoria || "—"}</td>
-            <td><strong>${item.concepto || ""}</strong>${item.nota ? `<span class="ledger-note">Nota: ${item.nota}</span>` : ""}</td>
-            <td class="${item.tipo === "INGRESO" ? "amt-in" : "amt-out"}">${item.tipo === "INGRESO" ? "+" : "−"}${fmtARS(item.monto)}</td>
-            <td><span class="st-pill st-${item.status}">${statusLabel(item.status)}</span></td>
-            <td>${comp}</td>
-          `;
-
-          if (editable) {
-            const tdAct = document.createElement("td");
-            const wrap = document.createElement("div"); wrap.className = "row-actions";
-            const editB = document.createElement("button"); editB.type = "button"; editB.className = "act-btn"; editB.textContent = "✏️ Editar";
-            editB.addEventListener("click", () => openEditor(item)); wrap.appendChild(editB);
-            const delB = document.createElement("button"); delB.type = "button"; delB.className = "act-btn deny"; delB.textContent = "🗑️ Borrar";
-            delB.addEventListener("click", () => deleteEntry(item.id, item.concepto)); wrap.appendChild(delB);
-
-            if (approver) {
-              if (item.status !== "APROBADO") {
-                const appB = document.createElement("button"); appB.type = "button"; appB.className = "act-btn approve"; appB.textContent = "✅ Aprobar";
-                appB.addEventListener("click", () => changeStatus(item.id, "APROBADO")); wrap.appendChild(appB);
-              }
-              if (item.status !== "EN_REVISION") {
-                const revB = document.createElement("button"); revB.type = "button"; revB.className = "act-btn review"; revB.textContent = "🟡 Revisión";
-                revB.addEventListener("click", () => changeStatus(item.id, "EN_REVISION")); wrap.appendChild(revB);
-              }
-              if (item.status !== "DENEGADO") {
-                const denB = document.createElement("button"); denB.type = "button"; denB.className = "act-btn deny"; denB.textContent = "🔴 Denegar";
-                denB.addEventListener("click", () => changeStatus(item.id, "DENEGADO")); wrap.appendChild(denB);
-              }
-            }
-            tdAct.appendChild(wrap); tr.appendChild(tdAct);
-          }
-          tbody.appendChild(tr);
-        });
+        await syncBalancesFromFinanzas();
+        setSyncStatus(portalOk || usingBalancesServer ? "live" : "err", portalOk || usingBalancesServer ? "● En vivo" : "○ Sin conexión al backend");
+        loadCuaderno();
+        renderAll();
       }
 
-      async function saveEntry() {
-        const session = getSession();
-        if (!canEdit(session)) return;
-        const concepto = lfConcepto.value.trim();
-        const monto = roundCents(lfMonto.value);
-        if (!lfFecha.value || !concepto || !(monto > 0)) { showToast("Completá fecha, concepto y un monto válido."); return; }
-        const payloadItem = {
-          id: lfId.value || ("mov-" + Date.now()),
-          fecha: lfFecha.value, tipo: lfTipo.value, categoria: lfCat.value,
-          concepto, monto, comprobante: lfComprobante.value.trim(), nota: lfNota.value.trim(),
-          status: "EN_REVISION", updatedBy: session.member.name
+      async function sendPortalAction(action, payload, emailMeta) {
+        const body = {
+          ...payload,
+          actorOffice: session.office,
+          actorEmail: session.email
         };
-        if (usingServer) {
-          try {
-            const res = await fetch(getApiUrl(), {
-              method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ action: "save_balance", memberId: getMemberId(session), pin: session.pin, item: payloadItem })
-            });
-            const data = await res.json();
-            if (!res.ok || !data.ok) { showToast(data.error || "No se pudo guardar."); return; }
-            closeEditor(); showToast("Movimiento guardado (En revisión)."); lastSignature = ""; await fetchBalances(true); return;
-          } catch { showToast("Error de conexión."); return; }
+        if (emailMeta) {
+          body.notify = {
+            to: Array.isArray(emailMeta.to) ? emailMeta.to : [emailMeta.to].filter(Boolean),
+            subject: emailMeta.subject,
+            text: emailMeta.text || ""
+          };
         }
-        const idx = allEntries.findIndex(e => String(e.id) === String(payloadItem.id));
-        if (idx >= 0) allEntries[idx] = payloadItem; else allEntries.unshift(payloadItem);
-        saveLocalBalances(allEntries); closeEditor(); showToast("Movimiento guardado (En revisión)."); renderLedger();
+        try {
+          const data = await portalCall(action, body);
+          if (data.state || data.data) {
+            applyServerState(data.state || data.data);
+          }
+          setSyncStatus("live", "● En vivo");
+          renderAll();
+          return true;
+        } catch (err) {
+          setSyncStatus("err", "○ No sincronizado");
+          toast("No se pudo enviar a portal.js: " + err.message);
+          return false;
+        }
       }
 
-      async function changeStatus(id, newStatus) {
-        const session = getSession();
-        if (!canApprove(session)) return;
-        let nota = "";
+      function startPolling() {
+        stopPolling();
+        pollTimer = setInterval(() => {
+          if (session && !document.hidden) syncFromPortal(true);
+        }, POLL_MS);
+      }
+
+      function stopPolling() {
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      }
+
+      const logLocalAudit = (type, text) => {
+        db.audit.unshift({ date: nowStamp(), type, text });
+      };
+
+      // MODAL
+      const modalBackdrop = document.getElementById("modal-backdrop");
+      const openModal = (title, html, onSubmit) => {
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-body").innerHTML = html;
+        modalConfirmHandler = onSubmit;
+        modalBackdrop.classList.add("show");
+      };
+      const closeModal = () => { modalBackdrop.classList.remove("show"); modalConfirmHandler = null; };
+      document.getElementById("modal-close").onclick = closeModal;
+      document.getElementById("modal-cancel").onclick = closeModal;
+      document.getElementById("modal-submit").onclick = async () => {
+        if (!modalConfirmHandler) return;
+        const ok = await modalConfirmHandler();
+        if (ok !== false) { closeModal(); renderAll(); }
+      };
+
+      // SINCRONIZACIÓN CON EL LOGUEO DEL LAYOUT
+      function syncWithLayoutSession(rawSession) {
+        const cd = window.oasisCD;
+        const s = rawSession !== undefined ? rawSession : (cd && typeof cd.getSession === "function" ? cd.getSession() : null);
+
+        if (!s || !s.member) {
+          session = null;
+          stopPolling();
+          db = EMPTY_DB();
+          document.getElementById("view-app").style.display = "none";
+          document.getElementById("view-login").style.display = "block";
+          return;
+        }
+
+        const memberId = Number(s.member.id);
+        const office = ID_TO_OFFICE[memberId] || s.member.area || "Comisión Directiva";
+        const matched = db.users.find(u => u.id === memberId || u.office === office) || {
+          id: memberId,
+          email: `${office.toLowerCase().replace(/\s+/g, ".")}@upc.edu.ar`,
+          office,
+          name: s.member.name,
+          gestion: "2026-2027",
+          admin: memberId === 101 || memberId === 102
+        };
+
+        session = { ...matched, name: s.member.name || matched.name };
+
+        document.getElementById("view-login").style.display = "none";
+        document.getElementById("view-app").style.display = "block";
+        document.getElementById("ses-office").textContent = session.office;
+        document.getElementById("ses-email").textContent = session.email;
+        document.getElementById("ses-interino").textContent =
+          (session.office === "Presidencia" || session.office === "Secretaría General")
+            ? "(+ interinato Asuntos Estudiantiles)" : "";
+        document.getElementById("tab-btn-caja").classList.toggle("locked", !canSeeCaja());
+        loadCuaderno();
+        renderAll();
+        syncFromPortal(false);
+        startPolling();
+      }
+
+      window.OASIS_OFICINA_CD_EDITOR = {
+        open: () => {
+          if (!session && window.oasisCD && typeof window.oasisCD.openModal === "function") {
+            window.oasisCD.openModal();
+          } else {
+            document.getElementById("main-tabs")?.scrollIntoView({ behavior: "smooth" });
+          }
+        }
+      };
+
+      document.getElementById("btn-sync-now").onclick = () => syncFromPortal(false);
+      document.getElementById("btn-open-layout-login").onclick = () => {
+        if (window.oasisCD && typeof window.oasisCD.openModal === "function") {
+          window.oasisCD.openModal();
+        }
+      };
+      document.getElementById("btn-logout").onclick = () => {
+        stopPolling();
+        if (window.oasisCD && typeof window.oasisCD.clearSession === "function") {
+          window.oasisCD.clearSession();
+        } else {
+          syncWithLayoutSession(null);
+        }
+      };
+      document.getElementById("switch-gestion").onchange = (e) => {
+        activeGestion = e.target.value;
+        document.getElementById("ses-gestion").textContent = `Gestión ${activeGestion}${isReadOnly() ? " (Solo lectura)" : ""}`;
+        document.getElementById("badge-gestion").textContent = `Gestión ${activeGestion}`;
+        syncFromPortal(false);
+      };
+
+      window.addEventListener("oasis:session-change", (e) => syncWithLayoutSession(e.detail));
+      window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_BALANCES && session) {
+          db.caja = loadLocalBalances().map(normalizeBalance);
+          renderCaja();
+        }
+      });
+      window.addEventListener("DOMContentLoaded", () => {
+        if (window.oasisCD && typeof window.oasisCD.onSessionChange === "function") {
+          window.oasisCD.onSessionChange((s) => syncWithLayoutSession(s), { immediate: true });
+        } else {
+          syncWithLayoutSession();
+        }
+      });
+
+      // TABS
+      document.querySelectorAll("#main-tabs .oqs-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.tab === "caja" && !canSeeCaja()) {
+            toast("Acceso restringido: Caja visible solo para Presidencia, Sec. General y Finanzas.");
+            return;
+          }
+          document.querySelectorAll("#main-tabs .oqs-tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".oqs-panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      // RENDERS
+      function renderKPIs() {
+        const unread = db.mensajes.filter(m => hasOffice(m.to) && !m.read).length;
+        const myDirs = db.directivas.filter(d => d.status !== "Cumplida" && (session.office === "Presidencia" || session.office === "Secretaría General" || hasOffice(d.assigned))).length;
+        const pendFirmas = db.firmas.filter(f => f.status === "En curso" && hasOffice(f.chain[f.step])).length;
+        const pendPets = db.peticiones.filter(p => p.status && (p.status.includes("Secretaría") || p.status.includes("Elevada"))).length;
+        document.getElementById("kpi-row").innerHTML = `
+          <div class="oqs-kpi"><strong>${unread}</strong><span>Mensajes sin leer</span></div>
+          <div class="oqs-kpi green"><strong>${myDirs}</strong><span>Directivas activas</span></div>
+          <div class="oqs-kpi"><strong>${pendFirmas}</strong><span>Firmas en tu turno</span></div>
+          <div class="oqs-kpi green"><strong>${pendPets}</strong><span>Peticiones en trámite</span></div>
+        `;
+      }
+
+      function renderMensajes() {
+        const visible = db.mensajes.filter(m => hasOffice(m.from) || hasOffice(m.to));
+        const wrap = document.getElementById("list-mensajes");
+        if (!visible.length) { wrap.innerHTML = `<div class="oqs-card"><p>No hay mensajes para tu oficina.</p></div>`; return; }
+        wrap.innerHTML = visible.map(m => `
+          <div class="oqs-item-row ${hasOffice(m.to) && !m.read ? "" : "green"}">
+            <div class="oqs-item-row-main">
+              <span class="oqs-pill ${m.read ? "green" : "amber"}">${m.read ? "Leído" : "No leído"}</span>
+              <span class="oqs-pill gray">${esc(m.from)} → ${esc(m.to)}</span>
+              <span style="font-size:0.78rem; color:var(--oasis-muted); margin-left:6px;">${esc(m.date)}</span>
+              <h3 style="margin:6px 0 4px 0; font-size:1rem;">${esc(m.subject)}</h3>
+              <p style="margin:0; font-size:0.88rem; color:var(--oasis-muted);">${esc(m.body)}</p>
+              ${m.attachment ? `<div style="margin-top:6px; font-size:0.8rem; color:var(--oasis-green); font-weight:700;">📎 ${esc(m.attachment)}</div>` : ""}
+            </div>
+            <div class="oqs-item-row-actions">
+              ${hasOffice(m.to) && !m.read ? `<button class="oqs-btn oqs-btn-out-g oqs-btn-sm" onclick="window.__markRead('${esc(m.id)}')">Marcar leído</button>` : ""}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      window.__markRead = async (id) => {
+        const m = db.mensajes.find(x => x.id === id);
+        if (!m) return;
+        m.read = true;
+        renderAll();
+        await sendPortalAction("oficina_mark_read", { id });
+      };
+
+      document.getElementById("btn-new-msg").onclick = () => {
+        if (isReadOnly()) return toast("Gestión archivada en solo lectura.");
+        const opts = OFICINAS.filter(o => o !== session.office).map(o => `<option>${o}</option>`).join("");
+        openModal("Nuevo mensaje interno", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Para</label><select id="m-to" class="oqs-select">${opts}</select></div>
+            <div class="oqs-field oqs-form-full"><label>Asunto</label><input id="m-sub" class="oqs-input" required></div>
+            <div class="oqs-field oqs-form-full"><label>Mensaje</label><textarea id="m-body" class="oqs-textarea"></textarea></div>
+            <div class="oqs-field oqs-form-full"><label>Adjunto (nombre o enlace)</label><input id="m-att" class="oqs-input" placeholder="documento.pdf"></div>
+          </div>`, async () => {
+          const to = document.getElementById("m-to").value;
+          const subject = document.getElementById("m-sub").value.trim();
+          const body = document.getElementById("m-body").value.trim();
+          const attachment = document.getElementById("m-att").value.trim();
+          if (!subject || !body) return false;
+          const item = { id: "m" + Date.now(), from: session.office, to, subject, body, attachment, date: nowStamp(), read: false };
+          db.mensajes.unshift(item);
+          logLocalAudit("Aviso Correo", `Para: ${emailOf(to)} • Mensaje nuevo de ${session.office}`);
+          await sendPortalAction("oficina_create_msg", { item }, {
+            to: emailOf(to),
+            subject: `[Oficina CD] Nuevo mensaje de ${session.office}: ${subject}`,
+            text: `Tenés un nuevo mensaje interno de ${session.office} en Oficina CD. Ingresá al portal para leerlo.`
+          });
+          toast("Mensaje enviado.");
+        });
+      };
+
+      function renderDirectivas() {
+        const canCreate = session.office === "Presidencia";
+        document.getElementById("btn-new-dir").disabled = !canCreate || isReadOnly();
+        const visible = db.directivas.filter(d => d.gestion === activeGestion && (session.office === "Presidencia" || session.office === "Secretaría General" || hasOffice(d.assigned)));
+        const wrap = document.getElementById("list-directivas");
+        if (!visible.length) { wrap.innerHTML = `<div class="oqs-card"><p>Sin directivas visibles para tu oficina.</p></div>`; return; }
+        wrap.innerHTML = visible.map(d => {
+          const stCls = d.status === "Cumplida" ? "green" : d.status === "Atrasada" ? "red" : d.status === "En ejecución" ? "amber" : "";
+          const canDel = session.office === "Secretaría General" && d.status === "Enviada" && !isReadOnly();
+          const canDone = hasOffice(d.assigned) && d.status !== "Cumplida" && !isReadOnly();
+          return `
+            <div class="oqs-item-row ${d.status === "Cumplida" ? "green" : ""}">
+              <div class="oqs-item-row-main">
+                <span class="oqs-pill ${stCls}">${esc(d.status)}</span>
+                <span class="oqs-pill gray">Asignada: ${esc(d.assigned)}</span>
+                <span class="oqs-pill gray">Vence: ${esc(d.due)}</span>
+                <h3 style="margin:6px 0 4px 0; font-size:1rem;">${esc(d.title)}</h3>
+                <p style="margin:0; font-size:0.88rem; color:var(--oasis-muted);">${esc(d.desc)}</p>
+              </div>
+              <div class="oqs-item-row-actions">
+                ${canDel ? `<button class="oqs-btn oqs-btn-out-b oqs-btn-sm" onclick="window.__dirAction('${esc(d.id)}','delegar')">Delegar</button>` : ""}
+                ${canDone ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__dirAction('${esc(d.id)}','cumplir')">Marcar cumplida</button>` : ""}
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      window.__dirAction = async (id, act) => {
+        const d = db.directivas.find(x => x.id === id);
+        if (!d) return;
+        let to = "";
+        let subj = "";
+        if (act === "delegar") { d.status = "En ejecución"; to = d.assigned; subj = `Directiva delegada: ${d.title}`; }
+        if (act === "cumplir") { d.status = "Cumplida"; to = "Presidencia y Secretaría General"; subj = `Directiva cumplida: ${d.title}`; }
+        logLocalAudit("Aviso Correo", `Para: ${to} • ${subj}`);
+        renderAll();
+        await sendPortalAction("oficina_update_dir", { id, act, status: d.status }, {
+          to: emailOf(to),
+          subject: `[Oficina CD] ${subj}`,
+          text: `Actualización de directiva en Oficina CD (${d.title}). Estado actual: ${d.status}.`
+        });
+        toast("Estado actualizado.");
+      };
+
+      document.getElementById("btn-new-dir").onclick = () => {
+        const opts = OFICINAS.map(o => `<option>${o}</option>`).join("");
+        openModal("Crear nueva directiva", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Título</label><input id="d-title" class="oqs-input"></div>
+            <div class="oqs-field"><label>Secretaría asignada</label><select id="d-ass" class="oqs-select">${opts}</select></div>
+            <div class="oqs-field"><label>Fecha límite</label><input type="date" id="d-due" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Descripción</label><textarea id="d-desc" class="oqs-textarea"></textarea></div>
+          </div>`, async () => {
+          const title = document.getElementById("d-title").value.trim();
+          const assigned = document.getElementById("d-ass").value;
+          const due = document.getElementById("d-due").value || "";
+          const desc = document.getElementById("d-desc").value.trim();
+          if (!title) return false;
+          const item = { id: "d" + Date.now(), title, desc, assigned, status: "Enviada", due, comments: [], gestion: activeGestion };
+          db.directivas.unshift(item);
+          logLocalAudit("Aviso Correo", `Para: ${emailOf("Secretaría General")} • Directiva nueva: ${title}`);
+          await sendPortalAction("oficina_create_dir", { item }, {
+            to: emailOf("Secretaría General"),
+            subject: `[Oficina CD] Nueva directiva: ${title}`,
+            text: `Presidencia creó una nueva directiva asignada a ${assigned}. Ingresá a Oficina CD para gestionarla.`
+          });
+          toast("Directiva creada.");
+        });
+      };
+
+      function renderPeticiones() {
+        document.getElementById("btn-new-pet").disabled = isReadOnly();
+        const wrap = document.getElementById("list-peticiones");
+        const list = db.peticiones.filter(p => p.gestion === activeGestion);
+        wrap.innerHTML = list.map(p => {
+          const canSG = session.office === "Secretaría General" && p.status === "En Secretaría General" && !isReadOnly();
+          const canPR = session.office === "Presidencia" && p.status === "Elevada a Presidencia" && !isReadOnly();
+          const cls = p.status === "Aprobada" ? "green" : p.status === "Rechazada" ? "red" : "amber";
+          return `
+            <div class="oqs-item-row ${p.status === "Aprobada" ? "green" : ""}">
+              <div class="oqs-item-row-main">
+                <span class="oqs-pill ${cls}">${esc(p.status)}</span>
+                <span class="oqs-pill gray">Presenta: ${esc(p.from)}</span>
+                <h3 style="margin:6px 0 4px 0; font-size:1rem;">${esc(p.title)}</h3>
+                <p style="margin:0; font-size:0.88rem; color:var(--oasis-muted);">${esc(p.desc)}</p>
+                ${p.observation ? `<p style="margin:4px 0 0 0; font-size:0.82rem; color:#92400e;"><strong>Obs. Sec. General:</strong> ${esc(p.observation)}</p>` : ""}
+                ${p.reason ? `<p style="margin:4px 0 0 0; font-size:0.82rem; color:var(--oasis-burgundy);"><strong>Resolución Presidencia:</strong> ${esc(p.reason)}</p>` : ""}
+              </div>
+              <div class="oqs-item-row-actions">
+                ${canSG ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__petAct('${esc(p.id)}','elevar')">Elevar</button><button class="oqs-btn oqs-btn-out-b oqs-btn-sm" onclick="window.__petAct('${esc(p.id)}','devolver')">Devolver</button>` : ""}
+                ${canPR ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__petAct('${esc(p.id)}','aprobar')">Aprobar</button><button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__petAct('${esc(p.id)}','rechazar')">Rechazar</button>` : ""}
+              </div>
+            </div>`;
+        }).join("") || `<div class="oqs-card"><p>Sin peticiones registradas.</p></div>`;
+      }
+
+      window.__petAct = async (id, act) => {
+        const p = db.peticiones.find(x => x.id === id);
+        if (!p) return;
+        let to = "";
+        let subj = "";
+        if (act === "elevar") { p.status = "Elevada a Presidencia"; to = "Presidencia"; subj = `Petición elevada: ${p.title}`; }
+        if (act === "devolver") { p.status = "Devuelta con observación"; p.observation = prompt("Observación para la oficina:") || "Revisar detalle"; to = p.from; subj = `Petición devuelta: ${p.title}`; }
+        if (act === "aprobar") { p.status = "Aprobada"; p.reason = prompt("Comentario de aprobación (opcional):") || "Aprobada"; to = p.from; subj = `Petición aprobada: ${p.title}`; }
+        if (act === "rechazar") { p.status = "Rechazada"; p.reason = prompt("Motivo del rechazo:") || "No procede"; to = p.from; subj = `Petición rechazada: ${p.title}`; }
+        logLocalAudit("Aviso Correo", `Para: ${emailOf(to)} • ${subj}`);
+        renderAll();
+        await sendPortalAction("oficina_update_pet", { id, act, status: p.status, observation: p.observation, reason: p.reason }, {
+          to: emailOf(to),
+          subject: `[Oficina CD] ${subj}`,
+          text: `Actualización sobre la petición "${p.title}". Estado: ${p.status}.`
+        });
+      };
+
+      document.getElementById("btn-new-pet").onclick = () => {
+        openModal("Presentar petición", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Título</label><input id="p-title" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Detalle de la petición</label><textarea id="p-desc" class="oqs-textarea"></textarea></div>
+          </div>`, async () => {
+          const title = document.getElementById("p-title").value.trim();
+          const desc = document.getElementById("p-desc").value.trim();
+          if (!title) return false;
+          const item = { id: "p" + Date.now(), from: session.office, title, desc, status: "En Secretaría General", observation: "", reason: "", gestion: activeGestion };
+          db.peticiones.unshift(item);
+          logLocalAudit("Aviso Correo", `Para: ${emailOf("Secretaría General")} • Petición nueva de ${session.office}`);
+          await sendPortalAction("oficina_create_pet", { item }, {
+            to: emailOf("Secretaría General"),
+            subject: `[Oficina CD] Nueva petición de ${session.office}: ${title}`,
+            text: `La oficina ${session.office} presentó una nueva petición para revisión.`
+          });
+          toast("Petición enviada a Secretaría General.");
+        });
+      };
+
+      function renderFirmas() {
+        document.getElementById("btn-new-firma").disabled = isReadOnly();
+        const wrap = document.getElementById("list-firmas");
+        if (!db.firmas.length) { wrap.innerHTML = `<div class="oqs-card"><p>No hay cadenas de firma iniciadas.</p></div>`; return; }
+        wrap.innerHTML = db.firmas.map(f => {
+          const myTurn = f.status === "En curso" && hasOffice(f.chain[f.step]) && !isReadOnly();
+          const steps = f.chain.map((role, idx) => {
+            const cls = idx < f.step ? "done" : (idx === f.step && f.status === "En curso" ? "current" : (f.status === "Rechazada" && idx === f.step ? "rejected" : ""));
+            return `<span class="oqs-chain-step ${cls}">${idx + 1}. ${esc(role)}</span>`;
+          }).join("");
+          return `
+            <div class="oqs-item-row ${f.status === "Completada" ? "green" : ""}">
+              <div class="oqs-item-row-main">
+                <span class="oqs-pill ${f.status === "Completada" ? "green" : f.status === "Rechazada" ? "red" : "amber"}">${esc(f.status)}</span>
+                <span class="oqs-pill gray">${esc(f.motivo)} • v${f.version}</span>
+                ${f.number ? `<span class="oqs-pill green">N.º ${esc(f.number)}</span>` : ""}
+                <h3 style="margin:6px 0 4px 0; font-size:1rem;">${esc(f.title)}</h3>
+                ${f.docUrl ? `<a href="${esc(f.docUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--oasis-green); font-weight:700;">Ver documento origen ↗</a>` : ""}
+                <div class="oqs-chain">${steps}</div>
+                ${f.rejectReason ? `<p style="margin:6px 0 0 0; font-size:0.82rem; color:#991b1b;"><strong>Motivo rechazo:</strong> ${esc(f.rejectReason)}</p>` : ""}
+              </div>
+              <div class="oqs-item-row-actions">
+                ${myTurn ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__firmaAct('${esc(f.id)}','sign')">Firmar (tu turno)</button><button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__firmaAct('${esc(f.id)}','reject')">Rechazar</button>` : ""}
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      window.__firmaAct = async (id, act) => {
+        const f = db.firmas.find(x => x.id === id);
+        if (!f || f.status !== "En curso") return;
+        const expected = f.chain[f.step];
+        if (!hasOffice(expected)) return toast("No podés firmar fuera de tu turno.");
+        let notifyTo = "";
+        let notifySubj = "";
+        if (act === "sign") {
+          f.history.push({ by: session.email, office: expected, version: f.version, at: new Date().toISOString() });
+          logLocalAudit("Firma", `${session.office} firmó ${f.title} (v${f.version})`);
+          f.step++;
+          if (f.step >= f.chain.length) {
+            f.status = "Completada";
+            const k = f.type === "ACTA" ? "ACTA" : "RES";
+            db.counters[k]++;
+            const num = String(db.counters[k]).padStart(3, "0");
+            f.number = `${k}-${num}/${db.counters.year}`;
+            notifyTo = f.initiator;
+            notifySubj = `Cadena completa: ${f.number}`;
+            logLocalAudit("Numeración", `Asignado ${f.number} a ${f.title}`);
+          } else {
+            notifyTo = f.chain[f.step];
+            notifySubj = `Turno de firma: ${f.title}`;
+          }
+        } else {
+          f.status = "Rechazada";
+          f.rejectReason = prompt("Motivo del rechazo:") || "Observaciones en el documento";
+          notifyTo = f.initiator;
+          notifySubj = `Firma rechazada en ${f.title}`;
+          logLocalAudit("Firma rechazada", `${session.office} rechazó ${f.title}: ${f.rejectReason}`);
+        }
+        renderAll();
+        await sendPortalAction("oficina_update_firma", { id, act, item: f }, {
+          to: emailOf(notifyTo),
+          subject: `[Oficina CD] ${notifySubj}`,
+          text: `Actualización de cadena de firma "${f.title}".`
+        });
+      };
+
+      document.getElementById("btn-new-firma").onclick = () => {
+        const motivos = Object.keys(CADENAS_FIRMA).map(m => `<option>${m}</option>`).join("");
+        openModal("Iniciar cadena de firma (PDF fijo)", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Título del documento</label><input id="f-title" class="oqs-input"></div>
+            <div class="oqs-field"><label>Tipo de numeración</label><select id="f-type" class="oqs-select"><option value="RES">Resolución (RES)</option><option value="ACTA">Acta (ACTA)</option></select></div>
+            <div class="oqs-field"><label>Motivo / Cadena</label><select id="f-motivo" class="oqs-select">${motivos}</select></div>
+            <div class="oqs-field oqs-form-full"><label>Enlace Google Docs origen</label><input id="f-url" class="oqs-input" placeholder="https://docs.google.com/document/d/..."></div>
+          </div>`, async () => {
+          const title = document.getElementById("f-title").value.trim();
+          const type = document.getElementById("f-type").value;
+          const motivo = document.getElementById("f-motivo").value;
+          const docUrl = document.getElementById("f-url").value.trim();
+          if (!title) return false;
+          const chain = CADENAS_FIRMA[motivo];
+          const item = { id: "f" + Date.now(), title, type, motivo, docUrl, version: 1, initiator: session.office, chain, step: 0, status: "En curso", number: "", history: [], rejectReason: "", gestion: activeGestion };
+          db.firmas.unshift(item);
+          logLocalAudit("Aviso Correo", `Para: ${emailOf(chain[0])} • Turno de firma: ${title}`);
+          await sendPortalAction("oficina_create_firma", { item }, {
+            to: emailOf(chain[0]),
+            subject: `[Oficina CD] Turno de firma: ${title}`,
+            text: `Tenés un documento pendiente de firma en Oficina CD (${motivo}).`
+          });
+          toast("Cadena iniciada.");
+        });
+      };
+
+      function renderCaja() {
+        if (!canSeeCaja()) return;
+        const canLoad = session.office === "Finanzas" && !isReadOnly();
+        const canApprove = canApproveBalances() && !isReadOnly();
+        document.getElementById("btn-new-mov").disabled = !(canLoad || canApprove);
+
+        const movs = (db.caja || [])
+          .slice()
+          .sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")));
+
+        let ing = 0, egr = 0, rev = 0;
+        movs.forEach(m => {
+          if (m.status === "APROBADO") {
+            if (m.tipo === "INGRESO") ing = roundCents(ing + m.monto);
+            else egr = roundCents(egr + m.monto);
+          } else if (m.status === "EN_REVISION" || m.status === "PENDIENTE") {
+            rev++;
+          }
+        });
+        const saldo = roundCents(ing - egr);
+
+        document.getElementById("caja-kpis").innerHTML = `
+          <div class="oqs-kpi green"><strong>${fmtARS(ing)}</strong><span>Ingresos aprobados</span></div>
+          <div class="oqs-kpi"><strong>${fmtARS(egr)}</strong><span>Egresos aprobados</span></div>
+          <div class="oqs-kpi green"><strong>${fmtARS(saldo)}</strong><span>Saldo en caja</span></div>
+          <div class="oqs-kpi"><strong>${rev}</strong><span>En revisión / pendientes</span></div>
+        `;
+
+        document.getElementById("tbody-caja").innerHTML = movs.length
+          ? movs.map(m => {
+            const comp = m.comprobante
+              ? (/^https?:\/\//i.test(m.comprobante)
+                  ? `<a href="${esc(m.comprobante)}" target="_blank" rel="noopener noreferrer" style="color:var(--oasis-green);font-weight:700;">Ver comprobante ↗</a>`
+                  : `📎 ${esc(m.comprobante)}`)
+              : "Sin adjunto";
+            const pillCls = m.status === "APROBADO" ? "green" : m.status === "DENEGADO" ? "red" : "amber";
+            const actions = [];
+            if (canApprove) {
+              if (m.status !== "APROBADO") {
+                actions.push(`<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__cajaStatus('${esc(m.id)}','APROBADO')">Aprobar</button>`);
+              }
+              if (m.status !== "EN_REVISION") {
+                actions.push(`<button class="oqs-btn oqs-btn-out-b oqs-btn-sm" onclick="window.__cajaStatus('${esc(m.id)}','EN_REVISION')">Revisión</button>`);
+              }
+              if (m.status !== "DENEGADO") {
+                actions.push(`<button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__cajaStatus('${esc(m.id)}','DENEGADO')">Denegar</button>`);
+              }
+            } else if (canLoad && m.status !== "DENEGADO") {
+              actions.push(`<button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__cajaStatus('${esc(m.id)}','DENEGADO')">Anular</button>`);
+            }
+
+            return `
+              <tr class="${m.status === "DENEGADO" ? "anulado" : ""}">
+                <td style="white-space:nowrap;">${esc(m.fecha)}</td>
+                <td><span class="oqs-pill ${m.tipo === "INGRESO" ? "green" : ""}">${m.tipo === "INGRESO" ? "Ingreso" : "Egreso"}</span></td>
+                <td><strong>${esc(m.concepto)}</strong>${m.nota ? `<div style="font-size:0.74rem;color:var(--oasis-muted);margin-top:2px;">Nota: ${esc(m.nota)}</div>` : ""}</td>
+                <td>${esc(m.categoria)}</td>
+                <td><strong>${m.tipo === "INGRESO" ? "+" : "−"}${fmtARS(m.monto)}</strong></td>
+                <td><span class="oqs-pill ${pillCls}">${statusLabelCaja(m.status)}</span><div style="font-size:0.75rem;margin-top:3px;">${comp}</div></td>
+                <td><div style="display:flex;flex-wrap:wrap;gap:4px;">${actions.join("") || "—"}</div></td>
+              </tr>`;
+          }).join("")
+          : `<tr><td colspan="7" style="text-align:center; color:var(--oasis-muted); padding:20px;">Sin movimientos registrados en el Libro de Balances.</td></tr>`;
+      }
+
+      window.__cajaStatus = async (id, newStatus) => {
+        const m = db.caja.find(x => String(x.id) === String(id));
+        if (!m) return;
+        let note = "";
         if (newStatus === "DENEGADO" || newStatus === "EN_REVISION") {
-          const input = prompt(newStatus === "DENEGADO" ? "Motivo de denegación (opcional):" : "Nota de revisión (opcional):", "");
+          const input = prompt(newStatus === "DENEGADO" ? "Motivo de denegación/anulación:" : "Nota de revisión:", "");
           if (input === null) return;
-          nota = input.trim();
+          note = input.trim();
         }
-        if (usingServer) {
+        const auth = getAuth();
+        if (usingBalancesServer) {
           try {
-            const res = await fetch(getApiUrl(), {
-              method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ action: "review_balance", memberId: getMemberId(session), pin: session.pin, id, status: newStatus, note: nota })
+            const res = await fetch(apiUrl(), {
+              method: "POST",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "review_balance",
+                memberId: auth.memberId,
+                pin: auth.pin,
+                id,
+                status: newStatus,
+                note
+              })
             });
             const data = await res.json();
-            if (!res.ok || !data.ok) { showToast(data.error || "No se pudo actualizar."); return; }
-            showToast(`Estado actualizado a ${newStatus.replace("_", " ")}.`); lastSignature = ""; await fetchBalances(true); return;
-          } catch { showToast("Error de conexión."); return; }
+            if (!res.ok || !data.ok) return toast(data.error || "No se pudo actualizar.");
+            logLocalAudit("Caja", `Movimiento "${m.concepto}" → ${newStatus}${note ? " (" + note + ")" : ""}`);
+            toast(`Estado actualizado a ${newStatus.replace("_", " ")}.`);
+            await syncBalancesFromFinanzas();
+            return;
+          } catch {
+            toast("Error de conexión con Finanzas.");
+            return;
+          }
         }
-        const item = allEntries.find(e => String(e.id) === String(id));
-        if (item) { item.status = newStatus; if (nota) item.nota = nota; item.updatedBy = session.member.name; saveLocalBalances(allEntries); renderLedger(); }
+        m.status = newStatus;
+        if (note) m.nota = note;
+        m.updatedBy = session.name;
+        saveLocalBalances(db.caja);
+        renderCaja();
+        toast("Estado actualizado localmente.");
+      };
+
+      document.getElementById("btn-new-mov").onclick = () => {
+        openModal("Cargar movimiento (Libro de Balances)", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field"><label>Fecha</label><input type="date" id="c-date" class="oqs-input" value="${new Date().toISOString().slice(0,10)}"></div>
+            <div class="oqs-field"><label>Tipo</label><select id="c-type" class="oqs-select"><option value="INGRESO">Ingreso (+)</option><option value="EGRESO">Egreso (−)</option></select></div>
+            <div class="oqs-field oqs-form-full"><label>Concepto</label><input id="c-con" class="oqs-input" placeholder="Ej: Compra de insumos"></div>
+            <div class="oqs-field"><label>Categoría</label><select id="c-cat" class="oqs-select">
+              <option value="Eventos / Peñas">Eventos / Peñas</option>
+              <option value="Concesiones">Concesiones</option>
+              <option value="Insumos de oficina">Insumos de oficina</option>
+              <option value="Botiquín / Higiene">Botiquín / Higiene</option>
+              <option value="Actividades / Cultura">Actividades / Cultura</option>
+              <option value="Otros">Otros</option>
+            </select></div>
+            <div class="oqs-field"><label>Monto (ARS)</label><input type="number" step="0.01" min="0" id="c-amt" class="oqs-input"></div>
+            <div class="oqs-field oqs-form-full"><label>Comprobante (Nº factura o URL)</label><input id="c-rec" class="oqs-input" placeholder="Factura B 0002-000145 o https://..."></div>
+            <div class="oqs-field oqs-form-full"><label>Observación (opcional)</label><input id="c-nota" class="oqs-input" placeholder="Nota interna o de revisión"></div>
+          </div>`, async () => {
+          const concepto = document.getElementById("c-con").value.trim();
+          const monto = roundCents(document.getElementById("c-amt").value);
+          if (!concepto || !(monto > 0)) return false;
+
+          const item = {
+            id: "mov-" + Date.now(),
+            fecha: document.getElementById("c-date").value,
+            tipo: document.getElementById("c-type").value,
+            categoria: document.getElementById("c-cat").value || "Otros",
+            concepto,
+            monto,
+            comprobante: document.getElementById("c-rec").value.trim(),
+            nota: document.getElementById("c-nota").value.trim(),
+            status: "EN_REVISION",
+            updatedBy: session.name
+          };
+
+          const auth = getAuth();
+          if (usingBalancesServer) {
+            try {
+              const res = await fetch(apiUrl(), {
+                method: "POST",
+                cache: "no-store",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "save_balance",
+                  memberId: auth.memberId,
+                  pin: auth.pin,
+                  item
+                })
+              });
+              const data = await res.json();
+              if (!res.ok || !data.ok) { toast(data.error || "No se pudo guardar."); return false; }
+              logLocalAudit("Caja", `Nuevo movimiento enviado a Finanzas: ${concepto} (${fmtARS(monto)})`);
+              toast("Movimiento guardado (En revisión).");
+              await syncBalancesFromFinanzas();
+              return;
+            } catch {
+              toast("Error de conexión con Finanzas.");
+              return false;
+            }
+          }
+
+          db.caja.unshift(item);
+          saveLocalBalances(db.caja);
+          renderCaja();
+          toast("Movimiento guardado localmente (En revisión).");
+        });
+      };
+
+      document.getElementById("btn-export-caja").onclick = () => {
+        const rows = [["Fecha","Tipo","Concepto","Categoria","Monto","Estado","Comprobante","Nota"]];
+        (db.caja || []).forEach(m => rows.push([m.fecha, m.tipo, m.concepto, m.categoria, m.monto, m.status, m.comprobante, m.nota]));
+        const csv = rows.map(r => r.map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+        a.download = `libro-balances-cefta-${activeGestion}.csv`;
+        a.click();
+      };
+
+      function renderAgenda() {
+        document.getElementById("btn-new-ev").disabled = isReadOnly();
+        const list = db.agenda.filter(e => e.gestion === activeGestion);
+        document.getElementById("list-agenda").innerHTML = list.length
+          ? list.map(e => `
+            <div class="oqs-card green">
+              <span class="oqs-pill green">📅 ${esc(e.date)} • ${esc(e.time)}</span>
+              <h3>${esc(e.title)}</h3>
+              <p><strong>Lugar:</strong> ${esc(e.place)}<br><strong>Responsables:</strong> ${esc(e.responsible)}</p>
+            </div>`).join("")
+          : `<div class="oqs-card green"><p>No hay eventos cargados en la agenda.</p></div>`;
       }
 
-      async function deleteEntry(id, concepto) {
-        const session = getSession();
-        if (!canEdit(session)) return;
-        if (!confirm(`¿Seguro que querés borrar el movimiento "${concepto}"?`)) return;
-        if (usingServer) {
-          try {
-            const res = await fetch(getApiUrl(), {
-              method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ action: "delete_balance", memberId: getMemberId(session), pin: session.pin, id })
-            });
-            const data = await res.json();
-            if (!res.ok || !data.ok) { showToast(data.error || "No se pudo borrar."); return; }
-            showToast("Movimiento eliminado."); lastSignature = ""; await fetchBalances(true); return;
-          } catch { showToast("Error de conexión."); return; }
-        }
-        allEntries = allEntries.filter(e => String(e.id) !== String(id));
-        saveLocalBalances(allEntries); showToast("Movimiento eliminado."); renderLedger();
+      document.getElementById("btn-new-ev").onclick = () => {
+        openModal("Nuevo evento en Agenda", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Título</label><input id="e-title" class="oqs-input"></div>
+            <div class="oqs-field"><label>Fecha</label><input type="date" id="e-date" class="oqs-input"></div>
+            <div class="oqs-field"><label>Hora</label><input type="time" id="e-time" class="oqs-input"></div>
+            <div class="oqs-field"><label>Lugar</label><input id="e-place" class="oqs-input"></div>
+            <div class="oqs-field"><label>Responsables</label><input id="e-resp" class="oqs-input"></div>
+          </div>`, async () => {
+          const title = document.getElementById("e-title").value.trim();
+          if (!title) return false;
+          const item = { id: "e" + Date.now(), title, date: document.getElementById("e-date").value, time: document.getElementById("e-time").value, place: document.getElementById("e-place").value, responsible: document.getElementById("e-resp").value, gestion: activeGestion };
+          db.agenda.unshift(item);
+          logLocalAudit("Aviso Correo", `Para: Todas las oficinas • Evento agendado: ${title}`);
+          await sendPortalAction("oficina_create_ev", { item }, {
+            to: emailOf("Todas"),
+            subject: `[Oficina CD] Nuevo evento en Agenda: ${title}`,
+            text: `Se agendó "${title}" para el ${item.date} ${item.time} en ${item.place}.`
+          });
+          toast("Evento agregado a la Agenda.");
+        });
+      };
+
+      function loadCuaderno() {
+        const el = document.getElementById("cuaderno-text");
+        el.value = db.cuadernos[session.office] || "";
+        el.oninput = () => {
+          db.cuadernos[session.office] = el.value;
+          document.getElementById("cuaderno-status").textContent = "Cambios sin guardar…";
+        };
       }
 
-      document.getElementById("lf-save-btn")?.addEventListener("click", saveEntry);
-      document.getElementById("lf-reset-btn")?.addEventListener("click", resetBalanceForm);
-      searchEl?.addEventListener("input", renderLedger);
-      filterTipo?.addEventListener("change", renderLedger);
-      filterStatus?.addEventListener("change", renderLedger);
+      document.getElementById("btn-save-cuaderno").onclick = async () => {
+        const text = document.getElementById("cuaderno-text").value;
+        db.cuadernos[session.office] = text;
+        const ok = await sendPortalAction("oficina_save_cuaderno", { office: session.office, text });
+        document.getElementById("cuaderno-status").textContent = ok ? "Guardado en vivo ✓" : "Error al guardar";
+      };
 
-      function syncAllLive(force = false) {
-        if (document.hidden || editorBackdrop.classList.contains("open")) return;
-        fetchBalances(force);
-        fetchPageData(force);
+      function renderAuditoria() {
+        document.getElementById("admin-users-list").innerHTML = db.users.map(u => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#f8f9fa; border:1px solid var(--oasis-border); border-radius:8px; font-size:0.82rem;">
+            <div><strong>${esc(u.office)}</strong><br><span style="color:var(--oasis-muted);">${esc(u.email)}</span></div>
+            <span class="oqs-pill green">${esc(u.gestion)}</span>
+          </div>`).join("");
+        document.getElementById("audit-log").innerHTML = db.audit.length
+          ? db.audit.slice(0, 30).map(a => `
+            <div style="font-size:0.82rem; padding:8px 10px; background:#f8f9fa; border-left:3px solid var(--oasis-green); border-radius:6px;">
+              <strong>[${esc(a.type)}]</strong> ${esc(a.text)} <div style="font-size:0.72rem; color:var(--oasis-muted);">${esc(a.date)}</div>
+            </div>`).join("")
+          : `<p style="font-size:0.84rem; color:var(--oasis-muted);">Sin movimientos ni avisos registrados todavía.</p>`;
       }
 
-      window.addEventListener("oasis:session-change", () => { lastSignature = ""; fetchBalances(true); fetchPageData(true); });
-      document.addEventListener("visibilitychange", () => syncAllLive(false));
-      window.addEventListener("online", () => syncAllLive(false));
+      document.getElementById("btn-traspaso").onclick = async () => {
+        if (!session.admin) return toast("Solo el administrador designado puede ejecutar el traspaso.");
+        await sendPortalAction("oficina_traspaso", {}, {
+          to: emailOf("Todas"),
+          subject: "[Oficina CD] Traspaso de gestión",
+          text: "Se ejecutó el traspaso de gestión en Oficina CD."
+        });
+        toast("Solicitud de traspaso enviada a portal.js.");
+      };
 
-      fetchBalances(true);
-      fetchPageData(true);
-      setInterval(() => syncAllLive(false), POLL_INTERVAL_MS);
+      function renderAll() {
+        if (!session) return;
+        renderKPIs();
+        renderMensajes();
+        renderDirectivas();
+        renderPeticiones();
+        renderFirmas();
+        renderCaja();
+        renderAgenda();
+        renderAuditoria();
+      }
     })();
   </script>
 </body>
