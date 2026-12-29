@@ -377,6 +377,7 @@
         font-weight: 800;
         cursor: pointer;
         white-space: nowrap;
+        text-decoration: none;
         transition: all 0.18s ease;
         line-height: 1;
         flex-shrink: 0;
@@ -874,6 +875,7 @@
                 <li><a href="biblioteca-del-centro.html"><span class="oasis-dd-ico" aria-hidden="true">📚</span><span class="oasis-dd-text"><strong>Biblioteca del Centro</strong><small>Préstamo de material físico</small></span></a></li>
                 <li><a href="colectivos.html"><span class="oasis-dd-ico" aria-hidden="true">🚏</span><span class="oasis-dd-text"><strong>Colectivos</strong><small>Líneas hacia la FTA</small></span></a></li>
                 <li id="oh-nav-linktree" style="display:none;"><a href="links-redes.html"><span class="oasis-dd-ico" aria-hidden="true">🔗</span><span class="oasis-dd-text"><strong>Linktree</strong><small>Solo Presidencia y Sec. General</small></span></a></li>
+                <li id="oh-nav-oficina-cd" style="display:none;"><a href="oficina-cd.html"><span class="oasis-dd-ico" aria-hidden="true">🏢</span><span class="oasis-dd-text"><strong>Oficina CD</strong><small>Mensajes, directivas, caja y firmas</small></span></a></li>
               </ul>
             </li>
           </ul>
@@ -886,6 +888,10 @@
           <button type="button" class="oasis-icon-btn" id="oh-btn-a11y" aria-label="Opciones de accesibilidad y tamaño de texto" aria-expanded="false" aria-controls="oh-panel-a11y" title="Accesibilidad">
             <span aria-hidden="true">Aa</span>
           </button>
+          <a href="oficina-cd.html" class="oasis-cd-btn" id="oh-btn-oficina-cd" style="display:none;" title="Ir a Oficina CD">
+            <span aria-hidden="true">🏢</span>
+            <span class="cd-txt">Oficina CD</span>
+          </a>
           <button type="button" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-edit-page" style="display:none;" title="Editar esta página">
             <span aria-hidden="true">✏️</span>
             <span class="cd-txt">Editar</span>
@@ -1094,6 +1100,8 @@
   onScrollHeader();
 
   const editPageBtn = document.getElementById("oh-btn-edit-page");
+  const oficinaCdBtn = document.getElementById("oh-btn-oficina-cd");
+  const navOficinaCdItem = document.getElementById("oh-nav-oficina-cd");
   const navLinktreeItem = document.getElementById("oh-nav-linktree");
   const cdBtn = document.getElementById("oh-btn-cd");
   const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
@@ -1130,6 +1138,7 @@
       "feria-emprendedora": [window.OASIS_FERIA_PANEL, "oasis:open-feria-panel"],
       "calendario-2027": [window.OASIS_CAL_2027_EDITOR, "oasis:open-cal-2027-editor"],
       "links-redes": [window.OASIS_LINKS_REDES_EDITOR, "oasis:open-links-redes-editor"],
+      "oficina-cd": [window.OASIS_OFICINA_CD_EDITOR, "oasis:open-oficina-cd-editor"],
     };
 
     const slug = normalizePageSlug(window.location.pathname || "index.html");
@@ -1163,10 +1172,17 @@
   }
 
   function updateEditPageButton(session) {
-    if (!editPageBtn) return;
     const allowed = hasAnyCdSession(session);
-    editPageBtn.classList.toggle("is-allowed", allowed);
-    editPageBtn.style.display = allowed ? "inline-flex" : "none";
+    if (editPageBtn) {
+      editPageBtn.classList.toggle("is-allowed", allowed);
+      editPageBtn.style.display = allowed ? "inline-flex" : "none";
+    }
+    if (oficinaCdBtn) {
+      oficinaCdBtn.style.display = allowed ? "inline-flex" : "none";
+    }
+    if (navOficinaCdItem) {
+      navOficinaCdItem.style.display = allowed ? "" : "none";
+    }
     if (header) header.classList.toggle("has-edit-btn", allowed);
   }
 
