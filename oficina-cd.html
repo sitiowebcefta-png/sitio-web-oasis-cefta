@@ -991,6 +991,11 @@
         wrap.innerHTML = list.map(p => {
           const canSG = session.office === "Secretaría General" && p.status === "En Secretaría General" && !isReadOnly();
           const canPR = session.office === "Presidencia" && p.status === "Elevada a Presidencia" && !isReadOnly();
+          const canDelete = !isReadOnly() && (
+            session.office === "Presidencia" ||
+            session.office === "Secretaría General" ||
+            hasOffice(p.from)
+          );
           const cls = p.status === "Aprobada" ? "green" : p.status === "Rechazada" ? "red" : "amber";
           return `
             <div class="oqs-item-row ${p.status === "Aprobada" ? "green" : ""}">
@@ -1005,6 +1010,7 @@
               <div class="oqs-item-row-actions">
                 ${canSG ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__petAct('${esc(p.id)}','elevar')">Elevar</button><button class="oqs-btn oqs-btn-out-b oqs-btn-sm" onclick="window.__petAct('${esc(p.id)}','devolver')">Devolver</button>` : ""}
                 ${canPR ? `<button class="oqs-btn oqs-btn-green oqs-btn-sm" onclick="window.__petAct('${esc(p.id)}','aprobar')">Aprobar</button><button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__petAct('${esc(p.id)}','rechazar')">Rechazar</button>` : ""}
+                ${canDelete ? `<button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__petDelete('${esc(p.id)}')">Borrar</button>` : ""}
               </div>
             </div>`;
         }).join("") || `<div class="oqs-card"><p>Sin peticiones registradas.</p></div>`;
@@ -1026,6 +1032,16 @@
           subject: `[Oficina CD] ${subj}`,
           text: `Actualización sobre la petición "${p.title}". Estado: ${p.status}.`
         });
+      };
+
+      window.__petDelete = async (id) => {
+        const p = db.peticiones.find(x => x.id === id);
+        if (!p || !confirm(`¿Seguro que querés borrar la petición "${p.title}"?`)) return;
+        db.peticiones = db.peticiones.filter(x => x.id !== id);
+        logLocalAudit("Petición", `${session.office} borró la petición "${p.title}"`);
+        renderAll();
+        const ok = await sendPortalAction("oficina_delete_pet", { id });
+        if (ok) toast("Petición borrada.");
       };
 
       document.getElementById("btn-new-pet").onclick = () => {
