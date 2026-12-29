@@ -1,0 +1,603 @@
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa turístico interactivo de Córdoba — CEFTA O.A.S.I.S.</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    :root {
+      --oasis-burgundy: #7a0e19;
+      --oasis-burgundy-dark: #5c0912;
+      --oasis-green: #0d6355;
+      --oasis-bg: #f5f6f8;
+      --oasis-card: #ffffff;
+      --oasis-text: #1c1e21;
+      --oasis-muted: #525860;
+      --oasis-border: #e5e7eb;
+    }
+
+    body {
+      margin: 0;
+      background: var(--oasis-bg);
+      color: var(--oasis-text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    .oasis-map-page {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    .oasis-map-hero {
+      background: linear-gradient(135deg, var(--oasis-burgundy) 0%, var(--oasis-burgundy-dark) 62%, var(--oasis-green) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .oasis-map-hero h1 {
+      margin: 0 0 6px;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+    }
+
+    .oasis-map-hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 68ch;
+      font-size: 0.95rem;
+    }
+
+    .oasis-map-controls {
+      background: var(--oasis-card);
+      border: 1px solid var(--oasis-border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .oasis-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .oasis-chip {
+      border: 1px solid var(--oasis-border);
+      background: #f8f9fa;
+      color: var(--oasis-text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .oasis-chip.active {
+      background: var(--oasis-burgundy);
+      border-color: var(--oasis-burgundy);
+      color: #fff;
+    }
+
+    .oasis-mode-btn {
+      border: 1.5px solid var(--oasis-green);
+      background: #eaf4f2;
+      color: var(--oasis-green);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .oasis-mode-btn.is-active {
+      background: var(--oasis-green);
+      color: #fff;
+    }
+
+    .oasis-map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    #cordoba-map {
+      width: 100%;
+      height: 580px;
+      border-radius: 18px;
+      border: 1px solid var(--oasis-border);
+      box-shadow: 0 12px 28px rgba(17, 19, 24, 0.08);
+      background: #eef2f5;
+      z-index: 1;
+    }
+
+    .oasis-region-panel {
+      background: var(--oasis-card);
+      border: 1px solid var(--oasis-border);
+      border-top: 4px solid var(--oasis-burgundy);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(17, 19, 24, 0.06);
+      position: sticky;
+      top: 86px;
+    }
+
+    .oasis-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #eaf4f2;
+      color: var(--oasis-green);
+      margin-bottom: 10px;
+    }
+
+    .oasis-region-panel h2 {
+      margin: 0 0 8px;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.35rem;
+    }
+
+    .oasis-region-panel p {
+      margin: 0 0 14px;
+      color: var(--oasis-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .oasis-meta-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .oasis-meta-list li {
+      background: #f8f9fa;
+      border: 1px solid var(--oasis-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .oasis-panel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .oasis-btn-link {
+      text-decoration: none;
+      background: var(--oasis-burgundy);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .oasis-quiz-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fdf2f3;
+      border: 1px solid #f1c6cb;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .oasis-quiz-box.show {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .oasis-map-layout {
+        grid-template-columns: 1fr;
+      }
+      #cordoba-map {
+        height: 420px;
+      }
+      .oasis-region-panel {
+        position: static;
+      }
+    }
+  </style>
+
+
+  <div id="oasis-header-slot"></div>
+
+  <main class="oasis-map-page">
+    <section class="oasis-map-hero">
+      <div>
+        <h1>Mapa turístico interactivo de Córdoba</h1>
+        <p>Explorá las 12 áreas turísticas, atractivos, reservas y recursos de cursada para relevamientos y materias de la FTA.</p>
+      </div>
+      <div id="oasis-map-status" style="font-size:0.84rem; font-weight:700; opacity:0.92;">Cargando capas…</div>
+    </section>
+
+    <section class="oasis-map-controls" aria-label="Filtros y modo de estudio">
+      <div class="oasis-filter-group" id="oasis-filters">
+        <button type="button" class="oasis-chip active" data-axis="all">Todas</button>
+        <button type="button" class="oasis-chip" data-axis="naturaleza">Sierras y naturaleza</button>
+        <button type="button" class="oasis-chip" data-axis="cultural">Patrimonio y cultura</button>
+        <button type="button" class="oasis-chip" data-axis="humedales">Humedales y llanura</button>
+      </div>
+      <button type="button" class="oasis-mode-btn" id="oasis-quiz-toggle">Modo práctica / repaso</button>
+    </section>
+
+    <section class="oasis-map-layout">
+      <div id="cordoba-map" role="region" aria-label="Mapa interactivo de regiones turísticas de Córdoba"></div>
+
+      <aside class="oasis-region-panel" aria-live="polite">
+        <span class="oasis-badge" id="panel-axis">Región turística</span>
+        <h2 id="panel-title">Seleccioná una región</h2>
+        <p id="panel-desc">Tocá o hacé clic sobre cualquier polígono del mapa para ver localidades cabecera, áreas protegidas y enlaces útiles.</p>
+        <ul class="oasis-meta-list">
+          <li><strong>Localidades clave:</strong> <span id="panel-localities">—</span></li>
+          <li><strong>Áreas / atractivos:</strong> <span id="panel-highlights">—</span></li>
+          <li><strong>Perfil:</strong> <span id="panel-profile">—</span></li>
+        </ul>
+        <div class="oasis-panel-actions">
+          <a class="oasis-btn-link" id="panel-notes-link" href="portal-academico-y-apuntes.html">Ver apuntes vinculados</a>
+        </div>
+        <div class="oasis-quiz-box" id="oasis-quiz-box">
+          <strong>Modo repaso activo:</strong> hacé clic en un polígono para identificar la región.
+          <div id="oasis-quiz-feedback" style="margin-top:6px; font-weight:700;"></div>
+          <div id="oasis-quiz-score" style="margin-top:4px; font-size:0.8rem; opacity:0.85;">Aciertos: 0 · Intentos: 0</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="oasis-footer-slot"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      const REGIONES_META = {
+        "capital": {
+          name: "Área Capital",
+          axis: "cultural",
+          axisLabel: "Patrimonio y cultura",
+          color: "#f9a825",
+          localities: "Ciudad de Córdoba",
+          highlights: "Manzana Jesuítica, Cabildo, Parque Sarmiento, Reserva San Martín",
+          profile: "Urbano, cultural, congresos y gastronomía",
+          notesHref: "portal-academico-y-apuntes.html?region=capital"
+        },
+        "punilla": {
+          name: "Área Punilla",
+          axis: "naturaleza",
+          axisLabel: "Sierras y naturaleza",
+          color: "#263238",
+          localities: "Villa Carlos Paz, Cosquín, La Falda, Capilla del Monte",
+          highlights: "Cerro Uritorco, Dique San Roque, senderismo y folklore",
+          profile: "Masivo, familiar, aventura y eventos",
+          notesHref: "portal-academico-y-apuntes.html?region=punilla"
+        },
+        "sierras-chicas": {
+          name: "Área Sierras Chicas",
+          axis: "naturaleza",
+          axisLabel: "Sierras y naturaleza",
+          color: "#a52714",
+          localities: "Unquillo, Río Ceballos, Salsipuedes, Agua de Oro",
+          highlights: "Reserva Hídrica La Quebrada, circuitos culturales y arroyos",
+          profile: "Escapada de cercanía, naturaleza y patrimonio",
+          notesHref: "portal-academico-y-apuntes.html?region=sierras-chicas"
+        },
+        "paravachasca": {
+          name: "Área Paravachasca",
+          axis: "naturaleza",
+          axisLabel: "Sierras y naturaleza",
+          color: "#097138",
+          localities: "Alta Gracia, Anisacate, Villa Parque Santa Ana",
+          highlights: "Estancia Jesuítica de Alta Gracia, Museo del Che, arroyos",
+          profile: "Histórico-cultural, serrano y familiar",
+          notesHref: "portal-academico-y-apuntes.html?region=paravachasca"
+        },
+        "traslasierras": {
+          name: "Área Traslasierras",
+          axis: "naturaleza",
+          axisLabel: "Sierras y naturaleza",
+          color: "#1a237e",
+          localities: "Mina Clavero, Villa Cura Brochero, Nono",
+          highlights: "Parque Nacional Quebrada del Condorito, ríos serranos, turismo religioso",
+          profile: "Naturaleza, bienestar y rural",
+          notesHref: "portal-academico-y-apuntes.html?region=traslasierra"
+        },
+        "calamuchita": {
+          name: "Área Calamuchita",
+          axis: "naturaleza",
+          axisLabel: "Sierras y naturaleza",
+          color: "#eda29b",
+          localities: "Villa General Belgrano, Santa Rosa, Embalse",
+          highlights: "Embalse Río Tercero, Cerro Champaquí, circuitos centroeuropeos",
+          profile: "Lagunas, montaña y gastronomía",
+          notesHref: "portal-academico-y-apuntes.html?region=calamuchita"
+        },
+        "sierras-del-sur": {
+          name: "Área Sierras del Sur",
+          axis: "naturaleza",
+          axisLabel: "Sierras y naturaleza",
+          color: "#ffea00",
+          localities: "Río Cuarto, Achiras, Alpa Corral",
+          highlights: "Sierras de Comechingones sur, circuitos de río y descanso",
+          profile: "Serra-regional, descanso y naturaleza",
+          notesHref: "portal-academico-y-apuntes.html?region=sierras-del-sur"
+        },
+        "ansenuza": {
+          name: "Área Mar de Ansenuza",
+          axis: "humedales",
+          axisLabel: "Humedales y llanura",
+          color: "#e65100",
+          localities: "Miramar de Ansenuza, Balnearia",
+          highlights: "Parque Nacional Ansenuza, avistaje de flamencos, laguna salada",
+          profile: "Ecoturismo, observación de aves y sol y playa",
+          notesHref: "portal-academico-y-apuntes.html?region=ansenuza"
+        },
+        "lagunas-y-fortines": {
+          name: "Área Lagunas y Fortines",
+          axis: "humedales",
+          axisLabel: "Humedales y llanura",
+          color: "#9c27b0",
+          localities: "Laboulaye, Arias, General Roca",
+          highlights: "Humedales del sur, memoria de frontera y turismo rural",
+          profile: "Rural, histórico y avistaje",
+          notesHref: "portal-academico-y-apuntes.html?region=lagunas-y-fortines"
+        },
+        "pampa-agropecuaria": {
+          name: "Área Pampa Agropecuaria",
+          axis: "humedales",
+          axisLabel: "Humedales y llanura",
+          color: "#b2ebf2",
+          localities: "Bell Ville, Marcos Juárez, Villa María",
+          highlights: "Turismo de estancias, producción agroindustrial y ríos de llanura",
+          profile: "Productivo, rural y de paso",
+          notesHref: "portal-academico-y-apuntes.html?region=pampa-agropecuaria"
+        },
+        "norte": {
+          name: "Área Norte",
+          axis: "cultural",
+          axisLabel: "Patrimonio y cultura",
+          color: "#ff5252",
+          localities: "Villa del Totoral, Cerro Colorado, Deán Funes",
+          highlights: "Reserva Cultural y Natural Cerro Colorado, postas del Camino Real",
+          profile: "Histórico, arqueológico y rural",
+          notesHref: "portal-academico-y-apuntes.html?region=norte"
+        },
+        "noroeste": {
+          name: "Área Noroeste",
+          axis: "cultural",
+          axisLabel: "Patrimonio y cultura",
+          color: "#817717",
+          localities: "Cruz del Eje, Villa de Soto, San Marcos Sierras",
+          highlights: "Dique Cruz del Eje, monte nativo, artesanías y senderos",
+          profile: "Cultural, monte seco y alternativo",
+          notesHref: "portal-academico-y-apuntes.html?region=noroeste"
+        }
+      };
+
+      const NAME_TO_ID = {
+        "area capital": "capital",
+        "area punilla": "punilla",
+        "area sierras chicas": "sierras-chicas",
+        "area paravachasca": "paravachasca",
+        "area traslasierras": "traslasierra",
+        "area calamuchita": "calamuchita",
+        "area sierras del sur": "sierras-del-sur",
+        "area mar de ansenuza": "ansenuza",
+        "area lagunas y fortines": "lagunas-y-fortines",
+        "area pampa agropecuaria": "pampa-agropecuaria",
+        "area norte": "norte",
+        "area noroeste": "noroeste"
+      };
+
+      function resolveRegionId(props) {
+        if (!props) return null;
+        if (props.id && REGIONES_META[props.id]) return props.id;
+        if (props.name) {
+          const clean = String(props.name)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+          if (NAME_TO_ID[clean]) return NAME_TO_ID[clean];
+        }
+        return null;
+      }
+
+      const FALLBACK_GEOJSON = {
+        type: "FeatureCollection",
+        features: [
+          { type: "Feature", properties: { id: "capital" }, geometry: { type: "Polygon", coordinates: [[[-64.31, -31.31], [-64.06, -31.31], [-64.06, -31.53], [-64.31, -31.53], [-64.31, -31.31]]] } },
+          { type: "Feature", properties: { id: "punilla" }, geometry: { type: "Polygon", coordinates: [[[-64.92, -30.78], [-64.42, -30.78], [-64.42, -31.52], [-64.92, -31.52], [-64.92, -30.78]]] } },
+          { type: "Feature", properties: { id: "sierras-chicas" }, geometry: { type: "Polygon", coordinates: [[[-64.42, -30.86], [-64.05, -30.86], [-64.05, -31.28], [-64.42, -31.28], [-64.42, -30.86]]] } },
+          { type: "Feature", properties: { id: "paravachasca" }, geometry: { type: "Polygon", coordinates: [[[-64.58, -31.53], [-64.15, -31.53], [-64.15, -31.88], [-64.58, -31.88], [-64.58, -31.53]]] } },
+          { type: "Feature", properties: { id: "traslasierra" }, geometry: { type: "Polygon", coordinates: [[[-65.45, -31.25], [-64.92, -31.25], [-64.92, -32.25], [-65.45, -32.25], [-65.45, -31.25]]] } },
+          { type: "Feature", properties: { id: "calamuchita" }, geometry: { type: "Polygon", coordinates: [[[-64.92, -31.65], [-64.25, -31.65], [-64.25, -32.55], [-64.92, -32.55], [-64.92, -31.65]]] } },
+          { type: "Feature", properties: { id: "sierras-del-sur" }, geometry: { type: "Polygon", coordinates: [[[-65.10, -32.55], [-63.70, -32.55], [-63.70, -33.60], [-65.10, -33.60], [-65.10, -32.55]]] } },
+          { type: "Feature", properties: { id: "ansenuza" }, geometry: { type: "Polygon", coordinates: [[[-63.35, -30.35], [-62.05, -30.35], [-62.05, -31.25], [-63.35, -31.25], [-63.35, -30.35]]] } },
+          { type: "Feature", properties: { id: "lagunas-y-fortines" }, geometry: { type: "Polygon", coordinates: [[[-64.95, -33.60], [-62.70, -33.60], [-62.70, -34.95], [-64.95, -34.95], [-64.95, -33.60]]] } },
+          { type: "Feature", properties: { id: "pampa-agropecuaria" }, geometry: { type: "Polygon", coordinates: [[[-63.70, -31.65], [-62.05, -31.65], [-62.05, -33.60], [-63.70, -33.60], [-63.70, -31.65]]] } },
+          { type: "Feature", properties: { id: "norte" }, geometry: { type: "Polygon", coordinates: [[[-64.95, -29.60], [-63.45, -29.60], [-63.45, -30.65], [-64.95, -30.65], [-64.95, -29.60]]] } },
+          { type: "Feature", properties: { id: "noroeste" }, geometry: { type: "Polygon", coordinates: [[[-65.75, -29.75], [-64.95, -29.75], [-64.95, -31.25], [-65.75, -31.25], [-65.75, -29.75]]] } }
+        ]
+      };
+
+      const map = L.map("cordoba-map", { scrollWheelZoom: false }).setView([-31.42, -64.18], 7);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 16,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(map);
+
+      let geoLayer = null;
+      let activeAxis = "all";
+      let quizMode = false;
+      let quizTargetId = null;
+      let quizHits = 0;
+      let quizAttempts = 0;
+      let selectedLayer = null;
+
+      const statusEl = document.getElementById("oasis-map-status");
+      const quizBox = document.getElementById("oasis-quiz-box");
+      const quizFeedback = document.getElementById("oasis-quiz-feedback");
+      const quizScore = document.getElementById("oasis-quiz-score");
+
+      function getFeatureStyle(feature, isSelected) {
+        const id = resolveRegionId(feature && feature.properties);
+        const meta = REGIONES_META[id] || { color: "#7a0e19", axis: "cultural" };
+        const dimmed = activeAxis !== "all" && meta.axis !== activeAxis;
+        const fillColor = (feature && feature.properties && feature.properties.fill) || meta.color;
+
+        return {
+          color: isSelected ? "#111318" : "#ffffff",
+          weight: isSelected ? 4 : 2,
+          fillColor,
+          fillOpacity: dimmed ? 0.14 : (isSelected ? 0.88 : 0.58)
+        };
+      }
+
+      function applyStylesToAll() {
+        if (!geoLayer) return;
+        geoLayer.eachLayer((layer) => {
+          const isSelected = layer === selectedLayer;
+          layer.setStyle(getFeatureStyle(layer.feature, isSelected));
+          const id = resolveRegionId(layer.feature && layer.feature.properties);
+          const meta = REGIONES_META[id];
+          if (meta) {
+            layer.setTooltipContent(quizMode ? "Área de Córdoba (repaso)" : meta.name);
+          }
+        });
+      }
+
+      function renderPanel(id) {
+        const meta = REGIONES_META[id];
+        if (!meta) return;
+        document.getElementById("panel-axis").textContent = quizMode ? "Modo repaso" : meta.axisLabel;
+        document.getElementById("panel-title").textContent = quizMode ? "¿Qué área es esta?" : meta.name;
+        document.getElementById("panel-desc").textContent = quizMode
+          ? "Revisá sus características o desactivá el modo práctica para ver el nombre."
+          : `Área turística de Córdoba con perfil ${meta.profile.toLowerCase()}.`;
+        document.getElementById("panel-localities").textContent = quizMode ? "Oculto en repaso" : meta.localities;
+        document.getElementById("panel-highlights").textContent = meta.highlights;
+        document.getElementById("panel-profile").textContent = meta.profile;
+        document.getElementById("panel-notes-link").href = meta.notesHref;
+      }
+
+      function updateQuizScore() {
+        quizScore.textContent = `Aciertos: ${quizHits} · Intentos: ${quizAttempts}`;
+      }
+
+      function pickQuizTarget() {
+        const ids = Object.keys(REGIONES_META);
+        quizTargetId = ids[Math.floor(Math.random() * ids.length)];
+        quizFeedback.textContent = `Encontrá en el mapa: ${REGIONES_META[quizTargetId].name}`;
+      }
+
+      function buildLayer(data) {
+        if (geoLayer) map.removeLayer(geoLayer);
+        selectedLayer = null;
+
+        geoLayer = L.geoJSON(data, {
+          style: (feature) => getFeatureStyle(feature, false),
+          onEachFeature: (feature, layer) => {
+            const id = resolveRegionId(feature && feature.properties);
+            const meta = REGIONES_META[id];
+            if (!meta) return;
+
+            layer.bindTooltip(quizMode ? "Área de Córdoba (repaso)" : meta.name, { sticky: true });
+            layer.on({
+              mouseover: () => {
+                if (layer !== selectedLayer) {
+                  layer.setStyle({ weight: 3, fillOpacity: 0.82 });
+                }
+              },
+              mouseout: () => {
+                if (layer !== selectedLayer) {
+                  layer.setStyle(getFeatureStyle(feature, false));
+                }
+              },
+              click: () => {
+                selectedLayer = layer;
+                applyStylesToAll();
+
+                if (quizMode) {
+                  quizAttempts += 1;
+                  if (id === quizTargetId) {
+                    quizHits += 1;
+                    quizFeedback.textContent = `¡Correcto! Era ${meta.name}.`;
+                    setTimeout(pickQuizTarget, 1100);
+                  } else {
+                    quizFeedback.textContent = `Tocaste ${meta.name}. Seguí buscando ${REGIONES_META[quizTargetId].name}.`;
+                  }
+                  updateQuizScore();
+                }
+                renderPanel(id);
+              }
+            });
+          }
+        }).addTo(map);
+
+        if (geoLayer.getBounds().isValid()) {
+          map.fitBounds(geoLayer.getBounds().pad(0.08));
+        }
+      }
+
+      fetch("data/regiones-cordoba.geojson")
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .then((data) => {
+          buildLayer(data);
+          statusEl.textContent = "GeoJSON oficial cargado";
+        })
+        .catch(() => {
+          buildLayer(FALLBACK_GEOJSON);
+          statusEl.textContent = "Base esquemática activa (12 áreas)";
+        });
+
+      document.querySelectorAll("#oasis-filters .oasis-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#oasis-filters .oasis-chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeAxis = btn.dataset.axis;
+          applyStylesToAll();
+        });
+      });
+
+      const quizToggle = document.getElementById("oasis-quiz-toggle");
+      quizToggle.addEventListener("click", () => {
+        quizMode = !quizMode;
+        quizToggle.classList.toggle("is-active", quizMode);
+        quizBox.classList.toggle("show", quizMode);
+        if (quizMode) {
+          quizHits = 0;
+          quizAttempts = 0;
+          updateQuizScore();
+          pickQuizTarget();
+        } else {
+          quizFeedback.textContent = "";
+          if (selectedLayer) {
+            const id = resolveRegionId(selectedLayer.feature && selectedLayer.feature.properties);
+            renderPanel(id);
+          }
+        }
+        applyStylesToAll();
+      });
+    })();
+  </script>
