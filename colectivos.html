@@ -4,6 +4,10 @@
     --burgundy: #7a0e19;
     --burgundy-dark: #5c0912;
     --emerald: #0d6355;
+    --emerald-dark: #094a3f;
+    --blue: #1d4ed8;
+    --indigo: #4338ca;
+    --amber: #b45309;
     --bg: #f7f7f8;
     --surface: #ffffff;
     --border: #e3e5e9;
@@ -62,10 +66,36 @@
   .oasis-pill.outline { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
   .oasis-pill.outline:hover { background: rgba(255,255,255,0.24); transform: translateY(-2px); }
 
+  .oasis-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; border-radius: 10px; font-size: 0.88rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+  .oasis-btn.emerald { background: var(--emerald); color: #fff; }
+  .oasis-btn.emerald:hover { background: var(--emerald-dark); }
+  .oasis-btn.blue { background: var(--blue); color: #fff; }
+  .oasis-btn.blue:hover { background: #1e40af; }
+  .oasis-btn.indigo { background: var(--indigo); color: #fff; }
+  .oasis-btn.indigo:hover { background: #3730a3; }
+  .oasis-btn.amber { background: #d97706; color: #fff; }
+  .oasis-btn.amber:hover { background: var(--amber); }
+
   .oasis-bus-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
   .oasis-bus-wave svg { display: block; width: 100%; height: 68px; }
 
   .oasis-bus-main { max-width: 1220px; margin: 0 auto; padding: 24px 24px 72px; text-align: left; }
+
+  /* BARRA EN VIVO */
+  .bus-live-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 18px; font-size: 0.82rem; font-weight: 700;
+  }
+  .bus-live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); display: inline-block; margin-right: 6px;
+  }
 
   /* BARRA DE FILTROS */
   .oasis-toolbar {
@@ -151,52 +181,79 @@
 
   /* MODAL EDITOR FLOTANTE (101 Y 102) */
   .bus-ed-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .bus-ed-backdrop.open { display: flex; }
   .bus-ed-modal {
-    width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
-    color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+    width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--text); border-radius: 20px; border-top: 6px solid var(--burgundy);
     padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
   .bus-ed-close {
-    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid #991b1b; background: #fee2e2; color: #991b1b; font-size: 1.2rem; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
-  .bus-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .bus-ed-close:hover { background: #dc2626; color: #fff; }
+  .bus-ed-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding-right: 48px; margin-bottom: 8px;
+  }
   .bus-ed-tag {
-    display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
-    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-    border-radius: 999px; margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px; background: var(--burgundy); color: #fff;
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 999px;
   }
-  .bus-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .bus-ed-sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; border: 1px solid #93c5fd;
+    color: #1e3a8a; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  }
+  .bus-ed-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px;
+  }
   .bus-ed-tab {
-    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 10px 14px; border-radius: 12px; border: 1.5px solid transparent;
+    font-size: 0.85rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
   }
-  .bus-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-  .bus-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .bus-ed-tab[data-edtab="hero"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .bus-ed-tab[data-edtab="hero"].active { background: #b45309; color: #fff; border-color: #92400e; }
+  .bus-ed-tab[data-edtab="lineas"] { background: #dbeafe; color: #1e40af; border-color: #3b82f6; }
+  .bus-ed-tab[data-edtab="lineas"].active { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
+  .bus-ed-tab[data-edtab="mapa"] { background: #d1fae5; color: #065f46; border-color: #10b981; }
+  .bus-ed-tab[data-edtab="mapa"].active { background: #0d6355; color: #fff; border-color: #064e3b; }
+
+  .bus-ed-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  }
   .bus-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .bus-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
   .bus-ed-field label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .bus-ed-input, .bus-ed-select, .bus-ed-textarea {
     width: 100%; min-height: 40px; padding: 8px 11px; border-radius: 10px;
-    border: 1px solid #d1d5db; font-family: inherit; font-size: 0.88rem; color: var(--text); background: #fff;
+    border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.88rem; color: var(--text); background: #fff;
   }
   .bus-ed-textarea { min-height: 70px; resize: vertical; }
   .bus-ed-item {
-    border: 1px solid #e2e4e8; border-radius: 12px; padding: 14px; background: #f8fafc; margin-bottom: 10px;
+    border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; background: #ffffff; margin-bottom: 10px;
   }
   .bus-ed-mini-btn {
-    padding: 7px 12px; border-radius: 9px; border: 1px solid #cbd5e1; background: #fff;
-    color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 8px 12px; border-radius: 9px; border: 0; background: #1e293b;
+    color: #fff; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
-  .bus-ed-mini-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
-  .bus-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
-  .bus-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+  .bus-ed-mini-btn.green { background: var(--emerald); color: #fff; }
+  .bus-ed-mini-btn.green:hover { background: var(--emerald-dark); }
+  .bus-ed-mini-btn.danger { background: #b91c1c; color: #fff; }
+  .bus-ed-mini-btn.danger:hover { background: #991b1b; }
+  .bus-ed-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
+  }
+  .bus-ed-msg {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    font-size: 0.86rem; font-weight: 700; min-height: 20px;
+  }
 
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
     background: #0d6355 !important; border: 1.5px solid #094a40 !important;
@@ -205,7 +262,7 @@
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
   @media (max-width: 720px) {
-    .oasis-lines-grid, .bus-ed-row2 { grid-template-columns: 1fr; }
+    .oasis-lines-grid, .bus-ed-row2, .bus-ed-tabs { grid-template-columns: 1fr; }
     .oasis-iframe-wrap { height: 350px; }
   }
 </style>
@@ -233,6 +290,11 @@
   </div>
 
   <section class="oasis-bus-main">
+    <div class="bus-live-strip" id="bus-live-strip">
+      <div><span class="bus-live-dot"></span><strong id="bus-live-status">Sincronizado en vivo con el portal</strong></div>
+      <div id="bus-live-meta">v0 • Esperando actualización</div>
+    </div>
+
     <div class="oasis-toolbar">
       <h2 class="oasis-sec-heading">Líneas y puntos de bajada</h2>
       <div class="oasis-filters" id="oasis-bus-filters">
@@ -250,7 +312,7 @@
         <strong id="oasis-bus-helper-title">Detalle de línea seleccionada</strong>
         <span id="oasis-bus-helper-text"></span>
       </div>
-      <button type="button" class="oasis-pill outline" style="color:var(--text);border-color:var(--border);" id="oasis-copy-addr">Copiar dirección FTA</button>
+      <button type="button" class="oasis-btn amber" style="border-radius:999px;" id="oasis-copy-addr">Copiar dirección FTA</button>
     </div>
 
     <div class="oasis-tb-banner">
@@ -283,20 +345,21 @@
 <div class="bus-ed-backdrop" id="bus-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="bus-ed-heading">
   <div class="bus-ed-modal">
     <button type="button" class="bus-ed-close" id="bus-ed-close" aria-label="Cerrar editor">×</button>
-    <span class="bus-ed-tag">Presidencia &amp; Sec. General</span>
-    <h3 id="bus-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Colectivos hacia la FTA</h3>
+    <div class="bus-ed-top">
+      <div>
+        <span class="bus-ed-tag">Presidencia &amp; Sec. General • Live Portal</span>
+        <h3 id="bus-ed-heading" style="margin:6px 0 0; font-size:1.3rem; font-weight:800;">Editor — Colectivos hacia la FTA</h3>
+      </div>
+      <span class="bus-ed-sync-pill" id="bus-ed-sync-pill">Sync v0</span>
+    </div>
 
     <div class="bus-ed-tabs" id="bus-ed-tabs">
-      <button type="button" class="bus-ed-tab active" data-edtab="lineas">Líneas de colectivo</button>
-      <button type="button" class="bus-ed-tab green" data-edtab="general">Hero, Tu Bondi y mapa</button>
+      <button type="button" class="bus-ed-tab" data-edtab="hero">1. Hero y Tu Bondi</button>
+      <button type="button" class="bus-ed-tab active" data-edtab="lineas">2. Líneas de colectivo</button>
+      <button type="button" class="bus-ed-tab" data-edtab="mapa">3. Mapa y Dirección</button>
     </div>
 
-    <div id="bus-ed-pane-lineas">
-      <div id="bus-ed-list"></div>
-      <button type="button" class="bus-ed-mini-btn" id="bus-add-btn" style="margin-bottom:8px;">+ Agregar línea</button>
-    </div>
-
-    <div id="bus-ed-pane-general" style="display:none;">
+    <div id="bus-ed-pane-hero" class="bus-ed-box" style="display:none;">
       <div class="bus-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text" class="bus-ed-input"></div>
       <div class="bus-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text" class="bus-ed-input"></div>
       <div class="bus-ed-field"><label for="ed-lead">Descripción del hero (admite &lt;strong&gt;)</label><textarea id="ed-lead" class="bus-ed-textarea"></textarea></div>
@@ -304,17 +367,36 @@
         <div class="bus-ed-field"><label for="ed-hero-tb">URL botón Tu Bondi (hero)</label><input id="ed-hero-tb" type="url" class="bus-ed-input"></div>
         <div class="bus-ed-field"><label for="ed-banner-tb">URL botón Tu Bondi (banner)</label><input id="ed-banner-tb" type="url" class="bus-ed-input"></div>
       </div>
-      <div class="bus-ed-field"><label for="ed-address">Dirección FTA (botón copiar)</label><input id="ed-address" type="text" class="bus-ed-input"></div>
       <div class="bus-ed-field"><label for="ed-tb-title">Título banner Tu Bondi</label><input id="ed-tb-title" type="text" class="bus-ed-input"></div>
       <div class="bus-ed-field"><label for="ed-tb-desc">Texto banner Tu Bondi</label><textarea id="ed-tb-desc" class="bus-ed-textarea"></textarea></div>
-      <div class="bus-ed-field"><label for="ed-map-caption">Epígrafe del mapa</label><input id="ed-map-caption" type="text" class="bus-ed-input"></div>
-      <div class="bus-ed-field"><label for="ed-map-src">URL embed del mapa (Google Maps)</label><input id="ed-map-src" type="url" class="bus-ed-input"></div>
+      <div class="bus-ed-actions">
+        <button type="button" class="oasis-btn amber" id="bus-save-hero">Publicar Hero en vivo</button>
+        <button type="button" class="oasis-btn blue" id="bus-reload-hero">Actualizar desde nube</button>
+      </div>
     </div>
 
-    <div class="bus-ed-actions">
-      <button type="button" class="oasis-pill solid" style="background:var(--emerald);color:#fff;" id="bus-save-btn">Guardar cambios en Redis</button>
+    <div id="bus-ed-pane-lineas" class="bus-ed-box">
+      <div id="bus-ed-list"></div>
+      <div style="margin-bottom:8px;">
+        <button type="button" class="bus-ed-mini-btn green" id="bus-add-btn">+ Agregar línea</button>
+      </div>
+      <div class="bus-ed-actions">
+        <button type="button" class="oasis-btn blue" id="bus-save-lineas">Publicar líneas en vivo</button>
+        <button type="button" class="oasis-btn indigo" id="bus-reload-lineas">Actualizar desde nube</button>
+      </div>
     </div>
-    <div class="bus-ed-msg" id="bus-ed-msg" role="status" aria-live="polite"></div>
+
+    <div id="bus-ed-pane-mapa" class="bus-ed-box" style="display:none;">
+      <div class="bus-ed-field"><label for="ed-address">Dirección FTA (botón copiar)</label><input id="ed-address" type="text" class="bus-ed-input"></div>
+      <div class="bus-ed-field"><label for="ed-map-caption">Epígrafe del mapa</label><input id="ed-map-caption" type="text" class="bus-ed-input"></div>
+      <div class="bus-ed-field"><label for="ed-map-src">URL embed del mapa (Google Maps)</label><input id="ed-map-src" type="url" class="bus-ed-input"></div>
+      <div class="bus-ed-actions">
+        <button type="button" class="oasis-btn emerald" id="bus-save-mapa">Publicar Mapa en vivo</button>
+        <button type="button" class="oasis-btn indigo" id="bus-reload-mapa">Actualizar desde nube</button>
+      </div>
+    </div>
+
+    <div class="bus-ed-msg" id="bus-ed-msg" role="status" aria-live="polite">Listo para sincronizar con el portal.</div>
   </div>
 </div>
 
@@ -322,9 +404,12 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
+    const SYNC_CHANNEL_NAME = "oasis-colectivos-live-sync";
+    const POLL_MS = 12000;
     const TAG_CLASSES = ["tag-direct", "tag-montecito", "tag-check"];
 
     const DEFAULT_META = {
+      version: 0,
       badge: "OASIS • Transporte urbano FTA",
       title: "Colectivos hacia la FTA",
       lead: "Consultá qué líneas te dejan en el <strong>Montecito</strong> y cuál llega también a la <strong>entrada de la facultad</strong> (Av. Cárcano 3590), con seguimiento en vivo de Tu Bondi.",
@@ -334,7 +419,9 @@
       tbTitle: "Seguimiento en tiempo real (Tu Bondi)",
       tbDesc: "Por restricciones de seguridad de la plataforma municipal, el radar en vivo no se puede incrustar dentro de otros sitios. Abrilo en una pestaña nueva para ver frecuencias y demoras.",
       mapCaption: "Campus Norte (UPC) — Av. Ramón J. Cárcano 3590, Córdoba Capital",
-      mapSrc: "https://maps.google.com/maps?q=Facultad%20de%20Turismo%20y%20Ambiente%20UPC%20Ramon%20Carcano%203590%20Cordoba%20Capital%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed"
+      mapSrc: "https://maps.google.com/maps?q=Facultad%20de%20Turismo%20y%20Ambiente%20UPC%20Ramon%20Carcano%203590%20Cordoba%20Capital%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed",
+      updatedBy: null,
+      updatedAt: null
     };
 
     const DEFAULT_LINES = [
@@ -374,6 +461,9 @@
     let lines = DEFAULT_LINES.map(x => ({ ...x }));
     let selectedIndex = 1;
     let activeFilter = "all";
+    let lastSyncedVersion = -1;
+    let lastSyncedUpdatedAt = "";
+    let syncChannel = null;
 
     const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const safeUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "#";
@@ -381,6 +471,22 @@
     const grid = document.getElementById("oasis-bus-grid");
     const helperText = document.getElementById("oasis-bus-helper-text");
     const filterBtns = [...document.querySelectorAll("#oasis-bus-filters .oasis-filter-btn")];
+
+    function formatDateAr(iso) {
+      if (!iso) return "sin fecha";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function updateLiveStrip(stateText = "Sincronizado en vivo con el portal") {
+      const v = Number(meta.version) || 0;
+      const by = meta.updatedBy ? ` • ${meta.updatedBy}` : "";
+      const at = meta.updatedAt ? ` • ${formatDateAr(meta.updatedAt)}` : "";
+      document.getElementById("bus-live-status").textContent = stateText;
+      document.getElementById("bus-live-meta").textContent = `v${v}${by}${at}`;
+      document.getElementById("bus-ed-sync-pill").textContent = `Sync v${v}`;
+    }
 
     function applyMeta() {
       document.getElementById("bus-badge").textContent = meta.badge || "";
@@ -452,19 +558,6 @@
       });
     });
 
-    // Carga remota Redis
-    fetch(`${API_URL}?module=colectivos&_ts=${Date.now()}`, { cache: "no-store" })
-      .then(r => r.json())
-      .then(j => {
-        if (j && j.ok && j.data && typeof j.data === "object") {
-          if (j.data.meta) meta = { ...meta, ...j.data.meta };
-          if (Array.isArray(j.data.lines)) lines = j.data.lines;
-          applyMeta();
-          renderLines();
-        }
-      })
-      .catch(() => {});
-
     // --- EDITOR FLOTANTE (101 Y 102) ---
     const edBackdrop = document.getElementById("bus-editor-backdrop");
     const edList = document.getElementById("bus-ed-list");
@@ -479,8 +572,22 @@
 
     function setTab(tab) {
       document.querySelectorAll("#bus-ed-tabs .bus-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
-      document.getElementById("bus-ed-pane-lineas").style.display = tab === "lineas" ? "block" : "none";
-      document.getElementById("bus-ed-pane-general").style.display = tab === "general" ? "block" : "none";
+      ["hero", "lineas", "mapa"].forEach(k => {
+        document.getElementById(`bus-ed-pane-${k}`).style.display = tab === k ? "block" : "none";
+      });
+    }
+
+    function fillEditorInputs() {
+      document.getElementById("ed-badge").value = meta.badge || "";
+      document.getElementById("ed-title").value = meta.title || "";
+      document.getElementById("ed-lead").value = meta.lead || "";
+      document.getElementById("ed-hero-tb").value = meta.heroTbUrl || "";
+      document.getElementById("ed-banner-tb").value = meta.bannerTbUrl || "";
+      document.getElementById("ed-address").value = meta.address || "";
+      document.getElementById("ed-tb-title").value = meta.tbTitle || "";
+      document.getElementById("ed-tb-desc").value = meta.tbDesc || "";
+      document.getElementById("ed-map-caption").value = meta.mapCaption || "";
+      document.getElementById("ed-map-src").value = meta.mapSrc || "";
     }
 
     function renderLinesEditor() {
@@ -535,26 +642,123 @@
       });
     }
 
-    function openEditor() {
+    function applyServerData(json, forceRender = false) {
+      const data = json?.data;
+      if (!data || typeof data !== "object") return false;
+
+      const ver = Number(json.version ?? data?.meta?.version ?? 0);
+      const upd = String(json.updatedAt ?? data?.meta?.updatedAt ?? "");
+      const changed = forceRender || ver !== lastSyncedVersion || upd !== lastSyncedUpdatedAt;
+      if (!changed) return false;
+
+      if (data.meta && typeof data.meta === "object") {
+        meta = { ...meta, ...data.meta, version: ver, updatedAt: upd || meta.updatedAt };
+      } else {
+        meta.version = ver;
+        meta.updatedAt = upd || meta.updatedAt;
+      }
+      if (Array.isArray(data.lines)) lines = data.lines;
+
+      lastSyncedVersion = ver;
+      lastSyncedUpdatedAt = upd;
+      applyMeta();
+      renderLines();
+      updateLiveStrip("En vivo • Sincronizado con portal");
+      if (edBackdrop.classList.contains("open")) {
+        fillEditorInputs();
+        renderLinesEditor();
+      }
+      return true;
+    }
+
+    async function loadColectivos(forceRender = false) {
+      try {
+        const res = await fetch(`${API_URL}?module=colectivos&_ts=${Date.now()}`, { cache: "no-store" });
+        const j = await res.json();
+        if (res.ok && j && j.ok) applyServerData(j, forceRender);
+      } catch (_) {
+        updateLiveStrip("Reconectando con portal...");
+      }
+    }
+
+    function notifyLivePortalChange() {
+      const detail = {
+        module: "colectivos",
+        version: meta.version,
+        updatedAt: meta.updatedAt,
+        updatedBy: meta.updatedBy
+      };
+      window.dispatchEvent(new CustomEvent("oasis:portal-live-update", { detail }));
+      if (syncChannel) {
+        try { syncChannel.postMessage(detail); } catch (_) {}
+      }
+    }
+
+    function openEditor(tab = "lineas") {
       const auth = getAuth();
       if (!auth.ok) {
         if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
         return;
       }
-      edMsg.textContent = "";
-      document.getElementById("ed-badge").value = meta.badge || "";
-      document.getElementById("ed-title").value = meta.title || "";
-      document.getElementById("ed-lead").value = meta.lead || "";
-      document.getElementById("ed-hero-tb").value = meta.heroTbUrl || "";
-      document.getElementById("ed-banner-tb").value = meta.bannerTbUrl || "";
-      document.getElementById("ed-address").value = meta.address || "";
-      document.getElementById("ed-tb-title").value = meta.tbTitle || "";
-      document.getElementById("ed-tb-desc").value = meta.tbDesc || "";
-      document.getElementById("ed-map-caption").value = meta.mapCaption || "";
-      document.getElementById("ed-map-src").value = meta.mapSrc || "";
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = "Conectado al portal en vivo.";
+      fillEditorInputs();
       renderLinesEditor();
-      setTab("lineas");
+      setTab(tab);
       edBackdrop.classList.add("open");
+    }
+
+    async function saveColectivos(btnEl, sectionName = "cambios") {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      if (btnEl) btnEl.disabled = true;
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = `Publicando ${sectionName} en el portal...`;
+
+      const nextMeta = {
+        ...meta,
+        badge: document.getElementById("ed-badge").value.trim(),
+        title: document.getElementById("ed-title").value.trim(),
+        lead: document.getElementById("ed-lead").value.trim(),
+        heroTbUrl: document.getElementById("ed-hero-tb").value.trim(),
+        bannerTbUrl: document.getElementById("ed-banner-tb").value.trim(),
+        address: document.getElementById("ed-address").value.trim(),
+        tbTitle: document.getElementById("ed-tb-title").value.trim(),
+        tbDesc: document.getElementById("ed-tb-desc").value.trim(),
+        mapCaption: document.getElementById("ed-map-caption").value.trim(),
+        mapSrc: document.getElementById("ed-map-src").value.trim()
+      };
+
+      const payloadData = { meta: nextMeta, lines };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_colectivos",
+            module: "colectivos",
+            memberId: auth.memberId,
+            pin: auth.pin,
+            data: payloadData
+          })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#991b1b";
+          edMsg.textContent = json.error || "Error al guardar.";
+          return;
+        }
+        applyServerData({ ...json, data: json.data || payloadData }, true);
+        notifyLivePortalChange();
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `¡Publicado en vivo (v${meta.version})! Visible en todos los dispositivos.`;
+      } catch (_) {
+        edMsg.style.color = "#991b1b";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
     }
 
     document.getElementById("bus-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
@@ -575,65 +779,28 @@
       renderLinesEditor();
     });
 
-    document.getElementById("bus-save-btn").addEventListener("click", async e => {
-      const auth = getAuth();
-      if (!auth.ok) return;
-      const btn = e.currentTarget;
-      btn.disabled = true;
-      edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando en Redis...";
+    document.getElementById("bus-save-hero").addEventListener("click", e => saveColectivos(e.currentTarget, "Hero y Tu Bondi"));
+    document.getElementById("bus-save-lineas").addEventListener("click", e => saveColectivos(e.currentTarget, "Líneas"));
+    document.getElementById("bus-save-mapa").addEventListener("click", e => saveColectivos(e.currentTarget, "Mapa"));
 
-      meta = {
-        badge: document.getElementById("ed-badge").value.trim(),
-        title: document.getElementById("ed-title").value.trim(),
-        lead: document.getElementById("ed-lead").value.trim(),
-        heroTbUrl: document.getElementById("ed-hero-tb").value.trim(),
-        bannerTbUrl: document.getElementById("ed-banner-tb").value.trim(),
-        address: document.getElementById("ed-address").value.trim(),
-        tbTitle: document.getElementById("ed-tb-title").value.trim(),
-        tbDesc: document.getElementById("ed-tb-desc").value.trim(),
-        mapCaption: document.getElementById("ed-map-caption").value.trim(),
-        mapSrc: document.getElementById("ed-map-src").value.trim()
-      };
-
-      const payloadData = { meta, lines };
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "save_colectivos",
-            module: "colectivos",
-            memberId: auth.memberId,
-            pin: auth.pin,
-            data: payloadData
-          })
-        });
-        const json = await res.json();
-        if (!res.ok || !json.ok) {
-          edMsg.style.color = "#b91c1c";
-          edMsg.textContent = json.error || "Error al guardar.";
-          return;
-        }
-        applyMeta();
-        renderLines();
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
-      } catch (_) {
-        edMsg.style.color = "#b91c1c";
-        edMsg.textContent = "Error de red al guardar en Redis.";
-      } finally {
-        btn.disabled = false;
-      }
+    ["bus-reload-hero", "bus-reload-lineas", "bus-reload-mapa"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = "Consultando última versión en el portal...";
+        await loadColectivos(true);
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `Sincronizado con la nube (v${meta.version}).`;
+      });
     });
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
     });
 
-    window.OASIS_COLECTIVOS_EDITOR = { open: openEditor };
-    window.addEventListener("oasis:open-colectivos-editor", openEditor);
+    window.OASIS_COLECTIVOS_EDITOR = { open: () => openEditor("lineas"), reload: () => loadColectivos(true) };
+    window.addEventListener("oasis:open-colectivos-editor", () => openEditor("lineas"));
 
     function ensureEditButton(session) {
       const btn = document.getElementById("oh-btn-edit-page");
@@ -643,7 +810,7 @@
       btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
       if (!btn.dataset.busBound) {
         btn.dataset.busBound = "1";
-        btn.addEventListener("click", openEditor);
+        btn.addEventListener("click", () => openEditor("lineas"));
       }
     }
 
@@ -654,8 +821,25 @@
       window.addEventListener("load", () => ensureEditButton());
     }
 
+    if ("BroadcastChannel" in window) {
+      syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+      syncChannel.onmessage = ev => {
+        if (ev?.data?.module === "colectivos") loadColectivos(false);
+      };
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") loadColectivos(false);
+    }, POLL_MS);
+    window.addEventListener("focus", () => loadColectivos(false));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadColectivos(false);
+    });
+
     applyMeta();
     renderLines();
+    updateLiveStrip("Conectando con portal...");
+    loadColectivos(true);
   })();
 </script>
 <div id="oasis-footer-slot"></div>
