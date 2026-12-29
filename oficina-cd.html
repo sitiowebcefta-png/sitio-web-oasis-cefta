@@ -134,6 +134,26 @@
     .oqs-card h3 { margin: 0; font-size: 1.08rem; font-weight: 800; color: var(--oasis-text); }
     .oqs-card p { margin: 0; font-size: 0.88rem; color: var(--oasis-muted); line-height: 1.5; }
 
+    /* ORDEN DEL DIA BOX */
+    .oqs-orden-box {
+      background: #f8f9fa;
+      border: 1px solid var(--oasis-border);
+      border-left: 3px solid var(--oasis-green);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--oasis-text);
+      white-space: pre-line;
+    }
+    .oqs-orden-box strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--oasis-green);
+      margin-bottom: 4px;
+    }
+
     /* TABS */
     .oqs-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
     .oqs-tab {
@@ -348,7 +368,7 @@
               <div>
                 <span class="oqs-eyebrow">Expedientes y numeración correlativa</span>
                 <h2 class="oqs-title">Firmas en cadena</h2>
-                <p class="oqs-subtitle">Orden estricto sobre PDF fijo. Al completarse la cadena se asigna ACTA-XXX/2027 o RES-XXX/2027 sin repeticiones.</p>
+                <p class="oqs-subtitle">Orden estricto sobre PDF fijo. Al completarse la cadena se asigna ACTA-XXX/2026 o RES-XXX/2026 (arranca en RES-004/2026) sin repeticiones.</p>
               </div>
               <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-firma">+ Iniciar cadena de firma</button>
             </div>
@@ -452,6 +472,7 @@
       const DEFAULT_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
       const STORAGE_BALANCES = "oasis_balances_local_v1";
       const POLL_MS = 8000;
+      const MIN_RES_2026 = 3; // Ya existen 3 resoluciones en 2026; la próxima arranca en 4
 
       const OFICINAS = [
         "Presidencia",
@@ -475,6 +496,16 @@
         108: "Actas"
       };
 
+      const TIPOS_EVENTO = [
+        "Evento",
+        "Sesión Ordinaria de la Comisión Directiva",
+        "Asamblea General de Estudiantes"
+      ];
+
+      const requiereOrdenDelDia = (tipo) =>
+        tipo === "Sesión Ordinaria de la Comisión Directiva" ||
+        tipo === "Asamblea General de Estudiantes";
+
       const CADENAS_FIRMA = {
         "General": ["Presidencia", "Secretaría General"],
         "Institucional con acta": ["Presidencia", "Secretaría General", "Actas"],
@@ -495,7 +526,7 @@
 
       const EMPTY_DB = () => ({
         users: USERS_SEED,
-        counters: { ACTA: 0, RES: 0, year: 2027 },
+        counters: { ACTA: 0, RES: MIN_RES_2026, year: 2026 },
         mensajes: [],
         directivas: [],
         peticiones: [],
@@ -609,9 +640,16 @@
         if (!state || typeof state !== "object") return;
         const base = EMPTY_DB();
         const prevCaja = db.caja;
+        const incomingCounters = state.counters && typeof state.counters === "object"
+          ? { ...base.counters, ...state.counters }
+          : base.counters;
+        const counterYear = Number(incomingCounters.year) || 2026;
+        if (counterYear === 2026) {
+          incomingCounters.RES = Math.max(Number(incomingCounters.RES) || 0, MIN_RES_2026);
+        }
         db = {
           users: Array.isArray(state.users) && state.users.length ? state.users : base.users,
-          counters: state.counters && typeof state.counters === "object" ? { ...base.counters, ...state.counters } : base.counters,
+          counters: incomingCounters,
           mensajes: Array.isArray(state.mensajes) ? state.mensajes : [],
           directivas: Array.isArray(state.directivas) ? state.directivas : [],
           peticiones: Array.isArray(state.peticiones) ? state.peticiones : [],
@@ -1069,9 +1107,13 @@
           if (f.step >= f.chain.length) {
             f.status = "Completada";
             const k = f.type === "ACTA" ? "ACTA" : "RES";
-            db.counters[k]++;
+            const yr = Number(db.counters.year) || 2026;
+            if (k === "RES" && yr === 2026) {
+              db.counters[k] = Math.max(Number(db.counters[k]) || 0, MIN_RES_2026);
+            }
+            db.counters[k] = (Number(db.counters[k]) || 0) + 1;
             const num = String(db.counters[k]).padStart(3, "0");
-            f.number = `${k}-${num}/${db.counters.year}`;
+            f.number = `${k}-${num}/${yr}`;
             logLocalAudit("Numeración", `Asignado ${f.number} a ${f.title}`);
           }
         } else {
@@ -1085,10 +1127,13 @@
 
       document.getElementById("btn-new-firma").onclick = () => {
         const motivos = Object.keys(CADENAS_FIRMA).map(m => `<option>${m}</option>`).join("");
+        const nextRes = String(Math.max(Number(db.counters.RES) || 0, (Number(db.counters.year) || 2026) === 2026 ? MIN_RES_2026 : 0) + 1).padStart(3, "0");
+        const nextActa = String((Number(db.counters.ACTA) || 0) + 1).padStart(3, "0");
+        const yr = Number(db.counters.year) || 2026;
         openModal("Iniciar cadena de firma (PDF fijo)", `
           <div class="oqs-form-grid">
             <div class="oqs-field oqs-form-full"><label>Título del documento</label><input id="f-title" class="oqs-input"></div>
-            <div class="oqs-field"><label>Tipo de numeración</label><select id="f-type" class="oqs-select"><option value="RES">Resolución (RES)</option><option value="ACTA">Acta (ACTA)</option></select></div>
+            <div class="oqs-field"><label>Tipo de numeración</label><select id="f-type" class="oqs-select"><option value="RES">Resolución (próxima: RES-${nextRes}/${yr})</option><option value="ACTA">Acta (próxima: ACTA-${nextActa}/${yr})</option></select></div>
             <div class="oqs-field"><label>Motivo / Cadena</label><select id="f-motivo" class="oqs-select">${motivos}</select></div>
             <div class="oqs-field oqs-form-full"><label>Enlace Google Docs origen</label><input id="f-url" class="oqs-input" placeholder="https://docs.google.com/document/d/..."></div>
           </div>`, async () => {
@@ -1342,37 +1387,119 @@
         a.click();
       };
 
+      // AGENDA (EDITABLE + TIPOS + ORDEN DEL DÍA)
+      function openAgendaModal(existing = null) {
+        if (isReadOnly()) return toast("Gestión archivada en solo lectura.");
+        const curType = existing?.type || "Evento";
+        const typeOpts = TIPOS_EVENTO.map(t => `<option value="${esc(t)}" ${t === curType ? "selected" : ""}>${esc(t)}</option>`).join("");
+        const showOrden = requiereOrdenDelDia(curType);
+
+        openModal(existing ? "Editar evento en Agenda" : "Nuevo evento en Agenda", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full">
+              <label>Tipo de evento</label>
+              <select id="e-type" class="oqs-select">${typeOpts}</select>
+            </div>
+            <div class="oqs-field oqs-form-full">
+              <label>Título</label>
+              <input id="e-title" class="oqs-input" value="${esc(existing?.title || "")}" placeholder="Ej: Sesión Ordinaria N.º 4">
+            </div>
+            <div class="oqs-field"><label>Fecha</label><input type="date" id="e-date" class="oqs-input" value="${esc(existing?.date || "")}"></div>
+            <div class="oqs-field"><label>Hora</label><input type="time" id="e-time" class="oqs-input" value="${esc(existing?.time || "")}"></div>
+            <div class="oqs-field"><label>Lugar</label><input id="e-place" class="oqs-input" value="${esc(existing?.place || "")}" placeholder="Ej: Aula Magna / Virtual"></div>
+            <div class="oqs-field"><label>Responsables</label><input id="e-resp" class="oqs-input" value="${esc(existing?.responsible || "")}" placeholder="Ej: Presidencia y Actas"></div>
+            <div class="oqs-field oqs-form-full" id="e-orden-wrap" style="display:${showOrden ? "block" : "none"};">
+              <label>Orden del Día</label>
+              <textarea id="e-orden" class="oqs-textarea" placeholder="1. Lectura y aprobación del acta anterior&#10;2. ...">${esc(existing?.ordenDelDia || "")}</textarea>
+            </div>
+          </div>`, async () => {
+          const type = document.getElementById("e-type").value;
+          const title = document.getElementById("e-title").value.trim();
+          if (!title) return false;
+          const ordenDelDia = requiereOrdenDelDia(type) ? document.getElementById("e-orden").value.trim() : "";
+          const item = {
+            id: existing?.id || ("e" + Date.now()),
+            type,
+            title,
+            date: document.getElementById("e-date").value,
+            time: document.getElementById("e-time").value,
+            place: document.getElementById("e-place").value.trim(),
+            responsible: document.getElementById("e-resp").value.trim(),
+            ordenDelDia,
+            gestion: activeGestion
+          };
+
+          if (existing) {
+            const idx = db.agenda.findIndex(x => String(x.id) === String(existing.id));
+            if (idx >= 0) db.agenda[idx] = item;
+            logLocalAudit("Agenda", `Editó evento: ${title}`);
+            renderAll();
+            await sendPortalAction("oficina_update_ev", { id: item.id, item });
+            toast("Evento actualizado.");
+          } else {
+            db.agenda.unshift(item);
+            logLocalAudit("Agenda", `Nuevo evento (${type}): ${title}`);
+            renderAll();
+            await sendPortalAction("oficina_create_ev", { item });
+            toast("Evento agregado a la Agenda.");
+          }
+        });
+
+        const typeSel = document.getElementById("e-type");
+        const ordenWrap = document.getElementById("e-orden-wrap");
+        const titleInput = document.getElementById("e-title");
+        typeSel.addEventListener("change", () => {
+          const val = typeSel.value;
+          ordenWrap.style.display = requiereOrdenDelDia(val) ? "block" : "none";
+          if (!existing && !titleInput.value.trim() && requiereOrdenDelDia(val)) {
+            titleInput.value = val;
+          }
+        });
+      }
+
       function renderAgenda() {
         document.getElementById("btn-new-ev").disabled = isReadOnly();
         const list = db.agenda.filter(e => e.gestion === activeGestion);
+        const canEdit = !isReadOnly();
         document.getElementById("list-agenda").innerHTML = list.length
-          ? list.map(e => `
-            <div class="oqs-card green">
-              <span class="oqs-pill green">📅 ${esc(e.date)} • ${esc(e.time)}</span>
-              <h3>${esc(e.title)}</h3>
-              <p><strong>Lugar:</strong> ${esc(e.place)}<br><strong>Responsables:</strong> ${esc(e.responsible)}</p>
-            </div>`).join("")
+          ? list.map(e => {
+            const tipo = e.type || "Evento";
+            const pillCls = tipo === "Asamblea General de Estudiantes" ? "" : (tipo === "Sesión Ordinaria de la Comisión Directiva" ? "amber" : "gray");
+            return `
+              <div class="oqs-card green">
+                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                  <span class="oqs-pill green">📅 ${esc(e.date)} • ${esc(e.time)}</span>
+                  <span class="oqs-pill ${pillCls}">${esc(tipo)}</span>
+                </div>
+                <h3>${esc(e.title)}</h3>
+                <p><strong>Lugar:</strong> ${esc(e.place || "—")}<br><strong>Responsables:</strong> ${esc(e.responsible || "—")}</p>
+                ${e.ordenDelDia ? `<div class="oqs-orden-box"><strong>Orden del Día</strong>${esc(e.ordenDelDia)}</div>` : ""}
+                ${canEdit ? `
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+                    <button type="button" class="oqs-btn oqs-btn-out-g oqs-btn-sm" onclick="window.__evEdit('${esc(e.id)}')">Editar</button>
+                    <button type="button" class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__evDelete('${esc(e.id)}')">Borrar</button>
+                  </div>` : ""}
+              </div>`;
+          }).join("")
           : `<div class="oqs-card green"><p>No hay eventos cargados en la agenda.</p></div>`;
       }
 
-      document.getElementById("btn-new-ev").onclick = () => {
-        openModal("Nuevo evento en Agenda", `
-          <div class="oqs-form-grid">
-            <div class="oqs-field oqs-form-full"><label>Título</label><input id="e-title" class="oqs-input"></div>
-            <div class="oqs-field"><label>Fecha</label><input type="date" id="e-date" class="oqs-input"></div>
-            <div class="oqs-field"><label>Hora</label><input type="time" id="e-time" class="oqs-input"></div>
-            <div class="oqs-field"><label>Lugar</label><input id="e-place" class="oqs-input"></div>
-            <div class="oqs-field"><label>Responsables</label><input id="e-resp" class="oqs-input"></div>
-          </div>`, async () => {
-          const title = document.getElementById("e-title").value.trim();
-          if (!title) return false;
-          const item = { id: "e" + Date.now(), title, date: document.getElementById("e-date").value, time: document.getElementById("e-time").value, place: document.getElementById("e-place").value, responsible: document.getElementById("e-resp").value, gestion: activeGestion };
-          db.agenda.unshift(item);
-          logLocalAudit("Agenda", `Nuevo evento: ${title}`);
-          await sendPortalAction("oficina_create_ev", { item });
-          toast("Evento agregado a la Agenda.");
-        });
+      window.__evEdit = (id) => {
+        const ev = db.agenda.find(x => String(x.id) === String(id));
+        if (ev) openAgendaModal(ev);
       };
+
+      window.__evDelete = async (id) => {
+        const ev = db.agenda.find(x => String(x.id) === String(id));
+        if (!ev || !confirm(`¿Seguro que querés borrar "${ev.title}" de la agenda?`)) return;
+        db.agenda = db.agenda.filter(x => String(x.id) !== String(id));
+        logLocalAudit("Agenda", `${session.office} borró el evento "${ev.title}"`);
+        renderAll();
+        const ok = await sendPortalAction("oficina_delete_ev", { id });
+        if (ok) toast("Evento eliminado.");
+      };
+
+      document.getElementById("btn-new-ev").onclick = () => openAgendaModal(null);
 
       function loadCuaderno() {
         const el = document.getElementById("cuaderno-text");
