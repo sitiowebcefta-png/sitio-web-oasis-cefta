@@ -5,6 +5,9 @@
     --burgundy-dark: #5c0912;
     --emerald: #0d6355;
     --emerald-dark: #094a3f;
+    --blue: #1d4ed8;
+    --indigo: #4338ca;
+    --amber: #b45309;
     --bg: #f7f7f8;
     --surface: #ffffff;
     --border: #e3e5e9;
@@ -46,19 +49,38 @@
 
   .oasis-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 11px 22px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
+    padding: 11px 20px; border-radius: 10px; font-size: 0.88rem; font-weight: 700;
     text-decoration: none; cursor: pointer; border: none; font-family: inherit;
     transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
   }
   .oasis-btn.emerald { background: var(--emerald); color: #fff; }
-  .oasis-btn.emerald:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
+  .oasis-btn.emerald:hover { background: var(--emerald-dark); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(0,0,0,0.18); }
   .oasis-btn.burgundy { background: var(--burgundy); color: #fff; }
   .oasis-btn.burgundy:hover { background: var(--burgundy-dark); }
+  .oasis-btn.blue { background: var(--blue); color: #fff; }
+  .oasis-btn.blue:hover { background: #1e40af; }
+  .oasis-btn.indigo { background: var(--indigo); color: #fff; }
+  .oasis-btn.indigo:hover { background: #3730a3; }
+  .oasis-btn.amber { background: #d97706; color: #fff; }
+  .oasis-btn.amber:hover { background: var(--amber); }
+  .oasis-btn.danger { background: #b91c1c; color: #fff; }
+  .oasis-btn.danger:hover { background: #991b1b; }
 
   .oasis-acad-wave { width: 100%; line-height: 0; background: var(--bg); margin-top: -1px; }
   .oasis-acad-wave svg { display: block; width: 100%; height: 66px; }
 
   .oasis-acad-main { max-width: 1220px; margin: 0 auto; padding: 26px 24px 72px; text-align: left; }
+
+  /* BARRA EN VIVO */
+  .ap-live-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 18px; font-size: 0.82rem; font-weight: 700;
+  }
+  .ap-live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); display: inline-block; margin-right: 6px;
+  }
 
   .oasis-sec-head {
     display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;
@@ -82,7 +104,7 @@
   }
   .oasis-cat-input, .oasis-cat-select, .oasis-cat-textarea {
     width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 10px;
-    border: 1px solid #d1d5db; font-family: inherit; font-size: 0.9rem; color: var(--text); background: #fff;
+    border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.9rem; color: var(--text); background: #fff;
   }
   .oasis-cat-textarea { min-height: 74px; resize: vertical; }
   .oasis-cat-grid {
@@ -108,11 +130,18 @@
   }
   .oasis-btn-dl:hover { background: var(--emerald-dark); color: #fff; }
   .oasis-btn-mini {
-    padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background: #fff;
-    color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 8px 12px; border-radius: 9px; border: 0; background: #1e293b;
+    color: #fff; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
-  .oasis-btn-mini:hover { border-color: var(--burgundy); color: var(--burgundy); }
-  .oasis-btn-mini.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+  .oasis-btn-mini:hover { background: #0f172a; }
+  .oasis-btn-mini.blue { background: var(--blue); color: #fff; }
+  .oasis-btn-mini.blue:hover { background: #1e40af; }
+  .oasis-btn-mini.green { background: var(--emerald); color: #fff; }
+  .oasis-btn-mini.green:hover { background: var(--emerald-dark); }
+  .oasis-btn-mini.amber { background: #d97706; color: #fff; }
+  .oasis-btn-mini.amber:hover { background: var(--amber); }
+  .oasis-btn-mini.danger { background: #b91c1c; color: #fff; }
+  .oasis-btn-mini.danger:hover { background: #991b1b; }
 
   /* FAQ ACORDEÓN */
   .oasis-faq { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
@@ -129,42 +158,66 @@
 
   /* MODAL EDITOR FLOTANTE (101 Y 102) */
   .ap-ed-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.68); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(15, 17, 21, 0.72); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100020;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .ap-ed-backdrop.open { display: flex; }
   .ap-ed-modal {
-    width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; background: #fff;
-    color: var(--text); border-radius: 18px; border-top: 5px solid var(--burgundy);
+    width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; background: #fff;
+    color: var(--text); border-radius: 20px; border-top: 6px solid var(--burgundy);
     padding: 24px 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); position: relative; text-align: left;
   }
   .ap-ed-close {
-    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid #d1d5db; background: #f8f9fa; color: #111827; font-size: 1.15rem; font-weight: 800;
+    position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid #991b1b; background: #fee2e2; color: #991b1b; font-size: 1.2rem; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
-  .ap-ed-close:hover { background: #fdf2f3; color: #7a0e19; border-color: #7a0e19; }
+  .ap-ed-close:hover { background: #dc2626; color: #fff; }
+  .ap-ed-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding-right: 48px; margin-bottom: 8px;
+  }
   .ap-ed-tag {
-    display: inline-block; background: var(--burgundy); color: #fff; font-size: 0.72rem;
-    font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-    border-radius: 999px; margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px; background: var(--burgundy); color: #fff;
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 999px;
   }
-  .ap-ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .ap-ed-sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; border: 1px solid #93c5fd;
+    color: #1e3a8a; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  }
+  .ap-ed-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px;
+  }
   .ap-ed-tab {
-    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1c1e21; font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 10px 14px; border-radius: 12px; border: 1.5px solid transparent;
+    font-size: 0.85rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
   }
-  .ap-ed-tab.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-  .ap-ed-tab.green.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .ap-ed-tab[data-edtab="hero"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .ap-ed-tab[data-edtab="hero"].active { background: #b45309; color: #fff; border-color: #92400e; }
+  .ap-ed-tab[data-edtab="apuntes"] { background: #dbeafe; color: #1e40af; border-color: #3b82f6; }
+  .ap-ed-tab[data-edtab="apuntes"].active { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
+  .ap-ed-tab[data-edtab="faq"] { background: #d1fae5; color: #065f46; border-color: #10b981; }
+  .ap-ed-tab[data-edtab="faq"].active { background: #0d6355; color: #fff; border-color: #064e3b; }
+
+  .ap-ed-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  }
   .ap-ed-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .ap-ed-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
   .ap-ed-field label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .ap-ed-item {
-    border: 1px solid #e2e4e8; border-radius: 12px; padding: 14px; background: #f8fafc; margin-bottom: 10px;
+    border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; background: #ffffff; margin-bottom: 10px;
   }
-  .ap-ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
-  .ap-ed-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+  .ap-ed-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
+  }
+  .ap-ed-msg {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    font-size: 0.86rem; font-weight: 700; min-height: 20px;
+  }
 
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn {
     background: #0d6355 !important; border: 1.5px solid #094a40 !important;
@@ -173,7 +226,7 @@
   #oh-btn-edit-page.oasis-cd-btn.oasis-edit-btn:hover { background: #094a40 !important; color: #ffffff !important; }
 
   @media (max-width: 900px) {
-    .oasis-cat-toolbar, .ap-ed-row2 { grid-template-columns: 1fr; }
+    .oasis-cat-toolbar, .ap-ed-row2, .ap-ed-tabs { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -185,7 +238,7 @@
       Accedé a los apuntes, resúmenes y bibliografía organizados por carrera, año y materia con enlaces directos de descarga desde Google Drive.
     </p>
     <div class="oasis-acad-cta">
-      <a href="#catalogo-apuntes" class="oasis-btn emerald">Ver catálogo ↓</a>
+      <a href="#catalogo-apuntes" class="oasis-btn emerald" style="border-radius:999px;">Ver catálogo ↓</a>
     </div>
   </section>
 
@@ -196,6 +249,11 @@
   </div>
 
   <div class="oasis-acad-main">
+    <div class="ap-live-strip" id="ap-live-strip">
+      <div><span class="ap-live-dot"></span><strong id="ap-live-status">Sincronizado en vivo con el portal</strong></div>
+      <div id="ap-live-meta">v0 • Esperando actualización</div>
+    </div>
+
     <!-- CATÁLOGO DESCARGABLE DE APUNTES DIGITALES -->
     <section id="catalogo-apuntes" class="oasis-cat-box" aria-labelledby="cat-apuntes-title">
       <div class="oasis-sec-head" style="margin-bottom:14px;">
@@ -227,7 +285,7 @@
           <option value="Ciclo CCC">Ciclo CCC</option>
           <option value="General">General</option>
         </select>
-        <button type="button" id="oasis-cat-clear" class="oasis-btn-mini" style="min-height:42px; padding:0 14px;">Limpiar</button>
+        <button type="button" id="oasis-cat-clear" class="oasis-btn-mini amber" style="min-height:42px; padding:0 16px;">Limpiar</button>
       </div>
 
       <div id="oasis-cat-grid" class="oasis-cat-grid"></div>
@@ -249,32 +307,53 @@
 <div class="ap-ed-backdrop" id="ap-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="ap-ed-heading">
   <div class="ap-ed-modal">
     <button type="button" class="ap-ed-close" id="ap-ed-close" aria-label="Cerrar editor">×</button>
-    <span class="ap-ed-tag">Presidencia &amp; Sec. General</span>
-    <h3 id="ap-ed-heading" style="margin:0 0 6px; font-size:1.3rem; font-weight:800;">Editor — Banco de Apuntes Digitales</h3>
+    <div class="ap-ed-top">
+      <div>
+        <span class="ap-ed-tag">Presidencia &amp; Sec. General • Live Portal</span>
+        <h3 id="ap-ed-heading" style="margin:6px 0 0; font-size:1.3rem; font-weight:800;">Editor — Banco de Apuntes Digitales</h3>
+      </div>
+      <span class="ap-ed-sync-pill" id="ap-ed-sync-pill">Sync v0</span>
+    </div>
 
     <div class="ap-ed-tabs" id="ap-ed-tabs">
-      <button type="button" class="ap-ed-tab active" data-edtab="apuntes">Apuntes por materia (Google Drive)</button>
-      <button type="button" class="ap-ed-tab green" data-edtab="general">Hero y FAQ</button>
+      <button type="button" class="ap-ed-tab" data-edtab="hero">1. Hero y Encabezado</button>
+      <button type="button" class="ap-ed-tab active" data-edtab="apuntes">2. Apuntes por materia</button>
+      <button type="button" class="ap-ed-tab" data-edtab="faq">3. Preguntas frecuentes</button>
     </div>
 
-    <div id="ap-ed-pane-apuntes">
-      <div id="ap-ed-list"></div>
-      <button type="button" class="oasis-btn-mini" id="ap-add-btn" style="margin-bottom:8px;">+ Agregar apunte por materia</button>
-    </div>
-
-    <div id="ap-ed-pane-general" style="display:none;">
+    <div id="ap-ed-pane-hero" class="ap-ed-box" style="display:none;">
       <div class="ap-ed-field"><label for="ed-badge">Badge del hero</label><input id="ed-badge" type="text" class="oasis-cat-input"></div>
       <div class="ap-ed-field"><label for="ed-title">Título principal</label><input id="ed-title" type="text" class="oasis-cat-input"></div>
       <div class="ap-ed-field"><label for="ed-lead">Descripción del hero</label><textarea id="ed-lead" class="oasis-cat-textarea"></textarea></div>
-      <h4 style="margin:14px 0 8px; font-size:0.95rem;">Preguntas frecuentes (FAQ)</h4>
-      <div id="ap-ed-faq-list"></div>
-      <button type="button" class="oasis-btn-mini" id="ap-add-faq-btn">+ Agregar pregunta</button>
+      <div class="ap-ed-actions">
+        <button type="button" class="oasis-btn amber" id="ap-save-hero">Publicar Hero en vivo</button>
+        <button type="button" class="oasis-btn blue" id="ap-reload-hero">Actualizar desde nube</button>
+      </div>
     </div>
 
-    <div class="ap-ed-actions">
-      <button type="button" class="oasis-btn emerald" id="ap-save-btn">Guardar cambios en Redis</button>
+    <div id="ap-ed-pane-apuntes" class="ap-ed-box">
+      <div id="ap-ed-list"></div>
+      <div style="margin-bottom:8px;">
+        <button type="button" class="oasis-btn-mini green" id="ap-add-btn">+ Agregar apunte por materia</button>
+      </div>
+      <div class="ap-ed-actions">
+        <button type="button" class="oasis-btn blue" id="ap-save-apuntes">Publicar apuntes en vivo</button>
+        <button type="button" class="oasis-btn indigo" id="ap-reload-apuntes">Actualizar desde nube</button>
+      </div>
     </div>
-    <div class="ap-ed-msg" id="ap-ed-msg" role="status" aria-live="polite"></div>
+
+    <div id="ap-ed-pane-faq" class="ap-ed-box" style="display:none;">
+      <div id="ap-ed-faq-list"></div>
+      <div style="margin-bottom:8px;">
+        <button type="button" class="oasis-btn-mini green" id="ap-add-faq-btn">+ Agregar pregunta</button>
+      </div>
+      <div class="ap-ed-actions">
+        <button type="button" class="oasis-btn emerald" id="ap-save-faq">Publicar FAQ en vivo</button>
+        <button type="button" class="oasis-btn indigo" id="ap-reload-faq">Actualizar desde nube</button>
+      </div>
+    </div>
+
+    <div class="ap-ed-msg" id="ap-ed-msg" role="status" aria-live="polite">Listo para sincronizar con el portal.</div>
   </div>
 </div>
 
@@ -282,6 +361,9 @@
   (function () {
     const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
     const EXEC_SET = new Set([101, 102]);
+    const SYNC_CHANNEL_NAME = "oasis-apuntes-live-sync";
+    const POLL_MS = 12000;
+
     const CARRERAS = [
       "Guía de Turismo", "Gestión de Viajes", "Hotelería",
       "Gastronomía", "Guardaparque", "Licenciatura en Turismo", "Ingreso / General"
@@ -289,9 +371,12 @@
     const ANIOS = ["1º Año", "2º Año", "3º Año", "Ciclo CCC", "General"];
 
     const DEFAULT_META = {
+      version: 0,
       badge: "Gestión pedagógica y derechos estudiantiles • CEFTA",
       title: "Banco de Apuntes Digitales",
-      lead: "Accedé a los apuntes, resúmenes y bibliografía organizados por carrera, año y materia con enlaces directos de descarga desde Google Drive."
+      lead: "Accedé a los apuntes, resúmenes y bibliografía organizados por carrera, año y materia con enlaces directos de descarga desde Google Drive.",
+      updatedBy: null,
+      updatedAt: null
     };
 
     const DEFAULT_FAQ = [
@@ -312,6 +397,9 @@
     let meta = { ...DEFAULT_META };
     let faqs = DEFAULT_FAQ.slice();
     let apuntes = [];
+    let lastSyncedVersion = -1;
+    let lastSyncedUpdatedAt = "";
+    let syncChannel = null;
 
     const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const safeUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "#";
@@ -322,6 +410,22 @@
     const carreraSel = document.getElementById("oasis-cat-carrera");
     const anioSel = document.getElementById("oasis-cat-anio");
     const faqContainer = document.getElementById("acad-faq");
+
+    function formatDateAr(iso) {
+      if (!iso) return "sin fecha";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function updateLiveStrip(stateText = "Sincronizado en vivo con el portal") {
+      const v = Number(meta.version) || 0;
+      const by = meta.updatedBy ? ` • ${meta.updatedBy}` : "";
+      const at = meta.updatedAt ? ` • ${formatDateAr(meta.updatedAt)}` : "";
+      document.getElementById("ap-live-status").textContent = stateText;
+      document.getElementById("ap-live-meta").textContent = `v${v}${by}${at}`;
+      document.getElementById("ap-ed-sync-pill").textContent = `Sync v${v}`;
+    }
 
     function applyMeta() {
       document.getElementById("ap-badge").textContent = meta.badge || "";
@@ -393,25 +497,6 @@
       renderCatalog();
     });
 
-    // Carga remota Redis
-    fetch(`${API_URL}?module=apuntes&_ts=${Date.now()}`, { cache: "no-store" })
-      .then(r => r.json())
-      .then(j => {
-        if (j && j.ok && j.data) {
-          if (Array.isArray(j.data)) {
-            apuntes = j.data;
-          } else if (typeof j.data === "object") {
-            if (j.data.meta) meta = { ...meta, ...j.data.meta };
-            if (Array.isArray(j.data.faqs) && j.data.faqs.length) faqs = j.data.faqs;
-            if (Array.isArray(j.data.apuntes)) apuntes = j.data.apuntes;
-          }
-          applyMeta();
-          renderFaq();
-          renderCatalog();
-        }
-      })
-      .catch(() => {});
-
     // --- EDITOR FLOTANTE (101 Y 102) ---
     const edBackdrop = document.getElementById("ap-editor-backdrop");
     const edList = document.getElementById("ap-ed-list");
@@ -427,8 +512,15 @@
 
     function setTab(tab) {
       document.querySelectorAll("#ap-ed-tabs .ap-ed-tab").forEach(b => b.classList.toggle("active", b.dataset.edtab === tab));
-      document.getElementById("ap-ed-pane-apuntes").style.display = tab === "apuntes" ? "block" : "none";
-      document.getElementById("ap-ed-pane-general").style.display = tab === "general" ? "block" : "none";
+      ["hero", "apuntes", "faq"].forEach(k => {
+        document.getElementById(`ap-ed-pane-${k}`).style.display = tab === k ? "block" : "none";
+      });
+    }
+
+    function fillHeroInputs() {
+      document.getElementById("ed-badge").value = meta.badge || "";
+      document.getElementById("ed-title").value = meta.title || "";
+      document.getElementById("ed-lead").value = meta.lead || "";
     }
 
     function renderApuntesEditor() {
@@ -507,20 +599,124 @@
       });
     }
 
-    function openEditor() {
+    function applyServerData(json, forceRender = false) {
+      const data = json?.data;
+      if (!data) return false;
+
+      const ver = Number(json.version ?? data?.meta?.version ?? 0);
+      const upd = String(json.updatedAt ?? data?.meta?.updatedAt ?? "");
+      const changed = forceRender || ver !== lastSyncedVersion || upd !== lastSyncedUpdatedAt;
+      if (!changed) return false;
+
+      if (Array.isArray(data)) {
+        apuntes = data;
+      } else if (typeof data === "object") {
+        if (data.meta && typeof data.meta === "object") {
+          meta = { ...meta, ...data.meta, version: ver, updatedAt: upd || meta.updatedAt };
+        } else {
+          meta.version = ver;
+          meta.updatedAt = upd || meta.updatedAt;
+        }
+        if (Array.isArray(data.faqs) && data.faqs.length) faqs = data.faqs;
+        if (Array.isArray(data.apuntes)) apuntes = data.apuntes;
+      }
+
+      lastSyncedVersion = ver;
+      lastSyncedUpdatedAt = upd;
+      applyMeta();
+      renderFaq();
+      renderCatalog();
+      updateLiveStrip("En vivo • Sincronizado con portal");
+      if (edBackdrop.classList.contains("open")) {
+        fillHeroInputs();
+        renderApuntesEditor();
+        renderFaqEditor();
+      }
+      return true;
+    }
+
+    async function loadApuntes(forceRender = false) {
+      try {
+        const res = await fetch(`${API_URL}?module=apuntes&_ts=${Date.now()}`, { cache: "no-store" });
+        const j = await res.json();
+        if (res.ok && j && j.ok) applyServerData(j, forceRender);
+      } catch (_) {
+        updateLiveStrip("Reconectando con portal...");
+      }
+    }
+
+    function notifyLivePortalChange() {
+      const detail = {
+        module: "apuntes",
+        version: meta.version,
+        updatedAt: meta.updatedAt,
+        updatedBy: meta.updatedBy
+      };
+      window.dispatchEvent(new CustomEvent("oasis:portal-live-update", { detail }));
+      if (syncChannel) {
+        try { syncChannel.postMessage(detail); } catch (_) {}
+      }
+    }
+
+    function openEditor(tab = "apuntes") {
       const auth = getAuth();
       if (!auth.ok) {
         if (window.oasisCD && window.oasisCD.openModal) window.oasisCD.openModal();
         return;
       }
-      edMsg.textContent = "";
-      document.getElementById("ed-badge").value = meta.badge || "";
-      document.getElementById("ed-title").value = meta.title || "";
-      document.getElementById("ed-lead").value = meta.lead || "";
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = "Conectado al portal en vivo.";
+      fillHeroInputs();
       renderApuntesEditor();
       renderFaqEditor();
-      setTab("apuntes");
+      setTab(tab);
       edBackdrop.classList.add("open");
+    }
+
+    async function saveApuntes(btnEl, sectionName = "cambios") {
+      const auth = getAuth();
+      if (!auth.ok) return;
+      if (btnEl) btnEl.disabled = true;
+      edMsg.style.color = "#1e3a8a";
+      edMsg.textContent = `Publicando ${sectionName} en el portal...`;
+
+      const nextMeta = {
+        ...meta,
+        badge: document.getElementById("ed-badge").value.trim(),
+        title: document.getElementById("ed-title").value.trim(),
+        lead: document.getElementById("ed-lead").value.trim()
+      };
+
+      const payloadData = { meta: nextMeta, faqs, apuntes };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "save_apuntes",
+            module: "apuntes",
+            memberId: auth.memberId,
+            pin: auth.pin,
+            data: payloadData
+          })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          edMsg.style.color = "#991b1b";
+          edMsg.textContent = json.error || "Error al guardar.";
+          return;
+        }
+        applyServerData({ ...json, data: json.data || payloadData }, true);
+        notifyLivePortalChange();
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `¡Publicado en vivo (v${meta.version})! Visible en todos los dispositivos.`;
+      } catch (_) {
+        edMsg.style.color = "#991b1b";
+        edMsg.textContent = "Error de red al guardar en Redis.";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
     }
 
     document.getElementById("ap-ed-close").addEventListener("click", () => edBackdrop.classList.remove("open"));
@@ -546,59 +742,28 @@
       renderFaqEditor();
     });
 
-    document.getElementById("ap-save-btn").addEventListener("click", async e => {
-      const auth = getAuth();
-      if (!auth.ok) return;
-      const btn = e.currentTarget;
-      btn.disabled = true;
-      edMsg.style.color = "#374151";
-      edMsg.textContent = "Guardando en Redis...";
+    document.getElementById("ap-save-hero").addEventListener("click", e => saveApuntes(e.currentTarget, "Hero"));
+    document.getElementById("ap-save-apuntes").addEventListener("click", e => saveApuntes(e.currentTarget, "Apuntes"));
+    document.getElementById("ap-save-faq").addEventListener("click", e => saveApuntes(e.currentTarget, "FAQ"));
 
-      meta = {
-        badge: document.getElementById("ed-badge").value.trim(),
-        title: document.getElementById("ed-title").value.trim(),
-        lead: document.getElementById("ed-lead").value.trim()
-      };
-
-      const payloadData = { meta, faqs, apuntes };
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "save_apuntes",
-            module: "apuntes",
-            memberId: auth.memberId,
-            pin: auth.pin,
-            data: payloadData
-          })
-        });
-        const json = await res.json();
-        if (!res.ok || !json.ok) {
-          edMsg.style.color = "#b91c1c";
-          edMsg.textContent = json.error || "Error al guardar.";
-          return;
-        }
-        applyMeta();
-        renderFaq();
-        renderCatalog();
-        edMsg.style.color = "#0d6355";
-        edMsg.textContent = "¡Cambios guardados y publicados en vivo!";
-      } catch (_) {
-        edMsg.style.color = "#b91c1c";
-        edMsg.textContent = "Error de red al guardar en Redis.";
-      } finally {
-        btn.disabled = false;
-      }
+    ["ap-reload-hero", "ap-reload-apuntes", "ap-reload-faq"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        edMsg.style.color = "#1e3a8a";
+        edMsg.textContent = "Consultando última versión en el portal...";
+        await loadApuntes(true);
+        edMsg.style.color = "#065f46";
+        edMsg.textContent = `Sincronizado con la nube (v${meta.version}).`;
+      });
     });
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && edBackdrop.classList.contains("open")) edBackdrop.classList.remove("open");
     });
 
-    window.OASIS_APUNTES_EDITOR = { open: openEditor };
-    window.addEventListener("oasis:open-apuntes-editor", openEditor);
+    window.OASIS_APUNTES_EDITOR = { open: () => openEditor("apuntes"), reload: () => loadApuntes(true) };
+    window.addEventListener("oasis:open-apuntes-editor", () => openEditor("apuntes"));
 
     function ensureEditButton(session) {
       const btn = document.getElementById("oh-btn-edit-page");
@@ -608,7 +773,7 @@
       btn.style.display = EXEC_SET.has(id) ? "inline-flex" : "none";
       if (!btn.dataset.apBound) {
         btn.dataset.apBound = "1";
-        btn.addEventListener("click", openEditor);
+        btn.addEventListener("click", () => openEditor("apuntes"));
       }
     }
 
@@ -619,9 +784,26 @@
       window.addEventListener("load", () => ensureEditButton());
     }
 
+    if ("BroadcastChannel" in window) {
+      syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+      syncChannel.onmessage = ev => {
+        if (ev?.data?.module === "apuntes") loadApuntes(false);
+      };
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") loadApuntes(false);
+    }, POLL_MS);
+    window.addEventListener("focus", () => loadApuntes(false));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadApuntes(false);
+    });
+
     applyMeta();
     renderFaq();
     renderCatalog();
+    updateLiveStrip("Conectando con portal...");
+    loadApuntes(true);
   })();
 </script>
 <div id="oasis-footer-slot"></div>
