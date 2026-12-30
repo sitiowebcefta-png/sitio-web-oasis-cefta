@@ -135,7 +135,6 @@
       border-radius: 16px; padding: 24px; text-align: center;
     }
 
-    /* Panel modal / drawer de edición total */
     .butaca-drawer-backdrop {
       position: fixed; inset: 0; background: rgba(15, 17, 21, 0.58); backdrop-filter: blur(3px);
       display: none; justify-content: flex-end; z-index: 9998;
@@ -198,7 +197,6 @@
       <button type="button" class="tab" data-tab="curar" id="tab-curar" hidden>🛠️ Curaduría CD</button>
     </div>
 
-    <!-- TAB 1: VOTACIÓN -->
     <section class="panel active" id="panel-votar" aria-label="Votación Top 10">
       <div class="card green" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
         <div>
@@ -212,7 +210,6 @@
       <div class="posters-grid" id="posters-grid"></div>
     </section>
 
-    <!-- TAB 2: PROPONER PELÍCULA -->
     <section class="panel" id="panel-proponer" aria-label="Proponer película">
       <div class="card green">
         <h2>Proponer una película</h2>
@@ -252,7 +249,6 @@
       </div>
     </section>
 
-    <!-- TAB 3: CURADURÍA CD (SOLO 101, 102, 104) -->
     <section class="panel" id="panel-curar" aria-label="Curaduría Comisión Directiva">
       <div id="curar-locked" class="locked-box" hidden>
         <h3>Acceso restringido</h3>
@@ -319,7 +315,6 @@
     </section>
   </main>
 
-  <!-- PANEL MODAL / DRAWER DE EDICIÓN TOTAL (SOLO 101, 102, 104) -->
   <div class="butaca-drawer-backdrop" id="butaca-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="butaca-drawer-title">
     <aside class="butaca-drawer">
       <div class="butaca-drawer-head">
@@ -392,496 +387,11 @@
   <div id="oasis-footer-slot"></div>
   <div class="toast" id="butaca-toast" role="status" aria-live="polite"></div>
 
-  <!-- Layout base OASIS + IDs CD -->
+  <script src="layout.js"></script>
   <script>
     (function () {
-      (function activarApp() {
-        function agregar(selector, etiqueta, atributos) {
-          if (document.querySelector(selector)) return;
-          const el = document.createElement(etiqueta);
-          Object.assign(el, atributos);
-          document.head.appendChild(el);
-        }
-        agregar('link[rel="manifest"]', "link", { rel: "manifest", href: "manifest.json" });
-        agregar('meta[name="theme-color"]', "meta", { name: "theme-color", content: "#7a0006" });
-        agregar('link[rel="apple-touch-icon"]', "link", { rel: "apple-touch-icon", href: "icon-192.png" });
-        if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-      })();
-
-      (function ensureViewport() {
-        let meta = document.querySelector('meta[name="viewport"]');
-        const desired = "width=device-width, initial-scale=1.0, viewport-fit=cover";
-        if (!meta) {
-          meta = document.createElement("meta");
-          meta.name = "viewport";
-          meta.content = desired;
-          document.head.insertBefore(meta, document.head.firstChild);
-        } else if (!/width\s*=\s*device-width/i.test(meta.content) || /initial-scale\s*=\s*0\./i.test(meta.content)) {
-          meta.content = desired;
-        }
-      })();
-
-      const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
-      const SESSION_STORAGE_KEY = "oasis_cd_session";
-      const EXEC_IDS = new Set([101, 102]);
-      const BUTACA_EDITORS = new Set([101, 102, 104]);
-      const BUZON_VIEWERS = new Set([101, 102, 103]);
-      const FERIA_VIEWERS = new Set([101, 102, 104, 105]);
-      const ASAMBLEA_EDITORS = new Set([101, 102]);
-      const NOTICIAS_EDITORS = new Set([101, 102]);
-      const ACTAS_EDITORS = new Set([101, 102, 108]);
-      const ESTATUTO_EDITORS = new Set([101, 102, 108]);
-      const CALENDARIO_EDITORS = new Set([101, 102]);
-      const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
-      const LINKTREE_URL = "links-redes.html";
-
-      if (!document.getElementById("oasis-google-fonts")) {
-        const fontLink = document.createElement("link");
-        fontLink.id = "oasis-google-fonts";
-        fontLink.rel = "stylesheet";
-        fontLink.href = "https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
-        document.head.appendChild(fontLink);
-      }
-
-      if (!document.getElementById("oasis-layout-styles")) {
-        const style = document.createElement("style");
-        style.id = "oasis-layout-styles";
-        style.textContent = `
-          html, body { max-width: 100%; overflow-x: clip; margin: 0; padding: 0; -webkit-text-size-adjust: 100%; }
-          .oasis-header-wrap {
-            --oh-burgundy: #7a0e19; --oh-burgundy-dark: #5c0912; --oh-green: #0d6355; --oh-green-dark: #094a40;
-            --oh-text: #1c1e21; --oh-muted: #525860; --oh-border: #e5e7eb; --oh-soft: #f8f9fa;
-            position: sticky; top: 0; z-index: 1000; width: 100%;
-            background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-          }
-          .oasis-header-wrap *, .oasis-header-wrap *::before, .oasis-header-wrap *::after { box-sizing: border-box; }
-          .oasis-header-inner { max-width: 1440px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-          .oasis-h-logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
-          .oasis-h-logo img { height: 36px; width: auto; border-radius: 8px; }
-          .oasis-h-brand { display: flex; flex-direction: column; line-height: 1.08; }
-          .oasis-h-brand strong { font-family: "Outfit", sans-serif; font-size: 0.92rem; font-weight: 800; color: var(--oh-burgundy); }
-          .oasis-h-brand span { font-size: 0.64rem; font-weight: 700; color: var(--oh-green); text-transform: uppercase; }
-          .oasis-nav { display: flex; align-items: center; flex: 1 1 auto; justify-content: center; }
-          .oasis-nav-list { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
-          .oasis-nav-item { position: relative; }
-          .oasis-nav-link { display: inline-flex; align-items: center; gap: 4px; padding: 6px 9px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--oh-text); font-family: inherit; font-size: 0.79rem; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; }
-          .oasis-nav-link:hover, .oasis-nav-item.open > .oasis-nav-link, .oasis-nav-link.is-active { color: var(--oh-burgundy); background: #fdf2f3; border-color: #f1c6cb; }
-          .oasis-dropdown { position: absolute; top: calc(100% + 10px); left: 0; min-width: 280px; background: #fff; border: 1px solid var(--oh-border); border-top: 3px solid var(--oh-burgundy); border-radius: 16px; padding: 8px; list-style: none; margin: 0; box-shadow: 0 18px 40px rgba(17, 19, 24, 0.14); opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.2s ease; z-index: 1005; }
-          .oasis-nav-item:last-child .oasis-dropdown { left: auto; right: 0; }
-          .oasis-dropdown.cols-2 { min-width: 460px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
-          .oasis-nav-item.open > .oasis-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
-          .oasis-dropdown a { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; border-radius: 10px; text-decoration: none; color: var(--oh-text); }
-          .oasis-dropdown a:hover { background: var(--oh-soft); }
-          .oasis-dd-ico { width: 30px; height: 30px; border-radius: 8px; background: #fdf2f3; color: var(--oh-burgundy); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-          .oasis-dropdown.green-accent { border-top-color: var(--oh-green); }
-          .oasis-dropdown.green-accent .oasis-dd-ico { background: #eaf4f2; color: var(--oh-green); }
-          .oasis-dd-text strong { display: block; font-size: 0.85rem; font-weight: 700; }
-          .oasis-dd-text small { display: block; font-size: 0.74rem; color: var(--oh-muted); }
-          .oasis-h-actions { display: flex; align-items: center; gap: 6px; }
-          .oasis-icon-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--oh-border); background: #fff; cursor: pointer; }
-          .oasis-cd-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--oh-burgundy); background: #fff; color: var(--oh-burgundy); font-family: inherit; font-size: 0.77rem; font-weight: 800; cursor: pointer; text-decoration: none; }
-          .oasis-cd-btn.is-logged { background: var(--oh-burgundy); color: #fff; }
-          .oasis-edit-btn { border-color: var(--oh-green); color: var(--oh-green); background: #eaf4f2; }
-          #oh-btn-edit-page.is-allowed { display: inline-flex !important; }
-          .oasis-cta-buzon { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 8px; background: var(--oh-green); color: #fff; font-size: 0.77rem; font-weight: 700; text-decoration: none; }
-          .oasis-menu-toggle { display: none; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--oh-border); background: #fff; color: var(--oh-burgundy); cursor: pointer; align-items: center; justify-content: center; }
-          .oasis-mobile-cd-actions { display: none; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--oh-border); }
-          .oasis-utility-bar { display: none; border-top: 1px solid var(--oh-border); background: var(--oh-soft); padding: 12px 20px; }
-          .oasis-utility-bar.open { display: block; }
-          .oasis-utility-inner { max-width: 900px; margin: 0 auto; }
-          .oasis-quick-search-input { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-family: inherit; }
-          .oasis-search-results { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
-          .oasis-search-results a { padding: 8px 12px; background: #fff; border: 1px solid var(--oh-border); border-radius: 10px; text-decoration: none; color: var(--oh-text); font-size: 0.84rem; font-weight: 700; }
-          .oasis-a11y-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-          .oasis-a11y-btns { display: flex; gap: 8px; }
-          .oasis-a11y-btn { padding: 7px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; }
-          .oasis-a11y-btn.active { background: var(--oh-burgundy); color: #fff; border-color: var(--oh-burgundy); }
-          .oasis-cd-backdrop { position: fixed; inset: 0; background: rgba(15,17,21,0.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9999; }
-          .oasis-cd-backdrop.open { display: flex; }
-          .oasis-cd-modal { width: 100%; max-width: 420px; background: #fff; border-radius: 18px; border-top: 5px solid #7a0e19; padding: 24px; position: relative; }
-          .oasis-cd-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e5e7eb; background: #f8f9fa; cursor: pointer; font-weight: 800; }
-          .oasis-cd-eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 800; color: #0d6355; background: #eaf4f2; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
-          .oasis-cd-label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
-          .oasis-cd-field { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #d1d5db; background: #f9fafb; font-family: inherit; margin-bottom: 14px; }
-          .oasis-cd-submit { width: 100%; padding: 12px; border-radius: 10px; border: 0; background: #7a0e19; color: #fff; font-weight: 800; cursor: pointer; }
-          .oasis-cd-logout { width: 100%; padding: 11px; border-radius: 10px; border: 1.5px solid #d1d5db; background: #fff; font-weight: 700; cursor: pointer; }
-          .oasis-cd-error { margin-top: 10px; font-size: 0.84rem; font-weight: 700; color: #b91c1c; min-height: 18px; }
-          .oasis-cd-profile-box { background: #f8f9fa; border: 1px solid #e5e7eb; border-left: 4px solid #0d6355; border-radius: 12px; padding: 14px; margin-bottom: 16px; }
-          @media (max-width: 1200px) {
-            .oasis-menu-toggle { display: inline-flex !important; }
-            .oasis-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 2px solid var(--oh-burgundy); padding: 12px 16px 22px; }
-            .oasis-nav.open { display: block; }
-            .oasis-nav-list { flex-direction: column; align-items: stretch; }
-            .oasis-dropdown, .oasis-dropdown.cols-2 { position: static; display: none; grid-template-columns: 1fr; box-shadow: none; border: 0; border-left: 3px solid var(--oh-burgundy); margin: 4px 0 8px 10px; opacity: 1; visibility: visible; transform: none; }
-            .oasis-nav-item.open > .oasis-dropdown { display: grid; }
-          }
-          @media (max-width: 768px) {
-            .oasis-cd-btn .cd-txt, .oasis-cta-buzon .cta-txt { display: none; }
-            #oh-btn-oficina-cd, #oh-btn-edit-page { display: none !important; }
-            .oasis-header-wrap.has-edit-btn .oasis-mobile-cd-actions { display: flex; }
-          }
-          .oasis-footer { background: #16171b; color: #fff; padding: 44px 24px 24px; margin-top: 40px; }
-          .oasis-footer-inner { max-width: 1240px; margin: 0 auto; }
-          .oasis-footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 28px; }
-          .oasis-footer a { color: #e5e7eb; text-decoration: none; }
-          .oasis-f-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-          .oasis-footer-bottom { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.82rem; color: #d1d5db; }
-          .oasis-f-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #111318; color: #fff; padding: 10px 20px; border-radius: 999px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 10000; }
-          .oasis-f-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-          @media (max-width: 900px) { .oasis-footer-grid { grid-template-columns: 1fr 1fr; } }
-          @media (max-width: 600px) { .oasis-footer-grid { grid-template-columns: 1fr; } }
-        `;
-        document.head.appendChild(style);
-      }
-
-      function normalizePageSlug(rawPath) {
-        const clean = String(rawPath || "").split("?")[0].split("#")[0].replace(/\/+$/, "");
-        const last = (clean.split("/").pop() || "index.html").toLowerCase();
-        return last.endsWith(".html") ? last.slice(0, -5) : last;
-      }
-      const currentSlug = normalizePageSlug(window.location.pathname || "index.html");
-
-      function normalizeSession(rawSession) {
-        if (!rawSession || typeof rawSession !== "object") return null;
-        const memberSrc = rawSession.member || rawSession.user || rawSession;
-        const id = Number(memberSrc.id ?? memberSrc.memberId ?? rawSession.memberId);
-        if (!Number.isFinite(id) || id <= 0) return null;
-        const pin = String(rawSession.pin ?? memberSrc.pin ?? sessionStorage.getItem("oasis_cd_pin") ?? localStorage.getItem("oasis_cd_pin") ?? "").trim();
-        return {
-          member: {
-            id,
-            name: String(memberSrc.name || `Miembro ${id}`).trim(),
-            role: String(memberSrc.role || "cd").trim(),
-            area: String(memberSrc.area || "Comisión Directiva").trim(),
-          },
-          pin,
-        };
-      }
-
-      function readStoredSession() {
-        for (const store of [localStorage, sessionStorage]) {
-          for (const key of [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasisUser"]) {
-            try {
-              const raw = store.getItem(key);
-              if (!raw) continue;
-              const normalized = normalizeSession(JSON.parse(raw));
-              if (normalized) return normalized;
-            } catch (_) {}
-          }
-        }
-        return null;
-      }
-
-      const sessionListeners = new Set();
-      const getSession = () => readStoredSession();
-      const getMemberInfo = (s = getSession()) => (normalizeSession(s) || {}).member || null;
-      const getMemberId = (s = getSession()) => (getMemberInfo(s) ? getMemberInfo(s).id : NaN);
-      const getPin = (s = getSession()) => (normalizeSession(s) || {}).pin || "";
-      function canEdit(allowedIds, s = getSession()) {
-        const id = getMemberId(s);
-        if (!Number.isFinite(id)) return false;
-        if (allowedIds instanceof Set) return allowedIds.has(id);
-        if (Array.isArray(allowedIds)) return allowedIds.map(Number).includes(id);
-        return EXEC_IDS.has(id);
-      }
-      const isExec = (s = getSession()) => canEdit(EXEC_IDS, s);
-      const canEditButaca = (s = getSession()) => canEdit(BUTACA_EDITORS, s);
-      const hasAnyCdSession = (s = getSession()) => Number.isFinite(getMemberId(s));
-
-      function emitSessionChange(s) {
-        const n = normalizeSession(s);
-        sessionListeners.forEach((fn) => { try { fn(n); } catch (_) {} });
-        window.dispatchEvent(new CustomEvent("oasis:session-change", { detail: n }));
-      }
-
-      function setSession(rawSession) {
-        const n = normalizeSession(rawSession);
-        try {
-          if (n) {
-            localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(n));
-            if (n.pin) {
-              sessionStorage.setItem("oasis_cd_pin", n.pin);
-              localStorage.setItem("oasis_cd_pin", n.pin);
-            }
-          } else {
-            for (const key of [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasisUser", "oasis_cd_pin"]) {
-              localStorage.removeItem(key);
-              sessionStorage.removeItem(key);
-            }
-          }
-        } catch (_) {}
-        updateCdUI();
-        emitSessionChange(n);
-      }
-
-      function onSessionChange(cb, { immediate = true } = {}) {
-        sessionListeners.add(cb);
-        if (immediate) { try { cb(getSession()); } catch (_) {} }
-        return () => sessionListeners.delete(cb);
-      }
-
-      document.getElementById("oasis-header-slot").innerHTML = `
-        <header class="oasis-header-wrap" id="oasis-header">
-          <div class="oasis-header-inner">
-            <a href="index.html" class="oasis-h-logo">
-              <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="">
-              <div class="oasis-h-brand"><strong>CEFTA OASIS</strong><span>FTA • UPC 2026–2027</span></div>
-            </a>
-            <nav class="oasis-nav" id="oasis-nav">
-              <ul class="oasis-nav-list">
-                <li class="oasis-nav-item"><a href="index.html" class="oasis-nav-link">Inicio</a></li>
-                <li class="oasis-nav-item">
-                  <button type="button" class="oasis-nav-link" aria-expanded="false">Institucional ▾</button>
-                  <ul class="oasis-dropdown cols-2">
-                    <li><a href="formula-ejecutiva.html"><span class="oasis-dd-ico">🏛️</span><span class="oasis-dd-text"><strong>Fórmula Ejecutiva</strong><small>Presidencia y Sec. General</small></span></a></li>
-                    <li><a href="calendario-de-oficina.html"><span class="oasis-dd-ico">🗓️</span><span class="oasis-dd-text"><strong>Calendario de oficina</strong><small>Horarios y trámites</small></span></a></li>
-                    <li><a href="asamblea-general.html"><span class="oasis-dd-ico">📣</span><span class="oasis-dd-text"><strong>Asamblea General</strong><small>Órgano soberano</small></span></a></li>
-                    <li><a href="estatuto-y-transparencia.html"><span class="oasis-dd-ico">📜</span><span class="oasis-dd-text"><strong>Estatuto y transparencia</strong><small>Normativa oficial</small></span></a></li>
-                  </ul>
-                </li>
-                <li class="oasis-nav-item">
-                  <button type="button" class="oasis-nav-link" aria-expanded="false">Secretarías ▾</button>
-                  <ul class="oasis-dropdown cols-2 green-accent">
-                    <li><a href="asuntos-estudiantiles.html"><span class="oasis-dd-ico">🎓</span><span class="oasis-dd-text"><strong>Asuntos Estudiantiles</strong><small>Becas y cursado</small></span></a></li>
-                    <li><a href="ambiente.html"><span class="oasis-dd-ico">🌿</span><span class="oasis-dd-text"><strong>Ambiente</strong><small>Sustentabilidad</small></span></a></li>
-                    <li><a href="recreacion-y-cultura.html"><span class="oasis-dd-ico">🎨</span><span class="oasis-dd-text"><strong>Recreación y Cultura</strong><small>Eventos y talleres</small></span></a></li>
-                  </ul>
-                </li>
-                <li class="oasis-nav-item"><a href="butaca-abierta.html" class="oasis-nav-link">Butaca Abierta</a></li>
-                <li id="oh-nav-linktree" style="display:none;" class="oasis-nav-item"><a href="${LINKTREE_URL}" class="oasis-nav-link">Linktree</a></li>
-                <li id="oh-nav-oficina-cd" style="display:none;" class="oasis-nav-item"><a href="oficina-cd.html" class="oasis-nav-link">Oficina CD</a></li>
-              </ul>
-              <div class="oasis-mobile-cd-actions" id="oh-mobile-cd-actions">
-                <a href="oficina-cd.html" class="oasis-cd-btn">🏢 Oficina CD</a>
-                <button type="button" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-edit-page-mobile">✏️ Editar</button>
-              </div>
-            </nav>
-            <div class="oasis-h-actions">
-              <button type="button" class="oasis-icon-btn" id="oh-btn-search" aria-label="Buscar">🔍</button>
-              <button type="button" class="oasis-icon-btn" id="oh-btn-a11y" aria-label="Accesibilidad">Aa</button>
-              <a href="oficina-cd.html" class="oasis-cd-btn" id="oh-btn-oficina-cd" style="display:none;">🏢 <span class="cd-txt">Oficina CD</span></a>
-              <button type="button" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-edit-page" style="display:none;">✏️ <span class="cd-txt">Editar</span></button>
-              <button type="button" class="oasis-cd-btn" id="oh-btn-cd">🔐 <span class="cd-txt" id="oh-cd-btn-txt">Acceso CD</span></button>
-              <a href="buzon-fta.html" class="oasis-cta-buzon">📩 <span class="cta-txt">Buzón FTA</span></a>
-              <button type="button" class="oasis-menu-toggle" id="oh-menu-toggle" aria-label="Menú">☰</button>
-            </div>
-          </div>
-          <div class="oasis-utility-bar" id="oh-panel-search">
-            <div class="oasis-utility-inner">
-              <input type="search" id="oh-search-input" class="oasis-quick-search-input" placeholder="Buscar sección...">
-              <div class="oasis-search-results" id="oh-search-results"></div>
-            </div>
-          </div>
-          <div class="oasis-utility-bar" id="oh-panel-a11y">
-            <div class="oasis-utility-inner oasis-a11y-row">
-              <strong>Tamaño de lectura:</strong>
-              <div class="oasis-a11y-btns">
-                <button type="button" class="oasis-a11y-btn" data-font="100">100%</button>
-                <button type="button" class="oasis-a11y-btn" data-font="112">112%</button>
-                <button type="button" class="oasis-a11y-btn" data-font="125">125%</button>
-              </div>
-            </div>
-          </div>
-        </header>
-        <div class="oasis-cd-backdrop" id="oasis-cd-backdrop" role="dialog" aria-modal="true">
-          <div class="oasis-cd-modal">
-            <button type="button" class="oasis-cd-close" id="oasis-cd-close">×</button>
-            <div id="oasis-cd-login-view">
-              <span class="oasis-cd-eyebrow">Comisión Directiva</span>
-              <h3>Ingreso de perfil</h3>
-              <label class="oasis-cd-label" for="oasis-cd-select">Cargo / Secretaría</label>
-              <select id="oasis-cd-select" class="oasis-cd-field">
-                <option value="101">Presidencia — Luciano José Villarreal</option>
-                <option value="102">Secretaría General — Florencia Salguero</option>
-                <option value="103">Asuntos Estudiantiles — Vacante</option>
-                <option value="104">Recreación y Cultura — Guillermo Sosa</option>
-                <option value="105">Ambiente — Giselle Echegaray</option>
-                <option value="106">Finanzas — Braian Boissonnet</option>
-                <option value="107">Prensa y Difusión — Abigail Gómez</option>
-                <option value="108">Actas — Melisa Robledo</option>
-              </select>
-              <label class="oasis-cd-label" for="oasis-cd-pin">PIN individual</label>
-              <input id="oasis-cd-pin" type="password" inputmode="numeric" class="oasis-cd-field">
-              <button type="button" class="oasis-cd-submit" id="oasis-cd-submit">Ingresar</button>
-              <div class="oasis-cd-error" id="oasis-cd-error"></div>
-            </div>
-            <div id="oasis-cd-session-view" style="display:none;">
-              <span class="oasis-cd-eyebrow">Sesión activa</span>
-              <h3>Perfil conectado</h3>
-              <div class="oasis-cd-profile-box">
-                <strong id="oasis-cd-prof-name">—</strong>
-                <span id="oasis-cd-prof-area">—</span>
-              </div>
-              <button type="button" class="oasis-cd-logout" id="oasis-cd-logout">Cerrar sesión</button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("oasis-footer-slot").innerHTML = `
-        <footer class="oasis-footer">
-          <div class="oasis-footer-inner">
-            <div class="oasis-footer-grid">
-              <div>
-                <strong>CEFTA • OASIS</strong>
-                <p style="color:#d1d5db; font-size:0.86rem;">Facultad de Turismo y Ambiente (UPC) • Av. Cárcano 3590, Córdoba.</p>
-              </div>
-              <ul class="oasis-f-links">
-                <li><a href="butaca-abierta.html">Butaca Abierta</a></li>
-                <li><a href="buzon-fta.html">Buzón FTA</a></li>
-              </ul>
-              <ul class="oasis-f-links">
-                <li><a href="portal-academico-y-apuntes.html">Banco de apuntes</a></li>
-                <li><a href="estatuto-y-transparencia.html">Estatuto</a></li>
-              </ul>
-              <ul class="oasis-f-links">
-                <li><a href="mailto:${CENTER_EMAIL}">${CENTER_EMAIL}</a></li>
-              </ul>
-            </div>
-            <div class="oasis-footer-bottom">
-              <span>© 2026 CEFTA – UPC. Gestión OASIS.</span>
-              <button type="button" id="of-scroll-top" style="background:#212228;color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:6px 14px;cursor:pointer;">↑ Arriba</button>
-            </div>
-          </div>
-          <div class="oasis-f-toast" id="of-toast"></div>
-        </footer>
-      `;
-
-      const header = document.getElementById("oasis-header");
-      const cdBtn = document.getElementById("oh-btn-cd");
-      const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
-      const cdBackdrop = document.getElementById("oasis-cd-backdrop");
-      const cdClose = document.getElementById("oasis-cd-close");
-      const cdLoginView = document.getElementById("oasis-cd-login-view");
-      const cdSessionView = document.getElementById("oasis-cd-session-view");
-      const cdSelect = document.getElementById("oasis-cd-select");
-      const cdPin = document.getElementById("oasis-cd-pin");
-      const cdSubmit = document.getElementById("oasis-cd-submit");
-      const cdLogout = document.getElementById("oasis-cd-logout");
-      const cdError = document.getElementById("oasis-cd-error");
-      const editPageBtn = document.getElementById("oh-btn-edit-page");
-      const editPageBtnMobile = document.getElementById("oh-btn-edit-page-mobile");
-      const oficinaCdBtn = document.getElementById("oh-btn-oficina-cd");
-
-      function showFooterToast(msg) {
-        const el = document.getElementById("of-toast");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("show");
-        clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.remove("show"), 2200);
-      }
-
-      function updateCdUI() {
-        const s = getSession();
-        const m = getMemberInfo(s);
-        const anyCd = hasAnyCdSession(s);
-        const canEditPage = canEditButaca(s);
-        if (m) {
-          cdBtn.classList.add("is-logged");
-          cdBtnTxt.textContent = String(m.name).split(" ")[0] || "CD";
-          cdLoginView.style.display = "none";
-          cdSessionView.style.display = "block";
-          document.getElementById("oasis-cd-prof-name").textContent = m.name;
-          document.getElementById("oasis-cd-prof-area").textContent = `${m.area} • ID ${m.id}`;
-        } else {
-          cdBtn.classList.remove("is-logged");
-          cdBtnTxt.textContent = "Acceso CD";
-          cdLoginView.style.display = "block";
-          cdSessionView.style.display = "none";
-        }
-        editPageBtn.classList.toggle("is-allowed", canEditPage);
-        editPageBtn.style.display = canEditPage ? "inline-flex" : "none";
-        oficinaCdBtn.style.display = anyCd ? "inline-flex" : "none";
-        document.getElementById("oh-nav-oficina-cd").style.display = anyCd ? "" : "none";
-        document.getElementById("oh-nav-linktree").style.display = isExec(s) ? "" : "none";
-        header.classList.toggle("has-edit-btn", canEditPage);
-      }
-
-      function openCdModal() { cdError.textContent = ""; updateCdUI(); cdBackdrop.classList.add("open"); }
-      function closeCdModal() { cdBackdrop.classList.remove("open"); }
-
-      window.oasisCD = {
-        apiUrl: PORTAL_API_URL,
-        execIds: EXEC_IDS,
-        butacaEditors: BUTACA_EDITORS,
-        buzonViewers: BUZON_VIEWERS,
-        feriaViewers: FERIA_VIEWERS,
-        asambleaEditors: ASAMBLEA_EDITORS,
-        noticiasEditors: NOTICIAS_EDITORS,
-        actasEditors: ACTAS_EDITORS,
-        estatutoEditors: ESTATUTO_EDITORS,
-        calendarioEditors: CALENDARIO_EDITORS,
-        email: CENTER_EMAIL,
-        getSession, getMemberInfo, getMemberId, getPin, canEdit, isExec, canEditButaca, hasAnyCdSession,
-        setSession, clearSession: () => setSession(null), onSessionChange,
-        openModal: openCdModal, closeModal: closeCdModal,
-      };
-
-      header.querySelectorAll(".oasis-nav-item").forEach((li) => {
-        const btn = li.querySelector("button.oasis-nav-link");
-        if (btn) btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const willOpen = !li.classList.contains("open");
-          header.querySelectorAll(".oasis-nav-item.open").forEach((o) => o.classList.remove("open"));
-          li.classList.toggle("open", willOpen);
-        });
-      });
-      header.querySelectorAll(".oasis-nav a[href]").forEach((a) => {
-        if (normalizePageSlug(a.getAttribute("href")) === currentSlug) a.classList.add("is-active");
-      });
-      document.getElementById("oh-menu-toggle").addEventListener("click", () => document.getElementById("oasis-nav").classList.toggle("open"));
-      document.getElementById("oh-btn-search").addEventListener("click", () => document.getElementById("oh-panel-search").classList.toggle("open"));
-      document.getElementById("oh-btn-a11y").addEventListener("click", () => document.getElementById("oh-panel-a11y").classList.toggle("open"));
-      header.querySelectorAll(".oasis-a11y-btn").forEach((b) => b.addEventListener("click", () => {
-        document.documentElement.style.fontSize = (b.dataset.font || "100") + "%";
-      }));
-
-      const openEditor = () => {
-        if (!canEditButaca()) return openCdModal();
-        window.OASIS_BUTACA_EDITOR?.open?.();
-      };
-      editPageBtn.addEventListener("click", openEditor);
-      editPageBtnMobile.addEventListener("click", openEditor);
-
-      cdBtn.addEventListener("click", openCdModal);
-      cdClose.addEventListener("click", closeCdModal);
-      cdBackdrop.addEventListener("click", (e) => { if (e.target === cdBackdrop) closeCdModal(); });
-      cdSubmit.addEventListener("click", async () => {
-        cdError.textContent = "";
-        const pin = cdPin.value.trim();
-        if (!pin) { cdError.textContent = "Ingresá tu PIN individual."; return; }
-        cdSubmit.disabled = true;
-        try {
-          const res = await fetch(PORTAL_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "login", memberId: Number(cdSelect.value), pin }),
-          });
-          const data = await res.json().catch(() => null);
-          if (!res.ok || !data?.ok) { cdError.textContent = data?.error || "PIN o perfil incorrecto."; return; }
-          setSession({ member: data.member, pin });
-          cdPin.value = "";
-          showFooterToast(`¡Bienvenido/a, ${String(data.member.name).split(" ")[0]}!`);
-        } catch (_) {
-          cdError.textContent = "Error de red al conectar con /api/portal.";
-        } finally {
-          cdSubmit.disabled = false;
-        }
-      });
-      cdLogout.addEventListener("click", () => { setSession(null); closeCdModal(); showFooterToast("Sesión cerrada."); });
-      document.getElementById("of-scroll-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-      updateCdUI();
-      emitSessionChange(getSession());
-    })();
-  </script>
-
-  <!-- Lógica de Butaca Abierta (desde cero + panel modal + sync en vivo) -->
-  <script>
-    (function () {
-      const API_URL = window.oasisCD.apiUrl;
+      const cd = window.oasisCD;
+      const API_URL = cd.apiUrl;
       const CACHE_KEY = "oasis_butaca_cache_v2";
       const DEVICE_KEY = "oasis_butaca_device_id";
       const CHANNEL_NAME = "oasis_butaca_live";
@@ -970,7 +480,7 @@
         pill.className = `pill ${cls}`;
       };
       const getActiveCycle = () => state.cycles.find((c) => c.id === state.activeCycleId) || state.cycles[0];
-      const canEdit = () => window.oasisCD.canEditButaca();
+      const canEdit = () => (typeof cd.canEditButaca === "function" ? cd.canEditButaca() : cd.canEdit(cd.butacaEditors || [101, 102, 104]));
 
       function hasUserTyping() {
         const el = document.activeElement;
@@ -1004,7 +514,7 @@
         if (isSaving) return false;
         isSaving = true;
         setSyncPill("☁️ Guardando…", "amber");
-        const session = window.oasisCD.getSession();
+        const session = cd.getSession();
         const body = {
           action,
           resource: "butaca",
@@ -1080,8 +590,8 @@
 
       function renderACL() {
         const allowed = canEdit();
-        const session = window.oasisCD.getSession();
-        const member = window.oasisCD.getMemberInfo(session);
+        const session = cd.getSession();
+        const member = cd.getMemberInfo(session);
 
         const aclPill = document.getElementById("acl-pill");
         aclPill.hidden = !allowed;
@@ -1272,20 +782,21 @@
       const drawer = document.getElementById("butaca-drawer-backdrop");
       window.OASIS_BUTACA_EDITOR = {
         open() {
-          if (!canEdit()) return window.oasisCD.openModal();
+          if (!canEdit()) return cd.openModal();
           renderLayout();
           drawer.classList.add("open");
         },
         close() { drawer.classList.remove("open"); },
       };
 
+      window.addEventListener("oasis:open-butaca-editor", () => window.OASIS_BUTACA_EDITOR.open());
       document.getElementById("btn-open-editor-drawer").addEventListener("click", () => window.OASIS_BUTACA_EDITOR.open());
       document.getElementById("btn-close-drawer").addEventListener("click", () => window.OASIS_BUTACA_EDITOR.close());
       drawer.addEventListener("click", (e) => { if (e.target === drawer) window.OASIS_BUTACA_EDITOR.close(); });
 
       document.querySelectorAll("#butaca-tabs .tab").forEach((tab) => {
         tab.addEventListener("click", () => {
-          if (tab.dataset.tab === "curar" && !canEdit()) return window.oasisCD.openModal();
+          if (tab.dataset.tab === "curar" && !canEdit()) return cd.openModal();
           document.querySelectorAll("#butaca-tabs .tab").forEach((t) => t.classList.remove("active"));
           document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
           tab.classList.add("active");
@@ -1307,7 +818,7 @@
         e.currentTarget.textContent = liveEnabled ? "🟢 En vivo" : "⏸️ Pausado";
         if (liveEnabled) fetchRemoteState({ silent: true });
       });
-      document.getElementById("btn-open-cd-curar").addEventListener("click", () => window.oasisCD.openModal());
+      document.getElementById("btn-open-cd-curar").addEventListener("click", () => cd.openModal());
 
       document.getElementById("proposal-form").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -1404,7 +915,7 @@
         showToast("Layout restablecido.");
       });
 
-      window.oasisCD.onSessionChange(() => renderACL(), { immediate: true });
+      cd.onSessionChange(() => renderACL(), { immediate: true });
       channel?.addEventListener("message", (ev) => { if (ev.data?.type === "butaca_updated") fetchRemoteState({ silent: true }); });
       document.addEventListener("visibilitychange", () => { if (!document.hidden && liveEnabled) fetchRemoteState({ silent: true }); });
       window.addEventListener("focus", () => { if (liveEnabled) fetchRemoteState({ silent: true }); });
