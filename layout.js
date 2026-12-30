@@ -43,6 +43,7 @@
   const ACTAS_EDITORS = new Set([101, 102, 108]);
   const ESTATUTO_EDITORS = new Set([101, 102, 108]);
   const CALENDARIO_EDITORS = new Set([101, 102]);
+  const BUTACA_EDITORS = new Set([101, 102, 104]);
   const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
   const LINKTREE_URL = "links-redes.html";
 
@@ -1008,6 +1009,7 @@
   }
 
   const isExec = (session = getSession()) => canEdit(EXEC_IDS, session);
+  const canEditButaca = (session = getSession()) => canEdit(BUTACA_EDITORS, session);
   const hasAnyCdSession = (session = getSession()) => Number.isFinite(getMemberId(session));
 
   function emitSessionChange(session) {
@@ -1132,6 +1134,7 @@
                 <li><a href="reglamento-general-de-cursado.html"><span class="oasis-dd-ico" aria-hidden="true">📘</span><span class="oasis-dd-text"><strong>Reglamento de Cursado</strong><small>Condiciones y correlatividades</small></span></a></li>
                 <li><a href="bienestar-y-servicios.html"><span class="oasis-dd-ico" aria-hidden="true">🚌</span><span class="oasis-dd-text"><strong>Bienestar y servicios</strong><small>Becas, boleto y protocolo UPC</small></span></a></li>
                 <li><a href="feria-emprendedora.html"><span class="oasis-dd-ico" aria-hidden="true">🛍️</span><span class="oasis-dd-text"><strong>Feria Emprendedora</strong><small>Catálogo e inscripción</small></span></a></li>
+                <li><a href="butaca-abierta.html"><span class="oasis-dd-ico" aria-hidden="true">🎬</span><span class="oasis-dd-text"><strong>Butaca Abierta</strong><small>Ciclo de cine, propuestas y votación</small></span></a></li>
               </ul>
             </li>
             <li class="oasis-nav-item">
@@ -1356,6 +1359,7 @@
     actasEditors: ACTAS_EDITORS,
     estatutoEditors: ESTATUTO_EDITORS,
     calendarioEditors: CALENDARIO_EDITORS,
+    butacaEditors: BUTACA_EDITORS,
     email: CENTER_EMAIL,
     getSession,
     getMemberInfo,
@@ -1363,6 +1367,7 @@
     getPin,
     canEdit,
     isExec,
+    canEditButaca,
     hasAnyCdSession,
     setSession,
     clearSession,
@@ -1495,6 +1500,7 @@
       "feria-emprendedores": [window.OASIS_FERIA_PANEL, "oasis:open-feria-panel"],
       "feria-emprendedora": [window.OASIS_FERIA_PANEL, "oasis:open-feria-panel"],
       "calendario-2027": [window.OASIS_CAL_2027_EDITOR, "oasis:open-cal-2027-editor"],
+      "butaca-abierta": [window.OASIS_BUTACA_EDITOR, "oasis:open-butaca-editor"],
       "links-redes": [window.OASIS_LINKS_REDES_EDITOR, "oasis:open-links-redes-editor"],
       "oficina-cd": [window.OASIS_OFICINA_CD_EDITOR, "oasis:open-oficina-cd-editor"],
     };
