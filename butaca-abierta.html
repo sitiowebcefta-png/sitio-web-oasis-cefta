@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Butaca Abierta • Facultad de Turismo y Ambiente (UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style id="oasis-custom-css"></style>
+  <style>
+    :root {
+      --bordo: #7a0e19;
+      --bordo-dark: #5c0912;
+      --verde: #0d6355;
+      --verde-dark: #094a40;
+      --bg-page: #f8f9fa;
+      --ink: #1c1e21;
+      --muted: #5a6069;
+      --line: #e5e7eb;
+      --card: #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page); color: var(--ink);
+    }
+    h1, h2, h3, h4 { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; margin: 0; }
+
+    .hero {
+      background: var(--bordo); color: #fff; text-align: center;
+      padding: 48px 20px 42px;
+    }
+    .hero-inner { max-width: 920px; margin: 0 auto; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    }
+    .badge.green { background: var(--verde); border-color: rgba(255,255,255,0.35); }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 900; }
+    .hero p { margin: 8px auto 0; max-width: 720px; color: rgba(255,255,255,0.92); line-height: 1.5; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 26px 20px 64px; }
+
+    .toolbar {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+    .toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .select, .input, .textarea {
+      border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 12px;
+      font-family: inherit; font-size: 0.88rem; background: #fff; color: var(--ink);
+    }
+    .textarea { width: 100%; min-height: 76px; resize: vertical; }
+
+    .btn {
+      border: 1.5px solid transparent; border-radius: 10px; padding: 9px 15px;
+      font-weight: 800; font-size: 0.85rem; cursor: pointer; display: inline-flex;
+      align-items: center; gap: 6px; font-family: inherit; transition: transform 0.14s ease;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-bordo { background: var(--bordo); color: #fff; }
+    .btn-verde { background: var(--verde); color: #fff; }
+    .btn-light { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+    .btn-danger { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
+
+    .pill {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 3px 10px;
+      border-radius: 999px; background: #fdf2f3; color: var(--bordo);
+    }
+    .pill.green { background: #eaf4f2; color: var(--verde); }
+    .pill.amber { background: #fef3c7; color: #92400e; }
+    .pill.gray { background: #eef0f3; color: #4b5563; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab {
+      border: 1.5px solid var(--line); background: #fff; color: var(--muted);
+      border-radius: 999px; padding: 9px 16px; font-weight: 800; font-size: 0.86rem; cursor: pointer;
+    }
+    .tab.active { background: var(--bordo); border-color: var(--bordo); color: #fff; }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--bordo);
+      border-radius: 16px; padding: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); margin-bottom: 16px;
+    }
+    .card.green { border-top-color: var(--verde); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .form-full { grid-column: 1 / -1; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 4px; }
+
+    .posters-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+    }
+    .poster-card {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; position: relative;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+    .poster-card.winner { border-color: var(--verde); box-shadow: 0 10px 26px rgba(13,99,85,0.18); }
+    .poster-img-wrap { aspect-ratio: 2 / 3; background: #141619; position: relative; overflow: hidden; }
+    .poster-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .poster-rank {
+      position: absolute; top: 10px; left: 10px; background: rgba(21,23,26,0.88);
+      color: #fff; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 0.8rem;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .poster-card.winner .poster-rank { background: var(--verde); }
+    .poster-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .poster-meta { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .poster-syn { font-size: 0.82rem; color: var(--muted); line-height: 1.4; margin: 0; }
+    .bar-wrap { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--bordo); transition: width 0.3s ease; }
+    .poster-card.winner .bar-fill { background: var(--verde); }
+
+    .proposal-row {
+      background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--verde);
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+
+    .locked-box {
+      background: #fff5f5; border: 1.5px solid #fecaca; color: #7f1d1d;
+      border-radius: 16px; padding: 24px; text-align: center;
+    }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #15171a; color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-weight: 800; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="oasis-header-slot"></div>
+
+  <header class="hero" id="section-hero">
+    <div class="hero-inner">
+      <div class="badges">
+        <span class="badge" id="cfg-badge-top">Facultad de Turismo y Ambiente • UPC</span>
+        <span class="badge green" id="hero-cycle-badge">Cargando ciclo…</span>
+      </div>
+      <h1 id="cfg-title">Butaca Abierta</h1>
+      <p id="cfg-subtitle">Ciclo de cine con mirada territorial y ambiental: proponé películas durante el año, explorá las 10 seleccionadas por OASIS y votá una vez por dispositivo.</p>
+    </div>
+  </header>
+
+  <main class="container" id="butaca-main">
+    <div class="toolbar" id="section-toolbar">
+      <div class="toolbar-left">
+        <label for="cycle-select" style="font-size:0.82rem; font-weight:800;">Edición / Ciclo:</label>
+        <select id="cycle-select" class="select"></select>
+        <span class="pill" id="cycle-status-pill">Estado</span>
+        <span class="pill gray" id="sync-pill">⏳ Sincronizando…</span>
+        <span class="pill gray" id="acl-pill">Acceso: Visitante</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-light btn-sm" id="btn-refresh">↻ Actualizar</button>
+        <button type="button" class="btn btn-verde btn-sm" id="btn-toggle-live" aria-pressed="true">🟢 En vivo</button>
+        <a href="oficina-cd.html" class="btn btn-light btn-sm">Volver a Oficina CD</a>
+      </div>
+    </div>
+
+    <div class="tabs" id="butaca-tabs">
+      <button type="button" class="tab active" data-tab="votar">🎟️ Votación (Top 10)</button>
+      <button type="button" class="tab" data-tab="proponer">💡 Proponer película</button>
+      <button type="button" class="tab" data-tab="curar" id="tab-curar" hidden>🛠️ Curaduría CD</button>
+      <button type="button" class="tab" data-tab="diseno" id="tab-diseno" hidden>🎨 Edición Total (Layout)</button>
+    </div>
+
+    <!-- TAB 1: VOTACIÓN -->
+    <section class="panel active" id="panel-votar" aria-label="Votación Top 10">
+      <div class="card green" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <h2 id="cycle-heading">Ciclo actual</h2>
+          <p id="cycle-meta" style="margin:4px 0 0; color:var(--muted); font-size:0.88rem;"></p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="pill green" id="total-votes-pill">0 votos</span>
+          <span class="pill gray" id="device-vote-pill">Dispositivo: sin voto</span>
+        </div>
+      </div>
+      <div class="posters-grid" id="posters-grid"></div>
+    </section>
+
+    <!-- TAB 2: PROPONER PELÍCULA -->
+    <section class="panel" id="panel-proponer" aria-label="Proponer película">
+      <div class="card green">
+        <h2>Proponer una película</h2>
+        <p style="margin:4px 0 14px; color:var(--muted); font-size:0.88rem;">
+          Las propuestas se guardan en vivo para que la Comisión Directiva las evalúe en la curaduría.
+        </p>
+        <form id="proposal-form" class="form-grid">
+          <div class="field">
+            <label for="prop-title">Título *</label>
+            <input id="prop-title" class="input" style="width:100%;" required placeholder="Ej: La sal de la tierra">
+          </div>
+          <div class="field">
+            <label for="prop-year">Año / País</label>
+            <input id="prop-year" class="input" style="width:100%;" placeholder="Ej: 2014 • Brasil/Francia">
+          </div>
+          <div class="field">
+            <label for="prop-author">Tu nombre o curso (opcional)</label>
+            <input id="prop-author" class="input" style="width:100%;" placeholder="Ej: 2º Turismo">
+          </div>
+          <div class="field">
+            <label for="prop-poster">URL de afiche (opcional)</label>
+            <input id="prop-poster" class="input" style="width:100%;" placeholder="https://...">
+          </div>
+          <div class="field form-full">
+            <label for="prop-reason">¿Por qué aporta al ciclo? *</label>
+            <textarea id="prop-reason" class="textarea" required placeholder="Contanos brevemente su vínculo con el territorio, el turismo o el ambiente."></textarea>
+          </div>
+          <div class="form-full" style="display:flex; justify-content:flex-end;">
+            <button type="submit" class="btn btn-verde">Enviar propuesta</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Propuestas enviadas en este ciclo</h3>
+        <div id="proposals-list" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CURADURÍA CD -->
+    <section class="panel" id="panel-curar" aria-label="Curaduría Comisión Directiva">
+      <div id="curar-locked" class="locked-box" hidden>
+        <h3>Acceso restringido</h3>
+        <p>Iniciá sesión con tu perfil de Comisión Directiva para gestionar ciclos, curar el Top 10 y moderar propuestas.</p>
+        <button type="button" class="btn btn-bordo" id="btn-open-cd-curar">Ingresar a CD</button>
+      </div>
+
+      <div id="curar-content" hidden>
+        <div class="card">
+          <h3>Ciclo y estado de votación</h3>
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field">
+              <label for="cfg-cycle-name">Nombre del ciclo</label>
+              <input id="cfg-cycle-name" class="input" style="width:100%;">
+            </div>
+            <div class="field">
+              <label for="cfg-cycle-status">Estado</label>
+              <select id="cfg-cycle-status" class="select" style="width:100%;">
+                <option value="open">Abierta (votación activa)</option>
+                <option value="proposals">Solo propuestas</option>
+                <option value="closed">Cerrada (resultados finales)</option>
+              </select>
+            </div>
+            <div class="form-full" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-bordo btn-sm" id="btn-save-cycle">Guardar ciclo</button>
+              <button type="button" class="btn btn-verde btn-sm" id="btn-new-cycle">+ Nuevo ciclo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card green">
+          <h3>Agregar / editar película del Top 10</h3>
+          <form id="movie-form" class="form-grid" style="margin-top:12px;">
+            <input type="hidden" id="movie-id">
+            <div class="field">
+              <label for="movie-title">Título *</label>
+              <input id="movie-title" class="input" style="width:100%;" required>
+            </div>
+            <div class="field">
+              <label for="movie-meta">Año / Dirección / Duración</label>
+              <input id="movie-meta" class="input" style="width:100%;" placeholder="2022 • 98 min">
+            </div>
+            <div class="field form-full">
+              <label for="movie-poster">URL del afiche</label>
+              <input id="movie-poster" class="input" style="width:100%;" placeholder="https://...">
+            </div>
+            <div class="field form-full">
+              <label for="movie-syn">Sinopsis breve</label>
+              <textarea id="movie-syn" class="textarea"></textarea>
+            </div>
+            <div class="form-full" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-verde btn-sm">Guardar en Top 10</button>
+              <button type="button" class="btn btn-light btn-sm" id="btn-clear-movie">Limpiar</button>
+            </div>
+          </form>
+          <div id="curar-movies-list" style="margin-top:16px;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Moderación de propuestas</h3>
+          <div id="curar-proposals-list" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EDICIÓN TOTAL (LAYOUT) -->
+    <section class="panel" id="panel-diseno" aria-label="Edición total de layout">
+      <div id="diseno-locked" class="locked-box" hidden>
+        <h3>Acceso restringido a Presidencia / Secretaría General</h3>
+        <p>Solo los cargos ejecutivos habilitados pueden modificar textos base y CSS global en vivo.</p>
+      </div>
+      <div id="diseno-content" hidden>
+        <div class="card">
+          <h3>Textos del Hero y CSS global</h3>
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field">
+              <label for="layout-badge">Badge superior</label>
+              <input id="layout-badge" class="input" style="width:100%;">
+            </div>
+            <div class="field">
+              <label for="layout-title">Título principal</label>
+              <input id="layout-title" class="input" style="width:100%;">
+            </div>
+            <div class="field form-full">
+              <label for="layout-subtitle">Subtítulo</label>
+              <textarea id="layout-subtitle" class="textarea"></textarea>
+            </div>
+            <div class="field form-full">
+              <label for="layout-css">CSS personalizado (se replica en todos los dispositivos)</label>
+              <textarea id="layout-css" class="textarea" style="min-height:140px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;"></textarea>
+            </div>
+            <div class="form-full" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-bordo" id="btn-save-layout">Publicar layout en vivo</button>
+              <button type="button" class="btn btn-light" id="btn-reset-layout">Restablecer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="oasis-footer-slot"></div>
+  <div class="toast" id="butaca-toast" role="status" aria-live="polite"></div>
+
+  <!-- Layout base OASIS + IDs CD -->
+  <script>
+    (function () {
+      // ===== APP INSTALABLE (PWA) =====
+      (function activarApp() {
+        function agregar(selector, etiqueta, atributos) {
+          if (document.querySelector(selector)) return;
+          const el = document.createElement(etiqueta);
+          Object.assign(el, atributos);
+          document.head.appendChild(el);
+        }
+        agregar('link[rel="manifest"]', "link", { rel: "manifest", href: "manifest.json" });
+        agregar('meta[name="theme-color"]', "meta", { name: "theme-color", content: "#7a0006" });
+        agregar('link[rel="apple-touch-icon"]', "link", { rel: "apple-touch-icon", href: "icon-192.png" });
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.register("sw.js").catch(() => {});
+        }
+      })();
+
+      // ===== 0. ASEGURAR VIEWPORT MÓVIL EN TODAS LAS PÁGINAS =====
+      (function ensureViewport() {
+        let meta = document.querySelector('meta[name="viewport"]');
+        const desired = "width=device-width, initial-scale=1.0, viewport-fit=cover";
+        if (!meta) {
+          meta = document.createElement("meta");
+          meta.name = "viewport";
+          meta.content = desired;
+          document.head.insertBefore(meta, document.head.firstChild);
+        } else if (
+          !/width\s*=\s*device-width/i.test(meta.content) ||
+          /initial-scale\s*=\s*0\./i.test(meta.content)
+        ) {
+          meta.content = desired;
+        }
+      })();
+
+      // ===== CONFIGURACIÓN DEL PORTAL CD =====
+      const PORTAL_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
+      const SESSION_STORAGE_KEY = "oasis_cd_session";
+      const EXEC_IDS = new Set([101, 102]);
+      const BUZON_VIEWERS = new Set([101, 102, 103]);
+      const FERIA_VIEWERS = new Set([101, 102, 104, 105]);
+      const ASAMBLEA_EDITORS = new Set([101, 102]);
+      const NOTICIAS_EDITORS = new Set([101, 102]);
+      const ACTAS_EDITORS = new Set([101, 102, 108]);
+      const ESTATUTO_EDITORS = new Set([101, 102, 108]);
+      const CALENDARIO_EDITORS = new Set([101, 102]);
+      const CENTER_EMAIL = "centrodeestudiantes.fta@upc.edu.ar";
+      const LINKTREE_URL = "links-redes.html";
+
+      if (!document.getElementById("oasis-google-fonts")) {
+        const fontLink = document.createElement("link");
+        fontLink.id = "oasis-google-fonts";
+        fontLink.rel = "stylesheet";
+        fontLink.href =
+          "https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
+        document.head.appendChild(fontLink);
+      }
+
+      if (!document.getElementById("oasis-layout-styles")) {
+        const style = document.createElement("style");
+        style.id = "oasis-layout-styles";
+        style.textContent = `
+          html, body { max-width: 100%; overflow-x: clip; margin: 0; padding: 0; -webkit-text-size-adjust: 100%; }
+          .oasis-header-wrap {
+            --oh-burgundy: #7a0e19; --oh-burgundy-dark: #5c0912; --oh-green: #0d6355; --oh-green-dark: #094a40;
+            --oh-text: #1c1e21; --oh-muted: #525860; --oh-border: #e5e7eb; --oh-soft: #f8f9fa; --oh-surface: #ffffff;
+            --oh-tilt-x: 0deg; --oh-tilt-y: 0deg; --oh-glow-x: 50%; --oh-glow-y: 50%;
+            position: sticky; top: 0; z-index: 1000; width: 100%;
+            background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+            font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            animation: oh-fade-down 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
+          .oasis-header-wrap.is-scrolled { background: rgba(255, 255, 255, 0.92); border-bottom-color: rgba(122, 14, 25, 0.14); box-shadow: 0 10px 28px rgba(17, 19, 24, 0.1); }
+          .oasis-scroll-progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0%; background: linear-gradient(90deg, var(--oh-burgundy), #b31b2b, var(--oh-green), #16a085, var(--oh-burgundy)); background-size: 250% 100%; animation: oh-gradient-flow 4s linear infinite; transition: width 0.08s linear; pointer-events: none; }
+          .oasis-header-wrap *, .oasis-header-wrap *::before, .oasis-header-wrap *::after { box-sizing: border-box; }
+          .oasis-header-wrap a:focus-visible, .oasis-header-wrap button:focus-visible, .oasis-header-wrap input:focus-visible, .oasis-header-wrap select:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+          .oasis-header-inner { max-width: 1440px; width: 100%; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 0; }
+          .oasis-h-logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; flex: 0 1 auto; min-width: 0; border-radius: 10px; padding: 2px 6px 2px 4px; perspective: 600px; }
+          .oasis-logo-ar-stage { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; padding: 2px; transform-style: preserve-3d; transform: rotateX(var(--oh-tilt-x)) rotateY(var(--oh-tilt-y)); }
+          .oasis-h-logo img { height: 36px; width: auto; display: block; border-radius: 8px; flex-shrink: 0; }
+          .oasis-h-brand { display: flex; flex-direction: column; line-height: 1.08; min-width: 0; overflow: hidden; }
+          .oasis-h-brand strong { font-family: "Outfit", "Inter", sans-serif; font-size: 0.92rem; font-weight: 800; color: var(--oh-burgundy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .oasis-h-brand span { font-size: 0.64rem; font-weight: 700; color: var(--oh-green); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+          .oasis-nav { display: flex; align-items: center; flex: 1 1 auto; justify-content: center; min-width: 0; }
+          .oasis-nav-list { position: relative; display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+          .oasis-nav-pill { position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: 9px; background: #fdf2f3; border: 1px solid #f1c6cb; opacity: 0; pointer-events: none; z-index: 0; transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease; }
+          .oasis-nav-item { position: relative; z-index: 1; }
+          .oasis-nav-link { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 4px; padding: 6px 9px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--oh-text); font-family: inherit; font-size: 0.79rem; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; }
+          .oasis-nav-link:hover, .oasis-nav-item.open > .oasis-nav-link, .oasis-nav-link.is-active { color: var(--oh-burgundy); background: #fdf2f3; border-color: #f1c6cb; }
+          .oasis-caret { display: inline-block; font-size: 0.68rem; }
+          .oasis-dropdown { position: absolute; top: calc(100% + 10px); left: 0; min-width: 280px; background: #fff; border: 1px solid var(--oh-border); border-top: 3px solid var(--oh-burgundy); border-radius: 16px; padding: 8px; list-style: none; margin: 0; box-shadow: 0 18px 40px rgba(17, 19, 24, 0.14); opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.98); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; z-index: 1005; }
+          .oasis-nav-item:last-child .oasis-dropdown { left: auto; right: 0; }
+          .oasis-dropdown.cols-2 { min-width: 460px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+          .oasis-nav-item.open > .oasis-dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+          .oasis-dropdown a { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; border-radius: 10px; text-decoration: none; color: var(--oh-text); }
+          .oasis-dropdown a:hover { background: var(--oh-soft); }
+          .oasis-dd-ico { width: 30px; height: 30px; border-radius: 8px; background: #fdf2f3; color: var(--oh-burgundy); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+          .oasis-dropdown.green-accent { border-top-color: var(--oh-green); }
+          .oasis-dropdown.green-accent .oasis-dd-ico { background: #eaf4f2; color: var(--oh-green); }
+          .oasis-dd-text strong { display: block; font-size: 0.85rem; font-weight: 700; }
+          .oasis-dd-text small { display: block; font-size: 0.74rem; color: var(--oh-muted); margin-top: 2px; }
+          .oasis-h-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+          .oasis-icon-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--oh-border); background: #fff; color: var(--oh-text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+          .oasis-cd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--oh-burgundy); background: #fff; color: var(--oh-burgundy); font-family: inherit; font-size: 0.77rem; font-weight: 800; cursor: pointer; white-space: nowrap; text-decoration: none; line-height: 1; }
+          .oasis-cd-btn.is-logged { background: var(--oh-burgundy); color: #fff; }
+          .oasis-edit-btn { border-color: var(--oh-green); color: var(--oh-green); background: #eaf4f2; }
+          #oh-btn-edit-page.is-allowed { display: inline-flex !important; }
+          .oasis-cta-buzon { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 8px; background: var(--oh-green); color: #fff; font-size: 0.77rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+          .oasis-menu-toggle { display: none; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--oh-border); background: #fff; color: var(--oh-burgundy); cursor: pointer; align-items: center; justify-content: center; padding: 0; }
+          .oasis-hamburger { width: 18px; height: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+          .oasis-hamburger span { display: block; height: 2.2px; width: 100%; border-radius: 999px; background: currentColor; }
+          .oasis-mobile-cd-actions { display: none; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--oh-border); }
+          .oasis-utility-bar { display: none; border-top: 1px solid var(--oh-border); background: var(--oh-soft); padding: 12px 20px; }
+          .oasis-utility-bar.open { display: block; }
+          .oasis-utility-inner { max-width: 900px; margin: 0 auto; }
+          .oasis-quick-search-box { position: relative; }
+          .oasis-quick-search-input { width: 100%; padding: 10px 16px 10px 40px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-family: inherit; font-size: 0.92rem; }
+          .oasis-quick-search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--oh-muted); }
+          .oasis-search-results { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; max-height: 240px; overflow-y: auto; }
+          .oasis-search-results a { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #fff; border: 1px solid var(--oh-border); border-radius: 10px; text-decoration: none; color: var(--oh-text); font-size: 0.84rem; font-weight: 700; }
+          .oasis-a11y-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+          .oasis-a11y-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+          .oasis-a11y-btn { padding: 7px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+          .oasis-a11y-btn.active { background: var(--oh-burgundy); color: #fff; border-color: var(--oh-burgundy); }
+          .oasis-cd-backdrop { position: fixed; inset: 0; background: rgba(15, 17, 21, 0.65); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9999; }
+          .oasis-cd-backdrop.open { display: flex; }
+          .oasis-cd-modal { width: 100%; max-width: 420px; background: #fff; color: #1c1e21; border-radius: 18px; border-top: 5px solid #7a0e19; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); position: relative; }
+          .oasis-cd-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e5e7eb; background: #f8f9fa; cursor: pointer; font-weight: 800; }
+          .oasis-cd-eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: #0d6355; background: #eaf4f2; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+          .oasis-cd-label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
+          .oasis-cd-field { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #d1d5db; background: #f9fafb; font-family: inherit; font-size: 0.92rem; margin-bottom: 14px; }
+          .oasis-cd-submit { width: 100%; padding: 12px; border-radius: 10px; border: 0; background: #7a0e19; color: #fff; font-weight: 800; cursor: pointer; }
+          .oasis-cd-logout { width: 100%; padding: 11px; border-radius: 10px; border: 1.5px solid #d1d5db; background: #fff; font-weight: 700; cursor: pointer; }
+          .oasis-cd-error { margin-top: 10px; font-size: 0.84rem; font-weight: 700; color: #b91c1c; min-height: 18px; }
+          .oasis-cd-profile-box { background: #f8f9fa; border: 1px solid #e5e7eb; border-left: 4px solid #0d6355; border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+          .oasis-sr-only, .of-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+          @media (max-width: 1200px) {
+            .oasis-menu-toggle { display: inline-flex !important; }
+            .oasis-nav-pill { display: none !important; }
+            .oasis-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 2px solid var(--oh-burgundy); padding: 12px 16px 22px; max-height: calc(100vh - 68px); overflow-y: auto; }
+            .oasis-nav.open { display: block; }
+            .oasis-nav-list { flex-direction: column; align-items: stretch; gap: 4px; }
+            .oasis-dropdown, .oasis-dropdown.cols-2 { position: static; display: none; grid-template-columns: 1fr; box-shadow: none; border: 0; border-left: 3px solid var(--oh-burgundy); border-radius: 0; margin: 4px 0 8px 10px; opacity: 1; visibility: visible; transform: none; }
+            .oasis-nav-item.open > .oasis-dropdown { display: grid; }
+          }
+          @media (max-width: 768px) {
+            .oasis-cd-btn .cd-txt, .oasis-cta-buzon .cta-txt { display: none; }
+            .oasis-cta-buzon::after { content: "Buzón"; }
+            #oh-btn-oficina-cd, #oh-btn-edit-page { display: none !important; }
+            .oasis-header-wrap.has-edit-btn .oasis-mobile-cd-actions { display: flex; }
+          }
+
+          .oasis-footer { --of-burgundy: #7a0e19; --of-emerald: #0d6355; --of-bg: #16171b; --of-surface: #212228; --of-border: rgba(255,255,255,0.14); --of-muted: #d1d5db; background: var(--of-bg) !important; color: #fff !important; position: relative; margin: 0; }
+          .oasis-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #7a0e19, #d63031, #0d6355, #16a085, #7a0e19); background-size: 300% 100%; animation: oh-gradient-flow 6s linear infinite; }
+          .oasis-footer-inner { max-width: 1240px; margin: 0 auto; padding: 52px 24px 28px; }
+          .oasis-footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 34px; margin-bottom: 36px; }
+          .oasis-footer-grid > * { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+          .oasis-footer.is-visible .oasis-footer-grid > * { opacity: 1; transform: translateY(0); }
+          .oasis-f-brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 14px; text-decoration: none !important; }
+          .oasis-f-ar-badge { padding: 3px; border-radius: 13px; background: linear-gradient(135deg, rgba(214,48,49,0.45), rgba(22,160,133,0.25)); transform: rotateX(var(--of-tilt-x, 0deg)) rotateY(var(--of-tilt-y, 0deg)); }
+          .oasis-f-brand img { max-height: 46px; border-radius: 10px; display: block; }
+          .oasis-f-brand-title { margin: 0; font-size: 1.1rem; font-weight: 800; color: #fff !important; }
+          .oasis-f-brand-sub { display: block; font-size: 0.78rem; color: #9eead9 !important; font-weight: 700; }
+          .oasis-f-desc { font-size: 0.87rem; line-height: 1.6; color: var(--of-muted) !important; }
+          .oasis-f-sede { font-size: 0.84rem; background: var(--of-surface); border: 1px solid var(--of-border); border-left: 4px solid var(--of-emerald); border-radius: 12px; padding: 14px 16px; }
+          .oasis-f-sede-row { margin: 0 0 6px; } .oasis-f-sede-row:last-child { margin-bottom: 0; }
+          .oasis-f-sede a { color: #86efac !important; }
+          .oasis-f-copy-btn { background: #2b3a3a; border: 1px solid #4b6363; color: #9eead9 !important; font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; cursor: pointer; margin-left: 6px; }
+          .oasis-f-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+          .oasis-footer a.oasis-f-pill { display: inline-flex; align-items: center; gap: 7px; padding: 9px 17px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; text-decoration: none !important; color: #fff !important; background: var(--of-emerald) !important; }
+          .oasis-footer a.oasis-f-pill.burgundy { background: var(--of-burgundy) !important; }
+          .oasis-f-col h3 { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #fff !important; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--of-border); }
+          .oasis-f-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+          .oasis-f-links a { color: #e5e7eb !important; text-decoration: none !important; font-size: 0.87rem; display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,0.02); }
+          .oasis-f-links a:hover { background: rgba(255,255,255,0.08); }
+          .oasis-footer-bottom { border-top: 1px solid var(--of-border); padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 0.82rem; color: var(--of-muted) !important; }
+          .oasis-f-bottom-right { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+          .oasis-f-legal a { color: #e5e7eb !important; }
+          .oasis-f-top-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--of-surface); border: 1px solid var(--of-border); color: #fff !important; font-weight: 700; cursor: pointer; }
+          .oasis-f-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #111318; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 10000; }
+          .oasis-f-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+          @keyframes oh-fade-down { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+          @keyframes oh-gradient-flow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+          @media (max-width: 980px) { .oasis-footer-grid { grid-template-columns: 1fr 1fr; } }
+          @media (max-width: 600px) { .oasis-footer-grid { grid-template-columns: 1fr; } }
+        `;
+        document.head.appendChild(style);
+      }
+
+      function normalizePageSlug(rawPath) {
+        const clean = String(rawPath || "").split("?")[0].split("#")[0].replace(/\/+$/, "");
+        const last = (clean.split("/").pop() || "index.html").toLowerCase();
+        return last.endsWith(".html") ? last.slice(0, -5) : last;
+      }
+      const currentSlug = normalizePageSlug(window.location.pathname || "index.html");
+
+      function normalizeSession(rawSession) {
+        if (!rawSession || typeof rawSession !== "object") return null;
+        const memberSrc = rawSession.member || rawSession.user || rawSession;
+        const id = Number(memberSrc.id ?? memberSrc.memberId ?? rawSession.memberId);
+        if (!Number.isFinite(id) || id <= 0) return null;
+        const pin = String(
+          rawSession.pin ?? memberSrc.pin ?? sessionStorage.getItem("oasis_cd_pin") ?? localStorage.getItem("oasis_cd_pin") ?? ""
+        ).trim();
+        return {
+          member: {
+            id,
+            name: String(memberSrc.name || `Miembro ${id}`).trim(),
+            role: String(memberSrc.role || "cd").trim(),
+            area: String(memberSrc.area || "Comisión Directiva").trim(),
+          },
+          pin,
+        };
+      }
+
+      function readStoredSession() {
+        for (const store of [localStorage, sessionStorage]) {
+          for (const key of [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasisUser"]) {
+            try {
+              const raw = store.getItem(key);
+              if (!raw) continue;
+              const normalized = normalizeSession(JSON.parse(raw));
+              if (normalized) return normalized;
+            } catch (_) {}
+          }
+        }
+        return null;
+      }
+
+      const sessionListeners = new Set();
+      const getSession = () => readStoredSession();
+      const getMemberInfo = (session = getSession()) => (normalizeSession(session) || {}).member || null;
+      const getMemberId = (session = getSession()) => (getMemberInfo(session) ? getMemberInfo(session).id : NaN);
+      const getPin = (session = getSession()) => (normalizeSession(session) || {}).pin || "";
+      function canEdit(allowedIds, session = getSession()) {
+        const id = getMemberId(session);
+        if (!Number.isFinite(id)) return false;
+        if (allowedIds instanceof Set) return allowedIds.has(id);
+        if (Array.isArray(allowedIds)) return allowedIds.map(Number).includes(id);
+        return EXEC_IDS.has(id);
+      }
+      const isExec = (session = getSession()) => canEdit(EXEC_IDS, session);
+      const hasAnyCdSession = (session = getSession()) => Number.isFinite(getMemberId(session));
+
+      function emitSessionChange(session) {
+        const normalized = normalizeSession(session);
+        sessionListeners.forEach((fn) => { try { fn(normalized); } catch (_) {} });
+        window.dispatchEvent(new CustomEvent("oasis:session-change", { detail: normalized }));
+      }
+
+      function setSession(rawSession) {
+        const normalized = normalizeSession(rawSession);
+        try {
+          if (normalized) {
+            localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(normalized));
+            if (normalized.pin) {
+              sessionStorage.setItem("oasis_cd_pin", normalized.pin);
+              localStorage.setItem("oasis_cd_pin", normalized.pin);
+            }
+          } else {
+            for (const key of [SESSION_STORAGE_KEY, "oasisSession", "oasis_session", "oasisUser", "oasis_cd_pin"]) {
+              localStorage.removeItem(key);
+              sessionStorage.removeItem(key);
+            }
+          }
+        } catch (_) {}
+        updateCdUI();
+        emitSessionChange(normalized);
+      }
+
+      function onSessionChange(callback, { immediate = true } = {}) {
+        sessionListeners.add(callback);
+        if (immediate) { try { callback(getSession()); } catch (_) {} }
+        return () => sessionListeners.delete(callback);
+      }
+
+      const headerHTML = `
+        <header class="oasis-header-wrap" id="oasis-header">
+          <div class="oasis-header-inner">
+            <a href="index.html" class="oasis-h-logo" aria-label="CEFTA OASIS — Volver a la página de inicio">
+              <span class="oasis-logo-ar-stage" data-ar-tilt="header">
+                <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="">
+              </span>
+              <div class="oasis-h-brand">
+                <strong>CEFTA OASIS</strong>
+                <span>FTA • UPC 2026–2027</span>
+              </div>
+            </a>
+            <nav class="oasis-nav" id="oasis-nav" aria-label="Navegación principal del portal">
+              <ul class="oasis-nav-list">
+                <li class="oasis-nav-pill" id="oh-nav-pill" aria-hidden="true"></li>
+                <li class="oasis-nav-item"><a href="index.html" class="oasis-nav-link">Inicio</a></li>
+                <li class="oasis-nav-item">
+                  <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true">Institucional <span class="oasis-caret">▾</span></button>
+                  <ul class="oasis-dropdown cols-2">
+                    <li><a href="formula-ejecutiva.html"><span class="oasis-dd-ico">🏛️</span><span class="oasis-dd-text"><strong>Fórmula Ejecutiva</strong><small>Presidencia, Sec. General y resoluciones</small></span></a></li>
+                    <li><a href="calendario-de-oficina.html"><span class="oasis-dd-ico">🗓️</span><span class="oasis-dd-text"><strong>Calendario de oficina</strong><small>Horarios de guardia y trámites</small></span></a></li>
+                    <li><a href="cuerpo-de-delegados.html"><span class="oasis-dd-ico">🤝</span><span class="oasis-dd-text"><strong>Cuerpo de Delegados</strong><small>Representación por carrera y curso</small></span></a></li>
+                    <li><a href="asamblea-general.html"><span class="oasis-dd-ico">📣</span><span class="oasis-dd-text"><strong>Asamblea General</strong><small>Órgano soberano de estudiantes</small></span></a></li>
+                    <li><a href="estatuto-y-transparencia.html"><span class="oasis-dd-ico">📜</span><span class="oasis-dd-text"><strong>Estatuto y transparencia</strong><small>Articulado oficial y descargas</small></span></a></li>
+                    <li><a href="noticias-y-novedades.html"><span class="oasis-dd-ico">📰</span><span class="oasis-dd-text"><strong>Noticias y novedades</strong><small>Comunicados y anuncios recientes</small></span></a></li>
+                    <li><a href="archivo-historico.html"><span class="oasis-dd-ico">🕰️</span><span class="oasis-dd-text"><strong>Archivo Histórico</strong><small>Hitos y memoria institucional</small></span></a></li>
+                  </ul>
+                </li>
+                <li class="oasis-nav-item">
+                  <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true">Secretarías <span class="oasis-caret">▾</span></button>
+                  <ul class="oasis-dropdown cols-2 green-accent">
+                    <li><a href="asuntos-estudiantiles.html"><span class="oasis-dd-ico">🎓</span><span class="oasis-dd-text"><strong>Asuntos Estudiantiles</strong><small>Becas, cursado y defensa gremial</small></span></a></li>
+                    <li><a href="ambiente.html"><span class="oasis-dd-ico">🌿</span><span class="oasis-dd-text"><strong>Ambiente</strong><small>Sustentabilidad y territorio</small></span></a></li>
+                    <li><a href="prensa-y-difusion.html"><span class="oasis-dd-ico">📢</span><span class="oasis-dd-text"><strong>Prensa y Difusión</strong><small>Comunicación oficial y redes</small></span></a></li>
+                    <li><a href="finanzas.html"><span class="oasis-dd-ico">💼</span><span class="oasis-dd-text"><strong>Finanzas</strong><small>Balances y control patrimonial</small></span></a></li>
+                    <li><a href="actas.html"><span class="oasis-dd-ico">🗂️</span><span class="oasis-dd-text"><strong>Actas</strong><small>Registro formal y archivo</small></span></a></li>
+                    <li><a href="recreacion-y-cultura.html"><span class="oasis-dd-ico">🎨</span><span class="oasis-dd-text"><strong>Recreación y Cultura</strong><small>Eventos, talleres y deporte</small></span></a></li>
+                  </ul>
+                </li>
+                <li class="oasis-nav-item"><a href="ingreso-2027.html" class="oasis-nav-link">Ingreso 2027</a></li>
+                <li class="oasis-nav-item">
+                  <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true">Sesiones en vivo <span class="oasis-caret">▾</span></button>
+                  <ul class="oasis-dropdown">
+                    <li><a href="votaciones-asambleas-generales.html"><span class="oasis-dd-ico">🗳️</span><span class="oasis-dd-text"><strong>Asambleas Generales</strong><small>Tablero de votaciones en vivo</small></span></a></li>
+                    <li><a href="votaciones-comision-directiva.html"><span class="oasis-dd-ico">⚖️</span><span class="oasis-dd-text"><strong>Comisión Directiva</strong><small>Sesiones, quórum y mayoría</small></span></a></li>
+                  </ul>
+                </li>
+                <li class="oasis-nav-item">
+                  <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true">Vida estudiantil <span class="oasis-caret">▾</span></button>
+                  <ul class="oasis-dropdown green-accent">
+                    <li><a href="calendario-2027.html"><span class="oasis-dd-ico">📅</span><span class="oasis-dd-text"><strong>Calendario 2027</strong><small>Fechas académicas y mesas</small></span></a></li>
+                    <li><a href="carreras.html"><span class="oasis-dd-ico">🧭</span><span class="oasis-dd-text"><strong>Carreras</strong><small>Oferta académica y planes</small></span></a></li>
+                    <li><a href="reglamento-general-de-cursado.html"><span class="oasis-dd-ico">📘</span><span class="oasis-dd-text"><strong>Reglamento de Cursado</strong><small>Condiciones y correlatividades</small></span></a></li>
+                    <li><a href="bienestar-y-servicios.html"><span class="oasis-dd-ico">🚌</span><span class="oasis-dd-text"><strong>Bienestar y servicios</strong><small>Becas, boleto y protocolo UPC</small></span></a></li>
+                    <li><a href="feria-emprendedora.html"><span class="oasis-dd-ico">🛍️</span><span class="oasis-dd-text"><strong>Feria Emprendedora</strong><small>Catálogo e inscripción</small></span></a></li>
+                  </ul>
+                </li>
+                <li class="oasis-nav-item">
+                  <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true">Herramientas <span class="oasis-caret">▾</span></button>
+                  <ul class="oasis-dropdown cols-2">
+                    <li><a href="guia-de-idiomas.html"><span class="oasis-dd-ico">🗣️</span><span class="oasis-dd-text"><strong>Guía de idiomas</strong><small>Recursos y acreditación</small></span></a></li>
+                    <li><a href="calculadora-de-asistencia.html"><span class="oasis-dd-ico">🧮</span><span class="oasis-dd-text"><strong>Calculadora de asistencia</strong><small>Calculá tu % de regularidad</small></span></a></li>
+                    <li><a href="simulador-avance-carrera.html"><span class="oasis-dd-ico">📈</span><span class="oasis-dd-text"><strong>Simulador de avance</strong><small>Seguimiento de materias aprobadas</small></span></a></li>
+                    <li><a href="sdg-simulador.html"><span class="oasis-dd-ico">✈️</span><span class="oasis-dd-text"><strong>Simulador GDS</strong><small>Práctica estilo Amadeus y tickets</small></span></a></li>
+                    <li><a href="portal-academico-y-apuntes.html"><span class="oasis-dd-ico">📂</span><span class="oasis-dd-text"><strong>Banco de apuntes</strong><small>Bibliografía y programas</small></span></a></li>
+                    <li><a href="biblioteca-del-centro.html"><span class="oasis-dd-ico">📚</span><span class="oasis-dd-text"><strong>Biblioteca del Centro</strong><small>Préstamo de material físico</small></span></a></li>
+                    <li><a href="colectivos.html"><span class="oasis-dd-ico">🚏</span><span class="oasis-dd-text"><strong>Colectivos</strong><small>Líneas hacia la FTA</small></span></a></li>
+                    <li id="oh-nav-linktree" style="display:none;"><a href="${LINKTREE_URL}"><span class="oasis-dd-ico">🔗</span><span class="oasis-dd-text"><strong>Linktree</strong><small>Solo Presidencia y Sec. General</small></span></a></li>
+                    <li id="oh-nav-oficina-cd" style="display:none;"><a href="oficina-cd.html"><span class="oasis-dd-ico">🏢</span><span class="oasis-dd-text"><strong>Oficina CD</strong><small>Mensajes, directivas, caja y firmas</small></span></a></li>
+                  </ul>
+                </li>
+              </ul>
+              <div class="oasis-mobile-cd-actions" id="oh-mobile-cd-actions">
+                <a href="oficina-cd.html" class="oasis-cd-btn">🏢 Oficina CD</a>
+                <button type="button" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-edit-page-mobile">✏️ Editar página</button>
+              </div>
+            </nav>
+            <div class="oasis-h-actions">
+              <button type="button" class="oasis-icon-btn" id="oh-btn-search" aria-label="Buscar sección en el portal" aria-expanded="false">🔍</button>
+              <button type="button" class="oasis-icon-btn" id="oh-btn-a11y" aria-label="Accesibilidad" aria-expanded="false">Aa</button>
+              <a href="oficina-cd.html" class="oasis-cd-btn" id="oh-btn-oficina-cd" style="display:none;">🏢 <span class="cd-txt">Oficina CD</span></a>
+              <button type="button" class="oasis-cd-btn oasis-edit-btn" id="oh-btn-edit-page" style="display:none;">✏️ <span class="cd-txt">Editar</span></button>
+              <button type="button" class="oasis-cd-btn" id="oh-btn-cd">🔐 <span class="cd-txt" id="oh-cd-btn-txt">Acceso CD</span></button>
+              <a href="buzon-fta.html" class="oasis-cta-buzon">📩 <span class="cta-txt">Buzón FTA</span></a>
+              <button type="button" class="oasis-menu-toggle" id="oh-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+                <span class="oasis-hamburger"><span></span><span></span><span></span></span>
+              </button>
+            </div>
+          </div>
+          <div class="oasis-utility-bar" id="oh-panel-search">
+            <div class="oasis-utility-inner">
+              <div class="oasis-quick-search-box">
+                <span class="oasis-quick-search-ico">🔍</span>
+                <input type="search" id="oh-search-input" class="oasis-quick-search-input" placeholder="¿Qué estás buscando? (ej: apuntes, becas, estatuto, colectivos...)">
+              </div>
+              <div class="oasis-search-results" id="oh-search-results"></div>
+            </div>
+          </div>
+          <div class="oasis-utility-bar" id="oh-panel-a11y">
+            <div class="oasis-utility-inner oasis-a11y-row">
+              <strong>Tamaño de lectura en el portal:</strong>
+              <div class="oasis-a11y-btns">
+                <button type="button" class="oasis-a11y-btn" data-font="100">Normal (100%)</button>
+                <button type="button" class="oasis-a11y-btn" data-font="112">Grande (112%)</button>
+                <button type="button" class="oasis-a11y-btn" data-font="125">Muy grande (125%)</button>
+              </div>
+            </div>
+          </div>
+          <div class="oasis-scroll-progress" id="oh-scroll-progress" aria-hidden="true"></div>
+        </header>
+
+        <div class="oasis-cd-backdrop" id="oasis-cd-backdrop" role="dialog" aria-modal="true" aria-labelledby="oasis-cd-title">
+          <div class="oasis-cd-modal">
+            <button type="button" class="oasis-cd-close" id="oasis-cd-close" aria-label="Cerrar ventana">×</button>
+            <div id="oasis-cd-login-view">
+              <span class="oasis-cd-eyebrow">Comisión Directiva</span>
+              <h3 id="oasis-cd-title">Ingreso de perfil</h3>
+              <p>Seleccioná tu cargo e ingresá tu PIN individual para habilitar la edición en la web.</p>
+              <label class="oasis-cd-label" for="oasis-cd-select">Cargo / Secretaría</label>
+              <select id="oasis-cd-select" class="oasis-cd-field">
+                <option value="101">Presidencia — Luciano José Villarreal</option>
+                <option value="102">Secretaría General — Florencia Salguero</option>
+                <option value="103">Asuntos Estudiantiles — Vacante</option>
+                <option value="104">Recreación y Cultura — Guillermo Sosa</option>
+                <option value="105">Ambiente — Giselle Echegaray</option>
+                <option value="106">Finanzas — Braian Boissonnet</option>
+                <option value="107">Prensa y Difusión — Abigail Gómez</option>
+                <option value="108">Actas — Melisa Robledo</option>
+              </select>
+              <label class="oasis-cd-label" for="oasis-cd-pin">PIN individual</label>
+              <input id="oasis-cd-pin" type="password" inputmode="numeric" class="oasis-cd-field" placeholder="Ingresá tu PIN">
+              <button type="button" class="oasis-cd-submit" id="oasis-cd-submit">Ingresar</button>
+              <div class="oasis-cd-error" id="oasis-cd-error"></div>
+            </div>
+            <div id="oasis-cd-session-view" style="display:none;">
+              <span class="oasis-cd-eyebrow">Sesión activa</span>
+              <h3>Perfil conectado</h3>
+              <div class="oasis-cd-profile-box">
+                <strong id="oasis-cd-prof-name">—</strong>
+                <span id="oasis-cd-prof-area">—</span>
+              </div>
+              <button type="button" class="oasis-cd-logout" id="oasis-cd-logout">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const footerHTML = `
+        <footer class="oasis-footer" aria-label="Pie de página del Portal Estudiantil CEFTA OASIS">
+          <div class="oasis-footer-inner">
+            <div class="oasis-footer-grid">
+              <div>
+                <a href="index.html" class="oasis-f-brand">
+                  <span class="oasis-f-ar-badge" data-ar-tilt="footer">
+                    <img src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="" loading="lazy">
+                  </span>
+                  <div>
+                    <h2 class="oasis-f-brand-title">CEFTA • OASIS</h2>
+                    <span class="oasis-f-brand-sub">Gestión 2026–2027</span>
+                  </div>
+                </a>
+                <p class="oasis-f-desc">Centro de Estudiantes de la Facultad de Turismo y Ambiente (UPC).</p>
+                <div class="oasis-f-sede">
+                  <p class="oasis-f-sede-row">📍 <strong>Sede FTA:</strong> Av. Cárcano 3590, Bº Chateau Carreras, Córdoba. <button type="button" class="oasis-f-copy-btn" id="of-copy-addr">Copiar dirección</button></p>
+                  <p class="oasis-f-sede-row">✉️ <strong>Correo oficial:</strong> <a href="mailto:${CENTER_EMAIL}">${CENTER_EMAIL}</a> <button type="button" class="oasis-f-copy-btn" id="of-copy-mail">Copiar correo</button></p>
+                </div>
+                <div class="oasis-f-actions">
+                  <a href="buzon-fta.html" class="oasis-f-pill burgundy">✉️ Buzón FTA</a>
+                  <a href="https://wa.me/message/JJN66WZN6Y5NL1" target="_blank" rel="noopener noreferrer" class="oasis-f-pill">💬 WhatsApp</a>
+                </div>
+              </div>
+              <nav class="oasis-f-col"><h3>Recursos y Vida Estudiantil</h3><ul class="oasis-f-links">
+                <li><a href="portal-academico-y-apuntes.html">📂 Banco digital de apuntes</a></li>
+                <li><a href="biblioteca-del-centro.html">📚 Biblioteca física</a></li>
+                <li><a href="feria-emprendedora.html">🛍️ Stand en la Feria</a></li>
+                <li><a href="ambiente.html">🌱 Emprendimientos verdes</a></li>
+              </ul></nav>
+              <nav class="oasis-f-col"><h3>Participación y Comunidad</h3><ul class="oasis-f-links">
+                <li><a href="ambiente.html">♻️ Campañas ambientales</a></li>
+                <li><a href="recreacion-y-cultura.html">💡 Proponer actividades</a></li>
+                <li><a href="recreacion-y-cultura.html">⚽ Equipos FTA</a></li>
+                <li><a href="https://whatsapp.com/channel/0029VbDsi8u3gvWgDqp1640f" target="_blank" rel="noopener noreferrer">📢 Canal de WhatsApp</a></li>
+                <li><a href="https://www.instagram.com/ce.oasis.fta?dlrf=M2I1eHdtYXcwN2J3" target="_blank" rel="noopener noreferrer">📷 Instagram @ce.oasis.fta</a></li>
+              </ul></nav>
+              <nav class="oasis-f-col"><h3>Transparencia y Actas</h3><ul class="oasis-f-links">
+                <li><a href="estatuto-y-transparencia.html">📜 Estatuto</a></li>
+                <li><a href="estatuto-y-transparencia.html">📊 Balances</a></li>
+                <li><a href="estatuto-y-transparencia.html">📖 Libro de Actas digital</a></li>
+              </ul></nav>
+            </div>
+            <div class="oasis-footer-bottom">
+              <span>© 2026 Centro de Estudiantes de la Facultad de Turismo y Ambiente (CEFTA) – UPC. Gestión OASIS.</span>
+              <div class="oasis-f-bottom-right">
+                <div class="oasis-f-legal"><a href="/privacy">Protección de Datos y Términos</a></div>
+                <button type="button" class="oasis-f-top-btn" id="of-scroll-top">↑ Volver arriba</button>
+              </div>
+            </div>
+          </div>
+          <div class="oasis-f-toast" id="of-toast" role="status" aria-live="polite"></div>
+        </footer>
+      `;
+
+      const hSlot = document.getElementById("oasis-header-slot");
+      const fSlot = document.getElementById("oasis-footer-slot");
+      if (hSlot) hSlot.innerHTML = headerHTML;
+      if (fSlot) fSlot.innerHTML = footerHTML;
+
+      const cdBtn = document.getElementById("oh-btn-cd");
+      const cdBtnTxt = document.getElementById("oh-cd-btn-txt");
+      const cdBackdrop = document.getElementById("oasis-cd-backdrop");
+      const cdClose = document.getElementById("oasis-cd-close");
+      const cdLoginView = document.getElementById("oasis-cd-login-view");
+      const cdSessionView = document.getElementById("oasis-cd-session-view");
+      const cdSelect = document.getElementById("oasis-cd-select");
+      const cdPin = document.getElementById("oasis-cd-pin");
+      const cdSubmit = document.getElementById("oasis-cd-submit");
+      const cdLogout = document.getElementById("oasis-cd-logout");
+      const cdError = document.getElementById("oasis-cd-error");
+      const cdProfName = document.getElementById("oasis-cd-prof-name");
+      const cdProfArea = document.getElementById("oasis-cd-prof-area");
+      const editPageBtn = document.getElementById("oh-btn-edit-page");
+      const editPageBtnMobile = document.getElementById("oh-btn-edit-page-mobile");
+      const oficinaCdBtn = document.getElementById("oh-btn-oficina-cd");
+      const navOficinaCdItem = document.getElementById("oh-nav-oficina-cd");
+      const navLinktreeItem = document.getElementById("oh-nav-linktree");
+      const header = document.getElementById("oasis-header");
+
+      function showToast(msg) {
+        const toast = document.getElementById("of-toast");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      function updateCdUI() {
+        const session = getSession();
+        const member = getMemberInfo(session);
+        const allowed = hasAnyCdSession(session);
+        if (cdBtn && cdBtnTxt && cdLoginView && cdSessionView) {
+          if (member) {
+            cdBtn.classList.add("is-logged");
+            cdBtnTxt.textContent = String(member.name).split(" ")[0] || "CD";
+            cdLoginView.style.display = "none";
+            cdSessionView.style.display = "block";
+            if (cdProfName) cdProfName.textContent = member.name;
+            if (cdProfArea) cdProfArea.textContent = `${member.area} • Rol: ${member.role}`;
+          } else {
+            cdBtn.classList.remove("is-logged");
+            cdBtnTxt.textContent = "Acceso CD";
+            cdLoginView.style.display = "block";
+            cdSessionView.style.display = "none";
+          }
+        }
+        if (editPageBtn) {
+          editPageBtn.classList.toggle("is-allowed", allowed);
+          editPageBtn.style.display = allowed ? "inline-flex" : "none";
+        }
+        if (oficinaCdBtn) oficinaCdBtn.style.display = allowed ? "inline-flex" : "none";
+        if (navOficinaCdItem) navOficinaCdItem.style.display = allowed ? "" : "none";
+        if (navLinktreeItem) navLinktreeItem.style.display = isExec(session) ? "" : "none";
+        if (header) header.classList.toggle("has-edit-btn", allowed);
+      }
+
+      function openCdModal() {
+        if (!cdBackdrop) return;
+        if (cdError) cdError.textContent = "";
+        updateCdUI();
+        cdBackdrop.classList.add("open");
+      }
+      function closeCdModal() {
+        if (cdBackdrop) cdBackdrop.classList.remove("open");
+      }
+
+      window.oasisCD = {
+        apiUrl: PORTAL_API_URL,
+        execIds: EXEC_IDS,
+        buzonViewers: BUZON_VIEWERS,
+        feriaViewers: FERIA_VIEWERS,
+        asambleaEditors: ASAMBLEA_EDITORS,
+        noticiasEditors: NOTICIAS_EDITORS,
+        actasEditors: ACTAS_EDITORS,
+        estatutoEditors: ESTATUTO_EDITORS,
+        calendarioEditors: CALENDARIO_EDITORS,
+        email: CENTER_EMAIL,
+        getSession, getMemberInfo, getMemberId, getPin, canEdit, isExec, hasAnyCdSession,
+        setSession, clearSession: () => setSession(null), onSessionChange,
+        openModal: openCdModal, closeModal: closeCdModal,
+      };
+
+      const nav = document.getElementById("oasis-nav");
+      const menuToggle = document.getElementById("oh-menu-toggle");
+      header.querySelectorAll(".oasis-nav-item").forEach((li) => {
+        const btn = li.querySelector("button.oasis-nav-link");
+        if (btn) btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !li.classList.contains("open");
+          header.querySelectorAll(".oasis-nav-item.open").forEach((o) => o.classList.remove("open"));
+          li.classList.toggle("open", willOpen);
+          btn.setAttribute("aria-expanded", String(willOpen));
+        });
+      });
+      header.querySelectorAll(".oasis-nav a[href]").forEach((a) => {
+        if (normalizePageSlug(a.getAttribute("href")) === currentSlug) a.classList.add("is-active");
+      });
+      if (menuToggle && nav) menuToggle.addEventListener("click", () => nav.classList.toggle("open"));
+
+      const btnSearch = document.getElementById("oh-btn-search");
+      const panelSearch = document.getElementById("oh-panel-search");
+      const searchInput = document.getElementById("oh-search-input");
+      const searchResults = document.getElementById("oh-search-results");
+      if (btnSearch && panelSearch) btnSearch.addEventListener("click", () => panelSearch.classList.toggle("open"));
+      if (searchInput && searchResults) {
+        searchInput.addEventListener("input", () => {
+          const q = searchInput.value.trim().toLowerCase();
+          searchResults.replaceChildren();
+          if (!q) return;
+          Array.from(header.querySelectorAll("#oasis-nav a[href]")).filter((a) => a.textContent.toLowerCase().includes(q)).slice(0, 8).forEach((a) => {
+            const link = document.createElement("a");
+            link.href = a.getAttribute("href");
+            link.textContent = a.textContent.trim();
+            searchResults.appendChild(link);
+          });
+        });
+      }
+
+      const btnA11y = document.getElementById("oh-btn-a11y");
+      const panelA11y = document.getElementById("oh-panel-a11y");
+      if (btnA11y && panelA11y) btnA11y.addEventListener("click", () => panelA11y.classList.toggle("open"));
+      header.querySelectorAll(".oasis-a11y-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const pct = b.dataset.font || "100";
+          document.documentElement.style.fontSize = pct + "%";
+          header.querySelectorAll(".oasis-a11y-btn").forEach((x) => x.classList.toggle("active", x === b));
+        });
+      });
+
+      const triggerEditor = () => {
+        if (!hasAnyCdSession()) return openCdModal();
+        if (window.OASIS_BUTACA_EDITOR?.open) window.OASIS_BUTACA_EDITOR.open();
+      };
+      if (editPageBtn) editPageBtn.addEventListener("click", triggerEditor);
+      if (editPageBtnMobile) editPageBtnMobile.addEventListener("click", triggerEditor);
+
+      if (cdBtn) cdBtn.addEventListener("click", openCdModal);
+      if (cdClose) cdClose.addEventListener("click", closeCdModal);
+      if (cdBackdrop) cdBackdrop.addEventListener("click", (e) => { if (e.target === cdBackdrop) closeCdModal(); });
+      if (cdSubmit) {
+        cdSubmit.addEventListener("click", async () => {
+          if (cdError) cdError.textContent = "";
+          const pin = cdPin ? cdPin.value.trim() : "";
+          if (!pin) { if (cdError) cdError.textContent = "Ingresá tu PIN individual."; return; }
+          cdSubmit.disabled = true;
+          try {
+            const res = await fetch(PORTAL_API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "login", memberId: Number(cdSelect.value), pin }),
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data?.ok) {
+              if (cdError) cdError.textContent = data?.error || "PIN o perfil incorrecto.";
+              return;
+            }
+            setSession({ member: data.member, pin });
+            if (cdPin) cdPin.value = "";
+            showToast(`¡Bienvenido/a, ${String(data.member.name).split(" ")[0]}!`);
+          } catch (_) {
+            if (cdError) cdError.textContent = "Error de red al conectar con /api/portal.";
+          } finally {
+            cdSubmit.disabled = false;
+          }
+        });
+      }
+      if (cdLogout) cdLogout.addEventListener("click", () => { setSession(null); closeCdModal(); showToast("Sesión cerrada."); });
+
+      const scrollProgress = document.getElementById("oh-scroll-progress");
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY || 0;
+        header.classList.toggle("is-scrolled", y > 10);
+        if (scrollProgress) {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          scrollProgress.style.width = `${Math.min(100, (y / max) * 100)}%`;
+        }
+      }, { passive: true });
+
+      const footerEl = document.querySelector(".oasis-footer");
+      if (footerEl) {
+        if ("IntersectionObserver" in window) {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((en) => { if (en.isIntersecting) { footerEl.classList.add("is-visible"); obs.disconnect(); } });
+          }, { threshold: 0.1 });
+          obs.observe(footerEl);
+        } else footerEl.classList.add("is-visible");
+      }
+
+      const copyText = (txt, msg) => {
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => showToast(msg));
+      };
+      document.getElementById("of-copy-addr")?.addEventListener("click", () => copyText("Av. Cárcano 3590, Bº Chateau Carreras, Córdoba", "¡Dirección copiada!"));
+      document.getElementById("of-copy-mail")?.addEventListener("click", () => copyText(CENTER_EMAIL, "¡Correo copiado!"));
+      document.getElementById("of-scroll-top")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      updateCdUI();
+      emitSessionChange(getSession());
+    })();
+  </script>
+
+  <!-- Lógica de Butaca Abierta + Sincronización en vivo multi-dispositivo -->
+  <script>
+    (function () {
+      const API_URL = window.oasisCD.apiUrl;
+      const CACHE_KEY = "oasis_butaca_cache_v1";
+      const DEVICE_KEY = "oasis_butaca_device_id";
+      const CHANNEL_NAME = "oasis_butaca_live";
+
+      const DEFAULT_LAYOUT = {
+        badge: "Facultad de Turismo y Ambiente • UPC",
+        title: "Butaca Abierta",
+        subtitle: "Ciclo de cine con mirada territorial y ambiental: proponé películas durante el año, explorá las 10 seleccionadas por OASIS y votá una vez por dispositivo.",
+        css: "",
+      };
+
+      const DEFAULT_STATE = {
+        updatedAt: 0,
+        activeCycleId: "2026-t1",
+        layout: { ...DEFAULT_LAYOUT },
+        cycles: [
+          {
+            id: "2026-t1",
+            name: "Ciclo 2026 • Territorio y Ambiente",
+            status: "open",
+            movies: [
+              { id: "m1", title: "La sal de la tierra", meta: "2014 • 110 min", poster: "", synopsis: "Registro documental sobre ecología, memoria y comunidades." },
+              { id: "m2", title: "El ciudadano ilustre", meta: "2016 • 118 min", poster: "", synopsis: "Mirada crítica sobre identidad local y retorno." },
+            ],
+            votesByMovie: {},
+            proposals: [],
+          },
+        ],
+      };
+
+      function getDeviceId() {
+        try {
+          let id = localStorage.getItem(DEVICE_KEY);
+          if (!id) {
+            id = "dev_" + Math.random().toString(36).slice(2, 12) + "_" + Date.now().toString(36);
+            localStorage.setItem(DEVICE_KEY, id);
+          }
+          return id;
+        } catch (_) {
+          return "dev_anon";
+        }
+      }
+
+      const deviceId = getDeviceId();
+      const channel = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+      let state = loadCachedState();
+      let liveEnabled = true;
+      let pollTimer = null;
+      let isSaving = false;
+
+      function loadCachedState() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.cycles) && parsed.cycles.length) return parsed;
+          }
+        } catch (_) {}
+        return structuredClone(DEFAULT_STATE);
+      }
+
+      function saveCachedState(next) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(next)); } catch (_) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("butaca-toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function setSyncPill(text, cls = "gray") {
+        const pill = document.getElementById("sync-pill");
+        if (!pill) return;
+        pill.textContent = text;
+        pill.className = `pill ${cls}`;
+      }
+
+      function getActiveCycle() {
+        return state.cycles.find((c) => c.id === state.activeCycleId) || state.cycles[0];
+      }
+
+      function getDeviceVote(cycle) {
+        return cycle?.votesByDevice?.[deviceId] || null;
+      }
+
+      function hasUserTyping() {
+        const active = document.activeElement;
+        if (!active) return false;
+        const panel = active.closest("#panel-proponer, #panel-curar, #panel-diseno");
+        return Boolean(panel && (active.tagName === "INPUT" || active.tagName === "TEXTAREA"));
+      }
+
+      async function fetchRemoteState({ silent = false } = {}) {
+        if (!silent) setSyncPill("⏳ Sincronizando…", "gray");
+        try {
+          const url = `${API_URL}?resource=butaca&t=${Date.now()}`;
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const remote = data?.butaca || data?.state || data?.data;
+          if (remote && Array.isArray(remote.cycles) && remote.cycles.length) {
+            state = remote;
+            saveCachedState(state);
+            renderAll();
+            const hora = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            setSyncPill(`🟢 En vivo • ${hora}`, "green");
+          } else {
+            setSyncPill("🟡 Sin datos remotos", "amber");
+          }
+        } catch (_) {
+          renderAll();
+          setSyncPill("🟠 Offline / caché local", "amber");
+        }
+      }
+
+      async function pushMutation(action, payload = {}) {
+        if (isSaving) return;
+        isSaving = true;
+        setSyncPill("☁️ Guardando…", "amber");
+        const session = window.oasisCD.getSession();
+        const body = {
+          action,
+          resource: "butaca",
+          deviceId,
+          memberId: session?.member?.id || null,
+          pin: session?.pin || null,
+          cycleId: getActiveCycle()?.id,
+          state,
+          ...payload,
+        };
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          const data = await res.json().catch(() => null);
+          if (!res.ok || data?.ok === false) {
+            throw new Error(data?.error || `HTTP ${res.status}`);
+          }
+          const remote = data?.butaca || data?.state;
+          if (remote && Array.isArray(remote.cycles)) {
+            state = remote;
+          } else {
+            state.updatedAt = Date.now();
+          }
+          saveCachedState(state);
+          channel?.postMessage({ type: "butaca_updated", updatedAt: state.updatedAt });
+          renderAll();
+          setSyncPill("🟢 Sincronizado", "green");
+          return true;
+        } catch (err) {
+          saveCachedState(state);
+          renderAll();
+          setSyncPill("🟠 Guardado local (reintentar)", "amber");
+          showToast(err.message || "No se pudo sincronizar en vivo");
+          return false;
+        } finally {
+          isSaving = false;
+        }
+      }
+
+      function renderLayout() {
+        const l = { ...DEFAULT_LAYOUT, ...(state.layout || {}) };
+        document.getElementById("cfg-badge-top").textContent = l.badge;
+        document.getElementById("cfg-title").textContent = l.title;
+        document.getElementById("cfg-subtitle").textContent = l.subtitle;
+        document.getElementById("oasis-custom-css").textContent = l.css || "";
+
+        document.getElementById("layout-badge").value = l.badge;
+        document.getElementById("layout-title").value = l.title;
+        document.getElementById("layout-subtitle").value = l.subtitle;
+        document.getElementById("layout-css").value = l.css || "";
+      }
+
+      function renderACL() {
+        const session = window.oasisCD.getSession();
+        const member = window.oasisCD.getMemberInfo(session);
+        const isCd = window.oasisCD.hasAnyCdSession(session);
+        const exec = window.oasisCD.isExec(session);
+
+        const aclPill = document.getElementById("acl-pill");
+        aclPill.textContent = member ? `Acceso: ${member.name}` : "Acceso: Visitante";
+        aclPill.className = `pill ${exec ? "green" : isCd ? "amber" : "gray"}`;
+
+        document.getElementById("tab-curar").hidden = !isCd;
+        document.getElementById("tab-diseno").hidden = !exec;
+
+        document.getElementById("curar-locked").hidden = isCd;
+        document.getElementById("curar-content").hidden = !isCd;
+
+        document.getElementById("diseno-locked").hidden = exec;
+        document.getElementById("diseno-content").hidden = !exec;
+      }
+
+      function renderCyclesSelect() {
+        const sel = document.getElementById("cycle-select");
+        sel.innerHTML = state.cycles
+          .map((c) => `<option value="${c.id}" ${c.id === state.activeCycleId ? "selected" : ""}>${c.name}</option>`)
+          .join("");
+      }
+
+      function renderVoting() {
+        const cycle = getActiveCycle();
+        if (!cycle) return;
+        const statusMap = {
+          open: ["Abierta", "green"],
+          proposals: ["Solo propuestas", "amber"],
+          closed: ["Cerrada", "gray"],
+        };
+        const [stLabel, stCls] = statusMap[cycle.status] || ["Abierta", "green"];
+        const pill = document.getElementById("cycle-status-pill");
+        pill.textContent = stLabel;
+        pill.className = `pill ${stCls}`;
+
+        document.getElementById("hero-cycle-badge").textContent = cycle.name;
+        document.getElementById("cycle-heading").textContent = cycle.name;
+
+        const votesMap = cycle.votesByMovie || {};
+        const movies = [...(cycle.movies || [])].map((m) => ({
+          ...m,
+          votes: Number(votesMap[m.id] || 0),
+        })).sort((a, b) => b.votes - a.votes);
+
+        const totalVotes = movies.reduce((acc, m) => acc + m.votes, 0);
+        const myVote = getDeviceVote(cycle);
+
+        document.getElementById("cycle-meta").textContent = `${movies.length} películas en selección • ${cycle.proposals?.length || 0} propuestas`;
+        document.getElementById("total-votes-pill").textContent = `${totalVotes} votos`;
+        document.getElementById("device-vote-pill").textContent = myVote ? "Dispositivo: voto registrado" : "Dispositivo: sin voto";
+        document.getElementById("cfg-cycle-name").value = cycle.name;
+        document.getElementById("cfg-cycle-status").value = cycle.status;
+
+        const topVotes = movies[0]?.votes || 0;
+        const grid = document.getElementById("posters-grid");
+        grid.innerHTML = movies.map((m, idx) => {
+          const isWinner = cycle.status === "closed" && topVotes > 0 && m.votes === topVotes;
+          const pct = totalVotes > 0 ? Math.round((m.votes / totalVotes) * 100) : 0;
+          const votedThis = myVote === m.id;
+          const canVote = cycle.status === "open" && !myVote;
+          const poster = m.poster || "https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png";
+          return `
+            <article class="poster-card ${isWinner ? "winner" : ""}">
+              <div class="poster-img-wrap">
+                <img src="${poster}" alt="${m.title}" loading="lazy">
+                <span class="poster-rank">#${idx + 1} • ${m.votes} votos</span>
+              </div>
+              <div class="poster-body">
+                <h3>${m.title}</h3>
+                <div class="poster-meta">${m.meta || "Selección OASIS"}</div>
+                <p class="poster-syn">${m.synopsis || ""}</p>
+                <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+                <button type="button" class="btn ${votedThis ? "btn-verde" : "btn-bordo"} btn-sm" data-vote="${m.id}" ${canVote ? "" : "disabled"}>
+                  ${votedThis ? "✓ Tu voto" : cycle.status === "open" ? "Votar" : "Votación cerrada"}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-vote]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const movieId = btn.dataset.vote;
+            if (getDeviceVote(cycle)) return showToast("Este dispositivo ya votó en este ciclo.");
+            cycle.votesByDevice = { ...(cycle.votesByDevice || {}), [deviceId]: movieId };
+            cycle.votesByMovie = { ...(cycle.votesByMovie || {}), [movieId]: Number(cycle.votesByMovie?.[movieId] || 0) + 1 };
+            const ok = await pushMutation("butaca_vote", { movieId });
+            if (ok) showToast("¡Voto registrado en vivo!");
+          });
+        });
+      }
+
+      function renderProposalsAndCurator() {
+        const cycle = getActiveCycle();
+        if (!cycle) return;
+        const proposals = cycle.proposals || [];
+        const list = document.getElementById("proposals-list");
+        list.innerHTML = proposals.length
+          ? proposals.map((p) => `
+              <div class="proposal-row">
+                <div>
+                  <strong>${p.title}</strong> <span class="pill gray">${p.year || "Sin año"}</span>
+                  <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">${p.reason}</div>
+                  <small style="color:var(--muted);">Por: ${p.author || "Anónimo"}</small>
+                </div>
+                <span class="pill ${p.status === "approved" ? "green" : p.status === "rejected" ? "gray" : "amber"}">
+                  ${p.status === "approved" ? "Aprobada" : p.status === "rejected" ? "Descartada" : "Pendiente"}
+                </span>
+              </div>
+            `).join("")
+          : `<p style="color:var(--muted); font-size:0.88rem;">Todavía no hay propuestas en este ciclo.</p>`;
+
+        const curarProps = document.getElementById("curar-proposals-list");
+        curarProps.innerHTML = proposals.map((p) => `
+          <div class="proposal-row">
+            <div><strong>${p.title}</strong> — <span style="color:var(--muted); font-size:0.85rem;">${p.reason}</span></div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-verde btn-sm" data-prop-action="approve" data-prop-id="${p.id}">Aprobar</button>
+              <button type="button" class="btn btn-danger btn-sm" data-prop-action="reject" data-prop-id="${p.id}">Descartar</button>
+            </div>
+          </div>
+        `).join("") || `<p style="color:var(--muted); font-size:0.88rem;">Sin propuestas para moderar.</p>`;
+
+        curarProps.querySelectorAll("[data-prop-action]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const target = (cycle.proposals || []).find((x) => x.id === btn.dataset.propId);
+            if (!target) return;
+            target.status = btn.dataset.propAction === "approve" ? "approved" : "rejected";
+            if (target.status === "approved" && !(cycle.movies || []).some((m) => m.title === target.title)) {
+              cycle.movies.push({
+                id: "m_" + Date.now().toString(36),
+                title: target.title,
+                meta: target.year || "Propuesta estudiantil",
+                poster: target.poster || "",
+                synopsis: target.reason,
+              });
+            }
+            await pushMutation("butaca_sync");
+            showToast("Propuesta actualizada.");
+          });
+        });
+
+        const curarMovies = document.getElementById("curar-movies-list");
+        curarMovies.innerHTML = (cycle.movies || []).map((m) => `
+          <div class="proposal-row">
+            <div><strong>${m.title}</strong> <small style="color:var(--muted);">(${cycle.votesByMovie?.[m.id] || 0} votos)</small></div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-light btn-sm" data-edit-movie="${m.id}">Editar</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-movie="${m.id}">Quitar</button>
+            </div>
+          </div>
+        `).join("");
+
+        curarMovies.querySelectorAll("[data-edit-movie]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const m = (cycle.movies || []).find((x) => x.id === btn.dataset.editMovie);
+            if (!m) return;
+            document.getElementById("movie-id").value = m.id;
+            document.getElementById("movie-title").value = m.title;
+            document.getElementById("movie-meta").value = m.meta || "";
+            document.getElementById("movie-poster").value = m.poster || "";
+            document.getElementById("movie-syn").value = m.synopsis || "";
+          });
+        });
+
+        curarMovies.querySelectorAll("[data-del-movie]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            cycle.movies = (cycle.movies || []).filter((x) => x.id !== btn.dataset.delMovie);
+            await pushMutation("butaca_sync");
+            showToast("Película quitada del Top 10.");
+          });
+        });
+      }
+
+      function renderAll() {
+        renderACL();
+        renderLayout();
+        renderCyclesSelect();
+        renderVoting();
+        renderProposalsAndCurator();
+      }
+
+      // Tabs
+      document.querySelectorAll("#butaca-tabs .tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll("#butaca-tabs .tab").forEach((t) => t.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById(`panel-${tab.dataset.tab}`)?.classList.add("active");
+        });
+      });
+
+      window.OASIS_BUTACA_EDITOR = {
+        open() {
+          const tab = document.getElementById("tab-diseno");
+          if (tab && !tab.hidden) tab.click();
+          else document.getElementById("tab-curar")?.click();
+        },
+      };
+
+      document.getElementById("cycle-select").addEventListener("change", (e) => {
+        state.activeCycleId = e.target.value;
+        saveCachedState(state);
+        renderVoting();
+        renderProposalsAndCurator();
+      });
+
+      document.getElementById("btn-refresh").addEventListener("click", () => fetchRemoteState({ silent: false }));
+      document.getElementById("btn-toggle-live").addEventListener("click", (e) => {
+        liveEnabled = !liveEnabled;
+        e.currentTarget.setAttribute("aria-pressed", String(liveEnabled));
+        e.currentTarget.textContent = liveEnabled ? "🟢 En vivo" : "⏸️ Pausado";
+        if (liveEnabled) fetchRemoteState({ silent: true });
+      });
+
+      document.getElementById("btn-open-cd-curar").addEventListener("click", () => window.oasisCD.openModal());
+
+      document.getElementById("proposal-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const cycle = getActiveCycle();
+        if (!cycle) return;
+        const prop = {
+          id: "p_" + Date.now().toString(36),
+          title: document.getElementById("prop-title").value.trim(),
+          year: document.getElementById("prop-year").value.trim(),
+          author: document.getElementById("prop-author").value.trim(),
+          poster: document.getElementById("prop-poster").value.trim(),
+          reason: document.getElementById("prop-reason").value.trim(),
+          status: "pending",
+        };
+        cycle.proposals = [prop, ...(cycle.proposals || [])];
+        const ok = await pushMutation("butaca_propose", { proposal: prop });
+        if (ok) {
+          e.target.reset();
+          showToast("¡Propuesta enviada en vivo!");
+        }
+      });
+
+      document.getElementById("btn-save-cycle").addEventListener("click", async () => {
+        const cycle = getActiveCycle();
+        if (!cycle) return;
+        cycle.name = document.getElementById("cfg-cycle-name").value.trim() || cycle.name;
+        cycle.status = document.getElementById("cfg-cycle-status").value;
+        await pushMutation("butaca_sync");
+        showToast("Ciclo guardado en vivo.");
+      });
+
+      document.getElementById("btn-new-cycle").addEventListener("click", async () => {
+        const id = "ciclo_" + Date.now().toString(36);
+        const nuevo = {
+          id,
+          name: `Nuevo ciclo (${new Date().toLocaleDateString("es-AR")})`,
+          status: "proposals",
+          movies: [],
+          votesByMovie: {},
+          votesByDevice: {},
+          proposals: [],
+        };
+        state.cycles.unshift(nuevo);
+        state.activeCycleId = id;
+        await pushMutation("butaca_sync");
+        showToast("Nuevo ciclo creado.");
+      });
+
+      document.getElementById("movie-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const cycle = getActiveCycle();
+        if (!cycle) return;
+        const id = document.getElementById("movie-id").value || "m_" + Date.now().toString(36);
+        const movie = {
+          id,
+          title: document.getElementById("movie-title").value.trim(),
+          meta: document.getElementById("movie-meta").value.trim(),
+          poster: document.getElementById("movie-poster").value.trim(),
+          synopsis: document.getElementById("movie-syn").value.trim(),
+        };
+        const idx = (cycle.movies || []).findIndex((m) => m.id === id);
+        if (idx >= 0) cycle.movies[idx] = movie;
+        else cycle.movies.push(movie);
+        await pushMutation("butaca_sync");
+        document.getElementById("movie-id").value = "";
+        e.target.reset();
+        showToast("Top 10 actualizado en vivo.");
+      });
+
+      document.getElementById("btn-clear-movie").addEventListener("click", () => {
+        document.getElementById("movie-id").value = "";
+        document.getElementById("movie-form").reset();
+      });
+
+      document.getElementById("btn-save-layout").addEventListener("click", async () => {
+        state.layout = {
+          badge: document.getElementById("layout-badge").value.trim() || DEFAULT_LAYOUT.badge,
+          title: document.getElementById("layout-title").value.trim() || DEFAULT_LAYOUT.title,
+          subtitle: document.getElementById("layout-subtitle").value.trim() || DEFAULT_LAYOUT.subtitle,
+          css: document.getElementById("layout-css").value,
+        };
+        await pushMutation("butaca_sync");
+        showToast("Layout publicado en todos los dispositivos.");
+      });
+
+      document.getElementById("btn-reset-layout").addEventListener("click", async () => {
+        state.layout = { ...DEFAULT_LAYOUT };
+        await pushMutation("butaca_sync");
+        showToast("Layout restablecido.");
+      });
+
+      window.oasisCD.onSessionChange(() => renderACL(), { immediate: true });
+      channel?.addEventListener("message", (ev) => {
+        if (ev.data?.type === "butaca_updated") fetchRemoteState({ silent: true });
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && liveEnabled) fetchRemoteState({ silent: true });
+      });
+      window.addEventListener("focus", () => {
+        if (liveEnabled) fetchRemoteState({ silent: true });
+      });
+
+      renderAll();
+      fetchRemoteState({ silent: false });
+      pollTimer = setInterval(() => {
+        if (liveEnabled && !document.hidden && !hasUserTyping()) {
+          fetchRemoteState({ silent: true });
+        }
+      }, 12000);
+    })();
+  </script>
+</body>
+</html>
