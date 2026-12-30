@@ -63,6 +63,10 @@
       --oasis-bg: #ffffff;
       --oasis-soft: #f7f7f8;
       --oasis-dark: #1a1a1a;
+      --ohf-tilt-x: 0deg;
+      --ohf-tilt-y: 0deg;
+      --ohf-glow-x: 50%;
+      --ohf-glow-y: 50%;
       color: var(--oasis-text);
       background: var(--oasis-bg);
       width: 100%;
@@ -84,22 +88,57 @@
       width: 100%;
       background: radial-gradient(circle at 20% 20%, #921422 0%, var(--oasis-burgundy) 55%, var(--oasis-burgundy-dark) 100%);
       color: #ffffff; text-align: center; padding: 56px 20px 48px 20px;
+      position: relative;
     }
     .ohf-hero-inner { max-width: 860px; margin: 0 auto; }
-    .ohf-logo { max-height: 112px; width: auto; height: auto; margin: 0 auto 20px auto; display: block; transition: transform 0.3s ease; }
-    .ohf-logo:hover { transform: scale(1.05) rotate(-1deg); }
+
+    /* Logo animado + plano AR/VR sutil */
+    .ohf-logo-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px auto;
+      padding: 6px;
+      border-radius: 26px;
+      perspective: 780px;
+    }
+    .ohf-logo-stage::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 30px;
+      background: radial-gradient(circle at var(--ohf-glow-x) var(--ohf-glow-y), rgba(255, 255, 255, 0.34), rgba(13, 99, 85, 0) 68%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .ohf-logo-stage:hover::before { opacity: 1; }
+    .ohf-logo {
+      max-height: 112px; width: auto; height: auto; display: block;
+      border-radius: 20px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--ohf-tilt-x)) rotateY(var(--ohf-tilt-y));
+      animation: ohf-logo-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both, ohf-logo-float 4.6s ease-in-out 0.85s infinite;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+    .ohf-logo-stage:hover .ohf-logo {
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.35));
+    }
+
     .ohf-badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
     .ohf-badge {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
       color: #ffffff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32);
       padding: 7px 15px; border-radius: 999px; backdrop-filter: blur(4px);
+      animation: ohf-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .ohf-hero h1 { font-size: clamp(2rem, 4.6vw, 3.35rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px 0; color: #ffffff; }
-    .ohf-hero-sub { font-size: 1.15rem; font-weight: 600; color: #f8fafc; margin: 0 0 12px 0; }
-    .ohf-hero-lead { font-size: 1.02rem; line-height: 1.6; color: rgba(255,255,255,0.95); max-width: 65ch; margin: 0 auto 28px auto; }
-    .ohf-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .ohf-hero h1 { font-size: clamp(2rem, 4.6vw, 3.35rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px 0; color: #ffffff; animation: ohf-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+    .ohf-hero-sub { font-size: 1.15rem; font-weight: 600; color: #f8fafc; margin: 0 0 12px 0; animation: ohf-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .ohf-hero-lead { font-size: 1.02rem; line-height: 1.6; color: rgba(255,255,255,0.95); max-width: 65ch; margin: 0 auto 28px auto; animation: ohf-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+    .ohf-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; animation: ohf-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
 
     .ohf-alert-banner {
       display: none; background: #fdf2f3; border-bottom: 1px solid #f1c6cb;
@@ -119,20 +158,34 @@
     .ohf-wave svg { display: block; width: 100%; height: 64px; }
 
     .ohf-btn {
+      position: relative; overflow: hidden;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 44px; border-radius: 10px; font-weight: 700; text-decoration: none;
       padding: 11px 20px; font-size: 0.94rem; border: 1.5px solid transparent; cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background 0.18s ease;
     }
-    .ohf-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.1); }
+    .ohf-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+    .ohf-btn:active { transform: scale(0.96); }
     .ohf-btn-sm { min-height: 38px; padding: 7px 13px; font-size: 0.82rem; border-radius: 8px; }
     .ohf-btn-primary-hero { background: var(--oasis-green); border-color: #ffffff; color: #ffffff; }
+    .ohf-btn-primary-hero::before {
+      content: ""; position: absolute; inset: 0; width: 45%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0) 100%);
+      animation: ohf-shimmer 4.8s ease-in-out infinite; pointer-events: none;
+    }
     .ohf-btn-green { background: var(--oasis-green); border-color: var(--oasis-green); color: #ffffff; }
     .ohf-btn-burgundy { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
     .ohf-btn-white-out { background: transparent; border-color: #ffffff; color: #ffffff; }
     .ohf-btn-white-soft { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.32); color: #ffffff; }
     .ohf-btn-out-b { background: #ffffff; border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); padding: 9px 15px; font-size: 0.86rem; }
     .ohf-btn-out-g { background: #ffffff; border-color: var(--oasis-green); color: var(--oasis-green); padding: 9px 15px; font-size: 0.86rem; }
+
+    .ohf-ripple {
+      position: absolute; border-radius: 999px; transform: scale(0);
+      background: rgba(255, 255, 255, 0.36); pointer-events: none;
+      animation: ohf-ripple 0.52s ease-out forwards;
+    }
+    .ohf-btn-out-b .ohf-ripple, .ohf-btn-out-g .ohf-ripple { background: rgba(122, 14, 25, 0.18); }
 
     .ohf-head-center { text-align: center; max-width: 750px; margin: 0 auto 26px auto; }
     .ohf-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
@@ -149,10 +202,10 @@
     .ohf-tab {
       min-height: 42px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--oasis-border);
       background: #ffffff; color: var(--oasis-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .ohf-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); }
-    .ohf-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; }
+    .ohf-tab:hover { border-color: var(--oasis-burgundy); color: var(--oasis-burgundy); transform: translateY(-1px); }
+    .ohf-tab.active { background: var(--oasis-burgundy); border-color: var(--oasis-burgundy); color: #ffffff; box-shadow: 0 6px 14px rgba(122,14,25,0.2); }
 
     .ohf-search-wrap { max-width: 440px; width: 100%; }
     .ohf-search {
@@ -170,15 +223,17 @@
       background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
       border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
       display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-align: left;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
     }
-    .ohf-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.08); }
+    .ohf-card:hover { transform: translateY(-5px); box-shadow: 0 16px 30px rgba(0,0,0,0.08); }
     .ohf-card.green { border-top-color: var(--oasis-green); }
     .ohf-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .ohf-icon {
       width: 48px; height: 48px; border-radius: 50%; background: #fdf2f3; color: var(--oasis-burgundy);
       display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 12px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
     }
+    .ohf-card:hover .ohf-icon { transform: scale(1.14) rotate(-8deg); }
     .ohf-card.green .ohf-icon { background: #eaf4f2; color: var(--oasis-green); }
     .ohf-card h3 { font-size: 1.12rem; font-weight: 800; margin: 0 0 8px 0; color: var(--oasis-text); }
     .ohf-card p { font-size: 0.92rem; color: var(--oasis-muted); line-height: 1.55; margin: 0; }
@@ -197,20 +252,26 @@
       background: #ffffff; border: 1px solid var(--oasis-border); border-top: 4px solid var(--oasis-burgundy);
       border-radius: 20px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
       display: flex; flex-direction: column; gap: 16px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .ohf-profile:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.06); }
+    .ohf-profile:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.07); }
     .ohf-profile.green { border-top-color: var(--oasis-green); }
     .ohf-profile-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
-    .ohf-avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 4px solid var(--oasis-burgundy); }
+    .ohf-avatar {
+      width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+      border: 4px solid var(--oasis-burgundy);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .ohf-profile:hover .ohf-avatar { transform: scale(1.06) rotate(2deg); box-shadow: 0 10px 22px rgba(122,14,25,0.2); }
     .ohf-profile.green .ohf-avatar { border-color: var(--oasis-green); }
+    .ohf-profile.green:hover .ohf-avatar { box-shadow: 0 10px 22px rgba(13,99,85,0.22); }
 
     .ohf-delegate-card {
       background: #ffffff; border: 1px solid var(--oasis-border); border-left: 4px solid var(--oasis-burgundy);
       border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.025);
-      transition: box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
     }
-    .ohf-delegate-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    .ohf-delegate-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.06); transform: translateY(-2px); }
     .ohf-delegate-card.green { border-left-color: var(--oasis-green); }
     .ohf-delegate-summary { position: relative; padding-right: 26px; list-style: none; cursor: pointer; }
     .ohf-delegate-summary::-webkit-details-marker { display: none; }
@@ -224,10 +285,11 @@
     .ohf-sec-card {
       background: var(--oasis-soft); border: 1px solid var(--oasis-border); border-radius: 16px; padding: 20px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
     }
-    .ohf-sec-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,0.06); }
-    .ohf-sec-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.88rem; font-weight: 700; color: var(--oasis-burgundy); text-decoration: none; }
+    .ohf-sec-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
+    .ohf-sec-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.88rem; font-weight: 700; color: var(--oasis-burgundy); text-decoration: none; transition: transform 0.18s ease; }
+    .ohf-sec-link:hover { transform: translateX(4px); }
     .ohf-sec-link.green { color: var(--oasis-green); }
 
     .ohf-modal-backdrop {
@@ -305,7 +367,7 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
 
-    .ohf-reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .ohf-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
     .ohf-reveal.in { opacity: 1; transform: translateY(0); }
 
     .ohf-top-btn {
@@ -314,9 +376,10 @@
       background: var(--oasis-burgundy); color: #fff; font-size: 1.15rem; font-weight: 800;
       box-shadow: 0 6px 18px rgba(0,0,0,0.2); cursor: pointer;
       opacity: 0; pointer-events: none; transform: translateY(12px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
     }
     .ohf-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .ohf-top-btn:hover { background: var(--oasis-burgundy-dark); transform: translateY(-3px) scale(1.06); }
 
     .ohf-toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
@@ -325,6 +388,19 @@
     }
     .ohf-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .ohf-hidden { display: none !important; }
+
+    @keyframes ohf-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes ohf-logo-reveal {
+      0% { opacity: 0; transform: scale(0.78) rotate(-12deg); }
+      70% { opacity: 1; transform: scale(1.05) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes ohf-logo-float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(1.2deg); }
+    }
+    @keyframes ohf-shimmer { 0% { transform: translateX(-130%) skewX(-18deg); } 35%, 100% { transform: translateX(240%) skewX(-18deg); } }
+    @keyframes ohf-ripple { to { transform: scale(3.5); opacity: 0; } }
 
     .ofe-backdrop {
       display: none; position: fixed; inset: 0;
@@ -421,6 +497,15 @@
     }
     @media (max-width: 720px) {
       .ofe-grid-2, .ofe-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ohf-logo, .ohf-logo-stage::before, .ohf-badge, .ohf-hero h1, .ohf-hero-sub,
+      .ohf-hero-lead, .ohf-hero-btns, .ohf-btn, .ohf-btn-primary-hero::before,
+      .ohf-card, .ohf-icon, .ohf-avatar, .ohf-sec-card, .ohf-sec-link, .ohf-reveal, .ohf-top-btn {
+        animation: none !important;
+        transition: none !important;
+      }
+      .ohf-reveal { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
@@ -544,7 +629,9 @@
   <main id="main-content" class="oasis-home-full">
     <section class="ohf-hero">
       <div class="ohf-hero-inner">
-        <img id="ohf-hero-logo" class="ohf-logo" src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo oficial de OASIS CEFTA" width="112" height="112">
+        <div class="ohf-logo-stage" id="ohf-logo-stage">
+          <img id="ohf-hero-logo" class="ohf-logo" src="https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png" alt="Logo oficial de OASIS CEFTA" width="112" height="112">
+        </div>
         <div class="ohf-badges-row">
           <span class="ohf-badge" id="ohf-hero-badge"></span>
         </div>
@@ -711,6 +798,7 @@
       const STORAGE_KEY = "oasis_inicio_v5";
       const BEC_STORAGE_KEY = "oasis_bec_steps_v1";
       const POLL_MS = 30000;
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const ESTATUTO_ARTS = [
         { t: "T1", cap: "Título 1° • Capítulo Primero: Constitución", num: "Art. 1º", body: "Constitúyese el Centro de Estudiantes de la Facultad de Turismo y Ambiente (CEFTA) de la Universidad Provincial de Córdoba, con sede donde ésta establezca su domicilio. El CEFTA es único y representa a todos los estudiantes del establecimiento." },
@@ -948,6 +1036,42 @@
         clearTimeout(tTimer); tTimer = setTimeout(() => toast.classList.remove("show"), 2400);
       }
 
+      // AR/VR tilt + rim glow en el logo del Hero
+      const heroStage = document.getElementById("ohf-logo-stage");
+      const homeMain = document.querySelector(".oasis-home-full");
+      if (heroStage && homeMain && !prefersReducedMotion) {
+        heroStage.addEventListener("pointermove", (e) => {
+          const rect = heroStage.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+          const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+          homeMain.style.setProperty("--ohf-tilt-x", `${(-ny * 20).toFixed(2)}deg`);
+          homeMain.style.setProperty("--ohf-tilt-y", `${(nx * 24).toFixed(2)}deg`);
+          homeMain.style.setProperty("--ohf-glow-x", `${((nx + 0.5) * 100).toFixed(0)}%`);
+          homeMain.style.setProperty("--ohf-glow-y", `${((ny + 0.5) * 100).toFixed(0)}%`);
+        });
+        heroStage.addEventListener("pointerleave", () => {
+          homeMain.style.setProperty("--ohf-tilt-x", "0deg");
+          homeMain.style.setProperty("--ohf-tilt-y", "0deg");
+        });
+      }
+
+      // Microinteracción ripple en botones del inicio
+      if (!prefersReducedMotion) {
+        document.addEventListener("pointerdown", (e) => {
+          const btn = e.target.closest(".ohf-btn");
+          if (!btn) return;
+          const rect = btn.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const ripple = document.createElement("span");
+          ripple.className = "ohf-ripple";
+          ripple.style.width = ripple.style.height = `${size}px`;
+          ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+          ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+          btn.appendChild(ripple);
+          ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+        });
+      }
+
       const isEstatutoUrl = u => String(u || "").trim().toLowerCase() === "#estatuto";
       const isBecUrl = u => String(u || "").trim().toLowerCase() === "#bec";
 
@@ -1088,7 +1212,10 @@
         : null;
 
       function observeReveals() {
-        document.querySelectorAll(".ohf-reveal").forEach((el) => {
+        document.querySelectorAll(".ohf-reveal").forEach((el, idx) => {
+          if (!prefersReducedMotion) {
+            el.style.transitionDelay = `${Math.min(idx % 3, 2) * 0.07}s`;
+          }
           if (io) io.observe(el);
           else el.classList.add("in");
         });
@@ -1155,7 +1282,7 @@
           const btn2 = s.btnText2 && s.btnUrl2 ? renderActionBtn(s.btnText2, s.btnUrl2, "ohf-btn-out-b") : "";
           return `
             <article class="ohf-card ohf-reveal ${s.color === "green" ? "green" : ""}" data-cat="${esc(s.cat)}">
-              <div><div class="ohf-icon">${esc(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
+              <div><div class="ohf-icon" aria-hidden="true">${esc(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
               <div class="ohf-card-actions">${btn1}${btn2}</div>
             </article>`;
         }).join("");
@@ -1615,7 +1742,7 @@
         scrollProg.style.width = max > 0 ? `${Math.min(100, (y / max) * 100)}%` : "0%";
         topBtn.classList.toggle("show", y > 420);
       }, { passive: true });
-      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" }));
 
       try {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
