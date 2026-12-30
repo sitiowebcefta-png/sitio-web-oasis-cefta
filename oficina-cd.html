@@ -318,6 +318,7 @@
             <button type="button" class="oqs-tab" data-tab="peticiones">📨 Peticiones</button>
             <button type="button" class="oqs-tab" data-tab="firmas">✍️ Firmas en cadena</button>
             <button type="button" class="oqs-tab" data-tab="caja" id="tab-btn-caja">💰 Caja</button>
+            <button type="button" class="oqs-tab" data-tab="prensa" id="tab-btn-prensa" style="display:none;">📣 Prensa y Difusión</button>
             <button type="button" class="oqs-tab" data-tab="agenda">📅 Agenda</button>
             <button type="button" class="oqs-tab" data-tab="cuaderno">📓 Cuaderno</button>
             <button type="button" class="oqs-tab" data-tab="auditoria">🛡️ Admin y Registro</button>
@@ -400,6 +401,19 @@
             </div>
           </div>
 
+          <!-- PANEL: PRENSA Y DIFUSIÓN (101, 102, 107) -->
+          <div class="oqs-panel" id="panel-prensa">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <span class="oqs-eyebrow">Comunicación institucional • Acceso restringido</span>
+                <h2 class="oqs-title">Prensa y Difusión</h2>
+                <p class="oqs-subtitle">Panel exclusivo de Presidencia (101), Secretaría General (102) y Prensa y Difusión (107), sincronizado en vivo.</p>
+              </div>
+              <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-prensa">+ Nueva publicación</button>
+            </div>
+            <div id="list-prensa"></div>
+          </div>
+
           <!-- PANEL: AGENDA -->
           <div class="oqs-panel" id="panel-agenda">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
@@ -472,8 +486,9 @@
       const DEFAULT_API_URL = "https://oasis-portal-cd.vercel.app/api/portal";
       const STORAGE_BALANCES = "oasis_balances_local_v1";
       const POLL_MS = 8000;
-      const MIN_RES_2027 = 3; // Arranca en RES-04/2027, luego 05/2027, etc.
+      const MIN_RES_2027 = 3;
       const DEFAULT_RES_YEAR = 2027;
+      const PRENSA_ALLOWED_IDS = [101, 102, 107];
 
       const OFICINAS = [
         "Presidencia",
@@ -533,6 +548,7 @@
         peticiones: [],
         firmas: [],
         caja: [],
+        prensa: [],
         agenda: [],
         cuadernos: {},
         audit: []
@@ -575,6 +591,12 @@
       const canSeeCaja = () => session && ["Presidencia", "Secretaría General", "Finanzas"].includes(session.office);
       const canEditBalances = () => session && ["Presidencia", "Secretaría General", "Finanzas"].includes(session.office);
       const canApproveBalances = () => session && ["Presidencia", "Secretaría General"].includes(session.office);
+      const canSeePrensa = () =>
+        session &&
+        (PRENSA_ALLOWED_IDS.includes(Number(session.id)) ||
+          ["Presidencia", "Secretaría General", "Prensa y Difusión"].includes(session.office));
+      const canEditPrensa = () => canSeePrensa();
+
       const nowStamp = () => new Date().toISOString().slice(0, 16).replace("T", " ");
       const roundCents = (n) => Math.round((Number(n) || 0) * 100) / 100;
       const fmtARS = (n) => new Intl.NumberFormat("es-AR", {
@@ -612,7 +634,6 @@
         };
       }
 
-      // CONEXIÓN EN VIVO CON portal.js (/api/portal)
       async function portalCall(action, payload = {}) {
         const auth = getAuth();
         if (!auth.memberId || !auth.pin) {
@@ -656,6 +677,7 @@
           peticiones: Array.isArray(state.peticiones) ? state.peticiones : [],
           firmas: Array.isArray(state.firmas) ? state.firmas : [],
           caja: Array.isArray(prevCaja) && prevCaja.length ? prevCaja : (Array.isArray(state.caja) ? state.caja : []),
+          prensa: Array.isArray(state.prensa) ? state.prensa : [],
           agenda: Array.isArray(state.agenda) ? state.agenda : [],
           cuadernos: state.cuadernos && typeof state.cuadernos === "object" ? state.cuadernos : {},
           audit: Array.isArray(state.audit) ? state.audit : []
@@ -766,7 +788,7 @@
         if (ok !== false) { closeModal(); renderAll(); }
       };
 
-      // SINCRONIZACIÓN CON EL LOGUEO DEL LAYOUT
+      // SESIÓN CON LAYOUT
       function syncWithLayoutSession(rawSession) {
         const cd = window.oasisCD;
         const s = rawSession !== undefined ? rawSession : (cd && typeof cd.getSession === "function" ? cd.getSession() : null);
@@ -801,6 +823,17 @@
           (session.office === "Presidencia" || session.office === "Secretaría General")
             ? "(+ interinato Asuntos Estudiantiles)" : "";
         document.getElementById("tab-btn-caja").classList.toggle("locked", !canSeeCaja());
+
+        const btnPrensa = document.getElementById("tab-btn-prensa");
+        const allowedPrensa = canSeePrensa();
+        btnPrensa.style.display = allowedPrensa ? "inline-flex" : "none";
+        if (!allowedPrensa && document.getElementById("panel-prensa").classList.contains("active")) {
+          document.querySelectorAll("#main-tabs .oqs-tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".oqs-panel").forEach(p => p.classList.remove("active"));
+          document.querySelector('#main-tabs .oqs-tab[data-tab="mensajeria"]').classList.add("active");
+          document.getElementById("panel-mensajeria").classList.add("active");
+        }
+
         loadCuaderno();
         renderAll();
         syncFromPortal(false);
@@ -861,6 +894,10 @@
         btn.addEventListener("click", () => {
           if (btn.dataset.tab === "caja" && !canSeeCaja()) {
             toast("Acceso restringido: Caja visible solo para Presidencia, Sec. General y Finanzas.");
+            return;
+          }
+          if (btn.dataset.tab === "prensa" && !canSeePrensa()) {
+            toast("Acceso restringido: solo Presidencia (101), Sec. General (102) y Prensa y Difusión (107).");
             return;
           }
           document.querySelectorAll("#main-tabs .oqs-tab").forEach(b => b.classList.remove("active"));
@@ -1404,7 +1441,108 @@
         a.click();
       };
 
-      // AGENDA (EDITABLE + TIPOS + ORDEN DEL DÍA + ORDEN POR PROXIMIDAD)
+      // PRENSA Y DIFUSIÓN (101, 102, 107)
+      function openPrensaModal(existing = null) {
+        if (!canEditPrensa() || isReadOnly()) return toast("Sin permisos de edición o gestión en solo lectura.");
+        const estados = ["Borrador", "Programado", "Publicado"];
+        const curEst = existing?.status || "Borrador";
+        const estOpts = estados.map(s => `<option value="${s}" ${s === curEst ? "selected" : ""}>${s}</option>`).join("");
+
+        openModal(existing ? "Editar publicación de Prensa" : "Nueva publicación de Prensa", `
+          <div class="oqs-form-grid">
+            <div class="oqs-field oqs-form-full"><label>Título / Campaña</label><input id="pr-title" class="oqs-input" value="${esc(existing?.title || "")}"></div>
+            <div class="oqs-field"><label>Canal / Red</label><input id="pr-channel" class="oqs-input" value="${esc(existing?.channel || "Instagram / Web")}" placeholder="Instagram, Flyer, Comunicado..."></div>
+            <div class="oqs-field"><label>Estado</label><select id="pr-status" class="oqs-select">${estOpts}</select></div>
+            <div class="oqs-field"><label>Fecha de publicación</label><input type="date" id="pr-date" class="oqs-input" value="${esc(existing?.date || new Date().toISOString().slice(0,10))}"></div>
+            <div class="oqs-field"><label>Enlace / Material (Drive, Canva, etc.)</label><input id="pr-url" class="oqs-input" value="${esc(existing?.url || "")}" placeholder="https://..."></div>
+            <div class="oqs-field oqs-form-full"><label>Copy / Descripción</label><textarea id="pr-body" class="oqs-textarea">${esc(existing?.body || "")}</textarea></div>
+          </div>`, async () => {
+          const title = document.getElementById("pr-title").value.trim();
+          if (!title) return false;
+          const item = {
+            id: existing?.id || ("pr" + Date.now()),
+            title,
+            channel: document.getElementById("pr-channel").value.trim() || "General",
+            status: document.getElementById("pr-status").value,
+            date: document.getElementById("pr-date").value,
+            url: document.getElementById("pr-url").value.trim(),
+            body: document.getElementById("pr-body").value.trim(),
+            author: existing?.author || session.office,
+            updatedBy: session.office,
+            updatedAt: nowStamp(),
+            gestion: activeGestion
+          };
+
+          if (existing) {
+            const idx = db.prensa.findIndex(x => String(x.id) === String(existing.id));
+            if (idx >= 0) db.prensa[idx] = item;
+            logLocalAudit("Prensa", `${session.office} editó "${title}"`);
+            renderAll();
+            await sendPortalAction("oficina_update_prensa", { id: item.id, item });
+            toast("Publicación actualizada en vivo.");
+          } else {
+            db.prensa.unshift(item);
+            logLocalAudit("Prensa", `${session.office} creó "${title}"`);
+            renderAll();
+            await sendPortalAction("oficina_create_prensa", { item });
+            toast("Publicación cargada en vivo.");
+          }
+        });
+      }
+
+      function renderPrensa() {
+        if (!canSeePrensa()) return;
+        const btnNew = document.getElementById("btn-new-prensa");
+        if (btnNew) btnNew.disabled = !canEditPrensa() || isReadOnly();
+        const wrap = document.getElementById("list-prensa");
+        if (!wrap) return;
+
+        const list = (db.prensa || []).filter(p => !p.gestion || p.gestion === activeGestion);
+        if (!list.length) {
+          wrap.innerHTML = `<div class="oqs-card"><p>No hay publicaciones cargadas en Prensa y Difusión.</p></div>`;
+          return;
+        }
+
+        wrap.innerHTML = list.map(p => {
+          const stCls = p.status === "Publicado" ? "green" : p.status === "Programado" ? "amber" : "gray";
+          const canEdit = canEditPrensa() && !isReadOnly();
+          return `
+            <div class="oqs-item-row ${p.status === "Publicado" ? "green" : ""}">
+              <div class="oqs-item-row-main">
+                <span class="oqs-pill ${stCls}">${esc(p.status)}</span>
+                <span class="oqs-pill gray">${esc(p.channel || "General")}</span>
+                <span style="font-size:0.78rem; color:var(--oasis-muted); margin-left:6px;">${esc(p.date || "")}</span>
+                <h3 style="margin:6px 0 4px 0; font-size:1rem;">${esc(p.title)}</h3>
+                <p style="margin:0; font-size:0.88rem; color:var(--oasis-muted);">${esc(p.body || "")}</p>
+                ${p.url ? `<div style="margin-top:6px;"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--oasis-green); font-weight:700;">Ver material ↗</a></div>` : ""}
+              </div>
+              ${canEdit ? `
+                <div class="oqs-item-row-actions">
+                  <button class="oqs-btn oqs-btn-out-g oqs-btn-sm" onclick="window.__prensaEdit('${esc(p.id)}')">Editar</button>
+                  <button class="oqs-btn oqs-btn-danger oqs-btn-sm" onclick="window.__prensaDelete('${esc(p.id)}')">Borrar</button>
+                </div>` : ""}
+            </div>`;
+        }).join("");
+      }
+
+      window.__prensaEdit = (id) => {
+        const item = db.prensa.find(x => String(x.id) === String(id));
+        if (item) openPrensaModal(item);
+      };
+
+      window.__prensaDelete = async (id) => {
+        const item = db.prensa.find(x => String(x.id) === String(id));
+        if (!item || !confirm(`¿Seguro que querés borrar "${item.title}"?`)) return;
+        db.prensa = db.prensa.filter(x => String(x.id) !== String(id));
+        logLocalAudit("Prensa", `${session.office} borró "${item.title}"`);
+        renderAll();
+        const ok = await sendPortalAction("oficina_delete_prensa", { id });
+        if (ok) toast("Publicación eliminada en vivo.");
+      };
+
+      document.getElementById("btn-new-prensa").onclick = () => openPrensaModal(null);
+
+      // AGENDA
       function openAgendaModal(existing = null) {
         if (isReadOnly()) return toast("Gestión archivada en solo lectura.");
         const curType = existing?.type || "Evento";
@@ -1497,8 +1635,8 @@
 
             const aUpcoming = ta >= now;
             const bUpcoming = tb >= now;
-            if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1; // Próximos primero
-            return aUpcoming ? ta - tb : tb - ta; // Próximos: más cercano primero | Pasados: más reciente primero
+            if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1;
+            return aUpcoming ? ta - tb : tb - ta;
           });
 
         const canEdit = !isReadOnly();
@@ -1586,6 +1724,7 @@
         renderPeticiones();
         renderFirmas();
         renderCaja();
+        renderPrensa();
         renderAgenda();
         renderAuditoria();
       }
