@@ -90,6 +90,7 @@
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
         transition: box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
         font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        animation: oh-fade-down 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
       .oasis-header-wrap.is-scrolled {
@@ -104,7 +105,9 @@
         bottom: -1px;
         height: 3px;
         width: 0%;
-        background: linear-gradient(90deg, var(--oh-burgundy) 0%, var(--oh-green) 100%);
+        background: linear-gradient(90deg, var(--oh-burgundy), #b31b2b, var(--oh-green), #16a085, var(--oh-burgundy));
+        background-size: 250% 100%;
+        animation: oh-gradient-flow 4s linear infinite;
         transition: width 0.08s linear;
         pointer-events: none;
       }
@@ -158,6 +161,11 @@
         display: block;
         border-radius: 8px;
         flex-shrink: 0;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      }
+      .oasis-h-logo:hover img {
+        transform: rotate(-4deg) scale(1.08);
+        box-shadow: 0 6px 14px rgba(122, 14, 25, 0.2);
       }
       .oasis-h-brand {
         display: flex;
@@ -196,6 +204,7 @@
         margin-right: 4px;
       }
       .oasis-nav-list {
+        position: relative;
         display: flex;
         align-items: center;
         gap: 4px;
@@ -203,7 +212,30 @@
         margin: 0;
         padding: 0;
       }
-      .oasis-nav-item { position: relative; }
+
+      /* Píldora flotante que sigue el mouse en el menú de escritorio */
+      .oasis-nav-pill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0;
+        border-radius: 9px;
+        background: #fdf2f3;
+        border: 1px solid #f1c6cb;
+        box-shadow: 0 4px 12px rgba(122, 14, 25, 0.09);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 0;
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                    width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.18s ease;
+      }
+
+      .oasis-nav-item {
+        position: relative;
+        z-index: 1;
+      }
 
       .oasis-nav-link {
         display: inline-flex;
@@ -211,8 +243,8 @@
         gap: 4px;
         padding: 6px 9px;
         border-radius: 9px;
-        border: 1px solid #eef0f2;
-        background: #f8f9fa;
+        border: 1px solid transparent;
+        background: transparent;
         color: var(--oh-text);
         font-family: inherit;
         font-size: 0.79rem;
@@ -224,11 +256,11 @@
       }
       .oasis-nav-link:hover,
       .oasis-nav-item.open > .oasis-nav-link {
-        background: #fdf2f3;
-        border-color: #f1c6cb;
         color: var(--oh-burgundy);
         transform: translateY(-1px);
-        box-shadow: 0 4px 10px rgba(122, 14, 25, 0.08);
+      }
+      .oasis-nav-link:active {
+        transform: scale(0.95);
       }
       .oasis-nav-link.is-active {
         background: #fdf2f3;
@@ -296,6 +328,22 @@
         visibility: visible;
         transform: translateY(0) scale(1);
       }
+
+      /* Cascada al abrir menú desplegable */
+      .oasis-nav-item.open > .oasis-dropdown li {
+        opacity: 0;
+        animation: oh-item-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .oasis-nav-item.open > .oasis-dropdown li:nth-child(1) { animation-delay: 0.02s; }
+      .oasis-nav-item.open > .oasis-dropdown li:nth-child(2) { animation-delay: 0.05s; }
+      .oasis-nav-item.open > .oasis-dropdown li:nth-child(3) { animation-delay: 0.08s; }
+      .oasis-nav-item.open > .oasis-dropdown li:nth-child(4) { animation-delay: 0.11s; }
+      .oasis-nav-item.open > .oasis-dropdown li:nth-child(5) { animation-delay: 0.14s; }
+      .oasis-nav-item.open > .oasis-dropdown li:nth-child(6) { animation-delay: 0.17s; }
+      .oasis-nav-item.open > .oasis-dropdown li:nth-child(7) { animation-delay: 0.20s; }
+      .oasis-nav-item.open > .oasis-dropdown li:nth-child(8) { animation-delay: 0.23s; }
+      .oasis-nav-item.open > .oasis-dropdown li:nth-child(9) { animation-delay: 0.26s; }
+
       .oasis-dropdown a {
         display: flex;
         align-items: flex-start;
@@ -375,7 +423,10 @@
         border-color: var(--oh-burgundy);
         color: var(--oh-burgundy);
         background: #fdf2f3;
-        transform: translateY(-1px);
+        transform: translateY(-1px) scale(1.05);
+      }
+      .oasis-icon-btn:active {
+        transform: scale(0.95);
       }
       .oasis-icon-btn[aria-expanded="true"] {
         background: var(--oh-burgundy);
@@ -404,6 +455,7 @@
         flex-shrink: 0;
       }
       .oasis-cd-btn:hover { background: #fdf2f3; transform: translateY(-1px); }
+      .oasis-cd-btn:active { transform: scale(0.95); }
       .oasis-cd-btn.is-logged { background: var(--oh-burgundy); color: #ffffff; border-color: var(--oh-burgundy); }
       .oasis-cd-btn.is-logged:hover { background: var(--oh-burgundy-dark); }
       .oasis-edit-btn { border-color: var(--oh-green); color: var(--oh-green); background: #eaf4f2; }
@@ -415,6 +467,8 @@
       }
 
       .oasis-cta-buzon {
+        position: relative;
+        overflow: hidden;
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -429,11 +483,77 @@
         transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
         flex-shrink: 0;
       }
+      .oasis-cta-buzon::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.35) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        animation: oh-shimmer 4.5s ease-in-out infinite;
+        pointer-events: none;
+      }
       .oasis-cta-buzon:hover {
         background: var(--oh-green-dark);
         color: #ffffff;
         transform: translateY(-1px);
         box-shadow: 0 6px 14px rgba(13, 99, 85, 0.24);
+      }
+
+      /* Botón hamburguesa animado (se transforma en X) */
+      .oasis-menu-toggle {
+        display: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        border: 1px solid var(--oh-border);
+        background: #ffffff;
+        color: var(--oh-burgundy);
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        flex-shrink: 0;
+        transition: border-color 0.18s ease, background 0.18s ease, transform 0.16s ease;
+      }
+      .oasis-menu-toggle:hover {
+        border-color: var(--oh-burgundy);
+        background: #fdf2f3;
+        transform: translateY(-1px) scale(1.05);
+      }
+      .oasis-menu-toggle:active {
+        transform: scale(0.95);
+      }
+      .oasis-hamburger {
+        width: 18px;
+        height: 14px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .oasis-hamburger span {
+        display: block;
+        height: 2.2px;
+        width: 100%;
+        border-radius: 999px;
+        background: currentColor;
+        transform-origin: center;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, width 0.2s ease;
+      }
+      .oasis-menu-toggle[aria-expanded="true"] .oasis-hamburger span:nth-child(1) {
+        transform: translateY(5.9px) rotate(45deg);
+      }
+      .oasis-menu-toggle[aria-expanded="true"] .oasis-hamburger span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .oasis-menu-toggle[aria-expanded="true"] .oasis-hamburger span:nth-child(3) {
+        transform: translateY(-5.9px) rotate(-45deg);
       }
 
       @media (max-width: 1440px) {
@@ -444,7 +564,6 @@
         .oasis-h-actions { gap: 5px; }
       }
 
-      /* Cuando hay sesión CD, compactamos los botones de acción en desktop para evitar encimados */
       .oasis-header-wrap.has-edit-btn .oasis-h-brand span { display: none; }
       @media (max-width: 1520px) {
         .oasis-header-wrap.has-edit-btn .oasis-nav-link { padding: 6px 6px; font-size: 0.75rem; }
@@ -473,10 +592,7 @@
         padding: 12px 20px;
       }
       .oasis-utility-bar.open { display: block; animation: oh-slide 0.2s ease; }
-      @keyframes oh-slide {
-        from { opacity: 0; transform: translateY(-6px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
+
       .oasis-utility-inner { max-width: 900px; margin: 0 auto; }
       .oasis-quick-search-box { position: relative; }
       .oasis-quick-search-input {
@@ -573,11 +689,6 @@
       .oasis-cd-profile-box strong { display: block; font-size: 1rem; color: #1c1e21; margin-bottom: 2px; }
       .oasis-cd-profile-box span { color: #525860; font-size: 0.82rem; }
 
-      .oasis-menu-toggle {
-        display: none; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--oh-border);
-        background: #ffffff; color: var(--oh-burgundy); font-size: 1.15rem; font-weight: 800; cursor: pointer;
-        align-items: center; justify-content: center; padding: 0; flex-shrink: 0;
-      }
       .oasis-sr-only, .of-sr-only {
         position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
         clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -587,6 +698,7 @@
       @media (max-width: 1320px) {
         .oasis-header-wrap.has-edit-btn .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
         .oasis-header-wrap.has-edit-btn .oasis-cd-btn .cd-txt { display: none; }
+        .oasis-header-wrap.has-edit-btn .oasis-nav-pill { display: none !important; }
         .oasis-header-wrap.has-edit-btn .oasis-nav {
           display: none; position: absolute; top: 100%; left: 0; right: 0; width: 100%; max-width: 100%;
           background: #ffffff; border-top: 1px solid var(--oh-border); border-bottom: 2px solid var(--oh-burgundy);
@@ -596,7 +708,7 @@
         .oasis-header-wrap.has-edit-btn .oasis-nav.open { display: block; animation: oh-slide 0.2s ease; }
         .oasis-header-wrap.has-edit-btn .oasis-nav-list { flex-direction: column; align-items: stretch; gap: 4px; width: 100%; }
         .oasis-header-wrap.has-edit-btn .oasis-nav-item { width: 100%; min-width: 0; }
-        .oasis-header-wrap.has-edit-btn .oasis-nav-link { width: 100%; justify-content: space-between; padding: 11px 10px; font-size: 0.95rem; white-space: normal; }
+        .oasis-header-wrap.has-edit-btn .oasis-nav-link { width: 100%; justify-content: space-between; padding: 11px 10px; font-size: 0.95rem; white-space: normal; background: #f8f9fa; border-color: #eef0f2; }
         .oasis-header-wrap.has-edit-btn .oasis-dropdown,
         .oasis-header-wrap.has-edit-btn .oasis-dropdown.cols-2 {
           position: static; width: auto; min-width: 0; max-width: 100%; display: none; grid-template-columns: 1fr;
@@ -611,6 +723,7 @@
         .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
         .oasis-h-brand span { display: none; }
         .oasis-cd-btn .cd-txt { display: none; }
+        .oasis-nav-pill { display: none !important; }
         .oasis-nav {
           display: none; position: absolute; top: 100%; left: 0; right: 0; width: 100%; max-width: 100%;
           background: #ffffff; border-top: 1px solid var(--oh-border); border-bottom: 2px solid var(--oh-burgundy);
@@ -620,7 +733,7 @@
         .oasis-nav.open { display: block; animation: oh-slide 0.2s ease; }
         .oasis-nav-list { flex-direction: column; align-items: stretch; gap: 4px; width: 100%; }
         .oasis-nav-item { width: 100%; min-width: 0; }
-        .oasis-nav-link { width: 100%; justify-content: space-between; padding: 11px 10px; font-size: 0.95rem; white-space: normal; }
+        .oasis-nav-link { width: 100%; justify-content: space-between; padding: 11px 10px; font-size: 0.95rem; white-space: normal; background: #f8f9fa; border-color: #eef0f2; }
         .oasis-dropdown, .oasis-dropdown.cols-2 {
           position: static; width: auto; min-width: 0; max-width: 100%; display: none; grid-template-columns: 1fr;
           box-shadow: none; border: 0; border-left: 3px solid var(--oh-burgundy); border-radius: 0;
@@ -642,7 +755,6 @@
         .oasis-cd-btn.is-logged { background: var(--oh-burgundy); border-color: var(--oh-burgundy); color: #ffffff; }
         .oasis-cd-btn .cd-txt { display: none; }
 
-        /* Ocultamos los dos botones extra en la barra superior móvil para no desbordar */
         #oh-btn-oficina-cd,
         #oh-btn-edit-page,
         #oh-btn-edit-page.is-allowed {
@@ -655,7 +767,7 @@
         .oasis-cta-buzon { padding: 7px 9px; font-size: 0.74rem; }
         .oasis-cta-buzon .cta-txt { display: none; }
         .oasis-cta-buzon::after { content: "Buzón"; }
-        .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; width: 34px; height: 34px; font-size: 1.05rem; }
+        .oasis-menu-toggle { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; width: 34px; height: 34px; }
         main [style*="grid-template-columns"], section [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
       }
 
@@ -664,22 +776,49 @@
         .oasis-icon-btn { width: 29px; height: 29px; font-size: 0.74rem; }
         .oasis-cd-btn { width: 29px; height: 29px; }
         .oasis-cta-buzon { padding: 6px 8px; font-size: 0.72rem; }
-        .oasis-menu-toggle { width: 30px; height: 30px; font-size: 1rem; }
+        .oasis-menu-toggle { width: 30px; height: 30px; }
       }
 
-      /* ===== FOOTER / PIE DE PÁGINA INTERACTIVO ===== */
+      /* ===== FOOTER / PIE DE PÁGINA INTERACTIVO Y ANIMADO ===== */
       .oasis-footer {
         --of-burgundy: #7a0e19; --of-burgundy-hover: #991321; --of-emerald: #0d6355; --of-emerald-hover: #117a69;
         --of-bg: #16171b; --of-surface: #212228; --of-border: rgba(255, 255, 255, 0.14); --of-text: #ffffff; --of-muted: #d1d5db;
         font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         background: var(--of-bg) !important; color: var(--of-text) !important; width: 100%; position: relative; margin: 0;
-        border-top: 4px solid var(--of-burgundy); overflow-x: clip;
+        border-top: 0; overflow-x: clip;
+      }
+      .oasis-footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #7a0e19, #d63031, #0d6355, #16a085, #7a0e19);
+        background-size: 300% 100%;
+        animation: oh-gradient-flow 6s linear infinite;
       }
       .oasis-footer *, .oasis-footer *::before, .oasis-footer *::after { box-sizing: border-box; }
       .oasis-footer h2, .oasis-footer h3 { font-family: "Outfit", "Inter", "Plus Jakarta Sans", sans-serif; color: #ffffff !important; }
       .oasis-footer a:focus-visible, .oasis-footer button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 6px; }
       .oasis-footer-inner { max-width: 1240px; margin: 0 auto; padding: 52px 24px 28px; }
       .oasis-footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 34px; margin-bottom: 36px; }
+
+      /* Scroll Reveal para las columnas del footer */
+      .oasis-footer-grid > * {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .oasis-footer.is-visible .oasis-footer-grid > * {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .oasis-footer.is-visible .oasis-footer-grid > *:nth-child(1) { transition-delay: 0.05s; }
+      .oasis-footer.is-visible .oasis-footer-grid > *:nth-child(2) { transition-delay: 0.14s; }
+      .oasis-footer.is-visible .oasis-footer-grid > *:nth-child(3) { transition-delay: 0.23s; }
+      .oasis-footer.is-visible .oasis-footer-grid > *:nth-child(4) { transition-delay: 0.32s; }
+
       .oasis-f-brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 14px; text-decoration: none !important; transition: transform 0.18s ease; }
       .oasis-f-brand:hover { transform: translateY(-2px); }
       .oasis-f-brand img { max-height: 46px; width: auto; border-radius: 10px; display: block; }
@@ -720,6 +859,13 @@
         background: rgba(255, 255, 255, 0.02); transition: color 0.16s ease, transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
       }
       .oasis-f-links a:hover { color: #ffffff !important; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); transform: translateX(4px); }
+      .oasis-f-links a > span:first-child {
+        display: inline-block;
+        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .oasis-f-links a:hover > span:first-child {
+        transform: scale(1.2) rotate(-6deg);
+      }
       .oasis-footer-bottom { border-top: 1px solid var(--of-border); padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 0.82rem; color: var(--of-muted) !important; }
       .oasis-f-bottom-right { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
       .oasis-f-legal { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -727,16 +873,56 @@
       .oasis-f-legal a:hover { color: #ffffff !important; text-decoration-color: #ffffff !important; }
       .oasis-f-top-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--of-surface); border: 1px solid var(--of-border); color: #ffffff !important; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease; }
       .oasis-f-top-btn:hover { background: var(--of-burgundy); border-color: var(--of-burgundy); transform: translateY(-2px); }
+      .oasis-f-top-btn span { display: inline-block; }
+      .oasis-f-top-btn:hover span { animation: oh-bounce-up 0.65s ease-in-out infinite; }
       .oasis-f-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #111318; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); padding: 10px 20px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 10000; }
       .oasis-f-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      /* ===== KEYFRAMES ===== */
+      @keyframes oh-slide {
+        from { opacity: 0; transform: translateY(-6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes oh-fade-down {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes oh-gradient-flow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      @keyframes oh-shimmer {
+        0% { transform: translateX(-120%) skewX(-18deg); }
+        35%, 100% { transform: translateX(220%) skewX(-18deg); }
+      }
+      @keyframes oh-bounce-up {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+      }
+      @keyframes oh-item-pop {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
       @media (max-width: 980px) { .oasis-footer-grid { grid-template-columns: 1fr 1fr; } }
       @media (max-width: 600px) { .oasis-footer-grid { grid-template-columns: 1fr; gap: 28px; } .oasis-footer-inner { padding: 40px 20px 24px; } .oasis-footer-bottom { flex-direction: column; align-items: flex-start; } }
       @media (prefers-reduced-motion: reduce) {
-        .oasis-header-wrap, .oasis-scroll-progress, .oasis-h-logo, .oasis-nav-link, .oasis-caret,
-        .oasis-dropdown, .oasis-dropdown a, .oasis-icon-btn, .oasis-cd-btn, .oasis-cta-buzon,
-        .oasis-f-links a, .oasis-footer a.oasis-f-pill, .oasis-f-copy-btn, .oasis-f-top-btn,
-        .oasis-f-toast, .oasis-f-sede { transition: none; }
-        .oasis-utility-bar.open, .oasis-nav.open, .oasis-cd-modal { animation: none; }
+        .oasis-header-wrap, .oasis-scroll-progress, .oasis-h-logo, .oasis-h-logo img,
+        .oasis-nav-pill, .oasis-nav-link, .oasis-caret, .oasis-dropdown, .oasis-dropdown a,
+        .oasis-icon-btn, .oasis-cd-btn, .oasis-cta-buzon, .oasis-menu-toggle, .oasis-hamburger span,
+        .oasis-footer-grid > *, .oasis-f-links a, .oasis-f-links a > span:first-child,
+        .oasis-footer a.oasis-f-pill, .oasis-f-copy-btn, .oasis-f-top-btn, .oasis-f-toast, .oasis-f-sede {
+          transition: none !important;
+          animation: none !important;
+        }
+        .oasis-cta-buzon::before, .oasis-footer::before {
+          animation: none !important;
+        }
+        .oasis-footer-grid > * {
+          opacity: 1 !important;
+          transform: none !important;
+        }
       }
     `;
     document.head.appendChild(style);
@@ -885,6 +1071,7 @@
 
         <nav class="oasis-nav" id="oasis-nav" aria-label="Navegación principal del portal">
           <ul class="oasis-nav-list">
+            <li class="oasis-nav-pill" id="oh-nav-pill" aria-hidden="true"></li>
             <li class="oasis-nav-item"><a href="index.html" class="oasis-nav-link">Inicio</a></li>
             <li class="oasis-nav-item">
               <button type="button" class="oasis-nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-institucional">
@@ -988,7 +1175,11 @@
             <span class="cta-txt">Buzón FTA</span>
           </a>
           <button type="button" class="oasis-menu-toggle" id="oh-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="oasis-nav">
-            <span aria-hidden="true">☰</span>
+            <span class="oasis-hamburger" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
           </button>
         </div>
       </div>
@@ -1181,6 +1372,28 @@
   }
   window.addEventListener("scroll", onScrollHeader, { passive: true });
   onScrollHeader();
+
+  // Píldora flotante que sigue el mouse en el menú de escritorio
+  const navList = header ? header.querySelector(".oasis-nav-list") : null;
+  const navPill = document.getElementById("oh-nav-pill");
+  if (navList && navPill) {
+    const topItems = Array.from(navList.querySelectorAll(":scope > .oasis-nav-item"));
+    function movePillTo(el) {
+      const listRect = navList.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      navPill.style.width = `${elRect.width}px`;
+      navPill.style.transform = `translateX(${elRect.left - listRect.left}px)`;
+      navPill.style.opacity = "1";
+    }
+    topItems.forEach((item) => {
+      item.addEventListener("mouseenter", () => {
+        if (window.innerWidth > 1200) movePillTo(item);
+      });
+    });
+    navList.addEventListener("mouseleave", () => {
+      navPill.style.opacity = "0";
+    });
+  }
 
   const editPageBtn = document.getElementById("oh-btn-edit-page");
   const editPageBtnMobile = document.getElementById("oh-btn-edit-page-mobile");
@@ -1638,5 +1851,26 @@
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
+  }
+
+  // Animación de aparición del footer al hacer scroll
+  const footerEl = document.querySelector(".oasis-footer");
+  if (footerEl) {
+    if ("IntersectionObserver" in window) {
+      const footerObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              footerEl.classList.add("is-visible");
+              footerObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      footerObserver.observe(footerEl);
+    } else {
+      footerEl.classList.add("is-visible");
+    }
   }
 })();
