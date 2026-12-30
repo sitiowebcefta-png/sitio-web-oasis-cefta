@@ -6,7 +6,8 @@
   <title>Oficina CD • CEFTA OASIS (UPC)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     html, body {
       margin: 0;
@@ -244,6 +245,346 @@
     }
     .oqs-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* ============================================================
+       ESTUDIO LIBRE DE PUBLICACIONES OASIS (Encapsulado en Prensa)
+       ============================================================ */
+    #oasis-estudio-root {
+      --bordo: #811220;
+      --terracota: #B92D0D;
+      --coral: #F68667;
+      --lila: #7B8BFF;
+      --hielo: #F1F5FE;
+      --verde: #0D6254;
+      --ink: #17191c;
+      --muted: #555c66;
+      --line: #dde2e8;
+      --panel: #ffffff;
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #e8ecf2;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+    #oasis-estudio-root .es-topbar {
+      background: #15171a;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid var(--bordo);
+    }
+    #oasis-estudio-root .es-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    #oasis-estudio-root .es-pill {
+      background: var(--verde);
+      color: #fff;
+      font-size: 0.7rem;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    #oasis-estudio-root .es-top-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    #oasis-estudio-root .es-btn {
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    #oasis-estudio-root .es-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    #oasis-estudio-root .es-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    #oasis-estudio-root .es-btn-green { background: var(--verde); color: #fff; }
+    #oasis-estudio-root .es-btn-bordo { background: var(--bordo); color: #fff; }
+    #oasis-estudio-root .es-btn-light { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+    #oasis-estudio-root .es-btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.24); }
+    #oasis-estudio-root .es-btn-danger { background: #fee2e2; color: #7f1d1d; border-color: #fca5a5; }
+
+    #oasis-estudio-root .es-shell {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 280px 1fr 245px;
+      gap: 12px;
+      align-items: start;
+    }
+    #oasis-estudio-root .es-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #oasis-estudio-root .es-panel-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    #oasis-estudio-root .es-ptab {
+      border: 1.5px solid var(--line);
+      background: #f8fafc;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    #oasis-estudio-root .es-ptab.active {
+      background: var(--bordo);
+      border-color: var(--bordo);
+      color: #fff;
+    }
+    #oasis-estudio-root .es-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bordo);
+      margin-bottom: 4px;
+    }
+    #oasis-estudio-root .es-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    #oasis-estudio-root .es-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    #oasis-estudio-root .es-choice {
+      border: 1.5px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    #oasis-estudio-root .es-choice.active {
+      border-color: var(--verde);
+      background: #eaf4f2;
+      color: var(--verde);
+    }
+    #oasis-estudio-root .es-field { display: flex; flex-direction: column; gap: 3px; }
+    #oasis-estudio-root .es-field label { font-size: 0.72rem; font-weight: 700; color: #334155; }
+    #oasis-estudio-root .es-field input[type="text"],
+    #oasis-estudio-root .es-field input[type="number"],
+    #oasis-estudio-root .es-field textarea,
+    #oasis-estudio-root .es-field select {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    #oasis-estudio-root .es-field input[type="color"] {
+      width: 100%;
+      height: 32px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 2px;
+      background: #fff;
+      cursor: pointer;
+    }
+    #oasis-estudio-root .es-field input[type="range"] { width: 100%; accent-color: var(--verde); }
+    #oasis-estudio-root .es-swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+    #oasis-estudio-root .es-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px #94a3b8;
+      cursor: pointer;
+    }
+
+    #oasis-estudio-root .es-stage-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    #oasis-estudio-root .es-slides-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+    #oasis-estudio-root .es-slides-list { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    #oasis-estudio-root .es-slide-chip {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    #oasis-estudio-root .es-slide-chip.active { background: var(--bordo); border-color: var(--bordo); color: #fff; }
+
+    #oasis-estudio-root .es-canvas-viewport {
+      width: 100%;
+      background: #d8dee7;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      overflow: auto;
+    }
+    #oasis-estudio-root .es-artboard {
+      position: relative;
+      width: 450px;
+      height: 562.5px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      user-select: none;
+    }
+    #oasis-estudio-root .es-artboard.fmt-square { width: 450px; height: 450px; }
+    #oasis-estudio-root .es-artboard.fmt-story { width: 360px; height: 640px; }
+    #oasis-estudio-root .es-artboard-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+    }
+    #oasis-estudio-root .es-artboard-deco {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #oasis-estudio-root .es-artboard-guides {
+      position: absolute;
+      inset: 24px;
+      border: 1.5px dashed rgba(255,255,255,0.65);
+      box-shadow: inset 0 0 0 1px rgba(23,25,28,0.35);
+      pointer-events: none;
+      z-index: 25;
+      display: none;
+    }
+    #oasis-estudio-root .es-artboard.show-guides .es-artboard-guides { display: block; }
+
+    #oasis-estudio-root .es-el-item {
+      position: absolute;
+      z-index: 5;
+      cursor: grab;
+      outline: 1.5px solid transparent;
+      border-radius: 8px;
+      transition: outline-color 0.12s ease;
+    }
+    #oasis-estudio-root .es-el-item:hover { outline: 1.5px dashed rgba(123,139,255,0.9); }
+    #oasis-estudio-root .es-el-item.selected { outline: 2px solid #22c55e; z-index: 20; }
+    #oasis-estudio-root .es-el-item.dragging { cursor: grabbing; }
+    #oasis-estudio-root .es-el-item[data-editable="true"]:focus {
+      outline: 2px solid #f59e0b;
+      cursor: text;
+      user-select: text;
+    }
+    #oasis-estudio-root .es-el-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    #oasis-estudio-root .es-el-text {
+      padding: 4px 6px;
+      min-width: 90px;
+      line-height: 1.15;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    #oasis-estudio-root .es-el-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      min-width: 160px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    #oasis-estudio-root .es-el-sticker svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+
+    #oasis-estudio-root .es-layer-list { display: flex; flex-direction: column; gap: 5px; max-height: 220px; overflow-y: auto; }
+    #oasis-estudio-root .es-layer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border: 1.5px solid var(--line);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #oasis-estudio-root .es-layer-row.active { border-color: var(--bordo); background: #fdf2f3; color: var(--bordo); }
+    #oasis-estudio-root .es-layer-btns { display: flex; gap: 3px; }
+    #oasis-estudio-root .es-mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 5px;
+      padding: 2px 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    #oasis-estudio-root .es-caption-area {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    #oasis-estudio-root .es-caption-area textarea {
+      width: 100%;
+      min-height: 70px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      resize: vertical;
+    }
+
+    @media (max-width: 1120px) {
+      #oasis-estudio-root .es-shell { grid-template-columns: 1fr; }
+    }
     @media (max-width: 900px) { .oqs-kpi-row { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .oqs-grid-2, .oqs-form-grid { grid-template-columns: 1fr; } .oqs-kpi-row { grid-template-columns: 1fr 1fr; } }
   </style>
@@ -412,6 +753,78 @@
               <button type="button" class="oqs-btn oqs-btn-burgundy" id="btn-new-prensa">+ Nueva publicación</button>
             </div>
             <div id="list-prensa"></div>
+
+            <!-- ESTUDIO LIBRE DE PUBLICACIONES • SOLO OASIS -->
+            <div id="oasis-estudio-root">
+              <div class="es-topbar">
+                <div class="es-brand">
+                  <span>CEFTA • OASIS</span>
+                  <span class="es-pill">Estudio Libre</span>
+                </div>
+                <div class="es-top-actions">
+                  <button type="button" class="es-btn es-btn-ghost" id="es-btn-undo" disabled>↶ Deshacer</button>
+                  <button type="button" class="es-btn es-btn-ghost" id="es-btn-redo" disabled>↷ Rehacer</button>
+                  <button type="button" class="es-btn es-btn-ghost" id="es-btn-guides">Guías</button>
+                  <button type="button" class="es-btn es-btn-light" id="es-btn-export-json">JSON</button>
+                  <label class="es-btn es-btn-light" style="margin:0;">
+                    Importar <input type="file" id="es-inp-import-json" accept="application/json" hidden>
+                  </label>
+                  <button type="button" class="es-btn es-btn-bordo" id="es-btn-export-slide">PNG Slide</button>
+                  <button type="button" class="es-btn es-btn-green" id="es-btn-export-all">PNG Carrusel</button>
+                </div>
+              </div>
+
+              <div class="es-shell">
+                <aside class="es-panel" id="es-left-panel">
+                  <div class="es-panel-tabs">
+                    <button type="button" class="es-ptab active" data-ptab="plantillas">Base</button>
+                    <button type="button" class="es-ptab" data-ptab="insertar">Sumar</button>
+                    <button type="button" class="es-ptab" data-ptab="fondo">Fondo</button>
+                    <button type="button" class="es-ptab" data-ptab="texto">Caption</button>
+                  </div>
+                  <div id="es-left-body"></div>
+                </aside>
+
+                <section class="es-stage-panel">
+                  <div class="es-slides-bar">
+                    <div class="es-slides-list" id="es-slides-list"></div>
+                    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                      <button type="button" class="es-btn es-btn-light" id="es-btn-add-slide">+ Slide</button>
+                      <button type="button" class="es-btn es-btn-light" id="es-btn-dup-slide">Duplicar</button>
+                      <button type="button" class="es-btn es-btn-danger" id="es-btn-del-slide">Borrar</button>
+                    </div>
+                  </div>
+
+                  <div class="es-canvas-viewport">
+                    <div class="es-artboard" id="es-artboard">
+                      <div class="es-artboard-bg" id="es-artboard-bg"></div>
+                      <div class="es-artboard-deco" id="es-artboard-deco"></div>
+                      <div class="es-artboard-guides"></div>
+                    </div>
+                  </div>
+
+                  <div class="es-caption-area">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                      <strong style="font-size:0.82rem;">Caption para Instagram / WhatsApp</strong>
+                      <div style="display:flex; gap:5px;">
+                        <button type="button" class="es-btn es-btn-light" id="es-btn-auto-caption" style="padding:4px 9px;">Generar del slide</button>
+                        <button type="button" class="es-btn es-btn-bordo" id="es-btn-copy-caption" style="padding:4px 9px;">Copiar</button>
+                      </div>
+                    </div>
+                    <textarea id="es-out-caption" placeholder="Escribí o generá el texto de la publicación..."></textarea>
+                  </div>
+                </section>
+
+                <aside class="es-panel" id="es-right-panel">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="es-lbl" style="margin:0;">Capas del slide</div>
+                    <span id="es-stage-info" style="font-size:0.72rem; color:var(--muted); font-weight:700;">1080×1350</span>
+                  </div>
+                  <div class="es-layer-list" id="es-layer-list"></div>
+                  <div id="es-inspector"></div>
+                </aside>
+              </div>
+            </div>
           </div>
 
           <!-- PANEL: AGENDA -->
@@ -1728,6 +2141,654 @@
         renderAgenda();
         renderAuditoria();
       }
+
+      // ============================================================
+      // ESTUDIO LIBRE DE PUBLICACIONES • SOLO OASIS
+      // ============================================================
+      (function initEstudioOasis() {
+        const root = document.getElementById("oasis-estudio-root");
+        if (!root) return;
+
+        const PALETTE = [
+          { name: "Bordo", hex: "#811220" },
+          { name: "Terracota", hex: "#B92D0D" },
+          { name: "Coral", hex: "#F68667" },
+          { name: "Lila", hex: "#7B8BFF" },
+          { name: "Hielo", hex: "#F1F5FE" },
+          { name: "Verde", hex: "#0D6254" },
+          { name: "Carbón", hex: "#17191C" }
+        ];
+
+        const STICKER_SVGS = {
+          waves: `<svg viewBox="0 0 220 120"><path d="M0,45 C65,5 140,95 220,35 L220,120 L0,120 Z" fill="#F68667"/><path d="M0,78 C75,45 145,115 220,72 L220,120 L0,120 Z" fill="#811220"/></svg>`,
+          target: `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="64" fill="#7B8BFF"/><circle cx="70" cy="70" r="42" fill="#F68667"/><circle cx="70" cy="70" r="20" fill="#811220"/></svg>`,
+          sprout: `<svg viewBox="0 0 140 140"><rect x="22" y="92" width="96" height="36" rx="8" fill="#F68667"/><path d="M70,92 L70,26 M70,58 C38,50 32,20 70,20 Z M70,48 C102,40 108,12 70,12 Z" stroke="#F1F5FE" stroke-width="8" fill="#F68667"/></svg>`,
+          fist: `<svg viewBox="0 0 140 140"><circle cx="70" cy="74" r="56" fill="#7B8BFF"/><path d="M44,122 L56,56 L86,56 L98,122 Z" fill="#F68667"/><rect x="52" y="34" width="38" height="30" rx="10" fill="#F68667"/></svg>`,
+          star: `<svg viewBox="0 0 140 140"><polygon points="70,8 88,48 132,52 98,81 109,124 70,101 31,124 42,81 8,52 52,48" fill="#F68667"/></svg>`
+        };
+
+        const uid = () => "el_" + Math.random().toString(36).slice(2, 8);
+
+        function makePresetSlide(preset) {
+          const baseBg = {
+            comunicado: { mode: "solid", c1: "#811220", c2: "#5c0912", deco: "waves" },
+            novedades:  { mode: "solid", c1: "#F1F5FE", c2: "#dce6fc", deco: "target" },
+            ambiente:   { mode: "solid", c1: "#0D6254", c2: "#084239", deco: "sprout" },
+            anuncio:    { mode: "gradient", c1: "#B92D0D", c2: "#811220", deco: "fist" },
+            evento:     { mode: "gradient", c1: "#17191C", c2: "#811220", deco: "waves" },
+            guia:       { mode: "solid", c1: "#F1F5FE", c2: "#F68667", deco: "target" }
+          }[preset] || { mode: "solid", c1: "#811220", c2: "#5c0912", deco: "waves" };
+
+          const light = baseBg.c1 === "#F1F5FE";
+          const fg = light ? "#17191C" : "#FFFFFF";
+
+          const map = {
+            comunicado: {
+              eyebrow: "COMUNICADO IMPORTANTE",
+              title: "Asamblea general",
+              body: "Escribí el detalle: qué se decide, quién puede participar y qué tiene que hacer cada estudiante.",
+              meta: "Día • 00:00 h\nCampus Norte FTA (UPC)"
+            },
+            novedades: {
+              eyebrow: "NOVEDADES",
+              title: "Esto es lo que viene",
+              body: "Contá la novedad en una o dos frases claras, con fecha, lugar o próximo paso.",
+              meta: "Inscribite en el formulario\nCompartilo con tus compañeros"
+            },
+            ambiente: {
+              eyebrow: "AMBIENTE",
+              title: "Cuidemos el lugar que habitamos",
+              body: "Jornada, campaña o hábito concreto del mes para cuidar el campus.",
+              meta: "Patios y pasillos FTA\nSumate a la acción"
+            },
+            anuncio: {
+              eyebrow: "ANUNCIO",
+              title: "Inscripciones abiertas",
+              body: "Fecha límite, requisitos y lugar en pocas líneas que se lean de un vistazo.",
+              meta: "Fecha: 00 de mes\nBuzón FTA • Secretaría"
+            },
+            evento: {
+              eyebrow: "OASIS PRESENTA",
+              title: "Gran encuentro",
+              body: "Contá de qué se trata, cuándo y dónde en una frase que se lea de lejos.",
+              meta: "00 de mes • 00:00 h\nLugar del encuentro"
+            },
+            guia: {
+              eyebrow: "GUÍA DE AUTOGESTIÓN",
+              title: "01 • Paso a paso",
+              body: "PASO 1: Ingresá con tu usuario\nPASO 2: Completá el formulario\nPASO 3: Confirmá y guardá",
+              meta: "Acompañamiento CEFTA\n@ce.oasis.fta"
+            }
+          }[preset] || {
+            eyebrow: "COMUNICADO",
+            title: "Título",
+            body: "Detalle de la publicación.",
+            meta: "@ce.oasis.fta"
+          };
+
+          return {
+            id: uid(),
+            name: preset.toUpperCase(),
+            bg: { ...baseBg, img: "", imgOpacity: 0.25 },
+            elements: [
+              { id: uid(), type: "badge", text: map.eyebrow, x: 32, y: 38, font: "Plus Jakarta Sans", size: 13, weight: 800, color: light ? "#FFFFFF" : "#17191C", bg: light ? "#811220" : "#F68667", align: "left", w: 260, h: 34 },
+              { id: uid(), type: "text", text: map.title, x: 32, y: 90, font: "Outfit", size: 46, weight: 900, color: fg, bg: "transparent", align: "left", w: 386, h: 120 },
+              { id: uid(), type: "text", text: map.body, x: 32, y: 215, font: "Plus Jakarta Sans", size: 18, weight: 500, color: fg, bg: "transparent", align: "left", w: 386, h: 130 },
+              { id: uid(), type: "box", text: map.meta, x: 32, y: 365, font: "Plus Jakarta Sans", size: 15, weight: 700, color: light ? "#17191C" : "#FFFFFF", bg: light ? "#FFFFFF" : "rgba(0,0,0,0.28)", align: "left", w: 386, h: 86 },
+              { id: uid(), type: "text", text: "@ce.oasis.fta • OASIS CEFTA", x: 32, y: 508, font: "Outfit", size: 14, weight: 800, color: fg, bg: "transparent", align: "left", w: 386, h: 32 }
+            ]
+          };
+        }
+
+        const STORAGE_KEY = "oasis_estudio_libre_v1";
+        const initialDoc = {
+          format: "feed",
+          brand: "oasis",
+          snap: true,
+          guides: false,
+          caption: "Asamblea general en el Campus Norte FTA (UPC). Seguinos en @ce.oasis.fta #CEFTA #OASIS #UPC",
+          activeSlide: 0,
+          selectedId: null,
+          slides: [makePresetSlide("comunicado")]
+        };
+
+        let edDoc = (() => {
+          try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+            if (saved && Array.isArray(saved.slides) && saved.slides.length) {
+              saved.brand = "oasis";
+              return saved;
+            }
+          } catch (_) {}
+          return initialDoc;
+        })();
+
+        let history = [];
+        let future = [];
+        let leftTab = "plantillas";
+
+        const $e = (id) => document.getElementById(id);
+        const curSlide = () => edDoc.slides[edDoc.activeSlide] || edDoc.slides[0];
+        const selectedEl = () => curSlide().elements.find(e => e.id === edDoc.selectedId) || null;
+
+        function commit(pushHist = true) {
+          if (pushHist) {
+            history.push(JSON.stringify(edDoc));
+            if (history.length > 40) history.shift();
+            future = [];
+          }
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(edDoc)); } catch (_) {}
+          renderEdAll();
+        }
+
+        function undo() {
+          if (!history.length) return;
+          future.push(JSON.stringify(edDoc));
+          edDoc = JSON.parse(history.pop());
+          commit(false);
+        }
+        function redo() {
+          if (!future.length) return;
+          history.push(JSON.stringify(edDoc));
+          edDoc = JSON.parse(future.pop());
+          commit(false);
+        }
+
+        function renderDecoOverlay(bg) {
+          const d = bg.deco || "none";
+          if (d === "none") return "";
+          if (d === "waves") {
+            return `<svg viewBox="0 0 450 640" width="100%" height="100%" preserveAspectRatio="none" style="opacity:0.26">
+              <path d="M0,0 L450,0 L450,115 C315,35 190,145 0,85 Z" fill="#F68667"/>
+              <path d="M0,560 C165,495 310,615 450,550 L450,640 L0,640 Z" fill="#7B8BFF"/>
+            </svg>`;
+          }
+          if (d === "target") {
+            return `<svg viewBox="0 0 450 640" width="100%" height="100%" style="opacity:0.28">
+              <circle cx="400" cy="70" r="110" fill="#7B8BFF"/>
+              <circle cx="400" cy="70" r="70" fill="#F68667"/>
+              <circle cx="400" cy="70" r="34" fill="#811220"/>
+            </svg>`;
+          }
+          return `<svg viewBox="0 0 450 640" width="100%" height="100%" style="opacity:0.14">
+            <circle cx="380" cy="540" r="150" fill="#F68667"/>
+          </svg>`;
+        }
+
+        function renderBoard() {
+          const board = $e("es-artboard");
+          const slide = curSlide();
+          board.className = `es-artboard fmt-${edDoc.format} ${edDoc.guides ? "show-guides" : ""}`;
+
+          const bgEl = $e("es-artboard-bg");
+          const bg = slide.bg;
+          if (bg.img) {
+            bgEl.style.backgroundImage = `url("${bg.img}")`;
+            bgEl.style.backgroundColor = bg.c1;
+            bgEl.style.opacity = String(bg.imgOpacity ?? 0.35);
+          } else {
+            bgEl.style.backgroundImage = bg.mode === "gradient"
+              ? `linear-gradient(155deg, ${bg.c1} 0%, ${bg.c2} 100%)`
+              : "none";
+            bgEl.style.backgroundColor = bg.c1;
+            bgEl.style.opacity = "1";
+          }
+          $e("es-artboard-deco").innerHTML = renderDecoOverlay(bg);
+
+          [...board.querySelectorAll(".es-el-item")].forEach(n => n.remove());
+
+          slide.elements.forEach((el, idx) => {
+            const node = document.createElement("div");
+            node.className = `es-el-item es-el-${el.type} ${edDoc.selectedId === el.id ? "selected" : ""}`;
+            node.dataset.id = el.id;
+            node.style.left = `${el.x}px`;
+            node.style.top = `${el.y}px`;
+            node.style.width = `${el.w}px`;
+            node.style.zIndex = String(5 + idx);
+
+            if (el.type === "sticker") {
+              node.style.height = `${el.h || 110}px`;
+              node.innerHTML = STICKER_SVGS[el.sticker] || STICKER_SVGS.target;
+            } else {
+              node.dataset.editable = "true";
+              node.contentEditable = "true";
+              node.spellcheck = false;
+              node.textContent = el.text || "";
+              node.style.fontFamily = `"${el.font || "Plus Jakarta Sans"}", sans-serif`;
+              node.style.fontSize = `${el.size || 18}px`;
+              node.style.fontWeight = String(el.weight || 700);
+              node.style.color = el.color || "#FFFFFF";
+              node.style.textAlign = el.align || "left";
+              if (el.type === "badge" || el.type === "box") {
+                node.style.background = el.bg || "rgba(0,0,0,0.28)";
+              }
+              node.addEventListener("input", () => {
+                el.text = node.textContent;
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(edDoc)); } catch (_) {}
+              });
+            }
+
+            node.addEventListener("pointerdown", (e) => {
+              edDoc.selectedId = el.id;
+              renderLayers();
+              renderInspector();
+              board.querySelectorAll(".es-el-item").forEach(n => n.classList.toggle("selected", n.dataset.id === el.id));
+
+              if (document.activeElement === node && el.type !== "sticker") return;
+              const startX = e.clientX;
+              const startY = e.clientY;
+              const origX = el.x;
+              const origY = el.y;
+              let moved = false;
+
+              const onMove = (ev) => {
+                const dx = ev.clientX - startX;
+                const dy = ev.clientY - startY;
+                if (Math.hypot(dx, dy) > 4) moved = true;
+                if (!moved) return;
+                node.classList.add("dragging");
+                let nx = origX + dx;
+                let ny = origY + dy;
+                if (edDoc.snap) {
+                  nx = Math.round(nx / 8) * 8;
+                  ny = Math.round(ny / 8) * 8;
+                }
+                el.x = nx;
+                el.y = ny;
+                node.style.left = `${nx}px`;
+                node.style.top = `${ny}px`;
+              };
+
+              const onUp = () => {
+                window.removeEventListener("pointermove", onMove);
+                window.removeEventListener("pointerup", onUp);
+                node.classList.remove("dragging");
+                if (moved) commit(true);
+              };
+              window.addEventListener("pointermove", onMove);
+              window.addEventListener("pointerup", onUp);
+            });
+
+            board.appendChild(node);
+          });
+
+          const dims = edDoc.format === "story" ? "1080×1920" : edDoc.format === "square" ? "1080×1080" : "1080×1350";
+          $e("es-stage-info").textContent = dims;
+        }
+
+        function renderSlidesBar() {
+          const list = $e("es-slides-list");
+          list.innerHTML = edDoc.slides.map((s, i) => `
+            <button type="button" class="es-slide-chip ${i === edDoc.activeSlide ? "active" : ""}" data-s="${i}">
+              Slide ${i + 1}
+            </button>`).join("");
+          list.querySelectorAll(".es-slide-chip").forEach(b => {
+            b.onclick = () => {
+              edDoc.activeSlide = Number(b.dataset.s);
+              edDoc.selectedId = edDoc.slides[edDoc.activeSlide].elements[0]?.id || null;
+              commit(false);
+            };
+          });
+          $e("es-btn-del-slide").disabled = edDoc.slides.length <= 1;
+        }
+
+        function renderLayers() {
+          const slide = curSlide();
+          const wrap = $e("es-layer-list");
+          wrap.innerHTML = [...slide.elements].reverse().map((el, revIdx) => {
+            const idx = slide.elements.length - 1 - revIdx;
+            const label = el.type === "sticker" ? `Sticker: ${el.sticker}` : (el.text || el.type).slice(0, 22);
+            return `
+              <div class="es-layer-row ${el.id === edDoc.selectedId ? "active" : ""}" data-id="${el.id}">
+                <span>${label}</span>
+                <div class="es-layer-btns">
+                  <button type="button" class="es-mini-btn" data-up="${idx}" title="Subir">↑</button>
+                  <button type="button" class="es-mini-btn" data-dn="${idx}" title="Bajar">↓</button>
+                  <button type="button" class="es-mini-btn" data-del="${idx}" title="Eliminar">✕</button>
+                </div>
+              </div>`;
+          }).join("");
+
+          wrap.querySelectorAll(".es-layer-row").forEach(row => {
+            row.onclick = (e) => {
+              if (e.target.closest(".es-mini-btn")) return;
+              edDoc.selectedId = row.dataset.id;
+              renderBoard(); renderLayers(); renderInspector();
+            };
+          });
+          wrap.querySelectorAll("[data-up]").forEach(btn => {
+            btn.onclick = () => {
+              const i = Number(btn.dataset.up);
+              if (i >= slide.elements.length - 1) return;
+              [slide.elements[i], slide.elements[i + 1]] = [slide.elements[i + 1], slide.elements[i]];
+              commit(true);
+            };
+          });
+          wrap.querySelectorAll("[data-dn]").forEach(btn => {
+            btn.onclick = () => {
+              const i = Number(btn.dataset.dn);
+              if (i <= 0) return;
+              [slide.elements[i], slide.elements[i - 1]] = [slide.elements[i - 1], slide.elements[i]];
+              commit(true);
+            };
+          });
+          wrap.querySelectorAll("[data-del]").forEach(btn => {
+            btn.onclick = () => {
+              const i = Number(btn.dataset.del);
+              slide.elements.splice(i, 1);
+              edDoc.selectedId = slide.elements[0]?.id || null;
+              commit(true);
+            };
+          });
+        }
+
+        function renderInspector() {
+          const el = selectedEl();
+          const box = $e("es-inspector");
+          if (!el) {
+            box.innerHTML = `<div style="font-size:0.78rem; color:var(--muted);">Seleccioná un elemento en el lienzo o en capas para editarlo.</div>`;
+            return;
+          }
+
+          const isSticker = el.type === "sticker";
+          box.innerHTML = `
+            <div class="es-lbl">Inspector</div>
+            <div class="es-grid-2">
+              <div class="es-field"><label>X</label><input type="number" id="es-ins-x" value="${Math.round(el.x)}"></div>
+              <div class="es-field"><label>Y</label><input type="number" id="es-ins-y" value="${Math.round(el.y)}"></div>
+              <div class="es-field"><label>Ancho</label><input type="number" id="es-ins-w" value="${Math.round(el.w || 180)}"></div>
+              ${isSticker ? `<div class="es-field"><label>Alto</label><input type="number" id="es-ins-h" value="${Math.round(el.h || 110)}"></div>` : `<div class="es-field"><label>Tamaño</label><input type="number" id="es-ins-size" value="${el.size || 18}"></div>`}
+            </div>
+            ${!isSticker ? `
+              <div class="es-field"><label>Texto</label><textarea id="es-ins-text" rows="3">${el.text || ""}</textarea></div>
+              <div class="es-grid-2">
+                <div class="es-field">
+                  <label>Fuente</label>
+                  <select id="es-ins-font">
+                    <option value="Outfit" ${el.font === "Outfit" ? "selected" : ""}>Outfit</option>
+                    <option value="Plus Jakarta Sans" ${el.font !== "Outfit" ? "selected" : ""}>Plus Jakarta Sans</option>
+                  </select>
+                </div>
+                <div class="es-field">
+                  <label>Alineación</label>
+                  <select id="es-ins-align">
+                    <option value="left" ${el.align === "left" ? "selected" : ""}>Izquierda</option>
+                    <option value="center" ${el.align === "center" ? "selected" : ""}>Centro</option>
+                    <option value="right" ${el.align === "right" ? "selected" : ""}>Derecha</option>
+                  </select>
+                </div>
+              </div>
+              <div class="es-grid-2">
+                <div class="es-field"><label>Color texto</label><input type="color" id="es-ins-color" value="${el.color || "#ffffff"}"></div>
+                <div class="es-field"><label>Fondo bloque</label><input type="text" id="es-ins-bg" value="${el.bg || "transparent"}"></div>
+              </div>
+            ` : ""}
+          `;
+
+          const bindNum = (id, prop) => {
+            const inp = $e(id);
+            if (!inp) return;
+            inp.onchange = () => { el[prop] = Number(inp.value) || 0; commit(true); };
+          };
+          bindNum("es-ins-x", "x");
+          bindNum("es-ins-y", "y");
+          bindNum("es-ins-w", "w");
+          bindNum("es-ins-h", "h");
+          bindNum("es-ins-size", "size");
+          if ($e("es-ins-text")) $e("es-ins-text").oninput = (e) => { el.text = e.target.value; renderBoard(); };
+          if ($e("es-ins-font")) $e("es-ins-font").onchange = (e) => { el.font = e.target.value; commit(true); };
+          if ($e("es-ins-align")) $e("es-ins-align").onchange = (e) => { el.align = e.target.value; commit(true); };
+          if ($e("es-ins-color")) $e("es-ins-color").oninput = (e) => { el.color = e.target.value; renderBoard(); };
+          if ($e("es-ins-bg")) $e("es-ins-bg").oninput = (e) => { el.bg = e.target.value; renderBoard(); };
+        }
+
+        function renderLeftPanel() {
+          const body = $e("es-left-body");
+          const slide = curSlide();
+
+          if (leftTab === "plantillas") {
+            body.innerHTML = `
+              <div class="es-lbl">Formato</div>
+              <div class="es-grid-3">
+                <button type="button" class="es-choice ${edDoc.format === "feed" ? "active" : ""}" data-fmt="feed">Feed 4:5</button>
+                <button type="button" class="es-choice ${edDoc.format === "square" ? "active" : ""}" data-fmt="square">Post 1:1</button>
+                <button type="button" class="es-choice ${edDoc.format === "story" ? "active" : ""}" data-fmt="story">Story 9:16</button>
+              </div>
+              <div class="es-lbl" style="margin-top:6px;">Cargar plantilla en slide actual</div>
+              <div class="es-grid-2">
+                ${["comunicado","novedades","ambiente","anuncio","evento","guia"].map(k => `<button type="button" class="es-choice" data-preset="${k}">${k.toUpperCase()}</button>`).join("")}
+              </div>
+              <label style="display:flex; gap:7px; align-items:center; font-size:0.78rem; font-weight:700; margin-top:6px;">
+                <input type="checkbox" id="es-chk-snap" ${edDoc.snap ? "checked" : ""}> Ajuste magnético (snap 8px)
+              </label>
+            `;
+            body.querySelectorAll("[data-fmt]").forEach(b => b.onclick = () => { edDoc.format = b.dataset.fmt; commit(true); });
+            body.querySelectorAll("[data-preset]").forEach(b => {
+              b.onclick = () => {
+                const p = makePresetSlide(b.dataset.preset);
+                slide.bg = p.bg;
+                slide.elements = p.elements;
+                edDoc.selectedId = slide.elements[0]?.id || null;
+                commit(true);
+                toast("Plantilla cargada");
+              };
+            });
+            $e("es-chk-snap").onchange = (e) => { edDoc.snap = e.target.checked; commit(false); };
+          } else if (leftTab === "insertar") {
+            body.innerHTML = `
+              <div class="es-lbl">Agregar bloques libres</div>
+              <div class="es-grid-2">
+                <button type="button" class="es-choice" id="es-add-title">+ Título</button>
+                <button type="button" class="es-choice" id="es-add-text">+ Texto</button>
+                <button type="button" class="es-choice" id="es-add-badge">+ Etiqueta</button>
+                <button type="button" class="es-choice" id="es-add-box">+ Caja info</button>
+              </div>
+              <div class="es-lbl" style="margin-top:8px;">Stickers gráficos OASIS</div>
+              <div class="es-grid-3">
+                ${Object.keys(STICKER_SVGS).map(k => `<button type="button" class="es-choice" data-sticker="${k}">${k}</button>`).join("")}
+              </div>
+            `;
+            const pushEl = (item) => { slide.elements.push(item); edDoc.selectedId = item.id; commit(true); };
+            $e("es-add-title").onclick = () => pushEl({ id: uid(), type: "text", text: "Nuevo título", x: 32, y: 120, font: "Outfit", size: 38, weight: 900, color: "#FFFFFF", bg: "transparent", align: "left", w: 360, h: 90 });
+            $e("es-add-text").onclick = () => pushEl({ id: uid(), type: "text", text: "Escribí tu texto libre acá...", x: 32, y: 240, font: "Plus Jakarta Sans", size: 17, weight: 500, color: "#FFFFFF", bg: "transparent", align: "left", w: 340, h: 90 });
+            $e("es-add-badge").onclick = () => pushEl({ id: uid(), type: "badge", text: "AVISO", x: 32, y: 42, font: "Plus Jakarta Sans", size: 12, weight: 800, color: "#17191C", bg: "#F68667", align: "center", w: 150, h: 32 });
+            $e("es-add-box").onclick = () => pushEl({ id: uid(), type: "box", text: "Fecha • Lugar • Link", x: 32, y: 370, font: "Plus Jakarta Sans", size: 14, weight: 700, color: "#17191C", bg: "#F1F5FE", align: "left", w: 320, h: 80 });
+            body.querySelectorAll("[data-sticker]").forEach(b => {
+              b.onclick = () => pushEl({ id: uid(), type: "sticker", sticker: b.dataset.sticker, x: 240, y: 380, w: 130, h: 130 });
+            });
+          } else if (leftTab === "fondo") {
+            const bg = slide.bg;
+            body.innerHTML = `
+              <div class="es-lbl">Estilo de fondo</div>
+              <div class="es-grid-2">
+                <button type="button" class="es-choice ${bg.mode === "solid" ? "active" : ""}" data-bgmode="solid">Sólido</button>
+                <button type="button" class="es-choice ${bg.mode === "gradient" ? "active" : ""}" data-bgmode="gradient">Degradado</button>
+              </div>
+              <div class="es-swatches" style="margin-top:6px;">
+                ${PALETTE.map(c => `<button type="button" class="es-swatch" style="background:${c.hex}" title="${c.name}" data-pal="${c.hex}"></button>`).join("")}
+              </div>
+              <div class="es-grid-2">
+                <div class="es-field"><label>Color 1</label><input type="color" id="es-bg-c1" value="${bg.c1}"></div>
+                <div class="es-field"><label>Color 2</label><input type="color" id="es-bg-c2" value="${bg.c2}"></div>
+              </div>
+              <div class="es-field">
+                <label>Trama / ondas de fondo</label>
+                <select id="es-bg-deco">
+                  <option value="waves" ${bg.deco === "waves" ? "selected" : ""}>Ondas OASIS</option>
+                  <option value="target" ${bg.deco === "target" ? "selected" : ""}>Círculos concéntricos</option>
+                  <option value="subtle" ${bg.deco === "subtle" ? "selected" : ""}>Acento suave</option>
+                  <option value="none" ${bg.deco === "none" ? "selected" : ""}>Sin trama</option>
+                </select>
+              </div>
+              <div class="es-field">
+                <label>Foto de fondo</label>
+                <input type="file" id="es-bg-file" accept="image/*">
+              </div>
+              <div class="es-field">
+                <label>Opacidad foto (${Math.round((bg.imgOpacity ?? 0.35) * 100)}%)</label>
+                <input type="range" id="es-bg-op" min="5" max="100" value="${Math.round((bg.imgOpacity ?? 0.35) * 100)}">
+              </div>
+              ${bg.img ? `<button type="button" class="es-btn es-btn-danger" id="es-bg-clear-img">Quitar foto</button>` : ""}
+            `;
+            body.querySelectorAll("[data-bgmode]").forEach(b => b.onclick = () => { bg.mode = b.dataset.bgmode; commit(true); });
+            body.querySelectorAll("[data-pal]").forEach(s => s.onclick = () => { bg.c1 = s.dataset.pal; commit(true); });
+            $e("es-bg-c1").oninput = (e) => { bg.c1 = e.target.value; renderBoard(); };
+            $e("es-bg-c2").oninput = (e) => { bg.c2 = e.target.value; renderBoard(); };
+            $e("es-bg-deco").onchange = (e) => { bg.deco = e.target.value; commit(true); };
+            $e("es-bg-op").oninput = (e) => { bg.imgOpacity = Number(e.target.value) / 100; renderBoard(); };
+            $e("es-bg-file").onchange = (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = () => { bg.img = String(reader.result); commit(true); };
+              reader.readAsDataURL(file);
+            };
+            if ($e("es-bg-clear-img")) $e("es-bg-clear-img").onclick = () => { bg.img = ""; commit(true); };
+          } else {
+            body.innerHTML = `
+              <div class="es-lbl">Sello institucional</div>
+              <div style="padding:8px 10px; border-radius:8px; background:#eaf4f2; color:var(--verde); font-size:0.78rem; font-weight:800; text-align:center;">
+                OASIS • CEFTA (UPC)
+              </div>
+              <div class="es-field" style="margin-top:8px;">
+                <label>Caption base</label>
+                <textarea id="es-side-caption" rows="5">${edDoc.caption || ""}</textarea>
+              </div>
+            `;
+            $e("es-side-caption").oninput = (e) => { edDoc.caption = e.target.value; $e("es-out-caption").value = e.target.value; };
+          }
+        }
+
+        function renderEdAll() {
+          $e("es-btn-undo").disabled = history.length === 0;
+          $e("es-btn-redo").disabled = future.length === 0;
+          $e("es-out-caption").value = edDoc.caption || "";
+          renderSlidesBar();
+          renderLeftPanel();
+          renderBoard();
+          renderLayers();
+          renderInspector();
+        }
+
+        root.querySelectorAll(".es-ptab").forEach(tab => {
+          tab.onclick = () => {
+            root.querySelectorAll(".es-ptab").forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+            leftTab = tab.dataset.ptab;
+            renderLeftPanel();
+          };
+        });
+
+        $e("es-btn-add-slide").onclick = () => {
+          edDoc.slides.push(makePresetSlide("novedades"));
+          edDoc.activeSlide = edDoc.slides.length - 1;
+          edDoc.selectedId = edDoc.slides[edDoc.activeSlide].elements[0]?.id || null;
+          commit(true);
+        };
+        $e("es-btn-dup-slide").onclick = () => {
+          const copy = JSON.parse(JSON.stringify(curSlide()));
+          copy.id = uid();
+          copy.elements.forEach(e => e.id = uid());
+          edDoc.slides.splice(edDoc.activeSlide + 1, 0, copy);
+          edDoc.activeSlide += 1;
+          commit(true);
+        };
+        $e("es-btn-del-slide").onclick = () => {
+          if (edDoc.slides.length <= 1) return;
+          edDoc.slides.splice(edDoc.activeSlide, 1);
+          edDoc.activeSlide = Math.max(0, edDoc.activeSlide - 1);
+          commit(true);
+        };
+
+        $e("es-btn-undo").onclick = undo;
+        $e("es-btn-redo").onclick = redo;
+        $e("es-btn-guides").onclick = () => { edDoc.guides = !edDoc.guides; renderBoard(); };
+
+        $e("es-out-caption").oninput = (e) => {
+          edDoc.caption = e.target.value;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(edDoc)); } catch (_) {}
+        };
+        $e("es-btn-auto-caption").onclick = () => {
+          const texts = curSlide().elements.filter(e => e.type !== "sticker").map(e => (e.text || "").trim()).filter(Boolean);
+          edDoc.caption = `${texts.join("\n\n")}\n\n@ce.oasis.fta • Centro de Estudiantes FTA (UPC) #CEFTA #OASIS #UPC`;
+          $e("es-out-caption").value = edDoc.caption;
+          commit(true);
+          toast("Caption generado");
+        };
+        $e("es-btn-copy-caption").onclick = async () => {
+          try { await navigator.clipboard.writeText($e("es-out-caption").value); } catch (_) {}
+          toast("Caption copiado");
+        };
+
+        $e("es-btn-export-json").onclick = () => {
+          const blob = new Blob([JSON.stringify(edDoc, null, 2)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "oasis-carrusel.json";
+          a.click();
+        };
+        $e("es-inp-import-json").onchange = (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const parsed = JSON.parse(String(r.result));
+              if (Array.isArray(parsed.slides) && parsed.slides.length) {
+                parsed.brand = "oasis";
+                edDoc = parsed;
+                commit(true);
+                toast("Proyecto importado");
+              }
+            } catch (_) { toast("JSON inválido"); }
+          };
+          r.readAsText(f);
+        };
+
+        async function exportSlidePng(index) {
+          if (typeof html2canvas !== "function") {
+            toast("No se pudo cargar html2canvas.");
+            return;
+          }
+          const prevIdx = edDoc.activeSlide;
+          const prevGuides = edDoc.guides;
+          const prevSel = edDoc.selectedId;
+          edDoc.activeSlide = index;
+          edDoc.guides = false;
+          edDoc.selectedId = null;
+          renderBoard();
+
+          const board = $e("es-artboard");
+          const scale = 1080 / (board.offsetWidth || 450);
+          const canvas = await html2canvas(board, { scale, useCORS: true, backgroundColor: null });
+          const link = document.createElement("a");
+          link.download = `oasis-${edDoc.format}-slide-${index + 1}.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+
+          edDoc.activeSlide = prevIdx;
+          edDoc.guides = prevGuides;
+          edDoc.selectedId = prevSel;
+          renderBoard();
+        }
+
+        $e("es-btn-export-slide").onclick = async () => {
+          toast("Exportando PNG...");
+          await exportSlidePng(edDoc.activeSlide);
+          toast("PNG descargado");
+        };
+        $e("es-btn-export-all").onclick = async () => {
+          toast(`Exportando ${edDoc.slides.length} slides...`);
+          for (let i = 0; i < edDoc.slides.length; i++) {
+            await exportSlidePng(i);
+            await new Promise(r => setTimeout(r, 220));
+          }
+          toast("Carrusel exportado");
+        };
+
+        edDoc.selectedId = curSlide().elements[0]?.id || null;
+        renderEdAll();
+      })();
     })();
   </script>
 </body>
