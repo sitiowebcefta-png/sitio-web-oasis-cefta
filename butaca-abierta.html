@@ -885,6 +885,14 @@
       const CACHE_KEY = "oasis_butaca_cache_v2";
       const DEVICE_KEY = "oasis_butaca_device_id";
       const CHANNEL_NAME = "oasis_butaca_live";
+      const FALLBACK_POSTER = "https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png";
+
+      const escapeAttr = (v) =>
+        String(v ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
 
       const DEFAULT_LAYOUT = {
         docTitle: "Butaca Abierta • Facultad de Turismo y Ambiente (UPC)",
@@ -1097,7 +1105,7 @@
 
       function renderCyclesSelect() {
         const sel = document.getElementById("cycle-select");
-        sel.innerHTML = state.cycles.map((c) => `<option value="${c.id}" ${c.id === state.activeCycleId ? "selected" : ""}>${c.name}</option>`).join("");
+        sel.innerHTML = state.cycles.map((c) => `<option value="${escapeAttr(c.id)}" ${c.id === state.activeCycleId ? "selected" : ""}>${escapeAttr(c.name)}</option>`).join("");
       }
 
       function renderVoting() {
@@ -1138,19 +1146,25 @@
           const pct = totalVotes > 0 ? Math.round((m.votes / totalVotes) * 100) : 0;
           const votedThis = myVote === m.id;
           const canVote = cycle.status === "open" && !myVote;
-          const poster = m.poster || "https://oasiscefta.odoo.com/web/image/440-c516bb04/IMG-20261030-WA0053.png";
+          const poster = (m.poster || "").trim() || FALLBACK_POSTER;
           return `
             <article class="poster-card ${isWinner ? "winner" : ""}">
               <div class="poster-img-wrap">
-                <img src="${poster}" alt="${m.title}" loading="lazy">
+                <img
+                  src="${escapeAttr(poster)}"
+                  alt="${escapeAttr(m.title)}"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="if(this.dataset.fb){this.style.display='none';return;}this.dataset.fb='1';this.src='${FALLBACK_POSTER}';"
+                >
                 <span class="poster-rank">#${idx + 1} • ${m.votes} votos</span>
               </div>
               <div class="poster-body">
-                <h3>${m.title}</h3>
-                <div class="poster-meta">${m.meta || ""}</div>
-                <p class="poster-syn">${m.synopsis || ""}</p>
+                <h3>${escapeAttr(m.title)}</h3>
+                <div class="poster-meta">${escapeAttr(m.meta || "")}</div>
+                <p class="poster-syn">${escapeAttr(m.synopsis || "")}</p>
                 <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
-                <button type="button" class="btn ${votedThis ? "btn-verde" : "btn-bordo"} btn-sm" data-vote="${m.id}" ${canVote ? "" : "disabled"}>
+                <button type="button" class="btn ${votedThis ? "btn-verde" : "btn-bordo"} btn-sm" data-vote="${escapeAttr(m.id)}" ${canVote ? "" : "disabled"}>
                   ${votedThis ? "✓ Votada" : cycle.status === "open" ? "Votar" : "Cerrada"}
                 </button>
               </div>
@@ -1178,9 +1192,9 @@
           ? proposals.map((p) => `
               <div class="proposal-row">
                 <div>
-                  <strong>${p.title}</strong> ${p.year ? `<span class="pill gray">${p.year}</span>` : ""}
-                  <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">${p.reason}</div>
-                  ${p.author ? `<small style="color:var(--muted);">Por: ${p.author}</small>` : ""}
+                  <strong>${escapeAttr(p.title)}</strong> ${p.year ? `<span class="pill gray">${escapeAttr(p.year)}</span>` : ""}
+                  <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">${escapeAttr(p.reason)}</div>
+                  ${p.author ? `<small style="color:var(--muted);">Por: ${escapeAttr(p.author)}</small>` : ""}
                 </div>
                 <span class="pill ${p.status === "approved" ? "green" : p.status === "rejected" ? "gray" : "amber"}">
                   ${p.status === "approved" ? "Aprobada" : p.status === "rejected" ? "Descartada" : "Pendiente"}
@@ -1193,10 +1207,10 @@
 
         document.getElementById("curar-proposals-list").innerHTML = proposals.map((p) => `
           <div class="proposal-row">
-            <div><strong>${p.title}</strong> — <span style="color:var(--muted); font-size:0.85rem;">${p.reason}</span></div>
+            <div><strong>${escapeAttr(p.title)}</strong> — <span style="color:var(--muted); font-size:0.85rem;">${escapeAttr(p.reason)}</span></div>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-verde btn-sm" data-prop-action="approve" data-prop-id="${p.id}">Aprobar</button>
-              <button type="button" class="btn btn-danger btn-sm" data-prop-action="reject" data-prop-id="${p.id}">Descartar</button>
+              <button type="button" class="btn btn-verde btn-sm" data-prop-action="approve" data-prop-id="${escapeAttr(p.id)}">Aprobar</button>
+              <button type="button" class="btn btn-danger btn-sm" data-prop-action="reject" data-prop-id="${escapeAttr(p.id)}">Descartar</button>
             </div>
           </div>
         `).join("") || `<p style="color:var(--muted); font-size:0.88rem;">Sin propuestas para moderar.</p>`;
@@ -1217,10 +1231,10 @@
 
         document.getElementById("curar-movies-list").innerHTML = (cycle.movies || []).map((m) => `
           <div class="proposal-row">
-            <div><strong>${m.title}</strong> <small style="color:var(--muted);">(${cycle.votesByMovie?.[m.id] || 0} votos)</small></div>
+            <div><strong>${escapeAttr(m.title)}</strong> <small style="color:var(--muted);">(${cycle.votesByMovie?.[m.id] || 0} votos)</small></div>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-light btn-sm" data-edit-movie="${m.id}">Editar</button>
-              <button type="button" class="btn btn-danger btn-sm" data-del-movie="${m.id}">Quitar</button>
+              <button type="button" class="btn btn-light btn-sm" data-edit-movie="${escapeAttr(m.id)}">Editar</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-movie="${escapeAttr(m.id)}">Quitar</button>
             </div>
           </div>
         `).join("");
