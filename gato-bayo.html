@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gato Bayo • Danzas Folclóricas Argentinas — CEFTA OASIS</title>
-  <meta name="description" content="Gato Bayo: coreografías tradicionales argentinas (chacarera simple, chacarera doble, gato, escondido y zamba tradicional) y reproductor de música desde PC o Google Drive.">
+  <meta name="description" content="Gato Bayo: coreografías tradicionales argentinas (chacarera simple, chacarera doble, gato, escondido y zamba tradicional) y reproductor de música.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +71,7 @@
     }
     .ogb-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px; color: #ffffff; }
     .ogb-hero-sub { font-size: 1.12rem; font-weight: 600; color: #f8fafc; margin: 0 0 12px; }
-    .ogb-hero-lead { font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.94); max-width: 68ch; margin: 0 auto 24px; }
+    .ogb-hero-lead { font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.94); max-width: 66ch; margin: 0 auto 24px; }
     .ogb-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
     .ogb-alert {
@@ -122,6 +122,7 @@
       background: #ffffff; color: var(--muted); font-size: 0.85rem; font-weight: 700; cursor: pointer;
     }
     .ogb-filter.active { background: var(--burgundy); border-color: var(--burgundy); color: #ffffff; }
+    .ogb-filter.green-active.active { background: var(--green); border-color: var(--green); color: #ffffff; }
     .ogb-search {
       min-height: 40px; width: 280px; max-width: 100%; padding: 8px 14px; border-radius: 10px;
       border: 1px solid #d1d5db; font-size: 0.9rem; background: #ffffff;
@@ -132,30 +133,24 @@
     .ogb-danza-card {
       background: #ffffff; border: 1px solid var(--border); border-top: 4px solid var(--burgundy);
       border-radius: 18px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
-      display: flex; flex-direction: column; gap: 14px;
+      display: flex; flex-direction: column; gap: 12px;
     }
     .ogb-danza-card.green { border-top-color: var(--green); }
-    .ogb-meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .ogb-pill {
-      font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-      background: #fdf2f3; color: var(--burgundy); border: 1px solid #f3c6cc;
-    }
-    .ogb-danza-card.green .ogb-pill { background: #eaf4f2; color: var(--green); border-color: #b8ddd6; }
-    .ogb-danza-card h3 { margin: 0; font-size: 1.28rem; font-weight: 800; }
+    .ogb-danza-card h3 { margin: 0; font-size: 1.3rem; font-weight: 800; }
     .ogb-danza-desc { margin: 0; font-size: 0.92rem; color: var(--muted); line-height: 1.55; }
-    .ogb-figuras { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.89rem; color: var(--text); line-height: 1.45; }
-    .ogb-note {
-      background: #f8fafc; border-left: 3px solid var(--green); padding: 10px 12px;
-      border-radius: 8px; font-size: 0.84rem; color: var(--muted);
-    }
+    .ogb-figuras { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.9rem; color: var(--text); line-height: 1.48; }
 
-    /* REPRODUCTOR */
-    .ogb-player-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
-    .ogb-panel {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 18px; padding: 22px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+    /* REPRODUCTOR PÚBLICO (SOLO ESCUCHA + FILTRO POR DANZA) */
+    .ogb-player-box {
+      max-width: 920px; margin: 0 auto;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 20px; padding: 26px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
     }
-    .ogb-now-title { margin: 4px 0 6px; font-size: 1.35rem; font-weight: 800; }
+    .ogb-now-dance {
+      display: inline-block; font-size: 0.76rem; font-weight: 800; padding: 4px 12px;
+      border-radius: 999px; background: #eaf4f2; color: var(--green); border: 1px solid #b8ddd6;
+    }
+    .ogb-now-title { margin: 8px 0 4px; font-size: 1.4rem; font-weight: 800; }
     .ogb-now-sub { margin: 0 0 14px; font-size: 0.9rem; color: var(--muted); }
     .ogb-audio { width: 100%; margin-bottom: 14px; }
     .ogb-drive-frame {
@@ -164,34 +159,19 @@
     }
     .ogb-drive-frame.show { display: block; }
 
-    .ogb-playlist { display: grid; gap: 8px; max-height: 360px; overflow-y: auto; }
+    .ogb-playlist { display: grid; gap: 8px; max-height: 360px; overflow-y: auto; margin-top: 14px; }
     .ogb-track {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #fafafa;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; background: #fafafa;
     }
     .ogb-track.active { border-color: var(--burgundy); background: #fdf2f3; }
-    .ogb-track-info strong { display: block; font-size: 0.92rem; }
-    .ogb-track-info small { color: var(--muted); font-size: 0.78rem; }
-    .ogb-track-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .ogb-track-info strong { display: block; font-size: 0.95rem; }
+    .ogb-track-info small { color: var(--muted); font-size: 0.8rem; }
 
-    .ogb-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-    .ogb-field label { font-size: 0.78rem; font-weight: 800; color: #374151; }
-    .ogb-field input, .ogb-field select, .ogb-field textarea {
-      width: 100%; min-height: 38px; padding: 8px 11px; border-radius: 9px;
-      border: 1.5px solid #cbd5e1; font-size: 0.88rem; background: #ffffff; font-family: inherit;
-    }
-    .ogb-field textarea { min-height: 72px; resize: vertical; }
-    .ogb-drop {
-      border: 2px dashed var(--green); border-radius: 14px; padding: 16px; text-align: center;
-      background: #f0fdf4; margin-bottom: 14px; cursor: pointer;
-    }
-    .ogb-drop strong { display: block; color: var(--green-dark); margin-bottom: 4px; }
-    .ogb-drop small { color: var(--muted); font-size: 0.82rem; }
-
-    /* FOOTER OSCURO DE SEDES */
+    /* SEDES */
     .ogb-dark-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
 
-    /* PANEL FLOTANTE DE EDICIÓN TOTAL (ESTILO OFE) */
+    /* PANEL FLOTANTE DE EDICIÓN TOTAL (SOLO 101 Y 102) */
     .ofe-backdrop {
       display: none; position: fixed; inset: 0;
       background: rgba(15, 17, 21, 0.78); backdrop-filter: blur(4px);
@@ -237,6 +217,17 @@
     .ofe-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .ofe-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .ofe-full { grid-column: 1 / -1; }
+    .ogb-field { display: flex; flex-direction: column; gap: 4px; }
+    .ogb-field label { font-size: 0.78rem; font-weight: 800; color: #374151; }
+    .ogb-field input, .ogb-field select, .ogb-field textarea {
+      width: 100%; min-height: 38px; padding: 8px 11px; border-radius: 9px;
+      border: 1.5px solid #cbd5e1; font-size: 0.88rem; background: #ffffff; font-family: inherit;
+    }
+    .ogb-field textarea { min-height: 72px; resize: vertical; }
+    .ofe-drop {
+      border: 2px dashed #0d6355; border-radius: 12px; padding: 14px; text-align: center;
+      background: #f0fdf4; cursor: pointer;
+    }
     .ofe-foot {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       padding: 14px 20px; background: #ffffff; border-top: 1px solid #d1d5db; flex-shrink: 0;
@@ -250,7 +241,7 @@
     .ogb-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 900px) {
-      .ogb-player-grid, .ogb-dark-grid, .ofe-grid-2, .ofe-grid-3 { grid-template-columns: 1fr; }
+      .ogb-dark-grid, .ofe-grid-2, .ofe-grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -259,16 +250,16 @@
   <div class="ogb-scroll-progress" id="ogb-scroll-progress" aria-hidden="true"></div>
   <div id="oasis-header-slot"></div>
 
-  <!-- PANEL FLOTANTE DE EDICIÓN TOTAL (VINCULADO A LAYOUT.JS / LÁPIZ DE INICIO) -->
+  <!-- PANEL FLOTANTE DE EDICIÓN TOTAL (SOLO 101 PRESIDENCIA Y 102 SECRETARÍA GENERAL) -->
   <div class="ofe-backdrop" id="ofe-backdrop" role="dialog" aria-modal="true" aria-labelledby="ofe-title">
     <div class="ofe-dialog">
       <div class="ofe-head">
         <div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="ofe-badge">Editor Total • Gato Bayo</span>
-            <h2 id="ofe-title" style="margin:0; font-size:1.08rem;">Editar pestaña Gato Bayo al 100%</h2>
+            <h2 id="ofe-title" style="margin:0; font-size:1.08rem;">Editar pestaña Gato Bayo</h2>
           </div>
-          <div id="ofe-user" style="font-size:0.8rem; color:#4b5563; margin-top:2px;">Sincronizado con portal.js</div>
+          <div id="ofe-user" style="font-size:0.8rem; color:#4b5563; margin-top:2px;">Verificando perfil...</div>
         </div>
         <button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" id="ofe-close-x">✕ Cerrar</button>
       </div>
@@ -286,7 +277,7 @@
       <div class="ofe-foot">
         <span id="ofe-status" style="font-size:0.84rem; font-weight:700; color:#374151;">Listo</span>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="button" class="ogb-btn ogb-btn-out-g ogb-btn-sm" id="ofe-sync-now">↻ Sincronizar portal.js</button>
+          <button type="button" class="ogb-btn ogb-btn-out-g ogb-btn-sm" id="ofe-sync-now">↻ Sincronizar</button>
           <button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" id="ofe-reset">↺ Restaurar base</button>
           <button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" id="ofe-close-btn">Cerrar</button>
           <button type="button" class="ogb-btn ogb-btn-green ogb-btn-sm" id="ofe-save">💾 Guardar y publicar</button>
@@ -332,8 +323,9 @@
           <div class="ogb-filters" id="ogb-filters">
             <button type="button" class="ogb-filter active" data-cat="all">Todas</button>
             <button type="button" class="ogb-filter" data-cat="chacarera">Chacareras</button>
-            <button type="button" class="ogb-filter" data-cat="picaresca">Gato y Escondido</button>
-            <button type="button" class="ogb-filter" data-cat="zamba">Zamba tradicional</button>
+            <button type="button" class="ogb-filter" data-cat="gato">Gato</button>
+            <button type="button" class="ogb-filter" data-cat="escondido">Escondido</button>
+            <button type="button" class="ogb-filter" data-cat="zamba">Zamba</button>
           </div>
           <input type="search" id="ogb-search" class="ogb-search" placeholder="Buscar danza o figura...">
         </div>
@@ -342,7 +334,7 @@
       </div>
     </section>
 
-    <!-- REPRODUCTOR DE MÚSICA -->
+    <!-- REPRODUCTOR DE MÚSICA (SIN CARGA PÚBLICA) -->
     <section class="ogb-sec ogb-sec-soft" id="reproductor-musica">
       <div class="ogb-container">
         <div class="ogb-head">
@@ -351,57 +343,29 @@
           <p class="ogb-sub" id="ogb-rep-subtitle"></p>
         </div>
 
-        <div class="ogb-player-grid">
-          <div class="ogb-panel">
-            <span class="ogb-pill" id="ogb-now-dance">Sin danza asignada</span>
-            <h3 class="ogb-now-title" id="ogb-now-title">Seleccioná una canción</h3>
-            <p class="ogb-now-sub" id="ogb-now-source">Lista vacía o pendiente de reproducción</p>
+        <div class="ogb-player-box">
+          <span class="ogb-now-dance" id="ogb-now-dance">Sin danza asignada</span>
+          <h3 class="ogb-now-title" id="ogb-now-title">Seleccioná una canción</h3>
+          <p class="ogb-now-sub" id="ogb-now-source">Lista oficial de Gato Bayo</p>
 
-            <audio id="ogb-audio" class="ogb-audio" controls preload="metadata"></audio>
-            <iframe id="ogb-drive-frame" class="ogb-drive-frame" allow="autoplay" title="Reproductor embebido de Google Drive"></iframe>
+          <audio id="ogb-audio" class="ogb-audio" controls preload="metadata"></audio>
+          <iframe id="ogb-drive-frame" class="ogb-drive-frame" allow="autoplay" title="Reproductor embebido de Google Drive"></iframe>
 
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="display:flex; gap:8px;">
               <button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" id="ogb-prev">‹ Anterior</button>
               <button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" id="ogb-next">Siguiente ›</button>
-              <button type="button" class="ogb-btn ogb-btn-out-g ogb-btn-sm" id="ogb-export-json">Exportar JSON</button>
-              <label class="ogb-btn ogb-btn-out-g ogb-btn-sm" style="margin:0;">
-                Importar JSON
-                <input type="file" id="ogb-import-json" accept="application/json" hidden>
-              </label>
             </div>
-
-            <div class="ogb-playlist" id="ogb-playlist"></div>
+            <div class="ogb-filters" id="ogb-track-filters">
+              <button type="button" class="ogb-filter green-active active" data-dance="all">Todos</button>
+              <button type="button" class="ogb-filter green-active" data-dance="zamba">Zamba</button>
+              <button type="button" class="ogb-filter green-active" data-dance="chacarera">Chacarera</button>
+              <button type="button" class="ogb-filter green-active" data-dance="gato">Gato</button>
+              <button type="button" class="ogb-filter green-active" data-dance="escondido">Escondido</button>
+            </div>
           </div>
 
-          <div class="ogb-panel">
-            <h3 style="margin:0 0 10px;">Agregar canciones</h3>
-
-            <label class="ogb-drop" id="ogb-drop-zone">
-              <input type="file" id="ogb-file-input" accept="audio/*" multiple hidden>
-              <strong>📁 Subir desde la computadora</strong>
-              <small>MP3, WAV, OGG o M4A (reproducción inmediata)</small>
-            </label>
-
-            <form id="ogb-drive-form">
-              <div class="ogb-field">
-                <label for="ogb-track-title">Título de la canción</label>
-                <input type="text" id="ogb-track-title" placeholder="Ej: Chacarera del rancho" required>
-              </div>
-              <div class="ogb-field">
-                <label for="ogb-track-dance">Danza asociada</label>
-                <select id="ogb-track-dance"></select>
-              </div>
-              <div class="ogb-field">
-                <label for="ogb-track-drive">Enlace o ID de Google Drive (o URL directa)</label>
-                <input type="text" id="ogb-track-drive" placeholder="https://drive.google.com/file/d/.../view o ID" required>
-              </div>
-              <button type="submit" class="ogb-btn ogb-btn-green" style="width:100%;">+ Agregar y sincronizar</button>
-            </form>
-
-            <p class="ogb-note" style="margin-top:14px;">
-              Los enlaces/IDs de Google Drive se sincronizan en vivo con <strong>portal.js</strong> para toda la comunidad. Los archivos de PC se reproducen directo en tu navegador; subilos a Drive si querés que queden fijos para todos.
-            </p>
-          </div>
+          <div class="ogb-playlist" id="ogb-playlist"></div>
         </div>
       </div>
     </section>
@@ -434,9 +398,10 @@
   <script>
     (function () {
       const MODULE_NAME = "gato_bayo";
-      const STORAGE_KEY = "oasis_gato_bayo_v2";
+      const STORAGE_KEY = "oasis_gato_bayo_v3";
       const API_URL = (window.oasisCD && window.oasisCD.apiUrl) || "https://oasis-portal-cd.vercel.app/api/portal";
       const POLL_MS = 25000;
+      const ALLOWED_PROFILES = new Set(["101", "102"]);
 
       const DEFAULT_STATE = {
         version: 0,
@@ -444,24 +409,24 @@
         hero: {
           badge: "CEFTA • Gestión OASIS • Gato Bayo",
           title: "Gato Bayo",
-          sub: "Danzas folclóricas tradicionales argentinas y reproductor de ensayo",
-          lead: "Coreografías de chacarera simple, chacarera doble, gato tradicional, escondido y zamba tradicional (sin zamba carpera), sincronizadas en vivo con portal.js.",
+          sub: "Danzas folclóricas tradicionales argentinas",
+          lead: "Coreografías de chacarera simple, chacarera doble, gato, escondido y zamba tradicional, con reproductor filtrado por danza.",
           btns: [
             { text: "Ver coreografías", url: "#coreografias", style: "green" },
-            { text: "Abrir reproductor", url: "#reproductor-musica", style: "outline" }
+            { text: "Escuchar música", url: "#reproductor-musica", style: "outline" }
           ]
         },
         alert: { active: false, tag: "Aviso", text: "", link: "" },
         sections: {
           danEyebrow: "Repertorio tradicional",
           danTitle: "Coreografías de danzas folclóricas",
-          danSubtitle: "Secuencia de figuras y compases de referencia. Incluye zamba tradicional y excluye zamba carpera.",
-          repEyebrow: "Audio de ensayo",
-          repTitle: "Reproductor de canciones (PC y Google Drive)",
-          repSubtitle: "Agregá pistas locales o enlaces de Google Drive; cada cambio se registra en vivo en portal.js.",
+          danSubtitle: "Secuencia de figuras y compases de referencia.",
+          repEyebrow: "Música de ensayo",
+          repTitle: "Reproductor por tipo de danza",
+          repSubtitle: "Filtrá por zamba, chacarera, gato o escondido.",
           ctPill: "Espacio cultural",
           ctTitle: "Ensayos y contacto",
-          ctSubtitle: "Coordiná encuentros, repertorios o consultas con el Centro de Estudiantes.",
+          ctSubtitle: "Coordiná encuentros o consultas con el Centro de Estudiantes.",
           mesa: "Buzón FTA."
         },
         contact: {
@@ -472,65 +437,55 @@
           {
             id: "chacarera-simple", cat: "chacarera", color: "burgundy",
             name: "Chacarera simple",
-            badge: "Pareja suelta e independiente • Compás de 6/8",
-            summary: "Danza ágil y festiva de raíz norteña. Se baila en dos vueltas (1.ª y 2.ª) con introducción instrumental.",
+            summary: "Pareja suelta e independiente • Compás de 6/8.",
             figuras: [
               "Introducción y saludo inicial.",
-              "Vuelta entera (8 compases), giro (4 compases).",
-              "1.er zapateo (varón) / zarandeo (mujer), media vuelta.",
-              "2.º zapateo/zarandeo, vuelta entera, giro y coronación."
-            ],
-            note: "La 2.ª parte repite la estructura invirtiendo las bases."
+              "Vuelta entera (8 compases) y giro (4 compases).",
+              "1.er zapateo y zarandeo, media vuelta.",
+              "2.º zapateo y zarandeo, vuelta entera, giro y coronación."
+            ]
           },
           {
             id: "chacarera-doble", cat: "chacarera", color: "green",
             name: "Chacarera doble",
-            badge: "Pareja suelta e independiente • Mayor extensión",
-            summary: "Variante de mayor duración que la simple, con más compases de desarrollo coreográfico.",
+            summary: "Pareja suelta e independiente • Mayor extensión.",
             figuras: [
               "Introducción y saludo inicial.",
               "Vuelta entera, giro y 1.er zapateo/zarandeo.",
               "Media vuelta, 2.º zapateo/zarandeo, vuelta entera.",
               "Zapateo/zarandeo complementario, media vuelta, giro y coronación."
-            ],
-            note: "Mantiene el carácter tradicional con mayor despliegue."
+            ]
           },
           {
-            id: "gato-tradicional", cat: "picaresca", color: "burgundy",
-            name: "Gato tradicional",
-            badge: "Pareja suelta e independiente • Viva y galante",
-            summary: "Danza picaresca de ritmo vivo con zapateo y zarandeo alternados y remate central.",
+            id: "gato-tradicional", cat: "gato", color: "burgundy",
+            name: "Gato",
+            summary: "Pareja suelta e independiente • Viva y galante.",
             figuras: [
               "Vuelta entera (8 compases) y giro (4 compases).",
               "1.er zapateo y zarandeo (8 compases).",
               "Media vuelta (4 compases).",
               "2.º zapateo y zarandeo, giro final y coronación."
-            ],
-            note: "Referencia de la propuesta Gato Bayo."
+            ]
           },
           {
-            id: "escondido", cat: "picaresca", color: "green",
-            name: "El escondido",
-            badge: "Pareja suelta e independiente • Juego escénico",
-            summary: "Danza tradicional con ocultamiento del compañero/a al escuchar el canto.",
+            id: "escondido", cat: "escondido", color: "green",
+            name: "Escondido",
+            summary: "Pareja suelta e independiente • Juego escénico.",
             figuras: [
               "Vuelta entera, giro y 1.er zapateo/zarandeo.",
               "Media vuelta y ocultamiento según la copla.",
-              "2.º zapateo/zarandeo, vuelta entera, giro y coronación."
-            ],
-            note: "La 2.ª parte invierte bases y juego del escondite."
+              "2.º zapateo y zarandeo, vuelta entera, giro y coronación."
+            ]
           },
           {
             id: "zamba-tradicional", cat: "zamba", color: "burgundy",
             name: "Zamba tradicional",
-            badge: "Pareja suelta con pañuelo • Sin zamba carpera",
-            summary: "Danza de cortejo y pañuelo en su línea tradicional argentina, excluyendo zamba carpera.",
+            summary: "Pareja suelta con pañuelo.",
             figuras: [
               "Introducción con pañuelo en alto y vuelta entera.",
               "Media vuelta, arrestos y pañuelo acompañando el giro.",
               "Aura / vuelta de reconocimiento y coronación."
-            ],
-            note: "Exclusivamente zamba tradicional."
+            ]
           }
         ],
         tracks: [],
@@ -540,7 +495,8 @@
       let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       let isDirty = false;
       let lastRemoteSig = "";
-      let currentCat = "all";
+      let currentDanceCat = "all";
+      let currentTrackDance = "all";
       let activeEditorTab = "hero";
       const objectUrls = new Map();
 
@@ -563,11 +519,28 @@
         return "";
       }
 
+      function normalizeDanceType(val) {
+        const v = String(val || "").toLowerCase();
+        if (v.includes("zamba")) return "zamba";
+        if (v.includes("chacarera")) return "chacarera";
+        if (v.includes("escondido")) return "escondido";
+        if (v.includes("gato")) return "gato";
+        return "gato";
+      }
+
+      function getActiveProfile() {
+        const cd = window.oasisCD;
+        const member = cd && typeof cd.getMemberInfo === "function" ? cd.getMemberInfo() : null;
+        const rawId = (cd && typeof cd.getMemberId === "function" ? cd.getMemberId() : "") ?? (member && (member.id ?? member.memberId ?? member.profileId ?? member.code)) ?? "";
+        const id = String(rawId).trim();
+        return { member, id, allowed: ALLOWED_PROFILES.has(id) };
+      }
+
       const toastEl = document.getElementById("ogb-toast");
       let tTimer;
       function showToast(msg) {
         toastEl.textContent = msg; toastEl.classList.add("show");
-        clearTimeout(tTimer); tTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+        clearTimeout(tTimer); tTimer = setTimeout(() => toastEl.classList.remove("show"), 2500);
       }
 
       function mergeState(incoming) {
@@ -595,8 +568,10 @@
         } catch (_) {}
       }
 
-      // Registro en vivo vía portal.js (si expone hook) + API del portal
       async function pushToPortal(reason = "update") {
+        const prof = getActiveProfile();
+        if (!prof.allowed) throw new Error("Solo Presidencia (101) o Secretaría General (102) pueden publicar.");
+
         state.updatedAt = Date.now();
         state.version = (Number(state.version) || 0) + 1;
         saveLocalCache();
@@ -605,15 +580,14 @@
         const payload = { ...state, tracks: payloadTracks };
 
         if (window.portal && typeof window.portal.emit === "function") {
-          try { window.portal.emit("gato_bayo:change", { reason, module: MODULE_NAME, data: payload }); } catch (_) {}
+          try { window.portal.emit("gato_bayo:change", { reason, module: MODULE_NAME, profileId: prof.id, data: payload }); } catch (_) {}
         }
         if (window.portal && typeof window.portal.saveModule === "function") {
           try { await window.portal.saveModule(MODULE_NAME, payload); } catch (_) {}
         }
 
         const cd = window.oasisCD;
-        const memberId = cd && cd.getMemberId ? cd.getMemberId() : NaN;
-        const pin = cd && cd.getPin ? cd.getPin() : "";
+        const pin = cd && typeof cd.getPin === "function" ? cd.getPin() : "";
 
         const res = await fetch(API_URL, {
           method: "POST",
@@ -622,7 +596,7 @@
             action: "save_gato_bayo",
             module: MODULE_NAME,
             reason,
-            memberId: Number.isFinite(memberId) ? memberId : undefined,
+            memberId: Number(prof.id),
             pin: pin || undefined,
             data: payload
           })
@@ -667,19 +641,12 @@
         }
       }
 
-      function populateDanceSelect() {
-        const sel = document.getElementById("ogb-track-dance");
-        const prev = sel.value;
-        sel.innerHTML = state.danzas.map(d => `<option value="${esc(d.name)}">${esc(d.name)}</option>`).join("");
-        if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
-      }
-
       function renderDanzas() {
         const q = (document.getElementById("ogb-search").value || "").trim().toLowerCase();
         const grid = document.getElementById("ogb-danzas-grid");
         const list = state.danzas.filter(d => {
-          const okCat = currentCat === "all" || d.cat === currentCat;
-          const okQ = !q || `${d.name} ${d.badge} ${d.summary} ${(d.figuras || []).join(" ")}`.toLowerCase().includes(q);
+          const okCat = currentDanceCat === "all" || d.cat === currentDanceCat;
+          const okQ = !q || `${d.name} ${d.summary} ${(d.figuras || []).join(" ")}`.toLowerCase().includes(q);
           return okCat && okQ;
         });
 
@@ -687,12 +654,10 @@
           ? list.map(d => `
               <article class="ogb-danza-card ${d.color === "green" ? "green" : ""}">
                 <div>
-                  <div class="ogb-meta-row"><span class="ogb-pill">${esc(d.badge)}</span></div>
                   <h3>${esc(d.name)}</h3>
                   <p class="ogb-danza-desc">${esc(d.summary)}</p>
                 </div>
                 <ol class="ogb-figuras">${(d.figuras || []).map(f => `<li>${esc(f)}</li>`).join("")}</ol>
-                ${d.note ? `<div class="ogb-note">${esc(d.note)}</div>` : ""}
               </article>
             `).join("")
           : `<p style="color:var(--muted);">No se encontraron danzas con ese filtro.</p>`;
@@ -711,17 +676,17 @@
         if (t.sourceType === "local" && objectUrls.has(t.id)) {
           driveFrame.classList.remove("show"); driveFrame.src = "";
           audioEl.style.display = "block"; audioEl.src = objectUrls.get(t.id);
-          document.getElementById("ogb-now-source").textContent = "Archivo local desde computadora";
+          document.getElementById("ogb-now-source").textContent = "Audio local";
           if (autoPlay) audioEl.play().catch(() => {});
         } else if (t.sourceType === "drive" && t.driveId) {
           audioEl.pause(); audioEl.style.display = "none";
           driveFrame.src = `https://drive.google.com/file/d/${encodeURIComponent(t.driveId)}/preview`;
           driveFrame.classList.add("show");
-          document.getElementById("ogb-now-source").textContent = `Google Drive • ID ${t.driveId}`;
+          document.getElementById("ogb-now-source").textContent = "Google Drive";
         } else if (t.url) {
           driveFrame.classList.remove("show"); driveFrame.src = "";
           audioEl.style.display = "block"; audioEl.src = safeUrl(t.url);
-          document.getElementById("ogb-now-source").textContent = "Enlace directo de audio";
+          document.getElementById("ogb-now-source").textContent = "Enlace de audio";
           if (autoPlay) audioEl.play().catch(() => {});
         }
         renderPlaylist();
@@ -729,23 +694,23 @@
 
       function renderPlaylist() {
         const box = document.getElementById("ogb-playlist");
-        if (!state.tracks.length) {
-          box.innerHTML = `<div class="ogb-note">Todavía no hay canciones. Sumá desde tu PC o con un enlace de Google Drive.</div>`;
+        const filtered = state.tracks
+          .map((t, i) => ({ t, i }))
+          .filter(({ t }) => currentTrackDance === "all" || normalizeDanceType(t.dance || t.danceType) === currentTrackDance);
+
+        if (!filtered.length) {
+          box.innerHTML = `<div style="padding:12px; border-radius:12px; background:#f8fafc; color:var(--muted); font-size:0.9rem;">No hay canciones cargadas para este filtro.</div>`;
           return;
         }
-        box.innerHTML = state.tracks.map((t, i) => {
+        box.innerHTML = filtered.map(({ t, i }) => {
           const active = i === state.currentIndex;
-          const origin = t.sourceType === "local" ? "PC" : (t.driveId ? "Drive" : "URL");
           return `
             <div class="ogb-track ${active ? "active" : ""}">
               <div class="ogb-track-info">
                 <strong>${esc(t.title)}</strong>
-                <small>${esc(t.dance || "Folclore")} • ${origin}</small>
+                <small>${esc(t.dance || "Folclore")}</small>
               </div>
-              <div class="ogb-track-actions">
-                <button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" data-play="${i}">▶</button>
-                <button type="button" class="ogb-btn ogb-btn-out-g ogb-btn-sm" data-del-track="${i}">✕</button>
-              </div>
+              <button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" data-play="${i}">▶ Reproducir</button>
             </div>`;
         }).join("");
       }
@@ -786,97 +751,33 @@
         document.getElementById("ogb-mesa").textContent = s.mesa;
         document.getElementById("ogb-wa-link").href = safeUrl(state.contact.whatsapp);
 
-        populateDanceSelect();
         renderDanzas();
         renderPlaylist();
       }
 
-      // Carga PC
-      function addLocalFiles(files) {
-        if (!files || !files.length) return;
-        const dance = document.getElementById("ogb-track-dance").value || "Gato tradicional";
-        let firstIdx = -1;
-        [...files].forEach(file => {
-          const id = "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-          objectUrls.set(id, URL.createObjectURL(file));
-          state.tracks.push({ id, title: file.name.replace(/\.[^.]+$/, ""), dance, sourceType: "local", url: "", driveId: "" });
-          if (firstIdx === -1) firstIdx = state.tracks.length - 1;
-        });
-        renderPlaylist();
-        if (firstIdx !== -1) playTrack(firstIdx, true);
-        showToast("Canción cargada desde PC");
-      }
-
-      const dropZone = document.getElementById("ogb-drop-zone");
-      const fileInput = document.getElementById("ogb-file-input");
-      dropZone.addEventListener("click", () => fileInput.click());
-      dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.style.opacity = "0.8"; });
-      dropZone.addEventListener("dragleave", () => { dropZone.style.opacity = "1"; });
-      dropZone.addEventListener("drop", e => { e.preventDefault(); dropZone.style.opacity = "1"; addLocalFiles(e.dataTransfer.files); });
-      fileInput.addEventListener("change", () => addLocalFiles(fileInput.files));
-
-      // Carga Google Drive y registro en vivo
-      document.getElementById("ogb-drive-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const title = document.getElementById("ogb-track-title").value.trim();
-        const dance = document.getElementById("ogb-track-dance").value;
-        const raw = document.getElementById("ogb-track-drive").value.trim();
-        const driveId = extractDriveId(raw);
-        state.tracks.push({
-          id: "tr_" + Date.now(), title, dance,
-          sourceType: driveId ? "drive" : "url", url: driveId ? "" : raw, driveId
-        });
-        e.target.reset();
-        renderPlaylist();
-        playTrack(state.tracks.length - 1, true);
-        try { await pushToPortal("add_track"); showToast("Canción publicada en portal.js"); }
-        catch (_) { showToast("Guardada local; reintentá sincronizar"); }
-      });
-
-      document.getElementById("ogb-playlist").addEventListener("click", async (e) => {
+      document.getElementById("ogb-playlist").addEventListener("click", e => {
         const playBtn = e.target.closest("[data-play]");
-        if (playBtn) return playTrack(Number(playBtn.dataset.play), true);
-        const delBtn = e.target.closest("[data-del-track]");
-        if (delBtn) {
-          const idx = Number(delBtn.dataset.delTrack);
-          const rm = state.tracks[idx];
-          if (rm && objectUrls.has(rm.id)) { URL.revokeObjectURL(objectUrls.get(rm.id)); objectUrls.delete(rm.id); }
-          state.tracks.splice(idx, 1);
-          renderPlaylist();
-          try { await pushToPortal("remove_track"); showToast("Cambio registrado en portal.js"); }
-          catch (_) { saveLocalCache(); showToast("Quitada localmente"); }
-        }
+        if (playBtn) playTrack(Number(playBtn.dataset.play), true);
       });
-
       document.getElementById("ogb-prev").addEventListener("click", () => playTrack(state.currentIndex - 1, true));
       document.getElementById("ogb-next").addEventListener("click", () => playTrack(state.currentIndex + 1, true));
-
-      document.getElementById("ogb-export-json").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = "gato-bayo-estado.json"; a.click();
-      });
-
-      document.getElementById("ogb-import-json").addEventListener("change", async (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        try {
-          state = mergeState(JSON.parse(await f.text()));
-          renderPage();
-          await pushToPortal("import_json");
-          showToast("JSON importado y publicado");
-        } catch (_) { showToast("JSON inválido"); }
-      });
 
       document.querySelectorAll("#ogb-filters .ogb-filter").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("#ogb-filters .ogb-filter").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active"); currentCat = btn.dataset.cat; renderDanzas();
+          btn.classList.add("active"); currentDanceCat = btn.dataset.cat; renderDanzas();
         });
       });
       document.getElementById("ogb-search").addEventListener("input", renderDanzas);
 
-      // PANEL FLOTANTE DE EDICIÓN AL 100%
+      document.querySelectorAll("#ogb-track-filters .ogb-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#ogb-track-filters .ogb-filter").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active"); currentTrackDance = btn.dataset.dance; renderPlaylist();
+        });
+      });
+
+      // PANEL FLOTANTE DE EDICIÓN (SOLO 101 Y 102)
       const backdrop = document.getElementById("ofe-backdrop");
       const bodyEl = document.getElementById("ofe-body");
       const statusEl = document.getElementById("ofe-status");
@@ -909,23 +810,34 @@
                 <div class="ofe-card-head"><strong>#${i + 1} ${esc(d.name)}</strong><button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" data-rm-danza="${i}">Borrar</button></div>
                 <div class="ofe-grid-3">
                   <div class="ogb-field"><label>Nombre</label><input data-arr="danzas" data-i="${i}" data-k="name" value="${esc(d.name)}"></div>
-                  <div class="ogb-field"><label>Categoría</label><select data-arr="danzas" data-i="${i}" data-k="cat"><option value="chacarera" ${d.cat === "chacarera" ? "selected" : ""}>Chacarera</option><option value="picaresca" ${d.cat === "picaresca" ? "selected" : ""}>Gato / Escondido</option><option value="zamba" ${d.cat === "zamba" ? "selected" : ""}>Zamba tradicional</option></select></div>
+                  <div class="ogb-field"><label>Tipo de danza</label><select data-arr="danzas" data-i="${i}" data-k="cat"><option value="chacarera" ${d.cat === "chacarera" ? "selected" : ""}>Chacarera</option><option value="gato" ${d.cat === "gato" ? "selected" : ""}>Gato</option><option value="escondido" ${d.cat === "escondido" ? "selected" : ""}>Escondido</option><option value="zamba" ${d.cat === "zamba" ? "selected" : ""}>Zamba</option></select></div>
                   <div class="ogb-field"><label>Color</label><select data-arr="danzas" data-i="${i}" data-k="color"><option value="burgundy" ${d.color !== "green" ? "selected" : ""}>Bordó</option><option value="green" ${d.color === "green" ? "selected" : ""}>Verde</option></select></div>
                 </div>
-                <div class="ogb-field"><label>Badge / Compás</label><input data-arr="danzas" data-i="${i}" data-k="badge" value="${esc(d.badge)}"></div>
-                <div class="ogb-field"><label>Resumen</label><textarea data-arr="danzas" data-i="${i}" data-k="summary">${esc(d.summary)}</textarea></div>
+                <div class="ogb-field"><label>Resumen</label><input data-arr="danzas" data-i="${i}" data-k="summary" value="${esc(d.summary)}"></div>
                 <div class="ogb-field"><label>Figuras (separadas por |)</label><textarea data-arr="danzas" data-i="${i}" data-k="figuras_pipe">${esc((d.figuras || []).join(" | "))}</textarea></div>
-                <div class="ogb-field"><label>Nota</label><input data-arr="danzas" data-i="${i}" data-k="note" value="${esc(d.note || "")}"></div>
               </div>`).join("")}`;
         } else if (activeEditorTab === "canciones") {
           bodyEl.innerHTML = `
-            <div class="ofe-card"><div class="ofe-card-head"><strong>Canciones en lista (${state.tracks.length})</strong><button type="button" class="ogb-btn ogb-btn-green ogb-btn-sm" id="ofe-add-track">+ Agregar canción Drive</button></div></div>
+            <div class="ofe-card">
+              <div class="ofe-card-head"><strong>Agregar canciones (PC o Google Drive)</strong></div>
+              <label class="ofe-drop" id="ofe-drop-zone">
+                <input type="file" id="ofe-file-input" accept="audio/*" multiple hidden>
+                <strong>📁 Cargar archivo desde PC</strong><br>
+                <small>MP3, WAV, OGG o M4A (reproducción inmediata en sesión)</small>
+              </label>
+              <div class="ofe-grid-3" style="align-items:end;">
+                <div class="ogb-field"><label>Título</label><input id="ofe-new-title" placeholder="Ej: Zamba de mi esperanza"></div>
+                <div class="ogb-field"><label>Tipo de danza</label><select id="ofe-new-dance"><option value="Zamba tradicional">Zamba</option><option value="Chacarera simple">Chacarera</option><option value="Gato">Gato</option><option value="Escondido">Escondido</option></select></div>
+                <div class="ogb-field"><label>Enlace o ID Google Drive</label><input id="ofe-new-drive" placeholder="https://drive.google.com/file/d/..."></div>
+              </div>
+              <button type="button" class="ogb-btn ogb-btn-green ogb-btn-sm" id="ofe-add-drive-track">+ Agregar canción de Drive</button>
+            </div>
             ${state.tracks.map((t, i) => `
               <div class="ofe-card">
                 <div class="ofe-card-head"><strong>#${i + 1} ${esc(t.title)}</strong><button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" data-rm-track="${i}">Borrar</button></div>
                 <div class="ofe-grid-3">
                   <div class="ogb-field"><label>Título</label><input data-arr="tracks" data-i="${i}" data-k="title" value="${esc(t.title)}"></div>
-                  <div class="ogb-field"><label>Danza</label><input data-arr="tracks" data-i="${i}" data-k="dance" value="${esc(t.dance || "")}"></div>
+                  <div class="ogb-field"><label>Tipo de danza</label><select data-arr="tracks" data-i="${i}" data-k="dance"><option value="Zamba tradicional" ${normalizeDanceType(t.dance) === "zamba" ? "selected" : ""}>Zamba</option><option value="Chacarera simple" ${normalizeDanceType(t.dance) === "chacarera" ? "selected" : ""}>Chacarera</option><option value="Gato" ${normalizeDanceType(t.dance) === "gato" ? "selected" : ""}>Gato</option><option value="Escondido" ${normalizeDanceType(t.dance) === "escondido" ? "selected" : ""}>Escondido</option></select></div>
                   <div class="ogb-field"><label>Enlace o ID Drive</label><input data-arr="tracks" data-i="${i}" data-k="drive_input" value="${esc(t.driveId || t.url || "")}"></div>
                 </div>
               </div>`).join("")}`;
@@ -946,14 +858,28 @@
             <div class="ogb-field ofe-full"><label>Mesa de entrada</label><input data-path="sections.mesa" value="${esc(state.sections.mesa)}"></div>
           </div></div>`;
         }
+
+        const drop = document.getElementById("ofe-drop-zone");
+        const fin = document.getElementById("ofe-file-input");
+        if (drop && fin) {
+          drop.onclick = () => fin.click();
+          fin.onchange = () => {
+            const dance = document.getElementById("ofe-new-dance")?.value || "Gato";
+            [...(fin.files || [])].forEach(file => {
+              const id = "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+              objectUrls.set(id, URL.createObjectURL(file));
+              state.tracks.push({ id, title: file.name.replace(/\.[^.]+$/, ""), dance, sourceType: "local", url: "", driveId: "" });
+            });
+            markDirty(); renderPage(); renderEditorTab(); showToast("Archivo de PC agregado");
+          };
+        }
       }
 
       bodyEl.addEventListener("input", e => {
         const el = e.target;
         if (el.dataset.path) {
           const [a, b] = el.dataset.path.split(".");
-          state[a][b] = el.value;
-          markDirty(); renderPage();
+          state[a][b] = el.value; markDirty(); renderPage();
         } else if (el.dataset.arr) {
           const i = Number(el.dataset.i), k = el.dataset.k;
           if (el.dataset.arr === "danzas") {
@@ -962,9 +888,7 @@
           } else if (el.dataset.arr === "tracks") {
             if (k === "drive_input") {
               const id = extractDriveId(el.value);
-              state.tracks[i].driveId = id;
-              state.tracks[i].url = id ? "" : el.value.trim();
-              state.tracks[i].sourceType = id ? "drive" : "url";
+              state.tracks[i].driveId = id; state.tracks[i].url = id ? "" : el.value.trim(); state.tracks[i].sourceType = id ? "drive" : "url";
             } else state.tracks[i][k] = el.value;
           }
           markDirty(); renderPage();
@@ -973,25 +897,32 @@
 
       bodyEl.addEventListener("change", e => {
         const el = e.target;
-        if (el.dataset.check) {
-          const [a, b] = el.dataset.check.split(".");
-          state[a][b] = el.checked; markDirty(); renderPage();
-        }
+        if (el.dataset.check) { const [a, b] = el.dataset.check.split("."); state[a][b] = el.checked; markDirty(); renderPage(); }
       });
 
       bodyEl.addEventListener("click", e => {
         if (e.target.id === "ofe-add-danza") {
-          state.danzas.push({ id: "danza_" + Date.now(), cat: "chacarera", color: "burgundy", name: "Nueva danza", badge: "Tradicional", summary: "", figuras: [], note: "" });
+          state.danzas.push({ id: "danza_" + Date.now(), cat: "gato", color: "burgundy", name: "Nueva danza", summary: "", figuras: [] });
           markDirty(); renderPage(); renderEditorTab();
         }
-        if (e.target.id === "ofe-add-track") {
-          state.tracks.push({ id: "tr_" + Date.now(), title: "Nueva canción", dance: state.danzas[0]?.name || "Gato tradicional", sourceType: "drive", url: "", driveId: "" });
-          markDirty(); renderPage(); renderEditorTab();
+        if (e.target.id === "ofe-add-drive-track") {
+          const title = (document.getElementById("ofe-new-title")?.value || "").trim();
+          const dance = document.getElementById("ofe-new-dance")?.value || "Gato";
+          const raw = (document.getElementById("ofe-new-drive")?.value || "").trim();
+          if (!title || !raw) return showToast("Completá título y enlace/ID de Drive");
+          const driveId = extractDriveId(raw);
+          state.tracks.push({ id: "tr_" + Date.now(), title, dance, sourceType: driveId ? "drive" : "url", url: driveId ? "" : raw, driveId });
+          markDirty(); renderPage(); renderEditorTab(); showToast("Canción agregada al borrador");
         }
         const rmD = e.target.closest("[data-rm-danza]");
         if (rmD) { state.danzas.splice(Number(rmD.dataset.rmDanza), 1); markDirty(); renderPage(); renderEditorTab(); }
         const rmT = e.target.closest("[data-rm-track]");
-        if (rmT) { state.tracks.splice(Number(rmT.dataset.rmTrack), 1); markDirty(); renderPage(); renderEditorTab(); }
+        if (rmT) {
+          const idx = Number(rmT.dataset.rmTrack);
+          const rm = state.tracks[idx];
+          if (rm && objectUrls.has(rm.id)) { URL.revokeObjectURL(objectUrls.get(rm.id)); objectUrls.delete(rm.id); }
+          state.tracks.splice(idx, 1); markDirty(); renderPage(); renderEditorTab();
+        }
       });
 
       document.querySelectorAll("#ofe-tabs .ofe-tab").forEach(btn => {
@@ -1002,15 +933,18 @@
       });
 
       function openEditor() {
-        const cd = window.oasisCD;
-        const member = cd && cd.getMemberInfo ? cd.getMemberInfo() : null;
-        document.getElementById("ofe-user").textContent = member ? `Sesión activa: ${member.name} (${member.area})` : "Sincronizado con portal.js";
+        const prof = getActiveProfile();
+        if (!prof.allowed) {
+          showToast("Solo Presidencia (101) y Secretaría General (102) pueden editar Gato Bayo.");
+          return;
+        }
+        document.getElementById("ofe-user").textContent = `Sesión activa: ${prof.member?.name || "Perfil"} (${prof.id})`;
         renderEditorTab();
         backdrop.classList.add("show");
       }
       function closeEditor() { backdrop.classList.remove("show"); }
 
-      window.OASIS_GATO_BAYO_EDITOR = { open: openEditor, close: closeEditor, toggle: () => backdrop.classList.toggle("show") };
+      window.OASIS_GATO_BAYO_EDITOR = { open: openEditor, close: closeEditor, toggle: () => (backdrop.classList.contains("show") ? closeEditor() : openEditor()) };
       window.addEventListener("oasis:open-gato-bayo-editor", openEditor);
       document.querySelectorAll("[data-oasis-edit='gato-bayo'], [data-oasis-edit='gato-bayo-home']").forEach(el => {
         el.addEventListener("click", e => { e.preventDefault(); openEditor(); });
@@ -1039,19 +973,17 @@
           statusEl.textContent = "Publicado en vivo ✓";
           showToast("¡Gato Bayo guardado y publicado!");
         } catch (err) {
-          statusEl.textContent = `Error: ${err.message || "conexión"}`;
-          showToast("Guardado local; revisá conexión con el portal");
+          statusEl.textContent = err.message || "Error al publicar";
+          showToast(err.message || "No se pudo publicar");
         }
       };
 
-      // Scroll progress
       const prog = document.getElementById("ogb-scroll-progress");
       window.addEventListener("scroll", () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         prog.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : "0%";
       }, { passive: true });
 
-      // Init
       try {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (cached) state = mergeState(cached);
