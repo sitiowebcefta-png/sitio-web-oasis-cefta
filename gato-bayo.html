@@ -140,33 +140,99 @@
     .ogb-danza-desc { margin: 0; font-size: 0.92rem; color: var(--muted); line-height: 1.55; }
     .ogb-figuras { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.9rem; color: var(--text); line-height: 1.48; }
 
-    /* REPRODUCTOR PÚBLICO (SOLO ESCUCHA + FILTRO POR DANZA) */
+    /* REPRODUCTOR ESTILO SPOTIFY */
     .ogb-player-box {
       max-width: 920px; margin: 0 auto;
-      background: #ffffff; border: 1px solid var(--border); border-radius: 20px; padding: 26px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+      background: #141619; color: #ffffff;
+      border-radius: 22px; padding: 28px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.18);
+      border: 1px solid rgba(255,255,255,0.08);
     }
+    .ogb-sp-top {
+      display: flex; align-items: center; gap: 18px; margin-bottom: 20px;
+    }
+    .ogb-sp-cover {
+      width: 72px; height: 72px; border-radius: 14px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--burgundy), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      position: relative; overflow: hidden;
+    }
+    .ogb-eq {
+      display: none; align-items: flex-end; gap: 3px; height: 22px;
+    }
+    .ogb-eq span {
+      width: 4px; background: #fff; border-radius: 99px;
+      animation: ogbEq 0.8s ease-in-out infinite alternate;
+    }
+    .ogb-eq span:nth-child(2) { animation-delay: 0.2s; }
+    .ogb-eq span:nth-child(3) { animation-delay: 0.4s; }
+    .ogb-sp-cover.playing .ogb-cover-ico { display: none; }
+    .ogb-sp-cover.playing .ogb-eq { display: flex; }
+    @keyframes ogbEq { from { height: 5px; } to { height: 22px; } }
+
     .ogb-now-dance {
-      display: inline-block; font-size: 0.76rem; font-weight: 800; padding: 4px 12px;
-      border-radius: 999px; background: #eaf4f2; color: var(--green); border: 1px solid #b8ddd6;
+      display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 3px 10px;
+      border-radius: 999px; background: rgba(13,99,85,0.3); color: #6ee7b7;
+      border: 1px solid rgba(110,231,183,0.3); text-transform: uppercase; letter-spacing: 0.05em;
     }
-    .ogb-now-title { margin: 8px 0 4px; font-size: 1.4rem; font-weight: 800; }
-    .ogb-now-sub { margin: 0 0 14px; font-size: 0.9rem; color: var(--muted); }
-    .ogb-audio { width: 100%; margin-bottom: 14px; }
+    .ogb-now-title { margin: 6px 0 2px; font-size: 1.35rem; font-weight: 800; color: #fff; }
+    .ogb-now-sub { margin: 0; font-size: 0.84rem; color: #9ca3af; }
+
+    .ogb-sp-progress-wrap {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+      font-size: 0.76rem; color: #9ca3af; font-variant-numeric: tabular-nums;
+    }
+    .ogb-sp-range {
+      -webkit-appearance: none; appearance: none; flex: 1; height: 5px;
+      border-radius: 999px; background: #374151; outline: none; cursor: pointer;
+    }
+    .ogb-sp-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 14px; height: 14px;
+      border-radius: 50%; background: #10b981; cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.2);
+    }
+    .ogb-sp-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 18px;
+    }
+    .ogb-sp-main-btns { display: flex; align-items: center; gap: 12px; }
+    .ogb-sp-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 1rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.15s, transform 0.15s;
+    }
+    .ogb-sp-btn:hover { background: rgba(255,255,255,0.18); transform: scale(1.06); }
+    .ogb-sp-play {
+      width: 52px; height: 52px; background: #0d6355; font-size: 1.25rem;
+      box-shadow: 0 6px 18px rgba(13,99,85,0.45);
+    }
+    .ogb-sp-play:hover { background: #10b981; }
+    .ogb-sp-vol { display: flex; align-items: center; gap: 8px; width: 130px; font-size: 0.9rem; color: #9ca3af; }
+
+    .ogb-audio { display: none; }
     .ogb-drive-frame {
-      width: 100%; height: 96px; border: 1px solid var(--border); border-radius: 12px;
-      background: #f8f9fa; display: none; margin-bottom: 14px;
+      width: 100%; height: 82px; border: none; border-radius: 12px;
+      background: #1f2937; display: none; margin-bottom: 14px;
     }
     .ogb-drive-frame.show { display: block; }
 
-    .ogb-playlist { display: grid; gap: 8px; max-height: 360px; overflow-y: auto; margin-top: 14px; }
+    .ogb-player-box .ogb-filter {
+      background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: #d1d5db;
+    }
+    .ogb-player-box .ogb-filter.active { background: #0d6355; border-color: #0d6355; color: #fff; }
+
+    .ogb-playlist { display: grid; gap: 8px; max-height: 360px; overflow-y: auto; margin-top: 16px; }
     .ogb-track {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; background: #fafafa;
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 11px 14px;
+      background: rgba(255,255,255,0.04); cursor: pointer; transition: background 0.15s;
     }
-    .ogb-track.active { border-color: var(--burgundy); background: #fdf2f3; }
-    .ogb-track-info strong { display: block; font-size: 0.95rem; }
-    .ogb-track-info small { color: var(--muted); font-size: 0.8rem; }
+    .ogb-track:hover { background: rgba(255,255,255,0.09); }
+    .ogb-track.active { border-color: #10b981; background: rgba(13,99,85,0.28); }
+    .ogb-track-info strong { display: block; font-size: 0.94rem; color: #fff; }
+    .ogb-track-info small { color: #9ca3af; font-size: 0.78rem; }
 
     /* SEDES */
     .ogb-dark-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
@@ -334,7 +400,7 @@
       </div>
     </section>
 
-    <!-- REPRODUCTOR DE MÚSICA (SIN CARGA PÚBLICA) -->
+    <!-- REPRODUCTOR DE MÚSICA ESTILO SPOTIFY -->
     <section class="ogb-sec ogb-sec-soft" id="reproductor-musica">
       <div class="ogb-container">
         <div class="ogb-head">
@@ -344,25 +410,48 @@
         </div>
 
         <div class="ogb-player-box">
-          <span class="ogb-now-dance" id="ogb-now-dance">Sin danza asignada</span>
-          <h3 class="ogb-now-title" id="ogb-now-title">Seleccioná una canción</h3>
-          <p class="ogb-now-sub" id="ogb-now-source">Lista oficial de Gato Bayo</p>
-
-          <audio id="ogb-audio" class="ogb-audio" controls preload="metadata"></audio>
-          <iframe id="ogb-drive-frame" class="ogb-drive-frame" allow="autoplay" title="Reproductor embebido de Google Drive"></iframe>
-
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-            <div style="display:flex; gap:8px;">
-              <button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" id="ogb-prev">‹ Anterior</button>
-              <button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" id="ogb-next">Siguiente ›</button>
+          <div class="ogb-sp-top">
+            <div class="ogb-sp-cover" id="ogb-sp-cover">
+              <span class="ogb-cover-ico">🎵</span>
+              <div class="ogb-eq" aria-hidden="true"><span></span><span></span><span></span></div>
             </div>
-            <div class="ogb-filters" id="ogb-track-filters">
-              <button type="button" class="ogb-filter green-active active" data-dance="all">Todos</button>
-              <button type="button" class="ogb-filter green-active" data-dance="zamba">Zamba</button>
-              <button type="button" class="ogb-filter green-active" data-dance="chacarera">Chacarera</button>
-              <button type="button" class="ogb-filter green-active" data-dance="gato">Gato</button>
-              <button type="button" class="ogb-filter green-active" data-dance="escondido">Escondido</button>
+            <div>
+              <span class="ogb-now-dance" id="ogb-now-dance">Sin danza asignada</span>
+              <h3 class="ogb-now-title" id="ogb-now-title">Seleccioná una canción</h3>
+              <p class="ogb-now-sub" id="ogb-now-source">Lista oficial de Gato Bayo</p>
             </div>
+          </div>
+
+          <audio id="ogb-audio" class="ogb-audio" preload="metadata"></audio>
+          <iframe id="ogb-drive-frame" class="ogb-drive-frame" allow="autoplay" title="Reproductor alternativo de Google Drive"></iframe>
+
+          <div id="ogb-sp-ui">
+            <div class="ogb-sp-progress-wrap">
+              <span id="ogb-time-cur">0:00</span>
+              <input type="range" id="ogb-seek" class="ogb-sp-range" min="0" max="100" value="0" aria-label="Progreso de la canción">
+              <span id="ogb-time-dur">0:00</span>
+            </div>
+
+            <div class="ogb-sp-controls">
+              <div class="ogb-sp-main-btns">
+                <button type="button" class="ogb-sp-btn" id="ogb-prev" title="Anterior">⏮</button>
+                <button type="button" class="ogb-sp-btn ogb-sp-play" id="ogb-play-pause" title="Reproducir / Pausar">▶</button>
+                <button type="button" class="ogb-sp-btn" id="ogb-next" title="Siguiente">⏭</button>
+              </div>
+
+              <div class="ogb-sp-vol">
+                <span>🔊</span>
+                <input type="range" id="ogb-vol" class="ogb-sp-range" min="0" max="1" step="0.05" value="0.9" aria-label="Volumen">
+              </div>
+            </div>
+          </div>
+
+          <div class="ogb-filters" id="ogb-track-filters" style="justify-content:flex-start;">
+            <button type="button" class="ogb-filter green-active active" data-dance="all">Todos</button>
+            <button type="button" class="ogb-filter green-active" data-dance="zamba">Zamba</button>
+            <button type="button" class="ogb-filter green-active" data-dance="chacarera">Chacarera</button>
+            <button type="button" class="ogb-filter green-active" data-dance="gato">Gato</button>
+            <button type="button" class="ogb-filter green-active" data-dance="escondido">Escondido</button>
           </div>
 
           <div class="ogb-playlist" id="ogb-playlist"></div>
@@ -665,6 +754,30 @@
 
       const audioEl = document.getElementById("ogb-audio");
       const driveFrame = document.getElementById("ogb-drive-frame");
+      const spUi = document.getElementById("ogb-sp-ui");
+      const spCover = document.getElementById("ogb-sp-cover");
+      const playPauseBtn = document.getElementById("ogb-play-pause");
+      const seekEl = document.getElementById("ogb-seek");
+      const volEl = document.getElementById("ogb-vol");
+      const timeCur = document.getElementById("ogb-time-cur");
+      const timeDur = document.getElementById("ogb-time-dur");
+
+      const fmtTime = s => {
+        if (!isFinite(s) || s < 0) return "0:00";
+        const m = Math.floor(s / 60);
+        const sec = Math.floor(s % 60);
+        return `${m}:${sec < 10 ? "0" : ""}${sec}`;
+      };
+
+      function showSpotifyMode(show) {
+        spUi.style.display = show ? "block" : "none";
+        if (show) {
+          driveFrame.classList.remove("show");
+          driveFrame.src = "";
+        } else {
+          driveFrame.classList.add("show");
+        }
+      }
 
       function playTrack(idx, autoPlay = true) {
         if (!state.tracks.length) return;
@@ -673,24 +786,65 @@
         document.getElementById("ogb-now-dance").textContent = t.dance || "Folclore";
         document.getElementById("ogb-now-title").textContent = t.title || "Sin título";
 
+        showSpotifyMode(true);
+        seekEl.value = 0;
+        timeCur.textContent = "0:00";
+        timeDur.textContent = "0:00";
+
         if (t.sourceType === "local" && objectUrls.has(t.id)) {
-          driveFrame.classList.remove("show"); driveFrame.src = "";
-          audioEl.style.display = "block"; audioEl.src = objectUrls.get(t.id);
+          audioEl.onerror = null;
+          audioEl.src = objectUrls.get(t.id);
           document.getElementById("ogb-now-source").textContent = "Audio local";
           if (autoPlay) audioEl.play().catch(() => {});
         } else if (t.sourceType === "drive" && t.driveId) {
-          audioEl.pause(); audioEl.style.display = "none";
-          driveFrame.src = `https://drive.google.com/file/d/${encodeURIComponent(t.driveId)}/preview`;
-          driveFrame.classList.add("show");
-          document.getElementById("ogb-now-source").textContent = "Google Drive";
+          audioEl.src = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(t.driveId)}`;
+          document.getElementById("ogb-now-source").textContent = "Reproducción directa";
+          audioEl.onerror = () => {
+            showSpotifyMode(false);
+            driveFrame.src = `https://drive.google.com/file/d/${encodeURIComponent(t.driveId)}/preview`;
+            document.getElementById("ogb-now-source").textContent = "Google Drive (modo alternativo)";
+          };
+          if (autoPlay) audioEl.play().catch(() => {});
         } else if (t.url) {
-          driveFrame.classList.remove("show"); driveFrame.src = "";
-          audioEl.style.display = "block"; audioEl.src = safeUrl(t.url);
-          document.getElementById("ogb-now-source").textContent = "Enlace de audio";
+          audioEl.onerror = null;
+          audioEl.src = safeUrl(t.url);
+          document.getElementById("ogb-now-source").textContent = "Audio oficial";
           if (autoPlay) audioEl.play().catch(() => {});
         }
         renderPlaylist();
       }
+
+      playPauseBtn.addEventListener("click", () => {
+        if (!audioEl.src && state.tracks.length) return playTrack(state.currentIndex, true);
+        if (audioEl.paused) audioEl.play().catch(() => {});
+        else audioEl.pause();
+      });
+
+      audioEl.addEventListener("play", () => {
+        playPauseBtn.textContent = "⏸";
+        spCover.classList.add("playing");
+      });
+      audioEl.addEventListener("pause", () => {
+        playPauseBtn.textContent = "▶";
+        spCover.classList.remove("playing");
+      });
+      audioEl.addEventListener("loadedmetadata", () => {
+        timeDur.textContent = fmtTime(audioEl.duration);
+      });
+      audioEl.addEventListener("timeupdate", () => {
+        if (audioEl.duration) {
+          seekEl.value = (audioEl.currentTime / audioEl.duration) * 100;
+          timeCur.textContent = fmtTime(audioEl.currentTime);
+        }
+      });
+      audioEl.addEventListener("ended", () => playTrack(state.currentIndex + 1, true));
+
+      seekEl.addEventListener("input", () => {
+        if (audioEl.duration) audioEl.currentTime = (seekEl.value / 100) * audioEl.duration;
+      });
+      volEl.addEventListener("input", () => {
+        audioEl.volume = Number(volEl.value);
+      });
 
       function renderPlaylist() {
         const box = document.getElementById("ogb-playlist");
@@ -699,18 +853,18 @@
           .filter(({ t }) => currentTrackDance === "all" || normalizeDanceType(t.dance || t.danceType) === currentTrackDance);
 
         if (!filtered.length) {
-          box.innerHTML = `<div style="padding:12px; border-radius:12px; background:#f8fafc; color:var(--muted); font-size:0.9rem;">No hay canciones cargadas para este filtro.</div>`;
+          box.innerHTML = `<div style="padding:12px; border-radius:12px; background:rgba(255,255,255,0.04); color:#9ca3af; font-size:0.9rem;">No hay canciones cargadas para este filtro.</div>`;
           return;
         }
         box.innerHTML = filtered.map(({ t, i }) => {
           const active = i === state.currentIndex;
           return `
-            <div class="ogb-track ${active ? "active" : ""}">
+            <div class="ogb-track ${active ? "active" : ""}" data-play="${i}">
               <div class="ogb-track-info">
                 <strong>${esc(t.title)}</strong>
                 <small>${esc(t.dance || "Folclore")}</small>
               </div>
-              <button type="button" class="ogb-btn ogb-btn-out-b ogb-btn-sm" data-play="${i}">▶ Reproducir</button>
+              <button type="button" class="ogb-btn ogb-btn-green ogb-btn-sm" data-play="${i}">${active && !audioEl.paused ? "⏸ Pausar" : "▶ Reproducir"}</button>
             </div>`;
         }).join("");
       }
@@ -756,8 +910,15 @@
       }
 
       document.getElementById("ogb-playlist").addEventListener("click", e => {
-        const playBtn = e.target.closest("[data-play]");
-        if (playBtn) playTrack(Number(playBtn.dataset.play), true);
+        const target = e.target.closest("[data-play]");
+        if (!target) return;
+        const idx = Number(target.dataset.play);
+        if (idx === state.currentIndex && audioEl.src && !audioEl.paused) {
+          audioEl.pause();
+          renderPlaylist();
+        } else {
+          playTrack(idx, true);
+        }
       });
       document.getElementById("ogb-prev").addEventListener("click", () => playTrack(state.currentIndex - 1, true));
       document.getElementById("ogb-next").addEventListener("click", () => playTrack(state.currentIndex + 1, true));
