@@ -140,27 +140,27 @@
     .ogb-danza-desc { margin: 0; font-size: 0.92rem; color: var(--muted); line-height: 1.55; }
     .ogb-figuras { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.9rem; color: var(--text); line-height: 1.48; }
 
-    /* REPRODUCTOR ESTILO SPOTIFY */
+    /* REPRODUCTOR ESTILO SPOTIFY (DISTRIBUCIÓN LIMPIA Y RESPONSIVE) */
     .ogb-player-box {
       max-width: 920px; margin: 0 auto;
       background: #141619; color: #ffffff;
-      border-radius: 22px; padding: 28px;
+      border-radius: 22px; padding: 24px;
       box-shadow: 0 18px 42px rgba(0,0,0,0.18);
       border: 1px solid rgba(255,255,255,0.08);
     }
     .ogb-sp-top {
-      display: flex; align-items: center; gap: 18px; margin-bottom: 20px;
+      display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 16px;
+      align-items: center; margin-bottom: 18px;
     }
     .ogb-sp-cover {
-      width: 72px; height: 72px; border-radius: 14px; flex-shrink: 0;
+      width: 68px; height: 68px; border-radius: 14px;
       background: linear-gradient(135deg, var(--burgundy), var(--green));
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.8rem; box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      font-size: 1.7rem; box-shadow: 0 8px 20px rgba(0,0,0,0.35);
       position: relative; overflow: hidden;
     }
-    .ogb-eq {
-      display: none; align-items: flex-end; gap: 3px; height: 22px;
-    }
+    .ogb-sp-meta { min-width: 0; }
+    .ogb-eq { display: none; align-items: flex-end; gap: 3px; height: 22px; }
     .ogb-eq span {
       width: 4px; background: #fff; border-radius: 99px;
       animation: ogbEq 0.8s ease-in-out infinite alternate;
@@ -176,15 +176,18 @@
       border-radius: 999px; background: rgba(13,99,85,0.3); color: #6ee7b7;
       border: 1px solid rgba(110,231,183,0.3); text-transform: uppercase; letter-spacing: 0.05em;
     }
-    .ogb-now-title { margin: 6px 0 2px; font-size: 1.35rem; font-weight: 800; color: #fff; }
-    .ogb-now-sub { margin: 0; font-size: 0.84rem; color: #9ca3af; }
+    .ogb-now-title {
+      margin: 6px 0 2px; font-size: clamp(1.15rem, 2.5vw, 1.4rem); font-weight: 800; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ogb-now-sub { margin: 0; font-size: 0.82rem; color: #9ca3af; }
 
     .ogb-sp-progress-wrap {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
-      font-size: 0.76rem; color: #9ca3af; font-variant-numeric: tabular-nums;
+      display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; align-items: center; gap: 10px;
+      margin-bottom: 16px; font-size: 0.76rem; color: #9ca3af; font-variant-numeric: tabular-nums;
     }
     .ogb-sp-range {
-      -webkit-appearance: none; appearance: none; flex: 1; height: 5px;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 5px;
       border-radius: 999px; background: #374151; outline: none; cursor: pointer;
     }
     .ogb-sp-range::-webkit-slider-thumb {
@@ -192,32 +195,49 @@
       border-radius: 50%; background: #10b981; cursor: pointer;
       box-shadow: 0 0 0 3px rgba(16,185,129,0.2);
     }
+
     .ogb-sp-controls {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 14px; margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      gap: 14px; margin-bottom: 18px;
     }
-    .ogb-sp-main-btns { display: flex; align-items: center; gap: 12px; }
+    .ogb-sp-main-btns {
+      grid-column: 2; display: flex; align-items: center; justify-content: center; gap: 12px;
+    }
     .ogb-sp-btn {
-      width: 40px; height: 40px; border-radius: 50%; border: none;
+      width: 42px; height: 42px; border-radius: 50%; border: none;
       background: rgba(255,255,255,0.08); color: #fff; font-size: 1rem;
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; transition: background 0.15s, transform 0.15s;
     }
     .ogb-sp-btn:hover { background: rgba(255,255,255,0.18); transform: scale(1.06); }
     .ogb-sp-play {
-      width: 52px; height: 52px; background: #0d6355; font-size: 1.25rem;
+      width: 54px; height: 54px; background: #0d6355; font-size: 1.25rem;
       box-shadow: 0 6px 18px rgba(13,99,85,0.45);
     }
     .ogb-sp-play:hover { background: #10b981; }
-    .ogb-sp-vol { display: flex; align-items: center; gap: 8px; width: 130px; font-size: 0.9rem; color: #9ca3af; }
+    .ogb-sp-vol {
+      grid-column: 3; justify-self: end;
+      display: flex; align-items: center; gap: 8px; width: 132px; font-size: 0.9rem; color: #9ca3af;
+    }
 
     .ogb-audio { display: none; }
-    .ogb-drive-frame {
-      width: 100%; height: 82px; border: none; border-radius: 12px;
-      background: #1f2937; display: none; margin-bottom: 14px;
+    /* Fallback compacto de Drive (sin barra negra gigante) */
+    .ogb-drive-fallback {
+      display: none; margin-bottom: 16px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 10px 12px;
     }
-    .ogb-drive-frame.show { display: block; }
+    .ogb-drive-fallback.show { display: block; }
+    .ogb-drive-frame {
+      width: 100%; height: 64px; border: none; border-radius: 10px;
+      background: #1f2937; display: block;
+    }
+    .ogb-drive-note {
+      margin: 8px 2px 0; font-size: 0.76rem; color: #9ca3af;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
 
+    .ogb-player-box .ogb-filters { justify-content: flex-start; }
     .ogb-player-box .ogb-filter {
       background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: #d1d5db;
     }
@@ -231,7 +251,8 @@
     }
     .ogb-track:hover { background: rgba(255,255,255,0.09); }
     .ogb-track.active { border-color: #10b981; background: rgba(13,99,85,0.28); }
-    .ogb-track-info strong { display: block; font-size: 0.94rem; color: #fff; }
+    .ogb-track-info { min-width: 0; }
+    .ogb-track-info strong { display: block; font-size: 0.94rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ogb-track-info small { color: #9ca3af; font-size: 0.78rem; }
 
     /* SEDES */
@@ -308,6 +329,15 @@
 
     @media (max-width: 900px) {
       .ogb-dark-grid, .ofe-grid-2, .ofe-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .ogb-player-box { padding: 18px 16px; border-radius: 18px; }
+      .ogb-sp-top { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
+      .ogb-sp-cover { width: 56px; height: 56px; font-size: 1.4rem; }
+      .ogb-sp-controls { grid-template-columns: 1fr; justify-items: center; gap: 12px; }
+      .ogb-sp-main-btns { grid-column: 1; }
+      .ogb-sp-vol { grid-column: 1; justify-self: center; width: 100%; max-width: 220px; }
+      .ogb-track { padding: 10px 12px; }
     }
   </style>
 </head>
@@ -415,7 +445,7 @@
               <span class="ogb-cover-ico">🎵</span>
               <div class="ogb-eq" aria-hidden="true"><span></span><span></span><span></span></div>
             </div>
-            <div>
+            <div class="ogb-sp-meta">
               <span class="ogb-now-dance" id="ogb-now-dance">Sin danza asignada</span>
               <h3 class="ogb-now-title" id="ogb-now-title">Seleccioná una canción</h3>
               <p class="ogb-now-sub" id="ogb-now-source">Lista oficial de Gato Bayo</p>
@@ -423,7 +453,6 @@
           </div>
 
           <audio id="ogb-audio" class="ogb-audio" preload="metadata"></audio>
-          <iframe id="ogb-drive-frame" class="ogb-drive-frame" allow="autoplay" title="Reproductor alternativo de Google Drive"></iframe>
 
           <div id="ogb-sp-ui">
             <div class="ogb-sp-progress-wrap">
@@ -446,7 +475,15 @@
             </div>
           </div>
 
-          <div class="ogb-filters" id="ogb-track-filters" style="justify-content:flex-start;">
+          <div class="ogb-drive-fallback" id="ogb-drive-fallback">
+            <iframe id="ogb-drive-frame" class="ogb-drive-frame" allow="autoplay" title="Reproductor alternativo de Google Drive"></iframe>
+            <div class="ogb-drive-note">
+              <span>Drive no permite barra propia en este archivo; usá el control integrado arriba.</span>
+              <a id="ogb-drive-ext" href="#" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7; font-weight:700; text-decoration:none;">Abrir en Drive ↗</a>
+            </div>
+          </div>
+
+          <div class="ogb-filters" id="ogb-track-filters">
             <button type="button" class="ogb-filter green-active active" data-dance="all">Todos</button>
             <button type="button" class="ogb-filter green-active" data-dance="zamba">Zamba</button>
             <button type="button" class="ogb-filter green-active" data-dance="chacarera">Chacarera</button>
@@ -753,7 +790,9 @@
       }
 
       const audioEl = document.getElementById("ogb-audio");
+      const driveFallback = document.getElementById("ogb-drive-fallback");
       const driveFrame = document.getElementById("ogb-drive-frame");
+      const driveExt = document.getElementById("ogb-drive-ext");
       const spUi = document.getElementById("ogb-sp-ui");
       const spCover = document.getElementById("ogb-sp-cover");
       const playPauseBtn = document.getElementById("ogb-play-pause");
@@ -769,13 +808,16 @@
         return `${m}:${sec < 10 ? "0" : ""}${sec}`;
       };
 
-      function showSpotifyMode(show) {
-        spUi.style.display = show ? "block" : "none";
-        if (show) {
-          driveFrame.classList.remove("show");
-          driveFrame.src = "";
+      function showDriveFallback(driveId, show) {
+        if (show && driveId) {
+          driveFallback.classList.add("show");
+          driveFrame.src = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
+          driveExt.href = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/view`;
+          spUi.style.opacity = "0.45";
         } else {
-          driveFrame.classList.add("show");
+          driveFallback.classList.remove("show");
+          driveFrame.src = "";
+          spUi.style.opacity = "1";
         }
       }
 
@@ -786,7 +828,7 @@
         document.getElementById("ogb-now-dance").textContent = t.dance || "Folclore";
         document.getElementById("ogb-now-title").textContent = t.title || "Sin título";
 
-        showSpotifyMode(true);
+        showDriveFallback("", false);
         seekEl.value = 0;
         timeCur.textContent = "0:00";
         timeDur.textContent = "0:00";
@@ -800,9 +842,8 @@
           audioEl.src = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(t.driveId)}`;
           document.getElementById("ogb-now-source").textContent = "Reproducción directa";
           audioEl.onerror = () => {
-            showSpotifyMode(false);
-            driveFrame.src = `https://drive.google.com/file/d/${encodeURIComponent(t.driveId)}/preview`;
-            document.getElementById("ogb-now-source").textContent = "Google Drive (modo alternativo)";
+            showDriveFallback(t.driveId, true);
+            document.getElementById("ogb-now-source").textContent = "Google Drive (integrado)";
           };
           if (autoPlay) audioEl.play().catch(() => {});
         } else if (t.url) {
