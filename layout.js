@@ -1,15 +1,35 @@
 (function () {
-  // ===== APP INSTALABLE (PWA) =====
+  // ===== APP INSTALABLE (PWA) + FAVICON =====
   (function activarApp() {
     function agregar(selector, etiqueta, atributos) {
-      if (document.querySelector(selector)) return;
-      const el = document.createElement(etiqueta);
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement(etiqueta);
+        Object.assign(el, atributos);
+        document.head.appendChild(el);
+        return el;
+      }
       Object.assign(el, atributos);
-      document.head.appendChild(el);
+      return el;
     }
+    agregar('link[rel="icon"]', "link", {
+      rel: "icon",
+      type: "image/png",
+      sizes: "512x512",
+      href: "assets/favicon.png?v=1",
+    });
+    agregar('link[rel="shortcut icon"]', "link", {
+      rel: "shortcut icon",
+      type: "image/png",
+      href: "assets/favicon.png?v=1",
+    });
     agregar('link[rel="manifest"]', "link", { rel: "manifest", href: "manifest.json" });
     agregar('meta[name="theme-color"]', "meta", { name: "theme-color", content: "#7a0006" });
-    agregar('link[rel="apple-touch-icon"]', "link", { rel: "apple-touch-icon", href: "icon-192.png" });
+    agregar('link[rel="apple-touch-icon"]', "link", {
+      rel: "apple-touch-icon",
+      sizes: "512x512",
+      href: "assets/favicon.png?v=1",
+    });
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
